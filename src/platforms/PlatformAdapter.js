@@ -97,6 +97,34 @@
  */
 
 /**
+ * A registry response. Status 304 means the cached entity tag is still current
+ * and carries no data.
+ *
+ * @typedef {object} RegistryResponse
+ * @property {200 | 304} status HTTP status.
+ * @property {string | null} [etag] Entity tag for status 200 responses.
+ * @property {any} [data] Parsed JSON body for status 200 responses.
+ */
+
+/**
+ * One extension found in the extensions folder.
+ *
+ * @typedef {object} InstalledExtension
+ * @property {string} id Extension identifier.
+ * @property {string} type Extension kind: game, cardpart, template or exporter.
+ * @property {string} version Version declared by the manifest.
+ * @property {object} metadata Parsed manifest.
+ */
+
+/**
+ * Result of scanning the extensions folder.
+ *
+ * @typedef {object} InstalledExtensionInventory
+ * @property {InstalledExtension[]} extensions Extensions with readable manifests.
+ * @property {string[]} warnings Messages for manifests that could not be read.
+ */
+
+/**
  * Defines the renderer's host services for extension and application code.
  * CardMagicianGame.platform exposes the active host implementation. Subclasses
  * implement every operation; these base stubs throw synchronously if called.
@@ -134,6 +162,61 @@ export default class PlatformAdapter {
      */
     openUrl(url) {
         throw new Error('openUrl must be implemented');
+    }
+
+    /**
+     * Sends a GET request to the extension registry.
+     *
+     * @abstract
+     * @param {string} endpoint Registry path beginning with /v1/extensions.
+     * @param {string} [etag] Cached entity tag sent as If-None-Match.
+     * @returns {Promise<RegistryResponse>} Resolves with the parsed response.
+     * @throws {Error} Rejects for an invalid endpoint, a non-OK status whose code is
+     *   REGISTRY_<status>, an oversized response, or a network failure.
+     */
+    registryRequest(endpoint, etag) {
+        throw new Error('registryRequest must be implemented');
+    }
+
+    /**
+     * Lists the extensions installed in the extensions folder.
+     *
+     * @abstract
+     * @returns {Promise<InstalledExtensionInventory>} Resolves with the installed
+     *   extensions and warnings for manifests that could not be read.
+     */
+    getInstalledExtensions() {
+        throw new Error('getInstalledExtensions must be implemented');
+    }
+
+    /**
+     * Downloads, verifies and installs one published registry release,
+     * replacing any installed copy of the same extension.
+     *
+     * @abstract
+     * @param {string} id Extension identifier.
+     * @param {string} type Extension kind: game, cardpart, template or exporter.
+     * @param {string} version Exact published version to install.
+     * @returns {Promise<{id: string, version: string}>} Resolves after installation.
+     * @throws {Error} Rejects when another extension operation is in progress, the
+     *   release is unavailable or incompatible, or the package fails validation.
+     */
+    installRegistryExtension(id, type, version) {
+        throw new Error('installRegistryExtension must be implemented');
+    }
+
+    /**
+     * Removes one installed extension from the extensions folder.
+     *
+     * @abstract
+     * @param {string} id Extension identifier.
+     * @param {string} type Extension kind: game, cardpart, template or exporter.
+     * @returns {Promise<void>} Resolves after the extension is removed.
+     * @throws {Error} Rejects when another extension operation is in progress or
+     *   the installed manifest does not match the identifier.
+     */
+    uninstallRegistryExtension(id, type) {
+        throw new Error('uninstallRegistryExtension must be implemented');
     }
 
     /**

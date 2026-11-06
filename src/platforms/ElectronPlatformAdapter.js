@@ -23,6 +23,22 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('openUrl', url);
     }
 
+    registryRequest(endpoint, etag) {
+        return call('registryRequest', endpoint, etag);
+    }
+
+    getInstalledExtensions() {
+        return call('getInstalledExtensions');
+    }
+
+    installRegistryExtension(id, type, version) {
+        return call('installRegistryExtension', id, type, version);
+    }
+
+    uninstallRegistryExtension(id, type) {
+        return call('uninstallRegistryExtension', id, type);
+    }
+
     sysopen(path) {
         return call('open', path);
     }

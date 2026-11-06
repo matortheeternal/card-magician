@@ -68,6 +68,16 @@ async function bundleUpdater() {
     });
 }
 
+async function bundleExtensionRegistry() {
+    await bundle({
+        entryPoints: ['electron/ExtensionRegistry.js'],
+        outfile: path.join(stagePath, 'electron', 'ExtensionRegistry.js'),
+        bundle: true,
+        platform: 'node',
+        format: 'esm'
+    });
+}
+
 function checkPlatform(arg) {
     if (SUPPORTED_PLATFORM_ARGS.includes(arg)) return;
     throw new Error(`Unknown release argument: ${arg}.`);
@@ -148,5 +158,6 @@ await acquireLock();
 await build({ minify: true, tests: false });
 await createExtensionBundle();
 await stageApplication();
+await bundleExtensionRegistry();
 if (platforms.includes('win')) await bundleUpdater();
 await createInstallers(platforms);
