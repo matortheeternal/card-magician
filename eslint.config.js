@@ -8,8 +8,15 @@ export default [
         languageOptions: { globals: { cmTest: 'readonly' } }
     },
     {
-        files: ['electron/**/*.{js,cjs}', 'tasks/**/*.{js,cjs}'],
+        files: [
+            'electron/**/*.{js,cjs}', 'host/**/*.js', 'server/**/*.js',
+            'tasks/**/*.{js,cjs}'
+        ],
         languageOptions: { globals: globals.node }
+    },
+    {
+        files: ['server/http/pages/**/*.js'],
+        languageOptions: { globals: globals.browser }
     },
     {
         files: ['electron/**/*.cjs', 'tasks/**/*.cjs'],
@@ -58,6 +65,8 @@ export default [
             'extensions/cardparts/**/*.js',
             'extensions/exporters/**/*.js',
             'electron/**/*.{js,cjs}',
+            'host/**/*.js',
+            'server/**/*.js',
             'tasks/**/*.{js,cjs}'
         ],
         rules: {

@@ -26,7 +26,7 @@ function includeFile(sourcePath) {
 async function stageApplication() {
     await fs.rm(stagePath, { recursive: true, force: true });
     await fs.mkdir(stagePath, { recursive: true });
-    for (const folder of ['electron', 'resources']) {
+    for (const folder of ['electron', 'host', 'resources']) {
         await fs.cp(folder, path.join(stagePath, folder), {
             recursive: true,
             filter: includeFile

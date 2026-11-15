@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { writeFile } from './atomicFile.js';
+import { writeFile } from '../host/atomicFile.js';
 
 const PATH_SEPARATOR_PATTERN = /[/\\]/;
 

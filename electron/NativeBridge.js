@@ -1,10 +1,10 @@
 import { app, dialog, ipcMain, nativeTheme, shell } from 'electron';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { watchFile } from './FileWatcher.js';
+import FileWatchSet from '../host/FileWatchSet.js';
 import { launchSvgEditor } from './launchSvgEditor.js';
-import FileSystem from './FileSystem.js';
-import Storage from './Storage.js';
+import FileSystem from '../host/FileSystem.js';
+import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
 import { origin } from './ResourceServer.js';
 
@@ -22,7 +22,7 @@ export default class NativeBridge {
         this.storage = new Storage(environment.paths.data);
         this.registry = new ExtensionRegistry(environment);
         this.operations = this.createOperations();
-        this.fileWatchers = new Map();
+        this.fileWatches = new FileWatchSet(event => this.sendFileWatchEvent(event));
         window.webContents.on('did-start-navigation', (_event, _url, inPlace, main) => {
             if (main && !inPlace) this.closeFileWatchers();
         });
@@ -121,28 +121,12 @@ export default class NativeBridge {
     }
 
     async watchFile(id, filename) {
-        if (typeof id !== 'string' || !id || this.fileWatchers.has(id))
-            throw new TypeError('A unique file watch ID is required.');
-        const entry = {};
-        this.fileWatchers.set(id, entry);
-        try {
-            const close = await watchFile(this.files.absolute(filename), event => {
-                if (this.fileWatchers.get(id) !== entry) return;
-                if (!this.window.webContents.isDestroyed()) {
-                    this.window.webContents.send(
-                        'card-magician:file-watch', { id, ...event }
-                    );
-                }
-            });
-            if (this.fileWatchers.get(id) !== entry) {
-                close();
-                return;
-            }
-            entry.close = close;
-        } catch (error) {
-            if (this.fileWatchers.get(id) === entry) this.fileWatchers.delete(id);
-            throw error;
-        }
+        await this.fileWatches.watch(id, this.files.absolute(filename));
+    }
+
+    sendFileWatchEvent(event) {
+        if (this.window.webContents.isDestroyed()) return;
+        this.window.webContents.send('card-magician:file-watch', event);
     }
 
     compactWindow() {
@@ -154,12 +138,11 @@ export default class NativeBridge {
     }
 
     unwatchFile(id) {
-        this.fileWatchers.get(id)?.close?.();
-        this.fileWatchers.delete(id);
+        this.fileWatches.unwatch(id);
     }
 
     closeFileWatchers() {
-        for (const id of this.fileWatchers.keys()) this.unwatchFile(id);
+        this.fileWatches.clear();
     }
 
     dialogOperations() {

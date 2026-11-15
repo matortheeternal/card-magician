@@ -5,7 +5,8 @@ import globals from 'globals';
 const FILES = [
     'src/**/*.js', 'extensions/games/magic/src/**/*.js',
     'extensions/cardparts/**/*.js', 'extensions/exporters/**/*.js',
-    'electron/**/*.{js,cjs,mjs}', 'tasks/**/*.{js,cjs,mjs}', '*.config.js'
+    'electron/**/*.{js,cjs,mjs}', 'host/**/*.js', 'server/**/*.js',
+    'tasks/**/*.{js,cjs,mjs}', '*.config.js'
 ];
 
 function scopeMagic(config) {

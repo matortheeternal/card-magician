@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import ContentStore from './ContentStore.js';
-import { writeFile } from './atomicFile.js';
+import { writeFile } from '../host/atomicFile.js';
 
 test('content upgrades preserve edits and custom files', async () => {
     const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'card-magician-content-'));
