@@ -35,18 +35,36 @@ export default class EditSetSymbol extends ReactiveComponent {
         }
     }
 
+    get offersSetIconEditorSetup() {
+        return activeGame.platform.canLaunchExternalEditors
+            && !activeGame.config.get('setIconEditorPath', '');
+    }
+
+    renderEditButton() {
+        if (!activeProject.canEditSetSymbol) return '';
+        return (
+            `<sl-button size="small" data-click-action="edit" variant="primary">
+                ${L`Edit`}
+            </sl-button>`
+        );
+    }
+
+    renderSetupButton() {
+        if (!this.offersSetIconEditorSetup) return '';
+        return (
+            `<sl-button size="small" data-click-action="setupSIE">
+                ${L`Use Set Icon Editor`}
+            </sl-button>`
+        );
+    }
+
     render() {
         this.innerHTML = (
             `<label>${L`Set Symbol`}</label>
             <div class="symbols-container"></div>
             <div class="actions">
-                <sl-button size="small" data-click-action="edit" variant="primary">
-                    ${L`Edit`}
-                </sl-button>
-                ${activeGame.config.get('setIconEditorPath', '') ? '' : `
-                <sl-button size="small" data-click-action="setupSIE">
-                    ${L`Use Set Icon Editor`}
-                </sl-button>`}
+                ${this.renderEditButton()}
+                ${this.renderSetupButton()}
             </div>`
         );
         this.renderSymbols();

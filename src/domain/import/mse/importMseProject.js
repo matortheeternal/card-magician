@@ -9,8 +9,8 @@ import { importMseFile, MSE_GAME } from './importMse.js';
 const L = localize('import-mse');
 const report = createReporter({ unit: 'ImportMSE', label: 'MSE Set Importer' });
 
-async function runImport(filePath, saveImport) {
-    log('state').info('Importing MSE set:', filePath);
+async function runImport(file, saveImport) {
+    log('state').info('Importing MSE set:', file.name);
     openModal('cm-progress-modal', { title: L`Importing...`, capturesHotkeys: true });
     try {
         const [numCards, failures] = await saveImport();
@@ -24,7 +24,7 @@ async function runImport(filePath, saveImport) {
         }
     } catch (error) {
         progress.onError(error);
-        report('import', error, [filePath]);
+        report('import', error, [file.name]);
         log('user').error('Error importing MSE set', error);
     }
 }
@@ -41,33 +41,33 @@ async function openInWorkspace(createProject, saveProject) {
     await activeGame.config.addRecentProject();
 }
 
-async function importNewProject(filePath, projectPath, openProject) {
+async function importNewProject(file, projectPath, openProject) {
     let result;
     await openProject(async () => {
         const project = new activeGame.Project();
         await project.prepareForCards();
-        result = await importMseFile(filePath, project);
+        result = await importMseFile(file, project);
         return result[0];
     }, project => saveNewProject(project, projectPath));
     const [project, failures] = result;
     return [project.cards.length, failures];
 }
 
-async function chooseImportLocation(filePath, openProject) {
-    const { stem } = await platform.getPathParts(filePath);
+async function chooseImportLocation(file, openProject) {
+    const { stem } = await platform.getPathParts(file.name);
     openModal('cm-new-project-modal', {
         title: L`Import an MSE Set`,
         name: stem,
         confirmLabel: L`Import`,
-        callback: projectPath => runImport(filePath, () => {
-            return importNewProject(filePath, projectPath, openProject);
+        callback: projectPath => runImport(file, () => {
+            return importNewProject(file, projectPath, openProject);
         })
     });
 }
 
-async function importIntoProject(filePath, project) {
+async function importIntoProject(file, project) {
     await flushBeforeExit();
-    const [imported, failures, setInfo] = await importMseFile(filePath);
+    const [imported, failures, setInfo] = await importMseFile(file);
     const wasEmpty = project.cards.length === 0;
     progress.setStatus(L`Saving cards`);
     progress.setMax(imported.cards.length);
@@ -105,14 +105,14 @@ function chooseDestination(project) {
 
 export async function chooseMseImport(openProject = openInWorkspace, project = null) {
     log('user').info('Import MSE set');
-    const filePath = await platform.openSingleFileDialog(L`Import an MSE Set`, [
+    const file = await platform.chooseInputFile(L`Import an MSE Set`, [
         { name: L`MSE Set Files`, extensions: ['mse-set'] }
     ]);
-    if (!filePath) return;
+    if (!file) return;
     const destination = await chooseDestination(project);
-    if (destination === 'new') return chooseImportLocation(filePath, openProject);
+    if (destination === 'new') return chooseImportLocation(file, openProject);
     if (destination === 'current')
-        return runImport(filePath, () => importIntoProject(filePath, project));
+        return runImport(file, () => importIntoProject(file, project));
 }
 
 registerAction('import-mse-set', () => {

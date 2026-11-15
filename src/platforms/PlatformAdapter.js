@@ -85,7 +85,8 @@
  * Arrange pending work before explicitly terminating the application.
  *
  * @callback PlatformCloseHandler
- * @returns {void}
+ * @returns {boolean|void} When the host cannot delay closing, true asks the user
+ *   to confirm leaving; hosts that can delay closing ignore the result.
  */
 
 /**
@@ -274,7 +275,114 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Whether this client may install extension packages from local files.
+     * Installed extensions run in every session, so hosts serving remote
+     * clients may withhold this privilege.
+     *
+     * @abstract
+     * @returns {boolean} True when local package installation is available.
+     */
+    get canInstallLocalPackages() {
+        throw new Error('canInstallLocalPackages must be implemented');
+    }
+
+    /**
+     * Whether sysopen() can open files and folders with the user's system
+     * applications. Remote clients cannot reach applications on the host.
+     *
+     * @abstract
+     * @returns {boolean} True when sysopen() is available.
+     */
+    get canOpenFilesExternally() {
+        throw new Error('canOpenFilesExternally must be implemented');
+    }
+
+    /**
+     * Whether openSvgEditor() can launch a configured editor executable, and
+     * whether the user can locate such an executable on this host.
+     *
+     * @abstract
+     * @returns {boolean} True when external editors can be launched.
+     */
+    get canLaunchExternalEditors() {
+        throw new Error('canLaunchExternalEditors must be implemented');
+    }
+
+    /**
+     * Whether terminateApp() can close the application on the user's request.
+     * Browser tabs cannot reliably close themselves, so quit actions are hidden.
+     *
+     * @abstract
+     * @returns {boolean} True when the application can quit itself.
+     */
+    get canQuit() {
+        throw new Error('canQuit must be implemented');
+    }
+
+    /**
+     * Whether the host keeps the window open after a close request until
+     * terminateApp() is called, allowing pending work to finish first. Hosts that
+     * cannot delay closing only let the close handler ask the user to confirm.
+     *
+     * @abstract
+     * @returns {boolean} True when closing waits for terminateApp().
+     */
+    get canDelayClose() {
+        throw new Error('canDelayClose must be implemented');
+    }
+
+    /**
+     * Asks the user to choose an existing project to open.
+     * Desktop hosts show a file dialog; remote hosts list the projects found in
+     * their configured project folders.
+     *
+     * @abstract
+     * @param {string} label Dialog title.
+     * @returns {Promise<string | undefined>}
+     *   Absolute project file path, or undefined when the user cancels.
+     * @throws {Error} Rejects if projects cannot be listed or the dialog fails.
+     */
+    chooseProject(label) {
+        throw new Error('chooseProject must be implemented');
+    }
+
+    /**
+     * Asks the user where to save a project and returns the project file path.
+     * Desktop hosts show a save dialog; remote hosts ask for a name and place the
+     * project in a new folder inside a configured project folder. No files are
+     * created or written.
+     *
+     * @abstract
+     * @param {string} label Dialog title.
+     * @param {string} suggestedName Project name offered as the default.
+     * @param {string} [currentPath] The project's current file path, if it has one.
+     * @returns {Promise<string | undefined>}
+     *   Absolute project file path, or undefined when the user cancels.
+     * @throws {Error} Rejects if the dialog fails or the location cannot be reserved.
+     */
+    chooseProjectSaveLocation(label, suggestedName, currentPath) {
+        throw new Error('chooseProjectSaveLocation must be implemented');
+    }
+
+    /**
+     * Asks the user to choose a file on the device showing the interface and
+     * returns its contents. The host keeps no access to the chosen file.
+     *
+     * @abstract
+     * @param {string} label Dialog title; browsers may not display it.
+     * @param {FileDialogFilter[]} [filters] Allowed file-extension groups.
+     * @returns {Promise<File | undefined>}
+     *   The selected file, or undefined when the user cancels.
+     * @throws {Error} Rejects if the file cannot be read.
+     */
+    chooseInputFile(label, filters) {
+        throw new Error('chooseInputFile must be implemented');
+    }
+
+    /**
      * Shows a native dialog for choosing one existing file.
+     * Hosts without native dialogs reject with code UNSUPPORTED; prefer the
+     * intent-level choose operations where one applies.
      *
      * @abstract
      * @param {string} label Dialog title.
@@ -289,6 +397,7 @@ export default class PlatformAdapter {
 
     /**
      * Shows a native dialog for choosing one existing directory.
+     * Hosts without native dialogs reject with code UNSUPPORTED.
      *
      * @abstract
      * @param {string} label Dialog title.
@@ -302,7 +411,8 @@ export default class PlatformAdapter {
 
     /**
      * Shows a native dialog for choosing a destination file.
-     * This selects a path; it does not write the file.
+     * This selects a path; it does not write the file. Hosts without native
+     * dialogs reject with code UNSUPPORTED.
      *
      * @abstract
      * @param {string} label Dialog title.
@@ -673,9 +783,11 @@ export default class PlatformAdapter {
 
     /**
      * Installs the close-request callback and enables host close notifications.
-     * In Electron, a new registration replaces the previous close callback. The
-     * host keeps the window open until terminateApp() is explicitly requested;
-     * completion of the callback itself does not close the window.
+     * In Electron, a new registration replaces the previous close callback. When
+     * canDelayClose is true, the host keeps the window open until terminateApp()
+     * is explicitly requested; completion of the callback itself does not close
+     * the window. Otherwise the callback runs synchronously during the close
+     * request and its result decides whether the user is asked to confirm.
      *
      * @abstract
      * @param {PlatformCloseHandler} callback

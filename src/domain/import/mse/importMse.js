@@ -134,18 +134,18 @@ export function addCardsToProject(cardMap, project, onFailure = () => {}) {
     }
 }
 
-function makeFailureReporter(filePath, failures) {
+function makeFailureReporter(filename, failures) {
     return (error, cardName) => {
-        report('import-card', error, { filePath, cardName });
+        report('import-card', error, { filename, cardName });
         log('user').warn('Skipped MSE card', cardName, error);
         failures.push({ cardName, error });
     };
 }
 
-export async function importMseFile(filePath, project = new activeGame.Project()) {
+export async function importMseFile(file, project = new activeGame.Project()) {
     const failures = [];
     progress.setStatus(L`Loading MSE set file`);
-    const adapter = await MseFileAdapter.load(filePath);
+    const adapter = await MseFileAdapter.load(file);
     const mseSet = await adapter.setInfo();
     if (!await verifySet(mseSet))
         throw new Error('User cancelled import.');
@@ -155,7 +155,7 @@ export async function importMseFile(filePath, project = new activeGame.Project()
     await importSetInfo(mseSet.set_info, setInfo, adapter);
     Object.assign(project, setInfo);
     progress.setStatus(L`Importing cards`);
-    const reportFailure = makeFailureReporter(filePath, failures);
+    const reportFailure = makeFailureReporter(file.name ?? file, failures);
     const cardMap = await importCards(mseSet, adapter, reportFailure);
     addCardsToProject(cardMap, project, reportFailure);
     if (mseSet.card.length && !project.cards.length)

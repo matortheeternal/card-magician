@@ -3,6 +3,7 @@ import ReactiveMenu from './ReactiveMenu.js';
 import { executeAction } from '../systems/actionSystem.js';
 import { exitApp } from '../../lifecycle.js';
 import { openProject } from '../../domain/projects/projectManager.js';
+import platform from '../../shared/platformAdapter.js';
 
 const L = localize('title-bar');
 
@@ -61,8 +62,15 @@ export default class FileMenu extends ReactiveMenu {
                 () => executeAction('export-card-image')
             ),
             this.hotkeyItem(print, { desktopOnly: true }),
+            ...this.exitItems
+        ];
+    }
+
+    get exitItems() {
+        if (!platform.canQuit) return [];
+        return [
             this.DIVIDER,
-            this.desktopMenuItem(L`Exit`, () => exitApp().catch(() => {})),
+            this.desktopMenuItem(L`Exit`, () => exitApp().catch(() => {}))
         ];
     }
 }

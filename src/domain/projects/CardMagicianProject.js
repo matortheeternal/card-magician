@@ -311,6 +311,16 @@ export default class CardMagicianProject {
         delete this.backImage.dirty;
     }
 
+    /**
+     * Whether editSetSymbol() can work on the current platform. Subclasses that
+     * edit the symbol another way should override both members together.
+     *
+     * @returns {boolean} True when the set symbol edit action should be offered.
+     */
+    get canEditSetSymbol() {
+        return platform.canOpenFilesExternally;
+    }
+
     async editSetSymbol() {
         if (!this.symbolPath) {
             await dialog.alert('You must save the project first.');

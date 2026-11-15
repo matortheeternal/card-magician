@@ -48,6 +48,19 @@ export function exitApp(code = 0) {
     return exitManager.exit(code);
 }
 
+function exitOnClose() {
+    void exitApp().catch(() => {});
+}
+
+function confirmCloseWhilePending() {
+    if (!exitManager.pending) return false;
+    void flushBeforeExit().catch(error => {
+        log('state').error('Unable to save changes before closing.', error);
+    });
+    return true;
+}
+
 export async function setupExitHandling() {
-    await platform.onWindowClose(() => { void exitApp().catch(() => {}); });
+    const onClose = platform.canDelayClose ? exitOnClose : confirmCloseWhilePending;
+    await platform.onWindowClose(onClose);
 }

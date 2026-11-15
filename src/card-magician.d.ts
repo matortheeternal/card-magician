@@ -51,6 +51,9 @@ export type AppEnvironment = Readonly<{
     supportsNativeColorScheme?: boolean;
     resourceMode: 'bundle' | 'directory';
     args: readonly string[];
+    capabilities?: Readonly<{
+        installLocalPackages?: boolean;
+    }>;
     paths: Readonly<{
         extensions: string;
         content: string;

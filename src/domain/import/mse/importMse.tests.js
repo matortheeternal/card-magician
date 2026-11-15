@@ -187,7 +187,7 @@ describe('partial MSE card import', () => {
             setInfo: async () => mseSet,
             getImage: async () => { throw new Error('Broken card'); }
         });
-        return importMseFile('test.mse-set');
+        return importMseFile(new File([], 'test.mse-set'));
     }
 
     it('returns a project and no failures for a complete import', async () => {

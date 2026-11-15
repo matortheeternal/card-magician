@@ -13,7 +13,53 @@ async function call(operation, ...args) {
     return result.value;
 }
 
+function projectFilters() {
+    const L = localize('project-manager');
+    return [
+        { name: L`Project Files`, extensions: ['cmproj'] },
+        { name: L`All files`, extensions: ['*'] }
+    ];
+}
+
 export default class ElectronPlatformAdapter extends PlatformAdapter {
+    get canInstallLocalPackages() {
+        return true;
+    }
+
+    get canOpenFilesExternally() {
+        return true;
+    }
+
+    get canLaunchExternalEditors() {
+        return true;
+    }
+
+    get canQuit() {
+        return true;
+    }
+
+    get canDelayClose() {
+        return true;
+    }
+
+    chooseProject(label) {
+        return this.openSingleFileDialog(label, projectFilters());
+    }
+
+    chooseProjectSaveLocation(label, suggestedName, currentPath) {
+        const defaultPath = currentPath || `${suggestedName}.cmproj`;
+        return this.saveSingleFileDialog(label, defaultPath, projectFilters());
+    }
+
+    async chooseInputFile(label, filters) {
+        const filePath = await this.openSingleFileDialog(label, filters);
+        if (!filePath) return undefined;
+        const [bytes, { filename }] = await Promise.all([
+            this.readBinaryFile(filePath), this.getPathParts(filePath)
+        ]);
+        return new File([bytes], filename);
+    }
+
     debugLog(level, message, args) {
         const details = args.map(value => safeStringify(value)).join('\n');
         return call('debugLog', `[${level}] ${message}\n${details}\n`);

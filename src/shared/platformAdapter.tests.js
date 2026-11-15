@@ -12,7 +12,7 @@ describe('Platform adapter', () => {
             const implementation = Object.getOwnPropertyDescriptor(
                 Object.getPrototypeOf(platform), name
             );
-            expect(implementation?.value).withContext(name)
+            expect(implementation?.value ?? implementation?.get).withContext(name)
                 .toEqual(jasmine.any(Function));
             expect(Object.hasOwn(platform, name)).withContext(name).toBeFalse();
         }

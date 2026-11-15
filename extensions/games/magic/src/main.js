@@ -139,7 +139,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.registerSettings(CustomStampSettings);
         this.registerSettings(CustomWatermarkSettings);
         this.registerSettings(CustomBorderColorSettings);
-        this.registerSettings(SetIconEditorSettings);
+        this.registerExternalEditorSettings();
         this.registerSettings(MagicProjectDetails);
         for (const inspection of [...pieInspections(), ...CARD_INSPECTIONS])
             this.registerInspection(inspection);
@@ -248,6 +248,11 @@ export default class MagicTheGathering extends CardMagicianGame {
         if (key === this.#mechanicNames) return;
         this.#updateMtgLanguage(() => mtg(names, this.isKeyword));
         this.#mechanicNames = key;
+    }
+
+    registerExternalEditorSettings() {
+        if (!this.platform.canLaunchExternalEditors) return;
+        this.registerSettings(SetIconEditorSettings);
     }
 
     setupSearch() {

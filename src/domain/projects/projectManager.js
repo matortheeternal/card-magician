@@ -18,10 +18,6 @@ import { resolveFaceTemplate } from '../template/templateRegistry.js';
 const L = localize('project-manager');
 const report = createReporter({ unit: 'ProjectManager' });
 
-const filters = [
-    { name: L`Project Files`, extensions: ['cmproj'] },
-    { name: L`All files`, extensions: ['*'] }
-];
 const cardChangedCallbacks = [];
 const projectChangedCallbacks = [];
 let unwatchActiveCards = () => {};
@@ -89,7 +85,7 @@ export function newProject() {
 }
 
 export function chooseProjectFile() {
-    return platform.openSingleFileDialog(L`Open a project`, filters);
+    return platform.chooseProject(L`Open a project`);
 }
 
 export async function openProject(filePath) {

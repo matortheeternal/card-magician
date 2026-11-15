@@ -1,13 +1,11 @@
 import { unzip } from 'unzipit';
 import MseProjectAdapter from './MseProjectAdapter.js';
 import { determineImageType } from '../../../shared/imageUtils.js';
-import platform from '../../../shared/platformAdapter.js';
 
 export default class MseFileAdapter extends MseProjectAdapter {
-    static async load(filePath) {
+    static async load(file) {
         const adapter = new this();
-        const buffer = await platform.readBinaryFile(filePath);
-        const { entries } = await unzip(new Uint8Array(buffer));
+        const { entries } = await unzip(new Uint8Array(await file.arrayBuffer()));
         adapter.entries = entries;
         return adapter;
     }

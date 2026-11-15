@@ -38,8 +38,17 @@ export default class MagicProject extends CardMagicianProject {
         await activeGame.saveProjectCollections();
     }
 
+    get setIconEditorPath() {
+        return activeGame.config.get('setIconEditorPath', '');
+    }
+
+    get canEditSetSymbol() {
+        if (!this.setIconEditorPath) return super.canEditSetSymbol;
+        return activeGame.platform.canLaunchExternalEditors;
+    }
+
     async editSetSymbol() {
-        const executable = activeGame.config.get('setIconEditorPath', '');
+        const executable = this.setIconEditorPath;
         if (!executable) return super.editSetSymbol();
         if (!this.symbolPath) {
             await dialog.alert('You must save the project first.');

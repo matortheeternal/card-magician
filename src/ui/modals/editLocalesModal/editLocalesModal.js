@@ -41,10 +41,21 @@ export default class EditLocalesModal extends Modal {
         this.unregisterLocaleSave = registerPendingSave(this.debouncedSave);
         this.localeField.options = this.data.locales;
         super.connectedCallback();
+        this.removeUnavailableControls();
         this.statsContainer = this.querySelector('.stats');
         Boolean(this.data.selectedLocale)
             ? this.selectLocale(this.data.selectedLocale)
             : this.createNewLocale();
+    }
+
+    get openLocalesFolderControl() {
+        return this.querySelector('[data-click-action="openLocalesFolder"]')
+            .closest('sl-tooltip');
+    }
+
+    removeUnavailableControls() {
+        if (platform.canOpenFilesExternally) return;
+        this.openLocalesFolderControl.remove();
     }
 
     disconnectedCallback() {
