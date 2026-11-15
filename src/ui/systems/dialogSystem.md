@@ -31,3 +31,6 @@ Requests display in order, one at a time. The service appends Shoelace dialogs
 to the document body above the modal manager's container, leaving its active
 modal intact. Shoelace handles focus trapping and restoration. Application
 hotkeys pause while a service dialog is visible.
+
+`dialog.show(instance)` queues any `Dialog` subclass instance and resolves with
+its `show()` result. The web platform uses it for its server file browser dialogs.

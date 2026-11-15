@@ -41,6 +41,10 @@ export const dialogSystem = {
     prompt(message, options = {}) {
         return enqueue(new PromptDialog(message, options));
     },
+
+    show(dialog) {
+        return enqueue(dialog);
+    },
 };
 
 window.dialog = dialogSystem;
