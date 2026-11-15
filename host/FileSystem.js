@@ -110,8 +110,10 @@ export default class FileSystem {
         return { parentPath: dir, filename: base, stem: name, extension: ext };
     }
 
-    moveFile(source, destination) {
-        return fs.rename(this.absolute(source), this.absolute(destination));
+    async moveFile(source, destination) {
+        const target = this.absolute(destination);
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.rename(this.absolute(source), target);
     }
 
     copyFile(source, destination) {

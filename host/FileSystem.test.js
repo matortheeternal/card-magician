@@ -55,3 +55,15 @@ test('disk usage totals nested files and treats missing paths as empty', async (
         assert.deepEqual(await files.getDiskUsage('missing'), { size: 0, fileCount: 0 });
     } finally { await fs.rm(temp, { recursive: true, force: true }); }
 });
+
+test('moving a file creates the destination folder', async () => {
+    const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'card-magician-move-'));
+    const files = new FileSystem(temp);
+    try {
+        await fs.writeFile(path.join(temp, 'card.yml'), 'name: Bear');
+        await files.moveFile('card.yml', 'project/cards/card.yml');
+        const moved = path.join(temp, 'project/cards/card.yml');
+        assert.equal(await fs.readFile(moved, 'utf8'), 'name: Bear');
+        assert.equal(await files.checkFileExists('card.yml'), false);
+    } finally { await fs.rm(temp, { recursive: true, force: true }); }
+});
