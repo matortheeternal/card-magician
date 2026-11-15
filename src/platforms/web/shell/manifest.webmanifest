@@ -1,0 +1,15 @@
+{
+    "id": "/",
+    "name": "Card Magician",
+    "short_name": "Card Magician",
+    "description": "A tool for creating custom playing cards.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#202124",
+    "theme_color": "#202124",
+    "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

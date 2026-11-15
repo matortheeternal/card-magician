@@ -10,7 +10,8 @@ export async function getSourceFiles(testFileCallback) {
 
 export function getPlatformAliases(target = 'electron') {
     const adapters = {
-        electron: 'src/platforms/ElectronPlatformAdapter.js'
+        electron: 'src/platforms/ElectronPlatformAdapter.js',
+        web: 'src/platforms/WebPlatformAdapter.js'
     };
     if (!Object.hasOwn(adapters, target))
         throw new Error(`Unsupported platform target: ${target}`);

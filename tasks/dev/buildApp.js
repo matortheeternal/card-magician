@@ -30,7 +30,7 @@ export async function getApplicationEntry() {
     ].map(filePath => `import '${filePath}';`).join('\n');
 }
 
-async function buildJs({ minify, sourcemap, target }) {
+async function buildJs({ minify, sourcemap, target, outdir }) {
     await esbuild.build({
         stdin: {
             contents: await getApplicationEntry(),
@@ -39,7 +39,7 @@ async function buildJs({ minify, sourcemap, target }) {
         },
         alias: getPlatformAliases(target),
         bundle: true,
-        outfile: 'resources/js/main.js',
+        outfile: path.join(outdir, 'js/main.js'),
         keepNames: true,
         format: 'iife',
         sourcemap,
@@ -53,9 +53,9 @@ async function buildJs({ minify, sourcemap, target }) {
     });
 }
 
-async function copyShoelaceIcons() {
+async function copyShoelaceIcons({ outdir }) {
     const sourceDir = 'node_modules/@shoelace-style/shoelace/dist/assets/icons';
-    const targetDir = 'resources/shoelace/assets/icons';
+    const targetDir = path.join(outdir, 'shoelace/assets/icons');
     await fs.rm(targetDir, { recursive: true, force: true });
     await fs.mkdir(targetDir, { recursive: true });
     await Promise.all(shoelaceIcons.map(icon => {
@@ -66,7 +66,7 @@ async function copyShoelaceIcons() {
     }));
 }
 
-async function buildCss({ minify }) {
+async function buildCss({ minify, outdir }) {
     const main = [
         '@shoelace-style/shoelace/dist/themes/light.css',
         '@shoelace-style/shoelace/dist/themes/dark.css',
@@ -84,16 +84,17 @@ async function buildCss({ minify }) {
             loader: 'css'
         },
         bundle: true,
-        outfile: 'resources/css/main.css',
+        outfile: path.join(outdir, 'css/main.css'),
         minify
     });
 }
 
 export async function buildApp({
-    minify = false, sourcemap = minify ? false : 'inline', target = 'electron'
+    minify = false, sourcemap = minify ? false : 'inline', target = 'electron',
+    outdir = 'resources'
 } = {}) {
-    console.log('[build] building app');
-    await buildJs({ minify, sourcemap, target });
-    await buildCss({ minify });
-    await copyShoelaceIcons();
+    console.log(`[build] building app (${target})`);
+    await buildJs({ minify, sourcemap, target, outdir });
+    await buildCss({ minify, outdir });
+    await copyShoelaceIcons({ outdir });
 }

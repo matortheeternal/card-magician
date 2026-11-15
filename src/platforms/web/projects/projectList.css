@@ -1,0 +1,49 @@
+sl-dialog.project-library-dialog {
+    --width: min(40rem, 100vw);
+}
+
+cm-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-x-small);
+
+    > ul {
+        height: min(20rem, 50vh);
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        border: solid var(--sl-input-border-width) var(--sl-input-border-color);
+        border-radius: var(--sl-input-border-radius-medium);
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        cursor: pointer;
+        user-select: none;
+
+        &:hover {
+            background: var(--sl-color-neutral-100);
+        }
+
+        &[aria-selected] {
+            background: var(--sl-color-primary-100);
+        }
+
+        > strong {
+            font-weight: var(--sl-font-weight-normal);
+        }
+
+        > small {
+            color: var(--sl-color-neutral-500);
+            font-size: var(--sl-font-size-small);
+        }
+    }
+
+    > p {
+        margin: 0;
+        color: var(--sl-color-neutral-500);
+    }
+}

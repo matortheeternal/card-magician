@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#202124">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Card Magician">
+    <title>Card Magician</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="/js/shell.js" defer></script>
+</head>
+<body class="sl-theme-dark">
+    <main></main>
+
+    <div class="modal-container" style="display: none;"></div>
+    <div class="loading-container" style="display: none;"></div>
+
+    <div class="rebuild-container"></div>
+
+    <section class="shell-message" data-shell-state="unpaired" hidden>
+        <h1>Card Magician</h1>
+        <p>This device is not paired with Card Magician Server.</p>
+        <p><a href="/pair">Pair this device</a></p>
+    </section>
+    <section class="shell-message" data-shell-state="offline" hidden>
+        <h1>Card Magician</h1>
+        <p>Card Magician Server could not be reached.</p>
+        <p><a href="/">Try again</a></p>
+    </section>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.shell-message {
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+    text-align: center;
+}
