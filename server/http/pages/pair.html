@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#202124">
+    <title>Pair device · Card Magician</title>
+    <style>
+        :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+        body { margin: 0; background: #202124; color: #e8eaed; }
+        main { max-width: 24rem; margin: 0 auto; padding: 3rem 1rem; }
+        h1 { font-weight: 400; font-style: italic; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        label { display: flex; flex-direction: column; gap: 0.25rem; }
+        input, button {
+            font: inherit; padding: 0.6rem 0.75rem; border-radius: 0.25rem;
+            border: 1px solid #5f6368; background: #303134; color: inherit;
+        }
+        input[name="code"] { font-family: ui-monospace, monospace; letter-spacing: 0.1em; }
+        button { background: #0284c7; border-color: #0284c7; cursor: pointer; }
+        button:disabled { opacity: 0.6; cursor: default; }
+        output { color: #f28b82; min-height: 1.5em; }
+        small { color: #9aa0a6; }
+    </style>
+    <script src="/pair.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Card Magician</h1>
+        <p>Pair this browser with Card Magician Server.</p>
+        <form>
+            <label>
+                Pairing code
+                <input name="code" required autocomplete="off" autocapitalize="characters"
+                    spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+            </label>
+            <label>
+                Device name
+                <input name="name" maxlength="60" placeholder="My phone">
+            </label>
+            <button type="submit">Pair device</button>
+            <output></output>
+        </form>
+        <small>Create a code on the server with <code>card-magician-server pair</code>.</small>
+    </main>
+</body>
+</html>
