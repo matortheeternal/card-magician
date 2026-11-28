@@ -1,0 +1,17 @@
+# User Interface
+This document addresses the conventions and patterns to use for user interface 
+development in this codebase.
+
+## Forms
+All forms should be build using `form-field` components.  This approach reduces business 
+logic in controllers.
+
+When you want to have a custom field that has different semantics from existing field 
+types, create a new `Field Component`, deriving from the base `FieldComponent` class.
+
+## Buttons
+For actions alongside form controls that add, remove, or reset what the user is
+editing, use a Shoelace button with `outline`. Choose the variant by effect.
+Use `success` for adding a card part, `danger` for removing a card face or deleting
+a mechanic, and `warning` for resetting defaults. Match the size to the surrounding
+controls and use Shoelace’s built-in interaction styles.
