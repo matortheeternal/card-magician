@@ -14,7 +14,7 @@
 }
 
 .modal {
-    background: #111;
+    background: var(--cm-workspace);
     border: 1px solid var(--sl-input-border-color);
     position: relative;
     height: fit-content;
@@ -69,7 +69,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--sl-input-background-color);
+    background: var(--sl-color-neutral-0);
     position: relative;
 }
 
@@ -80,7 +80,7 @@
     border-top: 1px solid var(--sl-input-border-color);
     padding: var(--sl-spacing-large);
     gap: var(--sl-spacing-small);
-    background: #080808;
+    background: var(--cm-card-list-surface);
 }
 
 .close-modal {
@@ -92,7 +92,7 @@
     height: 100%;
     transition: 0.2s;
     font-size: var(--sl-font-size-large);
-    color: var(--sl-color-danger-300);
+    color: var(--sl-color-danger-700);
     cursor: pointer;
 }
 

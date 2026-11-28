@@ -4,7 +4,7 @@ cm-statistics-cards {
     min-height: 0;
     overflow: hidden;
     border-left: 1px solid var(--sl-input-border-color);
-    background: #080808;
+    background: var(--cm-workspace);
 
     aside {
         display: flex;

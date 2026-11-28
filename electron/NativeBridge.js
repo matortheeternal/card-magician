@@ -1,4 +1,4 @@
-import { app, dialog, ipcMain, shell } from 'electron';
+import { app, dialog, ipcMain, nativeTheme, shell } from 'electron';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { watchFile } from './FileWatcher.js';
@@ -83,6 +83,7 @@ export default class NativeBridge {
             unmount: url => this.resources.unmount(url),
             writeProcessOutput: data => { process.stdout.write(data); },
             writeProcessError: data => { process.stderr.write(data); },
+            setColorScheme: scheme => { nativeTheme.themeSource = scheme; },
             compactWindow: () => this.compactWindow(),
             maximizeWindow: () => this.window.maximize(),
             readyToClose: () => this.lifecycle.readyToClose(),

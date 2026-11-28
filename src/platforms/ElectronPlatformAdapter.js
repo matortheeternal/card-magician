@@ -51,6 +51,11 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('storeData', key, value);
     }
 
+    async setColorScheme(scheme) {
+        if (!appEnvironment.supportsNativeColorScheme) return;
+        return call('setColorScheme', scheme);
+    }
+
     clearStoredData() {
         return call('clearStoredData');
     }

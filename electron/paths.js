@@ -29,6 +29,7 @@ export function createEnvironment() {
         version: app.getVersion(),
         runtimeVersion: process.versions.electron,
         isDevelopment,
+        supportsNativeColorScheme: true,
         resourceMode: app.isPackaged ? 'bundle' : 'directory',
         args: process.argv,
         paths: {

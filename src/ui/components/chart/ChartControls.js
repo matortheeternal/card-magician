@@ -1,3 +1,4 @@
+import { seriesColor } from './categoryPaint.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import { categorySymbol } from './categoryLabel.js';
 import html from './chartControls.html.js';
@@ -124,8 +125,7 @@ export default class ChartControls extends ReactiveComponent {
         button.type = 'button';
         button.dataset.series = index;
         button.dataset.clickAction = 'selectSeries';
-        button.style.setProperty('--series-color', category.color
-            || 'var(--sl-color-primary-600)');
+        button.style.setProperty('--series-color', seriesColor(category.color));
         button.setAttribute('aria-label', category.label);
         button.setAttribute(
             'aria-pressed', String(!this.model.hiddenSeries.has(category.id))

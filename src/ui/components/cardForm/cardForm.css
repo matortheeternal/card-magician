@@ -3,7 +3,7 @@ cm-card-form {
     flex-direction: column;
     justify-content: stretch;
     width: 30em;
-    background-color: #040404;
+    background-color: var(--cm-editor-surface);
     min-height: 0;
     overflow-y: auto;
     padding: var(--sl-spacing-large);

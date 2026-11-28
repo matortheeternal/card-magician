@@ -1,12 +1,8 @@
-:root {
-    --mtg-block-border: #555;
-}
-
 .language-mtg {
     .hljs-block {
         display: block;
-        border: 1px solid var(--mtg-block-border);;
-        color: initial;
+        border: 1px solid var(--sl-input-border-color);
+        color: inherit;
         padding: 3px;
         margin: 4px 0;
     }
@@ -22,7 +18,8 @@
     .hljs-static-ability {
         &::before {
             content: 's';
-            background-color: dodgerblue;
+            background-color: #17639a;
+            color: white;
             font-weight: bold;
             padding: 0 4px;
             margin-right: 4px;
@@ -34,6 +31,7 @@
         &::before {
             content: 'A';
             background-color: green;
+            color: white;
             font-weight: bold;
             padding: 0 4px;
             margin-right: 4px;
@@ -46,6 +44,7 @@
         &::before {
             content: 'T';
             background-color: darkred;
+            color: white;
             font-weight: bold;
             padding: 0 4px;
             margin-right: 4px;

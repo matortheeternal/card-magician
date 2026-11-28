@@ -154,7 +154,7 @@ cm-chart {
     }
 
     tbody td {
-        background: rgb(82 169 225 / var(--cell-strength, 0));
+        background: rgb(from var(--cm-accent) r g b / var(--cell-strength, 0));
         border-radius: 3px;
     }
 

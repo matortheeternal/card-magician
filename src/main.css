@@ -7,8 +7,8 @@ body {
     margin: 0;
     padding: 0;
     height: 100vh;
-    background-color: #111;
-    color: var(--sl-color-gray-900);
+    background-color: var(--cm-workspace);
+    color: var(--cm-text);
     display: flex;
     user-select: none;
     -webkit-user-select: none;
@@ -79,11 +79,11 @@ main > cm-loader {
 
     &[active]::part(base) {
         border-color: var(--sl-input-border-color);
-        border-bottom-color: #111;
+        border-bottom-color: var(--cm-workspace);
         border-start-start-radius: var(--sl-border-radius-medium);
         border-start-end-radius: var(--sl-border-radius-medium);
         color: var(--sl-color-primary-600);
-        background-color: #111;
+        background-color: var(--cm-workspace);
     }
 }
 
@@ -178,5 +178,5 @@ small {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #111;
+    background: var(--cm-workspace);
 }

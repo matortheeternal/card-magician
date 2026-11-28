@@ -1,0 +1,182 @@
+[data-appearance-theme="classic"][data-appearance-scheme="light"] {
+    --cm-workspace: #f6f7f9;
+    --cm-panel: #ffffff;
+    --cm-text: #171a21;
+    --cm-accent: #115b90;
+}
+
+[data-appearance-theme="classic"][data-appearance-scheme="dark"] {
+    --cm-workspace: #111111;
+    --cm-panel: #1c1c1f;
+    --cm-text: #f0f0f5;
+    --cm-accent: #29b6ec;
+}
+
+[data-appearance-theme="grove"][data-appearance-scheme="light"] {
+    --cm-workspace: #f6f5ed;
+    --cm-panel: #e7eee5;
+    --cm-text: #19271f;
+    --cm-accent: #28634a;
+}
+
+[data-appearance-theme="grove"][data-appearance-scheme="dark"] {
+    --cm-workspace: #18221d;
+    --cm-panel: #223129;
+    --cm-text: #eaf3ec;
+    --cm-accent: #76c69a;
+}
+
+[data-appearance-theme="ocean"][data-appearance-scheme="light"] {
+    --cm-workspace: #f1f7fa;
+    --cm-panel: #e5eff6;
+    --cm-text: #142737;
+    --cm-accent: #185e91;
+}
+
+[data-appearance-theme="ocean"][data-appearance-scheme="dark"] {
+    --cm-workspace: #14212d;
+    --cm-panel: #1d3041;
+    --cm-text: #e8f3fa;
+    --cm-accent: #7ac4ff;
+}
+
+[data-appearance-theme="ember"][data-appearance-scheme="light"] {
+    --cm-workspace: #faf4eb;
+    --cm-panel: #f3e7dc;
+    --cm-text: #30211c;
+    --cm-accent: #914025;
+}
+
+[data-appearance-theme="ember"][data-appearance-scheme="dark"] {
+    --cm-workspace: #251b18;
+    --cm-panel: #362722;
+    --cm-text: #faeee6;
+    --cm-accent: #f6a879;
+}
+
+[data-appearance-theme="iris"][data-appearance-scheme="light"] {
+    --cm-workspace: #f7f4fb;
+    --cm-panel: #eee6f7;
+    --cm-text: #282038;
+    --cm-accent: #603d9d;
+}
+
+[data-appearance-theme="iris"][data-appearance-scheme="dark"] {
+    --cm-workspace: #211c2c;
+    --cm-panel: #30273d;
+    --cm-text: #f2eafa;
+    --cm-accent: #c5a8ff;
+}
+
+[data-appearance-theme="mulberry"][data-appearance-scheme="light"] {
+    --cm-workspace: #fcf3f6;
+    --cm-panel: #f4e4eb;
+    --cm-text: #331f2c;
+    --cm-accent: #96355e;
+}
+
+[data-appearance-theme="mulberry"][data-appearance-scheme="dark"] {
+    --cm-workspace: #291b27;
+    --cm-panel: #3a2535;
+    --cm-text: #f9ecf4;
+    --cm-accent: #f49ac2;
+}
+
+[data-appearance-theme="vampire-blood"][data-appearance-scheme="light"] {
+    --cm-workspace: #fbeced;
+    --cm-panel: #efd4d8;
+    --cm-text: #350e19;
+    --cm-accent: #9c1830;
+}
+
+[data-appearance-theme="vampire-blood"][data-appearance-scheme="dark"] {
+    --cm-workspace: #12040a;
+    --cm-panel: #3b0b17;
+    --cm-text: #f4e3e3;
+    --cm-accent: #ed798c;
+    --cm-palette-selection: #7b1020;
+}
+
+[data-appearance-theme="vampire-velvet"][data-appearance-scheme="light"] {
+    --cm-workspace: #f9edf6;
+    --cm-panel: #ebd9eb;
+    --cm-text: #38233e;
+    --cm-accent: #873559;
+}
+
+[data-appearance-theme="vampire-velvet"][data-appearance-scheme="dark"] {
+    --cm-workspace: #06040b;
+    --cm-panel: #22152b;
+    --cm-text: #f7d3e2;
+    --cm-accent: #db89af;
+    --cm-palette-selection: #5a2745;
+}
+
+[data-appearance-theme="vampire-neon"][data-appearance-scheme="light"] {
+    --cm-workspace: #f9f4ff;
+    --cm-panel: #e9e0fa;
+    --cm-text: #23143e;
+    --cm-accent: #b90042;
+}
+
+[data-appearance-theme="vampire-neon"][data-appearance-scheme="dark"] {
+    --cm-workspace: #05040d;
+    --cm-panel: #1a1235;
+    --cm-text: #f9f4ff;
+    --cm-accent: #ff6b9c;
+    --cm-palette-selection: #72133b;
+}
+
+[data-appearance-theme="flower"][data-appearance-scheme="light"] {
+    --cm-workspace: #f0f5e9;
+    --cm-panel: #dfebd8;
+    --cm-text: #203127;
+    --cm-accent: #a23826;
+    --cm-palette-selection: #f0d5c1;
+    --cm-palette-secondary: #96471b;
+}
+
+[data-appearance-theme="flower"][data-appearance-scheme="dark"] {
+    --cm-workspace: #222f27;
+    --cm-panel: #293a30;
+    --cm-text: #fcfff4;
+    --cm-accent: #ffa48e;
+    --cm-palette-selection: #594439;
+    --cm-palette-secondary: #ffd095;
+}
+
+[data-appearance-theme="magma"][data-appearance-scheme="light"] {
+    --cm-workspace: #faf2ec;
+    --cm-panel: #efe3dc;
+    --cm-text: #271c1b;
+    --cm-accent: #a82d12;
+    --cm-palette-selection: #f2cbb8;
+    --cm-palette-secondary: #9c4614;
+}
+
+[data-appearance-theme="magma"][data-appearance-scheme="dark"] {
+    --cm-workspace: #0c0b0e;
+    --cm-panel: #19171a;
+    --cm-text: #fff0e9;
+    --cm-accent: #ff794a;
+    --cm-palette-selection: #4f211b;
+    --cm-palette-secondary: #ffaf63;
+}
+
+[data-appearance-theme="midnight"][data-appearance-scheme="light"] {
+    --cm-workspace: #eef3fa;
+    --cm-panel: #dce7f7;
+    --cm-text: #17263f;
+    --cm-accent: #765315;
+    --cm-palette-selection: #d8e6f8;
+    --cm-palette-secondary: #155e91;
+}
+
+[data-appearance-theme="midnight"][data-appearance-scheme="dark"] {
+    --cm-workspace: #080e23;
+    --cm-panel: #152645;
+    --cm-text: #e8f2ff;
+    --cm-accent: #f1d597;
+    --cm-palette-selection: #233f66;
+    --cm-palette-secondary: #91cdfc;
+}

@@ -8,7 +8,8 @@ body.column-resizing * {
 
 .list-view-table {
     font-family: var(--sl-font-sans);
-    font-size: 0.8rem;
+    font-size: var(--cm-card-row-font);
+    line-height: var(--cm-card-row-line-height);
     border-collapse: collapse;
     width: 100%;
     table-layout: fixed;
@@ -18,7 +19,7 @@ body.column-resizing * {
 }
 
 .list-view-table th, .list-view-table td {
-    padding: var(--sl-spacing-2x-small);
+    padding: var(--cm-card-row-padding) var(--sl-spacing-2x-small);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -35,22 +36,22 @@ body.column-resizing * {
 }
 
 .list-view-table tr.selected {
-    background-color: var(--sl-color-neutral-100);
+    background-color: var(--cm-selection);
 }
 
 .list-view-table tr.selected td:first-of-type {
-    box-shadow: inset 3px 0 var(--sl-color-primary-600);
+    box-shadow: inset 3px 0 var(--cm-selection-edge);
 }
 
 .list-view-table tr.last-selected td:first-of-type {
-    box-shadow: inset 3px 0 var(--sl-color-primary-800);
+    box-shadow: inset var(--cm-active-selection-width) 0 var(--cm-active-selection-edge);
 }
 
 .list-view-table thead {
     position: sticky;
     top: 0;
     z-index: 1;
-    background-color: var(--card-list-header-surface, #111);
+    background-color: var(--cm-card-list-header);
     border-bottom: 1px solid var(--sl-color-neutral-200);
 }
 
@@ -99,8 +100,9 @@ th:has(+ th:hover) .resize-handle::after {
     transition: color 0.3s ease-in-out;
     cursor: pointer;
     font-family: var(--sl-font-sans);
-    font-size: var(--sl-font-size-small);
-    padding: var(--sl-spacing-2x-small);
+    font-size: var(--cm-add-row-font);
+    line-height: var(--cm-card-row-line-height);
+    padding: var(--cm-card-row-padding) var(--sl-spacing-2x-small);
     padding-left: var(--sl-spacing-small);
     margin-bottom: var(--sl-spacing-small);
 }

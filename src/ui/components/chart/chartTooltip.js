@@ -1,3 +1,4 @@
+import { seriesColor } from './categoryPaint.js';
 import { categorySymbol } from './categoryLabel.js';
 
 let nextTooltip = 0;
@@ -41,8 +42,7 @@ export function createChartTooltip(container, categories, describeValue, {
     const rows = categories.map(category => {
         const row = document.createElement('div');
         row.className = 'stats-tooltip-row';
-        row.style.setProperty('--series-color', category.color
-            || 'var(--sl-color-primary-600)');
+        row.style.setProperty('--series-color', seriesColor(category.color));
         const label = document.createElement('span');
         label.textContent = category.label;
         const count = document.createElement('strong');

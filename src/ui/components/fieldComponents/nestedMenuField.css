@@ -14,10 +14,30 @@
     cursor: default;
 }
 
-sl-dropdown.select-like sl-button::part(base) {
-    width: 100%;
-    font-size: var(--sl-input-font-size-small);
-    display: flex;
+cm-nested-menu {
+    sl-button[slot="trigger"]::part(base) {
+        display: flex;
+        width: 100%;
+        border: var(--sl-input-border-width) solid var(--sl-input-border-color);
+        background: var(--sl-input-background-color);
+        color: var(--sl-input-color);
+        font-size: var(--sl-input-font-size-small);
+    }
+
+    sl-button[slot="trigger"]:hover::part(base) {
+        border-color: var(--sl-input-border-color-hover);
+        background: var(--sl-input-background-color-hover);
+        color: var(--sl-input-color-hover);
+    }
+
+    sl-button[slot="trigger"]:focus-within::part(base),
+    sl-dropdown[open] > sl-button[slot="trigger"]::part(base) {
+        border-color: var(--sl-input-border-color-focus);
+        background: var(--sl-input-background-color-focus);
+        color: var(--sl-input-color-focus);
+        outline: none;
+        box-shadow: 0 0 0 var(--sl-focus-ring-width) var(--sl-input-focus-ring-color);
+    }
 }
 
 sl-dropdown.select-like {

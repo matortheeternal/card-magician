@@ -91,7 +91,7 @@ cm-reminder-texts {
         padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
         border: 1px solid var(--sl-panel-border-color);
         border-radius: var(--sl-border-radius-medium);
-        background-color: #111;
+        background-color: var(--cm-workspace);
 
         > p {
             grid-area: text;

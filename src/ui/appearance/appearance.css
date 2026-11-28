@@ -1,0 +1,101 @@
+body {
+    --cm-workspace: var(--sl-color-neutral-0);
+    --cm-panel: var(--sl-color-neutral-50);
+    --cm-text: var(--sl-color-neutral-900);
+    --cm-muted-text: var(--sl-color-neutral-600);
+    --cm-chart-shade: 0%;
+    --cm-accent: var(--sl-color-primary-600);
+    --cm-card-list-surface: var(--cm-workspace);
+    --cm-card-list-header: var(--cm-panel);
+    --cm-editor-surface: var(--cm-workspace);
+    --cm-preview-surface: var(--cm-panel);
+    --cm-selection: var(--sl-color-neutral-100);
+    --cm-selection-edge: var(--cm-palette-secondary, var(--cm-accent));
+    --cm-active-selection-edge: var(--cm-palette-secondary, var(--sl-color-primary-800));
+    --cm-active-selection-width: 3px;
+    --cm-add-row-font: var(--sl-font-size-small);
+    --cm-card-row-font: 0.8rem;
+    --cm-card-row-padding: var(--sl-spacing-2x-small);
+    --cm-card-row-line-height: normal;
+}
+
+body[data-appearance-theme][data-appearance-scheme] {
+    --cm-field-surface: color-mix(in srgb, var(--cm-panel) 88%, var(--cm-text));
+    --cm-muted-text: color-mix(in srgb, var(--cm-text) 70%, var(--cm-panel));
+    --cm-field-border: color-mix(in srgb, var(--cm-text) 52%, var(--cm-panel));
+    --cm-focus-ring: var(--cm-accent);
+    --cm-selection: var(--cm-palette-selection,
+        color-mix(in srgb, var(--cm-accent) 19%, var(--cm-card-list-surface)));
+
+    --sl-color-neutral-0: var(--cm-panel);
+    --sl-color-neutral-50: color-mix(in srgb, var(--cm-text) 4%, var(--cm-panel));
+    --sl-color-neutral-100: color-mix(in srgb, var(--cm-text) 9%, var(--cm-panel));
+    --sl-color-neutral-200: color-mix(in srgb, var(--cm-text) 15%, var(--cm-panel));
+    --sl-color-neutral-300: color-mix(in srgb, var(--cm-text) 23%, var(--cm-panel));
+    --sl-color-neutral-400: var(--cm-field-border);
+    --sl-color-neutral-500: var(--cm-muted-text);
+    --sl-color-neutral-600: var(--cm-muted-text);
+    --sl-color-neutral-700: color-mix(in srgb, var(--cm-text) 82%, var(--cm-panel));
+    --sl-color-neutral-800: color-mix(in srgb, var(--cm-text) 93%, var(--cm-panel));
+    --sl-color-neutral-900: var(--cm-text);
+    --sl-color-neutral-950: var(--cm-text);
+    --sl-color-neutral-1000: var(--cm-text);
+
+    --sl-color-primary-50: color-mix(in srgb, var(--cm-accent) 13%, var(--cm-panel));
+    --sl-color-primary-100: color-mix(in srgb, var(--cm-accent) 20%, var(--cm-panel));
+    --sl-color-primary-200: color-mix(in srgb, var(--cm-accent) 32%, var(--cm-panel));
+    --sl-color-primary-300: color-mix(in srgb, var(--cm-accent) 48%, var(--cm-panel));
+    --sl-color-primary-400: color-mix(in srgb, var(--cm-accent) 75%, var(--cm-panel));
+    --sl-color-primary-500: var(--cm-accent);
+    --sl-color-primary-600: var(--cm-accent);
+    --sl-color-primary-700: color-mix(in srgb, var(--cm-accent) 82%, var(--cm-text));
+    --sl-color-primary-800: color-mix(in srgb, var(--cm-accent) 68%, var(--cm-text));
+    --sl-color-primary-900: color-mix(in srgb, var(--cm-accent) 55%, var(--cm-text));
+    --sl-color-primary-950: color-mix(in srgb, var(--cm-accent) 35%, var(--cm-text));
+
+    --sl-input-background-color: var(--cm-field-surface);
+    --sl-input-border-color: var(--cm-field-border);
+    --sl-input-focus-ring-color: var(--cm-focus-ring);
+    --sl-focus-ring-color: var(--cm-focus-ring);
+}
+
+body[data-appearance-theme="classic"][data-appearance-scheme="dark"] {
+    --cm-card-list-surface: #080808;
+    --cm-card-list-header: #111;
+    --cm-editor-surface: #040404;
+    --cm-preview-surface: #0d0d0d;
+    --cm-selection: var(--sl-color-neutral-100);
+}
+
+body[data-appearance-theme][data-appearance-scheme="light"] {
+    --cm-field-surface: color-mix(in srgb, var(--cm-panel) 20%, white);
+    --cm-field-border: color-mix(in srgb, var(--cm-text) 54%, var(--cm-panel));
+    --cm-chart-shade: 44%;
+    --sl-color-success-600: var(--sl-color-green-700);
+    --sl-color-warning-600: var(--sl-color-amber-800);
+}
+
+body[data-appearance-theme="classic"][data-appearance-scheme="light"] {
+    --cm-field-surface: #e9edf2;
+}
+
+body[data-appearance-theme][data-appearance-contrast="increased"] {
+    --cm-muted-text: color-mix(in srgb, var(--cm-text) 91%, var(--cm-panel));
+    --cm-field-border: color-mix(in srgb, var(--cm-text) 67%, var(--cm-panel));
+    --cm-focus-ring: var(--cm-text);
+    --cm-selection: color-mix(in srgb, var(--cm-accent) 30%, var(--cm-card-list-surface));
+    --cm-selection-edge: var(--cm-text);
+    --cm-active-selection-edge: var(--cm-text);
+    --cm-active-selection-width: 5px;
+    --sl-focus-ring-width: 4px;
+}
+
+body[data-card-list-density="compact"] cm-card-list {
+    --cm-card-row-padding: var(--sl-spacing-3x-small);
+}
+
+body[data-card-list-density="comfortable"] cm-card-list {
+    --cm-card-row-font: var(--sl-font-size-small);
+    --cm-card-row-padding: var(--sl-spacing-x-small);
+    --cm-card-row-line-height: 1.35;
+}

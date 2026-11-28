@@ -1,18 +1,23 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const percentage = offset => `${Number((offset * 100).toFixed(6))}%`;
 
+export function seriesColor(color) {
+    if (!color) return 'var(--sl-color-primary-600)';
+    return `color-mix(in srgb, ${color}, black var(--cm-chart-shade))`;
+}
+
 export function categoryBackground(category) {
     if (!category.gradient?.length)
-        return category.color || 'var(--sl-color-primary-600)';
+        return seriesColor(category.color);
     const stops = category.gradient.map(stop => (
-        `${stop.color} ${percentage(stop.offset)}`
+        `${seriesColor(stop.color)} ${percentage(stop.offset)}`
     ));
     return `linear-gradient(135deg, ${stops.join(', ')})`;
 }
 
 export function svgCategoryPaint(svg, category, id) {
     if (!category.gradient?.length)
-        return category.color || 'var(--sl-color-primary-600)';
+        return seriesColor(category.color);
     let defs = svg.querySelector('defs');
     if (!defs) {
         defs = document.createElementNS(SVG_NS, 'defs');
@@ -25,7 +30,7 @@ export function svgCategoryPaint(svg, category, id) {
     for (const { color, offset } of category.gradient) {
         const stop = document.createElementNS(SVG_NS, 'stop');
         stop.setAttribute('offset', percentage(offset));
-        stop.setAttribute('stop-color', color);
+        stop.setAttribute('stop-color', seriesColor(color));
         gradient.appendChild(stop);
     }
     defs.appendChild(gradient);

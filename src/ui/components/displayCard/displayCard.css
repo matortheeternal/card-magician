@@ -12,7 +12,7 @@ cm-display-card {
 }
 
 cm-display-card {
-    background-color: #0D0D0D;
+    background-color: var(--cm-preview-surface);
     padding: var(--sl-spacing-x-small);
     overflow-y: auto;
     min-width: calc(var(--card-width) + 21px);

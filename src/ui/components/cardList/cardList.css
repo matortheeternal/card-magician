@@ -1,6 +1,4 @@
 cm-card-list {
-    --card-list-surface: #080808;
-    --card-list-header-surface: #111;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -13,7 +11,7 @@ cm-card-list {
 cm-list-view {
     overflow: auto;
     height: 100%;
-    background: var(--card-list-surface, #080808);
+    background: var(--cm-card-list-surface);
 }
 
 .no-content-prompt {
@@ -81,6 +79,7 @@ cm-card-list .status-bar {
 }
 
 cm-card-list .problems-split {
+    grid-template-columns: minmax(0, 1fr);
     flex: 1;
     min-height: 0;
     --max: calc(100% - 5rem);
@@ -130,7 +129,7 @@ cm-project-inspections:not([hidden]) {
     flex-direction: column;
     height: 100%;
     min-height: 0;
-    background: var(--card-list-surface);
+    background: var(--cm-card-list-surface);
     font-size: var(--sl-font-size-small);
 
     header {
@@ -139,7 +138,7 @@ cm-project-inspections:not([hidden]) {
         gap: var(--sl-spacing-x-small);
         padding: var(--sl-spacing-2x-small) var(--sl-spacing-x-small);
         border-bottom: 1px solid var(--sl-input-border-color);
-        background: var(--card-list-header-surface);
+        background: var(--cm-card-list-header);
 
         sl-icon-button::part(base) {
             padding: var(--sl-spacing-3x-small);

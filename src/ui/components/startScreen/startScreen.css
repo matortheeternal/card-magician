@@ -52,7 +52,7 @@ cm-start-screen {
 }
 
 body:has(cm-start-screen) {
-    background-color: #050505;
+    background-color: var(--cm-workspace);
 
     main {
         display: flex;

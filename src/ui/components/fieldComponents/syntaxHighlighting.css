@@ -1,0 +1,43 @@
+body.sl-theme-light {
+    .codejar-editor {
+        .hljs-bullet, .hljs-link, .hljs-literal, .hljs-number, .hljs-quote, .hljs-regexp {
+            color: #604196;
+        }
+
+        .hljs-code, .hljs-section, .hljs-selector-class, .hljs-title {
+            color: #386311;
+        }
+
+        .hljs-attr, .hljs-keyword, .hljs-name, .hljs-selector-tag {
+            color: #9a2452;
+        }
+
+        .hljs-attribute, .hljs-symbol {
+            color: #075e73;
+        }
+
+        .hljs-addition, .hljs-built_in, .hljs-selector-attr, .hljs-selector-id,
+        .hljs-selector-pseudo, .hljs-string, .hljs-template-variable, .hljs-type, .hljs-variable {
+            color: #6c530c;
+        }
+
+        .hljs-comment, .hljs-deletion, .hljs-meta {
+            color: var(--cm-muted-text);
+        }
+
+        .hljs-subst, .hljs-tag, .hljs-emphasis, .hljs-strong, .hljs-class .hljs-title,
+        .hljs-params, .hljs-title.class_ {
+            color: var(--cm-text);
+        }
+    }
+}
+
+body.sl-theme-dark .codejar-editor {
+    .hljs-comment, .hljs-deletion, .hljs-meta {
+        color: var(--cm-muted-text);
+    }
+
+    .hljs-attr, .hljs-keyword, .hljs-name, .hljs-selector-tag {
+        color: #ff739d;
+    }
+}

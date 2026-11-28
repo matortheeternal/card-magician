@@ -8,6 +8,7 @@ import imageCache from './domain/graphics/ImageCache.js';
 import platform from './shared/platformAdapter.js';
 import { loadExporters } from './domain/export/exporterManager.js';
 import { loadScripts } from './domain/scripts/scriptManager.js';
+import { initializeAppearance } from './ui/appearance/appearance.js';
 import { applyDeviceLayout } from './ui/systems/deviceLayout.js';
 import { tagManager } from './domain/game/tagManager.js';
 import {
@@ -173,6 +174,7 @@ window.addEventListener('resize', applyDeviceLayout.debounce(200));
 
 (async function() {
     try {
+        await initializeAppearance();
         await setupPlatform();
         const devState = setupDevState();
         await startApp();
