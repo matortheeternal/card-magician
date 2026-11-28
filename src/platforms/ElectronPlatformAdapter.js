@@ -1,7 +1,9 @@
+import { join, parse } from 'path-browserify';
 import PlatformAdapter from './PlatformAdapter.js';
 import safeStringify from '../shared/thePrinter.js';
 
 const native = window.cardMagicianNative;
+const usesWindowsPaths = appEnvironment.platform === 'win32';
 
 async function call(operation, ...args) {
     const result = await native.call(operation, args);
@@ -140,16 +142,19 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
      * @param {...string} parts
      * @returns {Promise<string>}
      */
-    getJoinedPath(...parts) {
-        return call('getJoinedPath', ...parts);
+    async getJoinedPath(...parts) {
+        if (usesWindowsPaths) return call('getJoinedPath', ...parts);
+        return join(...parts);
     }
 
     /**
      * @param {string} filename
      * @returns {Promise<PathParts>}
      */
-    getPathParts(filename) {
-        return call('getPathParts', filename);
+    async getPathParts(filename) {
+        if (usesWindowsPaths) return call('getPathParts', filename);
+        const { dir, base, name, ext } = parse(filename);
+        return { parentPath: dir, filename: base, stem: name, extension: ext };
     }
 
     /**

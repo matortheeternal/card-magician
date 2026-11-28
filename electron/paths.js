@@ -28,6 +28,7 @@ export function createEnvironment() {
         id: getArgument('--app-id', 'cardmagician'),
         version: app.getVersion(),
         runtimeVersion: process.versions.electron,
+        platform: process.platform,
         isDevelopment,
         supportsNativeColorScheme: true,
         resourceMode: app.isPackaged ? 'bundle' : 'directory',

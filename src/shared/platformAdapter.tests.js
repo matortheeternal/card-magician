@@ -24,6 +24,27 @@ describe('Platform adapter', () => {
         expect(await platform.getParentPath('/parent/file')).toBe('/parent');
     });
 
+    it('matches native path semantics for joins and parsing', async () => {
+        const cases = [
+            [],
+            ['/some/../../project', 'cards/', ''],
+            ['C:\\project', 'cards/../art', 'Card.v2.jpg'],
+            ['\\\\server\\share', 'cards', '.hidden'],
+            ['relative', '', 'trailing/']
+        ];
+        for (const parts of cases) {
+            const joined = await platform.getJoinedPath(...parts);
+            const nativeJoin = await window.cardMagicianNative.call(
+                'getJoinedPath', parts
+            );
+            expect(joined).withContext(JSON.stringify(parts)).toBe(nativeJoin.value);
+            const nativeParse = await window.cardMagicianNative.call(
+                'getPathParts', [joined]
+            );
+            expect(await platform.getPathParts(joined)).toEqual(nativeParse.value);
+        }
+    });
+
     beforeAll(async () => {
         directory = new MountedDirectory(appEnvironment.paths.data + '/public',
                                          '/platform-smoke');
