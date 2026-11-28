@@ -130,16 +130,19 @@ export default class CardMagicianProject {
         const files = await find(this.cardsFolderPath, {
             matching: YAML_EXTENSION_PATTERN
         });
-        for (const filePath of files) {
-            try {
-                const card = await this.loadCard(filePath);
-                this.cards.push(card);
-            } catch (error) {
-                report('loadCard', error, [filePath]);
-                log('state').error(`Failed to load card file ${filePath}`);
-            }
-        }
+        const cards = await Promise.all(files.map(path => this.tryLoadCard(path)));
+        for (const card of cards)
+            if (card) this.cards.push(card);
         this.orderLoadedCards();
+    }
+
+    async tryLoadCard(filePath) {
+        try {
+            return await this.loadCard(filePath);
+        } catch (error) {
+            report('loadCard', error, [filePath]);
+            log('state').error(`Failed to load card file ${filePath}`);
+        }
     }
 
     orderLoadedCards() {
