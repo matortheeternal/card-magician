@@ -1,23 +1,14 @@
+import { ManaCost } from 'mana-scribe';
+
 function getManaCost(card, face) {
     return card.original[face]?.manaCost;
-}
-
-function symbolStrCompare(aCost, bCost) {
-    const min = Math.min(aCost.symbols.length, bCost.symbols.length);
-    for (let i = 0; i < min; i++) {
-        if (aCost.symbols[i] > bCost.symbols[i]) return 1;
-        if (aCost.symbols[i] < bCost.symbols[i]) return -1;
-    }
-    return aCost.symbols.length > bCost.symbols.length ? 1 : -1;
 }
 
 function compareManaCostValues(aCost, bCost) {
     if (!aCost && !bCost) return 0;
     if (!aCost) return -1;
     if (!bCost) return 1;
-    if (aCost.cmc > bCost.cmc) return 1;
-    if (aCost.cmc < bCost.cmc) return -1;
-    return symbolStrCompare(aCost, bCost);
+    return ManaCost.compare(aCost, bCost);
 }
 
 export default function compareRowManaCosts(a, b) {
