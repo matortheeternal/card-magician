@@ -5,6 +5,8 @@ import { getCardFaces } from './domain/cardModels.js';
 // we extend window.CardMagicianCard so the IDE does not get confused
 // with the class of the same name from sigil-sifter
 export default class MagicCard extends window.CardMagicianCard {
+    #keywordProject;
+
     constructor(data = {}) {
         super({
             front: {},
@@ -36,6 +38,17 @@ export default class MagicCard extends window.CardMagicianCard {
 
     updateKeywords(project) {
         this.keywords = activeGame.oracleAssistance.cardKeywords(this, project);
+        this.#keywordProject = null;
+    }
+
+    deferKeywords(project) {
+        delete this.keywords;
+        this.#keywordProject = project;
+    }
+
+    ensureKeywords() {
+        if (this.keywords || !this.#keywordProject) return;
+        this.updateKeywords(this.#keywordProject);
     }
 
     async saveData() {

@@ -22,6 +22,7 @@ export default class CardList extends ReactiveComponent {
     selectionUpdate = Promise.resolve();
     #selectionRequest;
     #problemsPosition = 70;
+    #filterWaiting = false;
 
     connectedCallback() {
         this.render();
@@ -36,6 +37,10 @@ export default class CardList extends ReactiveComponent {
             this.updateCards(project);
             this.watch('cards', project, 'cards', () => {
                 this.updateCards(project);
+            });
+            this.watch('keywordIndex', project, 'keywordIndexPending', () => {
+                if (this.filterValue) return this.updateCards(project);
+                this.updateStatus();
             });
         });
 
@@ -119,9 +124,16 @@ export default class CardList extends ReactiveComponent {
         this.listView.columns = activeGame.columns;
     }
 
-    getVisibleCards(cards) {
+    getVisibleCards(cards, project) {
+        this.#filterWaiting = false;
         if (!this.filterValue) return cards;
         try {
+            if (activeGame.filterForDisplay) {
+                const { filterValue } = this;
+                const rows = activeGame.filterForDisplay(cards, filterValue, project);
+                this.#filterWaiting = rows === null;
+                return rows ?? cards;
+            }
             return activeGame.filter(cards, this.filterValue);
         } catch (error) {
             log('user').debug('Filter error:', error);
@@ -130,7 +142,7 @@ export default class CardList extends ReactiveComponent {
     }
 
     updateCards(project) {
-        this.listView.rows = this.getVisibleCards(project.cards || []);
+        this.listView.rows = this.getVisibleCards(project.cards || [], project);
         const hasCards = Boolean(project.cards?.length);
         toggleDisplay(hasCards, this.listView, this.noContentPrompt);
         toggleDisplay(hasCards, this.statusBar, this.noContentPrompt);
@@ -206,7 +218,12 @@ export default class CardList extends ReactiveComponent {
             ? `${this.listView.selection.length} selected`
             : '';
         const status = this.statusBar.querySelector('.card-list-status');
-        status.textContent = primaryStatus;
+        const indexStatus = this.#filterWaiting
+            ? L`Waiting for keyword indexing…`
+            : L`Indexing card keywords…`;
+        status.textContent = activeProject.keywordIndexPending
+            ? `${this.#filterWaiting ? totalCardsStr : primaryStatus} · ${indexStatus}`
+            : primaryStatus;
         const selection = this.statusBar.querySelector('.card-list-selection');
         selection.textContent = secondaryStatus;
     }

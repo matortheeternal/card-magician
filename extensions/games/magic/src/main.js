@@ -37,7 +37,14 @@ import SetIconEditorSettings from './ui/settings/SetIconEditorSettings.js';
 import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
+const KEYWORD_INDEX_PENDING = Symbol();
+
 class MagicSearchCard extends CardMagicianCard {
+    constructor(sifter, card, waitForIndex = false) {
+        super(sifter, card);
+        this.waitForIndex = waitForIndex;
+    }
+
     get faces() {
         return this.cache('faces', () => getCardModels(this.card));
     }
@@ -57,6 +64,8 @@ class MagicSearchCard extends CardMagicianCard {
     }
 
     get keywords() {
+        if (this.waitForIndex) throw KEYWORD_INDEX_PENDING;
+        this.card.ensureKeywords?.();
         const { keywords } = this.card;
         return keywords?.map(keyword => keyword.toLowerCase()) ?? super.keywords;
     }
@@ -146,6 +155,19 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     filter(cards, query) {
         return this.sifter.filter(cards, query);
+    }
+
+    filterForDisplay(cards, query, project) {
+        if (!project.keywordIndexPending) return this.filter(cards, query);
+        const filter = this.sifter.compile(query);
+        try {
+            return cards.filter(card =>
+                filter.test(new MagicSearchCard(this.sifter, card, true))
+            );
+        } catch (error) {
+            if (error === KEYWORD_INDEX_PENDING) return null;
+            throw error;
+        }
     }
 
     get columns() {

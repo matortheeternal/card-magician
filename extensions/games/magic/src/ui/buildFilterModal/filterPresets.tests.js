@@ -24,6 +24,21 @@ describe('Magic filter presets', () => {
             .toEqual([printed]);
     });
 
+    it('waits for complete keyword results while ordinary filters are usable', () => {
+        const printed = card('Creature', 'Draw a card.\n(This is reminder text.) Flying');
+        const other = card('Instant', 'Target creature gains flying.');
+        const cards = [printed, other];
+        const project = { keywordIndexPending: true };
+
+        expect(activeGame.filterForDisplay(cards, 't:creature', project))
+            .toEqual([printed]);
+        expect(activeGame.filterForDisplay(cards, '(t:instant or -kw:flying)', project))
+            .toBeNull();
+        project.keywordIndexPending = false;
+        expect(activeGame.filterForDisplay(cards, 'kw:flying', project))
+            .toEqual([printed]);
+    });
+
     it('finds mana producers through the presets and direct produces queries', () => {
         const dork = card('Creature', '{T}: Add {G}.');
         const rock = card('Artifact', '{T}: Add one mana of any color.');

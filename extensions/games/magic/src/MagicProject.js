@@ -1,12 +1,16 @@
 import setInfoFields from './ui/settings/setInfoFields.js';
 import MagicCard from './MagicCard.js';
+import ProjectKeywordIndex from './domain/ProjectKeywordIndex.js';
 import { autoNumberCards } from './domain/autoNumber.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 
 const SET_FILE_VERSION = 1;
+const BACKGROUND_KEYWORD_THRESHOLD = 256;
 const LEGACY_EDITOR_SETTINGS = ['suggestOracleTags', 'highlightUnrecognizedRules'];
 
 export default class MagicProject extends CardMagicianProject {
+    #keywordIndex = new ProjectKeywordIndex(this);
+
     constructor(data = {}) {
         const info = activeGame.initializeFields(setInfoFields);
         super({
@@ -36,18 +40,35 @@ export default class MagicProject extends CardMagicianProject {
         }
     }
 
-    async loadCard(filePath) {
-        const card = await MagicCard.load(filePath);
+    async loadCard(filePath, { projectCardCount = 0, baseName } = {}) {
+        const card = await MagicCard.load(filePath, baseName);
+        if (projectCardCount >= BACKGROUND_KEYWORD_THRESHOLD) {
+            card.deferKeywords(this);
+            return card;
+        }
         card.updateKeywords(this);
         return card;
     }
 
+    get keywordIndexPending() {
+        return this.#keywordIndex.pending;
+    }
+
+    onActivated() {
+        this.#keywordIndex.start();
+    }
+
+    prioritizeCard(card) {
+        this.#keywordIndex.index(card);
+    }
+
     updateCardKeywords() {
-        for (const card of this.cards) card.updateKeywords(this);
-        changed(this, 'cards');
+        this.#keywordIndex.invalidate();
+        changed(this, 'keywordIndexPending');
     }
 
     async afterLoad() {
+        this.#keywordIndex.prepare();
         this.updateNumbering();
         for (const key of LEGACY_EDITOR_SETTINGS) {
             if (typeof this[key] !== 'boolean') continue;

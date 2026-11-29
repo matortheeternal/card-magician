@@ -45,6 +45,7 @@ export function installProject(project) {
 
 export function setActiveProject(project) {
     installProject(project);
+    project.onActivated?.();
     void project.watchFiles({ initial: true });
     for (const callback of projectChangedCallbacks)
         callback(activeProject);
@@ -170,6 +171,7 @@ export async function refreshAutoTemplate(card, isSaveCurrent = () => true) {
 
 export async function selectCard(card) {
     window.selectedProjectCard = card;
+    if (card) window.activeProject.prioritizeCard?.(card);
     await setActiveEditorCard(card);
 }
 

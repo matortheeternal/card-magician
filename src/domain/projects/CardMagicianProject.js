@@ -5,7 +5,7 @@ import { readFileEntries } from '../../shared/fsUtils.js';
 import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 
-const YAML_EXTENSION_PATTERN = /.yml$/i;
+const YAML_EXTENSION_PATTERN = /\.yml$/i;
 const CARD_LOAD_BATCH_SIZE = 64;
 
 const report = createReporter({ unit: 'CardMagicianProject', label: 'Project' });
@@ -133,16 +133,19 @@ export default class CardMagicianProject {
         const files = entries.filter(({ entry }) => YAML_EXTENSION_PATTERN.test(entry));
         for (let start = 0; start < files.length; start += CARD_LOAD_BATCH_SIZE) {
             const batch = files.slice(start, start + CARD_LOAD_BATCH_SIZE);
-            const loads = batch.map(({ path }) => this.tryLoadCard(path));
+            const loads = batch.map(({ entry, path }) => this.tryLoadCard(path, {
+                baseName: entry.replace(YAML_EXTENSION_PATTERN, '') || entry,
+                projectCardCount: files.length
+            }));
             const cards = await Promise.all(loads);
             this.cards.push(...cards.filter(Boolean));
         }
         this.orderLoadedCards();
     }
 
-    async tryLoadCard(filePath) {
+    async tryLoadCard(filePath, options) {
         try {
-            return await this.loadCard(filePath);
+            return await this.loadCard(filePath, options);
         } catch (error) {
             report('loadCard', error, [filePath]);
             log('state').error(`Failed to load card file ${filePath}`);

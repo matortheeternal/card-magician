@@ -18,17 +18,17 @@ export default class CardMagicianCard {
         });
     }
 
-    static async load(filePath) {
+    static async load(filePath, baseName) {
         const data = await YAMLSerializer.load(filePath);
         const projectCard = new this(data);
-        await projectCard.setDataPath(filePath);
+        await projectCard.setDataPath(filePath, baseName);
         return projectCard;
     }
 
-    async setDataPath(filePath) {
-        const { stem } = await platform.getPathParts(filePath);
+    async setDataPath(filePath, baseName) {
+        baseName ??= (await platform.getPathParts(filePath)).stem;
         await this.files.set('data', filePath);
-        this.baseName = stem;
+        this.baseName = baseName;
     }
 
     get fileDefinitions() {
