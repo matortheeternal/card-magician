@@ -1,9 +1,28 @@
+import { registerHotkey } from '../systems/hotkeyBindings.js';
 import ReactiveMenu from './ReactiveMenu.js';
 import { executeAction } from '../systems/actionSystem.js';
 import { exitApp } from '../../lifecycle.js';
 import { openProject } from '../../domain/projects/projectManager.js';
 
 const L = localize('title-bar');
+
+const newProject = registerHotkey(
+    'new-project', () => L`New`, 'Ctrl+N',
+    () => executeAction('new-project')
+);
+const open = registerHotkey(
+    'open-project', () => L`Open`, 'Ctrl+O',
+    () => executeAction('open-project')
+);
+const save = registerHotkey(
+    'save-project', () => L`Save`, 'Ctrl+S',
+    () => executeAction('save-project')
+);
+const print = registerHotkey(
+    'print', () => L`Print`, 'Ctrl+P',
+    () => log('user').info('Print')
+);
+
 const pathRegex = /[\/\\]/;
 
 export default class FileMenu extends ReactiveMenu {
@@ -19,58 +38,31 @@ export default class FileMenu extends ReactiveMenu {
         const filename = project.filePath.split(pathRegex).pop();
         return this.menuItem(
             project.title || filename,
-            '',
             () => openProject(project.filePath)
         );
     }
 
     get items() {
         return [
-            this.menuItem(
-                L`New`,
-                L`Ctrl+N`,
-                () => executeAction('new-project')
-            ),
-            this.menuItem(
-                L`Open`,
-                L`Ctrl+O`,
-                () => executeAction('open-project')
-            ),
-            this.menuItem(
-                L`Save`,
-                L`Ctrl+S`,
-                () => executeAction('save-project')
-            ),
+            this.hotkeyItem(newProject),
+            this.hotkeyItem(open),
+            this.hotkeyItem(save),
             this.menuItemGroup(
                 L`Recent projects`,
-                () => {
-                    const config = activeGame?.config;
-                    if (!config) return [];
-                    const submenuItems = config.recentProjects.map(
-                        this.createProjectItem
-                    );
-                    config.onRecentProjectsChanged(projects => {
-                        submenuItems.splice(0);
-                        submenuItems.push(...projects.map(this.createProjectItem));
-                        changed(submenuItems);
-                    });
-                    return submenuItems;
-                }
+                () => activeGame?.config?.recentProjects.map(this.createProjectItem) ?? []
             ),
             this.DIVIDER,
             this.desktopMenuItem(
                 L`Import MSE set`,
-                ``,
                 () => executeAction('import-mse-set')
             ),
             this.menuItem(
                 L`Export current card`,
-                ``,
                 () => executeAction('export-card-image')
             ),
-            this.desktopMenuItem(L`Print`, L`Ctrl+P`, () => log('user').info('Print')),
+            this.hotkeyItem(print, { desktopOnly: true }),
             this.DIVIDER,
-            this.desktopMenuItem(L`Exit`, ``, () => exitApp().catch(() => {})),
+            this.desktopMenuItem(L`Exit`, () => exitApp().catch(() => {})),
         ];
     }
 }

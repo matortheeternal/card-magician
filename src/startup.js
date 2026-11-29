@@ -9,6 +9,8 @@ import platform from './shared/platformAdapter.js';
 import { loadExporters } from './domain/export/exporterManager.js';
 import { loadScripts } from './domain/scripts/scriptManager.js';
 import { initializeAppearance } from './ui/appearance/appearance.js';
+import { initializeHotkeyBindings } from './ui/systems/hotkeyBindings.js';
+import { startHotkeyDispatch } from './ui/systems/hotkeySystem.js';
 import { applyDeviceLayout } from './ui/systems/deviceLayout.js';
 import { tagManager } from './domain/game/tagManager.js';
 import {
@@ -114,6 +116,7 @@ async function startGameSession(gameId, createProject, saveProject) {
     await activeGame.config.addRecentProject();
     startupLog.info('Startup successful, loading UI');
     showMainUI();
+    startHotkeyDispatch();
     await platform.maximizeWindow();
     if (appEnvironment.args.includes('--test-exit')) {
         const { setupExitFixture } = await import('./shared/testing/exitFixture.js');
@@ -175,6 +178,7 @@ window.addEventListener('resize', applyDeviceLayout.debounce(200));
 (async function() {
     try {
         await initializeAppearance();
+        await initializeHotkeyBindings();
         await setupPlatform();
         const devState = setupDevState();
         await startApp();

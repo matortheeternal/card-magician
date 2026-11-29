@@ -1,55 +1,116 @@
+import { registerHotkey } from '../systems/hotkeyBindings.js';
 import ReactiveMenu from './ReactiveMenu.js';
 import { executeAction } from '../systems/actionSystem.js';
 import { openModal } from '../modals/modalManager.js';
 import { getAvailableLocales, prepareSchema } from '../../shared/localize.js';
+import { getMoveTargets } from '../../domain/projects/moveTargets.js';
 import * as historySystem from '../systems/historySystem.js';
 
 const L = localize('title-bar');
+
+const copy = registerHotkey(
+    'copy', () => L`Copy`, 'Ctrl+C',
+    () => executeAction('copy')
+);
+const paste = registerHotkey(
+    'paste', () => L`Paste`, 'Ctrl+V',
+    () => executeAction('paste')
+);
+const deleteCards = registerHotkey(
+    'delete-selected-cards', () => L`Delete Cards`, 'Delete',
+    () => executeAction('delete-selected-cards')
+);
+const duplicateCards = registerHotkey(
+    'duplicate-selected-cards', () => L`Duplicate Cards`, 'Ctrl+D',
+    () => executeAction('duplicate-selected-cards')
+);
+const undo = registerHotkey('undo', () => L`Undo`, 'Ctrl+Z', () => {
+    log('user').info('Undo');
+    historySystem.undo();
+});
+const redo = registerHotkey('redo', () => L`Redo`, 'Ctrl+Shift+Z', () => {
+    log('user').info('Redo');
+    historySystem.redo();
+});
+const addCard = registerHotkey(
+    'add-card', () => L`Add Card`, 'Ctrl+Enter',
+    () => executeAction('add-card')
+);
+const automate = registerHotkey(
+    'automate', () => L`Automate`, 'Ctrl+M',
+    () => openModal('cm-automate-modal')
+);
+const filter = registerHotkey(
+    'toggle-filter', () => L`Filter`, 'Ctrl+F',
+    () => executeAction('toggle-filter')
+);
+const buildFilter = registerHotkey(
+    'build-filter', () => L`Build filter`, 'Ctrl+Shift+F',
+    () => openModal('cm-build-filter-modal')
+);
+
+const moveText = localize('card-context-menu');
+
+function moveSelectedCards(filePath) {
+    return executeAction('move-selected-cards', filePath);
+}
+
+function chooseProject() {
+    openModal('cm-choose-project-modal', {
+        title: moveText`Move cards to project`,
+        confirmLabel: moveText`Move`,
+        callback: moveSelectedCards
+    });
+}
 
 export default class EditMenu extends ReactiveMenu {
     id = 'edit';
     title = L`Edit`;
 
+    get moveToItems() {
+        const items = getMoveTargets().map(target =>
+            this.menuItem(target.label, () => moveSelectedCards(target.filePath)));
+        if (items.length) items.push(this.DIVIDER);
+        items.push(this.menuItem(moveText`Choose project…`, chooseProject));
+        return items;
+    }
+
+    get cardCommands() {
+        return {
+            copy: this.hotkeyItem(copy),
+            paste: this.hotkeyItem(paste),
+            deleteCards: this.hotkeyItem(deleteCards),
+            duplicateCards: this.hotkeyItem(duplicateCards),
+            moveTo: {
+                ...this.menuItemGroup(moveText`Move to`, () => this.moveToItems),
+                desktopOnly: true,
+            },
+        };
+    }
+
     get items() {
+        const { copy, paste, deleteCards, duplicateCards, moveTo } = this.cardCommands;
         return [
-            this.menuItem(L`Undo`, L`Ctrl+Z`, () => {
-                log('user').info('Undo');
-                historySystem.undo();
-            }),
-            this.menuItem(L`Redo`, L`Ctrl+Shift+Z`, () => {
-                log('user').info('Redo');
-                historySystem.redo();
-            }),
+            this.hotkeyItem(undo),
+            this.hotkeyItem(redo),
             this.DIVIDER,
-            this.menuItem(L`Copy`, L`Ctrl+C`, () => executeAction('copy')),
-            this.menuItem(L`Paste`, L`Ctrl+V`, () => executeAction('paste')),
+            copy,
+            paste,
             this.DIVIDER,
-            this.menuItem(L`Add Card`, L`Ctrl+Enter`, () => executeAction('add-card')),
-            this.menuItem(
-                L`Delete Cards`,
-                L`Delete`,
-                () => executeAction('delete-selected-cards')
-            ),
-            this.menuItem(
-                L`Duplicate Cards`,
-                L`Ctrl+D`,
-                () => executeAction('duplicate-selected-cards')
-            ),
-            this.menuItem(L`Automate`, L`Ctrl+M`, () => openModal('cm-automate-modal')),
+            this.hotkeyItem(addCard),
+            deleteCards,
+            duplicateCards,
+            moveTo,
+            this.hotkeyItem(automate),
             this.menuItem(
                 L`Apply tag suggestions`,
-                ``,
                 () => openModal('cm-tag-suggestions-modal')
             ),
             this.DIVIDER,
-            this.menuItem(L`Filter`, L`Ctrl+F`, () => executeAction('toggle-filter')),
-            this.menuItem(
-                L`Build filter`,
-                L`Ctrl+Shift+F`,
-                () => openModal('cm-build-filter-modal')
-            ),
+            this.hotkeyItem(filter),
+            this.hotkeyItem(buildFilter),
             this.DIVIDER,
-            this.menuItem(L`Localization`, ``, async () => {
+            this.menuItem(L`Localization`, async () => {
                 await prepareSchema();
                 const locales = await getAvailableLocales();
                 openModal('cm-edit-locales-modal', {

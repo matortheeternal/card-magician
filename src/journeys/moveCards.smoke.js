@@ -7,10 +7,11 @@ import { loadImageFixture } from '../shared/testing/steps/fixtures.js';
 import {
     cardFilePaths, expectFileContent, expectFilesExist, expectFilesRemoved
 } from '../shared/testing/steps/disk.js';
-import { addNamedCard } from '../shared/testing/steps/cardList.js';
+import { hotkeyBindings } from '../ui/systems/hotkeyBindings.js';
+import { addNamedCard, selectCard } from '../shared/testing/steps/cardList.js';
 import { undo } from '../shared/testing/steps/editMenu.js';
 import {
-    clickContextMenuItem, clickFirstMoveTarget, openCardContextMenu,
+    clickContextMenuItem, openCardContextMenu,
     submitProjectChooser
 } from '../shared/testing/steps/contextMenu.js';
 
@@ -62,13 +63,23 @@ describe('Move cards', () => {
     }
 
     async function moveToMostRecentTarget(card) {
-        await openCardContextMenu(card);
-        clickFirstMoveTarget();
+        await selectCard(card);
+        const dropdown = document.querySelector(
+            'title-bar-menu[data-menu-id="edit"] sl-dropdown'
+        );
+        await dropdown.show();
+        await dropdown.hide();
+        await dropdown.show();
+
+        const moveTo = dropdown.querySelector('sl-menu-item[data-has-submenu]');
+        const [firstTarget] = moveTo.querySelectorAll('sl-menu-item');
+        firstTarget.click();
+        await eventually(() => !dropdown.open);
         await waitUntilMoved(card);
         await expectFilesExist([await targetPath(card, 'data', 'Shock')]);
     }
 
-    it('moves right-clicked cards into another project', async () => {
+    it('reuses a context-menu move destination in Edit', async () => {
         const bolt = await addNamedCard('Lightning Bolt', { artImage: art });
         const shock = await addNamedCard('Shock');
 
@@ -77,6 +88,11 @@ describe('Move cards', () => {
         await expectDeduplicatedBolt(bolt);
 
         await moveToMostRecentTarget(shock);
+        const bindings = [...hotkeyBindings.values()];
+        for (const shortcut of ['Ctrl+C', 'Ctrl+V', 'Ctrl+D', 'Delete']) {
+            expect(bindings.filter(binding => binding.shortcut === shortcut).length)
+                .withContext(shortcut).toBe(1);
+        }
         await undo();
         expect(activeProject.cards).toEqual([shock]);
         await expectFilesExist([shock.files.get('data')]);

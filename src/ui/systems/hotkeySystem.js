@@ -1,6 +1,14 @@
 import { getActiveModal } from '../modals/modalManager.js';
+import { findHotkey } from './hotkeyBindings.js';
 
-const modifiers = ['ctrl', 'shift', 'alt'];
+const modifiers = [
+    ['Ctrl', 'ctrlKey'], ['Shift', 'shiftKey'], ['Alt', 'altKey'], ['Meta', 'metaKey']
+];
+const ignoredKeys = [
+    'Control', 'Shift', 'Alt', 'Meta', 'AltGraph', 'Dead', 'Unidentified'
+];
+let recorder;
+let recordedKey;
 const navigationHotkeys = ['arrowup', 'arrowdown'];
 const editingHotkeys = [
     'ctrl+c', 'ctrl+v', 'ctrl+x', 'ctrl+a', 'delete', ...navigationHotkeys
@@ -13,42 +21,58 @@ const navigationControlSelector = [
     '[role="slider"]', '[role="menu"]', '[role="tree"]', '[role="tablist"]'
 ].join(', ');
 
-export class Hotkey {
-    constructor(keyStr, action) {
-        this.keyStr = keyStr;
-        this.action = action;
-        this.ignoreWhenEditing = editingHotkeys.includes(keyStr.toLowerCase());
-        this.parseKeys(keyStr);
-    }
-
-    parseKeys(str) {
-        this.key = '';
-        this.modifiers = modifiers.reduce((obj, key) => ({
-            [key]: false, ...obj
-        }), {});
-        str.toLowerCase().split('+').forEach(part => {
-            if (modifiers.includes(part)) {
-                this.modifiers[part] = true;
-                return;
-            }
-            this.key = part;
-        });
-    }
-
-    respondsTo(event) {
-        return this.key === event.key.toLowerCase()
-            && event.shiftKey === this.modifiers.shift
-            && event.ctrlKey === this.modifiers.ctrl
-            && event.altKey === this.modifiers.alt;
-    }
+function activeModifiers(event) {
+    return modifiers.filter(([, property]) => event[property]).map(([name]) => name);
 }
 
-export const hotkeys = [];
+function shortcutFromEvent(event, keys = activeModifiers(event)) {
+    const key = event.key;
+    const name = key === ' ' ? 'Space' : formatKey(key);
+    return [...keys, name].join('+');
+}
 
-export function registerHotkey(hotkeyStr, action) {
-    const hotkey = new Hotkey(hotkeyStr, action);
-    hotkeys.push(hotkey);
-    return hotkey;
+function formatKey(key) {
+    const upper = key.toUpperCase();
+    return key.length === 1 && upper.length === 1 ? upper : key;
+}
+
+export function recordHotkey(target, callback) {
+    const capture = { target, callback };
+    recorder = capture;
+    return () => {
+        if (recorder === capture) recorder = undefined;
+    };
+}
+
+function consume(event) {
+    event.stopImmediatePropagation();
+    event.preventDefault();
+}
+
+function isComposing(event) {
+    return event.isComposing || event.getModifierState('AltGraph');
+}
+
+function physicalKey(event) {
+    return event.code || event.key;
+}
+
+function recordKeyDown(event) {
+    const keys = activeModifiers(event);
+    if (event.key === 'Tab' && !keys.length) return;
+    consume(event);
+    if (event.repeat || isComposing(event) || ignoredKeys.includes(event.key)) return;
+    if (keys.length) {
+        recordedKey = physicalKey(event);
+        recorder.callback(shortcutFromEvent(event, keys));
+        return;
+    }
+    if (event.key === 'Escape') recorder.callback(null);
+}
+
+function isRecordedRepeat(event) {
+    if (!event.repeat) recordedKey = undefined;
+    return recordedKey === physicalKey(event);
 }
 
 function userHasTextSelected() {
@@ -69,26 +93,40 @@ function isUserEditing() {
         || userHasTextSelected();
 }
 
-function navigationBelongsToControl(event) {
-    if (!navigationHotkeys.includes(event.key.toLowerCase())) return false;
+function navigationBelongsToControl(event, shortcut) {
+    if (!navigationHotkeys.includes(shortcut)) return false;
     return event.composedPath().some(element =>
         element instanceof Element
         && (element.matches(navigationControlSelector) || element.isContentEditable));
 }
 
-function onKeyDown(event) {
-    if (dialog.isOpen || getActiveModal()?.capturesHotkeys) return;
-    const hotkey = hotkeys.find(hk => hk.respondsTo(event));
+function dispatchHotkey(event) {
+    if (isComposing(event) || dialog.isOpen || getActiveModal()?.capturesHotkeys) return;
+    const shortcut = shortcutFromEvent(event).toLowerCase();
+    const hotkey = findHotkey(shortcut);
     if (!hotkey) return;
-    if (navigationBelongsToControl(event)) return;
-    if (isUserEditing() && hotkey.ignoreWhenEditing) {
-        log('user').debug(`User editing, ignoring hotkey ${hotkey.keyStr}`);
+    if (navigationBelongsToControl(event, shortcut)) return;
+    if (isUserEditing() && editingHotkeys.includes(shortcut)) {
+        log('user').debug(`User editing, ignoring hotkey ${hotkey.shortcut}`);
         return;
     }
-    event.stopImmediatePropagation();
-    event.preventDefault();
-    log('user').info(`User pressed hotkey ${hotkey.keyStr}`);
+    consume(event);
+    log('user').info(`User pressed hotkey ${hotkey.shortcut}`);
     hotkey.action?.(event);
 }
 
-document.addEventListener('keydown', onKeyDown, { capture: true });
+function onKeyDown(event) {
+    if (recorder && event.composedPath().includes(recorder.target))
+        return recordKeyDown(event);
+    if (isRecordedRepeat(event)) return consume(event);
+    dispatchHotkey(event);
+}
+
+function onKeyUp(event) {
+    if (recordedKey === physicalKey(event)) recordedKey = undefined;
+}
+
+export function startHotkeyDispatch() {
+    document.addEventListener('keydown', onKeyDown, { capture: true });
+    document.addEventListener('keyup', onKeyUp, { capture: true });
+}

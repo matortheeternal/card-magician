@@ -16,7 +16,7 @@ import {
     flushPendingCardEdits,
     flushPendingCardSaves
 } from '../../systems/cardEditingSystem.js';
-import { registerHotkey } from '../../systems/hotkeySystem.js';
+import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import CardContextMenu from '../../menus/CardContextMenu.js';
 import { moveCardsToProject } from '../../../domain/projects/cardMover.js';
 
@@ -35,9 +35,22 @@ export default class CardList extends ReactiveComponent {
         this.bind();
     }
 
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this.hotkeys.forEach(binding => binding.remove());
+    }
+
     bind() {
-        registerHotkey('ArrowUp', () => this.listView.moveSelection(-1));
-        registerHotkey('ArrowDown', () => this.listView.moveSelection(1));
+        this.hotkeys = [
+            registerHotkey(
+                'select-previous-card', () => L`Select previous card`, 'ArrowUp',
+                () => this.listView.moveSelection(-1)
+            ),
+            registerHotkey(
+                'select-next-card', () => L`Select next card`, 'ArrowDown',
+                () => this.listView.moveSelection(1)
+            )
+        ];
         this.addEventListener('row-selected', event => this.onRowSelected(event));
         this.addEventListener('row-context-menu', event => this.onRowContextMenu(event));
         onActiveProjectChanged(project => {

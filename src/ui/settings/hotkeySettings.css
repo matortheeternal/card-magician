@@ -1,0 +1,24 @@
+cm-settings-workspace .content-container > cm-hotkey-settings {
+    width: min(100%, 44rem);
+}
+
+cm-hotkey-settings {
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    :is(th, td) {
+        padding-block: var(--sl-spacing-x-small);
+        border-bottom: 1px solid var(--sl-input-border-color);
+        text-align: start;
+    }
+
+    tbody th {
+        font-weight: var(--sl-font-weight-normal);
+    }
+
+    :is(th, td):last-child {
+        padding-inline-start: var(--sl-spacing-medium);
+    }
+}

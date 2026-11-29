@@ -1,3 +1,4 @@
+import focusOtherSection from './focusOtherSection.js';
 import presentInspections, {
     describeFindings
 } from './cardInspectionPresentation.js';
@@ -14,7 +15,7 @@ import {
 import { pushState, registerState } from '../../systems/navigationSystem.js';
 import { toggleDisplay } from '../../../shared/htmlUtils.js';
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
-import { registerHotkey } from '../../systems/hotkeySystem.js';
+import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import { flushPendingCardSaves } from '../../systems/cardEditingSystem.js';
 import * as historySystem from '../../systems/historySystem.js';
 import { isAutoTemplateField } from '../../../domain/template/autoTemplate.js';
@@ -95,32 +96,20 @@ class CardForm extends ReactiveComponent {
         super.disconnectedCallback();
         clearTimeout(this.#inspectionTimer);
         this.unregisterExitSave?.();
+        this.hotkeys.forEach(binding => binding.remove());
     }
 
     bind() {
-        registerHotkey('Ctrl+;', async () => {
-            const activeFaceElement = this.activeFaceElement;
-            const faceForm = activeFaceElement.querySelector('cm-face-form');
-            const optionsForm = activeFaceElement.querySelector('cm-options-form');
-            const formToFocus = optionsForm.contains(document.activeElement)
-                ? faceForm
-                : optionsForm;
-            if (formToFocus.parentElement.open) {
-                formToFocus.focusFirstField();
-                return;
-            }
-            this.addEventListener(
-                'sl-after-show',
-                () => formToFocus.focusFirstField(),
-                { once: true }
-            );
-            formToFocus.parentElement.show();
-        });
-        registerHotkey('F6', () => {
-            const activeFaceElement = this.activeFaceElement;
-            const faceForm = activeFaceElement.querySelector('cm-face-form');
-            faceForm.focusNameField();
-        });
+        this.hotkeys = [
+            registerHotkey(
+                'toggle-card-form-section', () => L`Switch card editor section`,
+                'Ctrl+;', () => focusOtherSection(this)
+            ),
+            registerHotkey(
+                'focus-card-name', () => L`Focus card name`, 'F6',
+                () => this.focusCardName()
+            )
+        ];
         bindInspectionInteractions(this);
         registerAction('cancel-card-save', () => this.save.cancel());
         this.handleEvents('click', {
@@ -133,6 +122,11 @@ class CardForm extends ReactiveComponent {
             onEnter: () => this.classList.add('open'),
             onExit: () => this.classList.remove('open'),
         });
+    }
+
+    focusCardName() {
+        const faceForm = this.activeFaceElement.querySelector('cm-face-form');
+        faceForm.focusNameField();
     }
 
     renderFaceToggleLabels() {

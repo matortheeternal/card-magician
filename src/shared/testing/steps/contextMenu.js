@@ -29,11 +29,6 @@ export function clickContextMenuItem(label) {
     item.click();
 }
 
-export function clickFirstMoveTarget() {
-    const moveTo = contextMenuItems().find(item => itemLabel(item) === 'Move to');
-    moveTo.querySelector('sl-menu-item').click();
-}
-
 export async function submitProjectChooser(filePath) {
     const modal = await eventually(() => {
         return document.querySelector('cm-choose-project-modal');

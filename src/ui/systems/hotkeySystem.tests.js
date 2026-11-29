@@ -1,18 +1,21 @@
 import './dialogSystem.js';
-import { hotkeys, registerHotkey } from './hotkeySystem.js';
+import { registerHotkey } from './hotkeyBindings.js';
+import { startHotkeyDispatch } from './hotkeySystem.js';
 
 describe('Hotkeys', () => {
     let container, pressed, hotkey;
+
+    beforeAll(startHotkeyDispatch);
 
     beforeEach(() => {
         container = document.createElement('div');
         document.body.append(container);
         pressed = jasmine.createSpy('ArrowDown');
-        hotkey = registerHotkey('ArrowDown', pressed);
+        hotkey = registerHotkey('test-arrow-down', () => 'Test', 'ArrowDown', pressed);
     });
 
     afterEach(() => {
-        hotkeys.remove(hotkey);
+        hotkey.remove();
         container.remove();
     });
 

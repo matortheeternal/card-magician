@@ -52,7 +52,6 @@ export default class ContextMenu extends ReactiveComponent {
         if (!this.popup?.active) return;
         this.popup.active = false;
         this.popup.replaceChildren();
-        this.#renderer.dispose();
     }
 
     onSelect(event) {

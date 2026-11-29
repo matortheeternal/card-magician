@@ -1,3 +1,4 @@
+import { registerHotkey } from '../systems/hotkeyBindings.js';
 import ReactiveMenu from './ReactiveMenu.js';
 import { onActiveProjectChanged } from '../../domain/projects/projectManager.js';
 import { getExporter, hasExporter } from '../../domain/export/exporterManager.js';
@@ -5,6 +6,15 @@ import { watch } from '../../shared/reactivity.js';
 import { executeAction } from '../systems/actionSystem.js';
 
 const L = localize('title-bar');
+
+const exportAll = registerHotkey(
+    'export-all', () => L`Export All`, 'Ctrl+Shift+A',
+    () => executeAction('run-exporter', 'all')
+);
+const configure = registerHotkey(
+    'configure-exporters', () => L`Configure Exporters`, 'Ctrl+Shift+E',
+    () => executeAction('open-settings', 'cm-configure-exporters')
+);
 
 export default class ExportMenu extends ReactiveMenu {
     id = 'export';
@@ -28,7 +38,7 @@ export default class ExportMenu extends ReactiveMenu {
             .filter(hasExporter)
             .map(exporterId => {
                 const exporter = getExporter(exporterId);
-                return this.menuItem(L`Export ${exporter.label}`, ``, () => {
+                return this.menuItem(L`Export ${exporter.label}`, () => {
                     executeAction('run-exporter', exporterId);
                 });
             });
@@ -36,20 +46,10 @@ export default class ExportMenu extends ReactiveMenu {
 
     get items() {
         return [
-            this.menuItem(
-                L`Export All`,
-                L`Ctrl+Shift+A`,
-                () => executeAction('run-exporter', 'all')
-            ),
+            this.hotkeyItem(exportAll),
             ...this.exporterMenuItems,
             this.DIVIDER,
-            this.menuItem(
-                L`Configure Exporters`,
-                L`Ctrl+Shift+E`,
-                () => {
-                    executeAction('open-settings', 'cm-configure-exporters');
-                }
-            ),
+            this.hotkeyItem(configure),
         ];
     }
 }

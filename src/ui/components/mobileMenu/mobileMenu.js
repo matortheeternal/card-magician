@@ -1,13 +1,5 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import FileMenu from '../../menus/FileMenu.js';
-import EditMenu from '../../menus/EditMenu.js';
-import ExportMenu from '../../menus/ExportMenu.js';
-
-const menus = [
-    new FileMenu(),
-    new EditMenu(),
-    new ExportMenu(),
-];
+import { workspaceMenus } from '../../menus/workspaceMenus.js';
 
 export default class MobileMenu extends ReactiveComponent {
     connectedCallback() {
@@ -16,7 +8,7 @@ export default class MobileMenu extends ReactiveComponent {
 
     get items() {
         const items = [];
-        menus.forEach((menu, index) => {
+        workspaceMenus.forEach((menu, index) => {
             if (index > 0) items.push(menu.DIVIDER);
             menu.items.forEach(item => {
                 if (item.desktopOnly || item.isDivider) return;

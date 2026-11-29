@@ -1,16 +1,8 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import FileMenu from '../../menus/FileMenu.js';
-import EditMenu from '../../menus/EditMenu.js';
-import ExportMenu from '../../menus/ExportMenu.js';
+import { workspaceMenus } from '../../menus/workspaceMenus.js';
 import platform from '../../../shared/platformAdapter.js';
 
 const L = localize('titleBar');
-
-const titleBarMenus = [
-    new FileMenu(),
-    new EditMenu(),
-    new ExportMenu(),
-];
 
 export default class TitleBar extends ReactiveComponent {
     openMenu = null;
@@ -36,7 +28,7 @@ export default class TitleBar extends ReactiveComponent {
     }
 
     renderMenus() {
-        titleBarMenus.forEach(menu => {
+        workspaceMenus.forEach(menu => {
             const menuElement = document.createElement('title-bar-menu');
             menuElement.menu = menu;
             this.menusContainer.appendChild(menuElement);

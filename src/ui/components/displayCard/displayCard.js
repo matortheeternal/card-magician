@@ -5,7 +5,9 @@ import { registerAction } from '../../systems/actionSystem.js';
 import { exportCardImages } from '../../../domain/export/cardImageExporter.js';
 import { toggleDisplay } from '../../../shared/htmlUtils.js';
 import { registerState } from '../../systems/navigationSystem.js';
-import { registerHotkey } from '../../systems/hotkeySystem.js';
+import { registerHotkey } from '../../systems/hotkeyBindings.js';
+
+const L = localize('display-card');
 
 export default class DisplayCard extends ReactiveComponent {
     useFlip = false;
@@ -17,7 +19,9 @@ export default class DisplayCard extends ReactiveComponent {
     }
 
     disconnectedCallback() {
+        super.disconnectedCallback();
         this.resizeObserver.disconnect();
+        this.flipHotkey.remove();
     }
 
     get viewport() {
@@ -65,7 +69,10 @@ export default class DisplayCard extends ReactiveComponent {
             this.querySelector('cm-card').card = card;
             return this.querySelector('cm-card-properties').setCard(card);
         });
-        registerHotkey('Ctrl+\\', () => this.flipCard());
+        this.flipHotkey = registerHotkey(
+            'flip-card-preview', () => L`Flip card preview`, 'Ctrl+\\',
+            () => this.flipCard()
+        );
         registerState('preview-card', {
             onEnter: () => this.classList.add('open'),
             onExit: () => this.classList.remove('open'),

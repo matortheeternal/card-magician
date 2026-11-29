@@ -1,27 +1,24 @@
-import { registerHotkey } from '../systems/hotkeySystem.js';
-
 export default class ReactiveMenu {
     id;
     title;
     DIVIDER = { isDivider: true };
 
-    menuItem(label, hotkey, action) {
-        if (hotkey !== '') registerHotkey(hotkey, action);
-        return this.hintedMenuItem(label, hotkey, action);
+    menuItem(label, action) {
+        return { label, value: label.toCamelCase(), action };
     }
 
-    hintedMenuItem(label, hotkey, action) {
-        return { label, value: label.toCamelCase(), hotkey, action };
+    hotkeyItem(binding, options = {}) {
+        return { ...this.menuItem(binding.label(), binding.action), binding, ...options };
     }
 
     menuItemGroup(label, items) {
         return { label, value: label.toCamelCase(), items };
     }
 
-    desktopMenuItem(label, hotkey, action) {
+    desktopMenuItem(label, action) {
         return {
             desktopOnly: true,
-            ...this.menuItem(label, hotkey, action)
+            ...this.menuItem(label, action)
         };
     }
 

@@ -1,12 +1,11 @@
-import { watch } from '../../shared/reactivity.js';
+import './MenuHotkey.js';
 
 function resolveItems(menu) {
-    return menu.items.constructor === Function ? menu.items() : menu.items;
+    const { items } = menu;
+    return typeof items === 'function' ? items() : items;
 }
 
 export default class MenuRenderer {
-    #unwatchers = [];
-
     createDivider() {
         const divider = document.createElement('sl-divider');
         divider.style.setProperty('--spacing', '0.5rem');
@@ -27,9 +26,13 @@ export default class MenuRenderer {
         menuItem.innerHTML = (
             `<div class="menu-item">
                 <div>${item.label}</div>
-                ${item.hotkey ? `<kbd>${item.hotkey}</kbd>` : ''}
             </div>`
         );
+        if (item.binding) {
+            const hotkey = document.createElement('cm-menu-hotkey');
+            hotkey.binding = item.binding;
+            menuItem.firstElementChild.append(hotkey);
+        }
         if (item.items) this.createNestedMenu(menuItem, item);
         return menuItem;
     }
@@ -45,17 +48,7 @@ export default class MenuRenderer {
 
     render(menu) {
         const menuElement = document.createElement('sl-menu');
-        const items = resolveItems(menu);
-        this.#unwatchers.push(watch(items, '', () => {
-            menuElement.replaceChildren();
-            this.appendChildren(menuElement, items);
-        }));
-        this.appendChildren(menuElement, items);
+        this.appendChildren(menuElement, resolveItems(menu));
         return menuElement;
-    }
-
-    dispose() {
-        for (const unwatch of this.#unwatchers) unwatch();
-        this.#unwatchers = [];
     }
 }
