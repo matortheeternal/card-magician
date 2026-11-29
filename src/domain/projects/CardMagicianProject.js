@@ -171,8 +171,10 @@ export default class CardMagicianProject {
 
     async loadCardFiles(entries) {
         const filesByName = await this.getFilesByName(entries);
-        for (const card of this.cards)
-            await card.loadFiles(filesByName);
+        for (let start = 0; start < this.cards.length; start += CARD_LOAD_BATCH_SIZE) {
+            const batch = this.cards.slice(start, start + CARD_LOAD_BATCH_SIZE);
+            await Promise.all(batch.map(card => card.loadFiles(filesByName)));
+        }
     }
 
     async loadExportInfo() {
