@@ -95,6 +95,16 @@ describe('Card inspections', () => {
         expect(CARD_INSPECTIONS.every(inspection => inspection.category)).toBeTrue();
     });
 
+    it('attributes findings to the subcard and respects shared artwork', () => {
+        const top = { name: 'Ice', superType: 'Instant', rulesText: '' };
+        const bottom = { name: 'Fire', superType: 'Instant', rulesText: 'Draw a card.' };
+        const target = card({ top, bottom, artImage: { imageUrl: 'shared.jpg' } });
+
+        expect(findings('missing-rules-text', [target]).map(finding => finding.face))
+            .toEqual([top]);
+        expect(findings('missing-art', [target])).toEqual([]);
+    });
+
     it('require an artist credit only on cards with art', () => {
         const art = creature({ artImage: { imageUrl: 'art.png' } });
         expect(flagged('missing-artist-credit', art)).toBeTrue();

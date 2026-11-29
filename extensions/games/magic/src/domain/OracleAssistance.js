@@ -1,9 +1,8 @@
 import Oracle from 'oracle-of-pie';
 import { getPrintedColors } from './ColorIdentity.js';
 import { mechanicFields, projectDefinitions } from './projectMechanics.js';
-import {
-    eligibilityFields, getCardFaces, getFaceModels, isOracleCard
-} from './oracleCardEligibility.js';
+import { getCardFaces, getCardModels } from './cardModels.js';
+import { eligibilityFields, isOracleCard } from './oracleCardEligibility.js';
 import { markUnrecognizedText } from './hljsMtg.js';
 import { defaultOracleTagStyle, oracleTagStyles } from './oracleTagStyles.js';
 import { projectKeywordTagStyles } from './projectKeywordTagStyles.js';
@@ -83,7 +82,7 @@ export default class OracleAssistance {
     }
 
     getSuggestionModels(card) {
-        return getCardFaces(card).flatMap(getFaceModels);
+        return getCardModels(card);
     }
 
     cardKeywords(card, project) {

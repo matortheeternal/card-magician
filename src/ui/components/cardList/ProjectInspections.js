@@ -16,10 +16,12 @@ const yieldToUI = () => new Promise(resolve => {
 
 function listedFinding(finding) {
     const {
-        inspectionId, title, message, side, location, key, resolution, ignored
+        inspectionId, title, message, side, subcard, location, key, resolution, ignored
     } = finding;
     const field = location?.field;
-    return { inspectionId, title, message, side, key, field, resolution, ignored };
+    return {
+        inspectionId, title, message, side, subcard, key, field, resolution, ignored
+    };
 }
 
 function branch(label) {

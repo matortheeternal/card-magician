@@ -1,6 +1,7 @@
 import Oracle, { inferMechanics } from 'oracle-of-pie';
 import { inferMechanicAffinities } from './mechanicAffinities.js';
-import { getCardFaces, getFaceModels, isOracleCard } from './oracleCardEligibility.js';
+import { getCardModels } from './cardModels.js';
+import { isOracleCard } from './oracleCardEligibility.js';
 
 let stockOracle;
 
@@ -21,7 +22,7 @@ function scanCards(project, editorCard) {
     return project.cards.flatMap(card => {
         const source = editorCard?.baseCard === card ? editorCard : card;
         if (!isOracleCard(source)) return [];
-        return [{ name: card.name, faces: getCardFaces(source).flatMap(getFaceModels) }];
+        return [{ name: card.name, faces: getCardModels(source) }];
     });
 }
 

@@ -1,4 +1,5 @@
 import { hasInspectionRange } from '../fieldComponents/inspectionRanges.js';
+import { inspectionFace } from './inspectionFace.js';
 
 function textAnchor(text, { start, end }) {
     const lineStart = text.slice(0, start).lastIndexOf('\n') + 1;
@@ -16,13 +17,14 @@ function textAnchor(text, { start, end }) {
 }
 
 export function inspectionKey({ inspectionId, card, face, location, evidence, message }) {
-    const side = face === card.back ? 'back' : 'front';
+    const { side, subcard } = inspectionFace(card, face);
+    const faceKey = subcard ? `${side}.${subcard}` : side;
     const field = location?.field;
     const value = field ? String(face[field] ?? '') : '';
     const anchor = hasInspectionRange({ location })
         ? textAnchor(value, location)
         : [value, evidence ?? (field ? '' : message)];
-    return JSON.stringify([inspectionId, side, field, anchor]);
+    return JSON.stringify([inspectionId, faceKey, field, anchor]);
 }
 
 function matchingIgnoredKey(finding, key) {

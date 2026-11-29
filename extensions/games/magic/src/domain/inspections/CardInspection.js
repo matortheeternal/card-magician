@@ -1,13 +1,14 @@
 import Inspection from './Inspection.js';
 import InspectionFinding from './InspectionFinding.js';
-import { getCardFaces, isOracleCard } from '../oracleCardEligibility.js';
+import { getCardModels } from '../cardModels.js';
+import { isOracleCard } from '../oracleCardEligibility.js';
 
 export default class CardInspection extends Inspection {
     inspect(cards, project) {
         const findings = [];
         for (const card of cards) {
             if (!isOracleCard(card)) continue;
-            for (const face of getCardFaces(card))
+            for (const face of getCardModels(card))
                 this.collect(findings, card, face, project);
         }
         return findings;

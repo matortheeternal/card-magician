@@ -3,7 +3,8 @@ import InspectionFinding from '../InspectionFinding.js';
 import { COMPLETENESS } from '../categories.js';
 import rulesRange from '../rulesRange.js';
 import createdTokens from './createdTokens.js';
-import { getCardFaces, isOracleCard } from '../../oracleCardEligibility.js';
+import { getCardModels } from '../../cardModels.js';
+import { isOracleCard } from '../../oracleCardEligibility.js';
 import { isToken } from '../../cardTraits/cardTypes.js';
 
 const L = localize('game-magic');
@@ -22,7 +23,7 @@ function tokenKey(name) {
 
 function tokenKeys(cards) {
     const keys = new Set();
-    for (const face of cards.flatMap(getCardFaces).filter(isTokenCardFace)) {
+    for (const face of cards.flatMap(getCardModels).filter(isTokenCardFace)) {
         keys.add(tokenKey(face.name));
         keys.add(tokenKey(face.subType));
     }
@@ -43,7 +44,7 @@ export default class MissingTokenCards extends Inspection {
         const known = tokenKeys(cards);
         const findings = [];
         for (const card of cards.filter(isOracleCard)) {
-            for (const face of getCardFaces(card).filter(item => !isTokenCardFace(item)))
+            for (const face of getCardModels(card).filter(item => !isTokenCardFace(item)))
                 this.collect(findings, card, face, known);
         }
         return findings;
@@ -54,7 +55,7 @@ export default class MissingTokenCards extends Inspection {
     }
 
     inspectCard(card, project, tokenIndex) {
-        const faces = getCardFaces(card);
+        const faces = getCardModels(card);
         const created = faces.filter(face => !isTokenCardFace(face))
             .map(face => ({ face, names: createdTokens(face, card) }));
         if (!created.some(({ names }) => names.length)) return [];

@@ -1,6 +1,7 @@
 import { CardColors, PieInspector } from 'oracle-of-pie';
 import { getPrintedColors } from '../ColorIdentity.js';
-import { getCardFaces, isOracleCard } from '../oracleCardEligibility.js';
+import { getCardModels } from '../cardModels.js';
+import { isOracleCard } from '../oracleCardEligibility.js';
 import { CARD_INSPECTIONS } from './cardInspections.js';
 import InspectionOverrides from './InspectionOverrides.js';
 import InspectionFinding from './InspectionFinding.js';
@@ -32,7 +33,7 @@ export default class CardInspector {
     }
 
     pieFindings(card, project) {
-        const faces = getCardFaces(card).filter(hasRulesText);
+        const faces = getCardModels(card).filter(hasRulesText);
         if (!faces.length) return [];
         const inputs = faces.map(face => pieFace(face, card));
         const findings = [];

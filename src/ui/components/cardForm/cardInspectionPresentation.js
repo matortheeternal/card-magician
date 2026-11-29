@@ -1,5 +1,6 @@
 import { markInspectionTarget } from '../fieldComponents/inspectionTargets.js';
 import { keyFindings } from './inspectionSuppressions.js';
+import { inspectionFace } from './inspectionFace.js';
 
 const L = localize('card-form');
 
@@ -23,8 +24,8 @@ export function describeFindings(findings, inspections) {
     return keyFindings(findings).map(finding => {
         const title = titles.get(finding.inspectionId);
         const label = L`${title}: ${finding.message}`;
-        const side = finding.face === finding.card.back ? 'back' : 'front';
-        return { ...finding, side, title, label };
+        const face = inspectionFace(finding.card, finding.face);
+        return { ...finding, ...face, title, label };
     });
 }
 

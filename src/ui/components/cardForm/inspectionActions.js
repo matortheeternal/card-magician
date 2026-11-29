@@ -10,15 +10,18 @@ function isCurrent(form, finding) {
         && inspectionKey(finding) === finding.anchorKey;
 }
 
-export function applyProjectInspection(form, { side, card, field, key, ignored }, apply) {
+export function applyProjectInspection(form, finding, apply) {
+    const { side, subcard, card, field, key, ignored } = finding;
     if (!form.isEditing(card) || !form.editorCard[side]) return;
     form.showFace(side);
-    const element = inspectionField(form, form.editorCard[side], field);
+    const face = form.editorCard[side];
+    const model = subcard ? face[subcard] : face;
+    const element = inspectionField(form, model, field);
     element?.scrollIntoView({ block: 'nearest' });
     const current = form.refreshInspections();
-    const finding = current?.find(item => item.key === key && item.ignored === ignored);
-    if (!finding) return;
-    apply(form, finding);
+    const match = current?.find(item => item.key === key && item.ignored === ignored);
+    if (!match) return;
+    apply(form, match);
 }
 
 export function toggleIgnoredInspection(form, finding) {

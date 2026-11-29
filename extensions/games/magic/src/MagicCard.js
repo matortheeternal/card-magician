@@ -1,5 +1,6 @@
 import { reconcileCardTags } from './domain/cardTagInheritance.js';
 import { collectMap } from './ui/listView/columns.js';
+import { getCardFaces } from './domain/cardModels.js';
 
 // we extend window.CardMagicianCard so the IDE does not get confused
 // with the class of the same name from sigil-sifter
@@ -47,9 +48,6 @@ export default class MagicCard extends window.CardMagicianCard {
     }
 
     get faces() {
-        const a = [];
-        if (this.front) a.push(this.front);
-        if (this.back) a.push(this.back);
-        return a;
+        return getCardFaces(this);
     }
 }

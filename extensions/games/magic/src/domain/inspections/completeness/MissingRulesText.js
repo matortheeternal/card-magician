@@ -2,6 +2,7 @@ import CardInspection from '../CardInspection.js';
 import { COMPLETENESS } from '../categories.js';
 import { hasRulesText } from '../faceTraits.js';
 import { isCreature, isLand } from '../../cardTraits/cardTypes.js';
+import { getSubcardModels } from '../../cardModels.js';
 
 const L = localize('game-magic');
 
@@ -17,6 +18,7 @@ export default class MissingRulesText extends CardInspection {
     }
 
     findingFor(face) {
+        if (face.rulesText === undefined && getSubcardModels(face).length) return null;
         if (isCreature(face) || isLand(face) || hasRulesText(face)) return null;
         return L`Card has no rules text.`;
     }

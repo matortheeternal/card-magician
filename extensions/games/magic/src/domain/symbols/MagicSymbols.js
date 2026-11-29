@@ -1,6 +1,6 @@
 import { ActivationCost, ManaCost } from 'mana-scribe';
 import ColorIdentity from '../ColorIdentity.js';
-import { getCardFaces } from '../oracleCardEligibility.js';
+import { getCardFaces } from '../cardModels.js';
 import { getKey, symbolToHTML } from './symbolToHTML.js';
 
 function colorProfile(face) {
