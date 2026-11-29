@@ -24,6 +24,12 @@ export default class MagicCard extends window.CardMagicianCard {
             new CardImageFileDefinition('back.artImage', {
                 suffix: ' - Back'
             }),
+            new CardImageFileDefinition('front.top.artImage', {
+                suffix: ' - Top'
+            }),
+            new CardImageFileDefinition('front.bottom.artImage', {
+                suffix: ' - Bottom'
+            }),
         ];
     }
 
