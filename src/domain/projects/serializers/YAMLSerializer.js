@@ -1,5 +1,5 @@
 import Serializer from './Serializer.js';
-import YAML from 'yaml';
+import { CORE_SCHEMA, dump, load } from 'js-yaml';
 
 const YAML_EXTENSION_PATTERN = /\.yml$/i;
 
@@ -15,7 +15,7 @@ export default class YAMLSerializer extends Serializer {
      * @returns {Promise<string>}
      */
     async encode(value) {
-        return YAML.stringify(value);
+        return dump(value, { schema: CORE_SCHEMA, lineWidth: -1 });
     }
 
     /**
@@ -25,6 +25,6 @@ export default class YAMLSerializer extends Serializer {
      * @returns {Promise<any>}
      */
     async decode(yaml) {
-        return YAML.parse(yaml);
+        return load(yaml, { schema: CORE_SCHEMA }) ?? null;
     }
 }

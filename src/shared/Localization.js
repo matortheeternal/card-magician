@@ -1,4 +1,4 @@
-import yaml from 'yaml';
+import { CORE_SCHEMA, dump, load } from 'js-yaml';
 import { escapeHTML } from './htmlUtils.js';
 import { getExtensionDirectory } from './extensionManager.js';
 
@@ -24,7 +24,7 @@ export default class Localization {
 
     constructor(localeId, text = '', metadata = {}) {
         this.id = localeId;
-        this.data = yaml.parse(text) || {};
+        this.data = load(text, { schema: CORE_SCHEMA }) || {};
         this.addMissingKeys();
         this.text = this.stringify();
         this.applyMetadata(metadata);
@@ -48,7 +48,7 @@ export default class Localization {
     }
 
     stringify() {
-        return yaml.stringify(this.data, null, { nullStr: '' });
+        return dump(this.data, { schema: CORE_SCHEMA, styles: { '!!null': 'empty' } });
     }
 
     resolve(namespaceKey, key, values) {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import YAML from 'yaml';
+import { CORE_SCHEMA, load } from 'js-yaml';
 import { launch, waitFor } from './TestApplication.js';
 
 async function removeImage(driver) {
@@ -28,7 +28,8 @@ function modalVisible(driver) {
 }
 
 async function readSymbols(folder) {
-    return YAML.parse(await fs.readFile(path.join(folder, 'symbols.yml'), 'utf8'));
+    const text = await fs.readFile(path.join(folder, 'symbols.yml'), 'utf8');
+    return load(text, { schema: CORE_SCHEMA });
 }
 
 async function verifyFile(folder, embedded) {
