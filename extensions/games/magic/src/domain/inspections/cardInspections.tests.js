@@ -115,6 +115,16 @@ describe('Card inspections', () => {
         expect(findings('missing-artist-credit', [card(art)], project)).toEqual([]);
     });
 
+    it('uses the enclosing face illustrator for subcard art', () => {
+        const artImage = { imageUrl: 'art.jpg' };
+        const front = { illustrator: 'Rebecca', top: { artImage }, bottom: { artImage } };
+        const back = { top: { artImage }, bottom: { artImage, illustrator: 'Studio' } };
+        const target = card(front, back);
+
+        expect(findings('missing-artist-credit', [target]).map(finding => finding.face))
+            .toEqual([back.top]);
+    });
+
     it('flag noncreature, nonland cards without rules text', () => {
         expect(flagged('missing-rules-text', { superType: 'Artifact' })).toBeTrue();
         expect(flagged('missing-rules-text', { superType: 'Enchantment' })).toBeTrue();
