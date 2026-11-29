@@ -2,16 +2,22 @@ function getManaCost(card, face) {
     return card.original[face]?.manaCost;
 }
 
-// eslint-disable-next-line agent/complexity -- Keep ordered comparator guards explicit.
+function symbolStrCompare(aCost, bCost) {
+    const min = Math.min(aCost.symbols.length, bCost.symbols.length);
+    for (let i = 0; i < min; i++) {
+        if (aCost.symbols[i] > bCost.symbols[i]) return 1;
+        if (aCost.symbols[i] < bCost.symbols[i]) return -1;
+    }
+    return aCost.symbols.length > bCost.symbols.length ? 1 : -1;
+}
+
 function compareManaCostValues(aCost, bCost) {
     if (!aCost && !bCost) return 0;
     if (!aCost) return -1;
     if (!bCost) return 1;
     if (aCost.cmc > bCost.cmc) return 1;
     if (aCost.cmc < bCost.cmc) return -1;
-    if (aCost.toString() > bCost.toString()) return 1;
-    if (aCost.toString() < bCost.toString()) return -1;
-    return 0;
+    return symbolStrCompare(aCost, bCost);
 }
 
 export default function compareRowManaCosts(a, b) {
