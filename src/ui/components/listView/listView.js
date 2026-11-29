@@ -20,6 +20,7 @@ export default class ListView extends ReactiveComponent {
     connectedCallback() {
         this.handleEvents('click', { addRowClick: this.addRowClick });
         this.on('scroll', () => this.#viewport.render());
+        this.on('contextmenu', event => this.onContextMenu(event));
         if (this.#rows && this.#columns) this.render();
     }
 
@@ -296,11 +297,26 @@ export default class ListView extends ReactiveComponent {
     }
 
     onRowClick(event, row) {
-        const multiSelect = event.ctrlKey;
-        const rangeSelect = event.shiftKey;
+        this.applyRowSelection(row, event.ctrlKey, event.shiftKey);
+    }
+
+    applyRowSelection(row, multiSelect, rangeSelect) {
         selectRow(this.activeRows, row, multiSelect, rangeSelect);
         this.#viewport.updateSelection();
         emit(this, 'row-selected', { row });
+    }
+
+    findEventRow(event) {
+        const element = event.target.closest('tbody tr[data-row-index]');
+        return element ? this.activeRows[Number(element.dataset.rowIndex)] : null;
+    }
+
+    onContextMenu(event) {
+        const row = this.findEventRow(event);
+        if (!row) return;
+        event.preventDefault();
+        if (!row.selected) this.applyRowSelection(row, false, false);
+        emit(this, 'row-context-menu', { row, x: event.clientX, y: event.clientY });
     }
 
     addRowClick() {

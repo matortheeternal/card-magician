@@ -1,0 +1,18 @@
+cm-context-menu {
+    display: contents;
+
+    sl-popup::part(popup) {
+        z-index: var(--sl-z-index-dropdown);
+    }
+
+    sl-menu {
+        box-shadow: var(--sl-shadow-large);
+    }
+
+    .menu-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 3em;
+        padding-right: 0.5em;
+    }
+}

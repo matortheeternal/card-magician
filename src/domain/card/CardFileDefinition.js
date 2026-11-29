@@ -47,7 +47,11 @@ export default class CardFileDefinition {
     }
 
     getFilename(card) {
-        return card.baseName + this.suffix + this.extension;
+        return this.formatFilename(card.baseName);
+    }
+
+    formatFilename(baseName) {
+        return baseName + this.suffix + this.extension;
     }
 }
 

@@ -12,11 +12,17 @@ import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import { AUTO_TEMPLATE } from '../../../domain/template/autoTemplate.js';
 import { openModal } from '../../modals/modalManager.js';
 import * as history from '../../systems/historySystem.js';
-import { flushPendingCardSaves } from '../../systems/cardEditingSystem.js';
+import {
+    flushPendingCardEdits,
+    flushPendingCardSaves
+} from '../../systems/cardEditingSystem.js';
 import { registerHotkey } from '../../systems/hotkeySystem.js';
+import CardContextMenu from '../../menus/CardContextMenu.js';
+import { moveCardsToProject } from '../../../domain/projects/cardMover.js';
 
 const L = localize('card-list');
 const report = createReporter({ unit: 'CardList' });
+const cardContextMenu = new CardContextMenu();
 
 export default class CardList extends ReactiveComponent {
     selectionUpdate = Promise.resolve();
@@ -33,6 +39,7 @@ export default class CardList extends ReactiveComponent {
         registerHotkey('ArrowUp', () => this.listView.moveSelection(-1));
         registerHotkey('ArrowDown', () => this.listView.moveSelection(1));
         this.addEventListener('row-selected', event => this.onRowSelected(event));
+        this.addEventListener('row-context-menu', event => this.onRowContextMenu(event));
         onActiveProjectChanged(project => {
             this.updateCards(project);
             this.watch('cards', project, 'cards', () => {
@@ -71,6 +78,7 @@ export default class CardList extends ReactiveComponent {
         registerAction('reveal-card', card => this.revealCard(card));
         registerAction('create-cards', cards => this.createCards(cards));
         registerAction('delete-selected-cards', () => this.deleteSelectedCards());
+        registerAction('move-selected-cards', path => this.moveSelectedCards(path));
         registerAction('get-shown-cards', () => this.listView.rows);
     }
 
@@ -82,6 +90,10 @@ export default class CardList extends ReactiveComponent {
 
     get listView() {
         return this.querySelector('cm-list-view');
+    }
+
+    get contextMenu() {
+        return this.querySelector('cm-context-menu');
     }
 
     get statusBar() {
@@ -172,6 +184,18 @@ export default class CardList extends ReactiveComponent {
         return history.execute(activeProject, event);
     }
 
+    async moveSelectedCards(filePath) {
+        log('user').info('move selected cards to', filePath);
+        const cards = this.listView.selection.map(row => row.original);
+        if (!cards.length) return;
+        await flushPendingCardEdits();
+        const movedCards = await moveCardsToProject(cards, filePath);
+        if (!movedCards.length) return;
+        const detail = { cards: movedCards };
+        const event = new CustomEvent('cm-cards-deleted', { detail });
+        return history.execute(activeProject, event);
+    }
+
     createCards(cards) {
         if (!cards.length) return;
         const event = new CustomEvent('cm-cards-created', { detail: { cards } });
@@ -242,6 +266,12 @@ export default class CardList extends ReactiveComponent {
             update = this.selectionUpdate;
             await update;
         } while (update !== this.selectionUpdate);
+    }
+
+    onRowContextMenu(event) {
+        event.stopPropagation();
+        const { x, y } = event.detail;
+        void this.contextMenu.open(cardContextMenu, x, y);
     }
 
     onRowSelected(event) {

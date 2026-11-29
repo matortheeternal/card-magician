@@ -5,6 +5,7 @@
     "Inspections": ["Inspections"],
     "Workspace": [
         "Card editing", "Card files", "Clipboard", "Undo and redo", "Projects",
-        "Card display", "Set symbol", "Statistics", "MSE import", "Tag suggestions"
+        "Card display", "Set symbol", "Statistics", "MSE import", "Tag suggestions",
+        "Move cards"
     ]
 }

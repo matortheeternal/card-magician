@@ -38,4 +38,5 @@ export default
 </div>
 </div>
 <cm-project-inspections id="project-problems" slot="end" hidden></cm-project-inspections>
-</sl-split-panel>`;
+</sl-split-panel>
+<cm-context-menu></cm-context-menu>`;

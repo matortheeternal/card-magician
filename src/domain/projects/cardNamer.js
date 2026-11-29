@@ -1,7 +1,7 @@
 import sanitize from 'sanitize-filename';
 
-function addCardBaseName(card, usedBaseNames) {
-    const base = sanitize(card.name.normalize('NFC'), {
+export function claimBaseName(cardName, usedBaseNames) {
+    const base = sanitize(cardName.normalize('NFC'), {
         replacement: '-'
     }).replaceAll(' - ', '--'); // this protects us against image suffix collisions
     let name = base;
@@ -9,7 +9,11 @@ function addCardBaseName(card, usedBaseNames) {
     while (usedBaseNames.includes(name.toLowerCase()))
         name = `${base}-${i++}`;
     usedBaseNames.push(name.toLowerCase());
-    card.baseName = name;
+    return name;
+}
+
+function addCardBaseName(card, usedBaseNames) {
+    card.baseName = claimBaseName(card.name, usedBaseNames);
 }
 
 export function updateBaseName(card) {

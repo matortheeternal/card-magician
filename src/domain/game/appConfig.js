@@ -27,6 +27,13 @@ async function findExistingProjects(projects) {
     return existing;
 }
 
+function prependRecent(entries, entry) {
+    return [
+        entry,
+        ...entries.filter(existing => existing.filePath !== entry.filePath),
+    ].slice(0, RECENT_PROJECT_MAX_COUNT);
+}
+
 export async function readRecentProjects(gameId) {
     const { recentProjects } = await readStoredConfig(gameId);
     return findExistingProjects(recentProjects);
@@ -57,6 +64,9 @@ export default class AppConfig {
     async load() {
         this.#data = await readStoredConfig(this.gameId);
         this.#data.recentProjects = await findExistingProjects(this.#data.recentProjects);
+        this.#data.recentMoveTargets = await findExistingProjects(
+            this.#data.recentMoveTargets
+        );
         this.queueSave();
     }
 
@@ -81,16 +91,27 @@ export default class AppConfig {
 
         const filePath = activeProject.filePath;
         const title = activeProject.title;
-        this.#data.recentProjects = [
-            { filePath, title, openedAt: Date.now() },
-            ...this.#data.recentProjects.filter(
-                proj => proj.filePath !== filePath
-            ),
-        ].slice(0, RECENT_PROJECT_MAX_COUNT);
+        this.#data.recentProjects = prependRecent(
+            this.#data.recentProjects,
+            { filePath, title, openedAt: Date.now() }
+        );
 
         for (const callback of this.#recentProjectsChangedCallbacks)
             callback(this.#data.recentProjects);
 
+        this.queueSave();
+    }
+
+    get recentMoveTargets() {
+        return this.#data?.recentMoveTargets?.slice() || [];
+    }
+
+    async addRecentMoveTarget({ filePath, title }) {
+        await this.#loadPromise;
+        this.#data.recentMoveTargets = prependRecent(
+            this.#data.recentMoveTargets,
+            { filePath, title, movedAt: Date.now() }
+        );
         this.queueSave();
     }
 

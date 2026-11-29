@@ -7,6 +7,10 @@ export default class ReactiveMenu {
 
     menuItem(label, hotkey, action) {
         if (hotkey !== '') registerHotkey(hotkey, action);
+        return this.hintedMenuItem(label, hotkey, action);
+    }
+
+    hintedMenuItem(label, hotkey, action) {
         return { label, value: label.toCamelCase(), hotkey, action };
     }
 
