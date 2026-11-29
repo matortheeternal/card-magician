@@ -53,4 +53,20 @@ describe('Magic filter presets', () => {
         expect(activeGame.filter(cards, preset('Rules Text', 'Hard removal')))
             .toEqual([damage]);
     });
+
+    it('searches subcard text, names and types on single-faced cards', () => {
+        const split = card('', '', {
+            top: { name: 'Ice', superType: 'Instant', rulesText: 'Draw a card.' },
+            bottom: { name: 'Fire', superType: 'Instant', rulesText: 'Deal damage.' }
+        });
+        const adventure = card('Creature', 'Trample', {
+            adventure: { name: 'Stomp', superType: 'Instant' }
+        });
+        const cards = [split, adventure];
+        expect(activeGame.filter(cards, 'name:ice')).toEqual([split]);
+        expect(activeGame.filter(cards, 'o:damage')).toEqual([split]);
+        expect(activeGame.filter(cards, 't:instant')).toEqual(cards);
+        expect(activeGame.filter(cards, 'is:split')).toEqual([split]);
+        expect(activeGame.filter(cards, 'is:dfc')).toEqual([]);
+    });
 });

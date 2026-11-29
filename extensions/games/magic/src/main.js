@@ -20,6 +20,7 @@ import defaultPackStructure from './domain/defaultPackStructure.js';
 import SigilSifter from 'sigil-sifter';
 import ColorIdentity, { getCardFaceColors } from './domain/ColorIdentity.js';
 import OracleAssistance from './domain/OracleAssistance.js';
+import { getCardFaces, getCardModels } from './domain/cardModels.js';
 import mtg from './domain/hljsMtg.js';
 import { entriesFor } from './domain/projectMechanics.js';
 import baseCardFields from './baseCardFields.js';
@@ -37,6 +38,19 @@ import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 class MagicSearchCard extends CardMagicianCard {
+    get faces() {
+        return this.cache('faces', () => getCardModels(this.card));
+    }
+
+    get isDFC() {
+        return getCardFaces(this.card).length > 1;
+    }
+
+    get isSplit() {
+        const { front } = this.card;
+        return super.isSplit || Boolean(front.top && front.bottom);
+    }
+
     get produces() {
         return this.cache('produces', () =>
             activeGame.oracleAssistance.cardProducedMana(this.card));
