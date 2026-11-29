@@ -11,38 +11,10 @@ export async function loadJson(filePath) {
     return JSON.parse(text);
 }
 
-async function getMatchingEntries(folderPath, options) {
-    options = Object.assign({
-        matching: null,
-        files: true,
-        directories: false,
-        recursive: false,
-    }, options);
+export async function readFileEntries(folderPath) {
     if (!await platform.checkFolderExists(folderPath)) return [];
-    const entries = await platform.readDirectory(folderPath, {
-        recursive: options.recursive
-    });
-    return entries.filter(({ entry, type }) => {
-        if (!options.files && type === 'FILE') return false;
-        if (!options.directories && type === 'DIRECTORY') return false;
-        return !options.matching || options.matching.test(entry);
-    });
-}
-
-/**
- * Returns the contents of a folder if it exists, else returns an empty array.
- * @param {string} folderPath
- * @param {object} options
- * @returns {Promise<Array<string>>}
- */
-export async function find(folderPath, options = {}) {
-    const entries = await getMatchingEntries(folderPath, options);
-    const paths = [];
-    for (const { entry } of entries) {
-        const path = await platform.getJoinedPath(folderPath, entry);
-        paths.push(path);
-    }
-    return paths;
+    const entries = await platform.readDirectory(folderPath);
+    return entries.filter(({ type }) => type === 'FILE');
 }
 
 /**

@@ -1,7 +1,7 @@
 import ImageFieldValue from './ImageFieldValue.js';
 import YAMLSerializer from '../projects/serializers/YAMLSerializer.js';
 import platform from '../../shared/platformAdapter.js';
-import { find, loadImageFile } from '../../shared/fsUtils.js';
+import { readFileEntries, loadImageFile } from '../../shared/fsUtils.js';
 import { createURL } from '../../ui/systems/objectUrlSystem.js';
 
 const UUID_FILENAME_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -135,12 +135,10 @@ export async function readCardsFromClipboard() {
     const payload = await getClipboardPayload();
     if (!await validatePayload(payload)) return [];
 
-    const files = await find(payload.snapshotPath);
-    const filesByName = new Map();
-    for (const filePath of files) {
-        const filename = filePath.replaceAll('\\', '/').split('/').pop();
-        filesByName.set(filename.toLowerCase(), filePath);
-    }
+    const files = await readFileEntries(payload.snapshotPath);
+    const filesByName = new Map(files.map(({ entry, path }) => {
+        return [entry.toLowerCase(), path];
+    }));
 
     const cards = [];
     for (const filename of payload.cardFiles) {

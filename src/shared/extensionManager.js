@@ -15,7 +15,7 @@ export async function readExtensionDirectories(category, options = {}) {
     if (!await directory.existsDirectory()) return [];
     const children = await directory.readDirectory(options);
     return children.filter(child => child.type === 'DIRECTORY')
-        .map(child => directory.child(child.entry));
+        .map(child => new MountedDirectory(child.path, directory.url(child.entry)));
 }
 
 export async function mountExtensions() {

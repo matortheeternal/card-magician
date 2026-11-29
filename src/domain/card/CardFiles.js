@@ -58,6 +58,7 @@ export default class CardFiles {
         if (!oldFilePath) return;
         const newFilePath = await this.getCanonicalPath(key);
         if (newFilePath === oldFilePath) return;
+        if (newFilePath === await platform.getJoinedPath(oldFilePath)) return;
         await platform.moveFile(oldFilePath, newFilePath);
         await this.set(key, newFilePath);
     }

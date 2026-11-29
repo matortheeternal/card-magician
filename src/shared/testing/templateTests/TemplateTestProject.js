@@ -15,7 +15,7 @@ async function findTestFolders(folderPath) {
     const folders = [];
     for (const entry of await readEntries(folderPath)) {
         if (entry.type !== 'DIRECTORY') continue;
-        const childPath = `${folderPath}/${entry.entry}`;
+        const childPath = entry.path;
         if (entry.entry === TEST_FOLDER) {
             folders.push(childPath);
             continue;

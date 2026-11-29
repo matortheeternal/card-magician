@@ -5,7 +5,7 @@ export async function findTestFiles(dir) {
     if (!await platform.checkFolderExists(dir)) return [];
     const files = await platform.readDirectory(dir);
     for (const file of files) {
-        const path = `${dir}/${file.entry}`;
+        const { path } = file;
         if (file.entry === '.' || file.entry === '..') continue;
         if (file.type === 'DIRECTORY') {
             testFiles.push(...await findTestFiles(path));

@@ -1,7 +1,7 @@
 import platform from '../../shared/platformAdapter.js';
 import { clear as clearFileWatchers, watchTextFile } from '../../shared/fileWatcher.js';
 import YAMLSerializer from './serializers/YAMLSerializer.js';
-import { find } from '../../shared/fsUtils.js';
+import { readFileEntries } from '../../shared/fsUtils.js';
 import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 
@@ -38,8 +38,9 @@ export default class CardMagicianProject {
         const data = await YAMLSerializer.load(filePath);
         const project = new this(data);
         await project.setFilePath(filePath);
-        await project.loadCards();
-        await project.loadCardFiles();
+        const entries = await readFileEntries(project.cardsFolderPath);
+        await project.loadCards(entries);
+        await project.loadCardFiles(entries);
         await project.loadSymbol();
         await project.loadExportInfo();
         await project.afterLoad();
@@ -127,13 +128,13 @@ export default class CardMagicianProject {
         throw new Error('Not implemented');
     }
 
-    async loadCards() {
-        const files = await find(this.cardsFolderPath, {
-            matching: YAML_EXTENSION_PATTERN
-        });
+    async loadCards(entries) {
+        entries ??= await readFileEntries(this.cardsFolderPath);
+        const files = entries.filter(({ entry }) => YAML_EXTENSION_PATTERN.test(entry));
         for (let start = 0; start < files.length; start += CARD_LOAD_BATCH_SIZE) {
             const batch = files.slice(start, start + CARD_LOAD_BATCH_SIZE);
-            const cards = await Promise.all(batch.map(path => this.tryLoadCard(path)));
+            const loads = batch.map(({ path }) => this.tryLoadCard(path));
+            const cards = await Promise.all(loads);
             this.cards.push(...cards.filter(Boolean));
         }
         this.orderLoadedCards();
@@ -163,18 +164,13 @@ export default class CardMagicianProject {
         this.numberCard(card);
     }
 
-    async getFilesByName() {
-        const filePaths = await find(this.cardsFolderPath);
-        const filesByName = new Map();
-        for (const filePath of filePaths) {
-            const { filename } = await platform.getPathParts(filePath);
-            filesByName.set(filename.toLowerCase(), filePath);
-        }
-        return filesByName;
+    async getFilesByName(entries) {
+        entries ??= await readFileEntries(this.cardsFolderPath);
+        return new Map(entries.map(({ entry, path }) => [entry.toLowerCase(), path]));
     }
 
-    async loadCardFiles() {
-        const filesByName = await this.getFilesByName();
+    async loadCardFiles(entries) {
+        const filesByName = await this.getFilesByName(entries);
         for (const card of this.cards)
             await card.loadFiles(filesByName);
     }
