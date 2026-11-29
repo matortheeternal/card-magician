@@ -110,3 +110,17 @@ th:has(+ th:hover) .resize-handle::after {
 .add-row:hover {
     color: var(--sl-color-primary-600);
 }
+
+cm-list-view {
+    overflow-anchor: none;
+}
+
+.list-view-cell-content {
+    height: 1lh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.list-view-table .list-view-spacer td:first-child {
+    padding: 0;
+}

@@ -1,4 +1,5 @@
 import ReactiveComponent from '../ReactiveComponent.js';
+import ListViewViewport from './ListViewViewport.js';
 import { getColumnSelectMode } from './columnSortService.js';
 import { getActiveRow, selectRow, updateRowSelection } from './rowSelectionService.js';
 import { emit, escapeHTML } from '../../../shared/htmlUtils.js';
@@ -12,12 +13,19 @@ function makeDefaultDisplayFunction(column) {
 export default class ListView extends ReactiveComponent {
     #columns = [];
     #rows = [];
+    #viewport = new ListViewViewport(this, (event, row) => this.onRowClick(event, row));
     activeRows = [];
     activeColumns = [];
 
     connectedCallback() {
         this.handleEvents('click', { addRowClick: this.addRowClick });
+        this.on('scroll', () => this.#viewport.render());
         if (this.#rows && this.#columns) this.render();
+    }
+
+    disconnectedCallback() {
+        this.#viewport.disconnect();
+        super.disconnectedCallback();
     }
 
     get rows() {
@@ -28,7 +36,7 @@ export default class ListView extends ReactiveComponent {
         const previousActive = this.activeRow?.original;
         this.#rows = newValue;
         this.computeRows();
-        if (this.#rows && this.#columns) this.render();
+        this.refreshRows();
         if (previousActive !== this.activeRow?.original)
             emit(this, 'row-selected', { row: this.activeRow || null });
     }
@@ -59,7 +67,7 @@ export default class ListView extends ReactiveComponent {
             this.activeRows[i].lastSelected = i === maxIndex;
             this.activeRows[i].selected = indexesToSelect.includes(i);
         }
-        this.updateSelectedClasses();
+        this.#viewport.updateSelection();
     }
 
     computeColumns() {
@@ -196,22 +204,15 @@ export default class ListView extends ReactiveComponent {
         this.activeColumns.forEach((col, index) => {
             headerRow.appendChild(this.generateHeaderCell(col, index));
         });
-        this.thead.appendChild(headerRow);
+        this.thead.replaceChildren(headerRow);
     }
 
-    renderRows() {
-        this.tbody.innerHTML = '';
-        this.activeRows.forEach(row => {
-            const rowElement = document.createElement('tr');
-            rowElement.addEventListener('click', event => this.onRowClick(event, row));
-            this.activeColumns.forEach(col => {
-                const cell = document.createElement('td');
-                cell.innerHTML = col.display(row);
-                rowElement.appendChild(cell);
-            });
-            this.tbody.appendChild(rowElement);
-        });
-        this.updateSelectedClasses();
+    refreshRows() {
+        if (!this.tbody) return this.render();
+        const hasRows = this.activeRows.length > 0;
+        const hasHeader = this.thead.rows.length > 0;
+        if (hasRows !== hasHeader) return this.render();
+        this.#viewport.refresh();
     }
 
     renderAddRowLabel() {
@@ -219,6 +220,7 @@ export default class ListView extends ReactiveComponent {
     }
 
     render() {
+        this.#viewport.disconnect();
         this.innerHTML = (
             `<table class="list-view-table">
                 <colgroup></colgroup>
@@ -227,19 +229,12 @@ export default class ListView extends ReactiveComponent {
             </table>
             <div class="add-row" data-click-action="addRowClick"></div>`
         );
-        if (this.activeRows.length === 0) return;
-        this.renderColumns();
-        this.renderRows();
-        this.renderAddRowLabel();
-    }
-
-    updateSelectedClasses() {
-        this.tbody.querySelectorAll('tr').forEach((rowElement, index) => {
-            const row = this.activeRows[index];
-            rowElement.className = '';
-            if (row.selected) rowElement.classList.add('selected');
-            if (row.lastSelected) rowElement.classList.add('last-selected');
-        });
+        if (this.activeRows.length) {
+            this.renderColumns();
+            this.renderAddRowLabel();
+        }
+        this.#viewport.refresh();
+        if (this.isConnected) this.#viewport.connect();
     }
 
     onHeaderClick(event, column) {
@@ -250,7 +245,8 @@ export default class ListView extends ReactiveComponent {
         if (!column.sort) this.computeRows();
         this.sortRows();
         emit(this, 'sort-updated');
-        this.render();
+        this.renderColumns();
+        this.#viewport.refresh();
     }
 
     onResizeMouseDown(event, colIndex) {
@@ -296,14 +292,14 @@ export default class ListView extends ReactiveComponent {
         emit(this, 'row-selected', { row: this.activeRow });
         const headerHeight = Math.ceil(this.thead.getBoundingClientRect().height);
         this.style.scrollPaddingBlockStart = `${headerHeight}px`;
-        this.activeRowElement.scrollIntoView({ block: 'nearest' });
+        this.#viewport.reveal(index);
     }
 
     onRowClick(event, row) {
         const multiSelect = event.ctrlKey;
         const rangeSelect = event.shiftKey;
         selectRow(this.activeRows, row, multiSelect, rangeSelect);
-        this.updateSelectedClasses();
+        this.#viewport.updateSelection();
         emit(this, 'row-selected', { row });
     }
 

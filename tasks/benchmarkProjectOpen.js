@@ -53,7 +53,7 @@ async function openProject(browser, file) {
     return {
         ms,
         cards: browser.activeProject.cards.length,
-        rows: list.listView.tbody.rows.length,
+        rows: list.listView.activeRows.length,
         withArt: browser.activeProject.cards.filter(card => {
             return Boolean(card.front.artImage?.imageUrl);
         }).length

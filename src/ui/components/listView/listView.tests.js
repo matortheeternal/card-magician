@@ -188,4 +188,24 @@ describe('ListView selection', () => {
         expect(row.textContent).toBe('C');
         expect(row.classList.contains('last-selected')).toBeTrue();
     });
+
+    it('mounts a bounded window and reveals an offscreen card', () => {
+        list.style.cssText = 'display: block; height: 160px; overflow: auto';
+        const many = Array.from({ length: 2000 }, (_, index) => {
+            return { name: String(index) };
+        });
+        list.rows = many;
+        expect(list.tbody.rows.length).toBeLessThan(50);
+        expect(list.activeRows.length).toBe(many.length);
+
+        list.revealRow(many[1200]);
+        expect(list.activeRowElement.textContent).toBe('1200');
+        expect(list.activeRowElement.getAttribute('aria-rowindex')).toBe('1202');
+
+        list.moveSelection(1);
+        expect(list.activeRowElement.textContent).toBe('1201');
+        list.revealRow(many.at(-1));
+        expect(list.activeRowElement.textContent).toBe('1999');
+        expect(list.tbody.rows.length).toBeLessThan(50);
+    });
 });
