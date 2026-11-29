@@ -6,11 +6,15 @@ import compareRowCNs from './compareRowCNs.js';
 
 const L = localize('game-magic-columns');
 
+function faceParts(face) {
+    if (face.template === 'magic/M15/Aftermath')
+        return [face, face.top, face.bottom];
+    return [face, face.bottom, face.top, face.adventure];
+}
+
 function cardFaces(row) {
-    return [
-        row.front, row.front.bottom, row.front.top, row.front.adventure,
-        row.back, row.back?.bottom, row.back?.top, row.back?.adventure
-    ].filter(Boolean);
+    const back = row.back ? faceParts(row.back) : [];
+    return [...faceParts(row.front), ...back].filter(Boolean);
 }
 
 export function collect(row, key, separator = ' // ') {
