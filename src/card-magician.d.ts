@@ -45,7 +45,6 @@ export type AppEnvironment = Readonly<{
     id: string;
     version: string;
     runtimeVersion: string;
-    platform: string;
     isDevelopment: boolean;
     supportsNativeColorScheme?: boolean;
     resourceMode: 'bundle' | 'directory';
