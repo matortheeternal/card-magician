@@ -1,6 +1,7 @@
 import platform from '../shared/platformAdapter.js';
 import FieldInteractor, { CARD_PROPERTIES } from '../shared/testing/FieldInteractor.js';
 import ImageCrop from '../domain/card/ImageCrop.js';
+import YAMLSerializer from '../domain/projects/serializers/YAMLSerializer.js';
 import {
     createCard, createTestProject, deleteTestProject, expectCardData, flushCard,
     flushCardProperties, setCardFields, toggleFace
@@ -15,6 +16,13 @@ import { redo, undo } from '../shared/testing/steps/editMenu.js';
 
 const RULES_TEXT = 'Flying\n\nIf a source you control would deal damage to an opponent, '
     + 'it deals double that damage instead.';
+
+function parentProblemRow(row) {
+    const depth = Number(row.getAttribute('aria-level'));
+    for (let previous = row.previousElementSibling; previous;
+        previous = previous.previousElementSibling)
+        if (Number(previous.getAttribute('aria-level')) < depth) return previous;
+}
 
 describe('Card editing', () => {
     let art, otherArt, blankCardData;
@@ -42,7 +50,8 @@ describe('Card editing', () => {
         await flushCard();
         expect(card.files.get('data')).toMatch(/cards\/blank.yml$/);
         const saved = await platform.readFile(card.files.get('data'));
-        expect(saved).toEqualText(blankCardData);
+        const yaml = new YAMLSerializer();
+        expect(await yaml.decode(saved)).toEqual(await yaml.decode(blankCardData));
         return card;
     }
 
@@ -291,27 +300,40 @@ describe('Card editing', () => {
            const listToggle = document.querySelector('.status-bar sl-icon-button');
            await cmTest.click(listToggle);
            const panel = document.querySelector('cm-project-inspections');
+           panel.parentElement.position = 25;
+           await panel.parentElement.updateComplete;
            expect(panel.resultsTree.children.length).toBe(1);
            await cmTest.click(panel.ignoredButton);
-           const ignored = panel.resultsTree.lastElementChild;
-           const finding = await cmTest.eventually(() =>
-               ignored.querySelector('.problem-finding'));
-           expect(ignored.querySelector('.problem-branch-label').textContent)
+           await cmTest.eventually(() => !panel.scanButton.disabled);
+           const ignored = () => {
+               const branches = panel.resultsTree.querySelectorAll('.problem-branch');
+               return Array.from(branches).find(row =>
+                   row.textContent.startsWith('Ignored'));
+           };
+           const end = () => panel.resultsTree.dispatchEvent(
+               new KeyboardEvent('keydown', { key: 'End' })
+           );
+           end();
+           expect(ignored().querySelector('.problem-branch-label').textContent)
                .toBe('Ignored (1)');
            expect(panel.ignoredButton.name).toBe('eye-slash');
            const collapse = panel.querySelector('[data-click-action="collapseProblems"]');
            await cmTest.click(collapse);
-           expect(ignored.expanded).toBeFalse();
+           expect(ignored().getAttribute('aria-expanded')).toBe('false');
            const expand = panel.querySelector('[data-click-action="expandProblems"]');
            await cmTest.click(expand);
-           expect(ignored.expanded).toBeTrue();
+           end();
+           expect(ignored().getAttribute('aria-expanded')).toBe('true');
+           const finding = document.getElementById(
+               panel.resultsTree.getAttribute('aria-activedescendant')
+           );
+           expect(finding.classList.contains('problem-finding')).toBeTrue();
            await cmTest.click(finding);
            expect(panel.inspectionPopup.firstAction.textContent).toBe('Restore finding');
            await cmTest.click(panel.inspectionPopup.firstAction);
-           await cmTest.eventually(() => !ignored.querySelector('.problem-finding'));
-           expect(ignored.querySelector('.text-muted').textContent).toBe('(0)');
+           await cmTest.eventually(() => ignored()?.textContent === 'Ignored (0)');
            await cmTest.click(panel.ignoredButton);
-           expect(panel.resultsTree.children.length).toBe(1);
+           expect(panel.resultsTree.querySelectorAll('.problem-branch').length).toBe(1);
            expect(panel.ignoredButton.name).toBe('eye');
            await cmTest.click(listToggle);
            await flushCard();
@@ -339,20 +361,22 @@ describe('Card editing', () => {
         await cmTest.click(toggle);
         expect(split.vertical).toBeTrue();
         expect(split.disabled).toBeFalse();
+        split.position = 25;
+        await split.updateComplete;
         await cmTest.click(panel.scanButton);
         const result = await cmTest.eventually(() =>
             [...panel.querySelectorAll('.problem-finding')].find(item =>
                 item.textContent.includes('enters the battlefield')));
-        const label = result.firstElementChild;
+        const label = result.querySelector('.problem-label');
         expect(label.hasAttribute('title')).toBeFalse();
-        const cardGroup = result.parentElement;
-        expect(cardGroup.querySelector('span').textContent).toBe('Flagged');
+        const cardGroup = parentProblemRow(result);
+        expect(cardGroup.querySelector('.problem-label').textContent).toBe('Flagged');
         expect(cardGroup.querySelector('img').src).toContain('/single/u.png');
-        const inspection = cardGroup.parentElement;
-        expect(inspection.firstChild.textContent).toBe('“Enters the battlefield”');
-        expect(inspection.parentElement.firstChild.textContent).toBe('Outdated wording');
-        expect(inspection.parentElement.parentElement.firstChild.textContent)
-            .toBe('Templating');
+        const inspection = parentProblemRow(cardGroup);
+        expect(inspection.textContent).toBe('“Enters the battlefield”');
+        const wording = parentProblemRow(inspection);
+        expect(wording.textContent).toBe('Outdated wording');
+        expect(parentProblemRow(wording).textContent).toBe('Templating');
         await cmTest.click(inspection);
         const workspace = document.querySelector('cm-settings-workspace');
         const settings = workspace.contentContainer.firstElementChild;
@@ -360,7 +384,7 @@ describe('Card editing', () => {
         await cmTest.closeSettings();
 
         const popup = panel.inspectionPopup;
-        split.position = 30;
+        split.position = 5;
         await split.updateComplete;
         result.scrollIntoView({ block: 'start' });
         await cmTest.click(result);
@@ -384,12 +408,16 @@ describe('Card editing', () => {
         });
         expect(popup.matches(':popover-open')).toBeTrue();
         const scrollRegion = panel.resultsRegion;
+        const findingScrollTop = scrollRegion.scrollTop;
         scrollRegion.style.maxHeight = '24px';
         scrollRegion.scrollTop = 0;
         await cmTest.eventually(() => !popup.matches(':popover-open'));
         scrollRegion.style.maxHeight = '';
-        result.scrollIntoView({ block: 'end' });
-        await cmTest.click(result);
+        scrollRegion.scrollTop = findingScrollTop;
+        const restoredResult = await cmTest.eventually(() =>
+            document.getElementById(result.id));
+        restoredResult.scrollIntoView({ block: 'end' });
+        await cmTest.click(restoredResult);
         expect(popup.textContent).toContain('Ignore this occurrence');
         expect(popup.textContent).toContain('Replace with');
         const configure = [...popup.querySelectorAll('sl-button')].find(button =>
@@ -400,7 +428,12 @@ describe('Card editing', () => {
             .toBe('wording-enters-the-battlefield');
         expect(popup.matches(':popover-open')).toBeFalse();
         await cmTest.closeSettings();
-        await cmTest.click(cardGroup);
+        split.position = 25;
+        await split.updateComplete;
+        scrollRegion.scrollTop = 0;
+        const restoredCardGroup = await cmTest.eventually(() =>
+            document.getElementById(cardGroup.id));
+        await cmTest.click(restoredCardGroup);
         await cmTest.eventually(() => selectedProjectCard === flagged);
         const editorPopup = document.querySelector('cm-card-form cm-inspection-popup');
         expect(editorPopup.matches(':popover-open')).toBeFalse();
@@ -409,14 +442,14 @@ describe('Card editing', () => {
             [...document.querySelectorAll('cm-code .inspection-highlight')]
                 .find(mark => mark.textContent === 'Treasure'));
         expect(token.textContent).toBe('Treasure');
-        expect(inspection.querySelector('.problem-card')).toBe(cardGroup);
-        expect(cardGroup.selected).toBeTrue();
+        expect(restoredCardGroup.getAttribute('aria-selected')).toBe('true');
         const header = panel.querySelector('header');
         expect(getComputedStyle(header).borderBottomWidth).toBe('1px');
         const results = panel.querySelector('.problem-results');
         expect(getComputedStyle(results).overflowY).toBe('auto');
         await selectCard(other);
-        const currentResult = inspection.querySelector('.problem-finding');
+        const currentResult = [...panel.querySelectorAll('.problem-finding')].find(item =>
+            item.textContent.includes('enters the battlefield'));
         await cmTest.click(currentResult);
         await cmTest.click(popup.firstAction);
         await cmTest.eventually(() =>

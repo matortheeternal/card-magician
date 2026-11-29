@@ -152,44 +152,53 @@ cm-project-inspections:not([hidden]) {
 
     .problem-results {
         overflow: auto;
+        overflow-anchor: none;
         flex: 1;
         min-height: 0;
-        padding: var(--sl-spacing-2x-small) var(--sl-spacing-x-small);
     }
 
-    sl-tree {
-        --indent-size: calc(var(--sl-spacing-small) + var(--sl-spacing-3x-small));
-        --indent-guide-width: 1px;
-        --indent-guide-color: var(--sl-color-neutral-200);
-    }
-
-    sl-tree-item::part(expand-button) {
-        width: var(--sl-spacing-x-small);
-        height: var(--sl-spacing-x-small);
-        padding: var(--sl-spacing-2x-small);
-        font-size: var(--sl-font-size-2x-small);
-    }
-
-    sl-tree-item::part(item) {
-        padding-block: calc(var(--sl-spacing-3x-small) / 2);
-    }
-
-    sl-tree-item::part(label) {
-        flex: 1;
-        min-width: 0;
-        padding-inline-end: var(--sl-spacing-x-small);
+    [role="tree"] {
+        position: relative;
         font-size: var(--sl-font-size-x-small);
-        line-height: var(--sl-line-height-dense);
     }
 
-    sl-tree-item > span {
-        flex: 1;
+    .problem-row {
+        position: absolute;
+        inset-inline: 0;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        height: 24px;
+        padding-inline: calc(var(--sl-spacing-x-small) + var(--problem-depth) * 14px)
+            var(--sl-spacing-x-small);
+        color: var(--sl-color-neutral-900);
+        cursor: pointer;
+    }
+
+    .problem-label {
+        display: block;
         min-width: 0;
-        overflow-wrap: anywhere;
-        white-space: normal;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
-    .problem-branch-label {
+    .problem-disclosure {
+        display: grid;
+        place-items: center;
+        flex: 0 0 16px;
+        align-self: stretch;
+    }
+
+    [aria-expanded="false"] > .problem-disclosure::before {
+        content: '▸';
+    }
+
+    [aria-expanded="true"] > .problem-disclosure::before {
+        content: '▾';
+    }
+
+    .problem-branch, .problem-section {
         font-weight: var(--sl-font-weight-bold);
 
         .text-muted {
@@ -197,36 +206,21 @@ cm-project-inspections:not([hidden]) {
         }
     }
 
-    sl-tree-item[data-section]::part(label) {
-        font-weight: var(--sl-font-weight-bold);
-    }
-
-    .problem-card::part(label) {
-        gap: var(--sl-spacing-3x-small);
-        color: var(--sl-color-neutral-900);
-    }
-
-    .problem-card > img {
+    .problem-card img {
         height: 1em;
-        width: auto;
-        flex: none;
+        margin-inline-end: var(--sl-spacing-3x-small);
+        vertical-align: middle;
     }
 
-    .problem-card > img:last-of-type {
-        margin-inline-end: var(--sl-spacing-2x-small);
-    }
-
-    :is(.problem-type, .problem-card, .problem-finding)::part(label) {
-        cursor: pointer;
-    }
-
-    .problem-finding::part(item) {
+    .problem-finding {
         color: var(--sl-color-neutral-700);
     }
 
-    .problem-finding:hover::part(item),
-    .problem-finding[selected]::part(item) {
+    .problem-row:hover, .problem-row[aria-selected="true"] {
         background: var(--sl-color-neutral-100);
-        color: var(--sl-color-neutral-900);
+    }
+
+    [role="tree"]:focus-visible .problem-row.focused {
+        box-shadow: inset 0 0 0 2px var(--sl-focus-ring-color);
     }
 }

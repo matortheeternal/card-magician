@@ -1,6 +1,7 @@
 import openInspectionSettings from '../../settings/openInspectionSettings.js';
 import '../cardForm/InspectionPopup.js';
 import ProblemsTree from './ProblemsTree.js';
+import ProblemsTreeViewport from './ProblemsTreeViewport.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import { onActiveProjectChanged } from '../../../domain/projects/projectManager.js';
 import { executeAction } from '../../systems/actionSystem.js';
@@ -10,9 +11,12 @@ import { describeFindings } from '../cardForm/cardInspectionPresentation.js';
 const L = localize('card-list');
 const report = createReporter({ unit: 'ProjectInspections' });
 const CHUNK_TIME = 8;
-const yieldToUI = () => new Promise(resolve => {
-    setTimeout(resolve, 0);
-});
+const PUBLISH_INTERVAL = 100;
+function yieldToUI() {
+    if (globalThis.scheduler?.postTask)
+        return globalThis.scheduler.postTask(() => undefined, { priority: 'background' });
+    return new Promise(resolve => { setTimeout(resolve, 0); });
+}
 
 function listedFinding(finding) {
     const {
@@ -24,38 +28,24 @@ function listedFinding(finding) {
     };
 }
 
-function branch(label) {
-    const item = document.createElement('sl-tree-item');
-    const title = document.createElement('span');
-    title.className = 'problem-branch-label';
-    title.textContent = label;
-    const count = document.createElement('span');
-    count.className = 'text-muted';
-    title.append(' ', count);
-    item.append(title);
-    item.expanded = true;
-    return { item, count };
-}
-
 export default class ProjectInspections extends ReactiveComponent {
     #project;
-    #results;
+    #scannedCards;
     #resultsBranch;
     #ignoredBranch;
     #unsubscribe;
+    #viewport;
+    #showIgnored = false;
+    #scanMembers;
     #scanId = 0;
     #onCardInspections = event => this.updateCard(event.detail);
 
     connectedCallback() {
         this.render();
-        const options = {
-            openFinding: (anchor, item) => this.openFinding(anchor, item),
-            openCard: card => this.openCard(card),
-            openInspection: openInspectionSettings
-        };
-        this.#resultsBranch = this.createBranch(L`Inspection Results`, options);
-        this.#ignoredBranch = this.createBranch(L`Ignored`, options);
-        this.resultsTree.append(this.#resultsBranch.item);
+        this.#viewport = new ProblemsTreeViewport(
+            this.resultsRegion, this.resultsTree,
+            (node, anchor) => this.activate(node, anchor)
+        );
         this.handleEvents('click', {
             scanProblems: () => this.scan(),
             toggleIgnored: () => this.toggleIgnored(),
@@ -74,6 +64,7 @@ export default class ProjectInspections extends ReactiveComponent {
         super.disconnectedCallback();
         this.#scanId++;
         this.#unsubscribe?.();
+        this.#viewport.disconnect();
         document.removeEventListener('card-inspections-updated', this.#onCardInspections);
     }
 
@@ -90,7 +81,7 @@ export default class ProjectInspections extends ReactiveComponent {
     }
 
     get resultsTree() {
-        return this.resultsRegion.querySelector('sl-tree');
+        return this.resultsRegion.querySelector('[role="tree"]');
     }
 
     get inspectionPopup() {
@@ -101,15 +92,10 @@ export default class ProjectInspections extends ReactiveComponent {
         return this.querySelector('[data-click-action="toggleIgnored"]');
     }
 
-    createBranch(label, options) {
-        const { item, count } = branch(label);
-        return { item, count, tree: new ProblemsTree(item, options) };
-    }
-
     toggleIgnored() {
-        const show = !this.#ignoredBranch.item.isConnected;
+        const show = !this.#showIgnored;
         this.setIgnoredVisible(show);
-        if (show && !this.#results && !this.scanButton.disabled) void this.scan();
+        if (show && !this.#scannedCards && !this.scanButton.disabled) void this.scan();
     }
 
     setIgnoredVisible(show) {
@@ -120,15 +106,39 @@ export default class ProjectInspections extends ReactiveComponent {
         button.label = label;
         button.parentElement.content = label;
         button.setAttribute('aria-pressed', String(show));
-        if (show) this.resultsTree.append(this.#ignoredBranch.item);
-        if (!show) this.#ignoredBranch.item.remove();
+        this.#showIgnored = show;
+        this.publish();
     }
 
     setExpanded(expanded) {
         this.inspectionPopup.close();
-        const selector = 'sl-tree-item:has(> sl-tree-item)';
-        const groups = this.resultsTree.querySelectorAll(selector);
-        for (const group of groups) group.expanded = expanded;
+        this.#viewport.setExpanded(expanded);
+    }
+
+    get roots() {
+        return this.#showIgnored
+            ? [this.#resultsBranch.root, this.#ignoredBranch.root]
+            : [this.#resultsBranch.root];
+    }
+
+    resetResults() {
+        const definitions = window.activeGame?.inspections ?? [];
+        const inspections = new Map(definitions.map(item => [item.id, item]));
+        this.#resultsBranch = new ProblemsTree(L`Inspection Results`, inspections);
+        this.#ignoredBranch = new ProblemsTree(L`Ignored`, inspections);
+        this.#viewport.reset(this.roots);
+    }
+
+    publish() {
+        this.#viewport.refresh(this.roots);
+        this.inspectionPopup.position();
+    }
+
+    activate(node, anchor) {
+        if (node.kind === 'card') return this.openCard(node.value);
+        if (node.kind === 'type') return openInspectionSettings(node.value);
+        if (node.kind === 'finding')
+            return this.openFinding(anchor, { ...node.value, card: node.parent.value });
     }
 
     render() {
@@ -158,7 +168,7 @@ export default class ProjectInspections extends ReactiveComponent {
             </sl-tooltip>
         </header>
         <div class="problem-results">
-            <sl-tree aria-label="${L`Problems`}"></sl-tree>
+            <div role="tree" tabindex="0" aria-label="${L`Problems`}"></div>
         </div>
         <cm-inspection-popup></cm-inspection-popup>`;
     }
@@ -167,27 +177,27 @@ export default class ProjectInspections extends ReactiveComponent {
         this.inspectionPopup.close();
         this.#scanId++;
         this.#project = project;
-        this.#results = null;
-        this.#resultsBranch.tree.clear();
-        this.#ignoredBranch.tree.clear();
+        this.#scannedCards = null;
+        this.#scanMembers = null;
+        this.resetResults();
         this.scanButton.disabled = false;
         this.setIgnoredVisible(false);
-        this.updateCount();
         this.status.textContent = '';
         const removeDeleted = () => this.removeDeletedCards();
         this.watch('cards', project, 'cards', removeDeleted);
     }
 
     removeDeletedCards() {
-        if (!this.#results) return;
+        if (!this.#scannedCards) return;
         const cards = new Set(this.#project.cards);
-        const removed = [...this.#results.keys()].filter(card => !cards.has(card));
+        if (this.#scanMembers) this.#scanMembers = cards;
+        const removed = [...this.#scannedCards.keys()].filter(card => !cards.has(card));
         if (!removed.length) return;
         for (const card of removed) {
-            this.#results.delete(card);
+            this.#scannedCards.delete(card);
             this.showCard(card, []);
         }
-        this.updateCount();
+        this.publish();
     }
 
     async scan() {
@@ -197,17 +207,22 @@ export default class ProjectInspections extends ReactiveComponent {
         try {
             await flushPendingCardSaves();
             if (id !== this.#scanId) return;
-            const results = await this.collect(id);
-            if (!results || id !== this.#scanId) return;
-            this.#results = results;
-            this.showResults();
+            this.inspectionPopup.close();
+            this.#scannedCards = new Set();
+            this.#scanMembers = new Set(this.#project.cards);
+            this.resetResults();
+            await this.collect(id);
+            if (id !== this.#scanId) return;
             this.status.textContent = '';
         } catch (error) {
             report('scan', error);
             const message = L`Could not scan project.`;
             if (id === this.#scanId) this.status.textContent = message;
         } finally {
-            if (id === this.#scanId) this.scanButton.disabled = false;
+            if (id === this.#scanId) {
+                this.#scanMembers = null;
+                this.scanButton.disabled = false;
+            }
         }
     }
 
@@ -215,25 +230,35 @@ export default class ProjectInspections extends ReactiveComponent {
         const project = this.#project;
         const game = window.activeGame;
         const scanned = game.cardInspector.inspectProject(project, true);
-        const results = new Map();
         let deadline = performance.now() + CHUNK_TIME;
+        let nextPublish = 0;
         for (const [card, items] of scanned) {
-            const described = describeFindings(items, game.inspections);
-            results.set(card, described.map(listedFinding));
+            this.collectCard(card, items, game.inspections);
             if (performance.now() < deadline) continue;
+            if (performance.now() >= nextPublish) {
+                this.publish();
+                nextPublish = performance.now() + PUBLISH_INTERVAL;
+            }
             await yieldToUI();
-            if (id !== this.#scanId) return null;
+            if (id !== this.#scanId) return;
             deadline = performance.now() + CHUNK_TIME;
         }
-        return results;
+        this.publish();
+    }
+
+    collectCard(card, items, inspections) {
+        if (!this.#scanMembers.has(card)) return;
+        this.#scannedCards.add(card);
+        if (!items.length) return;
+        const findings = describeFindings(items, inspections).map(listedFinding);
+        this.showCard(card, findings);
     }
 
     updateCard({ project, card, findings }) {
-        if (project !== this.#project || !this.#results?.has(card)) return;
+        if (project !== this.#project || !this.#scannedCards?.has(card)) return;
         const listed = findings.map(listedFinding);
-        this.#results.set(card, listed);
         this.showCard(card, listed);
-        this.updateCount();
+        this.publish();
     }
 
     async openCard(card) {
@@ -259,29 +284,9 @@ export default class ProjectInspections extends ReactiveComponent {
         }
     }
 
-    showResults() {
-        this.inspectionPopup.close();
-        this.#resultsBranch.tree.clear();
-        this.#ignoredBranch.tree.clear();
-        for (const [card, findings] of this.#results)
-            this.showCard(card, findings);
-        this.updateCount();
-    }
-
     showCard(card, findings) {
-        this.#resultsBranch.tree.setCard(card, findings.filter(item => !item.ignored));
-        this.#ignoredBranch.tree.setCard(card, findings.filter(item => item.ignored));
-    }
-
-    updateCount() {
-        let total = 0;
-        let ignored = 0;
-        for (const findings of this.#results?.values() ?? []) {
-            total += findings.length;
-            ignored += findings.filter(item => item.ignored).length;
-        }
-        this.#resultsBranch.count.textContent = L`(${total - ignored})`;
-        this.#ignoredBranch.count.textContent = L`(${ignored})`;
+        this.#resultsBranch.setCard(card, findings.filter(item => !item.ignored));
+        this.#ignoredBranch.setCard(card, findings.filter(item => item.ignored));
     }
 }
 
