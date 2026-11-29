@@ -1,4 +1,4 @@
-import Oracle from 'oracle-of-pie';
+import Oracle, { Keyword } from 'oracle-of-pie';
 import { getPrintedColors } from './ColorIdentity.js';
 import { mechanicFields, projectDefinitions } from './projectMechanics.js';
 import { getCardFaces, getCardModels } from './cardModels.js';
@@ -7,6 +7,20 @@ import { markUnrecognizedText } from './hljsMtg.js';
 import { defaultOracleTagStyle, oracleTagStyles } from './oracleTagStyles.js';
 import { projectKeywordTagStyles } from './projectKeywordTagStyles.js';
 import producedMana from './producedMana.js';
+
+const REMINDER = /\s*\([^()]*\)/g;
+const MULTILINE_REMINDER = /\([^()]*\n[^()]*\)/g;
+const INNER_LINE_BREAK = /\s*\n\s*/g;
+const KEYWORD_CHOICE = /^your choice of /i;
+
+function mayPrintKeywords(oracle, text) {
+    const lines = text.replaceAll('\r', '').replace(MULTILINE_REMINDER, reminder =>
+        reminder.replace(INNER_LINE_BREAK, ' ')).split('\n');
+    return lines.some(line => {
+        const candidate = line.replace(REMINDER, '').trim().replace(KEYWORD_CHOICE, '');
+        return Keyword.match(oracle, candidate);
+    });
+}
 
 function faceMetadata(face, faceCount) {
     const superType = face.superType ?? '';
@@ -87,10 +101,13 @@ export default class OracleAssistance {
 
     cardKeywords(card, project) {
         if (!isOracleCard(card)) return [];
+        const oracle = this.oracleFor(project);
+        const hasCustomKeywords = Boolean(project?.customKeywords?.length);
         const faceCount = getCardFaces(card).length;
         const keywords = new Set();
         for (const face of this.getSuggestionModels(card)) {
             if (!face.rulesText?.trim()) continue;
+            if (!hasCustomKeywords && !mayPrintKeywords(oracle, face.rulesText)) continue;
             const parsed = this.parse(face, face.rulesText, faceCount, project);
             for (const name of printedKeywords(parsed)) keywords.add(name);
         }
