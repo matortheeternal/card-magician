@@ -28,3 +28,17 @@ export function cardColors(cost, override, game) {
         colorCount: exact?.length ?? null
     };
 }
+
+export function combineCardColors(parts) {
+    const combinations = parts.map(part => part.colorCombination);
+    const colors = [...'wubrg'].filter(color => {
+        return combinations.some(combination => combination?.includes(color));
+    });
+    const hasUnknown = combinations.includes(null);
+    const multicolor = colors.length > 1 || parts.some(part => part.color === 'm');
+    return {
+        color: multicolor ? 'm' : colors[0] || 'c',
+        colorCombination: hasUnknown ? null : combination(colors),
+        colorCount: hasUnknown ? null : colors.length
+    };
+}

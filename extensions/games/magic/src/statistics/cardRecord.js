@@ -1,11 +1,12 @@
 import { CARD_TYPES, getCardTypes, isLand, isPermanent, isLegendary }
     from '../domain/cardTraits/cardTypes.js';
-import { cardColors } from './cardColors.js';
+import { cardColors, combineCardColors } from './cardColors.js';
 import { creatureStats } from './creatureStats.js';
 import {
     countRulesWords, creatureTypes, nonCreatureSubtypes
 } from './textAnalysis.js';
 import { localizeStatisticsText } from './localization.js';
+import { getSubcardModels } from '../domain/cardModels.js';
 
 export { CARD_TYPES };
 
@@ -48,23 +49,50 @@ function hasArtCredit(face, project) {
     return Boolean(String(credit).trim());
 }
 
-export function cardRecord(card, game, project) {
-    const face = card.front || {};
+function uniqueValues(faces, valuesFor) {
+    return [...new Set(faces.flatMap(valuesFor))];
+}
+
+function faceCost(face, game) {
     const cost = parseManaCost(face.manaCost, game);
-    const types = getCardTypes(face);
     return {
         ...cardColors(cost, getColorOverride(face.colorOverride), game),
-        ...creatureStats(face, types.includes('Creature')),
+        manaValue: getManaValue(cost)
+    };
+}
+
+function splitCost(parts, game) {
+    const costs = parts.map(part => faceCost(part, game));
+    const values = costs.map(cost => cost.manaValue);
+    const manaValue = values.includes(null)
+        ? null : values.reduce((sum, value) => sum + value, 0);
+    return { ...combineCardColors(costs), manaValue };
+}
+
+export function cardRecord(card, game, project) {
+    const face = card.front || {};
+    const subcards = getSubcardModels(face);
+    const split = Boolean(face.top && face.bottom);
+    const parts = split ? [face.bottom, face.top] : subcards;
+    const faces = split ? parts : [face, ...parts];
+    const cost = split ? splitCost(parts, game) : faceCost(face, game);
+    const types = uniqueValues(faces, getCardTypes);
+    const body = faces.find(model => getCardTypes(model).includes('Creature'));
+    const name = faces.map(model => model.name).filter(Boolean).join(' // ');
+    const words = faces.map(model => countRulesWords(model.rulesText));
+    const wordCount = words.reduce((total, count) => total + count, 0);
+    return {
+        ...cost,
+        ...creatureStats(body, Boolean(body)),
         hasArtCredit: hasArtCredit(face, project),
         rarity: getRarity(face.rarity),
         types,
-        manaValue: getManaValue(cost),
-        isLand: isLand(face),
-        isPermanent: isPermanent(face),
-        isLegendary: isLegendary(face),
-        wordCount: countRulesWords(face.rulesText),
-        creatureTypes: creatureTypes(face),
-        nonCreatureSubtypes: nonCreatureSubtypes(face),
-        name: face.name || localizeStatisticsText('Unnamed card')
+        isLand: faces.some(isLand),
+        isPermanent: faces.some(isPermanent),
+        isLegendary: faces.some(isLegendary),
+        wordCount,
+        creatureTypes: uniqueValues(faces, creatureTypes),
+        nonCreatureSubtypes: uniqueValues(faces, nonCreatureSubtypes),
+        name: name || localizeStatisticsText('Unnamed card')
     };
 }

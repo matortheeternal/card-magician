@@ -67,6 +67,34 @@ describe('Magic statistics card records', () => {
         expect(cardRecord({ front: { superType: 'Land' } }, game).isLand).toBeTrue();
     });
 
+    it('combines split halves into one record with their total mana value', () => {
+        const front = {
+            rarity: 'rare',
+            bottom: { name: 'Fire', superType: 'Instant', manaCost: '1R',
+                rulesText: 'Deal two damage.' },
+            top: { name: 'Ice', superType: 'Instant', manaCost: '1U',
+                rulesText: 'Draw a card.' }
+        };
+        expect(cardRecord({ front }, game)).toEqual(jasmine.objectContaining({
+            name: 'Fire // Ice', rarity: 'rare', manaValue: 4, colorCombination: 'ur',
+            types: ['Instant'], wordCount: 6
+        }));
+    });
+
+    it('includes Adventure text and types while using the main spell for the mana curve',
+       () => {
+           const front = {
+               name: 'Giant', superType: 'Creature', subType: 'Giant',
+               manaCost: '2R', power: '4', toughness: '3', rulesText: 'Trample',
+               adventure: { name: 'Stomp', superType: 'Instant',
+                   subType: 'Adventure', manaCost: '1R', rulesText: 'Deal two damage.' }
+           };
+           expect(cardRecord({ front }, game)).toEqual(jasmine.objectContaining({
+               manaValue: 3, power: 4, toughness: 3, types: ['Creature', 'Instant'],
+               creatureTypes: ['Giant'], nonCreatureSubtypes: ['Adventure'], wordCount: 4
+           }));
+       });
+
     it('classifies numeric creature bodies without guessing symbolic statistics', () => {
         const record = (power, toughness, superType = 'Creature') => cardRecord({
             front: { power, toughness, superType }
