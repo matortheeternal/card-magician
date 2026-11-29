@@ -16,11 +16,12 @@ export default class ListViewViewport {
     #headerHeight = 0;
     #start = 0;
     #elements = [];
+    #resizeFrame = null;
 
     constructor(list, onRowClick) {
         this.list = list;
         this.onRowClick = onRowClick;
-        this.observer = new ResizeObserver(() => this.resize());
+        this.observer = new ResizeObserver(() => this.scheduleResize());
     }
 
     connect() {
@@ -30,6 +31,16 @@ export default class ListViewViewport {
 
     disconnect() {
         this.observer.disconnect();
+        if (this.#resizeFrame !== null) cancelAnimationFrame(this.#resizeFrame);
+        this.#resizeFrame = null;
+    }
+
+    scheduleResize() {
+        if (this.#resizeFrame !== null) return;
+        this.#resizeFrame = requestAnimationFrame(() => {
+            this.#resizeFrame = null;
+            this.resize();
+        });
     }
 
     get visibleHeight() {
@@ -47,7 +58,8 @@ export default class ListViewViewport {
     }
 
     resize() {
-        const rowHeight = this.#elements[0]?.getBoundingClientRect().height;
+        const row = this.#elements[0];
+        const rowHeight = row ? parseFloat(getComputedStyle(row).height) : 0;
         const heightChanged = Boolean(rowHeight && rowHeight !== this.#rowHeight);
         if (rowHeight) this.#rowHeight = rowHeight;
         this.#headerHeight = this.list.thead.getBoundingClientRect().height;
