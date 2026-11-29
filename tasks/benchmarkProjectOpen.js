@@ -62,13 +62,9 @@ async function openProject(browser, file) {
 
 async function measure(driver, project) {
     const source = `(${openProject})(globalThis, ${JSON.stringify(project)})`;
-    await driver.send('Runtime.evaluate', {
-        expression: `void ${source}
-            .then(result => { window.benchmarkOpenResult = { result }; })
-            .catch(error => { window.benchmarkOpenResult = { error: error.stack }; })`
-    }, driver.session);
-    const reply = await waitFor(
-        () => driver.evaluate('window.benchmarkOpenResult'), 'project open', 240000
+    const reply = await driver.evaluate(
+        `${source}.then(result => ({ result }), error => ({ error: error.stack }))`,
+        240000
     );
     if (reply.error) throw new Error(reply.error);
     return reply.result;
@@ -102,6 +98,14 @@ if (!counts.length) counts.push(8000);
 for (const count of counts) {
     if (!Number.isSafeInteger(count) || count < 1)
         throw new Error('Card counts must be positive integers.');
+}
+
+if (!process.env.ELECTRON_SMOKE_BINARY) {
+    const { build } = await import('./build.js');
+    await build({ minify: false, tests: false });
+}
+
+for (const count of counts) {
     console.log(`Generating ${count} cards with separate JPEG files...`);
     await withTestProfile('benchmark', folder => run(folder, count));
 }

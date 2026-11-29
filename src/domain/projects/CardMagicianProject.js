@@ -6,6 +6,7 @@ import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 
 const YAML_EXTENSION_PATTERN = /.yml$/i;
+const CARD_LOAD_BATCH_SIZE = 64;
 
 const report = createReporter({ unit: 'CardMagicianProject', label: 'Project' });
 
@@ -130,9 +131,11 @@ export default class CardMagicianProject {
         const files = await find(this.cardsFolderPath, {
             matching: YAML_EXTENSION_PATTERN
         });
-        const cards = await Promise.all(files.map(path => this.tryLoadCard(path)));
-        for (const card of cards)
-            if (card) this.cards.push(card);
+        for (let start = 0; start < files.length; start += CARD_LOAD_BATCH_SIZE) {
+            const batch = files.slice(start, start + CARD_LOAD_BATCH_SIZE);
+            const cards = await Promise.all(batch.map(path => this.tryLoadCard(path)));
+            this.cards.push(...cards.filter(Boolean));
+        }
         this.orderLoadedCards();
     }
 

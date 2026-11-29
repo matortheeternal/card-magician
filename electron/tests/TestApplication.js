@@ -117,7 +117,7 @@ export class TestApplication {
             const [port, endpoint] = lines.trim().split('\n');
             return endpoint ? `ws://127.0.0.1:${port}${endpoint}` : false;
         } catch (error) {
-            if (error.code === 'ENOENT') return false;
+            if (error.code === 'ENOENT' || error.code === 'EBUSY') return false;
             throw error;
         }
     }

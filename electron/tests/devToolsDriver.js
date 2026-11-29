@@ -44,13 +44,13 @@ export default class DevToolsDriver {
         return new DevToolsDriver(socket);
     }
 
-    send(method, params = {}, sessionId) {
+    send(method, params = {}, sessionId, timeout = 10000) {
         return new Promise((resolve, reject) => {
             const id = ++this.#serial;
             const timer = setTimeout(() => {
                 this.#replies.delete(id);
                 reject(new Error(`DevTools command timed out: ${method}`));
-            }, 10000);
+            }, timeout);
             this.#replies.set(id, { resolve, reject, timer });
             if (process.env.DEBUG_EXIT)
                 console.log('CDP send', { id, method, params, sessionId });
@@ -71,10 +71,10 @@ export default class DevToolsDriver {
         return true;
     }
 
-    async evaluate(expression) {
+    async evaluate(expression, timeout) {
         const result = await this.send('Runtime.evaluate', {
             expression, returnByValue: true, awaitPromise: true
-        }, this.session);
+        }, this.session, timeout);
         if (result.exceptionDetails)
             throw new Error(JSON.stringify(result.exceptionDetails));
         return result.result?.value;
