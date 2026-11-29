@@ -1,0 +1,13 @@
+sl-menu-item .menu-item kbd {
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-font-size-x-small);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--sl-letter-spacing-dense);
+    color: var(--sl-color-neutral-400);
+    white-space: nowrap;
+    align-self: center;
+}
+
+sl-menu-item:focus-visible .menu-item kbd {
+    color: inherit;
+}
