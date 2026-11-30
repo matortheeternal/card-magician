@@ -10,6 +10,7 @@ export const shoelaceIcons = [
     'chevron-left', 'chevron-right', 'circle', 'circle-half',
     'collection', 'discord', 'download', 'exclamation-circle',
     'exclamation-triangle', 'eye', 'eye-slash',
-    'folder2-open', 'heart', 'image', 'list', 'lock', 'pencil', 'plus-lg',
+    'folder2-open', 'heart', 'image', 'lightning-charge-fill', 'list', 'lock',
+    'pencil', 'plus-lg',
     'scissors', 'search', 'trash', 'trash3', 'unlock', 'x-lg'
 ];

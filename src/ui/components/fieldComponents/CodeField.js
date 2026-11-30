@@ -114,7 +114,7 @@ export default class CodeField extends FieldComponent {
         return position;
     }
 
-    editSelection(edit) {
+    editSelection(edit, options) {
         this.saveSelection();
         const code = this.jar.toString();
         const position = this.restoreEditorFocus();
@@ -126,7 +126,7 @@ export default class CodeField extends FieldComponent {
         this.jar.restore(selection);
         this.jar.recordHistory();
         this.#lastSelection = selection;
-        this.onChange(value);
+        this.onChange(value, options);
     }
 
     refreshHighlighting() {

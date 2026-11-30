@@ -24,6 +24,7 @@ export default class CardFieldChange extends HistoryEntry {
         this.faceId = event.detail.faceId;
         this.modelKey = event.detail.modelKey;
         this.fieldId = event.detail.fieldId;
+        this.historyBoundary = event.detail.historyBoundary;
         this.oldValue = this.copyValue(event.detail.oldValue);
         this.newValue = this.copyValue(event.detail.newValue);
     }
@@ -61,6 +62,7 @@ export default class CardFieldChange extends HistoryEntry {
 
     canCombine(entry) {
         return super.canCombine(entry)
+            && !this.historyBoundary && !entry.historyBoundary
             && this.card === entry.card
             && this.fieldId === entry.fieldId
             && this.modelKey === entry.modelKey

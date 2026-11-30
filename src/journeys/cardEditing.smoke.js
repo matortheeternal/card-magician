@@ -187,6 +187,106 @@ describe('Card editing', () => {
            expectCardData((await readCardData(card)).front, { rulesText: expected });
        });
 
+    it('auto-adds project reminders and configures multiline, existing, and stock text',
+       async () => {
+           const card = await createCard();
+           const staticText = 'This is the first line.\nThis is the second line.';
+           const granted = 'That creature can retreat.';
+           const anthem = 'Those creatures can retreat.';
+           activeProject.customKeywords = [{
+               name: 'Retreat', reminders: [granted, anthem, staticText],
+               reminderTypes: { [staticText]: 'static', [granted]: 'granted',
+                   [anthem]: 'anthem' }
+           }];
+           changed(activeProject, 'customKeywords');
+           const initial = 'Retreat\nTarget creature gains retreat until end of turn.\n'
+               + 'Creatures you control have retreat.\nFlying (Keep this wording.)';
+           await setCardFields({ rulesText: initial });
+           const rules = new FieldInteractor('rulesText', { faceKey: 'front' });
+           const field = rules.fieldElement;
+           const button = label => field.querySelector(`button[aria-label="${label}"]`);
+           const auto = button('Auto-add reminder text');
+           const configure = button('Configure reminder text');
+           const structure = field.querySelector('select[aria-label="Structure"]');
+           expect(auto.nextElementSibling).toBe(configure);
+           expect(configure.nextElementSibling).toBe(structure);
+           expect(auto.offsetTop).toBe(configure.offsetTop);
+
+           await cmTest.click(auto);
+           const added = `Retreat (${staticText})\n`
+               + `Target creature gains retreat until end of turn (${granted}).\n`
+               + `Creatures you control have retreat (${anthem}).\n`
+               + 'Flying (Keep this wording.)';
+           await cmTest.eventually(() => rules.value === added);
+           await cmTest.click(auto);
+           expect(rules.value).toBe(added);
+           await flushCard();
+           await undo();
+           await cmTest.eventually(() => rules.value === initial);
+           await redo();
+           await cmTest.eventually(() => rules.value === added);
+
+           await cmTest.click(configure);
+           const modal = await cmTest.eventually(() =>
+               document.querySelector('cm-reminder-text-modal'));
+           const preview = modal.querySelector('.rules-text-preview pre');
+           expect(preview.textContent).toBe(added);
+           const controlsColumn = modal.querySelector('.reminder-choices');
+           const controls = controlsColumn.getBoundingClientRect();
+           const header = modal.querySelector('.modal-title-bar').getBoundingClientRect();
+           const actions = modal.querySelector('.modal-actions').getBoundingClientRect();
+           const previewColumn = preview.closest('section').getBoundingClientRect();
+           expect(previewColumn.left).toBeCloseTo(controls.right);
+           expect(controls.top).toBeCloseTo(header.bottom);
+           expect(controls.bottom).toBeCloseTo(actions.top);
+           expect(getComputedStyle(controlsColumn).borderInlineEndWidth).toBe('1px');
+           const columnWidth = controls.width + previewColumn.width;
+           expect(previewColumn.width / columnWidth).toBeCloseTo(9 / 19);
+           const choices = modal.querySelectorAll('form-field cm-reminder-text-choice');
+           const [first, second, , flying] = choices;
+           expect(first.value).toBe(staticText);
+           expect(first.dropdown.nextElementSibling).toBe(first.helpText);
+           expect(first.helpText.textContent).toContain('Line 1: Retreat');
+           expect(first.trigger.getAttribute('aria-describedby')).toBe(first.helpText.id);
+           const recommended = first.menu.querySelector('sl-menu-item');
+           expect(recommended.querySelector('strong').textContent).toContain('Static');
+           const optionWording = recommended.querySelector('em.text-muted');
+           expect(optionWording.textContent).toBe(staticText);
+           const selectedWording = first.trigger.querySelector('em');
+           expect(selectedWording.textContent).toBe(staticText);
+           expect(getComputedStyle(selectedWording).whiteSpace).toBe('pre-wrap');
+           expect(getComputedStyle(first.customText).display).toBe('none');
+           expect(flying.value).toBe('Keep this wording.');
+           expect(flying.menu.querySelector('sl-menu-item').textContent)
+               .toContain('can’t be blocked');
+
+           const multilineHeight = first.trigger.getBoundingClientRect().height;
+           await first.dropdown.show();
+           await cmTest.click(first.menu.querySelector('sl-menu-item[value="none"]'));
+           await cmTest.eventually(() => first.value === '');
+           expect(preview.textContent).toBe(added.replace(` (${staticText})`, ''));
+           expect(first.trigger.getBoundingClientRect().height)
+               .toBeLessThan(multilineHeight);
+           await second.dropdown.show();
+           await cmTest.click(second.menu.querySelector('sl-menu-item[value="custom"]'));
+           await cmTest.eventually(() => getComputedStyle(second.customText).display
+               !== 'none');
+           expect(rules.value).toBe(added);
+           second.customText.value = 'New wording.';
+           const input = new CustomEvent('sl-input', { bubbles: true });
+           second.customText.dispatchEvent(input);
+           const configured = 'Retreat\n'
+               + 'Target creature gains retreat until end of turn (New wording.).\n'
+               + `Creatures you control have retreat (${anthem}).\n`
+               + 'Flying (Keep this wording.)';
+           expect(preview.textContent).toBe(configured);
+           expect(rules.value).toBe(added);
+           await cmTest.click(modal.querySelector('sl-button[variant="primary"]'));
+           await cmTest.eventually(() => rules.value === configured);
+           await flushCard();
+           expectCardData((await readCardData(card)).front, { rulesText: configured });
+       });
+
     it('uses global editor preferences and remembers accepted and dismissed suggestions',
        async () => {
            await createCard();

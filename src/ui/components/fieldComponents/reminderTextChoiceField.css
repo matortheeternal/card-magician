@@ -1,0 +1,40 @@
+cm-reminder-text-choice {
+    .source-line {
+        display: block;
+        margin-top: var(--sl-spacing-3x-small);
+        color: var(--sl-input-help-text-color);
+        font-size: var(--sl-input-help-text-font-size-medium);
+        overflow-wrap: anywhere;
+    }
+
+    sl-textarea {
+        margin-top: var(--sl-spacing-x-small);
+    }
+
+    sl-textarea[hidden] {
+        display: none;
+    }
+
+    sl-button::part(base) {
+        height: auto;
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+    }
+
+    sl-dropdown.select-like sl-menu-item::part(base) {
+        padding: var(--sl-spacing-small);
+    }
+
+    :is(sl-button, sl-menu-item)::part(label) {
+        align-self: center;
+        padding: 0;
+        min-width: 0;
+        white-space: normal;
+        line-height: 1;
+    }
+
+    em {
+        display: block;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}

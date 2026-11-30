@@ -1,0 +1,64 @@
+cm-reminder-text-modal {
+    width: min(52rem, 100%);
+
+    .modal {
+        min-width: 0;
+    }
+
+    .modal-body {
+        display: grid;
+        grid-template-columns: minmax(0, 10fr) minmax(0, 10fr);
+        align-items: start;
+        padding: 0;
+    }
+
+    .modal-body > * {
+        padding: var(--sl-spacing-small) var(--sl-spacing-x-large)
+            var(--sl-spacing-x-large);
+    }
+
+    .reminder-choices {
+        display: grid;
+        align-self: stretch;
+        align-content: start;
+        gap: var(--sl-spacing-x-small);
+    }
+
+    @media (width > 40rem) {
+        .reminder-choices {
+            border-inline-end: var(--sl-input-border-width) solid
+                var(--sl-input-border-color);
+        }
+    }
+
+    .rules-text-preview {
+        position: sticky;
+        top: var(--sl-spacing-small);
+
+        h3 {
+            margin: 0 0 var(--sl-spacing-x-small);
+            font-size: var(--sl-font-size-small);
+        }
+
+        pre {
+            margin: 0;
+            padding: var(--sl-spacing-small);
+            border: var(--sl-input-border-width) solid var(--sl-input-border-color);
+            border-radius: var(--sl-input-border-radius-small);
+            background: var(--sl-input-background-color);
+            font: var(--sl-font-size-small) var(--sl-font-mono);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    @media (max-width: 40rem) {
+        .modal-body {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .rules-text-preview {
+            position: static;
+        }
+    }
+}

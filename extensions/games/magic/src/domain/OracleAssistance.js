@@ -7,6 +7,7 @@ import { markUnrecognizedText } from './hljsMtg.js';
 import { defaultOracleTagStyle, oracleTagStyles } from './oracleTagStyles.js';
 import { projectKeywordTagStyles } from './projectKeywordTagStyles.js';
 import producedMana from './producedMana.js';
+import { reminderOccurrences } from './reminderOccurrences.js';
 
 const REMINDER = /\s*\([^()]*\)/g;
 const MULTILINE_REMINDER = /\([^()]*\n[^()]*\)/g;
@@ -140,6 +141,11 @@ export default class OracleAssistance {
 
     getRulesCardFaces(face) {
         return getCardFaces(cardForFace(face));
+    }
+
+    reminderOccurrences(face, text, project = window.activeProject) {
+        const faceCount = this.getRulesCardFaces(face).length;
+        return reminderOccurrences(this.parse(face, text, faceCount, project), project);
     }
 
     highlightRules(editor, face) {

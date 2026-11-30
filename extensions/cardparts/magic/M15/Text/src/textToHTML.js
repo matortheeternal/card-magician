@@ -3,6 +3,8 @@ import tokenConverters from './tokenConverters.js';
 const FIRST_LINE_PATTERN = /^([^\n]+)/;
 const QUOTED_TEXT_PATTERN = /^["“](.+?)["”]$/;
 const CITATION_PATTERN = /^(--|—)/;
+const MULTILINE_REMINDER = /\([^()]*\n[^()]*\)/g;
+const REMINDER_LINE_BREAK = /[ \t]*\r?\n[ \t]*/g;
 const LEADING_NEWLINES_PATTERN = /^\n+/;
 
 function makeCitation(content, options) {
@@ -106,5 +108,7 @@ export default function textToHTML(text, card, {
 
     const options = { state: {}, convertParagraphs, card, outputSymbols };
     const converters = [...structureConverters, ParagraphConverter];
-    return convertText(text.trim(), converters, options);
+    const content = text.trim().replace(MULTILINE_REMINDER, reminder =>
+        reminder.replace(REMINDER_LINE_BREAK, ' '));
+    return convertText(content, converters, options);
 }

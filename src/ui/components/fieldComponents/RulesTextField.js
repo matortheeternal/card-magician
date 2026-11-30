@@ -1,5 +1,7 @@
 import CodeField, { isLegacyRulesTextField } from './CodeField.js';
 import RulesTextToolbar from './RulesTextToolbar.js';
+import { applyReminderEdits } from './reminderEdits.js';
+import { openModal } from '../../modals/modalManager.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 export default class RulesTextField extends CodeField {
@@ -38,6 +40,8 @@ export default class RulesTextField extends CodeField {
     bind() {
         super.bind();
         this.on('rules-text-edit', event => this.editSelection(event.detail.edit));
+        this.on('rules-text-auto-reminders', () => this.autoAddReminders());
+        this.on('rules-text-configure-reminders', () => this.configureReminders());
         const assistance = this.rulesAssistance;
         const config = window.activeGame?.config;
         if (!assistance) return;
@@ -51,6 +55,39 @@ export default class RulesTextField extends CodeField {
         this.watch('rules-diagnostics', config, 'highlightUnrecognizedRules', refresh);
         this.watch('rules-metadata', this.model, assistance.faceFields, refresh);
         this.watchEligibility(assistance, refresh);
+    }
+
+    reminderOccurrences(code) {
+        return this.rulesAssistance?.reminderOccurrences?.(this.model, code) ?? [];
+    }
+
+    autoAddReminders() {
+        const choices = this.reminderOccurrences(this.jar.toString())
+            .filter(({ current, recommended }) => !current && recommended)
+            .map(choice => ({ ...choice, text: choice.recommended }));
+        this.applyReminders(choices);
+    }
+
+    configureReminders() {
+        const code = this.jar.toString();
+        this.saveSelection();
+        openModal('cm-reminder-text-modal', {
+            code,
+            occurrences: this.reminderOccurrences(code),
+            onApply: choices => {
+                if (this.isConnected && this.jar.toString() === code)
+                    this.applyReminders(choices);
+            },
+            onClose: () => {
+                if (this.isConnected) this.restoreEditorFocus();
+            }
+        });
+    }
+
+    applyReminders(choices) {
+        if (!choices.some(choice => choice.current !== choice.text)) return;
+        const edit = (code, start, end) => applyReminderEdits(code, start, end, choices);
+        this.editSelection(edit, { historyBoundary: true });
     }
 
     watchEligibility(assistance, refresh) {

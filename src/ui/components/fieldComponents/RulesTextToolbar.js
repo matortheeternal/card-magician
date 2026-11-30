@@ -59,6 +59,31 @@ export default class RulesTextToolbar extends ReactiveComponent {
         return button;
     }
 
+    renderReminderActions() {
+        const auto = document.createElement('button');
+        auto.type = 'button';
+        auto.title = L`Auto-add reminder text`;
+        auto.setAttribute('aria-label', auto.title);
+        const icon = document.createElement('sl-icon');
+        icon.name = 'lightning-charge-fill';
+        auto.append(icon);
+        auto.addEventListener('click', () => this.emit('rules-text-auto-reminders'));
+
+        const configure = document.createElement('button');
+        configure.type = 'button';
+        const label = document.createElement('span');
+        label.textContent = L`Reminder text`;
+        const shortLabel = document.createElement('span');
+        shortLabel.className = 'short-label';
+        shortLabel.textContent = L`RT`;
+        configure.append(label, shortLabel);
+        configure.title = L`Configure reminder text`;
+        configure.setAttribute('aria-label', configure.title);
+        configure.addEventListener('click', () =>
+            this.emit('rules-text-configure-reminders'));
+        return [auto, configure];
+    }
+
     renderStructures() {
         const select = document.createElement('select');
         const label = L`Structure`;
@@ -83,6 +108,7 @@ export default class RulesTextToolbar extends ReactiveComponent {
         const row = document.createElement('div');
         row.append(...primary.map(command => this.renderCommand(command)));
         if (extra.length) row.append(this.renderMoreSymbols());
+        if (this.config.reminders) row.append(...this.renderReminderActions());
         if (structures.length) row.append(this.renderStructures());
         const extraRow = document.createElement('div');
         extraRow.dataset.extraSymbols = '';

@@ -103,11 +103,13 @@ const extra = [
 export const rulesTextToolbar = {
     primary,
     extra,
+    reminders: true,
     structures: [modalList('\n'), leveler, station]
 };
 
 export const mechanicRulesTextToolbar = {
     primary,
     extra,
+    reminders: true,
     structures: [modalList('\n\n')]
 };

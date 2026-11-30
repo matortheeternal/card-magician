@@ -57,15 +57,17 @@ export default class FieldComponent extends ReactiveComponent {
         return event.target.value;
     }
 
-    async onChange(event) {
-        this.applyChange(await this.getChangedValue(event));
+    async onChange(event, options) {
+        this.applyChange(await this.getChangedValue(event), options);
     }
 
-    applyChange(newValue) {
+    applyChange(newValue, { historyBoundary = false } = {}) {
         if (newValue === this.value) return;
         const oldValue = this.value;
         this.value = newValue;
         this.field.onChange?.(this.model, newValue);
-        emit(this, 'cm-field-changed', { fieldId: this.field.id, oldValue, newValue });
+        const detail = { fieldId: this.field.id, oldValue, newValue };
+        if (historyBoundary) detail.historyBoundary = true;
+        emit(this, 'cm-field-changed', detail);
     }
 }
