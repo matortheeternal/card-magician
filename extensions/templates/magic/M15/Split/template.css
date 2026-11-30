@@ -2,12 +2,99 @@
     padding: 8px !important;
 }
 
-.split-top, .split-bottom {
+.split-top, .split-bottom, .split-room, .split-room-art {
     position: absolute;
     left: 15px;
     width: 345px;
     height: 241px;
     container-type: size;
+}
+
+.split-room, .split-room-art {
+    display: none;
+    top: 10px;
+    height: 482px;
+}
+
+.room {
+    .split-room, .split-room-art {
+        display: block;
+    }
+
+    .split-room-art {
+        z-index: 0;
+    }
+
+    .split-top .type-line, .split-bottom .type-line,
+    .split-top module-container[module="Art"], .split-bottom module-container[module="Art"],
+    .split-top module-container[module="PT"], .split-bottom module-container[module="PT"],
+    .split-fuse {
+        display: none;
+    }
+
+    .frame-room {
+        top: 78.5px;
+        left: -53.5px;
+        width: 482px;
+        height: 345px;
+        transform: rotate(-90deg);
+    }
+
+    .split-room, .split-top, .split-bottom {
+        z-index: 2;
+    }
+
+    .split-top module-container[module="Text"],
+    .split-bottom module-container[module="Text"] {
+        position: absolute;
+        top: 249px;
+        width: 100%;
+        height: 96px;
+    }
+
+    .split-room-art module-container[module="Art"] {
+        position: absolute;
+        top: 35px;
+        left: 17px;
+        width: 448px;
+        height: 214px;
+        border: 0;
+        margin: 0;
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    .split-room .type-line {
+        position: absolute;
+        top: 188px;
+        left: 15px;
+        width: 452px;
+        height: 21px;
+        padding: 0 10px;
+        margin: 0;
+        color: white;
+
+        module-container[module="Rarity"] {
+            margin-top: 0;
+        }
+    }
+
+    module-container[render="renderRoomText"] {
+        position: absolute;
+        top: 210px;
+        left: 26px;
+        width: 430px;
+        height: 36px;
+        display: flex;
+        color: white;
+        text-align: center;
+
+        .text {
+            font-size: 14px;
+        }
+    }
 }
 
 .split-top {
@@ -100,6 +187,6 @@
     color: black !important;
 }
 
-:host(.back) module-container[module="Type"] {
+:host(.back) :is(.split-top, .split-bottom) module-container[module="Type"] {
     color: black !important;
 }

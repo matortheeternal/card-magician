@@ -1,3 +1,4 @@
+<form-field field-id="splitLayout"></form-field>
 <form-field field-id="artImage"></form-field>
 <form-group>
     <form-field field-id="rarity"></form-field>
@@ -11,7 +12,12 @@
     <form-field field-id="legalText"></form-field>
 </form-group>
 
-<form-field field-id="fuseText" optional></form-field>
+<form-group show="showSplitFields">
+    <form-field field-id="fuseText" optional></form-field>
+</form-group>
+<form-group show="showRoomFields">
+    <form-field field-id="roomText" optional></form-field>
+</form-group>
 
 <h2>Bottom</h2>
 <form-field model-key="bottom" field-id="name"></form-field>
@@ -36,7 +42,7 @@
     <form-field model-key="top" field-id="manaCost"></form-field>
     <form-field model-key="top" field-id="colorOverride"></form-field>
 </form-group>
-<form-group model-key="top" group-id="type">
+<form-group group-id="type" show="showSplitFields">
     <form-field model-key="top" field-id="superType"></form-field>
     <form-field model-key="top" field-id="subType"></form-field>
 </form-group>

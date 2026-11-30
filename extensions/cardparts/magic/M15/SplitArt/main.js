@@ -13,6 +13,7 @@ export default class SplitArtModule extends ArtModule {
     async updateBottomDefaultImage(card) {
         card.defaultBottomImageUrl = await this.getDefaultImage(card.bottom);
         this.requestRender({ render: 'renderBottom' });
+        this.requestRender({ render: 'renderRoom' });
     }
 
     bind(card, watch) {
@@ -23,6 +24,31 @@ export default class SplitArtModule extends ArtModule {
         watch(card, ['artImage'], () => {
             this.requestRender({ render: 'renderTop' });
             this.requestRender({ render: 'renderBottom' });
+            this.requestRender({ render: 'renderRoom' });
+        });
+        watch(card, 'activeFrame', () => this.requestRender({ render: 'renderRoom' }));
+    }
+
+    fitRoomCrop(crop, dimensions) {
+        const scale = Math.min(crop.width / dimensions.width,
+                               crop.height / dimensions.height);
+        const width = dimensions.width * scale;
+        const height = dimensions.height * scale;
+        return {
+            width,
+            height,
+            xOffset: crop.xOffset + (crop.width - width) / 2,
+            yOffset: crop.yOffset + (crop.height - height) / 2
+        };
+    }
+
+    renderRoom(card) {
+        if (!card.activeFrame || !card.isRoom()) return '';
+        const { imageUrl, crop } = card.artImage;
+        const roomCrop = this.fitRoomCrop(crop, card.activeFrame.artDimensions);
+        return super.render({
+            artImage: { imageUrl, crop: roomCrop },
+            defaultImageUrl: card.defaultBottomImageUrl
         });
     }
 

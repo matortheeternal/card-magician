@@ -71,7 +71,6 @@ export default class SplitFrame extends CardFrame.with(
     // --- BORDER ---
     get borderMaskFilename() {
         if (this.card.artSize === 'borderless') return 'borderless.png';
-        if (this.card.isRoom?.()) return 'room.png';
         return 'base.png';
     }
 
