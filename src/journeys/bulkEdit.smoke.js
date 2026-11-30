@@ -133,12 +133,15 @@ describe('Bulk edit', () => {
         expect(first.tags).toEqual([]);
 
         setField(panel, 'action', 'clearNotes');
+        const faceControl = panel.rows.firstElementChild.faceControl;
+        expect(getComputedStyle(faceControl).display).toBe('none');
         await preview(panel);
         await apply(panel);
         expect(first.notes).toBe('');
         expect(second.notes).toBe('Notes to retain');
 
         setField(panel, 'action', 'findReplace');
+        expect(getComputedStyle(faceControl).display).not.toBe('none');
         setField(panel, 'targetField', 'subType');
         setField(panel, 'findText', 'Wizard');
         await preview(panel);
@@ -187,8 +190,11 @@ describe('Bulk edit', () => {
         expect(modal.rows.childElementCount).toBe(2);
 
         const primary = modal.primaryButton;
+        expect(getComputedStyle(modal.backButton).display).toBe('none');
         expect(await preview(modal)).toEqual(['Multi-edit']);
+        expect(getComputedStyle(modal.backButton).display).not.toBe('none');
         await cmTest.click(modal.backButton);
+        expect(getComputedStyle(modal.backButton).display).toBe('none');
         expect(modal.form.hidden).toBeFalse();
         expect(modal.review.hidden).toBeTrue();
         expect(modal.primaryButton).toBe(primary);

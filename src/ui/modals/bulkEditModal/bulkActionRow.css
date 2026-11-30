@@ -43,6 +43,10 @@ cm-bulk-action-row {
         inline-size: min(12em, 100%);
     }
 
+    form-field[hidden] {
+        display: none;
+    }
+
     form-field[field-id="face"] {
         max-inline-size: min(7em, 100%);
     }

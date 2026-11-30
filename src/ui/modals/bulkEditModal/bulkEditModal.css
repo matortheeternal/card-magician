@@ -60,6 +60,10 @@ cm-bulk-edit-modal {
         flex-wrap: wrap;
     }
 
+    .modal-actions [data-click-action="back"][hidden] {
+        display: none;
+    }
+
     .modal-actions [data-click-action="back"] {
         margin-inline-end: auto;
     }
