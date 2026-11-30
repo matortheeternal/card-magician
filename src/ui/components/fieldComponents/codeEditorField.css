@@ -1,4 +1,4 @@
-cm-code .field-label {
+.code-field-label {
     display: inline-block;
     margin-bottom: var(--sl-spacing-3x-small);
     font-size: var(--sl-font-size-small);
@@ -7,7 +7,7 @@ cm-code .field-label {
     cursor: default;
 }
 
-cm-code .codejar-editor {
+.codejar-editor {
     position: relative;
     height: fit-content;
     min-height: 4rem;
@@ -22,6 +22,6 @@ cm-code .codejar-editor {
     margin: 0;
 }
 
-.layout-mobile cm-code .codejar-editor {
+.layout-mobile .codejar-editor {
     font-size: var(--sl-font-size-x-small);
 }

@@ -1,6 +1,7 @@
 import TextModule from '../../M15/Text/main.js';
 import { SectionConverter } from './src/SectionConverter.js';
 import { ListConverter } from '../../M15/Text/src/ListConverter.js';
+import { mechanicRulesTextToolbar } from '../../M15/Text/src/rulesTextToolbar.js';
 
 const L = localize('module-M20-mechanic-text');
 
@@ -35,7 +36,13 @@ export default class MechanicTextModule extends TextModule {
     get fields() {
         return [
             { id: 'preText', type: 'textarea', label: L`Pretext` },
-            { id: 'rulesText', type: 'code', syntax: 'mtg', label: L`Rules Text`}
+            {
+                id: 'rulesText',
+                type: 'rulesText',
+                syntax: 'mtg',
+                label: L`Rules Text`,
+                toolbar: mechanicRulesTextToolbar
+            }
         ];
     }
 

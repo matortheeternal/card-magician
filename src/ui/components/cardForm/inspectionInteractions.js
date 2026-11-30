@@ -25,9 +25,9 @@ const inspectionActions = {
 
 function onKey(event, form) {
     if (!event.altKey || event.key !== 'Enter') return;
-    const field = event.target.closest('cm-code');
-    const target = targetFor(event) ?? field?.editor;
-    const findings = field?.inspectionsAtCaret() ?? findingsAt(target);
+    const editor = event.target.closest('.codejar-editor');
+    const target = targetFor(event) ?? editor;
+    const findings = editor?.parentElement.inspectionsAtCaret() ?? findingsAt(target);
     if (!findings.length) return;
     event.preventDefault();
     event.stopPropagation();

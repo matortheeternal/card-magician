@@ -25,21 +25,21 @@ function fixYAML(editor) {
     });
 }
 
+export function isLegacyRulesTextField(field) {
+    return field.type === 'code' && field.id === 'rulesText' && field.syntax === 'mtg';
+}
+
 export default class CodeField extends FieldComponent {
     static tagName = 'cm-code';
     jar = null;
+    #lastSelection;
     #inspectionText;
     #inspectionKey;
     #inspectionRanges = [];
     #fieldWarnings = [];
 
     static matches(field) {
-        return field.type === 'code';
-    }
-
-    get rulesAssistance() {
-        if (this.field.id !== 'rulesText' || this.field.syntax !== 'mtg') return null;
-        return window.activeGame?.oracleAssistance;
+        return field.type === 'code' && !isLegacyRulesTextField(field);
     }
 
     get usesCardInspections() {
@@ -80,92 +80,99 @@ export default class CodeField extends FieldComponent {
         return this.querySelector('.codejar-editor');
     }
 
-    get syntax() {
-        const syntaxKey = this.field.syntax || 'plaintext';
-        return editor => {
-            if (!hljs.listLanguages().includes(syntaxKey)) return;
-            if (this.rulesAssistance)
-                window.activeGame.prepareRulesSyntax?.(window.activeProject);
-            const code = editor.textContent;
-            editor.innerHTML = hljs.highlight(code, { language: syntaxKey }).value;
-            if (syntaxKey === 'yaml') fixYAML(editor);
-            if (this.usesCardInspections) return this.markInspections(editor, code);
-            if (window.activeGame?.config?.get('highlightUnrecognizedRules'))
-                this.rulesAssistance?.highlightRules(editor, this.model);
-        };
+    highlight(editor) {
+        const syntax = this.field.syntax || 'plaintext';
+        if (!hljs.getLanguage(syntax)) return;
+        const code = editor.textContent;
+        editor.innerHTML = hljs.highlight(code, { language: syntax }).value;
+        if (syntax === 'yaml') fixYAML(editor);
+        if (this.usesCardInspections) this.markInspections(editor, code);
     }
 
     get addClosing() {
-        return this.field.syntax !== 'mtg'
-            && this.field.syntax !== 'plaintext'
-            && this.field.syntax?.length;
+        return Boolean(this.field.syntax && this.field.syntax !== 'plaintext');
     }
 
     bind() {
-        this.jar.onUpdate(code => this.onChange(code));
-        const assistance = this.rulesAssistance;
-        const config = window.activeGame?.config;
-        if (!assistance) return;
-        const refresh = () => this.refreshHighlighting();
-        const { definitionFields } = assistance;
-        if (window.activeProject && definitionFields?.length) {
-            this.watch('rules-definitions', window.activeProject, definitionFields,
-                       refresh);
-        }
-        if (!config || this.usesCardInspections) return;
-        this.watch('rules-diagnostics', config, 'highlightUnrecognizedRules', refresh);
-        this.watch('rules-metadata', this.model, assistance.faceFields, refresh);
-        this.watchEligibility(assistance, refresh);
+        this.on('focusout', event => {
+            if (event.target === this.editor) this.saveSelection();
+        });
     }
 
-    watchEligibility(assistance, refresh) {
-        const faces = assistance.getRulesCardFaces?.(this.model) ?? [];
-        for (const [index, face] of faces.entries()) {
-            if (face === this.model) continue;
-            this.watch(`rules-eligibility-${index}`, face, assistance.eligibilityFields,
-                       refresh);
-        }
+    saveSelection() {
+        const selection = window.getSelection();
+        if (!this.editor.contains(selection?.anchorNode)
+            || !this.editor.contains(selection.focusNode)) return;
+        this.#lastSelection = this.jar.save();
+    }
+
+    restoreEditorFocus() {
+        const code = this.jar.toString();
+        const position = this.#lastSelection ?? { start: code.length, end: code.length };
+        this.editor.focus();
+        this.jar.restore({ ...position });
+        return position;
+    }
+
+    editSelection(edit) {
+        this.saveSelection();
+        const code = this.jar.toString();
+        const position = this.restoreEditorFocus();
+        const start = Math.min(position.start, position.end, code.length);
+        const end = Math.min(Math.max(position.start, position.end), code.length);
+        const { value, selection } = edit(code, start, end);
+        this.jar.recordHistory();
+        this.jar.updateCode(value, false);
+        this.jar.restore(selection);
+        this.jar.recordHistory();
+        this.#lastSelection = selection;
+        this.onChange(value);
     }
 
     refreshHighlighting() {
         const editor = this.editor;
         const position = editor.matches(':focus') ? this.jar.save() : null;
-        this.syntax(editor);
+        this.highlight(editor);
         if (position) this.jar.restore(position);
     }
 
     inputValue(value) {
-        this.jar.updateCode(value);
+        this.#lastSelection = undefined;
+        this.jar.updateCode(value, false);
         this.onChange(value);
     }
 
     loadValue() {
         if (this.jar.toString() === this.value) return;
-        this.jar.updateCode(this.value);
+        this.#lastSelection = undefined;
+        this.jar.updateCode(this.value, false);
     }
 
     renderLabel() {
         if (!this.field.label) return;
         const labelElement = document.createElement('div');
-        labelElement.className = 'field-label';
+        labelElement.className = 'code-field-label';
         labelElement.textContent = this.field.label;
         this.appendChild(labelElement);
     }
 
     render() {
         if (!this.model || !this.field) return;
+        this.jar?.destroy();
+        this.#lastSelection = undefined;
         this.innerHTML = '';
         this.renderLabel();
         const editor = document.createElement('div');
         editor.classList.add('codejar-editor');
         editor.classList.add(`language-${this.field.syntax || 'plaintext'}`);
         this.appendChild(editor);
-        this.jar = CodeJar(editor, this.syntax, {
+        this.jar = CodeJar(editor, target => this.highlight(target), {
             addClosing: this.addClosing,
             tab: '    ',
             spellcheck: false
         });
         this.loadValue();
+        this.jar.onUpdate(code => this.onChange(code));
     }
 
     async getChangedValue(code) {

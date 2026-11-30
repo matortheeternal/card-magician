@@ -129,6 +129,64 @@ describe('Card editing', () => {
            await clearFrontFace(reopened);
        }, 30000);
 
+    it('inserts rules text toolbar commands at the selection and saves the markup',
+       async () => {
+           const card = await createCard();
+           await setCardFields({ rulesText: 'Draw a card.' });
+           const rules = new FieldInteractor('rulesText', { faceKey: 'front' });
+           const field = rules.fieldElement;
+           const { editor, jar } = field;
+           const button = label => field.querySelector(`button[aria-label="${label}"]`);
+           const select = field.querySelector('select[aria-label="Structure"]');
+
+           const white = button('Insert white mana');
+           const toolbar = white.closest('cm-rules-text-toolbar');
+           expect(toolbar.getBoundingClientRect().bottom)
+               .toBeCloseTo(editor.getBoundingClientRect().top);
+           expect(getComputedStyle(white).borderTopWidth).toBe('0px');
+
+           editor.focus();
+           jar.restore({ start: 4, end: 0, dir: '<-' });
+           white.focus();
+           await cmTest.click(white);
+           expect(rules.value).toBe('{W} a card.');
+           expect(document.activeElement).toBe(editor);
+
+           const more = button('More symbols');
+           const extra = button('Insert symbol {W/U}');
+           const extraRow = extra.closest('[data-extra-symbols]');
+           expect(getComputedStyle(extraRow).display).toBe('none');
+           await cmTest.click(more);
+           expect(more.getAttribute('aria-expanded')).toBe('true');
+           expect(getComputedStyle(extraRow).display).toBe('flex');
+           await cmTest.click(extra);
+           expect(rules.value).toBe('{W}{W/U} a card.');
+           for (const color of 'WUBRG') {
+               const glyph = button(`Insert symbol {H/${color}}`).querySelector('.sym');
+               expect(glyph.style.backgroundImage)
+                   .toContain(`/symbols/flat/phyrexian/${color.toLowerCase()}.png`);
+           }
+           await cmTest.click(button('Insert symbol {H/W}'));
+           expect(rules.value).toBe('{W}{W/U}{H/W} a card.');
+
+           editor.dispatchEvent(new KeyboardEvent('keydown', {
+               key: '_', code: 'Minus', altKey: true, shiftKey: true,
+               bubbles: true, cancelable: true
+           }));
+           await cmTest.eventually(() => rules.value === '{W}{W/U}{H/W}— a card.');
+
+           select.focus();
+           select.value = 'modal';
+           select.dispatchEvent(new Event('change', { bubbles: true }));
+           const expected = '{W}{W/U}{H/W}— a card.\n\nChoose one —'
+               + '\n- First mode.\n- Second mode.';
+           await cmTest.eventually(() => rules.value === expected);
+           expect(window.getSelection().toString()).toBe('First mode.');
+           expect(select.value).toBe('');
+           await flushCard();
+           expectCardData((await readCardData(card)).front, { rulesText: expected });
+       });
+
     it('uses global editor preferences and remembers accepted and dismissed suggestions',
        async () => {
            await createCard();
@@ -439,7 +497,7 @@ describe('Card editing', () => {
         expect(editorPopup.matches(':popover-open')).toBeFalse();
         expect(panel.hidden).toBeFalse();
         const token = await cmTest.eventually(() =>
-            [...document.querySelectorAll('cm-code .inspection-highlight')]
+            [...document.querySelectorAll('.codejar-editor .inspection-highlight')]
                 .find(mark => mark.textContent === 'Treasure'));
         expect(token.textContent).toBe('Treasure');
         expect(restoredCardGroup.getAttribute('aria-selected')).toBe('true');

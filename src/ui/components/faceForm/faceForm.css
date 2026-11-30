@@ -21,7 +21,7 @@ cm-face-form, cm-options-form {
         font-size: var(--sl-font-size-x-large);
     }
 
-    cm-code .codejar-editor {
+    .codejar-editor {
         font-size: var(--sl-font-size-small);
     }
 

@@ -3,13 +3,20 @@ import { StationConverter } from './src/StationConverter.js';
 import { LevelConverter } from './src/LevelConverter.js';
 import { ListConverter } from './src/ListConverter.js';
 import { AbilityWordConverter } from './src/AbilityWordConverter.js';
+import { rulesTextToolbar } from './src/rulesTextToolbar.js';
 
 const L = localize('module-M15-text');
 
 export default class TextModule extends CardMagicianModule {
     static createFields() {
         return [
-            { id: 'rulesText', type: 'code', syntax: 'mtg', label: L`Rules Text` },
+            {
+                id: 'rulesText',
+                type: 'rulesText',
+                syntax: 'mtg',
+                label: L`Rules Text`,
+                toolbar: rulesTextToolbar
+            },
             { id: 'flavorText', type: 'textarea', label: L`Flavor Text`, default: null }
         ];
     }
