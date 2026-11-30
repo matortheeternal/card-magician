@@ -53,3 +53,15 @@ test('failed replacement preserves contents and cleans up', async () => {
         assert.deepEqual(await fs.readdir(temp), ['existing']);
     } finally { await fs.rm(temp, { recursive: true, force: true }); }
 });
+
+test('content initializes without a bundled scripts directory', async () => {
+    const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'card-magician-content-'));
+    try {
+        const source = path.join(temp, 'bundle');
+        const destination = path.join(temp, 'content');
+        await fs.mkdir(source);
+        const store = new ContentStore(source, destination, '1');
+        await store.update();
+        assert.deepEqual(await store.loadManifest(), { version: '1', files: {} });
+    } finally { await fs.rm(temp, { recursive: true, force: true }); }
+});

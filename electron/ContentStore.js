@@ -53,8 +53,12 @@ export default class ContentStore {
     }
 
     async installFolder(folder, previousFiles, files) {
-        const entries = await fs.readdir(path.join(this.source, folder), {
+        const directory = path.join(this.source, folder);
+        const entries = await fs.readdir(directory, {
             withFileTypes: true, recursive: true
+        }).catch(error => {
+            if (error.code === 'ENOENT') return [];
+            throw error;
         });
         for (const entry of entries) {
             if (!entry.isFile()) continue;
