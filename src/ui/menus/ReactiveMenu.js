@@ -15,6 +15,14 @@ export default class ReactiveMenu {
         return { label, value: label.toCamelCase(), items };
     }
 
+    desktopOnly(action) {
+        return { ...action, desktopOnly: true };
+    }
+
+    showInContext(action) {
+        return { ...action, showInContext: true };
+    }
+
     desktopMenuItem(label, action) {
         return {
             desktopOnly: true,

@@ -1,24 +1,9 @@
-import ReactiveMenu from './ReactiveMenu.js';
-import { editMenu } from './workspaceMenus.js';
+import EditMenu from './EditMenu.js';
 
-const L = localize('card-context-menu');
-
-export default class CardContextMenu extends ReactiveMenu {
+export default class CardContextMenu extends EditMenu {
     id = 'card-context';
-    title = L`Cards`;
 
     get items() {
-        const {
-            copy, paste, duplicateCards, moveTo, deleteCards
-        } = editMenu.cardCommands;
-        return [
-            copy,
-            paste,
-            duplicateCards,
-            this.DIVIDER,
-            moveTo,
-            this.DIVIDER,
-            deleteCards,
-        ];
+        return super.items.filter(item => item.showInContext);
     }
 }
