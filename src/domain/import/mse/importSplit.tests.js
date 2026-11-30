@@ -3,6 +3,7 @@ import MseFileAdapter from './MseFileAdapter.js';
 import { buildCard } from '../../card/cardBuilder.js';
 import ImageFieldValue from '../../card/ImageFieldValue.js';
 import { cardToCanvas } from '../../export/cardToCanvas/cardToCanvas.js';
+import { resolveFaceTemplate } from '../../template/templateRegistry.js';
 import { useGame } from '../../../shared/testing/gameFixture.js';
 import platform from '../../../shared/platformAdapter.js';
 import '../../../ui/components/cardFace/CardFace.js';
@@ -104,7 +105,7 @@ describe('MSE split import', () => {
         const image = await solidImage('#00ff00', 448, 151);
         const getImage = jasmine.createSpy('getImage').and.resolveTo(image);
         const { front } = await importSplit({ ...room, image: 'room.png' }, { getImage });
-        expect(front.splitLayout).toBe('room');
+        expect(front.template).toBe('magic/M15/Room');
         expect(front.roomText).toBe('(Unlock either door.)');
         expect(front.fuseText).toBeUndefined();
         expect(front.bottom.subType).toBe('Room');
@@ -144,7 +145,7 @@ describe('MSE split import', () => {
         expect(failures).toEqual([]);
         expect(project.cards.length).toBe(1);
         const { front } = project.cards[0];
-        expect(front.splitLayout).toBe('room');
+        expect(front.template).toBe('magic/M15/Room');
         expect(front.roomText).toBe('(Unlock either door.)');
         expect([front.bottom.name, front.top.name]).toEqual(['Gallery', 'Workshop']);
     });
@@ -172,7 +173,18 @@ describe('MSE split import', () => {
         }
     });
 
-    it('renders one Room type line and restores both in Split mode', async () => {
+    it('opens saved Split Rooms in the Room template and honors forced Split', () => {
+        const face = { template: 'magic/M15/Split', bottom: { subType: 'Room' } };
+        expect(resolveFaceTemplate({ ...face, splitLayout: 'auto' }).id)
+            .toBe('magic/M15/Room');
+        expect(resolveFaceTemplate({ ...face, splitLayout: 'split' }).id)
+            .toBe('magic/M15/Split');
+        expect(resolveFaceTemplate(face).id).toBe('magic/M15/Split');
+        const forcedRoom = { ...face, bottom: {}, splitLayout: 'room' };
+        expect(resolveFaceTemplate(forcedRoom).id).toBe('magic/M15/Room');
+    });
+
+    it('renders a Room with a shared type line, reminder, and spanning art', async () => {
         const cachePath = appEnvironment.paths.data + '/cache';
         await platform.createDirectory(cachePath + '/images');
         await platform.mount('/cache', cachePath);
@@ -188,18 +200,16 @@ describe('MSE split import', () => {
         try {
             await element.rendered();
             const root = front.dom.root;
-            const roomLayout = root.querySelector('.split-room');
-            const halfTypeLine = root.querySelector('.split-top .type-line');
-            expect(root.classList).toContain('room');
+            const roomLayout = root.querySelector('.room-shared');
             const frame = root.querySelector('.frame-room');
             expect(frame).not.toBeNull();
             expect(getComputedStyle(frame).width).toBe('482px');
-            expect(getComputedStyle(roomLayout).display).toBe('block');
+            expect(root.querySelectorAll('[module="Type"]').length).toBe(1);
+            expect(root.querySelectorAll('[module="Art"]').length).toBe(1);
             expect(roomLayout.querySelector('.type-line').textContent)
                 .toContain('Enchantment — Room');
             expect(roomLayout.textContent).toContain('(Unlock either door.)');
             const reminder = roomLayout.querySelector('[module="RoomText"]');
-            expect(getComputedStyle(halfTypeLine).display).toBe('none');
             const canvas = await cardToCanvas(element, { scale: 1 });
             const context = canvas.getContext('2d');
             expect([...context.getImageData(100, 250, 1, 1).data])
@@ -208,21 +218,6 @@ describe('MSE split import', () => {
                 const [red, green] = context.getImageData(x, 200, 1, 1).data;
                 expect(green - red).toBeGreaterThan(40);
             }
-            front.splitLayout = 'split';
-            changed(front, 'splitLayout');
-            await element.rendered();
-            expect(getComputedStyle(roomLayout).display).toBe('none');
-            expect(reminder.textContent.trim()).toBe('');
-            expect(getComputedStyle(halfTypeLine).display).toBe('flex');
-            const splitCanvas = await cardToCanvas(element, { scale: 1 });
-            const splitContext = splitCanvas.getContext('2d');
-            expect([...splitContext.getImageData(100, 250, 1, 1).data])
-                .not.toEqual([19, 216, 97, 255]);
-            front.splitLayout = 'auto';
-            changed(front, 'splitLayout');
-            await element.rendered();
-            expect(getComputedStyle(roomLayout).display).toBe('block');
-            expect(reminder.textContent).toContain('(Unlock either door.)');
             front.roomText = null;
             changed(front, 'roomText');
             await element.rendered();

@@ -1,0 +1,34 @@
+{
+  "id": "magic/M15/Room",
+  "gameId": "magic",
+  "gameVersion": "^0.2.0",
+  "label": "M15 Room",
+  "description": "Template for Magic Room cards with two doors and shared artwork.",
+  "author": "Mator",
+  "version": "0.1.0",
+  "card": [
+    "magic/M15/RoomFrame",
+    "magic/M15/CardLayout",
+    "magic/M15/RoomArt",
+    "magic/M15/Rarity",
+    "magic/M15/Footer",
+    "magic/M15/RoomText",
+    "magic/M15/AutoNumber"
+  ],
+  "subcards": {
+    "top": [
+      "magic/M15/Color",
+      "magic/M15/Name",
+      "magic/M15/Cost",
+      "magic/M15/Text"
+    ],
+    "bottom": [
+      "magic/M15/Color",
+      "magic/M15/Name",
+      "magic/M15/Cost",
+      "magic/M15/ColorIndicator",
+      "magic/M15/Type",
+      "magic/M15/Text"
+    ]
+  }
+}

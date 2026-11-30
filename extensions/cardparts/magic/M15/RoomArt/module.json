@@ -1,0 +1,10 @@
+{
+  "id": "magic/M15/RoomArt",
+  "gameId": "magic",
+  "description": "Renders continuous artwork across both Room doors.",
+  "author": "Mator",
+  "version": "0.1",
+  "dependencies": {
+    "magic/M15/Art": "^0.2"
+  }
+}

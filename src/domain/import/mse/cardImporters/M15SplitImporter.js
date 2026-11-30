@@ -20,7 +20,7 @@ export default class M15SplitImporter extends M15HalvesImporter {
     static expectedVersion = '2026-09-06';
 
     get template() {
-        return 'magic/M15/Split';
+        return this.isRoom ? 'magic/M15/Room' : 'magic/M15/Split';
     }
 
     get propertyGroups() {
@@ -67,13 +67,11 @@ export default class M15SplitImporter extends M15HalvesImporter {
 
     importSplitText(face) {
         if (this.isRoom) {
-            face.splitLayout = 'room';
             const text = this.mseCard.rule_text_4
                 || (this.isLegacyRoomStyle && this.mseCard.rule_text_3);
             if (text) face.roomText = convertRulesText(text);
             return;
         }
-        if (this.hasRoomSubtype) face.splitLayout = 'split';
         const text = this.mseCard.rule_text_3;
         if (text) face.fuseText = convertRulesText(text);
     }

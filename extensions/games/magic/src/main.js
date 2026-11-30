@@ -79,6 +79,8 @@ function randomId() {
     return Math.random().toString(36).substring(2, 10);
 }
 
+const ROOM_SUBTYPE = /\broom\b/i;
+
 export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
@@ -178,6 +180,13 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get defaultTemplateId() {
         return 'magic/M15/Main';
+    }
+
+    resolveLegacyTemplateId(templateId, face) {
+        if (templateId !== 'magic/M15/Split') return;
+        if (face.splitLayout === 'room') return 'magic/M15/Room';
+        if (face.splitLayout !== 'auto') return;
+        if (ROOM_SUBTYPE.test(face.bottom?.subType ?? '')) return 'magic/M15/Room';
     }
 
     addComputedProps(cardFace) {

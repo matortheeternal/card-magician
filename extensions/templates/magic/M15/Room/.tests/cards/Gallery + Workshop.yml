@@ -1,6 +1,5 @@
 front:
-  template: magic/M15/Split
-  splitLayout: auto
+  template: magic/M15/Room
   rarity: rare
   illustrator: ""
   commonSymbolStyle: standard

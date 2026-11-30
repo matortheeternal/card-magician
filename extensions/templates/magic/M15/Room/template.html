@@ -1,0 +1,40 @@
+<module-container module="RoomFrame"></module-container>
+<div class="room-art">
+    <div class="inner-card">
+        <module-container module="Art"></module-container>
+    </div>
+</div>
+<div class="room-shared">
+    <div class="inner-card">
+        <div class="type-line">
+            <module-container subcard="bottom" module="ColorIndicator"></module-container>
+            <module-container subcard="bottom" module="Type"></module-container>
+            <module-container module="Rarity"></module-container>
+        </div>
+        <module-container module="RoomText"></module-container>
+    </div>
+</div>
+<div class="room-door">
+    <div class="inner-card">
+        <div class="header">
+            <module-container subcard="top" module="Name"></module-container>
+            <module-container subcard="top" module="Cost"></module-container>
+        </div>
+
+        <module-container subcard="top" module="Text"></module-container>
+    </div>
+</div>
+<div class="room-door room-bottom">
+    <div class="inner-card">
+        <div class="header">
+            <module-container subcard="bottom" module="Name"></module-container>
+            <module-container subcard="bottom" module="Cost"></module-container>
+        </div>
+
+        <module-container subcard="bottom" module="Text"></module-container>
+    </div>
+</div>
+<div class="footer">
+    <module-container module="Footer" render="renderInfo"></module-container>
+    <module-container module="Footer" render="renderLegal"></module-container>
+</div>

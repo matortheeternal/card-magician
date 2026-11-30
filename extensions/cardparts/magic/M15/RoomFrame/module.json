@@ -1,0 +1,10 @@
+{
+  "id": "magic/M15/RoomFrame",
+  "gameId": "magic",
+  "description": "Defines the shared Room frame and border for two doors.",
+  "author": "Mator",
+  "version": "0.1",
+  "dependencies": {
+    "magic/M15/Frame": "^0.2"
+  }
+}

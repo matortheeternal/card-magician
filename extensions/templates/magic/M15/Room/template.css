@@ -1,0 +1,132 @@
+:host > div {
+    padding: 8px !important;
+}
+
+.room-door, .room-shared, .room-art {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 345px;
+    container-type: size;
+}
+
+.room-door {
+    height: 241px;
+}
+
+.room-shared, .room-art {
+    height: 482px;
+}
+
+.room-art {
+    z-index: 0;
+}
+
+.frame-room {
+    top: 78.5px;
+    left: -53.5px;
+    width: 482px;
+    height: 345px;
+    transform: rotate(-90deg);
+}
+
+.room-shared, .room-door {
+    z-index: 2;
+}
+
+.room-bottom {
+    top: 252px;
+}
+
+.room-door module-container[module="Text"] {
+    position: absolute;
+    top: 249px;
+    width: 100%;
+    height: 96px;
+}
+
+.room-art module-container[module="Art"] {
+    position: absolute;
+    top: 35px;
+    left: 17px;
+    width: 448px;
+    height: 214px;
+    border: 0;
+    margin: 0;
+
+    img {
+        object-fit: cover;
+    }
+}
+
+.room-shared .type-line {
+    position: absolute;
+    top: 188px;
+    left: 15px;
+    width: 452px;
+    height: 21px;
+    padding: 0 8px;
+    margin: 0;
+    color: white;
+
+    module-container[module="Rarity"] {
+        margin-top: 0;
+    }
+}
+
+module-container[module="RoomText"] {
+    position: absolute;
+    top: 210px;
+    left: 26px;
+    width: 430px;
+    height: 36px;
+    display: flex;
+    color: white;
+    text-align: center;
+
+    .text {
+        font-size: 14px;
+    }
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.inner-card {
+    height: 100cqw;
+    width: 100cqh;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    display: flex;
+    flex-direction: column;
+
+    .header {
+        padding: 6px 15px 4px 16px;
+        height: 31px;
+    }
+
+    module-container[module="Cost"] {
+        padding: 2px 4px;
+    }
+
+    module-container[module="Type"] {
+        font-size: 14px;
+    }
+
+    module-container[module="Rarity"] {
+        max-height: 14px;
+        min-width: 14px;
+    }
+
+    module-container[module="Text"] {
+        padding: 8px 20px 4px 18px;
+        font-size: 18px;
+    }
+}
+
+:host(.back) module-container[module="Name"] {
+    color: black !important;
+}

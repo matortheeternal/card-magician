@@ -1,29 +1,12 @@
 import FrameModule from '../Frame/main.js';
 import SplitFrame from './src/SplitFrame.js';
 import FusedSplitFrame from './src/FusedSplitFrame.js';
-import RoomSplitFrame from './src/RoomSplitFrame.js';
 import sideVars from './src/sideVars.js';
 
-const L = localize('module-M15-split-frame');
 const SPLIT_OPTIONS = ['borderColor'];
-const ROOM_SUBTYPE = /\broom\b/i;
 
 export default class SplitFrameModule extends FrameModule {
     halfVars = {};
-
-    static createFields() {
-        return [{
-            id: 'splitLayout',
-            type: 'select',
-            label: L`Split Layout`,
-            default: 'auto',
-            options: [
-                { id: 'auto', name: L`Auto` },
-                { id: 'split', name: L`Split` },
-                { id: 'room', name: L`Room` }
-            ]
-        }];
-    }
 
     static createOptions() {
         return super.createOptions().filter(opt => SPLIT_OPTIONS.includes(opt.id));
@@ -31,24 +14,7 @@ export default class SplitFrameModule extends FrameModule {
 
     async init(card) {
         card.canRotate = true;
-        card.frames = [RoomSplitFrame, FusedSplitFrame, SplitFrame];
-        card.isRoom = () => {
-            if (card.splitLayout === 'room') return true;
-            if (card.splitLayout === 'split') return false;
-            return ROOM_SUBTYPE.test(card.bottom?.subType ?? '');
-        };
-        this.updateSplitType(card);
-    }
-
-    updateSplitType(card) {
-        card.showRoom = card.isRoom();
-        card.showFuse = !card.showRoom;
-        changed(card, ['showRoom', 'showFuse']);
-    }
-
-    updateLayout(card) {
-        this.updateSplitType(card);
-        return this.updateFrame(card);
+        card.frames = [FusedSplitFrame, SplitFrame];
     }
 
     get cardClasses() {
@@ -100,23 +66,14 @@ export default class SplitFrameModule extends FrameModule {
     bind(card, watch) {
         super.bind(card, watch);
         watch(card, 'fuseText', () => this.updateFrame(card));
-        watch(card, 'splitLayout', () => this.updateLayout(card));
-        watch(card.bottom, 'subType', () => this.updateLayout(card));
         watch(card, 'activeFrame', async () => {
             await this.updateTopFrame(card);
             await this.updateBottomFrame(card);
         });
         watch(card.top, ['colorIdentity', 'parent'],
-              () => this.updateSideFrame(card, 'top'));
+              () => this.updateTopFrame(card));
         watch(card.bottom, ['colorIdentity', 'parent'],
-              () => this.updateSideFrame(card, 'bottom'));
-    }
-
-    updateSideFrame(card, side) {
-        if (card.isRoom()) return this.updateFrame(card);
-        return side === 'top'
-            ? this.updateTopFrame(card)
-            : this.updateBottomFrame(card);
+              () => this.updateBottomFrame(card));
     }
 
     renderTop() {

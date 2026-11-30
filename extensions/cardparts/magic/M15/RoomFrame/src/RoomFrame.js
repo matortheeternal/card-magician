@@ -1,22 +1,20 @@
-import SplitFrame from './SplitFrame.js';
+import CardFrame from '../../Frame/src/CardFrame.js';
+import Frame from '../../Frame/src/mixins/Frame.js';
+import Border from '../../Frame/src/mixins/Border.js';
 
 const SEAM_BLEND = 0.058;
 
-export default class RoomSplitFrame extends SplitFrame {
-    static matches(card) {
-        return card.isRoom();
-    }
-
-    get cardClasses() {
-        return ['room'];
-    }
-
+export default class RoomFrame extends CardFrame.with(Frame, Border) {
     get artDimensions() {
         return { width: 448, height: 214 };
     }
 
     get borderMaskFilename() {
         return 'room.png';
+    }
+
+    resolveAssetPath(path) {
+        return new URL(`../assets/${path}`, import.meta.url).pathname;
     }
 
     async resolveBorder(card) {
@@ -26,12 +24,12 @@ export default class RoomSplitFrame extends SplitFrame {
     }
 
     get frameFolder() {
-        return this.resolveSplitAssetPath('frame/room-overlay');
+        return this.resolveAssetPath('frame');
     }
 
     roomImage(subcard, blendCoords) {
         return this.forSubcard(subcard).resolveColored(this.frameFolder, subcard, {
-            ext: this.frameExt, blendCoords
+            ext: '.png', blendCoords
         });
     }
 
@@ -42,17 +40,5 @@ export default class RoomSplitFrame extends SplitFrame {
         const image = this.ctx.linearBlend(left, right, 0.5 - SEAM_BLEND, 0,
                                            0.5 + SEAM_BLEND, 0);
         return this.background('room', image, 1);
-    }
-
-    resolveTopFrame() {
-        return null;
-    }
-
-    resolveBottomFrame() {
-        return null;
-    }
-
-    resolveHalfTexture() {
-        return null;
     }
 }

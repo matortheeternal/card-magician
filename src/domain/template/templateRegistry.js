@@ -85,8 +85,11 @@ export function getPreferredTemplateDefault(
 export function resolveFaceTemplate(
     face, game = activeGame, project = window.activeProject
 ) {
-    if (face.template !== AUTO_TEMPLATE)
-        return getTemplate(face.template ?? game.defaultTemplateId);
+    if (face.template !== AUTO_TEMPLATE) {
+        const template = getTemplate(face.template ?? game.defaultTemplateId);
+        const replacementId = game.resolveLegacyTemplateId?.(template?.id, face);
+        return replacementId ? getTemplate(replacementId) ?? template : template;
+    }
     const fallback = getPreferredTemplateDefault(game, project);
     const family = getTemplateFamily(fallback);
     const candidates = getGameTemplates(game.id)

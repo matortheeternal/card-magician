@@ -1,16 +1,10 @@
-<form-field field-id="splitLayout"></form-field>
 <form-field field-id="artImage"></form-field>
 <form-group>
     <form-field field-id="rarity"></form-field>
     <form-field field-id="illustrator"></form-field>
 </form-group>
 
-<form-group show="showFuse" class="single-column">
-    <form-field field-id="fuseText" optional></form-field>
-</form-group>
-<form-group show="showRoom" class="single-column">
-    <form-field field-id="roomText" optional></form-field>
-</form-group>
+<form-field field-id="fuseText" optional></form-field>
 
 <form-group group-id="footerOverrides" label="Footer Overrides"
             show="showFooterOverrides" optional>
@@ -43,7 +37,7 @@
     <form-field model-key="top" field-id="manaCost"></form-field>
     <form-field model-key="top" field-id="colorOverride"></form-field>
 </form-group>
-<form-group group-id="type" show="showFuse">
+<form-group model-key="top" group-id="type">
     <form-field model-key="top" field-id="superType"></form-field>
     <form-field model-key="top" field-id="subType"></form-field>
 </form-group>

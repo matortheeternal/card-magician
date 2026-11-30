@@ -17,11 +17,10 @@ export default class RoomTextModule extends CardMagicianModule {
     }
 
     bind(card, watch) {
-        watch(card, ['showRoom', 'roomText', 'symbolOrder'], () => this.requestRender());
+        watch(card, ['roomText', 'symbolOrder'], () => this.requestRender());
     }
 
     render(card) {
-        if (!card.showRoom) return '';
         const text = card.roomText || DEFAULT_ROOM_TEXT;
         const html = textToHTML(this.escapeHTML(text), card);
         return (

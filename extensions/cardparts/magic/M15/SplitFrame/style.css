@@ -5,7 +5,3 @@
 .split-bottom {
     --pt-background: var(--bottom-pt-background);
 }
-
-.room .split-bottom {
-    top: 252px;
-}
