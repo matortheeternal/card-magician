@@ -25,7 +25,7 @@
 .split-fuse {
     position: absolute;
     top: 239px;
-    left: 127px;
+    left: 128.5px;
     width: 440px;
     height: 22px;
     transform: rotate(-90deg);
@@ -37,7 +37,7 @@
     }
 
     .text {
-        font-size: 14.5px;
+        font-size: 14px;
     }
 }
 
@@ -91,7 +91,7 @@
 
     module-container[module="Text"] {
         height: 135px;
-        padding: 4px 20px 4px 18px;
+        padding: 8px 20px 4px 18px;
         font-size: 18px;
     }
 }
