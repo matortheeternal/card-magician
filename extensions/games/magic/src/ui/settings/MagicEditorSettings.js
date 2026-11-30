@@ -1,7 +1,6 @@
 const L = localize('game-magic');
 
 const editorSettings = [
-    { id: 'highlightUnrecognizedRules', label: L`Underline unrecognized rules text` },
     { id: 'suggestOracleTags', label: L`Suggest card tags` }
 ];
 

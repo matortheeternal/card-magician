@@ -47,6 +47,11 @@ describe('Inspections', () => {
         const white = settings.querySelector(WHITE_TIER);
         expect(white.value).toBe(inspection.tiers.W);
         changeValue(white, 'primary');
+        const displayField = settings.querySelector('form-field[field-id="display"]');
+        const display = displayField.querySelector('sl-select');
+        expect(getComputedStyle(displayField).maxInlineSize).not.toBe('none');
+        expect(display.value).toBe('editor-and-scan');
+        changeValue(display, 'scan-only');
         await cmTest.click(settings.querySelector(
             'cm-inspection-exceptions li[data-index="0"] button[data-color="W"]'));
         const exceptions = inspection.exceptions
@@ -57,10 +62,12 @@ describe('Inspections', () => {
 
         const overrides = await eventually(async () => {
             const saved = await YAMLSerializer.load(activeProject.filePath);
-            return saved.inspectionOverrides?.[inspection.id];
+            const entry = saved.inspectionOverrides?.[inspection.id];
+            return entry?.display && entry.exceptions && entry;
         });
         expect(overrides).toEqual({
             disabled: true,
+            display: 'scan-only',
             tiers: { W: 'primary' },
             exceptions
         });

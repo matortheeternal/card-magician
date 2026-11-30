@@ -9,6 +9,8 @@ import { hasRulesText } from './faceTraits.js';
 import parsedRules from './parsedRules.js';
 import rulesRange from './rulesRange.js';
 
+import { IN_EDITOR_AND_SCAN, LEGACY_UNDERLINE_KEY } from './inspectionDisplay.js';
+
 import pieFindingMessage from './pieFindingMessage.js';
 
 function pieFace(face, card) {
@@ -19,6 +21,7 @@ function pieFace(face, card) {
 
 export default class CardInspector {
     settingsId = 'cm-magic-inspection-settings';
+    editorDisplayConfigKey = LEGACY_UNDERLINE_KEY;
     #pie;
     #overridesKey;
 
@@ -49,7 +52,13 @@ export default class CardInspector {
         return findings;
     }
 
-    *inspectProject(project, showUnrecognized) {
+    editorFindings(findings, project, config) {
+        const overrides = new InspectionOverrides(project, [], config);
+        return findings.filter(({ ignored, inspectionId }) =>
+            !ignored && overrides.displayOf(inspectionId) === IN_EDITOR_AND_SCAN);
+    }
+
+    *inspectProject(project) {
         const cards = [...project.cards];
         const contexts = new Map();
         for (const inspection of CARD_INSPECTIONS) {
@@ -57,16 +66,15 @@ export default class CardInspector {
                 contexts.set(inspection.id, inspection.projectContext(cards));
         }
         for (const card of cards)
-            yield [card, this.inspect(card, project, showUnrecognized, contexts)];
+            yield [card, this.inspect(card, project, contexts)];
     }
 
-    inspect(card, project, showUnrecognized, contexts) {
+    inspect(card, project, contexts) {
         if (!isOracleCard(card)) return [];
         const overrides = new InspectionOverrides(project, CARD_INSPECTIONS);
         const findings = [];
         for (const inspection of CARD_INSPECTIONS) {
             if (!overrides.isEnabled(inspection.id)) continue;
-            if (inspection.id === 'unrecognized-text' && !showUnrecognized) continue;
             const context = contexts?.get(inspection.id);
             const result = inspection.inspectCard?.(card, project, context)
                 ?? inspection.inspect([card], project);

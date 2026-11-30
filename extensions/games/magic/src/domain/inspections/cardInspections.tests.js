@@ -2,6 +2,9 @@ import { useGame } from '../../../../../../src/shared/testing/gameFixture.js';
 import CardInspector from './CardInspector.js';
 import { CARD_INSPECTIONS } from './cardInspections.js';
 import InspectionOverrides from './InspectionOverrides.js';
+import {
+    IN_EDITOR_AND_SCAN, IN_SCAN_ONLY, LEGACY_UNDERLINE_KEY
+} from './inspectionDisplay.js';
 
 function inspectionById(id) {
     return CARD_INSPECTIONS.find(inspection => inspection.id === id);
@@ -46,7 +49,7 @@ describe('Card inspections', () => {
         edited.baseCard = saved;
         const project = { cards: [saved, peer] };
         const parse = spyOn(activeGame.oracleAssistance, 'parse').and.callThrough();
-        const result = new CardInspector().inspect(edited, project, true);
+        const result = new CardInspector().inspect(edited, project);
         expect(parse).toHaveBeenCalled();
         expect(parse.calls.allArgs().every(([face]) => face === edited.front)).toBeTrue();
         expect(result.every(finding => finding.card === edited)).toBeTrue();
@@ -58,13 +61,57 @@ describe('Card inspections', () => {
             .toBe('enters the battlefield');
     });
 
+    it('uses the old underline preference as the project default', () => {
+        const id = 'unrecognized-text';
+        const config = new Map();
+        const project = {};
+        const overrides = new InspectionOverrides(project, CARD_INSPECTIONS, config);
+        expect(overrides.displayOf(id)).toBe(IN_SCAN_ONLY);
+
+        config.set(LEGACY_UNDERLINE_KEY, true);
+        expect(overrides.displayOf(id)).toBe(IN_EDITOR_AND_SCAN);
+        overrides.setDisplay(id, IN_SCAN_ONLY);
+        expect(overrides.displayOf(id)).toBe(IN_SCAN_ONLY);
+
+        const other = new InspectionOverrides({}, CARD_INSPECTIONS, config);
+        expect(other.displayOf(id)).toBe(IN_EDITOR_AND_SCAN);
+        overrides.reset(id);
+        expect(overrides.displayOf(id)).toBe(IN_EDITOR_AND_SCAN);
+    });
+
+    it('reports quiet findings in scans until the inspection is disabled', () => {
+        const id = 'unrecognized-text';
+        const target = card(rules('Invent the moon.'));
+        const project = { cards: [target] };
+        const config = new Map([[LEGACY_UNDERLINE_KEY, true]]);
+        const inspector = new CardInspector();
+        const overrides = new InspectionOverrides(project, CARD_INSPECTIONS, config);
+        const scanned = () => [...inspector.inspectProject(project)][0][1]
+            .some(item => item.inspectionId === id);
+        const inEditor = () => {
+            const findings = inspector.inspect(target, project);
+            return inspector.editorFindings(findings, project, config)
+                .some(item => item.inspectionId === id);
+        };
+
+        expect(inEditor()).toBeTrue();
+        overrides.setDisplay(id, IN_SCAN_ONLY);
+        expect(inEditor()).toBeFalse();
+        expect(scanned()).toBeTrue();
+        overrides.setEnabled([id], false);
+        expect(scanned()).toBeFalse();
+        overrides.setEnabled([id], true);
+        expect(scanned()).toBeTrue();
+        expect(inEditor()).toBeFalse();
+    });
+
     it('honors color pie overrides on the inspected face', () => {
         const front = creature({ manaCost: '{R}' });
         const back = rules('Destroy target creature.', { manaCost: '{U}' });
         const target = card(front, back);
         const inspector = new CardInspector();
         const project = {};
-        const flags = () => inspector.inspect(target, project, true)
+        const flags = () => inspector.inspect(target, project)
             .filter(item => item.inspectionId === 'destroy-creature');
         expect(flags()).toEqual([jasmine.objectContaining({
             face: back,
@@ -80,7 +127,7 @@ describe('Card inspections', () => {
         const inspect = (manaCost, tiers) => {
             const target = card(rules('Destroy target creature.', { manaCost }));
             const project = { inspectionOverrides: { [inspectionId]: { tiers } } };
-            return inspector.inspect(target, project, true)
+            return inspector.inspect(target, project)
                 .find(item => item.inspectionId === inspectionId)?.message;
         };
         expect(inspect('{B}', { B: 'none' })).toBe('Pie break in black.');

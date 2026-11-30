@@ -1,3 +1,4 @@
+import { defaultDisplay } from './inspectionDisplay.js';
 import { sameExceptions, storedException } from './exceptionLists.js';
 
 function setOrDelete(record, key, value, isDefault) {
@@ -21,8 +22,9 @@ function clearEntry(entry) {
 }
 
 export default class InspectionOverrides {
-    constructor(project, inspections) {
+    constructor(project, inspections, config) {
         this.project = project;
+        this.config = config;
         this.inspections = new Map(inspections.map(item => [item.id, item]));
     }
 
@@ -45,6 +47,10 @@ export default class InspectionOverrides {
         return Boolean(this.all[id]);
     }
 
+    displayOf(id) {
+        return this.all[id]?.display ?? defaultDisplay(id, this.config);
+    }
+
     tiersOf(inspection) {
         return { ...inspection.tiers, ...this.all[inspection.id]?.tiers };
     }
@@ -58,6 +64,11 @@ export default class InspectionOverrides {
             const isDefault = enabled === enabledByDefault(this.inspections.get(id));
             setOrDelete(entry, 'disabled', !enabled, isDefault);
         });
+    }
+
+    setDisplay(id, display) {
+        const isDefault = display === defaultDisplay(id, this.config);
+        this.update([id], entry => setOrDelete(entry, 'display', display, isDefault));
     }
 
     setTier(inspection, color, tier) {

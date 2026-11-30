@@ -12,6 +12,11 @@ cm-magic-inspection-settings {
         padding: var(--sl-spacing-large);
     }
 
+    form-field[field-id="display"] {
+        display: block;
+        max-inline-size: 20rem;
+    }
+
     .inspection-heading {
         display: flex;
         align-items: center;

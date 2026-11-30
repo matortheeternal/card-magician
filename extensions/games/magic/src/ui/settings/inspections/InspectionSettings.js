@@ -4,12 +4,24 @@ import './InspectionTiers.js';
 import './InspectionExceptions.js';
 import './InspectionExamples.js';
 import element from './element.js';
+import {
+    IN_EDITOR_AND_SCAN, IN_SCAN_ONLY
+} from '../../../domain/inspections/inspectionDisplay.js';
 import InspectionOverrides from '../../../domain/inspections/InspectionOverrides.js';
 import {
     colorSearchUrl, inspectionSearchUrl
 } from '../../../domain/inspections/scryfallSearch.js';
 
 const L = localize('game-magic');
+const DISPLAY_FIELD = {
+    id: 'display',
+    label: L`Show findings`,
+    type: 'select',
+    options: [
+        { id: IN_EDITOR_AND_SCAN, name: L`In editor and project scan` },
+        { id: IN_SCAN_ONLY, name: L`In project scan only` }
+    ]
+};
 
 function searchButton(inspection) {
     const button = element('sl-button', L`Scryfall`);
@@ -39,8 +51,13 @@ export default class InspectionSettings extends CardMagicianSettings {
         return [];
     }
 
+    fields = [DISPLAY_FIELD];
+    model = {};
+
     get overrides() {
-        return new InspectionOverrides(activeProject, activeGame.inspections);
+        return new InspectionOverrides(
+            activeProject, activeGame.inspections, activeGame.config
+        );
     }
 
     get selectedInspection() {
@@ -71,6 +88,7 @@ export default class InspectionSettings extends CardMagicianSettings {
     }
 
     bind() {
+        this.on('cm-field-changed', event => this.saveDisplay(event.detail.newValue));
         this.on('inspection-select', () => this.showSelected());
         this.on('inspections-toggle', event => this.toggleInspections(event.detail));
         this.on('inspection-tier-change', event => this.saveTier(event.detail));
@@ -104,6 +122,11 @@ export default class InspectionSettings extends CardMagicianSettings {
         this.saveChange(() => this.overrides.setEnabled(ids, enabled));
     }
 
+    saveDisplay(display) {
+        const { id } = this.selectedInspection;
+        this.saveChange(() => this.overrides.setDisplay(id, display));
+    }
+
     saveTier({ color, tier }) {
         const inspection = this.selectedInspection;
         this.saveChange(() => this.overrides.setTier(inspection, color, tier));
@@ -125,15 +148,21 @@ export default class InspectionSettings extends CardMagicianSettings {
 
     reset() {
         const inspection = this.selectedInspection;
-        this.saveChange(() => this.overrides.reset(inspection.id));
-        this.tree.setEnabled([inspection.id], this.overrides.isEnabled(inspection.id));
+        const { id } = inspection;
+        this.saveChange(() => this.overrides.reset(id));
+        this.tree.setEnabled([id], this.overrides.isEnabled(id));
         this.renderDetail(inspection);
+    }
+
+    updateResetButton() {
+        if (this.resetButton)
+            this.resetButton.disabled = !this.overrides.has(this.tree.selectedId);
     }
 
     saveChange(change) {
         change();
         changed(activeProject, 'inspectionOverrides');
-        this.resetButton.disabled = !this.overrides.has(this.tree.selectedId);
+        this.updateResetButton();
         this.emit('project-changed');
     }
 
@@ -145,6 +174,7 @@ export default class InspectionSettings extends CardMagicianSettings {
             const resolution = L`Available resolution: ${inspection.resolution}`;
             this.detail.append(element('p', resolution));
         }
+        this.renderDisplay(inspection.id);
         if (inspection.tiers) this.renderTiers(inspection);
         if (inspection.conditions?.length) this.renderExceptions(inspection);
         if (inspection.example) this.renderExamples(inspection);
@@ -161,6 +191,15 @@ export default class InspectionSettings extends CardMagicianSettings {
         const heading = element('header', undefined, 'inspection-heading');
         heading.append(element('h2', inspection.title), actions);
         return heading;
+    }
+
+    renderDisplay(id) {
+        this.model = { display: this.overrides.displayOf(id) };
+        const field = element('form-field');
+        field.setAttribute('field-id', DISPLAY_FIELD.id);
+        const form = element('form');
+        form.append(field);
+        this.detail.append(form);
     }
 
     renderTiers(inspection) {

@@ -185,6 +185,9 @@ export default class ProjectInspections extends ReactiveComponent {
         this.status.textContent = '';
         const removeDeleted = () => this.removeDeletedCards();
         this.watch('cards', project, 'cards', removeDeleted);
+        this.watch('inspection-overrides', project, 'inspectionOverrides', () => {
+            if (this.#scannedCards || this.scanButton.disabled) void this.scan();
+        });
     }
 
     removeDeletedCards() {
@@ -229,7 +232,7 @@ export default class ProjectInspections extends ReactiveComponent {
     async collect(id) {
         const project = this.#project;
         const game = window.activeGame;
-        const scanned = game.cardInspector.inspectProject(project, true);
+        const scanned = game.cardInspector.inspectProject(project);
         let deadline = performance.now() + CHUNK_TIME;
         let nextPublish = 0;
         for (const [card, items] of scanned) {

@@ -164,8 +164,10 @@ class CardForm extends ReactiveComponent {
         clearTimeout(this.#inspectionTimer);
         if (!this.editorCard || !window.activeGame?.cardInspector) return;
         const refresh = () => this.scheduleInspections();
-        const { config, oracleAssistance } = window.activeGame;
-        this.watch('inspection-config', config, 'highlightUnrecognizedRules', refresh);
+        const game = window.activeGame;
+        const { config, oracleAssistance, cardInspector } = game;
+        this.watch('inspection-config', config, cardInspector.editorDisplayConfigKey,
+                   refresh);
         const projectFields = [
             ...oracleAssistance.definitionFields, 'inspectionOverrides', 'illustrator'
         ];
@@ -190,12 +192,10 @@ class CardForm extends ReactiveComponent {
         const card = this.editorCard;
         if (!game?.cardInspector || !project || !card || !this.isConnected) return;
         try {
-            const showUnrecognized = game.config.get('highlightUnrecognizedRules');
-            const findings = game.cardInspector.inspect(card, project, true);
+            const { cardInspector, config } = game;
+            const findings = cardInspector.inspect(card, project);
             const described = describeFindings(findings, game.inspections);
-            const visible = described.filter(item =>
-                !item.ignored
-                && (showUnrecognized || item.location?.style !== 'underline'));
+            const visible = cardInspector.editorFindings(described, project, config);
             this.inspectionPopup.close();
             presentInspections(visible, this.inspectionFields, this.inspectionSummary);
             this.emit('card-inspections-updated', {

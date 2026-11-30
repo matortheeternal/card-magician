@@ -14,6 +14,8 @@ import { reopenProject } from '../shared/testing/steps/projects.js';
 import { searchTags, tagManager } from '../domain/game/tagManager.js';
 import { redo, undo } from '../shared/testing/steps/editMenu.js';
 
+const UNRECOGNIZED_ID = 'unrecognized-text';
+
 const RULES_TEXT = 'Flying\n\nIf a source you control would deal damage to an opponent, '
     + 'it deals double that damage instead.';
 
@@ -240,8 +242,7 @@ describe('Card editing', () => {
            expect(controls.top).toBeCloseTo(header.bottom);
            expect(controls.bottom).toBeCloseTo(actions.top);
            expect(getComputedStyle(controlsColumn).borderInlineEndWidth).toBe('1px');
-           const columnWidth = controls.width + previewColumn.width;
-           expect(previewColumn.width / columnWidth).toBeCloseTo(9 / 19);
+           expect(previewColumn.width).toBeCloseTo(controls.width);
            const choices = modal.querySelectorAll('form-field cm-reminder-text-choice');
            const [first, second, , flying] = choices;
            expect(first.value).toBe(staticText);
@@ -287,7 +288,7 @@ describe('Card editing', () => {
            expectCardData((await readCardData(card)).front, { rulesText: configured });
        });
 
-    it('uses global editor preferences and remembers accepted and dismissed suggestions',
+    it('uses inspection display settings and remembers tag suggestions',
        async () => {
            await createCard();
            const rulesText = 'Choose one —\n- Draw a card. (Invent {2} moons.)'
@@ -308,9 +309,16 @@ describe('Card editing', () => {
            await cmTest.click(settings.querySelector(suggestToggle));
            expect(getComputedStyle(suggestions).flexWrap).toBe('wrap');
            expect(marks()).toEqual([]);
-           await cmTest.click(
-               settings.querySelector('[data-setting="highlightUnrecognizedRules"]')
+           const inspections = await selectSettingsTab(
+               workspace, 'cm-magic-inspection-settings'
            );
+           inspections.selectInspection(UNRECOGNIZED_ID);
+           const display = inspections.querySelector('form-field[field-id="display"]');
+           expect(display.fieldElement.value).toBe('scan-only');
+           display.fieldElement.inputValue('editor-and-scan');
+           await cmTest.eventually(() =>
+               activeProject.inspectionOverrides?.[UNRECOGNIZED_ID]?.display
+               === 'editor-and-scan');
            await cmTest.closeSettings();
 
            expect(editor.textContent).toBe(rulesText);
@@ -370,7 +378,8 @@ describe('Card editing', () => {
            await config.flush();
            const stored = JSON.parse(await platform.getStoredData(config.key));
            expect(stored.suggestOracleTags).toBeTrue();
-           expect(stored.highlightUnrecognizedRules).toBeTrue();
+           expect(project.inspectionOverrides[UNRECOGNIZED_ID].display)
+               .toBe('editor-and-scan');
            const [card] = project.cards;
            expect(card.tags).toEqual(['pure-draw']);
            expect(card.dismissedTags).toEqual(['modal']);
