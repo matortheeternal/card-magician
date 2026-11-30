@@ -43,11 +43,11 @@ export default class CardList extends ReactiveComponent {
     bind() {
         this.hotkeys = [
             registerHotkey(
-                'select-previous-card', () => L`Select previous card`, 'ArrowUp',
+                'cards', 'select-previous-card', () => L`Select previous card`, 'ArrowUp',
                 () => this.listView.moveSelection(-1)
             ),
             registerHotkey(
-                'select-next-card', () => L`Select next card`, 'ArrowDown',
+                'cards', 'select-next-card', () => L`Select next card`, 'ArrowDown',
                 () => this.listView.moveSelection(1)
             )
         ];

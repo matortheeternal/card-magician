@@ -9,43 +9,43 @@ import * as historySystem from '../systems/historySystem.js';
 const L = localize('title-bar');
 
 const copy = registerHotkey(
-    'copy', () => L`Copy`, 'Ctrl+C',
+    'editing', 'copy', () => L`Copy`, 'Ctrl+C',
     () => executeAction('copy')
 );
 const paste = registerHotkey(
-    'paste', () => L`Paste`, 'Ctrl+V',
+    'editing', 'paste', () => L`Paste`, 'Ctrl+V',
     () => executeAction('paste')
 );
 const deleteCards = registerHotkey(
-    'delete-selected-cards', () => L`Delete Cards`, 'Delete',
+    'editing', 'delete-selected-cards', () => L`Delete Cards`, 'Delete',
     () => executeAction('delete-selected-cards')
 );
 const duplicateCards = registerHotkey(
-    'duplicate-selected-cards', () => L`Duplicate Cards`, 'Ctrl+D',
+    'editing', 'duplicate-selected-cards', () => L`Duplicate Cards`, 'Ctrl+D',
     () => executeAction('duplicate-selected-cards')
 );
-const undo = registerHotkey('undo', () => L`Undo`, 'Ctrl+Z', () => {
+const undo = registerHotkey('editing', 'undo', () => L`Undo`, 'Ctrl+Z', () => {
     log('user').info('Undo');
     historySystem.undo();
 });
-const redo = registerHotkey('redo', () => L`Redo`, 'Ctrl+Shift+Z', () => {
+const redo = registerHotkey('editing', 'redo', () => L`Redo`, 'Ctrl+Shift+Z', () => {
     log('user').info('Redo');
     historySystem.redo();
 });
 const addCard = registerHotkey(
-    'add-card', () => L`Add Card`, 'Ctrl+Enter',
+    'editing', 'add-card', () => L`Add Card`, 'Ctrl+Enter',
     () => executeAction('add-card')
 );
 const automate = registerHotkey(
-    'automate', () => L`Automate`, 'Ctrl+M',
+    'editing', 'automate', () => L`Automate`, 'Ctrl+M',
     () => openModal('cm-automate-modal')
 );
 const filter = registerHotkey(
-    'toggle-filter', () => L`Filter`, 'Ctrl+F',
+    'editing', 'toggle-filter', () => L`Filter`, 'Ctrl+F',
     () => executeAction('toggle-filter')
 );
 const buildFilter = registerHotkey(
-    'build-filter', () => L`Build filter`, 'Ctrl+Shift+F',
+    'editing', 'build-filter', () => L`Build filter`, 'Ctrl+Shift+F',
     () => openModal('cm-build-filter-modal')
 );
 

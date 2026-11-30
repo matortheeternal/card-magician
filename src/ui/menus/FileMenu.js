@@ -7,19 +7,19 @@ import { openProject } from '../../domain/projects/projectManager.js';
 const L = localize('title-bar');
 
 const newProject = registerHotkey(
-    'new-project', () => L`New`, 'Ctrl+N',
+    'project', 'new-project', () => L`New`, 'Ctrl+N',
     () => executeAction('new-project')
 );
 const open = registerHotkey(
-    'open-project', () => L`Open`, 'Ctrl+O',
+    'project', 'open-project', () => L`Open`, 'Ctrl+O',
     () => executeAction('open-project')
 );
 const save = registerHotkey(
-    'save-project', () => L`Save`, 'Ctrl+S',
+    'project', 'save-project', () => L`Save`, 'Ctrl+S',
     () => executeAction('save-project')
 );
 const print = registerHotkey(
-    'print', () => L`Print`, 'Ctrl+P',
+    'project', 'print', () => L`Print`, 'Ctrl+P',
     () => log('user').info('Print')
 );
 

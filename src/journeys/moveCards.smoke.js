@@ -90,7 +90,8 @@ describe('Move cards', () => {
         await moveToMostRecentTarget(shock);
         const bindings = [...hotkeyBindings.values()];
         for (const shortcut of ['Ctrl+C', 'Ctrl+V', 'Ctrl+D', 'Delete']) {
-            expect(bindings.filter(binding => binding.shortcut === shortcut).length)
+            const matches = bindings.filter(entry => entry.shortcuts.includes(shortcut));
+            expect(matches.length)
                 .withContext(shortcut).toBe(1);
         }
         await undo();

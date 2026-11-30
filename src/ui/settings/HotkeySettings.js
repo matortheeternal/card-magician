@@ -1,8 +1,11 @@
 import CardMagicianSettings from './CardMagicianSettings.js';
 import { registerSettings } from './settingsRegistry.js';
-import { assignHotkey, hotkeyBindings } from '../systems/hotkeyBindings.js';
+import {
+    assignHotkey, clearHotkeys, hotkeyBindings, removeHotkey, resetHotkeys
+} from '../systems/hotkeyBindings.js';
 import { recordHotkey } from '../systems/hotkeySystem.js';
-import { escapeHTML } from '../../shared/htmlUtils.js';
+import { renderHotkeyGroups } from './hotkeyGroups.js';
+import { keycaps, shortcutControls, shortcutMenuItems } from './shortcutControls.js';
 
 const L = localize('hotkey-settings');
 const report = createReporter({ unit: 'HotkeySettings' });
@@ -20,91 +23,129 @@ export default class HotkeySettings extends CardMagicianSettings {
 
     disconnectedCallback() {
         this.stopRecording();
+        clearTimeout(this.flashTimer);
         super.disconnectedCallback();
-    }
-
-    get table() {
-        return this.querySelector('table');
     }
 
     get status() {
         return this.querySelector('output');
     }
 
+    get pressedKeys() {
+        return this.querySelector('.pressed-keys');
+    }
+
+    showKeys(shortcut) {
+        this.pressedKeys.replaceChildren(...(shortcut ? keycaps(shortcut) : []));
+    }
+
     render() {
         this.innerHTML = `
             <header><h1>${HotkeySettings.label}</h1></header>
-            <p>${L`Select a hotkey, then press a modifier and a key.`}</p>
-            <p>${L`If another action uses that hotkey, its binding will be cleared.`}</p>
-            <output role="status"></output>
-            <table>
-                <thead><tr>
-                    <th scope="col">${L`Action`}</th>
-                    <th scope="col">${L`Hotkey`}</th>
-                </tr></thead>
-                <tbody>${[...hotkeyBindings.values()].map(binding => `
-                    <tr>
-                        <th scope="row" id="label-${binding.id}">
-                            ${escapeHTML(binding.label())}
-                        </th>
-                        <td><sl-button size="small" id="key-${binding.id}"
-                                aria-labelledby="label-${binding.id} key-${binding.id}"
-                                data-binding-id="${binding.id}"></sl-button></td>
-                    </tr>
-                `).join('')}</tbody>
-            </table>
+            <div class="hotkey-flash">
+                <output role="status"></output>
+                <div class="pressed-keys" aria-hidden="true"></div>
+            </div>
+            ${renderHotkeyGroups()}
         `;
         this.renderShortcuts();
     }
 
+    get actionRows() {
+        return this.querySelectorAll('tr[data-binding-id]');
+    }
+
     renderShortcuts() {
-        for (const button of this.table.querySelectorAll('sl-button')) {
-            const binding = hotkeyBindings.get(button.dataset.bindingId);
-            button.textContent = binding?.shortcut ?? L`Unassigned`;
+        for (const row of this.actionRows) {
+            const binding = hotkeyBindings.get(row.dataset.bindingId);
+            const list = row.querySelector('.shortcut-list');
+            list.replaceChildren(...shortcutControls(binding));
+            row.querySelector('sl-menu').replaceChildren(...shortcutMenuItems(binding));
         }
     }
 
     bind() {
         this.watch('hotkeys', hotkeyBindings, '', () => this.renderShortcuts());
-        this.on('click', event => {
-            const button = event.target.closest('sl-button[data-binding-id]');
-            if (button) this.startRecording(button);
+        this.handleEvents('click', {
+            edit: event => this.startRecording(event.target.closest('button')),
         });
+        this.on('sl-select', event => this.selectAction(event.detail.item));
         this.on('focusout', event => {
             if (event.target === this.recordingButton) this.stopRecording();
         });
     }
 
+    flash(message, duration) {
+        clearTimeout(this.flashTimer);
+        this.status.textContent = message;
+        this.showKeys('');
+        if (duration) this.flashTimer = setTimeout(() => this.flash(''), duration);
+    }
+
     startRecording(button) {
         this.stopRecording();
+        const { bindingId } = button.closest('tr').dataset;
+        const previous = button.dataset.shortcut;
         button.focus();
         this.recordingButton = button;
-        this.status.textContent = L`Press a modifier and a key, or Escape to cancel.`;
-        button.textContent = L`Press keys…`;
+        button.setAttribute('aria-pressed', 'true');
+        this.flash(L`Press a modifier and a key, or Escape to cancel.`);
         this.cancelCapture = recordHotkey(button, shortcut => {
             this.stopRecording();
-            if (shortcut) void this.saveShortcut(button.dataset.bindingId, shortcut);
-        });
+            if (!shortcut) return;
+            this.actionTrigger(bindingId).focus();
+            this.flash(L`Shortcut recorded`, 900);
+            this.showKeys(shortcut);
+            void this.saveShortcut(bindingId, shortcut, previous);
+        }, shortcut => this.showKeys(shortcut));
     }
 
     stopRecording() {
         if (!this.cancelCapture) return;
         this.cancelCapture();
         this.cancelCapture = undefined;
+        this.recordingButton.removeAttribute('aria-pressed');
         this.recordingButton = undefined;
-        this.status.textContent = '';
-        this.renderShortcuts();
+        this.flash('');
     }
 
-    async saveShortcut(id, shortcut) {
-        try {
-            const displaced = await assignHotkey(id, shortcut);
-            if (displaced && !this.recordingButton)
-                this.status.textContent = L`Cleared the hotkey for ${displaced.label()}.`;
-        } catch (error) {
-            this.status.textContent = L`Could not save hotkeys.`;
-            report('save', error);
-        }
+    actionTrigger(id) {
+        return this.querySelector(`#actions-${id}`);
+    }
+
+    selectAction(item) {
+        const { bindingId } = item.closest('tr').dataset;
+        const trigger = this.actionTrigger(bindingId);
+        trigger.focus();
+        const actions = {
+            add: () => this.startRecording(trigger),
+            remove: () => removeHotkey(bindingId, item.dataset.shortcut),
+            clear: () => clearHotkeys(bindingId),
+            reset: () => this.restoreDefaults(bindingId),
+        };
+        const pending = actions[item.value]();
+        pending?.catch(error => this.reportSaveError(error));
+    }
+
+    restoreDefaults(id) {
+        const { defaultShortcut } = hotkeyBindings.get(id);
+        return this.saveAssignment(resetHotkeys(id), defaultShortcut);
+    }
+
+    saveShortcut(id, shortcut, previous) {
+        return this.saveAssignment(assignHotkey(id, shortcut, previous), shortcut)
+            .catch(error => this.reportSaveError(error));
+    }
+
+    async saveAssignment(pending, shortcut) {
+        const displaced = await pending;
+        if (displaced && !this.recordingButton)
+            this.flash(L`Moved ${shortcut} from ${displaced.label()}.`, 3500);
+    }
+
+    reportSaveError(error) {
+        if (!this.recordingButton) this.flash(L`Could not save hotkeys.`, 5000);
+        report('save', error);
     }
 }
 

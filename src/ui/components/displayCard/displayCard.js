@@ -70,7 +70,7 @@ export default class DisplayCard extends ReactiveComponent {
             return this.querySelector('cm-card-properties').setCard(card);
         });
         this.flipHotkey = registerHotkey(
-            'flip-card-preview', () => L`Flip card preview`, 'Ctrl+\\',
+            'cards', 'flip-card-preview', () => L`Flip card preview`, 'Ctrl+\\',
             () => this.flipCard()
         );
         registerState('preview-card', {

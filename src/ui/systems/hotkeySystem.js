@@ -36,8 +36,8 @@ function formatKey(key) {
     return key.length === 1 && upper.length === 1 ? upper : key;
 }
 
-export function recordHotkey(target, callback) {
-    const capture = { target, callback };
+export function recordHotkey(target, callback, preview) {
+    const capture = { target, callback, preview };
     recorder = capture;
     return () => {
         if (recorder === capture) recorder = undefined;
@@ -61,7 +61,9 @@ function recordKeyDown(event) {
     const keys = activeModifiers(event);
     if (event.key === 'Tab' && !keys.length) return;
     consume(event);
-    if (event.repeat || isComposing(event) || ignoredKeys.includes(event.key)) return;
+    if (event.repeat || isComposing(event)) return;
+    recorder.preview(keys.join('+'));
+    if (ignoredKeys.includes(event.key)) return;
     if (keys.length) {
         recordedKey = physicalKey(event);
         recorder.callback(shortcutFromEvent(event, keys));
@@ -107,11 +109,11 @@ function dispatchHotkey(event) {
     if (!hotkey) return;
     if (navigationBelongsToControl(event, shortcut)) return;
     if (isUserEditing() && editingHotkeys.includes(shortcut)) {
-        log('user').debug(`User editing, ignoring hotkey ${hotkey.shortcut}`);
+        log('user').debug(`User editing, ignoring hotkey ${shortcut}`);
         return;
     }
     consume(event);
-    log('user').info(`User pressed hotkey ${hotkey.shortcut}`);
+    log('user').info(`User pressed hotkey ${shortcut}`);
     hotkey.action?.(event);
 }
 
@@ -124,6 +126,7 @@ function onKeyDown(event) {
 
 function onKeyUp(event) {
     if (recordedKey === physicalKey(event)) recordedKey = undefined;
+    if (recorder) recorder.preview(activeModifiers(event).join('+'));
 }
 
 export function startHotkeyDispatch() {

@@ -8,9 +8,10 @@ export default class MenuHotkey extends ReactiveComponent {
     }
 
     render() {
-        this.hidden = !this.binding.shortcut;
+        const [primary] = this.binding.shortcuts;
+        this.hidden = !primary;
         const key = document.createElement('kbd');
-        key.textContent = this.binding.shortcut;
+        key.textContent = primary ?? '';
         this.replaceChildren(key);
     }
 }

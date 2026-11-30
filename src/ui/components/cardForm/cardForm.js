@@ -102,11 +102,11 @@ class CardForm extends ReactiveComponent {
     bind() {
         this.hotkeys = [
             registerHotkey(
-                'toggle-card-form-section', () => L`Switch card editor section`,
+                'cards', 'toggle-card-form-section', () => L`Switch card editor section`,
                 'Ctrl+;', () => focusOtherSection(this)
             ),
             registerHotkey(
-                'focus-card-name', () => L`Focus card name`, 'F6',
+                'cards', 'focus-card-name', () => L`Focus card name`, 'F6',
                 () => this.focusCardName()
             )
         ];

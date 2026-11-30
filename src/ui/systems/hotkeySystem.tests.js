@@ -11,7 +11,9 @@ describe('Hotkeys', () => {
         container = document.createElement('div');
         document.body.append(container);
         pressed = jasmine.createSpy('ArrowDown');
-        hotkey = registerHotkey('test-arrow-down', () => 'Test', 'ArrowDown', pressed);
+        hotkey = registerHotkey(
+            'cards', 'test-arrow-down', () => 'Test', 'ArrowDown', pressed
+        );
     });
 
     afterEach(() => {

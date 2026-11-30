@@ -8,11 +8,11 @@ import { executeAction } from '../systems/actionSystem.js';
 const L = localize('title-bar');
 
 const exportAll = registerHotkey(
-    'export-all', () => L`Export All`, 'Ctrl+Shift+A',
+    'export', 'export-all', () => L`Export All`, 'Ctrl+Shift+A',
     () => executeAction('run-exporter', 'all')
 );
 const configure = registerHotkey(
-    'configure-exporters', () => L`Configure Exporters`, 'Ctrl+Shift+E',
+    'export', 'configure-exporters', () => L`Configure Exporters`, 'Ctrl+Shift+E',
     () => executeAction('open-settings', 'cm-configure-exporters')
 );
 
