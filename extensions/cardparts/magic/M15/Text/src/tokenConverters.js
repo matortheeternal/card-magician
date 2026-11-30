@@ -4,6 +4,7 @@ const ABILITY_WORD_PATTERN = /^((?:\w+ ){1,3})[-—] /;
 const LEGEND_NAME_PATTERN = /^(LEGENDNAME|@)/;
 const CARD_NAME_PATTERN = /^(CARDNAME|~)/;
 const TEXT_RUN_PATTERN = /^[^\s{)*”<]+/;
+
 function escapeHTML(str) {
     return str
         .replace(/&/g, '&amp;')
@@ -75,15 +76,6 @@ export const SymbolConverter = {
     }
 };
 
-export const AbilityWordConverter = {
-    match(str) {
-        return str.match(ABILITY_WORD_PATTERN);
-    },
-    convert(match) {
-        return `<i>${match[1]}</i>— `;
-    }
-};
-
 export const LegendNameConverter = {
     match(str) {
         return str.match(LEGEND_NAME_PATTERN);
@@ -120,6 +112,5 @@ export default [
     SymbolConverter,
     LegendNameConverter,
     CardNameConverter,
-    AbilityWordConverter,
     FallbackConverter
 ];

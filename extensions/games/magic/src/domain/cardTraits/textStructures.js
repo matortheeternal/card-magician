@@ -55,3 +55,8 @@ export function matchChoices(text = '') {
     return text.match(listExpr);
 }
 
+export const abilityWordExpr = /^((?:\w+ ){1,3})[-—] (.+)/;
+
+export function matchAbilityWord(text = '') {
+    return text.match(abilityWordExpr);
+}
