@@ -76,6 +76,7 @@ const primary = [
     symbolCommand('R', () => L`Insert red mana`),
     symbolCommand('G', () => L`Insert green mana`),
     symbolCommand('T', () => L`Insert tap symbol`),
+    symbolCommand('E', () => L`Insert energy symbol`),
     emDash
 ];
 

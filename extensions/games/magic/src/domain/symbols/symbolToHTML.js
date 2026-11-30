@@ -1,4 +1,4 @@
-const rawSymbolTypes = ['typedMana', 'tap', 'untap'];
+const rawSymbolTypes = ['typedMana', 'tap', 'untap', 'energy'];
 
 export function getKey(sym) {
     const order = 'wubrgc';
@@ -55,6 +55,9 @@ const imagePathAdapters = [{
             || (sym.type === 'coloredMana');
     },
     resolve: (sym, size) => `${size}/single/${getKey(sym)}.png`,
+}, {
+    match: sym => sym.raw === 'E',
+    resolve: () => `flat/single/e.png`
 }, {
     match: sym => sym.type === 'tap' || sym.type === 'untap',
     resolve: (sym, size) => `${size}/tap/${getKey(sym)}.png`,
