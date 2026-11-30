@@ -3,10 +3,14 @@ import SplitFrame from './src/SplitFrame.js';
 import FusedSplitFrame from './src/FusedSplitFrame.js';
 import sideVars from './src/sideVars.js';
 
+const SPLIT_OPTIONS = ['borderColor'];
+
 export default class SplitFrameModule extends FrameModule {
     halfVars = {};
 
-    static createOptions() { return []; }
+    static createOptions() {
+        return super.createOptions().filter(opt => SPLIT_OPTIONS.includes(opt.id));
+    }
 
     async init(card) {
         card.canRotate = true;
