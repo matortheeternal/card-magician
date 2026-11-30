@@ -8,6 +8,10 @@ import { rulesTextToolbar } from './src/rulesTextToolbar.js';
 const L = localize('module-M15-text');
 
 export default class TextModule extends CardMagicianModule {
+    static get rulesTextToolbar() {
+        return rulesTextToolbar;
+    }
+
     static createFields() {
         return [
             {
@@ -15,7 +19,7 @@ export default class TextModule extends CardMagicianModule {
                 type: 'rulesText',
                 syntax: 'mtg',
                 label: L`Rules Text`,
-                toolbar: rulesTextToolbar
+                toolbar: this.rulesTextToolbar
             },
             { id: 'flavorText', type: 'textarea', label: L`Flavor Text`, default: null }
         ];

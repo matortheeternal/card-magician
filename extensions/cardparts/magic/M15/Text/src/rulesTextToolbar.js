@@ -34,7 +34,7 @@ function paragraphSeparator(code) {
     return code.endsWith('\n') ? '\n' : '\n\n';
 }
 
-function structureCommand(id, label, template, placeholder) {
+export function structureCommand(id, label, template, placeholder) {
     return {
         id,
         label,
@@ -49,7 +49,7 @@ function structureCommand(id, label, template, placeholder) {
     };
 }
 
-function modalList(lineBreak) {
+export function modalList(lineBreak) {
     return structureCommand(
         'modal', () => L`Modal list`,
         `Choose one —${lineBreak}- First mode.\n- Second mode.`, 'First mode.');

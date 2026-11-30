@@ -1,10 +1,22 @@
 import TextModule from '../Text/main.js';
+import { modalList, structureCommand } from '../Text/src/rulesTextToolbar.js';
 import romanToInt from './src/romanToInt.js';
 import { ChapterConverter, parseChapters, chapters } from './src/ChapterConverter.js';
 
 const L = localize('module-M15-sagatext');
 
+const sagaChapters = structureCommand(
+    'chapters', () => L`Saga chapters`,
+    'I — First chapter\nII, III — Second and third chapters\nIV — Fourth chapter',
+    'First chapter'
+);
+
 export default class SagaText extends TextModule {
+    static get rulesTextToolbar() {
+        const structures = [sagaChapters, modalList('\n')];
+        return { ...super.rulesTextToolbar, structures };
+    }
+
     static createFields() {
         return [
             { id: 'preText', type: 'textarea', label: L`Pretext` },

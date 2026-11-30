@@ -1,13 +1,26 @@
 import TextModule from '../Text/main.js';
+import { modalList, structureCommand } from '../Text/src/rulesTextToolbar.js';
 import { AbilityConverter } from './src/AbilityConverter.js';
 
+const L = localize('module-M15-walkertext');
 const ABILITY_SELECTOR = 'div.walker-ability, div.walker-static-ability';
 
 function sameRects(rects, previousRects) {
     return JSON.stringify(rects) === JSON.stringify(previousRects);
 }
 
+const walkerAbilities = structureCommand(
+    'walker', () => L`Three loyalty abilities`,
+    '+1: Plus ability\n-2: Minus ability\n-8: Ultimate ability',
+    'Plus ability'
+);
+
 export default class WalkerText extends TextModule {
+    static get rulesTextToolbar() {
+        const structures = [walkerAbilities, modalList('\n')];
+        return { ...super.rulesTextToolbar, structures };
+    }
+
     async init(card) {
         await super.init(card);
         this.onTextResize = this.onTextResize.debounce(100);
