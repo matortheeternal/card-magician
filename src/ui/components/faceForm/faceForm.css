@@ -41,6 +41,10 @@ form-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: var(--sl-spacing-small);
+
+    &.single-column {
+        grid-template-columns: 1fr;
+    }
 }
 
 form-group[optional][active] {
@@ -79,7 +83,7 @@ sl-input[type="file"]::part(input) {
     color: var(--sl-color-danger-600);
 }
 
-form-group form-toggle .remove-btn {
+form-group > form-toggle .remove-btn {
     top: 6px;
 }
 

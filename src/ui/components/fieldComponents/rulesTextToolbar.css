@@ -69,9 +69,7 @@ cm-rules-text-toolbar {
     }
 }
 
-cm-rules-text {
-    .codejar-editor {
-        border-start-start-radius: 0;
-        border-start-end-radius: 0;
-    }
+cm-rules-text > cm-rules-text-toolbar + .codejar-editor {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
 }
