@@ -23,6 +23,13 @@ export default class SelectField extends FieldComponent {
         }).join('\n');
     }
 
+    renderSizer() {
+        if (!this.field.compact) return '';
+        const labels = this.field.options.map(({ name, label }) =>
+            `<span>${name ?? label}</span>`).join('');
+        return `<span class="select-sizer" aria-hidden="true">${labels}</span>`;
+    }
+
     render() {
         this.innerHTML = (
             `<sl-select
@@ -30,7 +37,7 @@ export default class SelectField extends FieldComponent {
               name="${esc(this.field.id)}"
               label="${esc(this.field.label)}"
               hoist
-            >${this.renderOptions()}</sl-select>`
+            >${this.renderOptions()}</sl-select>${this.renderSizer()}`
         );
         this.loadValue();
     }

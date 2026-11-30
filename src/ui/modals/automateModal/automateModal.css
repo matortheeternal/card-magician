@@ -1,10 +1,38 @@
 cm-automate-modal {
-    .script-selection form-group {
-        display: flex;
-        align-items: flex-end;
+    width: min(35em, 100%);
+
+    .modal {
+        min-width: 0;
     }
 
-    form-field[field-id="script"] {
-        flex: 1;
+    .modal-body {
+        padding: 0;
+    }
+
+    .script-warning {
+        margin: 0;
+        padding: var(--sl-spacing-small) var(--sl-spacing-x-large);
+        background-color: var(--sl-color-warning-200);
+        color: var(--sl-color-warning-950);
+    }
+
+    .script-controls {
+        padding: var(--sl-spacing-small) var(--sl-spacing-x-large) var(--sl-spacing-x-large);
+    }
+
+    .script-toolbar {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-x-small);
+    }
+
+    .script-toolbar form-field {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
     }
 }

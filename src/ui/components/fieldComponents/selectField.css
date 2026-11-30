@@ -1,0 +1,30 @@
+cm-select:has(> .select-sizer) {
+    display: inline-grid;
+    max-inline-size: 100%;
+    vertical-align: bottom;
+
+    > sl-select, > .select-sizer {
+        grid-area: 1 / 1;
+        min-inline-size: 0;
+    }
+
+    > sl-select::part(display-input) {
+        text-overflow: ellipsis;
+    }
+
+    > .select-sizer {
+        visibility: hidden;
+        display: grid;
+        block-size: 0;
+        overflow: hidden;
+        padding-inline: calc(2 * var(--sl-input-spacing-small) + 1.25em);
+        font: var(--sl-font-weight-normal) var(--sl-input-font-size-small)
+            / var(--sl-line-height-normal) var(--sl-input-font-family);
+        pointer-events: none;
+
+        span {
+            grid-area: 1 / 1;
+            white-space: nowrap;
+        }
+    }
+}
