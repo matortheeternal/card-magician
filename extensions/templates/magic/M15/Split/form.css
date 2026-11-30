@@ -2,7 +2,7 @@ form-group[group-id="color"] {
     grid-template-columns: 0.5fr 1fr;
 }
 
-form-group[show="showRoomFields"] {
+form-group[show="showRoom"] {
     grid-template-columns: 1fr;
 }
 

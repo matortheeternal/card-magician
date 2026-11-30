@@ -4,19 +4,20 @@
     <form-field field-id="rarity"></form-field>
     <form-field field-id="illustrator"></form-field>
 </form-group>
+
+<form-group show="showFuse">
+    <form-field field-id="fuseText" optional></form-field>
+</form-group>
+<form-group show="showRoom">
+    <form-field field-id="roomText" optional></form-field>
+</form-group>
+
 <form-group group-id="footerOverrides" label="Footer Overrides"
             show="showFooterOverrides" optional>
     <form-field field-id="collectorNumber"></form-field>
     <form-field field-id="setCode"></form-field>
     <form-field field-id="language"></form-field>
     <form-field field-id="legalText"></form-field>
-</form-group>
-
-<form-group show="showSplitFields">
-    <form-field field-id="fuseText" optional></form-field>
-</form-group>
-<form-group show="showRoomFields">
-    <form-field field-id="roomText" optional></form-field>
 </form-group>
 
 <h2>Bottom</h2>
@@ -42,7 +43,7 @@
     <form-field model-key="top" field-id="manaCost"></form-field>
     <form-field model-key="top" field-id="colorOverride"></form-field>
 </form-group>
-<form-group group-id="type" show="showSplitFields">
+<form-group group-id="type" show="showFuse">
     <form-field model-key="top" field-id="superType"></form-field>
     <form-field model-key="top" field-id="subType"></form-field>
 </form-group>

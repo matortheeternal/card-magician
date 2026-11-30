@@ -47,17 +47,17 @@ export default class SplitFrameModule extends FrameModule {
             if (card.splitLayout === 'split') return false;
             return ROOM_SUBTYPE.test(card.bottom?.subType ?? '');
         };
-        this.updateFormVisibility(card);
+        this.updateSplitType(card);
     }
 
-    updateFormVisibility(card) {
-        card.showRoomFields = card.isRoom();
-        card.showSplitFields = !card.showRoomFields;
-        changed(card, ['showRoomFields', 'showSplitFields']);
+    updateSplitType(card) {
+        card.showRoom = card.isRoom();
+        card.showFuse = !card.showRoom;
+        changed(card, ['showRoom', 'showFuse']);
     }
 
     updateLayout(card) {
-        this.updateFormVisibility(card);
+        this.updateSplitType(card);
         return this.updateFrame(card);
     }
 
