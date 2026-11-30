@@ -59,3 +59,16 @@ body:has(cm-start-screen) {
         padding: 0;
     }
 }
+
+cm-start-screen > section:has(> cm-start-customize) {
+    overflow-y: auto;
+}
+
+cm-start-customize {
+    min-width: 0;
+
+    cm-appearance-settings {
+        display: block;
+        max-width: 24rem;
+    }
+}

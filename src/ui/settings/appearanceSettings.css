@@ -9,7 +9,6 @@ cm-appearance-settings {
 
     form {
         display: grid;
-        gap: var(--sl-spacing-large);
     }
 
     sl-radio-group::part(form-control-label) {
@@ -76,6 +75,7 @@ cm-appearance-settings {
         align-items: center;
         flex-wrap: wrap;
         gap: var(--sl-spacing-small);
+        margin-top: var(--sl-spacing-small);
     }
 
     output {

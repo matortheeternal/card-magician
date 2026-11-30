@@ -34,6 +34,10 @@ const fields = [
     }
 ].map(field => ({ ...field, type: 'radio', options: appearanceOptions[field.id] }));
 
+const quickFields = fields.filter(field => field.id !== 'density').map(field => (
+    field.id === 'theme' ? { ...field, type: 'select' } : field
+));
+
 export default class AppearanceSettings extends CardMagicianSettings {
     static id = 'cm-appearance-settings';
     static parentId = 'cm-application-settings';
@@ -45,7 +49,7 @@ export default class AppearanceSettings extends CardMagicianSettings {
     }
 
     get fields() {
-        return fields;
+        return this.hasAttribute('compact') ? quickFields : fields;
     }
 
     get status() {
@@ -58,11 +62,12 @@ export default class AppearanceSettings extends CardMagicianSettings {
     }
 
     render() {
+        const fieldsHTML = this.fields
+            .map(({ id }) => `<form-field field-id="${id}"></form-field>`).join('');
         this.innerHTML = `
             <header><h1>${AppearanceSettings.label}</h1></header>
             <form>
-                ${fields.map(({ id }) => `<form-field field-id="${id}"></form-field>`)
-                    .join('')}
+                ${fieldsHTML}
                 <footer>
                     <sl-button variant="warning" outline data-click-action="reset">
                         ${L`Reset to defaults`}
@@ -79,7 +84,7 @@ export default class AppearanceSettings extends CardMagicianSettings {
     }
 
     reset() {
-        Object.assign(this.model, appearanceDefaults);
+        for (const { id } of this.fields) this.model[id] = appearanceDefaults[id];
         changed(this.model);
         return this.save();
     }
