@@ -1,5 +1,6 @@
 import FrameModule from '../Frame/main.js';
 import SplitFrame from './src/SplitFrame.js';
+import FusedSplitFrame from './src/FusedSplitFrame.js';
 import sideVars from './src/sideVars.js';
 
 export default class SplitFrameModule extends FrameModule {
@@ -9,7 +10,11 @@ export default class SplitFrameModule extends FrameModule {
 
     async init(card) {
         card.canRotate = true;
-        card.frames = [SplitFrame];
+        card.frames = [FusedSplitFrame, SplitFrame];
+    }
+
+    get cardClasses() {
+        return this.card.activeFrame?.cardClasses ?? [];
     }
 
     async updateTopFrame(card) {
@@ -43,6 +48,7 @@ export default class SplitFrameModule extends FrameModule {
         this.applyArtDimensions(card);
         changed(card, 'activeFrame');
         this.backgrounds = await card.activeFrame.buildBackgrounds('frame', card);
+        this.updateCardClasses(card);
         this.requestRender({ render: 'render' });
     }
 
@@ -52,6 +58,7 @@ export default class SplitFrameModule extends FrameModule {
 
     bind(card, watch) {
         super.bind(card, watch);
+        watch(card, 'fuseText', () => this.updateFrame(card));
         watch(card, 'activeFrame', async () => {
             await this.updateTopFrame(card);
             await this.updateBottomFrame(card);

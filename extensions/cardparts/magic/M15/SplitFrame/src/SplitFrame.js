@@ -20,6 +20,10 @@ export default class SplitFrame extends CardFrame.with(
         return true;
     }
 
+    get cardClasses() {
+        return [];
+    }
+
     resolveSplitAssetPath(path) {
         return new URL(`../assets/${path}`, import.meta.url).pathname;
     }
