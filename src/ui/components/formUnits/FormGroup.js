@@ -65,13 +65,14 @@ export default class FormGroup extends ReactiveComponent {
 
     render() {
         if (this.error) return this.renderError();
-        if (!this.optional) return this.updateDisplay(this.show);
         this.updateDisplay(this.show);
-        this.toggle = FormToggle.create(this, this.label);
-        this.appendChild(this.toggle);
+        if (this.optional) {
+            this.toggle = FormToggle.create(this, this.label);
+            this.appendChild(this.toggle);
+        }
         this.watch('show', this.model, this.showKey, () => {
             this.updateDisplay(this.show);
-            this.toggle.render();
+            this.toggle?.render();
         });
     }
 
