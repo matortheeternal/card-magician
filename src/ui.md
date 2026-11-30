@@ -20,3 +20,9 @@ controls and use Shoelace’s built-in interaction styles.
 Only use dialogs (sl-dialog) for extremely simple inputs, like yes/no, and single text
 field prompts.  When you need any greater complexity, use the modalSystem and a
 component that extends the base Modal class.
+
+## TODO
+
+- Move default padding out of modals and other dynamic content providers. Let
+  consumers opt in with an inner wrapper such as `modal-content`, so banners and
+  other full-width content can reach the container edges.
