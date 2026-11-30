@@ -1,6 +1,5 @@
 const WHITESPACE_PATTERN = /^\s+/;
 const SYMBOL_RUN_PATTERN = /^([^ {]+)?((?:{[^{}]+})+)([^ {)]+)?/;
-const ABILITY_WORD_PATTERN = /^((?:\w+ ){1,3})[-—] /;
 const LEGEND_NAME_PATTERN = /^(LEGENDNAME|@)/;
 const CARD_NAME_PATTERN = /^(CARDNAME|~)/;
 const TEXT_RUN_PATTERN = /^[^\s{)*”<]+/;
