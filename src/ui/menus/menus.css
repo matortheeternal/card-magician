@@ -11,3 +11,7 @@ sl-menu-item .menu-item kbd {
 sl-menu-item:focus-visible .menu-item kbd {
     color: inherit;
 }
+
+sl-menu-item::part(label) {
+    padding-right: var(--sl-spacing-small);
+}
