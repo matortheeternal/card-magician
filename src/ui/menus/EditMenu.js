@@ -37,8 +37,8 @@ const addCard = registerHotkey(
     () => executeAction('add-card')
 );
 const automate = registerHotkey(
-    'editing', 'automate', () => L`Automate`, 'Ctrl+M',
-    () => openModal('cm-automate-modal')
+    'editing', 'automate', () => L`Bulk Edit…`, 'Ctrl+M',
+    () => openModal('cm-bulk-edit-modal')
 );
 const filter = registerHotkey(
     'editing', 'toggle-filter', () => L`Filter`, 'Ctrl+F',
@@ -102,6 +102,7 @@ export default class EditMenu extends ReactiveMenu {
             duplicateCards,
             moveTo,
             this.hotkeyItem(automate),
+            this.menuItem(L`Automate…`, () => openModal('cm-automate-modal')),
             this.menuItem(
                 L`Apply tag suggestions`,
                 () => openModal('cm-tag-suggestions-modal')

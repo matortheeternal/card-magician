@@ -1,0 +1,49 @@
+cm-bulk-action-row {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    padding: var(--sl-spacing-small);
+    border: 1px solid var(--sl-input-border-color);
+    border-radius: var(--sl-border-radius-medium);
+
+    > header {
+        > form-field {
+            margin-top: 0;
+        }
+    }
+
+    > header, .bulk-parameters {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-small);
+        min-width: 0;
+    }
+
+    > header > sl-icon-button {
+        position: absolute;
+        top: var(--sl-spacing-3x-small);
+        right: var(--sl-spacing-3x-small);
+        color: var(--sl-color-danger-700);
+    }
+
+    &:first-of-type {
+        > header > sl-icon-button {
+            display: none;
+        }
+    }
+
+    form-field {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    form-field:has(> cm-input) {
+        inline-size: min(12em, 100%);
+    }
+
+    form-field[field-id="face"] {
+        max-inline-size: min(7em, 100%);
+    }
+}

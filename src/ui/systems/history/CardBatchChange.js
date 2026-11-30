@@ -2,10 +2,17 @@ import HistoryEntry from './HistoryEntry.js';
 import { flushPendingCardEdits } from '../cardEditingSystem.js';
 import { setActiveEditorCard } from '../../../domain/projects/projectManager.js';
 
+function resolveModel(change) {
+    if (!change.modelPath) return change.model;
+    const model = change.modelPath.reduce((model, part) => model?.[part], change.card);
+    if (!model) throw new Error('Cannot replay an edit to a missing card face.');
+    return model;
+}
+
 function assignValue(model, key, value) {
+    if (value === undefined) delete model[key];
+    if (value !== undefined) model[key] = structuredClone(value);
     changed(model, key);
-    if (value === undefined) return delete model[key];
-    model[key] = structuredClone(value);
 }
 
 function assignValues(model, values) {
@@ -25,6 +32,7 @@ export default class CardBatchChange extends HistoryEntry {
         this.changes = event.detail.changes.map(change => ({
             card: change.card,
             model: change.model ?? change.card,
+            modelPath: change.modelPath,
             oldValues: structuredClone(change.oldValues),
             newValues: structuredClone(change.newValues)
         }));
@@ -32,20 +40,37 @@ export default class CardBatchChange extends HistoryEntry {
     }
 
     applyValues(key) {
-        for (const change of this.changes) assignValues(change.model, change[key]);
+        const targets = this.changes.map(change => ({
+            model: resolveModel(change),
+            values: change[key]
+        }));
+        for (const { model, values } of targets) assignValues(model, values);
+    }
+
+    async restoreCards(cards, previousKey, saveError) {
+        this.applyValues(previousKey);
+        const errors = [saveError];
+        for (const card of cards) {
+            try {
+                await card.save();
+            } catch (error) {
+                errors.push(error);
+            }
+        }
+        if (errors.length > 1)
+            throw new AggregateError(errors, 'Unable to restore all cards after saving.');
+        throw saveError;
     }
 
     async saveCards(previousKey) {
-        const saved = [];
+        const attempted = [];
         try {
             for (const card of this.cards) {
+                attempted.push(card);
                 await card.save();
-                saved.push(card);
             }
         } catch (error) {
-            this.applyValues(previousKey);
-            for (const card of saved) await card.save();
-            throw error;
+            await this.restoreCards(attempted, previousKey, error);
         }
     }
 
@@ -60,7 +85,11 @@ export default class CardBatchChange extends HistoryEntry {
         await flushPendingCardEdits();
         this.applyValues(key);
         await this.saveCards(previousKey);
-        await this.refreshEditor();
+        try {
+            await this.refreshEditor();
+        } catch (error) {
+            log('state').error('Could not refresh editor after a batch edit', error);
+        }
         changed(this.project, 'cards');
         return true;
     }
