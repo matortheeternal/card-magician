@@ -3,6 +3,7 @@ import { flushBeforeExit } from '../../lifecycle.js';
 import { executeAction, registerAction } from '../../ui/systems/actionSystem.js';
 import platform from '../../shared/platformAdapter.js';
 import { buildCard, getFaceKeys } from '../card/cardBuilder.js';
+import { initializeProjectOptionDefaults } from '../card/projectOptionDefaults.js';
 import {
     openContext, releaseContext, restoreContext
 } from '../../ui/systems/objectUrlSystem.js';
@@ -161,9 +162,11 @@ export async function refreshAutoTemplate(card, isSaveCurrent = () => true) {
         && window.activeEditorCard === editor
         && isSaveCurrent();
     if (editor?.baseCard !== card || !isCurrent()) return;
-    const needsRefresh = getFaceKeys(editor)
-        .some(key => needsAutoTemplateRefresh(editor[key], card[key]));
-    if (!needsRefresh) return;
+    const faceKeys = getFaceKeys(editor)
+        .filter(key => needsAutoTemplateRefresh(editor[key], card[key]));
+    if (!faceKeys.length) return;
+    await applyOptionDefaults(card, faceKeys, isCurrent);
+    if (!isCurrent()) return;
     const updated = await buildCard(card);
     if (!isCurrent()) return disposeEditorCard(updated);
     await installEditorCard(updated);
@@ -182,10 +185,24 @@ export function removeTagFromSet(tag) {
         changed(window.activeEditorCard, 'tags');
 }
 
+async function applyOptionDefaults(card, faceKeys, isCurrent) {
+    const project = window.activeProject;
+    const updated = { ...card };
+    await initializeProjectOptionDefaults(updated, project, faceKeys);
+    if (window.activeProject !== project || !isCurrent()) return;
+    const changedFaces = faceKeys.filter(key => updated[key] !== card[key]);
+    if (!changedFaces.length) return;
+    for (const key of changedFaces) card[key] = updated[key];
+    await card.save();
+}
+
 registerAction('add-face', async faceId => {
     log('state').debug('add face', faceId);
-    selectedProjectCard[faceId] = {};
-    await setActiveEditorCard(selectedProjectCard);
+    const card = selectedProjectCard;
+    const isCurrent = () => selectedProjectCard === card;
+    card[faceId] = {};
+    await applyOptionDefaults(card, [faceId], isCurrent);
+    if (isCurrent()) await setActiveEditorCard(card);
 });
 
 registerAction('remove-face', async faceId => {
@@ -196,8 +213,12 @@ registerAction('remove-face', async faceId => {
 
 registerAction('change-template', async (faceId, newTemplateId) => {
     log('state').debug('change template', faceId, newTemplateId);
-    selectedProjectCard[faceId].template = newTemplateId;
-    await setActiveEditorCard(selectedProjectCard);
+    const card = selectedProjectCard;
+    const isCurrent = () => selectedProjectCard === card
+        && card[faceId]?.template === newTemplateId;
+    card[faceId].template = newTemplateId;
+    await applyOptionDefaults(card, [faceId], isCurrent);
+    if (isCurrent()) await setActiveEditorCard(card);
 });
 
 registerAction('open-project', openProject);

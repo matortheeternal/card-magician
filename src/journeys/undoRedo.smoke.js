@@ -505,15 +505,121 @@ describe('Undo and redo', () => {
                    .toBe('magic/M15/SagaCreature');
            });
 
+        it('saves project option defaults for new cards and newly available options',
+           async () => {
+               await changeTemplate('magic/M15/Token');
+               const workspace = await cmTest.openSettings();
+               const tabId = 'cm-card-defaults-settings';
+               const tab = await selectSettingsTab(workspace, tabId);
+               const field = tab.querySelector('form-field[field-id="symbolOrder"]')
+                   .fieldElement;
+               expect(field.value).toBe('template-default');
+               expect(field.field.options[0].name).toBe('Standard (default)');
+               expect(field.field.options.map(option => option.id))
+                   .not.toContain('standard');
+               field.inputValue('custom');
+               await eventually(() => activeProject.cardOptionDefaults?.symbolOrder
+                   === 'custom');
+               await cmTest.closeSettings();
+               await workspace.saveProject.flush();
+               await changeTemplate('magic/M15/Main');
+               expect(activeEditorCard.front.symbolOrder).toBe('custom');
+               expect((await readCardData(card)).front.symbolOrder).toBe('custom');
+
+               const created = await createCard();
+               expect((await readCardData(created)).front.symbolOrder).toBe('custom');
+               await reopenProject();
+               expect(activeProject.cardOptionDefaults.symbolOrder).toBe('custom');
+           });
+
+        it('discovers template and subcard options and saves scoped overrides',
+           async () => {
+               await changeTemplate('magic/M15/Token');
+               const workspace = await cmTest.openSettings();
+               const tabId = 'cm-card-defaults-settings';
+               const tab = await selectSettingsTab(workspace, tabId);
+               const setting = id => tab.querySelector(`form-field[field-id="${id}"]`)
+                   ?.fieldElement;
+               const groupLabel = id => setting(id).closest('form-group')
+                   .querySelector('h2').textContent;
+               expect(groupLabel('frame')).toBe('Frame');
+               const frameChoices = setting('frame').field.options;
+               expect(frameChoices[0].name).toBe('Auto (default)');
+               expect(frameChoices.map(option => option.id)).not.toContain('auto');
+               const artSizeChoices = setting('artSize').field.options;
+               expect(artSizeChoices[0].name).toBe('Auto (default)');
+               expect(artSizeChoices.map(option => option.id)).not.toContain('auto');
+               expect(groupLabel('centerText')).toBe('Text');
+               const chopTop = setting('chopTop');
+               const chopField = chopTop.closest('form-field');
+               expect(chopField.hasAttribute('optional')).toBeFalse();
+               const textRow = chopField.parentElement;
+               const centerText = setting('centerText').closest('form-field');
+               const selectRow = centerText.parentElement;
+               expect(textRow.contains(setting('chopBottom'))).toBeTrue();
+               expect(textRow).not.toBe(selectRow);
+               expect(getComputedStyle(textRow).gridTemplateColumns).toContain('subgrid');
+               chopTop.inputValue('3');
+               await eventually(() => activeProject.cardOptionDefaults?.chopTop === '3');
+               chopTop.inputValue('');
+               const defaults = activeProject.cardOptionDefaults;
+               await eventually(() => !Object.hasOwn(defaults, 'chopTop'));
+               expect(setting('nameFont')).toBeDefined();
+               expect(setting('frame').field.options.map(option => option.id))
+                   .toContain('snow');
+               expect(setting('rarity')).toBeUndefined();
+               setting('frame').inputValue('snow');
+               await eventually(() => activeProject.cardOptionDefaults?.frame === 'snow');
+               setting('symbolOrder').inputValue('custom');
+               await eventually(() => activeProject.cardOptionDefaults?.symbolOrder
+                   === 'custom');
+
+               const scope = setting('scope');
+               scope.inputValue('template:magic/M15/Token');
+               await eventually(() => !setting('symbolOrder'));
+               expect(setting('nameFont')).toBeUndefined();
+               expect(groupLabel('frame')).toBe('Token Frame');
+               scope.inputValue('template:magic/M15/Split');
+               await eventually(() => setting('symbolOrder'));
+               expect(groupLabel('symbolOrder')).toBe('Cost');
+               expect(tab.querySelectorAll('form-field[field-id="symbolOrder"]').length)
+                   .toBe(1);
+               const symbolOrder = setting('symbolOrder');
+               expect(symbolOrder.value).toBe('template-default');
+               expect(symbolOrder.field.options[0].name).toBe('Custom (default)');
+               symbolOrder.inputValue('standard');
+               const split = 'magic/M15/Split';
+               await eventually(() =>
+                   activeProject.templateOptionDefaults?.[split]?.symbolOrder
+                       === 'standard'
+               );
+               await cmTest.closeSettings();
+               await workspace.saveProject.flush();
+               await changeTemplate(split);
+               const { top, bottom } = (await readCardData(card)).front;
+               expect(top.symbolOrder).toBe('standard');
+               expect(bottom.symbolOrder).toBe('standard');
+               const created = await createCard();
+               const { front } = await readCardData(created);
+               expect(front.symbolOrder).toBe('custom');
+               expect(front.frame).toBeUndefined();
+               expect(activeEditorCard.front.frame).toBe('auto');
+               await reopenProject();
+               expect(activeProject.templateOptionDefaults[split].symbolOrder)
+                   .toBe('standard');
+           });
+
         it('refreshes Auto when the project family changes and persists the preference',
            async () => {
                await setCardFields({ superType: 'Enchantment', subType: 'Saga' });
                await changeTemplate('auto');
                expect(activeEditorCard.front.resolvedTemplate.id).toBe('magic/M15/Saga');
                const workspace = await cmTest.openSettings();
-               const tabId = 'cm-card-defaults-settings';
+               const tabId = 'cm-magic-project-details';
                const tab = await selectSettingsTab(workspace, tabId);
-               const field = tab.querySelector('form-field').fieldElement;
+               const field = tab.querySelector(
+                   'form-field[field-id="preferredTemplateFamily"]'
+               ).fieldElement;
                expect(field.value).toBe('M15');
                expect(field.field.options.map(option => option.id))
                    .toEqual(['Classic', 'M15']);

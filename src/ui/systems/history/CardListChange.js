@@ -1,3 +1,6 @@
+import {
+    initializeProjectOptionDefaults
+} from '../../../domain/card/projectOptionDefaults.js';
 import HistoryEntry from './HistoryEntry.js';
 import CardFileSnapshot from '../../../domain/card/CardFileSnapshot.js';
 import { flushPendingCardEdits } from '../cardEditingSystem.js';
@@ -104,10 +107,19 @@ export default class CardListChange extends HistoryEntry {
         return this.remove();
     }
 
+    async initializeDefaults() {
+        if (!this.creating || this.positions) return;
+        for (const card of this.cards) {
+            if (this.project.cards.includes(card)) continue;
+            await initializeProjectOptionDefaults(card, this.project);
+        }
+    }
+
     async change(forward) {
         if (window.activeProject !== this.project)
             throw new Error('Cannot replay card history in another project.');
         await flushPendingCardEdits();
+        await this.initializeDefaults();
         this.prepareChange();
         await this.applyMembership(forward);
         changed(this.project, 'cards');

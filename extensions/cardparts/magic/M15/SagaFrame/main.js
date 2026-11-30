@@ -1,4 +1,5 @@
 import FrameModule from '../Frame/main.js';
+import autoOption from '../Frame/src/autoOption.js';
 import SagaFrame from './src/SagaFrame.js';
 
 const L = localize('module-M15-saga-frame');
@@ -15,7 +16,8 @@ export default class SagaFrameModule extends FrameModule {
                 type: 'select',
                 label: L`Art Size`,
                 options: [
-                    { id: 'normal',     name: L`Default` },
+                    autoOption(() => 'normal'),
+                    { id: 'normal',     name: L`Normal` },
                     { id: 'reduced',    name: L`Reduced` },
                     { id: 'borderless', name: L`Borderless` },
                 ]

@@ -10,13 +10,15 @@ export default class MagicProjectDetails extends CardMagicianSettings {
     static groupWeight = 1024;
 
     static search(query) {
-        return setInfoFields.filter(field => {
+        const familyFields = customElements.get('cm-preferred-template-family')?.fields;
+        return [...setInfoFields, ...(familyFields ?? [])].filter(field => {
             return this.fieldMatches(field, query);
         });
     }
 
     bind() {
-        this.addEventListener('cm-field-changed', () => {
+        this.addEventListener('cm-field-changed', event => {
+            if (event.target.closest('cm-preferred-template-family')) return;
             this.emit('project-changed');
         });
     }
@@ -41,7 +43,8 @@ export default class MagicProjectDetails extends CardMagicianSettings {
                 <form-field field-id="collectorNumberFormat"></form-field>
                 <form-field field-id="rarityOrder"></form-field>
             </div>
-            <cm-edit-set-symbol></cm-edit-set-symbol>`
+            <cm-edit-set-symbol></cm-edit-set-symbol>
+            <cm-preferred-template-family></cm-preferred-template-family>`
         );
     }
 }

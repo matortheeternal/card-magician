@@ -1,4 +1,5 @@
 import FrameModule from '../Frame/main.js';
+import autoOption from '../Frame/src/autoOption.js';
 import WalkerFrame from './src/WalkerFrame.js';
 
 const L = localize('module-M15-walker-frame');
@@ -10,7 +11,8 @@ export default class WalkerFrameModule extends FrameModule {
             type: 'select',
             label: L`Art Size`,
             options: [
-                { id: 'normal',     name: L`Default` },
+                autoOption(() => 'normal'),
+                { id: 'normal',     name: L`Normal` },
                 { id: 'borderless', name: L`Borderless` },
             ]
         }, {

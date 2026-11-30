@@ -22,7 +22,7 @@ export default class CheckboxListField extends FieldComponent {
                         data-id="${esc(opt.id)}"
                         size="small"
                         ${opt.disabled ? 'disabled' : ''}>
-                        ${opt.label}
+                        ${opt.label ?? opt.name}
                     </sl-checkbox>
                 `).join('')}
             </div>`
@@ -34,7 +34,7 @@ export default class CheckboxListField extends FieldComponent {
         if (!this.checkboxes.length || !this.value) return;
         this.checkboxes.forEach(checkbox => {
             const optionId = checkbox.dataset.id;
-            checkbox.value = this.value[optionId];
+            checkbox.checked = Boolean(this.value[optionId]);
         });
     }
 

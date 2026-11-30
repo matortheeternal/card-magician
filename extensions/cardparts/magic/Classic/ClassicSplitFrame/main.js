@@ -8,7 +8,7 @@ const SPLIT_OPTIONS = [
     'frame', 'multicolorGradient', 'artifactGradient',
     'hybridStyle', 'hybridBlendStyle', 'borderColor'
 ];
-const SPLIT_FRAMES = ['classic', 'shifted'];
+const SPLIT_FRAMES = ['auto', 'classic', 'shifted'];
 const SIDES = ['top', 'bottom'];
 const HALF_WATCH_KEYS = ['colorIdentity', 'superType', 'subType'];
 

@@ -1,3 +1,5 @@
+import autoOption from './autoOption.js';
+
 const DEVOID_PATTERN = /\bdevoid\b/i;
 const L = localize('module-M15-frame');
 
@@ -46,12 +48,16 @@ function computeMiracleStyle(card) {
     return card.isMiracle?.() ? 'standard' : 'disabled';
 }
 
-export default (frameOptions) => ([{
-    id: 'frame',
-    label: L`Frame`,
-    type: 'select',
-    options: frameOptions || [
-        { id: 'auto',            name: L`Auto`, compute: computeFrame },
+function frameChoices(choices) {
+    if (!choices?.length) return defaultFrameChoices();
+    const automatic = choices.find(choice => choice.id === 'auto')
+        ?? autoOption(() => choices[0].id);
+    return [automatic, ...choices.filter(choice => choice.id !== 'auto')];
+}
+
+function defaultFrameChoices() {
+    return [
+        autoOption(computeFrame),
         { id: 'standard',        name: L`Standard` },
         { id: 'devoid',          name: L`Devoid` },
         { id: 'clear',           name: L`Clear` },
@@ -59,13 +65,20 @@ export default (frameOptions) => ([{
         { id: 'extended',        name: L`Extended` },
         { id: 'inverted',        name: L`Inverted` },
         { id: 'planeshifted',    name: L`Planeshifted` },
-    ]
+    ];
+}
+
+export default (frameOptions) => ([{
+    id: 'frame',
+    label: L`Frame`,
+    type: 'select',
+    options: frameChoices(frameOptions)
 }, {
     id: 'artSize',
     type: 'select',
     label: L`Art Size`,
     options: [
-        { id: 'auto',             name: L`Auto`, compute: computeArtSize },
+        autoOption(computeArtSize),
         { id: 'standard',         name: L`Standard` },
         { id: 'frameless',        name: L`Frameless` },
         { id: 'borderless',       name: L`Borderless` },

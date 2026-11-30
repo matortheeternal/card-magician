@@ -11,10 +11,7 @@ export default class M20SpecialEmblemFrameModule extends FrameModule {
         return [`frame-mechanic`];
     }
 
-    get options() {
-        const allowedOptions = ['frame'];
-        return super.options.filter(opt => {
-            return allowedOptions.includes(opt.id);
-        });
+    static createOptions() {
+        return super.createOptions().filter(option => option.id === 'frame');
     }
 }

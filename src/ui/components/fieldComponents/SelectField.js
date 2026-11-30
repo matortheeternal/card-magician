@@ -1,6 +1,6 @@
 import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
-import { esc } from '../../../shared/htmlUtils.js';
+import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 
 export default class SelectField extends FieldComponent {
     static tagName = 'cm-select';
@@ -15,9 +15,12 @@ export default class SelectField extends FieldComponent {
     }
 
     renderOptions() {
-        return this.field.options.map(opt => (
-            `<sl-option value="${opt.id}">${opt.name}</sl-option>`
-        )).join('\n');
+        return this.field.options.map(opt => {
+            const id = esc(escapeHTML(String(opt.id)));
+            const disabled = opt.disabled ? 'disabled' : '';
+            return `<sl-option value="${id}" ${disabled}>${opt.name ?? opt.label}
+                    </sl-option>`;
+        }).join('\n');
     }
 
     render() {

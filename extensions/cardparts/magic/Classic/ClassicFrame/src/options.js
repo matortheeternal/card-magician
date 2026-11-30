@@ -1,3 +1,5 @@
+import autoOption from '../../../M15/Frame/src/autoOption.js';
+
 const L = localize('module-classic-frame');
 
 function computeArtSize(card) {
@@ -9,6 +11,7 @@ export default [{
     type: 'select',
     label: L`Frame`,
     options: [
+        autoOption(() => 'classic'),
         { id: 'classic',    name: L`Classic` },
         { id: 'shifted',    name: L`Shifted` },
         { id: 'clear',      name: L`Clear` },
@@ -18,7 +21,7 @@ export default [{
     type: 'select',
     label: L`Art Size`,
     options: [
-        { id: 'auto',       name: L`Auto`, compute: computeArtSize },
+        autoOption(computeArtSize),
         { id: 'standard',   name: L`Standard` },
         { id: 'extended',   name: L`Extended` },
         { id: 'frameless',  name: L`Frameless` },
