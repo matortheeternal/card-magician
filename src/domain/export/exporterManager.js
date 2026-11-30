@@ -11,6 +11,7 @@ const report = createReporter({
 });
 
 const exporters = [];
+let exportInProgress = false;
 
 const NO_EXPORTER_FORM_HTML = (
     `<div class="exporter-no-options">
@@ -90,16 +91,20 @@ async function createExporter(params) {
  * @param {Array<ExporterParams>} exporterParams - Array of parameters corresponding to
  * the exporters to run. Must include all required exporters, if an exporter is required
  * due to a dependency but isn't present in this array, an error will be thrown.
+ * @param {AbortSignal} [signal] - Cancels at the next export checkpoint.
  * @returns {Promise<void>}
  */
-export async function runExporters(exporterParams) {
+export async function runExporters(exporterParams, signal) {
+    signal?.throwIfAborted();
     const exporters = await Promise.all(
         exporterParams.map(params => createExporter(params))
     );
+    signal?.throwIfAborted();
     await Promise.all(exporters.map(exporter => exporter.prepare()));
+    signal?.throwIfAborted();
     progress.setOperation('Building dependency tree');
     const dagFootNodes = feedTheDag(exporters);
-    await walkTheDag(dagFootNodes);
+    await walkTheDag(dagFootNodes, signal);
 }
 
 function addDependencyParams(exporterId, set, params) {
@@ -125,12 +130,20 @@ export function gatherExporterParams(targetExporterId) {
 }
 
 registerAction('run-exporter', async exporterId => {
+    if (exportInProgress) return;
     if (!activeProject.folderPath) {
         await dialog.alert(L`Project must be saved before exporting.`);
         return;
     }
-    openModal('cm-progress-modal', { title: `Exporting...` });
+    const controller = new AbortController();
+    const { signal } = controller;
+    exportInProgress = true;
     try {
+        openModal('cm-progress-modal', {
+            title: L`Exporting...`,
+            capturesHotkeys: true,
+            cancelCallback: () => controller.abort()
+        });
         progress.setStatus('Preparing cards');
         progress.setStatus('Preparing exporters');
         const params = gatherExporterParams(exporterId);
@@ -139,15 +152,23 @@ registerAction('run-exporter', async exporterId => {
             progress.onError(new Error(`Could not export ${exporterId}`));
             return;
         }
-        await runExporters(params);
-        progress.setTitle('Saving export info');
+        await runExporters(params, signal).catch(error => {
+            if (!signal.aborted || error !== signal.reason) throw error;
+        });
+        if (!signal.aborted) progress.setTitle(L`Saving export info`);
         await activeProject.saveExportInfo();
-        progress.setTitle('Export Complete');
+        if (signal.aborted) {
+            progress.cancelled(L`Export cancelled`);
+            return;
+        }
+        progress.setTitle(L`Export Complete`);
         progress.complete();
     } catch (error) {
-        progress.setTitle('Export failed');
+        progress.setTitle(L`Export failed`);
         progress.onError(error);
         report('runExport', error, [exporterId, exporters]);
         log('user').error(`Error during export`, error);
+    } finally {
+        exportInProgress = false;
     }
 });

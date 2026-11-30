@@ -108,13 +108,13 @@ export default class CardSheetArtifact extends ExportArtifact {
         this.applyGridStyle(this.cardsContainer);
         tracker.lap('createCardsContainer');
 
-        await this.createCardElements(this.cardsContainer);
-        tracker.lap('createCardElements');
-
-        await this.cardsRendered(this.cardsContainer);
-        tracker.lap('cardsRendered');
-
         try {
+            await this.createCardElements(this.cardsContainer);
+            tracker.lap('createCardElements');
+
+            await this.cardsRendered(this.cardsContainer);
+            tracker.lap('cardsRendered');
+
             for (let i = 0; i < this.cards.length; i++) {
                 const card = this.cards[i];
                 const cardElement = this.cardsContainer.children[i];
@@ -124,6 +124,7 @@ export default class CardSheetArtifact extends ExportArtifact {
         } catch (error) {
             return Promise.reject(error);
         } finally {
+            this.cleanup();
             tracker.complete('cardOutputs');
         }
     }

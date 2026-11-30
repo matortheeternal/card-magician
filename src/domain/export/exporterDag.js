@@ -114,14 +114,14 @@ function exportUnchanged(artifact, filePath, hash) {
     return cardExportInfo?.hash === hash;
 }
 
-async function saveArtifact(exporter, localPath, artifact) {
+async function saveArtifact(exporter, localPath, artifact, signal) {
     const hash = await artifact.hash();
     const artifactPath = await platform.getJoinedPath(exporter.folder, localPath);
     if (exportUnchanged(artifact, artifactPath, hash)) {
         log('export').info(`Skipped unchanged ${artifactPath}`);
         return;
     }
-    trackExport(artifact, artifactPath, hash);
+    signal?.throwIfAborted();
     const output = await artifact.toBuffer();
     if (!output) return;
     const handler = getHandler(output, exporter);
@@ -129,51 +129,61 @@ async function saveArtifact(exporter, localPath, artifact) {
     const filePath = await platform.getJoinedPath(
         activeProject.folderPath, 'dist', artifactPath
     );
+    signal?.throwIfAborted();
     await handler.write(filePath, output);
+    trackExport(artifact, artifactPath, hash);
 }
 
-async function saveEnabledOutput(exporter, filePath, artifact) {
-    if (!exporter.saveOutputs) return;
-    await saveArtifact(exporter, filePath, artifact);
+async function exportCheckpoint(signal) {
+    if (!signal) return;
+    signal.throwIfAborted();
+    await new Promise(resolve => { setTimeout(resolve, 0); });
+    signal.throwIfAborted();
 }
 
-async function forwardArtifact(exporter, filePath, artifact, children) {
+async function forwardArtifact(exporter, filePath, artifact, children, signal) {
+    signal?.throwIfAborted();
     log('export').debug(`Produced artifact "${filePath}"`);
     progress.setOperation(`Producing ${filePath}`);
     progress.increment();
-    await saveEnabledOutput(exporter, filePath, artifact);
-    await passArtifactDown(artifact, children);
+    if (exporter.saveOutputs) await saveArtifact(exporter, filePath, artifact, signal);
+    await exportCheckpoint(signal);
+    await passArtifactDown(artifact, children, signal);
 }
 
-/**
- *
- * @param {ExportArtifact} sourceArtifact
- * @param {Array<DagNode>} targetNodes
- * @returns {Promise<void>}
- */
-async function passArtifactDown(sourceArtifact, targetNodes) {
+async function forwardTransformedArtifact(exporter, output, children, signal) {
+    const { filePath, artifact } = output;
+    try {
+        await forwardArtifact(exporter, filePath, artifact, children, signal);
+    } finally {
+        artifact.cleanup?.();
+    }
+}
+
+async function passArtifactDown(sourceArtifact, targetNodes, signal) {
     for (const node of targetNodes) {
+        signal?.throwIfAborted();
         log('export').debug(`Passing to "${node.id}"`);
         const exporter = node.value;
-        for await (const { filePath, artifact } of exporter.transform(sourceArtifact)) {
-            await forwardArtifact(exporter, filePath, artifact, node.children);
-            artifact.cleanup?.();
-        }
+        for await (const output of exporter.transform(sourceArtifact))
+            await forwardTransformedArtifact(exporter, output, node.children, signal);
     }
 }
 
 /**
  * @param {Array<DagNode>} dagFootNodes
+ * @param {AbortSignal} [signal]
  * @returns {Promise<void>}
  */
-export async function walkTheDag(dagFootNodes) {
+export async function walkTheDag(dagFootNodes, signal) {
+    await exportCheckpoint(signal);
     log('export').debug('Walking the DAG');
     for (const node of dagFootNodes) {
+        signal?.throwIfAborted();
         progress.setStatus(`Exporting from ${node.id}`);
         log('export').debug(`Walking from "${node.id}"`);
         const exporter = node.value;
         for await (const { filePath, artifact } of exporter.produce())
-            await forwardArtifact(exporter, filePath, artifact, node.children);
-
+            await forwardArtifact(exporter, filePath, artifact, node.children, signal);
     }
 }

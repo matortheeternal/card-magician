@@ -46,3 +46,9 @@ export function onError(error) {
         endpoint.onError(error);
     });
 }
+
+export function cancelled(title) {
+    progressEndpoints.forEach(endpoint => {
+        endpoint.cancelled?.(title);
+    });
+}

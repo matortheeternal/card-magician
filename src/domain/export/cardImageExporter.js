@@ -64,7 +64,5 @@ export async function exportCardImages(card) {
         }
     } catch (err) {
         log('fs').error('Failed to save image:', err);
-    } finally {
-        sheet.front.cleanup();
     }
 }

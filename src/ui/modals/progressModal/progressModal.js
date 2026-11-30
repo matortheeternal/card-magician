@@ -1,6 +1,8 @@
 import Modal from '../Modal.js';
-import { closeModal, registerModal } from '../modalManager.js';
+import { closeModal, getActiveModal, registerModal } from '../modalManager.js';
 import { registerProgressEndpoint } from '../../systems/progressSystem.js';
+
+const L = localize('progress-modal');
 
 export default class ProgressModal extends Modal {
     static id = 'cm-progress-modal';
@@ -11,6 +13,7 @@ export default class ProgressModal extends Modal {
     #data = {};
     #statusMessage = '';
     #operationMessage = ' ';
+    #cancelling = false;
     #progress = 0;
     #maxProgress = 1;
 
@@ -24,7 +27,8 @@ export default class ProgressModal extends Modal {
             incrementProgress: (value = 1) => this.progress += value,
             setTitle: value => this.setTitle(value),
             complete: () => this.done(),
-            onError: error => this.onError(error)
+            onError: error => this.onError(error),
+            cancelled: title => this.cancelled(title)
         });
     }
 
@@ -111,7 +115,10 @@ export default class ProgressModal extends Modal {
     }
 
     close() {
-        if (!this.canClose) return;
+        if (!this.canClose) {
+            this.cancel();
+            return;
+        }
         super.close();
     }
 
@@ -131,11 +138,24 @@ export default class ProgressModal extends Modal {
         if (this.data?.autoclose) closeModal();
     }
 
-    async cancel() {
+    get cancelButton() {
+        return this.querySelector('[data-click-action="cancel"]');
+    }
+
+    cancel() {
+        if (!this.data.cancelCallback || this.#cancelling || this.canClose) return;
+        this.#cancelling = true;
+        this.cancelButton.disabled = true;
         log('user').info(`User cancelled ${this.title}`);
-        this.setTitle('Cancelling...');
-        await this.data?.cancelCallback?.();
+        this.setTitle(L`Cancelling...`);
+        this.data.cancelCallback();
+    }
+
+    cancelled(title) {
+        this.setTitle(title);
+        this.statusMessage = L`Cancelled.`;
         this.allowClose();
+        if (getActiveModal() === this) this.close();
     }
 
     renderBody() {
@@ -150,12 +170,12 @@ export default class ProgressModal extends Modal {
 
     renderActions() {
         return this.canClose ? (
-            `<sl-button data-click-action="close">Close</sl-button>`
+            `<sl-button data-click-action="close">${L`Close`}</sl-button>`
         ) : (
             `<sl-button
                 data-click-action="cancel"
                 ${this.data?.cancelCallback ? '' : 'disabled'}
-             >Cancel</sl-button>`
+             >${L`Cancel`}</sl-button>`
         );
     }
 }

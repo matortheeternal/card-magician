@@ -4,6 +4,8 @@ import {
     createCard, eventually, expectFilesToMatch, flushCard, setCardFields
 } from '../shared/testing/testUtils.js';
 import { finishProgress } from '../shared/testing/steps/progress.js';
+import { getActiveModal } from '../ui/modals/modalManager.js';
+import { executeAction } from '../ui/systems/actionSystem.js';
 
 const PROJECT_NAME = 'Lifecycle Set';
 
@@ -49,6 +51,33 @@ async function exportAll() {
     await finishProgress('export');
 }
 
+async function cancelImageExport() {
+    const exportRun = executeAction('run-exporter', 'CardImagesExporter');
+    const button = getActiveModal().querySelector('[data-click-action="cancel"]');
+    await button.updateComplete;
+    button.click();
+    await exportRun;
+    expect(getActiveModal()).toBeNull();
+}
+
+async function closeDuringImageExport() {
+    const write = platform.writeBinaryFile.bind(platform);
+    const writeSpy = spyOn(platform, 'writeBinaryFile');
+    writeSpy.and.callFake(async (...args) => {
+        await write(...args);
+        const modal = getActiveModal();
+        modal.querySelector('.close-modal [data-click-action="close"]').click();
+        expect(getActiveModal()).toBe(modal);
+        expect(modal.title).toBe('Cancelling...');
+    });
+
+    await executeAction('run-exporter', 'CardImagesExporter');
+    expect(writeSpy).toHaveBeenCalledTimes(1);
+    writeSpy.and.callThrough();
+
+    expect(getActiveModal()).toBeNull();
+}
+
 async function reopenFromRecentProjects() {
     const previous = activeProject;
     findMenuItem('file', `${PROJECT_NAME}.cmproj`).click();
@@ -81,7 +110,17 @@ describe('Project lifecycle', () => {
         const card = await createCard();
         await setCardFields({ name: 'Lifecycle Bear', artImage: art });
         await flushCard();
+        await createCard();
+        await setCardFields({ name: 'Second Lifecycle Bear' });
+        await flushCard();
+        await cancelImageExport();
+        expect(Object.keys(activeProject.exportInfo).length).toBe(0);
+
+        await closeDuringImageExport();
+        expect(Object.keys(activeProject.exportInfo).length).toBe(1);
+
         await exportAll();
+        expect(Object.keys(activeProject.exportInfo).length).toBe(2);
         const exported = activeProject.exportInfo[card.baseName].imageExports.front;
         const exportedPath = await platform.getJoinedPath(
             activeProject.folderPath, 'dist', exported.filePath
@@ -95,7 +134,9 @@ describe('Project lifecycle', () => {
 
         await reopenFromRecentProjects();
         expect(activeProject.filePath).toBe(projectPath);
-        const [reopened] = activeProject.cards;
+        const reopened = activeProject.cards.find(card => {
+            return card.front.name === 'Lifecycle Bear';
+        });
         expect(reopened.front.name).toBe('Lifecycle Bear');
         const artPath = reopened.files.get('front.artImage');
         const artBytes = await platform.readBinaryFile(artPath);
