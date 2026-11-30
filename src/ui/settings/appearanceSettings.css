@@ -3,7 +3,7 @@ cm-settings-workspace .content-container > cm-appearance-settings {
 }
 
 cm-appearance-settings {
-    h1 {
+    h2 {
         margin-block: var(--sl-spacing-small) var(--sl-spacing-large);
     }
 

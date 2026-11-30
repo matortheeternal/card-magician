@@ -12,8 +12,9 @@ cm-mechanic-settings {
     }
 
     .mechanic-list {
+        display: flex;
+        flex-direction: column;
         min-height: 0;
-        overflow: auto;
         border-inline-end: 1px solid var(--sl-input-border-color);
     }
 
@@ -25,19 +26,16 @@ cm-mechanic-settings {
 
     .mechanic-toolbar {
         display: flex;
-        justify-content: end;
+        flex: none;
+        justify-content: center;
         align-items: center;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-small);
-        padding: var(--sl-spacing-small) var(--sl-spacing-large);
+        gap: var(--sl-spacing-x-small);
+        padding: var(--sl-spacing-x-small);
         border-bottom: 1px solid var(--sl-input-border-color);
 
-        .mechanic-toolbar-copy {
-            margin-inline-end: auto;
-        }
-
-        p {
-            margin: 0;
+        small {
+            flex-basis: 100%;
         }
 
         small:empty {
@@ -54,6 +52,8 @@ cm-mechanic-settings {
 
     cm-list-view {
         display: block;
+        min-height: 0;
+        overflow: auto;
     }
 
     .add-row {

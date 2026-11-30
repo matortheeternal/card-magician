@@ -37,6 +37,10 @@ export default class SettingsWorkspace extends ReactiveComponent {
         return this.querySelector('.content-container');
     }
 
+    get title() {
+        return this.querySelector('.settings-title h1');
+    }
+
     get navigation() {
         return this.querySelector('.navigation');
     }
@@ -93,6 +97,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
             parent.expanded = true;
             parent = parent.parentElement;
         }
+        this.title.textContent = navItem.firstChild.textContent;
         this.contentContainer.replaceChildren(document.createElement(id));
         this.contentContainer.scrollTop = 0;
         window.activeGame?.config.set('lastSettingsTab', id);
@@ -115,7 +120,10 @@ export default class SettingsWorkspace extends ReactiveComponent {
     render() {
         this.innerHTML = `
             <nav class="navigation"></nav>
-            <div class="content-container"></div>`;
+            <div class="settings-pane">
+                <header class="settings-title"><h1></h1></header>
+                <div class="content-container"></div>
+            </div>`;
     }
 }
 

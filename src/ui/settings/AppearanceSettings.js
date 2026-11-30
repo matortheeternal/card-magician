@@ -64,8 +64,10 @@ export default class AppearanceSettings extends CardMagicianSettings {
     render() {
         const fieldsHTML = this.fields
             .map(({ id }) => `<form-field field-id="${id}"></form-field>`).join('');
+        const heading = this.hasAttribute('compact')
+            ? `<h2>${AppearanceSettings.label}</h2>` : '';
         this.innerHTML = `
-            <header><h1>${AppearanceSettings.label}</h1></header>
+            ${heading}
             <form>
                 ${fieldsHTML}
                 <footer>

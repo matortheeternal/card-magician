@@ -41,7 +41,6 @@ export default class HotkeySettings extends CardMagicianSettings {
 
     render() {
         this.innerHTML = `
-            <header><h1>${HotkeySettings.label}</h1></header>
             <div class="hotkey-flash">
                 <output role="status"></output>
                 <div class="pressed-keys" aria-hidden="true"></div>

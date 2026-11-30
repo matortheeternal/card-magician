@@ -181,20 +181,18 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     render() {
-        const hint = L`Configure custom mechanics in this set.`;
         this.innerHTML = `
-            <header class="mechanic-toolbar">
-                <div class="mechanic-toolbar-copy">
-                    <p class="text-muted">${hint}</p>
-                    <small role="status"></small>
-                </div>
-                <sl-button data-click-action="scan">${L`Autodetect`}</sl-button>
-                <sl-button data-click-action="newMechanic" variant="primary">
-                    ${L`Add mechanic`}
-                </sl-button>
-            </header>
             <div class="mechanics-layout">
                 <div class="mechanic-list">
+                    <header class="mechanic-toolbar">
+                        <sl-button size="medium"
+                                   data-click-action="scan">${L`Autodetect`}</sl-button>
+                        <sl-button size="medium" variant="primary"
+                                   data-click-action="newMechanic">
+                            ${L`Add mechanic`}
+                        </sl-button>
+                        <small role="status" class="text-muted"></small>
+                    </header>
                     <cm-list-view tabindex="0" aria-label="${L`Mechanics`}">
                     </cm-list-view>
                 </div>
