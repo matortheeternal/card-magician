@@ -1,0 +1,22 @@
+front:
+  template: magic/M15/Split
+  rarity: uncommon
+  illustrator: Ryan Barger
+  legalText: ™ & © 2018 Wizards of the Coast
+  fuseText: Fuse (You may cast one or both halves of this card from your hand.)
+  top:
+    name: Burn
+    manaCost:
+      __type: ManaCost
+      symbols: 1R
+    superType: Instant
+    subType: ""
+    rulesText: Burn deals 2 damage to any target.
+  bottom:
+    name: Turn
+    manaCost:
+      __type: ManaCost
+      symbols: 2U
+    superType: Instant
+    subType: ""
+    rulesText: Until end of turn, target creature loses all abilities and becomes a red Weird with base power and toughness 0/1.

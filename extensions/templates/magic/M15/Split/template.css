@@ -22,6 +22,29 @@
     margin-top: auto;
 }
 
+.split-fuse {
+    position: absolute;
+    top: 239px;
+    left: 127px;
+    width: 440px;
+    height: 22px;
+    transform: rotate(-90deg);
+
+    module-container[module="FuseText"] {
+        display: flex;
+        height: 100%;
+        padding: 0 15px;
+    }
+
+    .text {
+        font-size: 14.5px;
+    }
+}
+
+.fused .inner-card module-container[module="Text"] {
+    padding-bottom: 25px;
+}
+
 .inner-card {
     height: 100cqw;
     width: 100cqh;
