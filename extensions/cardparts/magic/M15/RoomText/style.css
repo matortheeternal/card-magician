@@ -1,0 +1,14 @@
+module-container[module="RoomText"] {
+    position: absolute;
+    top: 210px;
+    left: 26px;
+    width: 430px;
+    height: 36px;
+    display: flex;
+    color: white;
+    text-align: center;
+
+    .text {
+        font-size: 14px;
+    }
+}
