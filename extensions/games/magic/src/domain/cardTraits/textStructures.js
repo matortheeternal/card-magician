@@ -41,8 +41,8 @@ export function matchStation(text = '') {
     return text.match(stationCardExpr);
 }
 
-export const listExpr = /^([-*] .+\n)*([-*] .+)/;
-const listItemExpr = /^[-*] (.+)/gm;
+export const listExpr = /^([-*\u2022] .+\n)*([-*] .+)/;
+const listItemExpr = /^[-*\u2022] (.+)/gm;
 
 export function parseList(str) {
     const items = [];
