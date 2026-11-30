@@ -10,7 +10,7 @@ function sameRects(rects, previousRects) {
 }
 
 const walkerAbilities = structureCommand(
-    'walker', () => L`Three loyalty abilities`,
+    'walker', () => L`Loyalty abilities`,
     '+1: Plus ability\n-2: Minus ability\n-8: Ultimate ability',
     'Plus ability'
 );
