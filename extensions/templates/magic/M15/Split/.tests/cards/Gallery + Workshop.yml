@@ -1,0 +1,23 @@
+front:
+  template: magic/M15/Split
+  splitLayout: auto
+  rarity: rare
+  illustrator: ""
+  commonSymbolStyle: standard
+  bottom:
+    name: Gallery
+    manaCost:
+      __type: ManaCost
+      symbols: 2U
+    superType: Enchantment
+    subType: Room
+    rulesText: When you unlock this door, draw a card.
+  top:
+    name: Workshop
+    manaCost:
+      __type: ManaCost
+      symbols: 1R
+    rulesText: When you unlock this door, discard a card, then draw two cards.
+notes: ""
+tags: []
+sequence: 23

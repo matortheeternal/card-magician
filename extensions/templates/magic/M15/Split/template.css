@@ -81,7 +81,7 @@
         }
     }
 
-    module-container[render="renderRoomText"] {
+    module-container[module="RoomText"] {
         position: absolute;
         top: 210px;
         left: 26px;

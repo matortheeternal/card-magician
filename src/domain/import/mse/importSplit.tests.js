@@ -198,6 +198,7 @@ describe('MSE split import', () => {
             expect(roomLayout.querySelector('.type-line').textContent)
                 .toContain('Enchantment — Room');
             expect(roomLayout.textContent).toContain('(Unlock either door.)');
+            const reminder = roomLayout.querySelector('[module="RoomText"]');
             expect(getComputedStyle(halfTypeLine).display).toBe('none');
             const canvas = await cardToCanvas(element, { scale: 1 });
             const context = canvas.getContext('2d');
@@ -211,6 +212,7 @@ describe('MSE split import', () => {
             changed(front, 'splitLayout');
             await element.rendered();
             expect(getComputedStyle(roomLayout).display).toBe('none');
+            expect(reminder.textContent.trim()).toBe('');
             expect(getComputedStyle(halfTypeLine).display).toBe('flex');
             const splitCanvas = await cardToCanvas(element, { scale: 1 });
             const splitContext = splitCanvas.getContext('2d');
@@ -220,6 +222,11 @@ describe('MSE split import', () => {
             changed(front, 'splitLayout');
             await element.rendered();
             expect(getComputedStyle(roomLayout).display).toBe('block');
+            expect(reminder.textContent).toContain('(Unlock either door.)');
+            front.roomText = null;
+            changed(front, 'roomText');
+            await element.rendered();
+            expect(reminder.textContent).toContain('You may cast either half.');
         } finally {
             element.remove();
             front.dispose();

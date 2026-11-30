@@ -3,7 +3,6 @@ import SplitFrame from './src/SplitFrame.js';
 import FusedSplitFrame from './src/FusedSplitFrame.js';
 import RoomSplitFrame from './src/RoomSplitFrame.js';
 import sideVars from './src/sideVars.js';
-import textToHTML from '../Text/src/textToHTML.js';
 
 const L = localize('module-M15-split-frame');
 const SPLIT_OPTIONS = ['borderColor'];
@@ -13,26 +12,17 @@ export default class SplitFrameModule extends FrameModule {
     halfVars = {};
 
     static createFields() {
-        return [
-            {
-                id: 'splitLayout',
-                type: 'select',
-                label: L`Split Layout`,
-                default: 'auto',
-                options: [
-                    { id: 'auto', name: L`Auto` },
-                    { id: 'split', name: L`Split` },
-                    { id: 'room', name: L`Room` }
-                ]
-            },
-            {
-                id: 'roomText',
-                type: 'rulesText',
-                syntax: 'mtg',
-                label: L`Room Reminder Text`,
-                default: null
-            }
-        ];
+        return [{
+            id: 'splitLayout',
+            type: 'select',
+            label: L`Split Layout`,
+            default: 'auto',
+            options: [
+                { id: 'auto', name: L`Auto` },
+                { id: 'split', name: L`Split` },
+                { id: 'room', name: L`Room` }
+            ]
+        }];
     }
 
     static createOptions() {
@@ -59,16 +49,6 @@ export default class SplitFrameModule extends FrameModule {
     updateLayout(card) {
         this.updateSplitType(card);
         return this.updateFrame(card);
-    }
-
-    renderRoomText(card) {
-        if (!card.roomText) return '';
-        const html = textToHTML(this.escapeHTML(card.roomText), card);
-        return (
-            `<auto-fit-text class="text">
-                <div class="rules-text">${html}</div>
-            </auto-fit-text>`
-        );
     }
 
     get cardClasses() {
@@ -122,8 +102,6 @@ export default class SplitFrameModule extends FrameModule {
         watch(card, 'fuseText', () => this.updateFrame(card));
         watch(card, 'splitLayout', () => this.updateLayout(card));
         watch(card.bottom, 'subType', () => this.updateLayout(card));
-        watch(card, ['roomText', 'symbolOrder'],
-              () => this.requestRender({ render: 'renderRoomText' }));
         watch(card, 'activeFrame', async () => {
             await this.updateTopFrame(card);
             await this.updateBottomFrame(card);
@@ -136,7 +114,9 @@ export default class SplitFrameModule extends FrameModule {
 
     updateSideFrame(card, side) {
         if (card.isRoom()) return this.updateFrame(card);
-        return side === 'top' ? this.updateTopFrame(card) : this.updateBottomFrame(card);
+        return side === 'top'
+            ? this.updateTopFrame(card)
+            : this.updateBottomFrame(card);
     }
 
     renderTop() {
