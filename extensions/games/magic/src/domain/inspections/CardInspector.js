@@ -1,4 +1,4 @@
-import { CardColors, PieInspector } from 'oracle-of-pie';
+import { CardColors, DEFAULT_PIE_INSPECTIONS, PieInspector } from 'oracle-of-pie';
 import { getPrintedColors } from '../ColorIdentity.js';
 import { getCardModels } from '../cardModels.js';
 import { isOracleCard } from '../oracleCardEligibility.js';
@@ -12,6 +12,9 @@ import rulesRange from './rulesRange.js';
 import { IN_EDITOR_AND_SCAN, LEGACY_UNDERLINE_KEY } from './inspectionDisplay.js';
 
 import pieFindingMessage from './pieFindingMessage.js';
+import withPieDefaults from './pieDefaults.js';
+
+const PIE_INSPECTIONS = DEFAULT_PIE_INSPECTIONS.map(withPieDefaults);
 
 function pieFace(face, card) {
     const manaCost = face.manaCost?.toString() ?? '';
@@ -29,7 +32,7 @@ export default class CardInspector {
         const overrides = project.inspectionOverrides ?? {};
         const key = JSON.stringify(overrides);
         if (key !== this.#overridesKey) {
-            this.#pie = new PieInspector({ overrides });
+            this.#pie = new PieInspector({ inspections: PIE_INSPECTIONS, overrides });
             this.#overridesKey = key;
         }
         return this.#pie;
