@@ -24,6 +24,10 @@ function convertSymbols(str) {
     }).replaceAll('–', '-');
 }
 
+export function convertRulesText(value) {
+    return stripTags(convertSymbols(value));
+}
+
 const colorSymbols = {
     white: 'w',
     blue: 'u',
@@ -109,7 +113,7 @@ export default {
     },
     rarity: (value, cmCardFace) => cmCardFace.rarity = rarity[value] || 'common',
     rule_text: (value, cmCardFace) => {
-        cmCardFace.rulesText = stripTags(convertSymbols(value));
+        cmCardFace.rulesText = convertRulesText(value);
     },
     flavor_text: (value, cmCardFace) => {
         cmCardFace.flavorText = stripTags(convertSymbols(value));

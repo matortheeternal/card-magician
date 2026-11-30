@@ -1,4 +1,5 @@
 import { createImporter } from './cardImporterRegistry.js';
+import M15SplitImporter from './cardImporters/M15SplitImporter.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import MseFileAdapter from './MseFileAdapter.js';
 import { getStructure } from './cardStructureRegistry.js';
@@ -26,6 +27,8 @@ function checkGame(mseGame, mseGameVersion) {
 }
 
 function checkStylesheet(mseStylesheet, mseStylesheetVersion) {
+    if (mseStylesheet === M15SplitImporter.expectedStylesheet)
+        return M15SplitImporter.checkStylesheet(mseStylesheetVersion);
     if (mseStylesheet !== TESTED_STYLESHEET)
         return L`Set has unrecognized base stylesheet ${mseStylesheet}`;
     if (mseStylesheetVersion !== TESTED_STYLESHEET_VERSION)

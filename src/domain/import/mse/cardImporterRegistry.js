@@ -11,6 +11,7 @@ import M15AlteredImporter from './cardImporters/M15AlteredImporter.js';
 import M15FallbackImporter from './cardImporters/M15FallbackImporter.js';
 import M15AdventureImporter from './cardImporters/M15AdventureImporter.js';
 import M15AftermathImporter from './cardImporters/M15AftermathImporter.js';
+import M15SplitImporter from './cardImporters/M15SplitImporter.js';
 import M15SagaImporter from './cardImporters/M15SagaImporter.js';
 import M15FullArtBasicLandImporter from './cardImporters/M15FullArtBasicLandImporter.js';
 import M15EmblemImporter from './cardImporters/M15EmblemImporter.js';
@@ -31,6 +32,7 @@ const cardImporters = [
     M15AlteredImporter,
     M15AdventureImporter,
     M15AftermathImporter,
+    M15SplitImporter,
     M15SagaImporter,
     M15FullArtBasicLandImporter,
     M15FallbackImporter

@@ -46,8 +46,9 @@ export default class BaseCardImporter {
      * @returns {object}
      */
     get stylingData() {
+        const stylesheet = this.mseCard.stylesheet || this.mseSet.stylesheet;
         return this.mseCard.has_styling === 'false'
-            ? this.mseSet.styling?.[`magic-${this.mseCard.stylesheet}`]
+            ? this.mseSet.styling?.[`magic-${stylesheet}`]
             : this.mseCard.styling_data;
     }
 

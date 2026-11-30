@@ -21,7 +21,7 @@ export default class M15AlteredImporter extends BaseCardImporter {
 
     get groupedProperties() {
         return this._groupedProperties ??= Object.groupBy(
-            this.properties, this.getPropertyGroup
+            this.properties, entry => this.getPropertyGroup(entry)
         );
     }
 
