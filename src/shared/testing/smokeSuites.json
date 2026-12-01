@@ -3,7 +3,7 @@
     "Start screen MSE import": ["Start screen MSE import"],
     "Application lifecycle": [],
     "Inspections": ["Inspections"],
-    "Extensions browser": ["Extensions browser", "Extension change modals", "Extension update modal", "Extension update notice", "Settings navigation badges"],
+    "Extensions browser": ["Extensions browser", "Extension change modals", "Extension update modal", "Extension update notice", "Settings navigation badges", "Update settings"],
     "Workspace": [
         "Card editing", "Card files", "Clipboard", "Undo and redo", "Projects",
         "Card display", "Set symbol", "Statistics", "MSE import", "Tag suggestions",
