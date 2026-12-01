@@ -31,7 +31,9 @@ export function dependencyRanges(metadata) {
 }
 
 export function mergeExtensions(catalog, installed) {
-    const rows = new Map(catalog.map(extension => [extension.id, { ...extension }]));
+    const rows = new Map(catalog.map(extension => [
+        extension.id, { ...extension, remote: true }
+    ]));
     for (const local of installed) {
         const row = rows.get(local.id) ?? {
             id: local.id, type: local.type, metadata: local.metadata
@@ -42,12 +44,21 @@ export function mergeExtensions(catalog, installed) {
     return [...rows.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export function filterExtensions(rows, { query = '', type = '', installed = false }) {
+const sourceFilters = {
+    installed: row => !!row.installed,
+    remote: row => !!row.remote
+};
+
+function matchesQuery(row, terms) {
+    const values = [row.id, row.metadata?.label, row.metadata?.name,
+                    row.metadata?.description, row.metadata?.author];
+    return terms.every(term => values.some(value => typeof value === 'string'
+        && value.toLowerCase().includes(term)));
+}
+
+export function filterExtensions(rows, { query = '', type = '', source = 'remote' }) {
     const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const inSource = sourceFilters[source];
     return rows.filter(row => (!type || row.type === type)
-        && (!installed || !!row.installed)
-        && terms.every(term => [row.id, row.metadata?.label, row.metadata?.name,
-                                row.metadata?.description, row.metadata?.author]
-            .some(value => typeof value === 'string'
-                && value.toLowerCase().includes(term))));
+        && inSource(row) && matchesQuery(row, terms));
 }

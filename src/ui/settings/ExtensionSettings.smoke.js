@@ -36,11 +36,11 @@ describe('Extensions browser', () => {
         return element.querySelectorAll('sl-tree-item[data-extension-id]');
     }
 
-    it('filters the full local catalog and keeps selection in sync', async () => {
+    it('filters by source and search and keeps selection in sync', async () => {
         expect(leaves().length).toBe(2);
-        const installed = element.querySelector('.extension-installed');
-        installed.checked = true;
-        installed.dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+        element.sourceControl.value = 'installed';
+        const change = new CustomEvent('sl-change', { bubbles: true });
+        element.sourceControl.dispatchEvent(change);
         expect(leaves().length).toBe(1);
         const search = element.querySelector('.extension-search');
         search.value = 'nothing';
@@ -51,10 +51,12 @@ describe('Extensions browser', () => {
             .toContain('Select an extension');
     });
 
-    it('keeps filter controls on the settings tab', () => {
-        expect(element.resultsControl.querySelector('sl-input, sl-select, sl-switch'))
+    it('keeps filter controls on the settings tab with the source first', () => {
+        expect(element.resultsControl.querySelector('sl-input, sl-select'))
             .toBeNull();
         expect(element.searchControl.closest('cm-extension-results')).toBeNull();
+        expect(element.querySelector('.extension-toolbar').firstElementChild)
+            .toBe(element.sourceControl);
         expect(element.querySelector('.extension-count').textContent)
             .toBe('2 extensions');
     });

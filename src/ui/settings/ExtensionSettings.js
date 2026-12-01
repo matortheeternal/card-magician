@@ -46,8 +46,8 @@ export default class ExtensionSettings extends CardMagicianSettings {
         return this.querySelector('.extension-type');
     }
 
-    get installedControl() {
-        return this.querySelector('.extension-installed');
+    get sourceControl() {
+        return this.querySelector('.extension-source');
     }
 
     get refreshControl() {
@@ -71,7 +71,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
         return {
             query: this.searchControl.value,
             type: type === 'all' ? '' : type,
-            installed: this.installedControl.checked
+            source: this.sourceControl.value
         };
     }
 
@@ -190,6 +190,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
     render() {
         this.innerHTML = `<div class="search-and-filters">
             <div class="extension-toolbar">
+                <sl-select class="extension-source" label="${L`Source`}" value="remote">
+                    <sl-option value="remote">${L`Remote`}</sl-option>
+                    <sl-option value="installed">${L`Installed`}</sl-option>
+                </sl-select>
                 <sl-input class="extension-search" clearable
                     label="${L`Search extensions`}"
                     placeholder="${L`Search ID, name, or author`}">
@@ -197,7 +201,6 @@ export default class ExtensionSettings extends CardMagicianSettings {
                 <sl-select class="extension-type" label="${L`Type`}" value="all">
                     ${this.renderTypeOptions()}
                 </sl-select>
-                <sl-switch class="extension-installed">${L`Installed only`}</sl-switch>
                 <sl-button data-click-action="refresh">${L`Refresh`}</sl-button>
             </div>
             <p class="extension-status text-muted" role="status" aria-live="polite"></p>

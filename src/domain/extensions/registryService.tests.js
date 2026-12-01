@@ -99,10 +99,14 @@ describe('Extension browser metadata', () => {
             { id: 'magic/Frame', type: 'cardpart', metadata: { author: 'Mator' } }
         ], [{ id: 'local', type: 'game', version: '0.1', metadata: {} }]);
         expect(rows.length).toBe(2);
-        expect(filterExtensions(rows, { installed: true })[0].id).toBe('local');
+        expect(filterExtensions(rows, { source: 'installed' }).map(row => row.id))
+            .toEqual(['local']);
+        expect(filterExtensions(rows, { source: 'remote' }).map(row => row.id))
+            .toEqual(['magic/Frame']);
         expect(filterExtensions(rows, { type: 'cardpart', query: 'FRAME mator' })[0]
             .id).toBe('magic/Frame');
-        expect(filterExtensions(rows, { type: 'cardpart', installed: true })).toEqual([]);
+        expect(filterExtensions(rows, { type: 'cardpart', source: 'installed' }))
+            .toEqual([]);
         expect(dependencyRanges({ gameId: 'magic', card: ['frame'],
             subcards: { back: ['text'] }, dependencies: { frame: '^0.1' } }))
             .toEqual({ magic: '*', frame: '^0.1', text: '*' });

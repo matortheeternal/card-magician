@@ -17,13 +17,9 @@ cm-extension-settings {
             flex: 1 1 15rem;
         }
 
+        .extension-source,
         .extension-type {
             flex: 0 1 10rem;
-        }
-
-        sl-switch {
-            align-self: center;
-            padding-top: 1.5rem;
         }
     }
 
