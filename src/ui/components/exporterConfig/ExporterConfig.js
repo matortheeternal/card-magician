@@ -16,9 +16,6 @@ export default class ExporterConfig extends ReactiveComponent {
         this.handleEvents('click', {
             onRemoveClick: () => this.onRemoveClick()
         });
-        this.addEventListener('cm-field-changed', () => {
-            changed(activeProject.export);
-        });
     }
 
     get exporterId() {

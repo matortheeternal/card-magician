@@ -23,6 +23,12 @@ export default class ConfigureExporters extends CardMagicianSettings {
         super.bind();
         this.on('exporter-added', event => this.addExporter(event.detail.id));
         this.on('remove-exporter', event => this.removeExporter(event));
+        this.on('cm-field-changed', () => this.saveExporters());
+    }
+
+    saveExporters() {
+        changed(activeProject, 'export');
+        this.emit('project-changed');
     }
 
     get addExporterControl() {
@@ -41,7 +47,7 @@ export default class ConfigureExporters extends CardMagicianSettings {
         const exporterConfig = document.createElement('cm-exporter-config');
         exporterConfig.setAttribute('exporter-id', exporterId);
         this.exportersContainer.appendChild(exporterConfig);
-        changed(activeProject, 'export');
+        this.saveExporters();
         this.updateNoExportersMessage();
         exporterConfig.scrollIntoView({ block: 'nearest' });
     }
@@ -51,7 +57,7 @@ export default class ConfigureExporters extends CardMagicianSettings {
         if (!Object.hasOwn(this.model, exporterId)) return;
 
         delete this.model[exporterId];
-        changed(activeProject, 'export');
+        this.saveExporters();
         event.target.remove();
         this.updateNoExportersMessage();
     }
