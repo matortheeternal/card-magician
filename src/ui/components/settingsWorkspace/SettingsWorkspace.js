@@ -24,6 +24,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
     }
 
     disconnectedCallback() {
+        this.unwatchBadges?.();
         this.unsubscribeProject?.();
         this.unregisterSave?.();
         super.disconnectedCallback();
@@ -103,9 +104,30 @@ export default class SettingsWorkspace extends ReactiveComponent {
         window.activeGame?.config.set('lastSettingsTab', id);
     }
 
+    renderBadge(item, tab) {
+        item.querySelector(':scope > sl-badge')?.remove();
+        const value = tab.badge();
+        if (!value) return;
+        const badge = document.createElement('sl-badge');
+        badge.variant = 'primary';
+        badge.pill = true;
+        badge.textContent = value;
+        item.insertBefore(badge, item.firstChild.nextSibling);
+    }
+
+    watchBadges(badgedItems) {
+        this.unwatchBadges?.();
+        const unwatchers = badgedItems.map(([item, tab]) => {
+            this.renderBadge(item, tab);
+            return tab.watchBadge(() => this.renderBadge(item, tab));
+        });
+        this.unwatchBadges = () => unwatchers.forEach(unwatch => unwatch());
+    }
+
     renderNav() {
         const tree = document.createElement('sl-tree');
         const items = new Map();
+        const badgedItems = [];
         for (const tab of getSettingsTabs()) {
             const item = document.createElement('sl-tree-item');
             item.textContent = tab.label;
@@ -113,7 +135,9 @@ export default class SettingsWorkspace extends ReactiveComponent {
             const parent = tab.parentId ? items.get(tab.parentId) : tree;
             parent.appendChild(item);
             items.set(tab.id, item);
+            badgedItems.push([item, tab]);
         }
+        this.watchBadges(badgedItems);
         for (const branch of tree.querySelectorAll('sl-tree-item:has(> sl-tree-item)'))
             branch.expanded = true;
         this.navigation.replaceChildren(tree);

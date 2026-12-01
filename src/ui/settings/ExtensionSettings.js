@@ -7,6 +7,9 @@ import {
 } from '../../domain/extensions/extensionMetadata.js';
 import { installedExtensions } from '../../domain/extensions/extensionService.js';
 import { createExtensionAction } from './extensionActions/actionRegistry.js';
+import {
+    knownUpdateCount, onKnownUpdatesChanged, trackAvailableUpdates
+} from '../../domain/extensions/updateAvailability.js';
 import '../components/extensionResults/ExtensionResults.js';
 import '../components/extensionDetails/ExtensionDetails.js';
 
@@ -24,6 +27,14 @@ export default class ExtensionSettings extends CardMagicianSettings {
 
     static async search() {
         return [];
+    }
+
+    static badge() {
+        return knownUpdateCount() || null;
+    }
+
+    static watchBadge(callback) {
+        return onKnownUpdatesChanged(callback);
     }
 
     catalog = [];
@@ -172,6 +183,12 @@ export default class ExtensionSettings extends CardMagicianSettings {
         this.detailsControl.rows = this.rows;
         this.resultsControl.show(this.rows, this.filters);
         this.showUpdateCount();
+        this.trackUpdates();
+    }
+
+    trackUpdates() {
+        if (!this.catalog.length) return;
+        trackAvailableUpdates(this.installed, this.catalog);
     }
 
     showUpdateCount() {

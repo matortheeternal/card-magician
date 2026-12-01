@@ -12,6 +12,10 @@ cm-settings-workspace {
         border-right: 1px solid var(--sl-input-border-color);
         background: var(--sl-color-neutral-50);
         overflow-y: auto;
+
+        sl-tree-item > sl-badge {
+            margin-inline-start: var(--sl-spacing-x-small);
+        }
     }
 
     .settings-pane {

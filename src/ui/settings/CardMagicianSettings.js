@@ -43,6 +43,26 @@ export default class CardMagicianSettings extends ReactiveComponent {
     }
 
     /**
+     * Returns a short value to show in a badge beside the tab in navigation.
+     * Return null to show no badge.
+     *
+     * @returns {string|number|null}
+     */
+    static badge() {
+        return null;
+    }
+
+    /**
+     * Subscribes to changes of the value returned by badge().
+     *
+     * @param {function(): void} callback Called when the badge may have changed.
+     * @returns {function(): void} Removes the subscription.
+     */
+    static watchBadge(callback) {
+        return () => {};
+    }
+
+    /**
      * Returns true if a field or its options match a given query.
      *
      * @param {object} field
