@@ -1,0 +1,57 @@
+.extension-changes-modal {
+    --extension-changes-height: calc(100dvh - 6em);
+    width: 36rem;
+    max-width: 100%;
+
+    .modal {
+        display: flex;
+        flex-direction: column;
+        max-height: var(--extension-changes-height);
+    }
+
+    .modal-title-bar,
+    .modal-actions {
+        flex-shrink: 0;
+    }
+
+    .modal-body {
+        min-height: 0;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .modal-body > p {
+        margin: 0;
+        flex-shrink: 0;
+        padding: var(--sl-spacing-small) var(--sl-spacing-x-large);
+    }
+
+    .extension-summary {
+        padding: var(--sl-spacing-medium) var(--sl-spacing-x-large);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-medium);
+        flex-shrink: 0;
+    }
+
+    .summary-counts {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-x-small);
+    }
+
+    .summary-counts small {
+        font-size: var(--sl-font-size-small);
+        color: var(--sl-color-neutral-600);
+    }
+}
+
+.layout-desktop .extension-changes-modal .modal {
+    min-width: 0;
+}
+
+.layout-mobile .extension-changes-modal {
+    --extension-changes-height: 100dvh;
+}

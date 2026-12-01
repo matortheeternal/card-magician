@@ -34,9 +34,9 @@ function installFromModal(driver) {
     return driver.evaluate(`(async () => {
         const modal = document.querySelector('cm-install-package-modal');
         if (!modal) return false;
-        await modal.installButton.updateComplete;
-        if (modal.installButton.disabled) return false;
-        modal.installButton.click();
+        await modal.applyButton.updateComplete;
+        if (modal.applyButton.disabled) return false;
+        modal.applyButton.click();
         return true;
     })()`);
 }
