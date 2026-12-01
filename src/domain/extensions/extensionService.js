@@ -1,7 +1,10 @@
 import platform from '../../shared/platformAdapter.js';
 import { packageFilters } from './extensionManager.js';
-import { dependencyRanges } from './extensionMetadata.js';
+import {
+    dependencyRanges, isOutOfDate, mergeExtensions
+} from './extensionMetadata.js';
 import InstallationPlanner from './InstallationPlanner.js';
+import UpdatePlanner from './UpdatePlanner.js';
 
 const L = localize('extensions');
 
@@ -14,6 +17,16 @@ export async function planInstallation(row, release, installed, catalog) {
     await planner.visit(row, release);
     planner.assertInstalledDependentsSatisfied();
     return [...planner.plan.values()];
+}
+
+export function outdatedExtensions(installed, catalog) {
+    return mergeExtensions(catalog, installed).filter(isOutOfDate);
+}
+
+export async function planUpdates(rows, installed, catalog) {
+    const planner = new UpdatePlanner(installed, catalog);
+    for (const row of rows) await planner.add(row);
+    return planner.updates;
 }
 
 export async function applyInstallation(plan, progress = () => {}) {
