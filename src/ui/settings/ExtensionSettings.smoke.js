@@ -78,7 +78,7 @@ describe('Extensions browser', () => {
         ];
         element.updateRows();
         expect(badges('magic/frame'))
-            .toEqual([['success', 'Update available'], ['primary', 'New']]);
+            .toEqual([['primary', 'Update available'], ['success', 'New']]);
         expect(badges('magic/template')).toEqual([['warning', 'Not installed']]);
         expect(element.querySelector('sl-badge[pill]')).toBeNull();
         expect(element.resultsControl.textContent).not.toContain('installed ');
