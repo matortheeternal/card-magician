@@ -1,31 +1,54 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import { escapeHTML } from '../../../shared/htmlUtils.js';
+import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import { filterExtensions } from '../../../domain/extensions/extensionMetadata.js';
+import { buildExtensionTree, extensionNodeKey }
+    from '../../../domain/extensions/extensionTree.js';
+import { extensionTypeLabels } from './extensionTypes.js';
 
 const L = localize('extensions');
+
+function extensionTitle(row, segment) {
+    return String(row.metadata?.label || row.metadata?.name || segment);
+}
 
 export default class ExtensionResults extends ReactiveComponent {
     rows = [];
     filters = {};
     selected = null;
+    expanded = new Set(extensionTypeLabels().keys());
 
     connectedCallback() {
         this.render();
-        this.handleEvents('click', {
-            select: event => {
-                const button = event.target.closest('[data-extension-id]');
-                this.selectExtension(button.dataset.extensionId);
-            }
-        });
+        this.bind();
         this.renderResults();
+    }
+
+    bind() {
+        this.on('sl-selection-change', event => {
+            this.selectItem(event.detail.selection[0]);
+        });
+        this.on('sl-expand', event => {
+            this.expanded.add(event.target.dataset.nodeKey);
+        });
+        this.on('sl-collapse', event => {
+            this.expanded.delete(event.target.dataset.nodeKey);
+        });
     }
 
     get resultsContainer() {
         return this.querySelector('.results');
     }
 
+    get emptyMessage() {
+        return this.querySelector('.extension-empty');
+    }
+
     get visibleRows() {
         return filterExtensions(this.rows, this.filters);
+    }
+
+    get selectedKey() {
+        return extensionNodeKey(this.selected);
     }
 
     show(rows, filters = this.filters) {
@@ -49,50 +72,66 @@ export default class ExtensionResults extends ReactiveComponent {
         this.setSelection(current ?? rows[0] ?? null);
     }
 
-    renderResultTitle(row, title) {
-        const html = [`<strong>${escapeHTML(title)}</strong>`];
-        if (row.id !== title) html.push(`<small>${escapeHTML(row.id)}</small>`);
-        return html.join('\n');
+    isExpanded(node) {
+        return !!this.filters.query || this.expanded.has(node.key)
+            || node.contains(this.selectedKey);
     }
 
     renderInstalledBadge(row) {
         if (!row.installed) return '';
         const installedVersion = String(row.installed.version ?? '');
         return (
-            `<sl-badge variant="neutral">
+            `<sl-badge variant="neutral" pill>
                 ${L`${escapeHTML(installedVersion)} installed`}
             </sl-badge>`
         );
     }
 
-    renderResultContent(row, title) {
+    renderLeaf(node) {
+        const { row } = node;
+        const title = extensionTitle(row, node.segment);
+        const selected = node.key === this.selectedKey ? 'selected' : '';
         return (
-            `${this.renderResultTitle(row, title)}
-            <span class="extension-result-meta">
-                <span>${escapeHTML(row.type)}</span>
+            `<sl-tree-item ${selected} data-node-key="${esc(node.key)}"
+                data-extension-id="${esc(row.id)}" title="${esc(row.id)}">
+                <span>${escapeHTML(title)}</span>
                 ${this.renderInstalledBadge(row)}
-            </span>`
+            </sl-tree-item>`
         );
     }
 
-    renderResult(row) {
-        const title = String(row.metadata?.label || row.metadata?.name || row.id);
-        const element = document.createElement('div');
-        element.classList.add('extension-result');
-        if (this.selected === row) element.classList.add('selected');
-        element.dataset.clickAction = 'select';
-        element.dataset.extensionId = row.id;
-        element.setAttribute('aria-label', title);
-        element.innerHTML = this.renderResultContent(row, title);
-        this.resultsContainer.appendChild(element);
+    renderBranch(node, label) {
+        const expanded = this.isExpanded(node) ? 'expanded' : '';
+        const children = node.sortedChildren.map(child => this.renderNode(child));
+        return (
+            `<sl-tree-item ${expanded} data-node-key="${esc(node.key)}">
+                <span>${escapeHTML(label)}</span>
+                <small class="text-muted">${node.count}</small>
+                ${children.join('')}
+            </sl-tree-item>`
+        );
+    }
+
+    renderNode(node, label = node.segment) {
+        if (node.hasChildren) return this.renderBranch(node, label);
+        return this.renderLeaf(node);
+    }
+
+    renderTree(rows) {
+        const roots = buildExtensionTree(rows);
+        const items = [];
+        for (const [type, label] of extensionTypeLabels()) {
+            if (!roots.has(type)) continue;
+            items.push(this.renderBranch(roots.get(type), label));
+        }
+        return `<sl-tree selection="leaf">${items.join('')}</sl-tree>`;
     }
 
     renderResults() {
         const rows = this.visibleRows;
         this.reconcileSelection(rows);
-        this.resultsContainer.replaceChildren();
-        for (const row of rows) this.renderResult(row);
-        this.querySelector('.extension-empty').hidden = rows.length > 0;
+        this.resultsContainer.innerHTML = rows.length ? this.renderTree(rows) : '';
+        this.emptyMessage.hidden = rows.length > 0;
         this.emit('extension-results-changed', { count: rows.length });
     }
 
@@ -103,6 +142,12 @@ export default class ExtensionResults extends ReactiveComponent {
                 ${L`No matching extensions.`}
             </p>`
         );
+    }
+
+    selectItem(item) {
+        const id = item?.dataset.extensionId;
+        const row = this.visibleRows.find(entry => entry.id === id);
+        if (row) this.setSelection(row);
     }
 
     selectExtension(id) {

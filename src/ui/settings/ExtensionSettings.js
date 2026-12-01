@@ -4,6 +4,8 @@ import { registryService } from '../../domain/extensions/registryService.js';
 import { mergeExtensions } from '../../domain/extensions/extensionMetadata.js';
 import { installedExtensions } from '../../domain/extensions/extensionService.js';
 import { createExtensionAction } from './extensionActions/actionRegistry.js';
+import { extensionTypeLabels }
+    from '../components/extensionResults/extensionTypes.js';
 import '../components/extensionResults/ExtensionResults.js';
 import '../components/extensionDetails/ExtensionDetails.js';
 
@@ -178,6 +180,13 @@ export default class ExtensionSettings extends CardMagicianSettings {
         }
     }
 
+    renderTypeOptions() {
+        const options = [`<sl-option value="all">${L`All types`}</sl-option>`];
+        for (const [type, label] of extensionTypeLabels())
+            options.push(`<sl-option value="${type}">${label}</sl-option>`);
+        return options.join('');
+    }
+
     render() {
         this.innerHTML = `<div class="search-and-filters">
             <div class="extension-toolbar">
@@ -186,11 +195,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
                     placeholder="${L`Search ID, name, or author`}">
                 </sl-input>
                 <sl-select class="extension-type" label="${L`Type`}" value="all">
-                    <sl-option value="all">${L`All types`}</sl-option>
-                    <sl-option value="game">${L`Games`}</sl-option>
-                    <sl-option value="template">${L`Templates`}</sl-option>
-                    <sl-option value="cardpart">${L`Cardparts`}</sl-option>
-                    <sl-option value="exporter">${L`Exporters`}</sl-option>
+                    ${this.renderTypeOptions()}
                 </sl-select>
                 <sl-switch class="extension-installed">${L`Installed only`}</sl-switch>
                 <sl-button data-click-action="refresh">${L`Refresh`}</sl-button>

@@ -32,16 +32,20 @@ describe('Extensions browser', () => {
 
     afterEach(() => element.remove());
 
+    function leaves() {
+        return element.querySelectorAll('sl-tree-item[data-extension-id]');
+    }
+
     it('filters the full local catalog and keeps selection in sync', async () => {
-        expect(element.querySelectorAll('.results > .extension-result').length).toBe(2);
+        expect(leaves().length).toBe(2);
         const installed = element.querySelector('.extension-installed');
         installed.checked = true;
         installed.dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
-        expect(element.querySelectorAll('.results > .extension-result').length).toBe(1);
+        expect(leaves().length).toBe(1);
         const search = element.querySelector('.extension-search');
         search.value = 'nothing';
         search.dispatchEvent(new CustomEvent('sl-input', { bubbles: true }));
-        expect(element.querySelectorAll('.results > .extension-result').length).toBe(0);
+        expect(leaves().length).toBe(0);
         expect(element.querySelector('.extension-empty').hidden).toBeFalse();
         expect(element.querySelector('cm-extension-details').textContent)
             .toContain('Select an extension');
@@ -55,22 +59,37 @@ describe('Extensions browser', () => {
             .toBe('2 extensions');
     });
 
-    it('selects a result and updates the detail view through the component event', () => {
-        const results = element.resultsControl;
-        results.querySelector('[data-extension-id="magic/template"]').click();
-        expect(results.selected.id).toBe('magic/template');
-        expect(element.detailsControl.extension.id).toBe('magic/template');
-        expect(results.querySelector('.extension-result.selected').dataset.extensionId)
-            .toBe('magic/template');
-        expect(results.querySelectorAll('.extension-result.selected').length).toBe(1);
-    });
+    it('selects a tree item and updates the detail view through the component event',
+       async () => {
+           const results = element.resultsControl;
+           const item = results.querySelector('[data-extension-id="magic/template"]');
+           await item.updateComplete;
+           const changed = new Promise(resolve => {
+               results.addEventListener('extension-selection-changed', resolve,
+                                        { once: true });
+           });
+           item.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+           item.click();
+           await changed;
+           expect(results.selected.id).toBe('magic/template');
+           expect(element.detailsControl.extension.id).toBe('magic/template');
+           await item.updateComplete;
+           const selected = results.querySelectorAll('sl-tree-item[selected]');
+           expect([...selected].map(entry => entry.dataset.extensionId))
+               .toEqual(['magic/template']);
+       });
 
-    it('applies the result column and row styles', () => {
+    it('groups results by type and ID segments', () => {
         const results = element.resultsControl;
+        const roots = results.querySelectorAll('sl-tree > sl-tree-item');
+        expect([...roots].map(root => root.dataset.nodeKey))
+            .toEqual(['template', 'cardpart']);
+        const frame = results.querySelector('[data-extension-id="magic/frame"]');
+        expect(frame.parentElement.dataset.nodeKey).toBe('cardpart/magic');
+        expect(frame.dataset.nodeKey).toBe('cardpart/magic/frame');
+        expect(frame.parentElement.hasAttribute('expanded')).toBeTrue();
+        expect(results.querySelector('sl-tree').selection).toBe('leaf');
         expect(getComputedStyle(results).overflowY).toBe('auto');
-        expect(getComputedStyle(results).flexBasis).toBe('45%');
-        const rowStyle = getComputedStyle(results.querySelector('.extension-result'));
-        expect(rowStyle.display).toBe('flex');
     });
 
     it('keeps the current release details when filtering preserves selection', () => {
