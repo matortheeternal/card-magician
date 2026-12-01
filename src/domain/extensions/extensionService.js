@@ -42,11 +42,28 @@ class InstallationPlanner {
         if (!best) throw new Error(`No compatible release for ${id} ${range}`);
         await this.visit(dependency, best);
     }
+
+    assertInstalledDependentsSatisfied() {
+        for (const entry of this.local.values()) {
+            if (this.plan.has(entry.id)) continue;
+            this.assertDependentSatisfied(entry);
+        }
+    }
+
+    assertDependentSatisfied(entry) {
+        for (const [id, range] of Object.entries(dependencyRanges(entry.metadata))) {
+            const planned = this.plan.get(id);
+            if (!planned || semver.satisfies(planned.release.version, range)) continue;
+            throw new Error(`${entry.id} requires ${id} ${range}, `
+                + `which ${planned.release.version} does not satisfy`);
+        }
+    }
 }
 
 export async function planInstallation(row, release, installed, catalog) {
     const planner = new InstallationPlanner(installed, catalog);
     await planner.visit(row, release);
+    planner.assertInstalledDependentsSatisfied();
     return [...planner.plan.values()];
 }
 

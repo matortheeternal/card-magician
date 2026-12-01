@@ -304,6 +304,29 @@ describe('Extensions browser', () => {
         expect(confirm).not.toHaveBeenCalled();
     });
 
+    it('blocks an upgrade that breaks an installed dependent', async () => {
+        const frame = { id: 'frame', type: 'cardpart', metadata: {} };
+        const target = { id: 'template', type: 'template', metadata: {} };
+        registryService.versions.and.resolveTo([
+            { version: '2.0.0', state: 'published', metadata: {} }
+        ]);
+        const installed = [
+            { id: 'frame', version: '1.0.0', metadata: {} },
+            { id: 'other', version: '1.0.0', metadata: {
+                dependencies: { frame: '^1.0' }
+            } }
+        ];
+        const release = { version: '1.0.0', metadata: {
+            dependencies: { frame: '^2.0' }
+        } };
+        await expectAsync(planInstallation(target, release, installed, [frame, target]))
+            .toBeRejectedWithError('other requires frame ^1.0, '
+                + 'which 2.0.0 does not satisfy');
+        installed[1].metadata.dependencies.frame = '>=1.0';
+        const plan = await planInstallation(target, release, installed, [frame, target]);
+        expect(plan.map(entry => entry.row.id)).toEqual(['frame', 'template']);
+    });
+
     it('shows update and uninstall actions for installed extensions', () => {
         const details = element.querySelector('cm-extension-details');
         expect(details.querySelector('[data-click-action="install"]').textContent)
