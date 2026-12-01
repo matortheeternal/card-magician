@@ -8,6 +8,16 @@ cm-extension-details {
     margin: var(--sl-spacing-medium);
 
     header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--sl-spacing-medium);
+
+        hgroup {
+            margin: 0;
+        }
+
         h3 {
             margin: 0;
             font-size: var(--sl-font-size-x-large);

@@ -164,8 +164,11 @@ export default class ExtensionDetails extends ReactiveComponent {
     renderHeader() {
         return (
             `<header>
-                <h3>${text(this.title)}</h3>
-                <p class="text-muted">${this.renderSummary()}</p>
+                <hgroup>
+                    <h3>${text(this.title)}</h3>
+                    <p class="text-muted">${this.renderSummary()}</p>
+                </hgroup>
+                ${this.renderActions()}
             </header>`
         );
     }
@@ -265,7 +268,6 @@ export default class ExtensionDetails extends ReactiveComponent {
             this.renderDescription(),
             this.renderDetails(),
             this.renderMessages(),
-            this.renderActions(),
         ].join('\n');
     }
 }
