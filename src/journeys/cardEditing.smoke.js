@@ -867,6 +867,10 @@ describe('Card editing', () => {
         const workspace = tabs.querySelector('cm-settings-workspace');
         await cmTest.click(tabs.querySelector('sl-tab[panel="settings"]'));
         await cmTest.eventually(() => workspace.activeNavItem);
+        const branches = [...workspace.navigation.querySelectorAll(
+            'sl-tree-item:has(> sl-tree-item)')];
+        expect(branches.length).toBeGreaterThan(0);
+        expect(branches.every(branch => branch.expanded)).toBeTrue();
         const settings = await selectSettingsTab(workspace, 'cm-edit-tags');
         const board = settings.board;
         const pureDraw = () => board.querySelector('[data-tag="pure-draw"]');

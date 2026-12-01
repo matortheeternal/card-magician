@@ -114,6 +114,8 @@ export default class SettingsWorkspace extends ReactiveComponent {
             parent.appendChild(item);
             items.set(tab.id, item);
         }
+        for (const branch of tree.querySelectorAll('sl-tree-item:has(> sl-tree-item)'))
+            branch.expanded = true;
         this.navigation.replaceChildren(tree);
     }
 
