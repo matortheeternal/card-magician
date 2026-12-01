@@ -14,20 +14,21 @@ describe('Update settings', () => {
 
     afterEach(() => element.remove());
 
-    function checkbox() {
-        return element.querySelector('[field-id="checkExtensionsAtStartup"] sl-checkbox');
+    function control() {
+        return element.querySelector('[field-id="checkExtensionsAtStartup"] sl-switch');
     }
 
     it('shows the saved extension update preference', () => {
         expect(UpdateSettings.parentId).toBe('cm-application-settings');
-        expect(checkbox().checked).toBeTrue();
+        expect(control().checked).toBeTrue();
+        expect(control().size).toBe('large');
         expect(element.textContent).toContain('Check for updated extensions on startup');
     });
 
     it('saves the extension update preference when it changes', async () => {
         const save = spyOn(updatePreferences, 'setCheckAtStartup').and.resolveTo();
-        checkbox().checked = false;
-        checkbox().dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+        control().checked = false;
+        control().dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
         await new Promise(resolve => { setTimeout(resolve); });
         expect(save).toHaveBeenCalledWith(false);
     });

@@ -15,7 +15,7 @@ export default class DraftmancerExporter extends CardMagicianExporter {
         }, {
             id: 'withReplacement',
             label: L`Draft With Replacement`,
-            type: 'checkbox',
+            type: 'switch',
             default: true,
             hint: L`Allows each card to appear any number of times in a draft.
                     Disable to include each card only once.`

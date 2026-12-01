@@ -50,7 +50,7 @@ export default class CardSheetExporter extends CardMagicianExporter {
         }, {
             id: 'leaveLastEmpty',
             label: L`Leave Last Slot Empty`,
-            type: 'checkbox',
+            type: 'switch',
             default: true
         }];
     }

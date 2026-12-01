@@ -6,7 +6,8 @@ const L = localize('update-settings');
 
 const fields = [{
     id: 'checkExtensionsAtStartup',
-    type: 'checkbox',
+    type: 'switch',
+    size: 'large',
     label: L`Check for updated extensions on startup`
 }];
 
