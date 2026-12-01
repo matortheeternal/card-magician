@@ -3,6 +3,8 @@ import ReactiveComponent from '../ReactiveComponent.js';
 import { registryService } from '../../../domain/extensions/registryService.js';
 import { escapeHTML } from '../../../shared/htmlUtils.js';
 import detailFields from './extensionDetailFields.js';
+import { formatExactTime, formatRelativeTime }
+    from '../../../shared/formatRelativeTime.js';
 import {
     normalizeVersion, selectRelease
 } from '../../../domain/extensions/extensionMetadata.js';
@@ -83,6 +85,10 @@ export default class ExtensionDetails extends ReactiveComponent {
         return this.metadata.label || this.metadata.name || this.extension.id;
     }
 
+    get version() {
+        return this.release?.version ?? this.metadata.version ?? this.installed?.version;
+    }
+
     get author() {
         if (this.metadata.author) return this.metadata.author;
         if (Array.isArray(this.metadata.authors)) return this.metadata.authors.join(', ');
@@ -132,11 +138,43 @@ export default class ExtensionDetails extends ReactiveComponent {
         return L`Install`;
     }
 
+    renderTime(timestamp) {
+        const date = new Date(timestamp);
+        return (
+            `<time datetime="${date.toISOString()}" title="${formatExactTime(date)}">
+                ${formatRelativeTime(timestamp)}
+            </time>`
+        );
+    }
+
+    renderVersion() {
+        if (!this.version) return '';
+        return text(this.version);
+    }
+
+    renderUpdated() {
+        const { updated, firstPublished } = this.extension;
+        if (!Number.isFinite(updated)) return '';
+        if (updated === firstPublished) return '';
+        return L`Updated ${this.renderTime(updated)}`;
+    }
+
+    renderReleased() {
+        const { firstPublished } = this.extension;
+        if (!Number.isFinite(firstPublished)) return '';
+        return L`Released ${this.renderTime(firstPublished)}`;
+    }
+
+    renderSummary() {
+        const parts = [this.renderVersion(), this.renderUpdated(), this.renderReleased()];
+        return parts.filter(Boolean).join(' • ');
+    }
+
     renderHeader() {
         return (
             `<header>
                 <h3>${text(this.title)}</h3>
-                <p class="text-muted extension-id">${text(this.extension.id)}</p>
+                <p class="text-muted">${this.renderSummary()}</p>
             </header>`
         );
     }

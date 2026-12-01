@@ -378,6 +378,39 @@ describe('Extensions browser', () => {
     });
 
     describe('Details', () => {
+        it('summarizes version and registry dates in the header', async () => {
+            const day = 24 * 60 * 60 * 1000;
+            const details = element.detailsControl;
+            await details.show({ ...catalog[1], updated: Date.now() - 3 * day,
+                firstPublished: Date.now() - 20 * day });
+            const header = details.querySelector('header');
+            expect(header.querySelector('h3').textContent.replace(/\s+/g, ' ').trim())
+                .toBe('Example');
+            const summary = header.querySelector('p').textContent.replace(/\s+/g, ' ');
+            expect(summary.trim())
+                .toBe('0.2.0 • Updated 3 days ago • Released 3 weeks ago');
+            const times = [...header.querySelectorAll('time')];
+            expect(times.map(time => time.title)).not.toContain('');
+            expect(new Date(times[0].dateTime).getTime())
+                .toBeCloseTo(Date.now() - 3 * day, -5);
+            const released = Date.now() - 2 * day;
+            await details.show({ ...catalog[1], updated: released,
+                firstPublished: released });
+            expect(details.querySelector('header p').textContent.replace(/\s+/g, ' ')
+                .trim()).toBe('0.2.0 • Released 2 days ago');
+            const headerStyle = property => parseFloat(getComputedStyle(
+                details.querySelector(`header ${property}`)).fontSize);
+            const root = getComputedStyle(document.documentElement);
+            const rootSize = parseFloat(root.fontSize);
+            expect(headerStyle('h3')).toBe(1.5 * rootSize);
+            expect(headerStyle('p')).toBe(rootSize);
+            registryService.versions.and.resolveTo([]);
+            await details.show({ id: 'local', type: 'game', metadata: {},
+                installed: { version: '0.1' } });
+            expect(values().get('Unique ID')).toBe('local');
+            expect(details.querySelector('header p').textContent.trim()).toBe('0.1');
+        });
+
         function values() {
             const result = new Map();
             for (const term of element.detailsControl.querySelectorAll('dt')) {
@@ -389,6 +422,7 @@ describe('Extensions browser', () => {
 
         it('renders field values and omits absent optional metadata', async () => {
             const installed = values();
+            expect(installed.get('Unique ID')).toBe('magic/frame');
             expect(installed.get('Type')).toBe('cardpart');
             expect(installed.get('Author')).toBe('Mator');
             expect(installed.get('Installed version')).toBe('0.1');

@@ -7,12 +7,16 @@ cm-extension-details {
     flex: 1;
     margin: var(--sl-spacing-medium);
 
-    h3 {
-        margin-top: 0;
-    }
+    header {
+        h3 {
+            margin: 0;
+            font-size: var(--sl-font-size-x-large);
+        }
 
-    .extension-id {
-        font-size: var(--sl-font-size-small);
+        p {
+            margin: var(--sl-spacing-2x-small) 0 0;
+            font-size: var(--sl-font-size-medium);
+        }
     }
 
     dl {

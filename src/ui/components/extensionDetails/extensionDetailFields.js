@@ -2,6 +2,10 @@ const L = localize('extensions');
 
 export default [
     {
+        label: L`Unique ID`,
+        getValue: details => details.extension.id
+    },
+    {
         label: L`Type`,
         getValue: details => details.extension.type
     },
