@@ -2,11 +2,13 @@ import { showUpdateNotice } from './updateNotices.js';
 import { executeAction } from './actionSystem.js';
 import { updatePreferences } from '../../domain/extensions/updatePreferences.js';
 import {
-    availableUpdates, updateKey
+    availableUpdates, getKnownUpdates, updateKey
 } from '../../domain/extensions/updateAvailability.js';
 import '../components/extensionUpdateNotice/ExtensionUpdateNotice.js';
 
 const disabledArgument = '--no-extension-update-check';
+let startupCheck;
+let workspaceCheck;
 
 function isDisabled() {
     return appEnvironment.args.includes(disabledArgument)
@@ -29,13 +31,26 @@ function showNotice(rows) {
     showUpdateNotice(notice);
 }
 
-export async function checkForExtensionUpdates() {
+async function loadExtensionUpdates() {
     try {
         await updatePreferences.ready();
         if (isDisabled()) return;
-        const rows = await availableUpdates();
-        if (hasUnseenUpdates(rows)) showNotice(rows);
+        await availableUpdates();
     } catch (error) {
         log('startup').warn('Could not check for extension updates', error);
     }
+}
+
+export function checkForExtensionUpdates() {
+    startupCheck ??= loadExtensionUpdates();
+    return startupCheck;
+}
+
+export function showWorkspaceExtensionUpdates() {
+    workspaceCheck ??= checkForExtensionUpdates().then(() => {
+        if (isDisabled()) return;
+        const rows = getKnownUpdates();
+        if (hasUnseenUpdates(rows)) showNotice(rows);
+    });
+    return workspaceCheck;
 }

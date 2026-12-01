@@ -22,8 +22,11 @@ import { emit } from './shared/htmlUtils.js';
 import { registerAction } from './ui/systems/actionSystem.js';
 import { createProjectAt, switchProject } from './domain/projects/projectManager.js';
 import YAMLSerializer from './domain/projects/serializers/YAMLSerializer.js';
+import { showWorkspaceUpdateNotices } from './ui/systems/updateNotices.js';
 import { checkForApplicationUpdate } from './ui/systems/applicationUpdateCheck.js';
-import { checkForExtensionUpdates } from './ui/systems/extensionUpdateCheck.js';
+import {
+    checkForExtensionUpdates, showWorkspaceExtensionUpdates
+} from './ui/systems/extensionUpdateCheck.js';
 
 const L = localize('main');
 const startupLog = log('startup');
@@ -118,6 +121,7 @@ async function startGameSession(gameId, createProject, saveProject) {
     await activeGame.config.addRecentProject();
     startupLog.info('Startup successful, loading UI');
     showMainUI();
+    showWorkspaceUpdateNotices();
     startHotkeyDispatch();
     await platform.maximizeWindow();
     if (appEnvironment.args.includes('--test-exit')) {
@@ -126,6 +130,7 @@ async function startGameSession(gameId, createProject, saveProject) {
     }
     hideLoading();
     emit(document.body, 'cm-loaded');
+    void showWorkspaceExtensionUpdates();
 }
 
 function showStartScreen() {

@@ -1,4 +1,4 @@
-import ReactiveComponent from '../ReactiveComponent.js';
+import UpdateNotice from '../UpdateNotice.js';
 
 const L = localize('extension-update-notice');
 
@@ -8,50 +8,37 @@ function noticeMessage(count) {
         : L`${count} extension updates are available.`;
 }
 
-export default class ExtensionUpdateNotice extends ReactiveComponent {
+export default class ExtensionUpdateNotice extends UpdateNotice {
     count = 0;
 
-    connectedCallback() {
-        this.render();
-        this.bind();
-    }
-
-    get alert() {
-        return this.querySelector('sl-alert');
-    }
-
     bind() {
+        super.bind();
         this.handleEvents('click', {
             review: () => this.review(),
-            later: () => this.alert.hide()
+            later: () => this.close()
         });
-        this.on('sl-after-hide', event => {
-            if (event.target !== this.alert) return;
-            this.emit('extension-update-notice-dismissed');
-            this.remove();
-        });
+    }
+
+    dismiss() {
+        this.emit('extension-update-notice-dismissed');
+        super.dismiss();
     }
 
     review() {
         this.emit('extension-updates-review-requested');
-        return this.alert.hide();
+        return this.close();
     }
 
-    render() {
-        this.innerHTML = (
-            `<sl-alert variant="primary" closable open>
-                <sl-icon slot="icon" name="download"></sl-icon>
-                <strong>${noticeMessage(this.count)}</strong>
-                <p>${L`Review the updates to install them all at once.`}</p>
-                <footer>
-                    <sl-button size="small" variant="primary"
-                        data-click-action="review">${L`Review`}</sl-button>
-                    <sl-button size="small" data-click-action="later">
-                        ${L`Later`}
-                    </sl-button>
-                </footer>
-            </sl-alert>`
-        );
+    get title() {
+        return noticeMessage(this.count);
+    }
+
+    get message() {
+        return L`Review the updates to install them all at once.`;
+    }
+
+    renderPrimaryAction() {
+        return this.renderAction('review', L`Review`);
     }
 }
 

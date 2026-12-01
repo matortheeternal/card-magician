@@ -1,31 +1,24 @@
 import { escapeHTML } from '../../shared/htmlUtils.js';
-import ReactiveComponent from './ReactiveComponent.js';
+import UpdateNotice from './UpdateNotice.js';
 
 const L = localize('application-update-notice');
 
-export default class ApplicationUpdateNotice extends ReactiveComponent {
+export default class ApplicationUpdateNotice extends UpdateNotice {
     version = '';
     downloaded = false;
     downloading = false;
 
-    connectedCallback() {
-        this.render();
-        this.bind();
-    }
-
-    get alert() {
-        return this.querySelector('sl-alert');
-    }
-
     bind() {
+        super.bind();
         this.handleEvents('click', {
             install: () => this.emit('application-update-install'),
             restart: () => this.emit('application-update-restart'),
-            later: () => this.alert.hide()
+            later: () => this.close()
         });
-        this.on('sl-after-hide', event => {
-            if (event.target === this.alert) this.remove();
-        });
+    }
+
+    get title() {
+        return L`Card Magician ${escapeHTML(this.version)} is available.`;
     }
 
     get message() {
@@ -38,23 +31,7 @@ export default class ApplicationUpdateNotice extends ReactiveComponent {
         if (this.downloading) return '';
         const action = this.downloaded ? 'restart' : 'install';
         const label = this.downloaded ? L`Restart to update` : L`Install`;
-        return `<sl-button size="small" variant="primary"
-            data-click-action="${action}">${label}</sl-button>`;
-    }
-
-    render() {
-        const title = L`Card Magician ${escapeHTML(this.version)} is available.`;
-        if (!this.alert)
-            this.innerHTML = '<sl-alert variant="primary" closable open></sl-alert>';
-        this.alert.innerHTML = (
-            `<sl-icon slot="icon" name="download"></sl-icon>
-            <strong>${title}</strong>
-            <p>${this.message}</p>
-            <footer>
-                ${this.renderPrimaryAction()}
-                <sl-button size="small" data-click-action="later">${L`Later`}</sl-button>
-            </footer>`
-        );
+        return this.renderAction(action, label);
     }
 }
 

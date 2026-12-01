@@ -1,3 +1,6 @@
+import {
+    knownUpdateCount, onKnownUpdatesChanged
+} from '../../../domain/extensions/updateAvailability.js';
 import { getStartTabs } from '../startScreen/startTabs.js';
 
 const L = localize('start-nav');
@@ -6,6 +9,23 @@ export default class StartNav extends ReactiveComponent {
     connectedCallback() {
         this.render();
         this.bind();
+        this.updateExtensionsLabel();
+        this.unwatchUpdates = onKnownUpdatesChanged(() => this.updateExtensionsLabel());
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this.unwatchUpdates();
+    }
+
+    get extensionsButton() {
+        return this.querySelector('[data-tab-id="extensions"]');
+    }
+
+    updateExtensionsLabel() {
+        const count = knownUpdateCount();
+        const { label } = getStartTabs().find(tab => tab.id === 'extensions');
+        this.extensionsButton.textContent = count ? L`${label} (${count})` : label;
     }
 
     get tabButtons() {

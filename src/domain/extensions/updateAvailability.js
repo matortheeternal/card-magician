@@ -13,6 +13,10 @@ function isWanted(row) {
     return !updatePreferences.isIgnored(row.id, row.metadata.version);
 }
 
+export function getKnownUpdates() {
+    return knownUpdates;
+}
+
 export function knownUpdateCount() {
     return knownUpdates.length;
 }

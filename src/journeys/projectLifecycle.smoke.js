@@ -7,7 +7,7 @@ import { finishProgress } from '../shared/testing/steps/progress.js';
 import { getActiveModal } from '../ui/modals/modalManager.js';
 import { executeAction } from '../ui/systems/actionSystem.js';
 import { checkForApplicationUpdate } from '../ui/systems/applicationUpdateCheck.js';
-import { showUpdateNotice } from '../ui/systems/updateNotices.js';
+import { trackAvailableUpdates } from '../domain/extensions/updateAvailability.js';
 
 const PROJECT_NAME = 'Lifecycle Set';
 
@@ -32,8 +32,9 @@ function findMenuItem(menuId, label) {
 }
 
 async function dismissUpdateNotice(notice) {
-    await notice.alert.updateComplete;
-    notice.querySelector('[data-click-action="later"]').click();
+    const later = notice.querySelector('[data-click-action="later"]');
+    await later.updateComplete;
+    later.click();
     await eventually(() => !notice.isConnected);
 }
 
@@ -42,16 +43,22 @@ async function verifyStartScreenUpdateNotices() {
     spyOn(platform, 'checkApplicationUpdate').and.resolveTo({ version: '9.0.0' });
     const download = spyOn(platform, 'downloadApplicationUpdate').and.resolveTo();
     const restart = spyOn(platform, 'restartForApplicationUpdate').and.resolveTo();
+    const installed = [{ id: 'frame', type: 'cardpart', version: '1.0.0', metadata: {} }];
+    const catalog = [{ id: 'frame', type: 'cardpart', metadata: { version: '1.1.0' } }];
+    const extensionTab = start.querySelector('[data-tab-id="extensions"]');
+    trackAvailableUpdates(installed, catalog);
+    expect(extensionTab.textContent).toBe('Extensions (1)');
+    expect(getComputedStyle(start).visibility).toBe('visible');
+    expect(document.querySelector('cm-extension-update-notice')).toBeNull();
     await checkForApplicationUpdate();
     const application = document.querySelector('cm-application-update-notice');
-    const extensions = document.createElement('cm-extension-update-notice');
-    extensions.count = 1;
     try {
         expect(getComputedStyle(start).visibility).toBe('hidden');
+        expect(application.alert).toBeNull();
         expect(download).not.toHaveBeenCalled();
-        showUpdateNotice(extensions);
-        await application.alert.updateComplete;
-        application.querySelector('[data-click-action="install"]').click();
+        const install = application.querySelector('[data-click-action="install"]');
+        await install.updateComplete;
+        install.click();
         const restartButton = await eventually(() => {
             return application.querySelector('[data-click-action="restart"]');
         });
@@ -60,12 +67,11 @@ async function verifyStartScreenUpdateNotices() {
         restartButton.click();
         expect(restart).toHaveBeenCalledTimes(1);
         await dismissUpdateNotice(application);
-        expect(getComputedStyle(start).visibility).toBe('hidden');
-        await dismissUpdateNotice(extensions);
         expect(getComputedStyle(start).visibility).toBe('visible');
     } finally {
-        application.remove();
-        extensions.remove();
+        application?.remove();
+        trackAvailableUpdates(installed, []);
+        expect(extensionTab.textContent).toBe('Extensions');
     }
 }
 
