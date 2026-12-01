@@ -5,8 +5,6 @@ import { registryService } from '../../domain/extensions/registryService.js';
 import { mergeExtensions } from '../../domain/extensions/extensionMetadata.js';
 import { installedExtensions } from '../../domain/extensions/extensionService.js';
 import { createExtensionAction } from './extensionActions/actionRegistry.js';
-import { extensionTypeLabels }
-    from '../components/extensionResults/extensionTypes.js';
 import '../components/extensionResults/ExtensionResults.js';
 import '../components/extensionDetails/ExtensionDetails.js';
 
@@ -61,8 +59,8 @@ export default class ExtensionSettings extends CardMagicianSettings {
         return this.querySelector('.extension-search');
     }
 
-    get typeControl() {
-        return this.querySelector('.extension-type');
+    get stateControl() {
+        return this.querySelector('.extension-state');
     }
 
     get sourceControl() {
@@ -86,10 +84,9 @@ export default class ExtensionSettings extends CardMagicianSettings {
     }
 
     get filters() {
-        const type = this.typeControl.value;
         return {
             query: this.searchControl.value,
-            type: type === 'all' ? '' : type,
+            state: this.stateControl.value,
             source: this.sourceControl.value
         };
     }
@@ -208,13 +205,6 @@ export default class ExtensionSettings extends CardMagicianSettings {
         }
     }
 
-    renderTypeOptions() {
-        const options = [`<sl-option value="all">${L`All types`}</sl-option>`];
-        for (const [type, label] of extensionTypeLabels())
-            options.push(`<sl-option value="${type}">${label}</sl-option>`);
-        return options.join('');
-    }
-
     render() {
         this.innerHTML = `<div class="search-and-filters">
             <div class="extension-toolbar">
@@ -226,8 +216,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
                     label="${L`Search extensions`}"
                     placeholder="${L`Search ID, name, or author`}">
                 </sl-input>
-                <sl-select class="extension-type" label="${L`Type`}" value="all">
-                    ${this.renderTypeOptions()}
+                <sl-select class="extension-state" label="${L`Show`}" value="all">
+                    <sl-option value="all">${L`All`}</sl-option>
+                    <sl-option value="out-of-date">${L`Out of date`}</sl-option>
+                    <sl-option value="not-installed">${L`Not installed`}</sl-option>
                 </sl-select>
                 <sl-button data-click-action="refresh" title="${L`Refresh`}">
                     <sl-icon slot="prefix" name="arrow-clockwise"></sl-icon>

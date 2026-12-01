@@ -19,7 +19,7 @@ cm-extension-settings {
         }
 
         .extension-source,
-        .extension-type {
+        .extension-state {
             flex: 0 1 10rem;
         }
 
@@ -85,7 +85,7 @@ cm-extension-settings {
             gap: var(--sl-spacing-small);
 
             .extension-source,
-            .extension-type {
+            .extension-state {
                 flex: 1 1 7rem;
             }
 

@@ -64,6 +64,24 @@ describe('Extensions browser', () => {
         expect(element.querySelector('.search-and-filters p')).toBeNull();
     });
 
+    it('shows all, out-of-date or not-installed extensions', () => {
+        const ids = () => [...leaves()].map(item => item.dataset.extensionId);
+        expect(element.stateControl.value).toBe('all');
+        element.stateControl.value = 'not-installed';
+        element.filterResults();
+        expect(ids()).toEqual(['magic/template']);
+        expect(element.countLabel.textContent).toBe('Showing 1 / 2 extensions');
+        element.stateControl.value = 'out-of-date';
+        element.filterResults();
+        expect(ids()).toEqual([]);
+        element.catalog = [
+            { ...catalog[0], metadata: { ...catalog[0].metadata, version: '0.2.0' } },
+            catalog[1]
+        ];
+        element.updateRows();
+        expect(ids()).toEqual(['magic/frame']);
+    });
+
     it('reports filtered counts against the selected source', () => {
         element.searchControl.value = 'frame';
         element.filterResults();

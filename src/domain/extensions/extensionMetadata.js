@@ -44,9 +44,21 @@ export function mergeExtensions(catalog, installed) {
     return [...rows.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
+export function isOutOfDate(row) {
+    const installed = normalizeVersion(row.installed?.version);
+    const latest = normalizeVersion(row.metadata?.version);
+    return !!installed && !!latest && semver.gt(latest, installed);
+}
+
 const sourceFilters = {
     installed: row => !!row.installed,
     remote: row => !!row.remote
+};
+
+const stateFilters = {
+    all: () => true,
+    'out-of-date': isOutOfDate,
+    'not-installed': row => !row.installed
 };
 
 function matchesQuery(row, terms) {
@@ -56,9 +68,9 @@ function matchesQuery(row, terms) {
         && value.toLowerCase().includes(term)));
 }
 
-export function filterExtensions(rows, { query = '', type = '', source = 'remote' }) {
+export function filterExtensions(rows, { query = '', state = 'all', source = 'remote' }) {
     const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const inSource = sourceFilters[source];
-    return rows.filter(row => (!type || row.type === type)
-        && inSource(row) && matchesQuery(row, terms));
+    const inState = stateFilters[state];
+    return rows.filter(row => inSource(row) && inState(row) && matchesQuery(row, terms));
 }

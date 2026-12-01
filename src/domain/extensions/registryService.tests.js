@@ -94,6 +94,24 @@ describe('Extension browser metadata', () => {
         expect(selectRelease(versions).version).toBe('0.1.0');
     });
 
+    it('filters by install state using the catalog version as latest', () => {
+        const rows = mergeExtensions([
+            { id: 'old', type: 'cardpart', metadata: { version: '0.2.0' } },
+            { id: 'current', type: 'cardpart', metadata: { version: '0.2' } },
+            { id: 'remote', type: 'cardpart', metadata: { version: '1.0.0' } }
+        ], [
+            { id: 'old', type: 'cardpart', version: '0.1', metadata: {} },
+            { id: 'current', type: 'cardpart', version: '0.2.0', metadata: {} },
+            { id: 'local', type: 'game', version: '0.1', metadata: { version: '0.1' } }
+        ]);
+        const ids = (state, source = 'remote') =>
+            filterExtensions(rows, { state, source }).map(row => row.id);
+        expect(ids('all')).toEqual(['current', 'old', 'remote']);
+        expect(ids('out-of-date')).toEqual(['old']);
+        expect(ids('not-installed')).toEqual(['remote']);
+        expect(ids('out-of-date', 'installed')).toEqual(['old']);
+    });
+
     it('merges local-only extensions and applies combined filters', () => {
         const rows = mergeExtensions([
             { id: 'magic/Frame', type: 'cardpart', metadata: { author: 'Mator' } }
@@ -103,9 +121,9 @@ describe('Extension browser metadata', () => {
             .toEqual(['local']);
         expect(filterExtensions(rows, { source: 'remote' }).map(row => row.id))
             .toEqual(['magic/Frame']);
-        expect(filterExtensions(rows, { type: 'cardpart', query: 'FRAME mator' })[0]
-            .id).toBe('magic/Frame');
-        expect(filterExtensions(rows, { type: 'cardpart', source: 'installed' }))
+        expect(filterExtensions(rows, { query: 'FRAME mator' })[0].id)
+            .toBe('magic/Frame');
+        expect(filterExtensions(rows, { state: 'not-installed', source: 'installed' }))
             .toEqual([]);
         expect(dependencyRanges({ gameId: 'magic', card: ['frame'],
             subcards: { back: ['text'] }, dependencies: { frame: '^0.1' } }))
