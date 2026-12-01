@@ -3,7 +3,7 @@ cm-extension-results {
     overflow-y: auto;
     flex: 1;
     min-height: 0;
-    padding: var(--sl-spacing-x-small);
+    padding: var(--sl-spacing-x-small) 0;
 
     sl-tree-item {
         overflow-wrap: anywhere;
