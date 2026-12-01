@@ -4,5 +4,6 @@
   "folder": "web",
   "description": "Exports the set as a JSON file for use by cardplace or another website.",
   "author": "Mator",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" }
 }

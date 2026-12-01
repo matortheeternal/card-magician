@@ -6,6 +6,7 @@
   "description": "This template is for M15 Walkers.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "autoMatch": {
     "superType": ["Planeswalker"]
   },

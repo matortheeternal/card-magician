@@ -5,6 +5,7 @@
   "description": "Displays the card type line in the font used by classic frame cards.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
     "magic/M15/Type": "^1.0"
   }

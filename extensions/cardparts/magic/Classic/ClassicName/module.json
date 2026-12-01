@@ -4,6 +4,7 @@
   "description": "Displays the card name in the fonts used by classic frame cards.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
     "magic/M15/Name": "^1.0"
   }

@@ -6,6 +6,7 @@
   "description": "Template for representing Magic 2015 split cards.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "card": [
     "magic/M15/SplitFrame",
     "magic/M15/CardLayout",

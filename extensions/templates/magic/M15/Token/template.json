@@ -6,6 +6,7 @@
   "description": "This template is for the Token Frame.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "autoMatch": {
     "superType": ["Token"]
   },

@@ -6,6 +6,7 @@
   "description": "Template for Magic Room cards with two doors and shared artwork.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "card": [
     "magic/M15/RoomFrame",
     "magic/M15/CardLayout",

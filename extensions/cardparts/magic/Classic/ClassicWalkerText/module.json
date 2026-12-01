@@ -4,6 +4,7 @@
   "description": "Displays planeswalker abilities in the classic frame text box.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
     "magic/M15/WalkerText": "^1.0"
   }

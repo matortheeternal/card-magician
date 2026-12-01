@@ -4,5 +4,6 @@
   "folder": "tts",
   "description": "Exports the set's cards to a tabletop simulator saved object JSON file.",
   "author": "Mator",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" }
 }

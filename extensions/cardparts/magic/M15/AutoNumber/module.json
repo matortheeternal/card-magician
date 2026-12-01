@@ -3,5 +3,6 @@
   "gameId": "magic",
   "description": "Handles card auto numbering for M15 Magic: the Gathering templates.",
   "author": "Mator",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" }
 }

@@ -4,6 +4,7 @@
   "description": "Defines the frames for M20 emblem cards.",
   "author": "Mator",
   "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
     "magic/M15/TokenFrame": "^1.0"
   }
