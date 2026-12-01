@@ -35,3 +35,8 @@
 .frame-map module-container[module="Text"] {
     height: 160px;
 }
+
+.frame-map module-container[module="Text"] .text {
+    padding-left: 15px;
+    padding-right: 15px;
+}
