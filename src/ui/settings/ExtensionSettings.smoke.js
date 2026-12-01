@@ -199,6 +199,7 @@ describe('Extensions browser', () => {
 
         it('slides details over the tree and returns with back', async () => {
             element.style.width = '30rem';
+            await settle();
             expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('hidden');
             const item = element.querySelector('[data-extension-id="magic/template"]');
@@ -349,6 +350,93 @@ describe('Extensions browser', () => {
             registryService.versions.and.resolveTo([]);
             await details.show(catalog[1]);
             expect(details.querySelector('[data-click-action="download"]')).toBeNull();
+        });
+    });
+
+    describe('Relations', () => {
+        const addon = { id: 'magic/addon', type: 'cardpart', metadata: {
+            label: 'Addon', dependencies: { 'magic/frame': '^0.1', 'magic/missing': '*' }
+        } };
+        const addonReleases = [
+            { version: '1.0.0', state: 'published', metadata: addon.metadata },
+            { version: '0.9.0', state: 'revoked', metadata: addon.metadata }
+        ];
+
+        async function select(id) {
+            element.resultsControl.selectExtension(id);
+            await new Promise(resolve => {
+                setTimeout(resolve);
+            });
+        }
+
+        function tabLabels() {
+            const tabs = element.detailsControl.querySelectorAll('sl-tab');
+            return [...tabs].map(tab => tab.textContent.trim());
+        }
+
+        function panel(name) {
+            return element.detailsControl.querySelector(`sl-tab-panel[name="${name}"]`);
+        }
+
+        beforeEach(async () => {
+            registryService.versions.and.callFake(async id => {
+                return id === addon.id ? addonReleases : [];
+            });
+            element.catalog = [...catalog, addon];
+            element.updateRows();
+            await select(addon.id);
+        });
+
+        it('counts dependencies, dependents and versions in the tabs', () => {
+            expect(tabLabels()).toEqual([
+                'Overview', 'Dependencies (2)', 'Dependents (0)', 'Versions (2)'
+            ]);
+        });
+
+        it('lists dependencies with their installation status', () => {
+            const rows = panel('dependencies').querySelectorAll('tbody tr');
+            const summary = [...rows].map(row => [
+                row.querySelector('td').textContent.trim(),
+                row.querySelector('sl-badge').textContent.trim()
+            ]);
+            expect(summary).toEqual([
+                ['magic/frame', 'Installed'],
+                ['magic/missing', 'Unavailable']
+            ]);
+            expect(panel('dependencies').querySelectorAll('[data-click-action="reveal"]')
+                .length).toBe(1);
+        });
+
+        it('lists the extensions that depend on the selected one', async () => {
+            await select('magic/frame');
+            const link = panel('dependents').querySelector('[data-extension-id]');
+            expect(link.dataset.extensionId).toBe(addon.id);
+        });
+
+        it('reveals a linked extension even when filters hide it', async () => {
+            element.searchControl.value = 'addon';
+            element.filterResults();
+            panel('dependencies').querySelector('[data-click-action="reveal"]').click();
+            expect(element.searchControl.value).toBe('');
+            expect(element.selected.id).toBe('magic/frame');
+        });
+
+        it('downloads a specific published version', () => {
+            const perform = spyOn(element, 'perform');
+            const buttons = panel('versions').querySelectorAll('sl-icon-button');
+            const versions = [...buttons].map(button => button.dataset.version);
+            expect(versions).toEqual(['1.0.0']);
+            buttons[0].click();
+            expect(perform)
+                .toHaveBeenCalledWith({ action: 'download', version: '1.0.0' });
+        });
+
+        it('keeps the active tab when the details re-render', async () => {
+            const tabs = element.detailsControl.querySelector('sl-tab-group');
+            tabs.show('versions');
+            element.detailsControl.render();
+            const active = element.detailsControl.querySelector('sl-tab[active]');
+            expect(active.panel).toBe('versions');
         });
     });
 

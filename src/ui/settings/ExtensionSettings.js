@@ -26,6 +26,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
 
     catalog = [];
     installed = [];
+    rows = [];
     warnings = [];
     loading = false;
 
@@ -38,6 +39,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
         });
         this.on('extension-opened', () => this.showDetailsPane(true));
         this.on('extension-action', event => this.perform(event.detail));
+        this.on('extension-reveal', event => this.revealExtension(event.detail.id));
         this.on('registry-offline', () => this.showOfflineMessage());
         this.handleEvents('click', {
             refresh: () => this.load(true),
@@ -159,12 +161,28 @@ export default class ExtensionSettings extends CardMagicianSettings {
 
     updateRows() {
         if (!this.isConnected) return;
-        const rows = mergeExtensions(this.catalog, this.installed);
-        this.resultsControl.show(rows, this.filters);
+        this.rows = mergeExtensions(this.catalog, this.installed);
+        this.detailsControl.rows = this.rows;
+        this.resultsControl.show(this.rows, this.filters);
     }
 
     filterResults() {
         this.resultsControl.filter(this.filters);
+    }
+
+    showRowInResults(row) {
+        if (this.resultsControl.visibleRows.includes(row)) return;
+        this.searchControl.value = '';
+        this.stateControl.value = 'all';
+        this.sourceControl.value = row.remote ? 'remote' : 'installed';
+        this.filterResults();
+    }
+
+    revealExtension(id) {
+        const row = this.rows.find(entry => entry.id === id);
+        if (!row) return;
+        this.showRowInResults(row);
+        this.resultsControl.selectExtension(id);
     }
 
     get countLabel() {

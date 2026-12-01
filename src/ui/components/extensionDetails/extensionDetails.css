@@ -48,4 +48,8 @@ cm-extension-details {
         flex-wrap: wrap;
         gap: var(--sl-spacing-small);
     }
+
+    sl-tab-group {
+        margin-top: var(--sl-spacing-medium);
+    }
 }

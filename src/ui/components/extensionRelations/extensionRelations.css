@@ -1,0 +1,46 @@
+:is(cm-extension-dependencies, cm-extension-dependents, cm-extension-versions) {
+    display: block;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        padding: 0 var(--sl-spacing-small) var(--sl-spacing-x-small);
+        border-bottom: 1px solid var(--sl-panel-border-color);
+        color: var(--sl-color-neutral-600);
+        font-size: var(--sl-font-size-small);
+        font-weight: var(--sl-font-weight-semibold);
+        text-align: start;
+    }
+
+    td {
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        border-bottom: 1px solid var(--sl-color-neutral-100);
+        vertical-align: middle;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    :is(th, td):first-child {
+        padding-inline-start: 0;
+    }
+
+    :is(th, td):last-child {
+        padding-inline-end: 0;
+        text-align: end;
+    }
+
+    td p {
+        margin: var(--sl-spacing-3x-small) 0 0;
+        color: var(--sl-color-neutral-600);
+        font-size: var(--sl-font-size-small);
+    }
+
+    td > sl-button::part(label) {
+        padding-inline: 0;
+    }
+}

@@ -7,6 +7,9 @@ import { renderTime } from './renderTime.js';
 import {
     normalizeVersion, selectRelease
 } from '../../../domain/extensions/extensionMetadata.js';
+import { dependenciesOf, dependentsOf }
+    from '../../../domain/extensions/extensionRelations.js';
+import './ExtensionTabs.js';
 
 const L = localize('extensions');
 const text = value => escapeHTML(String(value ?? ''));
@@ -15,6 +18,8 @@ export default class ExtensionDetails extends ReactiveComponent {
     model = { row: null, versions: [], loading: false, error: '' };
     release = null;
     requestId = 0;
+    rows = [];
+    activeTab = 'overview';
 
     get extension() {
         return this.model.row;
@@ -70,7 +75,26 @@ export default class ExtensionDetails extends ReactiveComponent {
             remove: () => this.emit('extension-action', { action: 'remove' }),
             download: () => this.emit('extension-action', { action: 'download' })
         });
+        this.on('sl-tab-show', event => {
+            this.activeTab = event.detail.name;
+        });
         this.render();
+    }
+
+    get rowsById() {
+        return new Map(this.rows.map(row => [row.id, row]));
+    }
+
+    get dependencies() {
+        return dependenciesOf(this.metadata, this.rowsById);
+    }
+
+    get dependents() {
+        return dependentsOf(this.extension.id, this.rows);
+    }
+
+    get tabs() {
+        return this.querySelector('cm-extension-tabs');
     }
 
     get installed() {
@@ -265,10 +289,21 @@ export default class ExtensionDetails extends ReactiveComponent {
         }
         this.innerHTML = [
             this.renderHeader(),
-            this.renderDescription(),
-            this.renderDetails(),
             this.renderMessages(),
+            '<cm-extension-tabs></cm-extension-tabs>'
         ].join('\n');
+        this.showTabs();
+    }
+
+    showTabs() {
+        this.tabs.show({
+            activeTab: this.activeTab,
+            overview: this.renderDescription() + this.renderDetails(),
+            dependencies: this.dependencies,
+            dependents: this.dependents,
+            versions: this.versions,
+            installedVersion: this.installed?.version ?? null
+        });
     }
 }
 
