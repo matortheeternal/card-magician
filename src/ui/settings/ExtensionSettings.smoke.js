@@ -122,6 +122,44 @@ describe('Extensions browser', () => {
         expect(details.model.loading).toBeFalse();
     });
 
+    describe('Narrow layout', () => {
+        function visibility(selector) {
+            return getComputedStyle(element.querySelector(selector)).visibility;
+        }
+
+        it('keeps both panes and hides the back button when wide', () => {
+            element.style.width = '60rem';
+            expect(visibility('cm-extension-results')).toBe('visible');
+            expect(visibility('.extension-detail-pane')).toBe('visible');
+            expect(getComputedStyle(element.querySelector('.extension-back')).display)
+                .toBe('none');
+        });
+
+        it('opens details in place of the tree and returns with back', () => {
+            element.style.width = '30rem';
+            expect(visibility('cm-extension-results')).toBe('visible');
+            expect(visibility('.extension-detail-pane')).toBe('hidden');
+            const item = element.querySelector('[data-extension-id="magic/template"]');
+            element.resultsControl.selectItem(item);
+            expect(element.detailsControl.extension.id).toBe('magic/template');
+            expect(visibility('cm-extension-results')).toBe('hidden');
+            expect(visibility('.extension-detail-pane')).toBe('visible');
+            element.querySelector('.extension-back').click();
+            expect(visibility('cm-extension-results')).toBe('visible');
+            expect(visibility('.extension-detail-pane')).toBe('hidden');
+        });
+
+        it('puts search on its own row and keeps button labels accessible', () => {
+            element.style.width = '30rem';
+            const search = element.searchControl.getBoundingClientRect();
+            const source = element.sourceControl.getBoundingClientRect();
+            expect(search.top).toBeGreaterThan(source.bottom - 1);
+            const label = element.querySelector('.button-label');
+            expect(getComputedStyle(label).clipPath).toBe('inset(50%)');
+            expect(label.textContent).toBe('Refresh');
+        });
+    });
+
     it('installs a local package from the toolbar after refresh', () => {
         const install = jasmine.createSpy('install-package');
         spyOn(window.actions, 'get').withArgs('install-package').and.returnValue(install);

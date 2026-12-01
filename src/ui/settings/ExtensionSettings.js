@@ -33,13 +33,23 @@ export default class ExtensionSettings extends CardMagicianSettings {
         this.on('extension-results-changed', event => {
             this.showResultCount(event.detail.count);
         });
+        this.on('extension-opened', () => this.showDetailsPane(true));
         this.on('extension-action', event => this.perform(event.detail.action));
         this.on('registry-offline', () => this.showOfflineMessage());
         this.handleEvents('click', {
             refresh: () => this.load(true),
-            'install-package': () => executeAction('install-package')
+            'install-package': () => executeAction('install-package'),
+            back: () => this.showDetailsPane(false)
         });
         void this.load();
+    }
+
+    get browser() {
+        return this.querySelector('.extension-browser');
+    }
+
+    showDetailsPane(visible) {
+        this.browser.toggleAttribute('data-showing-details', visible);
     }
 
     get searchControl() {
@@ -205,10 +215,14 @@ export default class ExtensionSettings extends CardMagicianSettings {
                 <sl-select class="extension-type" label="${L`Type`}" value="all">
                     ${this.renderTypeOptions()}
                 </sl-select>
-                <sl-button data-click-action="refresh">${L`Refresh`}</sl-button>
-                <sl-button data-click-action="install-package">
+                <sl-button data-click-action="refresh" title="${L`Refresh`}">
+                    <sl-icon slot="prefix" name="arrow-clockwise"></sl-icon>
+                    <span class="button-label">${L`Refresh`}</span>
+                </sl-button>
+                <sl-button data-click-action="install-package"
+                    title="${L`Install from file`}">
                     <sl-icon slot="prefix" name="box-arrow-up"></sl-icon>
-                    ${L`Install from file`}
+                    <span class="button-label">${L`Install from file`}</span>
                 </sl-button>
             </div>
             <p class="extension-status text-muted" role="status" aria-live="polite"></p>
@@ -217,8 +231,15 @@ export default class ExtensionSettings extends CardMagicianSettings {
         <div class="extension-browser">
             <cm-extension-results role="region" aria-label="${L`Extension results`}">
             </cm-extension-results>
-            <cm-extension-details aria-label="${L`Extension details`}">
-            </cm-extension-details>
+            <section class="extension-detail-pane">
+                <sl-button class="extension-back" variant="text" size="small"
+                    data-click-action="back">
+                    <sl-icon slot="prefix" name="arrow-left"></sl-icon>
+                    ${L`Back`}
+                </sl-button>
+                <cm-extension-details aria-label="${L`Extension details`}">
+                </cm-extension-details>
+            </section>
         </div>`;
     }
 }

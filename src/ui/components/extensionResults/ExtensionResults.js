@@ -147,7 +147,9 @@ export default class ExtensionResults extends ReactiveComponent {
     selectItem(item) {
         const id = item?.dataset.extensionId;
         const row = this.visibleRows.find(entry => entry.id === id);
-        if (row) this.setSelection(row);
+        if (!row) return;
+        this.setSelection(row);
+        this.emit('extension-opened', { extension: row });
     }
 
     selectExtension(id) {

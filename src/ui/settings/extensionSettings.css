@@ -1,4 +1,5 @@
 cm-extension-settings {
+    container: extension-settings / inline-size;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -30,14 +31,75 @@ cm-extension-settings {
         border-top: 1px solid var(--sl-input-border-color);
     }
 
+    .extension-detail-pane {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        overflow-y: auto;
+    }
+
+    .extension-back {
+        display: none;
+    }
+
     .extension-warning {
         padding: var(--sl-spacing-small);
         border-left: 3px solid var(--sl-color-warning-500);
     }
 }
 
-@media (max-width: 700px) {
-    cm-extension-settings .extension-browser {
-        grid-template-columns: 1fr;
+@container extension-settings (width < 36rem) {
+    cm-extension-settings {
+        .search-and-filters {
+            padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+        }
+
+        .extension-toolbar {
+            gap: var(--sl-spacing-small);
+
+            .extension-source,
+            .extension-type {
+                flex: 1 1 7rem;
+            }
+
+            .extension-search {
+                order: 1;
+                flex-basis: 100%;
+            }
+
+            .button-label {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
+
+        .extension-browser {
+            display: grid;
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+            > * {
+                grid-area: 1 / 1;
+            }
+        }
+
+        .extension-browser:not([data-showing-details]) .extension-detail-pane,
+        .extension-browser[data-showing-details] cm-extension-results {
+            visibility: hidden;
+        }
+
+        .extension-back {
+            display: inline-block;
+            align-self: start;
+            margin: var(--sl-spacing-x-small) var(--sl-spacing-small) 0;
+        }
+
+        cm-extension-details {
+            margin-top: var(--sl-spacing-x-small);
+        }
     }
 }
