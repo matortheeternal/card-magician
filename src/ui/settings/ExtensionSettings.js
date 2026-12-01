@@ -1,5 +1,6 @@
 import CardMagicianSettings from './CardMagicianSettings.js';
 import { registerSettings } from './settingsRegistry.js';
+import { executeAction } from '../systems/actionSystem.js';
 import { registryService } from '../../domain/extensions/registryService.js';
 import { mergeExtensions } from '../../domain/extensions/extensionMetadata.js';
 import { installedExtensions } from '../../domain/extensions/extensionService.js';
@@ -34,7 +35,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
         });
         this.on('extension-action', event => this.perform(event.detail.action));
         this.on('registry-offline', () => this.showOfflineMessage());
-        this.handleEvents('click', { refresh: () => this.load(true) });
+        this.handleEvents('click', {
+            refresh: () => this.load(true),
+            'install-package': () => executeAction('install-package')
+        });
         void this.load();
     }
 
@@ -202,6 +206,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
                     ${this.renderTypeOptions()}
                 </sl-select>
                 <sl-button data-click-action="refresh">${L`Refresh`}</sl-button>
+                <sl-button data-click-action="install-package">
+                    <sl-icon slot="prefix" name="box-arrow-up"></sl-icon>
+                    ${L`Install from file`}
+                </sl-button>
             </div>
             <p class="extension-status text-muted" role="status" aria-live="polite"></p>
             <p class="extension-count text-muted" aria-live="polite"></p>

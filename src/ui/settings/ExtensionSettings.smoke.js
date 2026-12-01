@@ -122,6 +122,15 @@ describe('Extensions browser', () => {
         expect(details.model.loading).toBeFalse();
     });
 
+    it('installs a local package from the toolbar after refresh', () => {
+        const install = jasmine.createSpy('install-package');
+        spyOn(window.actions, 'get').withArgs('install-package').and.returnValue(install);
+        const button = element.querySelector('[data-click-action="install-package"]');
+        expect(button.previousElementSibling).toBe(element.refreshControl);
+        button.click();
+        expect(install).toHaveBeenCalled();
+    });
+
     it('reports an action failure', async () => {
         spyOn(element, 'getAction').and.returnValue({
             execute: async () => { throw new Error('Download failed'); }
