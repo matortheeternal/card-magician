@@ -31,12 +31,13 @@ cm-start-screen {
         display: flex;
         min-height: 0;
 
-        &:not(:has(> cm-project-select)) {
+        &:not(:has(> :is(cm-project-select, cm-extension-settings))) {
             padding: var(--sl-spacing-large);
         }
 
         > * {
             flex: 1;
+            min-width: 0;
         }
     }
 }

@@ -9,7 +9,7 @@ export function getStartTabs() {
         startTab('projects', L`Projects`, 'cm-project-select'),
         startTab('remote-design', L`Remote Design`),
         startTab('customize', L`Customize`, 'cm-start-customize'),
-        startTab('extensions', L`Extensions`),
+        startTab('extensions', L`Extensions`, 'cm-extension-settings'),
         startTab('learn', L`Learn`)
     ];
 }
