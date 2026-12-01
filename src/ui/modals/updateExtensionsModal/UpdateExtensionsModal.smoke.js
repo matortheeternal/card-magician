@@ -54,15 +54,15 @@ describe('Extension update modal', () => {
         ]);
     }
 
-    it('lists requested, required and kept back updates', () => {
+    it('lists requested, required and incompatible updates', () => {
         expect(rows()).toEqual([
-            ['magic', '1.0.0', ['Kept back'], false, true],
+            ['magic', '1.0.0', ['Incompatible'], false, true],
             ['magic/art', '0.3.0', ['Required by magic/frame'], true, true],
             ['magic/frame', '1.0.0 → 1.1.0', [], true, false]
         ]);
         expect(modal.applyButton.textContent).toBe('Update selected (1)');
         expect(modal.summary.textContent).toContain('Required: 1');
-        expect(modal.summary.textContent).toContain('Kept back: 1');
+        expect(modal.summary.textContent).toContain('Incompatible: 1');
         expect(modal.querySelector('article[title*="template requires"]'))
             .not.toBeNull();
     });

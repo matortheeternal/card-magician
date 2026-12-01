@@ -68,10 +68,12 @@ export default class UpdateExtensionsModal extends ExtensionChangesModal {
     updateSummary() {
         if (!this.summary) return;
         const required = this.countUpdates(update => update.isDependency);
-        const keptBack = this.countUpdates(update => update.isBlocked);
+        const incompatible = this.countUpdates(update => update.isBlocked);
         this.summary.innerHTML = (
             `<strong>${L`Selected to update: ${this.selectedChanges.length}`}</strong>
-            <small>${L`Required: ${required}`} · ${L`Kept back: ${keptBack}`}</small>`
+            <small>
+                ${L`Required: ${required}`} · ${L`Incompatible: ${incompatible}`}
+            </small>`
         );
     }
 

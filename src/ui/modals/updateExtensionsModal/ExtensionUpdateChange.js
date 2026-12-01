@@ -5,7 +5,7 @@ const L = localize('update-extensions-modal');
 const badges = [{
     matches: change => change.update.isBlocked,
     variant: 'danger',
-    label: () => L`Kept back`
+    label: () => L`Incompatible`
 }, {
     matches: change => change.update.isDependency,
     variant: 'neutral',
