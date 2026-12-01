@@ -54,6 +54,20 @@ describe('Extension packages', () => {
         expect(extension.isOutdated).toBeTrue();
     });
 
+    it('refuses to install a release that requires another app version', () => {
+        const path = 'package/cardparts/magic/Text/module.json';
+        const extension = new CardPartExtension(path, {
+            id: 'magic/Text', version: '0.2.0',
+            compatibility: { cardMagician: '>=999.0.0' }
+        });
+        expect(extension.isNew).toBeTrue();
+        expect(extension.isCompatible).toBeFalse();
+        expect(extension.canInstall).toBeFalse();
+        expect(extension.requiredAppVersion).toBe('>=999.0.0');
+        expect(createExtension().isCompatible).toBeTrue();
+        expect(createExtension().requiredAppVersion).toBeNull();
+    });
+
     it('rejects paths that can escape the extension directory', () => {
         const unsafePaths = [
             '../escape', '/absolute', 'C:/file', 'a/../b',

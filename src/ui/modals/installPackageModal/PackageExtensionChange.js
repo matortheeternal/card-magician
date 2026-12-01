@@ -1,24 +1,7 @@
 import ExtensionChange from '../../components/extensionChangeList/ExtensionChange.js';
+import { packageExtensionStatus } from './packageExtensionStatus.js';
 
 const L = localize('install-package-modal');
-
-const statuses = [{
-    matches: extension => extension.isNew,
-    variant: 'success',
-    label: () => L`New`
-}, {
-    matches: extension => extension.isOutdated,
-    variant: 'danger',
-    label: () => L`Outdated`
-}, {
-    matches: extension => !extension.canInstall,
-    variant: 'primary',
-    label: () => L`Installed`
-}, {
-    matches: () => true,
-    variant: 'primary',
-    label: () => L`Updated`
-}];
 
 export default class PackageExtensionChange extends ExtensionChange {
     constructor(extension) {
@@ -39,7 +22,7 @@ export default class PackageExtensionChange extends ExtensionChange {
     }
 
     get badges() {
-        const status = statuses.find(entry => entry.matches(this.extension));
+        const status = packageExtensionStatus(this.extension);
         return [{ variant: status.variant, label: status.label() }];
     }
 
@@ -50,6 +33,8 @@ export default class PackageExtensionChange extends ExtensionChange {
         ];
         if (!this.extension.isNew)
             lines.push(L`Installed version: ${this.extension.installedVersion}`);
+        if (this.extension.requiredAppVersion)
+            lines.push(L`Requires Card Magician ${this.extension.requiredAppVersion}`);
         return lines;
     }
 }

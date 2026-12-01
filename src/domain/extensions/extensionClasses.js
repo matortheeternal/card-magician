@@ -1,6 +1,7 @@
 import platform from '../../shared/platformAdapter.js';
 import { getExtensionDirectory } from '../../shared/extensionManager.js';
 import { SemVer, compare } from 'semver';
+import { isCompatible } from './extensionMetadata.js';
 
 const UNSAFE_PATH_PATTERN = /[\\:\u0000-\u001f]/;
 
@@ -74,8 +75,16 @@ export class Extension {
         return compare(this.packageVersion, this.#installedSemver);
     }
 
+    get isCompatible() {
+        return isCompatible(this.metadata);
+    }
+
+    get requiredAppVersion() {
+        return this.metadata.compatibility?.cardMagician ?? null;
+    }
+
     get canInstall() {
-        return this.versionDifference > 0;
+        return this.isCompatible && this.versionDifference > 0;
     }
 
     get isOutdated() {

@@ -5,8 +5,9 @@ import { CardPartExtension, GameExtension }
 describe('Extension change modals', () => {
     let modal;
 
-    function packageExtension(Class, file, id, installedVersion) {
-        const extension = new Class(`package/${file}`, { id, version: '1.0.0' });
+    function packageExtension(Class, file, id, installedVersion, compatibility) {
+        const metadata = { id, version: '1.0.0', compatibility };
+        const extension = new Class(`package/${file}`, metadata);
         extension.installedVersion = installedVersion;
         return extension;
     }
@@ -18,7 +19,10 @@ describe('Extension change modals', () => {
             packageExtension(
                 CardPartExtension, 'Frame/module.json', 'magic/Frame', '0.5'
             ),
-            packageExtension(CardPartExtension, 'Text/module.json', 'magic/Text', '1.0')
+            packageExtension(CardPartExtension, 'Text/module.json', 'magic/Text', '1.0'),
+            packageExtension(CardPartExtension, 'Art/module.json', 'magic/Art', null, {
+                cardMagician: '>=999.0.0'
+            })
         ] };
         document.body.appendChild(modal);
     });
@@ -34,12 +38,18 @@ describe('Extension change modals', () => {
 
     it('groups package extensions and selects the installable ones', () => {
         expect(rowBadges()).toEqual([
-            ['magic', 'New'], ['magic/Frame', 'Updated'], ['magic/Text', 'Installed']
+            ['magic', 'New'], ['magic/Art', 'Incompatible'],
+            ['magic/Frame', 'Updated'], ['magic/Text', 'Installed']
         ]);
         expect(modal.selectedChanges.map(change => change.name))
             .toEqual(['magic', 'magic/Frame']);
         expect(modal.applyButton.textContent).toBe('Install selected (2)');
         expect(modal.summary.textContent).toContain('Selected to install: 2');
+        expect(modal.summary.textContent).toContain('Incompatible: 1');
+        const art = modal.querySelector('[data-change-index="3"]');
+        expect(art.disabled).toBeTrue();
+        expect(art.closest('article').title)
+            .toContain('Requires Card Magician >=999.0.0');
     });
 
     it('updates the install button when a row is deselected', () => {
