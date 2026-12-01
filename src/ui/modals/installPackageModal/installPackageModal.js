@@ -25,10 +25,6 @@ export default class InstallPackageModal extends ExtensionChangesModal {
         });
     }
 
-    get summary() {
-        return this.querySelector('.summary-counts');
-    }
-
     get availabilityFilter() {
         return this.querySelector('[data-hide-unavailable]');
     }

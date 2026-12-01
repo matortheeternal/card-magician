@@ -1,4 +1,5 @@
 import platform from '../../shared/platformAdapter.js';
+import { registryService } from './registryService.js';
 import { packageFilters } from './extensionManager.js';
 import {
     dependencyRanges, isOutOfDate, mergeExtensions
@@ -27,6 +28,14 @@ export async function planUpdates(rows, installed, catalog) {
     const planner = new UpdatePlanner(installed, catalog);
     for (const row of rows) await planner.add(row);
     return planner.updates;
+}
+
+export async function findExtensionUpdates() {
+    const { extensions: installed } = await installedExtensions();
+    const catalog = await registryService.catalog();
+    const rows = outdatedExtensions(installed, catalog);
+    const updates = await planUpdates(rows, installed, catalog);
+    return { updates, installed, catalog };
 }
 
 export async function applyInstallation(plan, progress = () => {}) {

@@ -1,6 +1,10 @@
 import semver from 'semver';
 import { normalizeVersion } from './extensionMetadata.js';
 
+const categories = {
+    game: 'games', cardpart: 'cardparts', template: 'templates', exporter: 'exporters'
+};
+
 export default class ExtensionUpdate {
     constructor(row, release, { requested = false, requiredBy = [], error = null } = {}) {
         Object.assign(this, { row, release, requested, requiredBy, error });
@@ -16,6 +20,10 @@ export default class ExtensionUpdate {
 
     get type() {
         return this.row.type;
+    }
+
+    get category() {
+        return categories[this.type];
     }
 
     get installedVersion() {

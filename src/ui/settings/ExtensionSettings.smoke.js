@@ -240,6 +240,22 @@ describe('Extensions browser', () => {
         expect(install).toHaveBeenCalled();
     });
 
+    it('reviews every available update from the toolbar', async () => {
+        const review = jasmine.createSpy('review-extension-updates').and.resolveTo();
+        spyOn(window.actions, 'get').withArgs('review-extension-updates')
+            .and.returnValue(review);
+        expect(element.updateAllControl.disabled).toBeTrue();
+        element.catalog = [
+            { ...catalog[0], metadata: { ...catalog[0].metadata, version: '0.2.0' } },
+            catalog[1]
+        ];
+        element.updateRows();
+        expect(element.updateAllControl.disabled).toBeFalse();
+        expect(element.updateAllControl.textContent).toContain('Update all (1)');
+        await element.reviewUpdates();
+        expect(review).toHaveBeenCalled();
+    });
+
     it('reports an action failure', async () => {
         spyOn(element, 'getAction').and.returnValue({
             execute: async () => { throw new Error('Download failed'); }

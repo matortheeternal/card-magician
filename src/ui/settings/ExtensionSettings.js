@@ -2,7 +2,9 @@ import CardMagicianSettings from './CardMagicianSettings.js';
 import { registerSettings } from './settingsRegistry.js';
 import { executeAction } from '../systems/actionSystem.js';
 import { registryService } from '../../domain/extensions/registryService.js';
-import { mergeExtensions } from '../../domain/extensions/extensionMetadata.js';
+import {
+    isOutOfDate, mergeExtensions
+} from '../../domain/extensions/extensionMetadata.js';
 import { installedExtensions } from '../../domain/extensions/extensionService.js';
 import { createExtensionAction } from './extensionActions/actionRegistry.js';
 import '../components/extensionResults/ExtensionResults.js';
@@ -44,6 +46,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
         this.handleEvents('click', {
             refresh: () => this.load(true),
             'install-package': () => executeAction('install-package'),
+            'review-updates': () => this.reviewUpdates(),
             back: () => this.showDetailsPane(false)
         });
         void this.load();
@@ -71,6 +74,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
 
     get refreshControl() {
         return this.querySelector('[data-click-action="refresh"]');
+    }
+
+    get updateAllControl() {
+        return this.querySelector('[data-click-action="review-updates"]');
     }
 
     get resultsControl() {
@@ -164,6 +171,21 @@ export default class ExtensionSettings extends CardMagicianSettings {
         this.rows = mergeExtensions(this.catalog, this.installed);
         this.detailsControl.rows = this.rows;
         this.resultsControl.show(this.rows, this.filters);
+        this.showUpdateCount();
+    }
+
+    showUpdateCount() {
+        const count = this.rows.filter(isOutOfDate).length;
+        this.updateAllControl.disabled = !count;
+        this.updateAllControl.querySelector('.button-label').textContent = count
+            ? L`Update all (${count})`
+            : L`Update all`;
+    }
+
+    async reviewUpdates() {
+        this.showStatus(L`Checking for updates…`);
+        await executeAction('review-extension-updates');
+        this.showLoadStatus();
     }
 
     filterResults() {
@@ -249,6 +271,11 @@ export default class ExtensionSettings extends CardMagicianSettings {
                     title="${L`Install from file`}">
                     <sl-icon slot="prefix" name="box-arrow-up"></sl-icon>
                     <span class="button-label">${L`Install from file`}</span>
+                </sl-button>
+                <sl-button data-click-action="review-updates" disabled
+                    title="${L`Update all`}">
+                    <sl-icon slot="prefix" name="download"></sl-icon>
+                    <span class="button-label">${L`Update all`}</span>
                 </sl-button>
             </div>
         </div>

@@ -46,6 +46,10 @@ export default class ExtensionChangesModal extends Modal {
         return this.querySelector('[data-click-action="apply"]');
     }
 
+    get summary() {
+        return this.querySelector('.summary-counts');
+    }
+
     get selectedChanges() {
         return this.changeList?.selected ?? [];
     }
