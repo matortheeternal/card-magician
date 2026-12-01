@@ -110,5 +110,7 @@ describe('Extension browser metadata', () => {
         expect(dependencyRanges({ gameId: 'magic', card: ['frame'],
             subcards: { back: ['text'] }, dependencies: { frame: '^0.1' } }))
             .toEqual({ magic: '*', frame: '^0.1', text: '*' });
+        expect(dependencyRanges({ gameId: 'magic', gameVersion: '^1.0' }))
+            .toEqual({ magic: '^1.0' });
     });
 });

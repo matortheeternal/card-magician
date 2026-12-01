@@ -22,7 +22,7 @@ export function selectRelease(versions, range = '*') {
 
 export function dependencyRanges(metadata) {
     const dependencies = { ...metadata.dependencies };
-    if (metadata.gameId) dependencies[metadata.gameId] ??= '*';
+    if (metadata.gameId) dependencies[metadata.gameId] ??= metadata.gameVersion ?? '*';
     for (const id of [
         ...(metadata.card ?? []),
         ...Object.values(metadata.subcards ?? {}).flat()
