@@ -31,6 +31,19 @@ cm-extension-settings {
         border-top: 1px solid var(--sl-input-border-color);
     }
 
+    .extension-results-pane {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 45%;
+        min-height: 0;
+    }
+
+    .status-bar {
+        padding: var(--sl-spacing-3x-small) var(--sl-spacing-small);
+        border-top: 1px solid var(--sl-input-border-color);
+        font-size: var(--sl-font-size-small);
+    }
+
     .extension-detail-pane {
         display: flex;
         flex-direction: column;
@@ -88,7 +101,7 @@ cm-extension-settings {
         }
 
         .extension-browser:not([data-showing-details]) .extension-detail-pane,
-        .extension-browser[data-showing-details] cm-extension-results {
+        .extension-browser[data-showing-details] .extension-results-pane {
             visibility: hidden;
         }
 

@@ -1,7 +1,8 @@
 cm-extension-results {
     display: block;
     overflow-y: auto;
-    flex-basis: 45%;
+    flex: 1;
+    min-height: 0;
     padding: var(--sl-spacing-x-small);
 
     sl-tree-item {

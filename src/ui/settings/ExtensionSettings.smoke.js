@@ -57,8 +57,9 @@ describe('Extensions browser', () => {
         expect(element.searchControl.closest('cm-extension-results')).toBeNull();
         expect(element.querySelector('.extension-toolbar').firstElementChild)
             .toBe(element.sourceControl);
-        expect(element.querySelector('.extension-count').textContent)
-            .toBe('2 extensions');
+        expect(element.countLabel.textContent).toBe('2 extensions');
+        expect(element.countLabel.closest('.status-bar').previousElementSibling)
+            .toBe(element.resultsControl);
     });
 
     it('selects a tree item and updates the detail view through the component event',
@@ -129,7 +130,7 @@ describe('Extensions browser', () => {
 
         it('keeps both panes and hides the back button when wide', () => {
             element.style.width = '60rem';
-            expect(visibility('cm-extension-results')).toBe('visible');
+            expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('visible');
             expect(getComputedStyle(element.querySelector('.extension-back')).display)
                 .toBe('none');
@@ -137,15 +138,15 @@ describe('Extensions browser', () => {
 
         it('opens details in place of the tree and returns with back', () => {
             element.style.width = '30rem';
-            expect(visibility('cm-extension-results')).toBe('visible');
+            expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('hidden');
             const item = element.querySelector('[data-extension-id="magic/template"]');
             element.resultsControl.selectItem(item);
             expect(element.detailsControl.extension.id).toBe('magic/template');
-            expect(visibility('cm-extension-results')).toBe('hidden');
+            expect(visibility('.extension-results-pane')).toBe('hidden');
             expect(visibility('.extension-detail-pane')).toBe('visible');
             element.querySelector('.extension-back').click();
-            expect(visibility('cm-extension-results')).toBe('visible');
+            expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('hidden');
         });
 

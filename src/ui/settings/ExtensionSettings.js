@@ -158,8 +158,12 @@ export default class ExtensionSettings extends CardMagicianSettings {
         this.resultsControl.filter(this.filters);
     }
 
+    get countLabel() {
+        return this.querySelector('.extension-count');
+    }
+
     showResultCount(count) {
-        this.querySelector('.extension-count').textContent = `${count} ${L`extensions`}`;
+        this.countLabel.textContent = `${count} ${L`extensions`}`;
     }
 
     showSelectedExtension() {
@@ -226,11 +230,16 @@ export default class ExtensionSettings extends CardMagicianSettings {
                 </sl-button>
             </div>
             <p class="extension-status text-muted" role="status" aria-live="polite"></p>
-            <p class="extension-count text-muted" aria-live="polite"></p>
         </div>
         <div class="extension-browser">
-            <cm-extension-results role="region" aria-label="${L`Extension results`}">
-            </cm-extension-results>
+            <section class="extension-results-pane">
+                <cm-extension-results role="region"
+                    aria-label="${L`Extension results`}">
+                </cm-extension-results>
+                <footer class="status-bar">
+                    <span class="extension-count" aria-live="polite"></span>
+                </footer>
+            </section>
             <section class="extension-detail-pane">
                 <sl-button class="extension-back" variant="text" size="small"
                     data-click-action="back">
