@@ -19,7 +19,8 @@ function extensionCount(count) {
 export default class ExtensionSettings extends CardMagicianSettings {
     static id = 'cm-extension-settings';
     static label = L`Extensions`;
-    static groupWeight = 512;
+    static parentId = 'cm-application-settings';
+    static groupWeight = 8;
 
     static async search() {
         return [];
