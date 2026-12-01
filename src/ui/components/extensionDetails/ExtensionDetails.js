@@ -199,7 +199,7 @@ export default class ExtensionDetails extends ReactiveComponent {
     renderUninstallAction() {
         if (!this.canUninstall) return '';
         return (
-            `<sl-button variant="danger" data-click-action="remove">
+            `<sl-button variant="danger" outline data-click-action="remove">
                 ${L`Uninstall`}
             </sl-button>`
         );
