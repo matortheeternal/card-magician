@@ -1,11 +1,11 @@
 {
   "id": "magic/M15/Room",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "label": "M15 Room",
   "description": "Template for Magic Room cards with two doors and shared artwork.",
   "author": "Mator",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "card": [
     "magic/M15/RoomFrame",
     "magic/M15/CardLayout",

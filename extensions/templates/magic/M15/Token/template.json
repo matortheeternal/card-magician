@@ -1,11 +1,11 @@
 {
   "id": "magic/M15/Token",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "label": "M15 Token",
   "description": "This template is for the Token Frame.",
   "author": "Mator",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "autoMatch": {
     "superType": ["Token"]
   },

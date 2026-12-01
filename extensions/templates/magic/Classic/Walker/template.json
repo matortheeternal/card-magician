@@ -1,11 +1,11 @@
 {
   "id": "magic/Classic/Walker",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "label": "Classic Walker",
   "description": "Template for planeswalkers in the classic frame.",
   "author": "Mator",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "autoMatch": {
     "superType": ["Planeswalker"]
   },

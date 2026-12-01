@@ -1,11 +1,11 @@
 {
   "id": "magic/M15/SagaCreature",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "label": "M15 Saga Creature",
   "description": "This template is for M15 Saga Creatures.",
   "author": "Mator",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "autoMatch": {
     "superType": ["Enchantment", "Creature"],
     "subType": ["Saga"]

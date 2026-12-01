@@ -1,11 +1,11 @@
 {
   "id": "magic/M15/Aftermath",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "label": "M15 Aftermath",
   "description": "Template for representing Magic 2015 aftermath cards.",
   "author": "Mator",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "card": [
     "magic/M15/AftermathFrame",
     "magic/M15/CardLayout",

@@ -1,12 +1,12 @@
 {
   "id": "magic/M15/SagaText",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "description": "Defines structured card rules text used by Sagas.",
   "author": "Mator",
-  "version": "0.3.1",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/Text": "^0.3.0"
+    "magic/M15/Text": "^1.0"
   },
   "inheritStylesheets": false
 }

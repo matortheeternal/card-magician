@@ -3,8 +3,8 @@
   "gameId": "magic",
   "description": "Displays power and toughness in the classic frame style.",
   "author": "Mator",
-  "version": "0.1",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/PT": "^0.2"
+    "magic/M15/PT": "^1.0"
   }
 }

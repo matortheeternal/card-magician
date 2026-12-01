@@ -4,5 +4,5 @@
   "folder": "draftmancer",
   "description": "Exports the set as a Draftmancer custom card list using the project's pack configuration.",
   "author": "Mator",
-  "version": "0.1.0"
+  "version": "1.0.0"
 }

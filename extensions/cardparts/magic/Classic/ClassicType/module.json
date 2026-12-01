@@ -1,11 +1,11 @@
 {
   "id": "magic/Classic/ClassicType",
   "gameId": "magic",
-  "gameVersion": "^0.2.0",
+  "gameVersion": "^1.0",
   "description": "Displays the card type line in the font used by classic frame cards.",
   "author": "Mator",
-  "version": "0.2",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/Type": "^0.3.0"
+    "magic/M15/Type": "^1.0"
   }
 }

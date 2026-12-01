@@ -3,8 +3,8 @@
   "gameId": "magic",
   "description": "Defines the frames for M20 mechanic cards.",
   "author": "Mator",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/Frame": "^0.2"
+    "magic/M15/Frame": "^1.0"
   }
 }

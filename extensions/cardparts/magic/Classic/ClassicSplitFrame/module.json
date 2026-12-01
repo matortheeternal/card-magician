@@ -3,9 +3,9 @@
   "gameId": "magic",
   "description": "Defines the classic split card frame backgrounds.",
   "author": "Mator",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/Classic/ClassicFrame": "^0.2",
-    "magic/M15/SplitFrame": "^0.3"
+    "magic/Classic/ClassicFrame": "^1.0",
+    "magic/M15/SplitFrame": "^1.0"
   }
 }

@@ -3,8 +3,8 @@
   "gameId": "magic",
   "description": "Renders continuous artwork across both Room doors.",
   "author": "Mator",
-  "version": "0.1",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/Art": "^0.2"
+    "magic/M15/Art": "^1.0"
   }
 }

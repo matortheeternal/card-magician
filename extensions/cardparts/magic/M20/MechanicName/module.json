@@ -3,8 +3,8 @@
   "gameId": "magic",
   "description": "Defines the card name field and its corresponding display for M20 mechanic card templates.",
   "author": "Mator",
-  "version": "0.2",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/Name": "^0.2"
+    "magic/M15/Name": "^1.0"
   }
 }

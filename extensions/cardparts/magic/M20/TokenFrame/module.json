@@ -3,9 +3,9 @@
   "gameId": "magic",
   "description": "Defines the frames for M20 token cards.",
   "author": "Mator",
-  "version": "0.2",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/TokenFrame": "^0.2"
+    "magic/M15/TokenFrame": "^1.0"
   },
   "inheritStylesheets": false
 }

@@ -3,8 +3,8 @@
   "gameId": "magic",
   "description": "Displays the card name in the fonts used by classic frame cards.",
   "author": "Mator",
-  "version": "0.2",
+  "version": "1.0.0",
   "dependencies": {
-    "magic/M15/Name": "^0.2"
+    "magic/M15/Name": "^1.0"
   }
 }
