@@ -64,7 +64,7 @@ describe('Extensions browser', () => {
         expect(element.querySelector('.search-and-filters p')).toBeNull();
     });
 
-    it('labels tree items by update, install and recency state', () => {
+    it('labels tree items by update, install and new state', () => {
         const badges = id => [...element.querySelectorAll(
             `[data-extension-id="${id}"] sl-badge`)]
             .map(badge => [badge.variant, badge.textContent.trim()]);
@@ -72,9 +72,9 @@ describe('Extensions browser', () => {
         expect(badges('magic/template')).toEqual([['warning', 'Not installed']]);
         const day = 24 * 60 * 60 * 1000;
         element.catalog = [
-            { ...catalog[0], updated: Date.now() - day,
+            { ...catalog[0], firstPublished: Date.now() - day,
                 metadata: { ...catalog[0].metadata, version: '0.2.0' } },
-            { ...catalog[1], updated: Date.now() - 8 * day }
+            { ...catalog[1], firstPublished: Date.now() - 8 * day }
         ];
         element.updateRows();
         expect(badges('magic/frame'))

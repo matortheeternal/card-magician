@@ -1,4 +1,4 @@
-import { isOutOfDate, isRecentlyUpdated }
+import { isNewExtension, isOutOfDate }
     from '../../../domain/extensions/extensionMetadata.js';
 
 const L = localize('extensions');
@@ -12,7 +12,7 @@ const badges = [{
     variant: 'warning',
     label: () => L`Not installed`
 }, {
-    matches: row => isRecentlyUpdated(row),
+    matches: row => isNewExtension(row),
     variant: 'success',
     label: () => L`New`
 }];

@@ -1,6 +1,6 @@
 import { RegistryService } from './registryService.js';
 import {
-    normalizeVersion, isCompatible, selectRelease, mergeExtensions, isRecentlyUpdated,
+    normalizeVersion, isCompatible, selectRelease, mergeExtensions, isNewExtension,
     filterExtensions, dependencyRanges
 } from './extensionMetadata.js';
 
@@ -94,12 +94,12 @@ describe('Extension browser metadata', () => {
         expect(selectRelease(versions).version).toBe('0.1.0');
     });
 
-    it('treats releases from the last seven days as recently updated', () => {
+    it('treats extensions first published in the last seven days as new', () => {
         const day = 24 * 60 * 60 * 1000;
         const now = Date.UTC(2026, 11, 1);
-        expect(isRecentlyUpdated({ updated: now - 6 * day }, now)).toBeTrue();
-        expect(isRecentlyUpdated({ updated: now - 7 * day }, now)).toBeFalse();
-        expect(isRecentlyUpdated({}, now)).toBeFalse();
+        expect(isNewExtension({ firstPublished: now - 6 * day }, now)).toBeTrue();
+        expect(isNewExtension({ firstPublished: now - 7 * day }, now)).toBeFalse();
+        expect(isNewExtension({}, now)).toBeFalse();
     });
 
     it('filters by install state using the catalog version as latest', () => {
