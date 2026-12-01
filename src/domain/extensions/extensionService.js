@@ -1,22 +1,12 @@
 import semver from 'semver';
 import platform from '../../shared/platformAdapter.js';
-import { getLoadedExporters } from '../export/exporterManager.js';
 import { registryService } from './registryService.js';
 import {
     normalizeVersion, selectRelease, dependencyRanges
 } from './extensionMetadata.js';
 
-export async function installedExtensions() {
-    const result = await platform.getInstalledExtensions();
-    for (const exporter of getLoadedExporters(true).filter(e => e.native)) {
-        result.extensions.push({
-            id: exporter.id, type: 'exporter', version: exporter.version,
-            bundled: true, builtIn: true,
-            metadata: { id: exporter.id, version: exporter.version,
-                label: exporter.label, description: exporter.description }
-        });
-    }
-    return result;
+export function installedExtensions() {
+    return platform.getInstalledExtensions();
 }
 
 class InstallationPlanner {
@@ -69,17 +59,11 @@ export async function applyInstallation(plan, progress = () => {}) {
 }
 
 export function removalDependents(row, installed) {
-    const fallback = normalizeVersion(row.installed.bundledVersion);
-    return installed.filter(entry => {
-        if (entry.id === row.id) return false;
-        const range = dependencyRanges(entry.metadata)[row.id];
-        return range !== undefined && !(fallback && semver.satisfies(fallback, range));
-    });
+    return installed.filter(entry => entry.id !== row.id
+        && dependencyRanges(entry.metadata)[row.id] !== undefined);
 }
 
 export async function removeExtension(row, installed) {
-    if (row.installed.bundled)
-        throw new Error('Bundled extensions cannot be removed.');
     const dependents = removalDependents(row, installed);
     if (dependents.length)
         throw new Error('Required by: ' + dependents.map(e => e.id).join(', '));

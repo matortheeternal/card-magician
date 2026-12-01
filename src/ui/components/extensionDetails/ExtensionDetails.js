@@ -23,10 +23,6 @@ export default class ExtensionDetails extends ReactiveComponent {
         return this.model.versions;
     }
 
-    get canLoadReleases() {
-        return !!this.extension && !this.extension.installed?.builtIn;
-    }
-
     disconnectedCallback() {
         this.requestId++;
         super.disconnectedCallback();
@@ -37,9 +33,9 @@ export default class ExtensionDetails extends ReactiveComponent {
         this.model.row = row;
         this.model.versions = [];
         this.model.error = '';
-        this.model.loading = this.canLoadReleases;
+        this.model.loading = !!row;
         this.render();
-        if (!this.canLoadReleases) return;
+        if (!row) return;
         await this.loadReleases(requestId);
     }
 
@@ -115,12 +111,12 @@ export default class ExtensionDetails extends ReactiveComponent {
     }
 
     get canInstall() {
-        if (!this.release || this.installed?.builtIn) return false;
+        if (!this.release) return false;
         return !this.installed || this.isUpdate;
     }
 
     get canUninstall() {
-        return !!this.installed && !this.installed.bundled;
+        return !!this.installed;
     }
 
     get downloadSize() {
@@ -134,11 +130,6 @@ export default class ExtensionDetails extends ReactiveComponent {
     get installLabel() {
         if (this.isUpdate) return L`Update`;
         return L`Install`;
-    }
-
-    get uninstallLabel() {
-        if (this.installed.hasBundled) return L`Remove update`;
-        return L`Uninstall`;
     }
 
     renderHeader() {
@@ -188,21 +179,11 @@ export default class ExtensionDetails extends ReactiveComponent {
         );
     }
 
-    renderBundledNotice() {
-        if (!this.installed?.bundled) return '';
-        return (
-            `<p class="text-muted">
-                ${L`Included with Card Magician.`}
-            </p>`
-        );
-    }
-
     renderMessages() {
         return [
             this.renderLoading(),
             this.renderError(),
-            this.renderRevokedWarning(),
-            this.renderBundledNotice()
+            this.renderRevokedWarning()
         ].join('\n');
     }
 
@@ -219,7 +200,7 @@ export default class ExtensionDetails extends ReactiveComponent {
         if (!this.canUninstall) return '';
         return (
             `<sl-button variant="danger" data-click-action="remove">
-                ${this.uninstallLabel}
+                ${L`Uninstall`}
             </sl-button>`
         );
     }

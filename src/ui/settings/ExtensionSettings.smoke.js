@@ -22,7 +22,7 @@ describe('Extensions browser', () => {
         spyOn(element, 'load').and.callFake(async () => {
             element.catalog = catalog;
             element.installed = [{ id: 'magic/frame', type: 'cardpart',
-                version: '0.1', bundled: true, metadata: catalog[0].metadata }];
+                version: '0.1', metadata: catalog[0].metadata }];
             element.updateRows();
         });
         document.body.appendChild(element);
@@ -292,11 +292,12 @@ describe('Extensions browser', () => {
         }]).length).toBe(1);
     });
 
-    it('shows update actions and protects bundled extensions', () => {
+    it('shows update and uninstall actions for installed extensions', () => {
         const details = element.querySelector('cm-extension-details');
         expect(details.querySelector('[data-click-action="install"]').textContent)
             .toContain('Update');
-        expect(details.querySelector('[data-click-action="remove"]')).toBeNull();
+        expect(details.querySelector('[data-click-action="remove"]').textContent.trim())
+            .toBe('Uninstall');
         expect(details.querySelector('img')).toBeNull();
         const action = spyOn(element, 'perform');
         details.querySelector('[data-click-action="install"]').click();
@@ -329,12 +330,12 @@ describe('Extensions browser', () => {
                 .textContent.trim()).toBe('Install');
         });
 
-        it('supports author arrays and removing an installed update', async () => {
+        it('supports author arrays and uninstalling a local extension', async () => {
             registryService.versions.and.resolveTo([]);
             await element.detailsControl.show({
                 id: 'local-template', type: 'template', metadata: {
                     authors: ['Mator', 'Aanginer'], gameId: 'magic'
-                }, installed: { version: '0.1', bundled: false, hasBundled: true }
+                }, installed: { version: '0.1' }
             });
             const fields = values();
             expect(fields.get('Author')).toBe('Mator, Aanginer');
@@ -342,10 +343,10 @@ describe('Extensions browser', () => {
             expect(fields.get('Available version')).toBe('No compatible release');
             expect(fields.has('Download size')).toBeFalse();
             expect(element.detailsControl.querySelector('[data-click-action="remove"]')
-                .textContent.trim()).toBe('Remove update');
+                .textContent.trim()).toBe('Uninstall');
         });
 
-        it('shows revocation and bundled notices without install actions', async () => {
+        it('shows a revocation warning without install actions', async () => {
             registryService.versions.and.resolveTo([
                 { version: '0.1.0', state: 'revoked', metadata: {} }
             ]);
@@ -353,8 +354,7 @@ describe('Extensions browser', () => {
             await details.show(element.selected);
             expect(details.querySelector('.extension-warning').textContent)
                 .toContain('revoked');
-            expect(details.textContent).toContain('Included with Card Magician');
-            expect(details.querySelector('sl-button')).toBeNull();
+            expect(details.querySelector('[data-click-action="install"]')).toBeNull();
             expect(values().has('Download size')).toBeFalse();
         });
 
