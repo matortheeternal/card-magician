@@ -1,4 +1,4 @@
-import FrameModule from '../Frame/main.js';
+import FrameModule from '../../M15/Frame/main.js';
 import MapFrame from './src/MapFrame.js';
 
 export default class MapFrameModule extends FrameModule {

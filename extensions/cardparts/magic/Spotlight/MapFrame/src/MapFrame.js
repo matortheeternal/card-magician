@@ -1,7 +1,7 @@
-import CardFrame from '../../Frame/src/CardFrame.js';
-import Frame from '../../Frame/src/mixins/Frame.js';
-import Border from '../../Frame/src/mixins/Border.js';
-import PT from '../../Frame/src/mixins/PT.js';
+import CardFrame from '../../../M15/Frame/src/CardFrame.js';
+import Frame from '../../../M15/Frame/src/mixins/Frame.js';
+import Border from '../../../M15/Frame/src/mixins/Border.js';
+import PT from '../../../M15/Frame/src/mixins/PT.js';
 
 export default class MapFrame extends CardFrame.with(
     Frame,
