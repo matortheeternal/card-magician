@@ -1,3 +1,4 @@
+import { showUpdateNotice } from './updateNotices.js';
 import { executeAction } from './actionSystem.js';
 import { updatePreferences } from '../../domain/extensions/updatePreferences.js';
 import {
@@ -25,7 +26,7 @@ function showNotice(rows) {
     notice.addEventListener('extension-update-notice-dismissed', () => {
         void updatePreferences.dismiss(rows.map(updateKey));
     });
-    document.body.append(notice);
+    showUpdateNotice(notice);
 }
 
 export async function checkForExtensionUpdates() {

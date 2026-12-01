@@ -36,3 +36,23 @@ Card Magician currently offers the following features:
 Card Magician will be entering into alpha testing starting on November 1, 2026. Initial adopters will be encouraged to provide feedback during this time to guide continued work on the project.
 
 If you are interested in this project, please consider [joining the discord](https://discord.gg/abAeJKNhKt).
+
+## Linux AppImage file associations
+
+The AppImage bundles a desktop entry and MIME definitions for `.cmproj` and
+`.cmpkg`. Desktop registration is opt-in. Use an AppImage desktop integrator that
+registers custom MIME types, or extract the AppImage with `--appimage-extract`
+and register its files for your user:
+
+1. Keep the executable AppImage at a stable, writable path.
+2. Install `squashfs-root/usr/share/mime/packages/card-magician.xml` with
+   `xdg-mime install --mode user`.
+3. Copy `squashfs-root/card-magician.desktop` to your user applications directory
+   (`${XDG_DATA_HOME:-$HOME/.local/share}/applications`). Set its `Exec` to the
+   absolute path of the AppImage followed by `%f`. Quote the path if it contains
+   spaces.
+4. Use your file manager's **Open With** action to choose Card Magician as the
+   default for each file type.
+
+In-app updates replace the AppImage at the same path, so the desktop entry can
+continue to use it.

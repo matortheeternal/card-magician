@@ -6,6 +6,8 @@ import {
 import { finishProgress } from '../shared/testing/steps/progress.js';
 import { getActiveModal } from '../ui/modals/modalManager.js';
 import { executeAction } from '../ui/systems/actionSystem.js';
+import { checkForApplicationUpdate } from '../ui/systems/applicationUpdateCheck.js';
+import { showUpdateNotice } from '../ui/systems/updateNotices.js';
 
 const PROJECT_NAME = 'Lifecycle Set';
 
@@ -27,6 +29,44 @@ function findMenuItem(menuId, label) {
     return [...items].find(item => {
         return item.querySelector('.menu-item > div')?.textContent.trim() === label;
     });
+}
+
+async function dismissUpdateNotice(notice) {
+    await notice.alert.updateComplete;
+    notice.querySelector('[data-click-action="later"]').click();
+    await eventually(() => !notice.isConnected);
+}
+
+async function verifyStartScreenUpdateNotices() {
+    const start = document.querySelector('cm-start-screen');
+    spyOn(platform, 'checkApplicationUpdate').and.resolveTo({ version: '9.0.0' });
+    const download = spyOn(platform, 'downloadApplicationUpdate').and.resolveTo();
+    const restart = spyOn(platform, 'restartForApplicationUpdate').and.resolveTo();
+    await checkForApplicationUpdate();
+    const application = document.querySelector('cm-application-update-notice');
+    const extensions = document.createElement('cm-extension-update-notice');
+    extensions.count = 1;
+    try {
+        expect(getComputedStyle(start).visibility).toBe('hidden');
+        expect(download).not.toHaveBeenCalled();
+        showUpdateNotice(extensions);
+        await application.alert.updateComplete;
+        application.querySelector('[data-click-action="install"]').click();
+        const restartButton = await eventually(() => {
+            return application.querySelector('[data-click-action="restart"]');
+        });
+        await restartButton.updateComplete;
+        expect(download).toHaveBeenCalledTimes(1);
+        restartButton.click();
+        expect(restart).toHaveBeenCalledTimes(1);
+        await dismissUpdateNotice(application);
+        expect(getComputedStyle(start).visibility).toBe('hidden');
+        await dismissUpdateNotice(extensions);
+        expect(getComputedStyle(start).visibility).toBe('visible');
+    } finally {
+        application.remove();
+        extensions.remove();
+    }
 }
 
 async function createProjectFromStartScreen(folder) {
@@ -101,6 +141,7 @@ describe('Project lifecycle', () => {
     const flow = 'creates a project from the start screen, exports it, and reopens it';
 
     it(flow, async () => {
+        await verifyStartScreenUpdateNotices();
         await createProjectFromStartScreen(folder);
         const projectPath = await platform.getJoinedPath(
             folder, PROJECT_NAME, `${PROJECT_NAME}.cmproj`

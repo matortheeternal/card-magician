@@ -95,12 +95,28 @@ export default class NativeBridge {
             setColorScheme: scheme => { nativeTheme.themeSource = scheme; },
             compactWindow: () => this.compactWindow(),
             maximizeWindow: () => this.window.maximize(),
+            checkApplicationUpdate: async () => {
+                return (await this.applicationUpdates())?.check();
+            },
+            downloadApplicationUpdate: async () => {
+                return (await this.applicationUpdates())?.download();
+            },
+            restartForApplicationUpdate: async () => {
+                (await this.applicationUpdates())?.requestInstall(this.lifecycle);
+            },
             readyToClose: () => this.lifecycle.readyToClose(),
             terminateApp: code => this.lifecycle.exit(code)
         });
 
         this.addTestOperations(operations);
         return operations;
+    }
+
+    async applicationUpdates() {
+        if (!app.isPackaged || this.environment.id !== 'cardmagician') return;
+        this.updates ??= import('./autoUpdates.js')
+            .then(({ createApplicationUpdates }) => createApplicationUpdates());
+        return this.updates;
     }
 
     async watchFile(id, filename) {

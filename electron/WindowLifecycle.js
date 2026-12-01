@@ -4,7 +4,7 @@ export default class WindowLifecycle {
     ready = false;
     requested = false;
     exiting = false;
-    installUpdateOnQuit = false;
+    installUpdate = null;
 
     constructor(window) {
         this.window = window;
@@ -30,16 +30,28 @@ export default class WindowLifecycle {
         this.window.webContents.send('card-magician:close');
     }
 
-    exit(code = 0) {
+    requestUpdateInstall(install) {
+        this.installUpdate = install;
+        this.requested = true;
+        if (this.ready && !this.window.isDestroyed()) this.deliverRequest();
+    }
+
+    async exit(code = 0) {
         if (!Number.isInteger(code))
             throw new TypeError('Exit code must be an integer.');
         this.exiting = true;
-        setImmediate(() => {
-            if (code === 0 && this.installUpdateOnQuit) {
-                app.quit();
-                return;
-            }
-            app.exit(code);
-        });
+        if (code === 0 && this.installUpdate) return this.finishUpdateInstall();
+        setImmediate(() => app.exit(code));
+    }
+
+    async finishUpdateInstall() {
+        const install = this.installUpdate;
+        this.installUpdate = null;
+        try {
+            await install();
+        } catch (error) {
+            this.exiting = false;
+            throw error;
+        }
     }
 }

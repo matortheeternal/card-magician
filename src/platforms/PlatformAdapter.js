@@ -138,6 +138,8 @@
  * @abstract
  */
 export default class PlatformAdapter {
+    checkApplicationUpdate() {}
+
     /**
      * Appends one formatted log entry to the current application's app.log.
      *

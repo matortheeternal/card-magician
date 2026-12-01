@@ -57,6 +57,7 @@ async function generatePkgbuild(debPath) {
         ``,
         `package() {`,
         `    bsdtar -xf "$srcdir/deb"/data.tar.* -C "$pkgdir"`,
+        `    rm -f "$pkgdir/opt/card-magician/resources/"{app-update.yml,package-type}`,
         `}`,
     ].join('\n');
 }

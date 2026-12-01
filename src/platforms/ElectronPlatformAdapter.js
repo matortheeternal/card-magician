@@ -23,6 +23,18 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('openUrl', url);
     }
 
+    checkApplicationUpdate() {
+        return call('checkApplicationUpdate');
+    }
+
+    downloadApplicationUpdate() {
+        return call('downloadApplicationUpdate');
+    }
+
+    restartForApplicationUpdate() {
+        return call('restartForApplicationUpdate');
+    }
+
     registryRequest(endpoint, etag) {
         return call('registryRequest', endpoint, etag);
     }

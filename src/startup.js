@@ -22,6 +22,7 @@ import { emit } from './shared/htmlUtils.js';
 import { registerAction } from './ui/systems/actionSystem.js';
 import { createProjectAt, switchProject } from './domain/projects/projectManager.js';
 import YAMLSerializer from './domain/projects/serializers/YAMLSerializer.js';
+import { checkForApplicationUpdate } from './ui/systems/applicationUpdateCheck.js';
 import { checkForExtensionUpdates } from './ui/systems/extensionUpdateCheck.js';
 
 const L = localize('main');
@@ -184,6 +185,7 @@ window.addEventListener('resize', applyDeviceLayout.debounce(200));
         const devState = setupDevState();
         await startApp();
         void checkForExtensionUpdates();
+        void checkForApplicationUpdate();
         if (devState) await devState.requestData();
         window.dispatchEvent(new CustomEvent('cm-loaded'));
         platform.ready();

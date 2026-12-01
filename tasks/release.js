@@ -159,5 +159,5 @@ await build({ minify: true, tests: false });
 await createExtensionBundle();
 await stageApplication();
 await bundleExtensionRegistry();
-if (platforms.includes('win')) await bundleUpdater();
+await bundleUpdater();
 await createInstallers(platforms);
