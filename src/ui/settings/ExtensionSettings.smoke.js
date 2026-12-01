@@ -133,8 +133,13 @@ describe('Extensions browser', () => {
             await Promise.all(animations.map(animation => animation.finished));
         }
 
-        it('keeps both panes and hides the back button when wide', () => {
+        it('keeps both panes and labelled buttons when wide', () => {
             element.style.width = '60rem';
+            const label = element.refreshControl.querySelector('.button-label');
+            expect(getComputedStyle(label).position).toBe('static');
+            const icon = element.refreshControl.querySelector('sl-icon');
+            expect(parseFloat(getComputedStyle(icon).fontSize)).toBeGreaterThan(
+                parseFloat(getComputedStyle(element.refreshControl).fontSize));
             expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('visible');
             expect(getComputedStyle(element.querySelector('.extension-back')).display)
@@ -160,12 +165,15 @@ describe('Extensions browser', () => {
             expect(visibility('.extension-detail-pane')).toBe('hidden');
         });
 
-        it('puts search on its own row and keeps button labels accessible', () => {
+        it('puts search beneath square icon-only buttons', () => {
             element.style.width = '30rem';
             const search = element.searchControl.getBoundingClientRect();
             const source = element.sourceControl.getBoundingClientRect();
+            const refresh = element.refreshControl.getBoundingClientRect();
             expect(search.top).toBeGreaterThan(source.bottom - 1);
-            const label = element.querySelector('.button-label');
+            expect(refresh.bottom).toBeLessThan(search.top + 1);
+            expect(refresh.width).toBeCloseTo(refresh.height, 0);
+            const label = element.refreshControl.querySelector('.button-label');
             expect(getComputedStyle(label).clipPath).toBe('inset(50%)');
             expect(label.textContent).toBe('Refresh');
         });

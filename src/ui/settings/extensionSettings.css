@@ -22,6 +22,14 @@ cm-extension-settings {
         .extension-type {
             flex: 0 1 10rem;
         }
+
+        sl-button::part(prefix) {
+            font-size: var(--sl-font-size-large);
+        }
+
+        sl-button::part(label) {
+            padding-inline-start: var(--sl-spacing-x-small);
+        }
     }
 
     .extension-browser {
@@ -80,6 +88,20 @@ cm-extension-settings {
             .extension-search {
                 order: 1;
                 flex-basis: 100%;
+            }
+
+            sl-button::part(base) {
+                width: var(--sl-input-height-medium);
+                padding: 0;
+                justify-content: center;
+            }
+
+            sl-button::part(prefix) {
+                font-size: var(--sl-font-size-x-large);
+            }
+
+            sl-button::part(label) {
+                padding: 0;
             }
 
             .button-label {
