@@ -4,12 +4,16 @@ import path from 'node:path';
 const SUPPPORTED_EXTENSIONS = ['.cmproj', '.cmpkg'];
 
 export default class FileOpener {
+    mainWindow = null;
     rendererReady = false;
     pendingFiles = [];
 
-    constructor(mainWindow) {
-        this.mainWindow = mainWindow;
+    constructor() {
         ipcMain.on('renderer-ready', () => this.flush());
+    }
+
+    attach(mainWindow) {
+        this.mainWindow = mainWindow;
     }
 
     get ready() {

@@ -11,7 +11,7 @@ import FileOpener from './FileOpener.js';
 app.setName('Card Magician');
 const environment = createEnvironment();
 let mainWindow = null;
-let fileOpener = null;
+const fileOpener = new FileOpener();
 registerResourceScheme();
 
 function createWindow() {
@@ -68,7 +68,7 @@ async function start() {
     const resources = new ResourceServer(path.join(root, 'resources'));
     resources.start();
     mainWindow = createWindow();
-    fileOpener = new FileOpener(mainWindow);
+    fileOpener.attach(mainWindow);
     const lifecycle = new WindowLifecycle(mainWindow);
     const bridge = new NativeBridge(mainWindow, environment, resources, lifecycle);
     bridge.start();
