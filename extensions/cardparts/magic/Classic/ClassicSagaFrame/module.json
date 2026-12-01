@@ -3,8 +3,8 @@
   "gameId": "magic",
   "description": "Defines the classic saga card frame backgrounds.",
   "author": "Mator",
-  "version": "0.1",
+  "version": "0.1.1",
   "dependencies": {
-    "magic/Classic/ClassicFrame": "^0.1"
+    "magic/Classic/ClassicFrame": "^0.2"
   }
 }
