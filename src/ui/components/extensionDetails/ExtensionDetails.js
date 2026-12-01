@@ -3,8 +3,7 @@ import ReactiveComponent from '../ReactiveComponent.js';
 import { registryService } from '../../../domain/extensions/registryService.js';
 import { escapeHTML } from '../../../shared/htmlUtils.js';
 import detailFields from './extensionDetailFields.js';
-import { formatExactTime, formatRelativeTime }
-    from '../../../shared/formatRelativeTime.js';
+import { renderTime } from './renderTime.js';
 import {
     normalizeVersion, selectRelease
 } from '../../../domain/extensions/extensionMetadata.js';
@@ -139,15 +138,6 @@ export default class ExtensionDetails extends ReactiveComponent {
         return L`Install`;
     }
 
-    renderTime(timestamp) {
-        const date = new Date(timestamp);
-        return (
-            `<time datetime="${date.toISOString()}" title="${formatExactTime(date)}">
-                ${formatRelativeTime(timestamp)}
-            </time>`
-        );
-    }
-
     renderVersion() {
         if (!this.version) return '';
         return text(this.version);
@@ -157,13 +147,13 @@ export default class ExtensionDetails extends ReactiveComponent {
         const { updated, firstPublished } = this.extension;
         if (!Number.isFinite(updated)) return '';
         if (updated === firstPublished) return '';
-        return L`Updated ${this.renderTime(updated)}`;
+        return L`Updated ${renderTime(updated)}`;
     }
 
     renderReleased() {
         const { firstPublished } = this.extension;
         if (!Number.isFinite(firstPublished)) return '';
-        return L`Released ${this.renderTime(firstPublished)}`;
+        return L`Released ${renderTime(firstPublished)}`;
     }
 
     renderSummary() {
