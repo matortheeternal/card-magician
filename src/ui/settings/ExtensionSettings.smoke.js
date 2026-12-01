@@ -292,6 +292,18 @@ describe('Extensions browser', () => {
         }]).length).toBe(1);
     });
 
+    it('blocks uninstalling a required extension before asking to confirm', async () => {
+        const confirm = spyOn(dialog, 'confirm').and.resolveTo(true);
+        const action = createExtensionAction('remove', {
+            row: catalog[0], installed: [...element.installed, {
+                id: 'magic/template', metadata: { card: ['magic/frame'] }
+            }]
+        });
+        await expectAsync(action.execute())
+            .toBeRejectedWithError('Required by: magic/template');
+        expect(confirm).not.toHaveBeenCalled();
+    });
+
     it('shows update and uninstall actions for installed extensions', () => {
         const details = element.querySelector('cm-extension-details');
         expect(details.querySelector('[data-click-action="install"]').textContent)

@@ -63,9 +63,13 @@ export function removalDependents(row, installed) {
         && dependencyRanges(entry.metadata)[row.id] !== undefined);
 }
 
-export async function removeExtension(row, installed) {
+export function assertRemovable(row, installed) {
     const dependents = removalDependents(row, installed);
     if (dependents.length)
         throw new Error('Required by: ' + dependents.map(e => e.id).join(', '));
+}
+
+export async function removeExtension(row, installed) {
+    assertRemovable(row, installed);
     await platform.uninstallRegistryExtension(row.id, row.type);
 }
