@@ -6,6 +6,7 @@ cm-extension-details {
     overflow-wrap: anywhere;
     flex: 1;
     margin: var(--sl-spacing-medium);
+    user-select: text;
 
     header {
         display: flex;
