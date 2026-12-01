@@ -8,7 +8,7 @@ function parseStored(stored) {
 }
 
 export class UpdatePreferences {
-    #data = { ignored: {} };
+    #data = { ignored: {}, dismissed: [], checkAtStartup: true };
     #loading;
 
     constructor({
@@ -37,6 +37,24 @@ export class UpdatePreferences {
         } catch (error) {
             log('fs').error('Could not save extension update preferences', error);
         }
+    }
+
+    get checkAtStartup() {
+        return this.#data.checkAtStartup !== false;
+    }
+
+    setCheckAtStartup(enabled) {
+        this.#data.checkAtStartup = enabled;
+        return this.persist();
+    }
+
+    isDismissed(key) {
+        return this.#data.dismissed.includes(key);
+    }
+
+    dismiss(keys) {
+        this.#data.dismissed = keys;
+        return this.persist();
     }
 
     isIgnored(id, version) {

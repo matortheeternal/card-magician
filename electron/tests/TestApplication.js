@@ -74,7 +74,7 @@ export class TestApplication {
         const sandbox = process.env.ELECTRON_NO_SANDBOX === '1' ? ['--no-sandbox'] : [];
         const args = [...entry, `--profile=${this.profile}`,
                       `--app-id=${this.id}`, `--url=${this.url}`,
-                      '--remote-debugging-port=0',
+                      '--remote-debugging-port=0', '--no-extension-update-check',
                       ...this.extensionArgs,
                       ...this.headlessArgs,
                       ...sandbox, ...(this.args ?? [])];
