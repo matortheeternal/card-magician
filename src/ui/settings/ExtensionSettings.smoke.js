@@ -46,7 +46,8 @@ describe('Extensions browser', () => {
         search.value = 'nothing';
         search.dispatchEvent(new CustomEvent('sl-input', { bubbles: true }));
         expect(leaves().length).toBe(0);
-        expect(element.querySelector('.extension-empty').hidden).toBeFalse();
+        expect(element.resultsControl.emptyMessage.textContent)
+            .toContain('No matching extensions.');
         expect(element.querySelector('cm-extension-details').textContent)
             .toContain('Select an extension');
     });
@@ -60,6 +61,17 @@ describe('Extensions browser', () => {
         expect(element.countLabel.textContent).toBe('2 extensions');
         expect(element.countLabel.closest('.status-bar').previousElementSibling)
             .toBe(element.resultsControl);
+        expect(element.querySelector('.search-and-filters p')).toBeNull();
+    });
+
+    it('reports filtered counts against the selected source', () => {
+        element.searchControl.value = 'frame';
+        element.filterResults();
+        expect(element.countLabel.textContent).toBe('Showing 1 / 2 extensions');
+        element.searchControl.value = '';
+        element.sourceControl.value = 'installed';
+        element.filterResults();
+        expect(element.countLabel.textContent).toBe('1 extension');
     });
 
     it('selects a tree item and updates the detail view through the component event',
@@ -193,17 +205,18 @@ describe('Extensions browser', () => {
             execute: async () => { throw new Error('Download failed'); }
         });
         spyOn(element, 'refreshInstalled').and.resolveTo();
+        const alert = spyOn(dialog, 'alert').and.resolveTo();
         await element.perform('install');
-        const status = element.querySelector('.extension-status');
-        expect(status.getAttribute('role')).toBe('alert');
-        expect(status.textContent).toBe('Download failed');
+        expect(alert).toHaveBeenCalledWith('Download failed',
+                                           { title: 'Extension change failed' });
+        expect(element.statusLabel.textContent).toBe('');
     });
 
     it('does not report success after a cancelled action', async () => {
         spyOn(element, 'getAction').and.returnValue({ execute: async () => false });
         spyOn(element, 'refreshInstalled').and.resolveTo();
         await element.perform('remove');
-        expect(element.querySelector('.extension-status').textContent).toBe('');
+        expect(element.statusLabel.textContent).toBe('');
     });
 
     it('allows filtering and selection while refreshing the catalog', async () => {
@@ -232,8 +245,17 @@ describe('Extensions browser', () => {
         spyOn(registryService, 'catalog').and.rejectWith(new Error('Offline'));
         await element.load(true);
         expect(element.resultsControl.rows.map(row => row.id)).toEqual(['magic/frame']);
-        expect(element.querySelector('.extension-status').textContent)
-            .toContain('Registry unavailable');
+        const results = element.resultsControl;
+        expect(results.emptyMessage.textContent)
+            .toContain('registry could not be reached');
+        const area = results.getBoundingClientRect();
+        const prompt = results.emptyMessage.querySelector('h2').getBoundingClientRect();
+        expect(prompt.top - area.top).toBeCloseTo(area.bottom - prompt.bottom, -1);
+        expect(prompt.left - area.left).toBeCloseTo(area.right - prompt.right, -1);
+        element.sourceControl.value = 'installed';
+        element.filterResults();
+        expect(results.emptyMessage).toBeNull();
+        expect(leaves().length).toBe(1);
     });
 
     it('cancels a dependency installation before applying any changes', async () => {

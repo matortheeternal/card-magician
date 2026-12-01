@@ -12,6 +12,10 @@ import '../components/extensionDetails/ExtensionDetails.js';
 
 const L = localize('extensions');
 
+function extensionCount(count) {
+    return count === 1 ? L`1 extension` : L`${count} extensions`;
+}
+
 export default class ExtensionSettings extends CardMagicianSettings {
     static id = 'cm-extension-settings';
     static label = L`Extensions`;
@@ -31,7 +35,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
         this.on('sl-change', () => this.filterResults());
         this.on('extension-selection-changed', () => this.showSelectedExtension());
         this.on('extension-results-changed', event => {
-            this.showResultCount(event.detail.count);
+            this.showResultCount(event.detail);
         });
         this.on('extension-opened', () => this.showDetailsPane(true));
         this.on('extension-action', event => this.perform(event.detail.action));
@@ -89,34 +93,42 @@ export default class ExtensionSettings extends CardMagicianSettings {
         };
     }
 
-    message(value, error = false) {
-        const element = this.querySelector('.extension-status');
-        element.textContent = value;
-        element.setAttribute('role', error ? 'alert' : 'status');
+    get statusLabel() {
+        return this.querySelector('.extension-status');
+    }
+
+    showStatus(value) {
+        this.statusLabel.textContent = value;
     }
 
     showOfflineMessage() {
-        this.message(L`Offline. Showing cached registry information.`);
+        this.showStatus(L`Offline · showing cached registry information`);
     }
 
-    showLoadMessage() {
+    get loadStatus() {
+        if (this.warnings.length) return L`Some extension manifests could not be read.`;
+        return '';
+    }
+
+    showLoadStatus() {
         if (registryService.offline) return this.showOfflineMessage();
-        if (this.warnings.length) {
-            this.message(L`Some extension manifests could not be read.`, true);
-            return;
-        }
-        this.message('');
+        this.showStatus(this.loadStatus);
+    }
+
+    async reportError(title, error) {
+        this.showStatus('');
+        await dialog.alert(error.message, { title });
     }
 
     async load(refresh = false) {
         this.loading = true;
-        this.message(L`Loading extensions…`);
+        this.showStatus(L`Loading extensions…`);
         try {
             await this.loadInstalled();
-            if (!await this.loadCatalog(refresh)) return;
-            this.showLoadMessage();
+            await this.loadCatalog(refresh);
+            this.showLoadStatus();
         } catch (error) {
-            this.message(error.message, true);
+            await this.reportError(L`Extensions could not be loaded`, error);
         } finally {
             this.loading = false;
         }
@@ -132,19 +144,18 @@ export default class ExtensionSettings extends CardMagicianSettings {
     async loadCatalog(refresh) {
         try {
             this.catalog = await registryService.catalog({ refresh });
+            this.resultsControl.catalogUnavailable = false;
         } catch {
-            this.message(L`Registry unavailable. Showing installed extensions.`, true);
-            return false;
+            this.resultsControl.catalogUnavailable = true;
         }
         this.updateRows();
-        return true;
     }
 
     async refreshInstalled() {
         try {
             await this.loadInstalled();
         } catch (error) {
-            this.message(error.message, true);
+            await this.reportError(L`Installed extensions could not be read`, error);
         }
     }
 
@@ -162,8 +173,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
         return this.querySelector('.extension-count');
     }
 
-    showResultCount(count) {
-        this.countLabel.textContent = `${count} ${L`extensions`}`;
+    showResultCount({ count, total }) {
+        this.countLabel.textContent = count === total
+            ? extensionCount(total)
+            : L`Showing ${count} / ${total} extensions`;
     }
 
     showSelectedExtension() {
@@ -177,12 +190,8 @@ export default class ExtensionSettings extends CardMagicianSettings {
             releases: this.detailsControl.versions,
             installed: this.installed,
             catalog: this.catalog,
-            onProgress: id => this.message(L`Installing ${id}…`)
+            onProgress: id => this.showStatus(L`Installing ${id}…`)
         });
-    }
-
-    showCompletion(completion) {
-        this.message(completion.message, completion.error);
     }
 
     async perform(name) {
@@ -190,9 +199,9 @@ export default class ExtensionSettings extends CardMagicianSettings {
         const action = this.getAction(name);
         if (!action) return;
         try {
-            if (await action.execute()) this.showCompletion(action.completion);
+            if (await action.execute()) this.showStatus(action.completionMessage);
         } catch (error) {
-            this.message(error.message, true);
+            await this.reportError(L`Extension change failed`, error);
         } finally {
             await this.refreshInstalled();
         }
@@ -229,7 +238,6 @@ export default class ExtensionSettings extends CardMagicianSettings {
                     <span class="button-label">${L`Install from file`}</span>
                 </sl-button>
             </div>
-            <p class="extension-status text-muted" role="status" aria-live="polite"></p>
         </div>
         <div class="extension-browser">
             <section class="extension-results-pane">
@@ -238,6 +246,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
                 </cm-extension-results>
                 <footer class="status-bar">
                     <span class="extension-count" aria-live="polite"></span>
+                    <span class="extension-status" role="status"></span>
                 </footer>
             </section>
             <section class="extension-detail-pane">

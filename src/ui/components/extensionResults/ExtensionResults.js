@@ -15,6 +15,7 @@ export default class ExtensionResults extends ReactiveComponent {
     rows = [];
     filters = {};
     selected = null;
+    catalogUnavailable = false;
     expanded = new Set(extensionTypeLabels().keys());
 
     connectedCallback() {
@@ -40,11 +41,23 @@ export default class ExtensionResults extends ReactiveComponent {
     }
 
     get emptyMessage() {
-        return this.querySelector('.extension-empty');
+        return this.querySelector('.no-content-prompt');
     }
 
     get visibleRows() {
         return filterExtensions(this.rows, this.filters);
+    }
+
+    get sourceRows() {
+        return filterExtensions(this.rows, { source: this.filters.source });
+    }
+
+    get emptyText() {
+        if (this.catalogUnavailable && this.filters.source === 'remote') {
+            return L`The extension registry could not be reached. `
+                + L`Check your connection, then refresh.`;
+        }
+        return L`No matching extensions.`;
     }
 
     get selectedKey() {
@@ -127,21 +140,27 @@ export default class ExtensionResults extends ReactiveComponent {
         return `<sl-tree selection="leaf">${items.join('')}</sl-tree>`;
     }
 
+    renderEmptyPrompt() {
+        return (
+            `<div class="no-content-prompt">
+                <h2>${escapeHTML(this.emptyText)}</h2>
+            </div>`
+        );
+    }
+
     renderResults() {
         const rows = this.visibleRows;
         this.reconcileSelection(rows);
-        this.resultsContainer.innerHTML = rows.length ? this.renderTree(rows) : '';
-        this.emptyMessage.hidden = rows.length > 0;
-        this.emit('extension-results-changed', { count: rows.length });
+        this.resultsContainer.innerHTML = rows.length
+            ? this.renderTree(rows)
+            : this.renderEmptyPrompt();
+        this.emit('extension-results-changed', {
+            count: rows.length, total: this.sourceRows.length
+        });
     }
 
     render() {
-        this.innerHTML = (
-            `<div class="results"></div>
-            <p class="extension-empty text-muted">
-                ${L`No matching extensions.`}
-            </p>`
-        );
+        this.innerHTML = '<div class="results"></div>';
     }
 
     selectItem(item) {

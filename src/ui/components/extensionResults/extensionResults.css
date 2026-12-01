@@ -1,5 +1,6 @@
 cm-extension-results {
     display: block;
+    position: relative;
     overflow-y: auto;
     flex: 1;
     min-height: 0;

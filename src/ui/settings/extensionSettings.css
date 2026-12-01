@@ -48,6 +48,9 @@ cm-extension-settings {
     }
 
     .status-bar {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--sl-spacing-small);
         padding: var(--sl-spacing-3x-small) var(--sl-spacing-small);
         border-top: 1px solid var(--sl-input-border-color);
         font-size: var(--sl-font-size-small);

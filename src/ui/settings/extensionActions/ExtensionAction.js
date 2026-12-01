@@ -16,8 +16,8 @@ export default class ExtensionAction {
         return true;
     }
 
-    get completion() {
-        return { message: L`Extension changes saved.`, error: false };
+    get completionMessage() {
+        return L`Extension changes saved.`;
     }
 
     async prepare() {}
