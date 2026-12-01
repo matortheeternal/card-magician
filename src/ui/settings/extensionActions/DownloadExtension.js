@@ -9,8 +9,13 @@ const L = localize('extensions');
 export default class DownloadExtension extends ExtensionAction {
     static action = 'download';
 
+    get requestedRelease() {
+        if (!this.version) return selectRelease(this.releases);
+        return this.releases.find(release => release.version === this.version);
+    }
+
     prepare() {
-        this.release = selectRelease(this.releases);
+        this.release = this.requestedRelease;
         if (!this.release) throw new Error(L`No compatible release is available.`);
     }
 

@@ -37,7 +37,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
             this.showResultCount(event.detail);
         });
         this.on('extension-opened', () => this.showDetailsPane(true));
-        this.on('extension-action', event => this.perform(event.detail.action));
+        this.on('extension-action', event => this.perform(event.detail));
         this.on('registry-offline', () => this.showOfflineMessage());
         this.handleEvents('click', {
             refresh: () => this.load(true),
@@ -182,9 +182,10 @@ export default class ExtensionSettings extends CardMagicianSettings {
         void this.detailsControl.show(this.selected);
     }
 
-    getAction(name) {
-        return createExtensionAction(name, {
+    getAction({ action, version }) {
+        return createExtensionAction(action, {
             row: this.selected,
+            version,
             releases: this.detailsControl.versions,
             installed: this.installed,
             catalog: this.catalog,
@@ -193,9 +194,9 @@ export default class ExtensionSettings extends CardMagicianSettings {
         });
     }
 
-    async perform(name) {
+    async perform(request) {
         if (!this.selected) return;
-        const action = this.getAction(name);
+        const action = this.getAction(request);
         if (!action) return;
         try {
             if (await action.execute()) this.showStatus(action.completionMessage);

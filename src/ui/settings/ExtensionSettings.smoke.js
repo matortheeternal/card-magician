@@ -245,7 +245,7 @@ describe('Extensions browser', () => {
         });
         spyOn(element, 'refreshInstalled').and.resolveTo();
         const alert = spyOn(dialog, 'alert').and.resolveTo();
-        await element.perform('install');
+        await element.perform({ action: 'install' });
         expect(alert).toHaveBeenCalledWith('Download failed',
                                            { title: 'Extension change failed' });
         expect(element.statusLabel.textContent).toBe('');
@@ -254,7 +254,7 @@ describe('Extensions browser', () => {
     it('does not report success after a cancelled action', async () => {
         spyOn(element, 'getAction').and.returnValue({ execute: async () => false });
         spyOn(element, 'refreshInstalled').and.resolveTo();
-        await element.perform('remove');
+        await element.perform({ action: 'remove' });
         expect(element.statusLabel.textContent).toBe('');
     });
 
@@ -320,6 +320,20 @@ describe('Extensions browser', () => {
             expect(action.completionMessage).toBe('Saved /tmp/frame.cmpkg');
         });
 
+        it('saves a specific requested version', async () => {
+            spyOn(platform, 'saveSingleFileDialog').and.resolveTo('/tmp/old.cmpkg');
+            const download = spyOn(platform, 'downloadRegistryExtension').and.resolveTo();
+            const action = createExtensionAction('download', {
+                row: catalog[0],
+                releases: [...releases, { version: '0.1.0', state: 'published' }],
+                version: '0.1.0',
+                onStatus: () => {}
+            });
+            expect(await action.execute()).toBeTrue();
+            expect(download)
+                .toHaveBeenCalledWith('magic/frame', '0.1.0', '/tmp/old.cmpkg');
+        });
+
         it('does nothing when the save dialog is cancelled', async () => {
             spyOn(platform, 'saveSingleFileDialog').and.resolveTo(undefined);
             const download = spyOn(platform, 'downloadRegistryExtension');
@@ -331,7 +345,7 @@ describe('Extensions browser', () => {
             const details = element.detailsControl;
             const action = spyOn(element, 'perform');
             details.querySelector('[data-click-action="download"]').click();
-            expect(action).toHaveBeenCalledWith('download');
+            expect(action).toHaveBeenCalledWith({ action: 'download' });
             registryService.versions.and.resolveTo([]);
             await details.show(catalog[1]);
             expect(details.querySelector('[data-click-action="download"]')).toBeNull();
@@ -416,7 +430,7 @@ describe('Extensions browser', () => {
         expect(details.querySelector('img')).toBeNull();
         const action = spyOn(element, 'perform');
         details.querySelector('[data-click-action="install"]').click();
-        expect(action).toHaveBeenCalledWith('install');
+        expect(action).toHaveBeenCalledWith({ action: 'install' });
     });
 
     describe('Details', () => {
