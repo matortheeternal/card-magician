@@ -21,6 +21,18 @@ Only use dialogs (sl-dialog) for extremely simple inputs, like yes/no, and singl
 field prompts.  When you need any greater complexity, use the modalSystem and a
 component that extends the base Modal class.
 
+## Status and errors
+Do not add a standalone status paragraph to report loading progress, results or errors.
+Report each message where the user is already looking:
+
+- Show significant errors, such as a failed action or a failure that prevents the view
+  from loading, with `dialog.alert` (see `src/ui/systems/dialogSystem.md`).
+- When results cannot be produced, say so where the results would appear, in place of
+  the list or tree. For example, show "The extension registry could not be reached"
+  in the extension tree's empty state.
+- Put counts, progress and minor notices in a status bar below the results, like the
+  card list's. Report filtered counts as `Showing 21 / 56 extensions`.
+
 ## TODO
 
 - Move default padding out of modals and other dynamic content providers. Let
