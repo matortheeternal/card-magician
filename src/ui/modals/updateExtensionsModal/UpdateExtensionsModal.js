@@ -5,6 +5,7 @@ import { registerAction } from '../../systems/actionSystem.js';
 import {
     applyInstallation, findExtensionUpdates, planUpdates
 } from '../../../domain/extensions/extensionService.js';
+import { updatePreferences } from '../../../domain/extensions/updatePreferences.js';
 
 const L = localize('update-extensions-modal');
 
@@ -12,8 +13,32 @@ export default class UpdateExtensionsModal extends ExtensionChangesModal {
     static id = 'cm-update-extensions-modal';
     title = L`Update Extensions`;
 
+    get onClickHandlers() {
+        return {
+            ...super.onClickHandlers,
+            'toggle-ignored': event => this.toggleIgnored(event.target)
+        };
+    }
+
     createChanges() {
-        return this.model.updates.map(update => new ExtensionUpdateChange(update));
+        return this.model.updates.map(update => new ExtensionUpdateChange(update, {
+            ignored: updatePreferences.isIgnored(update.id, update.version)
+        }));
+    }
+
+    saveIgnored({ ignored, update }) {
+        return ignored
+            ? updatePreferences.ignore(update.id, update.version)
+            : updatePreferences.stopIgnoring(update.id);
+    }
+
+    async toggleIgnored(button) {
+        const index = button.closest('[data-change-index]').dataset.changeIndex;
+        const change = this.changes[index];
+        change.ignored = !change.ignored;
+        this.changeList.renderChange(index);
+        this.updateSelection();
+        await this.saveIgnored(change);
     }
 
     get listLabel() {
@@ -72,6 +97,7 @@ registerModal(UpdateExtensionsModal);
 
 export async function reviewExtensionUpdates() {
     try {
+        await updatePreferences.ready();
         openModal(UpdateExtensionsModal.id, await findExtensionUpdates());
     } catch (error) {
         log('fs').error('Failed to check for extension updates', error);

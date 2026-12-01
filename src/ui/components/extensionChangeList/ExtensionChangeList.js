@@ -1,5 +1,6 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { renderExtensionGroups } from './extensionGroups.js';
+import { renderExtensionChangeRow } from './extensionChangeRow.js';
 
 const L = localize('extension-change-list');
 
@@ -26,6 +27,16 @@ export default class ExtensionChangeList extends ReactiveComponent {
 
     get checkboxes() {
         return [...this.querySelectorAll('sl-checkbox[data-change-index]')];
+    }
+
+    rowAt(index) {
+        return this.querySelector(`sl-checkbox[data-change-index="${index}"]`)
+            .closest('article');
+    }
+
+    renderChange(index) {
+        const change = this.#changes[index];
+        this.rowAt(index).outerHTML = renderExtensionChangeRow(change, index);
     }
 
     get selected() {

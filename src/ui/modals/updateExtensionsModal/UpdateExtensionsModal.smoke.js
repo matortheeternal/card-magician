@@ -4,6 +4,7 @@ import platform from '../../../shared/platformAdapter.js';
 import { registryService } from '../../../domain/extensions/registryService.js';
 import ExtensionUpdateChange from './ExtensionUpdateChange.js';
 import { hideLoading } from '../../systems/loadingService.js';
+import { updatePreferences } from '../../../domain/extensions/updatePreferences.js';
 
 describe('Extension update modal', () => {
     let modal;
@@ -89,5 +90,26 @@ describe('Extension update modal', () => {
         modal.changeList.changes = [new ExtensionUpdateChange(update)];
         expect(modal.querySelector('article sl-badge[variant="warning"]').textContent)
             .toBe('Major update');
+    });
+
+    it('ignores and restores a version of a requested update', async () => {
+        const ignore = spyOn(updatePreferences, 'ignore').and.resolveTo();
+        const stop = spyOn(updatePreferences, 'stopIgnoring').and.resolveTo();
+        const toggle = () => modal.querySelector('[data-click-action="toggle-ignored"]');
+        expect(modal.querySelectorAll('[data-click-action="toggle-ignored"]').length)
+            .toBe(1);
+        await toggle().updateComplete;
+        toggle().click();
+        await Promise.resolve();
+        expect(ignore).toHaveBeenCalledWith('magic/frame', '1.1.0');
+        expect(rows()[2]).toEqual(
+            ['magic/frame', '1.0.0 → 1.1.0', ['Ignored'], false, false]
+        );
+        expect(modal.applyButton.disabled).toBeTrue();
+        await toggle().updateComplete;
+        toggle().click();
+        await Promise.resolve();
+        expect(stop).toHaveBeenCalledWith('magic/frame');
+        expect(rows()[2][3]).toBeTrue();
     });
 });

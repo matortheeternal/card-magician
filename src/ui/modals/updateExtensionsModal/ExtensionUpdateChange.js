@@ -3,23 +3,38 @@ import ExtensionChange from '../../components/extensionChangeList/ExtensionChang
 const L = localize('update-extensions-modal');
 
 const badges = [{
-    matches: update => update.isBlocked,
+    matches: change => change.update.isBlocked,
     variant: 'danger',
     label: () => L`Kept back`
 }, {
-    matches: update => update.isDependency,
+    matches: change => change.update.isDependency,
     variant: 'neutral',
-    label: update => L`Required by ${update.requiredBy.join(', ')}`
+    label: change => L`Required by ${change.update.requiredBy.join(', ')}`
 }, {
-    matches: update => update.isMajor,
+    matches: change => change.update.isMajor,
     variant: 'warning',
     label: () => L`Major update`
+}, {
+    matches: change => change.ignored,
+    variant: 'neutral',
+    label: () => L`Ignored`
 }];
 
+const ignoreButton = {
+    icon: 'eye-slash',
+    label: () => L`Ignore this version`
+};
+
+const stopIgnoringButton = {
+    icon: 'eye',
+    label: () => L`Stop ignoring this version`
+};
+
 export default class ExtensionUpdateChange extends ExtensionChange {
-    constructor(update) {
+    constructor(update, { ignored = false } = {}) {
         super();
         this.update = update;
+        this.ignored = ignored;
     }
 
     get name() {
@@ -35,7 +50,7 @@ export default class ExtensionUpdateChange extends ExtensionChange {
     }
 
     get checked() {
-        return !this.update.isBlocked;
+        return !this.update.isBlocked && !this.ignored;
     }
 
     get details() {
@@ -46,13 +61,24 @@ export default class ExtensionUpdateChange extends ExtensionChange {
     }
 
     get badges() {
-        return badges.filter(badge => badge.matches(this.update))
-            .map(badge => ({ variant: badge.variant, label: badge.label(this.update) }));
+        return badges.filter(badge => badge.matches(this))
+            .map(badge => ({ variant: badge.variant, label: badge.label(this) }));
     }
 
     get tooltipLines() {
         const lines = [this.update.id];
         if (this.update.isBlocked) lines.push(this.update.error.message);
         return lines;
+    }
+
+    renderActions(index) {
+        if (!this.selectable) return '';
+        const button = this.ignored ? stopIgnoringButton : ignoreButton;
+        return (
+            `<sl-icon-button name="${button.icon}" label="${button.label()}"
+                title="${button.label()}" data-click-action="toggle-ignored"
+                data-change-index="${index}">
+            </sl-icon-button>`
+        );
     }
 }
