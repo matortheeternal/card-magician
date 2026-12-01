@@ -50,6 +50,12 @@ export function isOutOfDate(row) {
     return !!installed && !!latest && semver.gt(latest, installed);
 }
 
+const recentUpdateWindow = 7 * 24 * 60 * 60 * 1000;
+
+export function isRecentlyUpdated(row, now = Date.now()) {
+    return Number.isFinite(row.updated) && now - row.updated < recentUpdateWindow;
+}
+
 const sourceFilters = {
     installed: row => !!row.installed,
     remote: row => !!row.remote

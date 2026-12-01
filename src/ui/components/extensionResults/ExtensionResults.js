@@ -4,6 +4,7 @@ import { filterExtensions } from '../../../domain/extensions/extensionMetadata.j
 import { buildExtensionTree, extensionNodeKey }
     from '../../../domain/extensions/extensionTree.js';
 import { extensionTypeLabels } from './extensionTypes.js';
+import { extensionBadges } from './extensionBadges.js';
 
 const L = localize('extensions');
 
@@ -90,14 +91,11 @@ export default class ExtensionResults extends ReactiveComponent {
             || node.contains(this.selectedKey);
     }
 
-    renderInstalledBadge(row) {
-        if (!row.installed) return '';
-        const installedVersion = String(row.installed.version ?? '');
-        return (
-            `<sl-badge variant="neutral" pill>
-                ${L`${escapeHTML(installedVersion)} installed`}
-            </sl-badge>`
-        );
+    renderBadges(row) {
+        const badges = [];
+        for (const { variant, label } of extensionBadges(row))
+            badges.push(`<sl-badge variant="${variant}">${label()}</sl-badge>`);
+        return badges.join('');
     }
 
     renderLeaf(node) {
@@ -108,7 +106,7 @@ export default class ExtensionResults extends ReactiveComponent {
             `<sl-tree-item ${selected} data-node-key="${esc(node.key)}"
                 data-extension-id="${esc(row.id)}" title="${esc(row.id)}">
                 <span>${escapeHTML(title)}</span>
-                ${this.renderInstalledBadge(row)}
+                ${this.renderBadges(row)}
             </sl-tree-item>`
         );
     }

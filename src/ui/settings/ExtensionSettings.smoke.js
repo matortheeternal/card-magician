@@ -64,6 +64,26 @@ describe('Extensions browser', () => {
         expect(element.querySelector('.search-and-filters p')).toBeNull();
     });
 
+    it('labels tree items by update, install and recency state', () => {
+        const badges = id => [...element.querySelectorAll(
+            `[data-extension-id="${id}"] sl-badge`)]
+            .map(badge => [badge.variant, badge.textContent.trim()]);
+        expect(badges('magic/frame')).toEqual([]);
+        expect(badges('magic/template')).toEqual([['warning', 'Not installed']]);
+        const day = 24 * 60 * 60 * 1000;
+        element.catalog = [
+            { ...catalog[0], updated: Date.now() - day,
+                metadata: { ...catalog[0].metadata, version: '0.2.0' } },
+            { ...catalog[1], updated: Date.now() - 8 * day }
+        ];
+        element.updateRows();
+        expect(badges('magic/frame'))
+            .toEqual([['success', 'Update available'], ['primary', 'New']]);
+        expect(badges('magic/template')).toEqual([['warning', 'Not installed']]);
+        expect(element.querySelector('sl-badge[pill]')).toBeNull();
+        expect(element.resultsControl.textContent).not.toContain('installed ');
+    });
+
     it('shows all, out-of-date or not-installed extensions', () => {
         const ids = () => [...leaves()].map(item => item.dataset.extensionId);
         expect(element.stateControl.value).toBe('all');
