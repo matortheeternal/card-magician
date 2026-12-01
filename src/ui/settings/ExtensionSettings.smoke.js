@@ -4,7 +4,6 @@ import { planInstallation, removalDependents }
     from '../../domain/extensions/extensionService.js';
 import { registryService } from '../../domain/extensions/registryService.js';
 
-// Runs with the normal settings components in the Extensions browser smoke suite.
 describe('Extensions browser', () => {
     let element;
     const catalog = [

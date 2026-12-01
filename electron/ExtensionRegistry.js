@@ -11,24 +11,32 @@ import { validateArchive } from './extensionRegistry/ExtensionArchive.js';
 
 export { validateArchive };
 export const registryOrigin = 'https://cm-registry.fly.dev';
+const PACKAGE_PATH_PATTERN = /^\/v1\/packages\/[A-Za-z0-9-]+$/;
+
+function sizeLimitError() {
+    return new Error('Registry response exceeds the size limit.');
+}
+
+async function readChunks(reader, limit) {
+    const chunks = [];
+    let size = 0;
+    for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+        size += chunk.value.length;
+        if (size > limit) throw sizeLimitError();
+        chunks.push(chunk.value);
+    }
+    return Buffer.concat(chunks, size);
+}
 
 async function readLimited(response, limit) {
     if (Number(response.headers.get('content-length')) > limit)
-        throw new Error('Registry response exceeds the size limit.');
+        throw sizeLimitError();
     const reader = response.body.getReader();
-    const chunks = [];
-    let size = 0;
     try {
-        while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
-            size += value.length;
-            if (size > limit)
-                throw new Error('Registry response exceeds the size limit.');
-            chunks.push(value);
-        }
-    } finally { await reader.cancel(); }
-    return Buffer.concat(chunks, size);
+        return await readChunks(reader, limit);
+    } finally {
+        await reader.cancel();
+    }
 }
 
 function registryEndpoint(endpoint) {
@@ -54,7 +62,7 @@ async function readRegistryResponse(response) {
 function packageUrl(downloadUrl) {
     const url = new URL(downloadUrl);
     if (url.origin !== registryOrigin
-        || !/^\/v1\/packages\/[A-Za-z0-9-]+$/.test(url.pathname))
+        || !PACKAGE_PATH_PATTERN.test(url.pathname))
         throw new Error('Invalid registry package URL.');
     return url;
 }

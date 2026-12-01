@@ -3,7 +3,6 @@ import path from 'node:path';
 import { extractFiles } from './ExtensionArchive.js';
 import { statIfExists } from './ExtensionPaths.js';
 
-/** Stage a validated package and replace its installation with rollback. */
 export default class ExtensionInstallation {
     moved = false;
     preserveBackup = false;
@@ -31,7 +30,6 @@ export default class ExtensionInstallation {
 
     async replace() {
         await fs.mkdir(path.dirname(this.target), { recursive: true });
-        // Recheck paths after extraction, before moving an existing installation.
         await this.registry.target(this.id, this.type);
         if (await statIfExists(this.target)) {
             await fs.rename(this.target, this.backup);

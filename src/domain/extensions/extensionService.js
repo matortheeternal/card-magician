@@ -19,34 +19,45 @@ export async function installedExtensions() {
     return result;
 }
 
-export async function planInstallation(row, release, installed, catalog) {
-    const plan = new Map();
-    const visiting = new Set();
-    const local = new Map(installed.map(entry => [entry.id, entry]));
-    const available = new Map(catalog.map(entry => [entry.id, entry]));
-    const visit = async (extension, candidate) => {
-        if (visiting.has(extension.id))
+class InstallationPlanner {
+    plan = new Map();
+    visiting = new Set();
+
+    constructor(installed, catalog) {
+        this.local = new Map(installed.map(entry => [entry.id, entry]));
+        this.available = new Map(catalog.map(entry => [entry.id, entry]));
+    }
+
+    async visit(extension, candidate) {
+        if (this.visiting.has(extension.id))
             throw new Error(`Circular extension dependency: ${extension.id}`);
-        visiting.add(extension.id);
-        for (const [id, range] of Object.entries(dependencyRanges(candidate.metadata))) {
-            if (!semver.validRange(range)) throw new Error(`Invalid dependency: ${id}`);
-            const selected = plan.get(id);
-            const current = selected?.release.version
-                ?? normalizeVersion(local.get(id)?.version);
-            if (current && semver.satisfies(current, range)) continue;
-            if (selected) throw new Error(`Conflicting dependency versions: ${id}`);
-            const dependency = available.get(id);
-            if (!dependency)
-                throw new Error(`Required extension unavailable: ${id} ${range}`);
-            const best = selectRelease(await registryService.versions(id), range);
-            if (!best) throw new Error(`No compatible release for ${id} ${range}`);
-            await visit(dependency, best);
-        }
-        visiting.delete(extension.id);
-        plan.set(extension.id, { row: extension, release: candidate });
-    };
-    await visit(row, release);
-    return [...plan.values()];
+        this.visiting.add(extension.id);
+        for (const [id, range] of Object.entries(dependencyRanges(candidate.metadata)))
+            await this.require(id, range);
+        this.visiting.delete(extension.id);
+        this.plan.set(extension.id, { row: extension, release: candidate });
+    }
+
+    async require(id, range) {
+        if (!semver.validRange(range)) throw new Error(`Invalid dependency: ${id}`);
+        const selected = this.plan.get(id);
+        const current = selected?.release.version
+            ?? normalizeVersion(this.local.get(id)?.version);
+        if (current && semver.satisfies(current, range)) return;
+        if (selected) throw new Error(`Conflicting dependency versions: ${id}`);
+        const dependency = this.available.get(id);
+        if (!dependency)
+            throw new Error(`Required extension unavailable: ${id} ${range}`);
+        const best = selectRelease(await registryService.versions(id), range);
+        if (!best) throw new Error(`No compatible release for ${id} ${range}`);
+        await this.visit(dependency, best);
+    }
+}
+
+export async function planInstallation(row, release, installed, catalog) {
+    const planner = new InstallationPlanner(installed, catalog);
+    await planner.visit(row, release);
+    return [...planner.plan.values()];
 }
 
 export async function applyInstallation(plan, progress = () => {}) {

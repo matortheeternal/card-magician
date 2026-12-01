@@ -1,8 +1,10 @@
 import semver from 'semver';
 
+const MAJOR_MINOR_PATTERN = /^\d+\.\d+$/;
+
 export function normalizeVersion(value) {
     if (typeof value !== 'string') return null;
-    return semver.valid(/^\d+\.\d+$/.test(value) ? `${value}.0` : value);
+    return semver.valid(MAJOR_MINOR_PATTERN.test(value) ? `${value}.0` : value);
 }
 
 export function isCompatible(metadata, appVersion = appEnvironment.version) {

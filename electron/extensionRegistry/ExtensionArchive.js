@@ -4,15 +4,19 @@ import { unzipRaw } from 'unzipit';
 import { kinds, manifests, maxPackage, validId, versionOf }
     from './extensionMetadata.js';
 
+const TRAILING_DOT_OR_SPACE_PATTERN = /[. ]$/;
+const RESERVED_WINDOWS_NAME_PATTERN = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
+const UNSAFE_CHARACTER_PATTERN = /[\\\x00:<>"|?*]/;
+
 function unsafeSegment(segment) {
     return !segment || segment === '.' || segment === '..'
-        || /[. ]$/.test(segment)
-        || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(segment);
+        || TRAILING_DOT_OR_SPACE_PATTERN.test(segment)
+        || RESERVED_WINDOWS_NAME_PATTERN.test(segment);
 }
 
 function unsafeEntry(entry, name) {
     const mode = (entry.externalFileAttributes >>> 16) & 0o170000;
-    return entry.encrypted || /[\\\x00:<>"|?*]/.test(name)
+    return entry.encrypted || UNSAFE_CHARACTER_PATTERN.test(name)
         || name.split('/').some(unsafeSegment)
         || (mode && ![0o100000, 0o40000].includes(mode));
 }
