@@ -8,7 +8,9 @@ function parseStored(stored) {
 }
 
 export class UpdatePreferences {
-    #data = { ignored: {}, dismissed: [], checkAtStartup: true };
+    #data = {
+        ignored: {}, dismissed: [], checkAtStartup: true, checkApplicationAtStartup: true
+    };
     #loading;
 
     constructor({
@@ -45,6 +47,15 @@ export class UpdatePreferences {
 
     setCheckAtStartup(enabled) {
         this.#data.checkAtStartup = enabled;
+        return this.persist();
+    }
+
+    get checkApplicationAtStartup() {
+        return this.#data.checkApplicationAtStartup !== false;
+    }
+
+    setCheckApplicationAtStartup(enabled) {
+        this.#data.checkApplicationAtStartup = enabled;
         return this.persist();
     }
 

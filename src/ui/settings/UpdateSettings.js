@@ -9,7 +9,18 @@ const fields = [{
     type: 'switch',
     size: 'large',
     label: L`Check for updated extensions on startup`
+}, {
+    id: 'checkAppUpdatesAtStartup',
+    type: 'switch',
+    size: 'large',
+    label: L`Check for application updates on startup`
 }];
+
+const savers = {
+    checkExtensionsAtStartup: enabled => updatePreferences.setCheckAtStartup(enabled),
+    checkAppUpdatesAtStartup: enabled =>
+        updatePreferences.setCheckApplicationAtStartup(enabled)
+};
 
 export default class UpdateSettings extends CardMagicianSettings {
     static id = 'cm-update-settings';
@@ -31,16 +42,19 @@ export default class UpdateSettings extends CardMagicianSettings {
 
     async initialize() {
         await updatePreferences.ready();
-        this.model = { checkExtensionsAtStartup: updatePreferences.checkAtStartup };
+        this.model = {
+            checkExtensionsAtStartup: updatePreferences.checkAtStartup,
+            checkAppUpdatesAtStartup: updatePreferences.checkApplicationAtStartup
+        };
         super.connectedCallback();
     }
 
     bind() {
-        this.on('cm-field-changed', () => this.save());
+        this.on('cm-field-changed', ({ detail }) => this.save(detail.fieldId));
     }
 
-    save() {
-        return updatePreferences.setCheckAtStartup(this.model.checkExtensionsAtStartup);
+    save(fieldId) {
+        return savers[fieldId](this.model[fieldId]);
     }
 
     render() {

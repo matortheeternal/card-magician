@@ -1,6 +1,7 @@
 import platform from '../../shared/platformAdapter.js';
 import { showUpdateNotice } from './updateNotices.js';
 import '../components/ApplicationUpdateNotice.js';
+import { updatePreferences } from '../../domain/extensions/updatePreferences.js';
 
 const L = localize('application-update-notice');
 
@@ -31,6 +32,8 @@ async function restartForUpdate() {
 
 export async function checkForApplicationUpdate() {
     try {
+        await updatePreferences.ready();
+        if (!updatePreferences.checkApplicationAtStartup) return;
         const update = await platform.checkApplicationUpdate();
         if (!update) return;
         const notice = document.createElement('cm-application-update-notice');

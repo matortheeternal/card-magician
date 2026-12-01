@@ -16,6 +16,16 @@ describe('Extension update preferences', () => {
         expect(save.calls.mostRecent().args[0].checkAtStartup).toBeFalse();
     });
 
+    it('checks for application updates unless the user turned it off', async () => {
+        const { preferences, save } = create();
+        await preferences.ready();
+        expect(preferences.checkApplicationAtStartup).toBeTrue();
+        await preferences.setCheckApplicationAtStartup(false);
+        expect(preferences.checkApplicationAtStartup).toBeFalse();
+        expect(preferences.checkAtStartup).toBeTrue();
+        expect(save.calls.mostRecent().args[0].checkApplicationAtStartup).toBeFalse();
+    });
+
     it('restores ignored versions and dismissed notices', async () => {
         const { preferences } = create({
             ignored: { frame: '1.2.0' }, dismissed: ['game@2.0.0']
