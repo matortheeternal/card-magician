@@ -96,6 +96,22 @@ test('installs, keeps files after a failed update and uninstalls', async t => {
     assert.deepEqual((await registry.installed()).extensions, []);
 });
 
+test('downloads a verified package without installing it', async t => {
+    const { registry, environment, change } = await fixture(t);
+    const destination = path.join(path.dirname(environment.paths.extensions),
+                                  'Frame.cmpkg');
+    await registry.downloadTo('magic/Frame', '0.1.0', destination);
+    assert.deepEqual(await fs.readFile(destination), Buffer.from(archive()));
+    assert.deepEqual((await registry.installed()).extensions, []);
+    await assert.rejects(() => registry.downloadTo('magic/Frame', '0.1.0', 'Frame.cmpkg'),
+                         /absolute path/);
+    await fs.rm(destination);
+    change({ badHash: true });
+    await assert.rejects(() => registry.downloadTo('magic/Frame', '0.1.0', destination),
+                         /integrity/);
+    await assert.rejects(() => fs.access(destination));
+});
+
 test('rejects revoked releases, unsafe paths and wrong identities', async t => {
     const { registry, change } = await fixture(t);
     change({ state: 'revoked' });

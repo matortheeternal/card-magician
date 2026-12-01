@@ -1,9 +1,12 @@
 import semver from 'semver';
 import platform from '../../shared/platformAdapter.js';
 import { registryService } from './registryService.js';
+import { packageFilters } from './extensionManager.js';
 import {
     normalizeVersion, selectRelease, dependencyRanges
 } from './extensionMetadata.js';
+
+const L = localize('extensions');
 
 export function installedExtensions() {
     return platform.getInstalledExtensions();
@@ -89,4 +92,18 @@ export function assertRemovable(row, installed) {
 export async function removeExtension(row, installed) {
     assertRemovable(row, installed);
     await platform.uninstallRegistryExtension(row.id, row.type);
+}
+
+function packageFilename(row, release) {
+    return `${row.id.replaceAll('/', '-')}-${release.version}.cmpkg`;
+}
+
+export function chooseDownloadDestination(row, release) {
+    return platform.saveSingleFileDialog(
+        L`Save extension package`, packageFilename(row, release), packageFilters()
+    );
+}
+
+export function downloadExtension(row, release, destination) {
+    return platform.downloadRegistryExtension(row.id, release.version, destination);
 }

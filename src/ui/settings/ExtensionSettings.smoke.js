@@ -3,6 +3,7 @@ import { createExtensionAction } from './extensionActions/actionRegistry.js';
 import { planInstallation, removalDependents }
     from '../../domain/extensions/extensionService.js';
 import { registryService } from '../../domain/extensions/registryService.js';
+import platform from '../../shared/platformAdapter.js';
 
 describe('Extensions browser', () => {
     let element;
@@ -294,6 +295,47 @@ describe('Extensions browser', () => {
         element.filterResults();
         expect(results.emptyMessage).toBeNull();
         expect(leaves().length).toBe(1);
+    });
+
+    describe('Download', () => {
+        const releases = [{ version: '0.2.0', state: 'published', metadata: {} }];
+
+        function downloadAction() {
+            return createExtensionAction('download', {
+                row: catalog[0], releases, onStatus: jasmine.createSpy('status')
+            });
+        }
+
+        it('saves the selected release to the chosen file', async () => {
+            const save = spyOn(platform, 'saveSingleFileDialog')
+                .and.resolveTo('/tmp/frame.cmpkg');
+            const download = spyOn(platform, 'downloadRegistryExtension').and.resolveTo();
+            const action = downloadAction();
+            expect(await action.execute()).toBeTrue();
+            expect(save.calls.mostRecent().args[1]).toBe('magic-frame-0.2.0.cmpkg');
+            expect(save.calls.mostRecent().args[2][0].extensions).toEqual(['cmpkg']);
+            expect(download)
+                .toHaveBeenCalledWith('magic/frame', '0.2.0', '/tmp/frame.cmpkg');
+            expect(action.onStatus).toHaveBeenCalledWith('Downloading magic/frame…');
+            expect(action.completionMessage).toBe('Saved /tmp/frame.cmpkg');
+        });
+
+        it('does nothing when the save dialog is cancelled', async () => {
+            spyOn(platform, 'saveSingleFileDialog').and.resolveTo(undefined);
+            const download = spyOn(platform, 'downloadRegistryExtension');
+            expect(await downloadAction().execute()).toBeFalse();
+            expect(download).not.toHaveBeenCalled();
+        });
+
+        it('offers the button only when a release is available', async () => {
+            const details = element.detailsControl;
+            const action = spyOn(element, 'perform');
+            details.querySelector('[data-click-action="download"]').click();
+            expect(action).toHaveBeenCalledWith('download');
+            registryService.versions.and.resolveTo([]);
+            await details.show(catalog[1]);
+            expect(details.querySelector('[data-click-action="download"]')).toBeNull();
+        });
     });
 
     it('cancels a dependency installation before applying any changes', async () => {

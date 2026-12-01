@@ -220,6 +220,22 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Downloads one published registry release to a file without installing it.
+     * The package passes the same size and integrity checks as an installation.
+     *
+     * @abstract
+     * @param {string} id Extension identifier.
+     * @param {string} version Exact published version to download.
+     * @param {string} destination Absolute path of the package file to write.
+     * @returns {Promise<void>} Resolves after the package file is written.
+     * @throws {Error} Rejects for a relative destination, an unavailable release,
+     *   a failed download or integrity check, or a write failure.
+     */
+    downloadRegistryExtension(id, version, destination) {
+        throw new Error('downloadRegistryExtension must be implemented');
+    }
+
+    /**
      * Opens a file or directory with its system-associated application.
      *
      * @abstract

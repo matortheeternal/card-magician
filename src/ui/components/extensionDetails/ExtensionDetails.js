@@ -68,7 +68,8 @@ export default class ExtensionDetails extends ReactiveComponent {
     connectedCallback() {
         this.handleEvents('click', {
             install: () => this.emit('extension-action', { action: 'install' }),
-            remove: () => this.emit('extension-action', { action: 'remove' })
+            remove: () => this.emit('extension-action', { action: 'remove' }),
+            download: () => this.emit('extension-action', { action: 'download' })
         });
         this.render();
     }
@@ -243,11 +244,22 @@ export default class ExtensionDetails extends ReactiveComponent {
         );
     }
 
+    renderDownloadAction() {
+        if (!this.release) return '';
+        return (
+            `<sl-button data-click-action="download">
+                <sl-icon slot="prefix" name="download"></sl-icon>
+                ${L`Download`}
+            </sl-button>`
+        );
+    }
+
     renderActions() {
         return (
             `<div class="extension-actions">
                 ${this.renderInstallAction()}
                 ${this.renderUninstallAction()}
+                ${this.renderDownloadAction()}
             </div>`
         );
     }

@@ -188,7 +188,8 @@ export default class ExtensionSettings extends CardMagicianSettings {
             releases: this.detailsControl.versions,
             installed: this.installed,
             catalog: this.catalog,
-            onProgress: id => this.showStatus(L`Installing ${id}…`)
+            onProgress: id => this.showStatus(L`Installing ${id}…`),
+            onStatus: message => this.showStatus(message)
         });
     }
 

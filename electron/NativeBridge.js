@@ -72,6 +72,8 @@ export default class NativeBridge {
             installRegistryExtension: (id, type, version) =>
                 this.registry.install(id, type, version),
             uninstallRegistryExtension: (id, type) => this.registry.uninstall(id, type),
+            downloadRegistryExtension: (id, version, destination) =>
+                this.registry.downloadTo(id, version, destination),
             debugLog: line => this.appendLog(line),
             getStoredData: key => this.storage.get(key),
             storeData: (key, value) => this.storage.set(key, value),

@@ -72,7 +72,7 @@ export async function installExtensions(extensions) {
     return failures;
 }
 
-function packageFilters() {
+export function packageFilters() {
     return [
         { name: L`Card Magician packages`, extensions: ['cmpkg'] },
         { name: L`All files`, extensions: ['*'] }

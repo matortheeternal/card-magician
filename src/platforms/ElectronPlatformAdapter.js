@@ -39,6 +39,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('uninstallRegistryExtension', id, type);
     }
 
+    downloadRegistryExtension(id, version, destination) {
+        return call('downloadRegistryExtension', id, version, destination);
+    }
+
     sysopen(path) {
         return call('open', path);
     }

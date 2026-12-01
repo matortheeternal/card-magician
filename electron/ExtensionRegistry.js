@@ -103,14 +103,19 @@ export default class ExtensionRegistry {
         try { return await action(); } finally { this.busy = false; }
     }
 
+    async publishedRelease(id, version) {
+        const endpoint = `/v1/extensions/${encodeURIComponent(id)}/versions/`
+            + encodeURIComponent(version);
+        const { data: release } = await this.request(endpoint);
+        if (release.state !== 'published' || release.version !== version)
+            throw new Error('This release is no longer available.');
+        return release;
+    }
+
     install(id, type, version) {
         return this.exclusive(async () => {
             const target = await this.target(id, type);
-            const endpoint = `/v1/extensions/${encodeURIComponent(id)}/versions/`
-                + encodeURIComponent(version);
-            const { data: release } = await this.request(endpoint);
-            if (release.state !== 'published' || release.version !== version)
-                throw new Error('This release is no longer available for installation.');
+            const release = await this.publishedRelease(id, version);
             this.validateCompatibility(release);
             const bytes = await this.download(release);
             const files = await validateArchive(bytes, id, type, version);
@@ -134,6 +139,13 @@ export default class ExtensionRegistry {
         const bytes = await readLimited(response, maxPackage);
         validateIntegrity(bytes, release);
         return bytes;
+    }
+
+    async downloadTo(id, version, destination) {
+        if (!path.isAbsolute(destination))
+            throw new Error('Download destination must be an absolute path.');
+        const release = await this.publishedRelease(id, version);
+        await fs.writeFile(destination, await this.download(release));
     }
 
     uninstall(id, type) {
