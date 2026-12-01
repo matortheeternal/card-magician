@@ -2,6 +2,7 @@
     display: block;
 
     table {
+        margin-top: var(--sl-spacing-small);
         width: 100%;
         border-collapse: collapse;
     }

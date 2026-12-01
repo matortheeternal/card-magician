@@ -52,4 +52,12 @@ cm-extension-details {
     sl-tab-group {
         margin-top: var(--sl-spacing-medium);
     }
+
+    sl-tab::part(base) {
+        padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+    }
+
+    sl-tab-panel::part(base) {
+        padding: 0;
+    }
 }
