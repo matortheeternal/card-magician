@@ -50,6 +50,7 @@ cm-extension-settings {
         flex: 1;
         min-width: 0;
         overflow-y: auto;
+        background: var(--cm-workspace);
     }
 
     .extension-back {
@@ -94,15 +95,33 @@ cm-extension-settings {
         .extension-browser {
             display: grid;
             grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+            overflow: hidden;
 
             > * {
                 grid-area: 1 / 1;
             }
         }
 
-        .extension-browser:not([data-showing-details]) .extension-detail-pane,
-        .extension-browser[data-showing-details] .extension-results-pane {
+        .extension-results-pane {
+            transition: visibility var(--sl-transition-medium);
+        }
+
+        .extension-detail-pane {
             visibility: hidden;
+            transform: translateX(-100%);
+            transition: transform var(--sl-transition-medium) ease,
+                visibility var(--sl-transition-medium);
+        }
+
+        .extension-browser[data-showing-details] {
+            .extension-results-pane {
+                visibility: hidden;
+            }
+
+            .extension-detail-pane {
+                visibility: visible;
+                transform: none;
+            }
         }
 
         .extension-back {
@@ -114,5 +133,11 @@ cm-extension-settings {
         cm-extension-details {
             margin-top: var(--sl-spacing-x-small);
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    cm-extension-settings :is(.extension-results-pane, .extension-detail-pane) {
+        transition: none;
     }
 }

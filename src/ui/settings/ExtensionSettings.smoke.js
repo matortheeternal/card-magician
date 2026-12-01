@@ -128,6 +128,11 @@ describe('Extensions browser', () => {
             return getComputedStyle(element.querySelector(selector)).visibility;
         }
 
+        async function settle() {
+            const animations = element.getAnimations({ subtree: true });
+            await Promise.all(animations.map(animation => animation.finished));
+        }
+
         it('keeps both panes and hides the back button when wide', () => {
             element.style.width = '60rem';
             expect(visibility('.extension-results-pane')).toBe('visible');
@@ -136,16 +141,21 @@ describe('Extensions browser', () => {
                 .toBe('none');
         });
 
-        it('opens details in place of the tree and returns with back', () => {
+        it('slides details over the tree and returns with back', async () => {
             element.style.width = '30rem';
             expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('hidden');
             const item = element.querySelector('[data-extension-id="magic/template"]');
             element.resultsControl.selectItem(item);
             expect(element.detailsControl.extension.id).toBe('magic/template');
+            const pane = element.querySelector('.extension-detail-pane');
+            expect(pane.getAnimations().length).toBeGreaterThan(0);
+            await settle();
+            expect(getComputedStyle(pane).transform).toBe('none');
             expect(visibility('.extension-results-pane')).toBe('hidden');
             expect(visibility('.extension-detail-pane')).toBe('visible');
             element.querySelector('.extension-back').click();
+            await settle();
             expect(visibility('.extension-results-pane')).toBe('visible');
             expect(visibility('.extension-detail-pane')).toBe('hidden');
         });
