@@ -3,9 +3,9 @@
   "gameId": "magic",
   "description": "Displays the illustrator and legal text lines of classic frame cards.",
   "author": "Mator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
-    "magic/M15/Footer": "^1.0"
+    "magic/M15/Footer": "^1.1"
   }
 }
