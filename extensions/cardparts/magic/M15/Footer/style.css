@@ -26,7 +26,7 @@ module-container[module="Footer"][render="renderInfo"] > div.row {
     gap: 4px;
 }
 
-module-container[module="Footer"][render="renderInfo"] .illustrator-name {
+module-container[module="Footer"][render="renderInfo"] .credit-name {
     margin-top: 1px;
     font-size: 9px;
     letter-spacing: normal;
@@ -43,17 +43,17 @@ module-container[module="Footer"][render="renderLegal"] {
     font-family: "MPlantin", sans-serif;
 }
 
-module-container[module="Footer"][render="renderInfo"] .illustrator-brush svg {
+module-container[module="Footer"][render="renderInfo"] .credit-icon svg {
     width: 10px;
     height: 6px;
 }
 
-module-container[module="Footer"][render="renderInfo"] .illustrator-brush {
+module-container[module="Footer"][render="renderInfo"] .credit-icon {
     margin-left: 1px;
     margin-right: 2px;
 }
 
-.illustrator-container {
+module-container[module="Footer"][render="renderInfo"] .credit {
     display: flex;
     flex-direction: row;
     margin-top: 1px;

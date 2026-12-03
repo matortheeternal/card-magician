@@ -4,6 +4,7 @@ export default class FooterModule extends CardMagicianModule {
     static createFields() {
         return [
             { id: 'illustrator', label: L`Illustrator` },
+            { id: 'designer', label: L`Designer` },
             { id: 'autoCollectorNumber', label: L`Auto Collector Number` },
             { id: 'collectorNumber', label: L`Collector Number` },
             { id: 'setCode', label: L`Set Code` },
@@ -16,6 +17,7 @@ export default class FooterModule extends CardMagicianModule {
     async init() {
         this.initFieldPlaceholders();
         this.brushSvg = await this.loadFile('assets/art.svg');
+        this.wrenchSvg = await this.loadFile('assets/designer.svg');
     }
 
     initFieldPlaceholders() {
@@ -37,7 +39,7 @@ export default class FooterModule extends CardMagicianModule {
     bind(card, watch) {
         watch(card, [
             'rarityCharacter', 'autoCollectorNumber', 'collectorNumber',
-            'setCode', 'language', 'illustrator'
+            'setCode', 'language', 'illustrator', 'designer'
         ], () => this.requestRender({ render: 'renderInfo' }));
         watch(activeProject, ['rarityOrder', 'language', 'illustrator', 'setCode'],
               () => this.requestRender({ render: 'renderInfo' })
@@ -54,16 +56,22 @@ export default class FooterModule extends CardMagicianModule {
         return `<div>${setCode} &bullet; ${language}</div>`;
     }
 
-    renderIllustrator(card) {
-        const illustrator = this.escapeHTML(
-            card.illustrator || activeProject.illustrator || ''
-        );
-
-        if (!illustrator) return `<div></div>`;
+    renderCredit(name, icon) {
+        if (!name) return '';
         return (
-            `<div class="illustrator-container">
-                <div class="illustrator-brush">${this.brushSvg}</div>
-                <div class="illustrator-name">${illustrator}</div>
+            `<div class="credit">
+                <div class="credit-icon">${icon}</div>
+                <div class="credit-name">${this.escapeHTML(name)}</div>
+            </div>`
+        );
+    }
+
+    renderCredits(card) {
+        const illustrator = card.illustrator || activeProject.illustrator || '';
+        return (
+            `<div class="credits">
+                ${this.renderCredit(illustrator, this.brushSvg)}
+                ${this.renderCredit(card.designer, this.wrenchSvg)}
             </div>`
         );
     }
@@ -78,7 +86,7 @@ export default class FooterModule extends CardMagicianModule {
             </div>
             <div class="column">
                 <div>${card.rarityCharacter}</div>
-                ${this.renderIllustrator(card)}
+                ${this.renderCredits(card)}
             </div>`
         ) : (
             `<div class="row">
@@ -87,7 +95,7 @@ export default class FooterModule extends CardMagicianModule {
             </div>
             <div class="row">
                 ${this.renderSetCodeAndLanguage(card)}
-                ${this.renderIllustrator(card)}
+                ${this.renderCredits(card)}
             </div>`
         );
     }
