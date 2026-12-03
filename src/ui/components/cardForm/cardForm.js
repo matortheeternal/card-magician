@@ -1,7 +1,5 @@
 import focusOtherSection from './focusOtherSection.js';
-import presentInspections, {
-    describeFindings
-} from './cardInspectionPresentation.js';
+import CardFormInspections from './CardFormInspections.js';
 import bindInspectionInteractions from './inspectionInteractions.js';
 import './InspectionPopup.js';
 import { registerPendingSave } from '../../../lifecycle.js';
@@ -28,17 +26,15 @@ const report = createReporter({
 const SMOKE_TESTING = appEnvironment.args.includes('--run-smoke-tests');
 const DEBOUNCE_TIME = SMOKE_TESTING ? 30 : 1000;
 
-const INSPECTION_DELAY = SMOKE_TESTING ? 30 : 250;
-
 class CardForm extends ReactiveComponent {
     #editorCard;
     #editVersion = 0;
     #templateChange = Promise.resolve();
-    #inspectionTimer;
 
     constructor() {
         super();
         this.save = this.save.debounce(DEBOUNCE_TIME);
+        this.inspections = new CardFormInspections(this);
     }
 
     connectedCallback() {
@@ -95,7 +91,7 @@ class CardForm extends ReactiveComponent {
 
     disconnectedCallback() {
         super.disconnectedCallback();
-        clearTimeout(this.#inspectionTimer);
+        this.inspections.stop();
         this.unregisterExitSave?.();
         this.hotkeys.forEach(binding => binding.remove());
     }
@@ -146,66 +142,11 @@ class CardForm extends ReactiveComponent {
             const faceId = faceForm.dataset.faceId;
             faceForm.face = this.editorCard[faceId];
         });
-        this.bindInspections();
+        this.inspections.bind();
     }
 
     get inspectionPopup() {
         return this.querySelector('cm-inspection-popup');
-    }
-
-    get inspectionSummary() {
-        return this.querySelector('.inspection-summary');
-    }
-
-    get inspectionFields() {
-        return this.querySelectorAll('form-field');
-    }
-
-    bindInspections() {
-        clearTimeout(this.#inspectionTimer);
-        if (!this.editorCard || !window.activeGame?.cardInspector) return;
-        const refresh = () => this.scheduleInspections();
-        const game = window.activeGame;
-        const { config, oracleAssistance, cardInspector } = game;
-        this.watch('inspection-config', config, cardInspector.editorDisplayConfigKey,
-                   refresh);
-        const projectFields = [
-            ...oracleAssistance.definitionFields, 'inspectionOverrides', 'illustrator'
-        ];
-        this.watch('inspection-project', window.activeProject, projectFields, refresh);
-        for (const faceId of ['front', 'back']) {
-            const face = this.editorCard[faceId];
-            this.watch(`inspection-${faceId}`, face, null, refresh);
-        }
-        refresh();
-    }
-
-    scheduleInspections() {
-        clearTimeout(this.#inspectionTimer);
-        const refresh = () => this.refreshInspections();
-        this.#inspectionTimer = setTimeout(refresh, INSPECTION_DELAY);
-    }
-
-    refreshInspections() {
-        clearTimeout(this.#inspectionTimer);
-        const game = window.activeGame;
-        const project = window.activeProject;
-        const card = this.editorCard;
-        if (!game?.cardInspector || !project || !card || !this.isConnected) return;
-        try {
-            const { cardInspector, config } = game;
-            const findings = cardInspector.inspect(card, project);
-            const described = describeFindings(findings, game.inspections);
-            const visible = cardInspector.editorFindings(described, project, config);
-            this.inspectionPopup.close();
-            presentInspections(visible, this.inspectionFields, this.inspectionSummary);
-            this.emit('card-inspections-updated', {
-                project, card: card.baseCard, findings: described
-            });
-            return described;
-        } catch (error) {
-            report('inspect', error, [this.editorCard]);
-        }
     }
 
     get faceForms() {

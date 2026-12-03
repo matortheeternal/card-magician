@@ -1,7 +1,7 @@
 import { inspectionKey } from './inspectionSuppressions.js';
 
 function inspectionField(form, face, field) {
-    return [...form.inspectionFields].find(item =>
+    return [...form.inspections.fields].find(item =>
         item.model === face && item.fieldId === field)?.fieldElement;
 }
 
@@ -18,7 +18,7 @@ export function applyProjectInspection(form, finding, apply) {
     const model = subcard ? face[subcard] : face;
     const element = inspectionField(form, model, field);
     element?.scrollIntoView({ block: 'nearest' });
-    const current = form.refreshInspections();
+    const current = form.inspections.refresh();
     const match = current?.find(item => item.key === key && item.ignored === ignored);
     if (!match) return;
     apply(form, match);
@@ -32,7 +32,7 @@ export function toggleIgnoredInspection(form, finding) {
     if (!finding.ignored) ignored.add(finding.key);
     form.editorCard.ignoredInspections = [...ignored];
     form.save().catch(() => {});
-    form.refreshInspections();
+    form.inspections.refresh();
 }
 
 export function resolveInspection(form, finding) {
