@@ -35,6 +35,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
         this.innerHTML = (
             `<form-field field-id="title"></form-field>
             <form-field field-id="description"></form-field>
+            <cm-preferred-template-family></cm-preferred-template-family>
             <div class="field-group">
                 <form-field field-id="illustrator"></form-field>
                 <form-field field-id="designer"></form-field>
@@ -45,8 +46,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
                 <form-field field-id="collectorNumberFormat"></form-field>
                 <form-field field-id="rarityOrder"></form-field>
             </div>
-            <cm-edit-set-symbol></cm-edit-set-symbol>
-            <cm-preferred-template-family></cm-preferred-template-family>`
+            <cm-edit-set-symbol></cm-edit-set-symbol>`
         );
     }
 }
