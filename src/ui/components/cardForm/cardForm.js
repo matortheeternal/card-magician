@@ -33,6 +33,7 @@ const INSPECTION_DELAY = SMOKE_TESTING ? 30 : 250;
 class CardForm extends ReactiveComponent {
     #editorCard;
     #editVersion = 0;
+    #templateChange = Promise.resolve();
     #inspectionTimer;
 
     constructor() {
@@ -294,7 +295,16 @@ class CardForm extends ReactiveComponent {
         if (button.isConnected) button.focus();
     }
 
-    async changeTemplate(card, faceId, value) {
+    get templateChange() {
+        return this.#templateChange;
+    }
+
+    changeTemplate(card, faceId, value) {
+        this.#templateChange = this.applyTemplateChange(card, faceId, value);
+        return this.#templateChange;
+    }
+
+    async applyTemplateChange(card, faceId, value) {
         if (!this.isEditing(card)) return;
         await flushPendingCardSaves();
         if (!this.isEditing(card)) return;

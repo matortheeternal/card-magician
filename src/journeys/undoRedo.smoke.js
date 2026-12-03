@@ -4,9 +4,10 @@ import platform from '../shared/platformAdapter.js';
 import FieldInteractor from '../shared/testing/FieldInteractor.js';
 import ImageCrop from '../domain/card/ImageCrop.js';
 import ImageFieldValue from '../domain/card/ImageFieldValue.js';
+import CardFaceModel from '../domain/card/CardFaceModel.js';
 import {
     createCard, createTestProject, deleteTestProject, eventually, flushCard,
-    setCardFields, toggleFace
+    setCardFields, templateChange, toggleFace
 } from '../shared/testing/testUtils.js';
 import { loadImageFixture } from '../shared/testing/steps/fixtures.js';
 import {
@@ -361,6 +362,15 @@ describe('Undo and redo', () => {
             return next;
         }
 
+        function delayCardFaceLoads(ms) {
+            const load = CardFaceModel.prototype.load;
+            spyOn(CardFaceModel.prototype, 'load').and.callFake(async function(...args) {
+                const result = await load.apply(this, args);
+                await new Promise(resolve => { setTimeout(resolve, ms); });
+                return result;
+            });
+        }
+
         async function openTemplatePicker() {
             templateField().button.click();
             const picker = await eventually(() => document.querySelector(
@@ -476,12 +486,28 @@ describe('Undo and redo', () => {
             expect(templateField().value).toBe('auto');
         });
 
+        it('keeps type edits made while a picked template loads', async () => {
+            await changeTemplate('magic/M15/Main');
+            delayCardFaceLoads(300);
+            const picker = await openTemplatePicker();
+            picker.firstResult.click();
+            await templateChange();
+            await setCardFields({ superType: 'Enchantment Creature', subType: 'Saga' });
+            await flushCard();
+            await eventually(() =>
+                activeEditorCard.front.resolvedTemplate.id === 'magic/M15/SagaCreature'
+            );
+            const saved = await readCardData(card);
+            expect(saved.front.superType).toBe('Enchantment Creature');
+        });
+
         it('resolves Auto from the type line and keeps the choice through history',
            async () => {
                await changeTemplate('magic/M15/Main');
                const picker = await openTemplatePicker();
                picker.firstResult.click();
-               await eventually(() => activeEditorCard.front.template === 'auto');
+               await templateChange();
+               expect(activeEditorCard.front.template).toBe('auto');
                expect(activeEditorCard.front.resolvedTemplate.id).toBe('magic/M15/Main');
                await setCardFields({ superType: 'Enchantment Creature' });
                await flushCard();

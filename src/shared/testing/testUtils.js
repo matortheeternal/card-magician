@@ -163,6 +163,11 @@ export async function flushCard() {
     await waitForCardUpdates();
 }
 
+export async function templateChange() {
+    await document.querySelector('cm-card-form').templateChange;
+    await waitForCardUpdates();
+}
+
 export async function flushCardProperties() {
     const cardProperties = document.querySelector('cm-card-properties');
     await cardProperties.save.flush();
