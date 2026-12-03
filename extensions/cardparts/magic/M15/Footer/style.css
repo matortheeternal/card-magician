@@ -66,3 +66,9 @@ module-container[module="Footer"][render="renderInfo"] .credit {
     flex-direction: row;
     margin-top: 1px;
 }
+
+@container style(--footer-corner-clearance) {
+    module-container[module="Footer"][render="renderLegal"] {
+        align-self: end;
+    }
+}
