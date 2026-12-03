@@ -22,8 +22,8 @@ export default class M15SagaImporter extends M15AlteredImporter {
         }, []).map(a => a.join(', '));
     }
 
-    async importProps(mseFaceEntries, cmCardFace) {
-        await super.importProps(mseFaceEntries, cmCardFace);
+    async importProps(fields, cmCardFace) {
+        await super.importProps(fields, cmCardFace);
         const chapters = this.getChapters();
         cmCardFace.rulesText = combineLevelText(this.mseCard).map(
             (entry, index) => `${chapters[index]} - ${entry}`

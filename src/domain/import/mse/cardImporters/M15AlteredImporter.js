@@ -1,7 +1,8 @@
 import BaseCardImporter from './BaseCardImporter.js';
 import cardPropertyImporters from '../cardPropertyImporters.js';
 
-const baseLevelKeys = ['notes'];
+const BASE_FIELDS = ['notes'];
+const SECOND_FACE_SUFFIX = '_2';
 
 export default class M15AlteredImporter extends BaseCardImporter {
     static expectedStylesheet = 'm15-altered';
@@ -11,29 +12,56 @@ export default class M15AlteredImporter extends BaseCardImporter {
         return this.mseFrames.includes('map') ? 'magic/Spotlight/Map' : 'magic/M15/Main';
     }
 
-    getPropertyGroup([key]) {
-        return baseLevelKeys.includes(key) ? 'base' : 'front';
+    get firstFace() {
+        return 'front';
+    }
+
+    get secondFace() {
+        return null;
+    }
+
+    get fieldLocations() {
+        return {};
+    }
+
+    locateField(mseKey) {
+        const locations = this.fieldLocations;
+        if (Object.hasOwn(locations, mseKey)) return locations[mseKey];
+        if (BASE_FIELDS.includes(mseKey)) return ['base', mseKey];
+        if (this.secondFace && mseKey.endsWith(SECOND_FACE_SUFFIX))
+            return [this.secondFace, mseKey.slice(0, -SECOND_FACE_SUFFIX.length)];
+        return [this.firstFace, mseKey];
     }
 
     get properties() {
         return Object.entries(this.mseCard).filter(([,value]) => Boolean(value));
     }
 
-    get groupedProperties() {
-        return this._groupedProperties ??= Object.groupBy(
-            this.properties, entry => this.getPropertyGroup(entry)
-        );
+    get faceFields() {
+        return this._faceFields ??= this.groupFaceFields();
+    }
+
+    groupFaceFields() {
+        const faces = {};
+        for (const [mseKey, value] of this.properties) {
+            const location = this.locateField(mseKey);
+            if (!location) continue;
+            const [face, key] = location;
+            faces[face] ??= {};
+            faces[face][key] = value;
+        }
+        return faces;
     }
 
     getPropImporter(key) {
         return cardPropertyImporters[key];
     }
 
-    async importProps(mseFaceEntries, cmCardFace) {
-        if (!mseFaceEntries) return;
-        for (const [key, value] of mseFaceEntries) {
+    async importProps(fields, cmCardFace) {
+        if (!fields) return;
+        for (const [key, value] of Object.entries(fields)) {
             const propImporter = this.getPropImporter(key);
-            await propImporter?.(value, cmCardFace, this.adapter, this.mseCard);
+            await propImporter?.(value, cmCardFace, this.adapter, fields);
         }
     }
 
@@ -90,7 +118,7 @@ export default class M15AlteredImporter extends BaseCardImporter {
 
     async import() {
         this.cmCard.front.template = this.template;
-        const { base, front } = this.groupedProperties;
+        const { base, front } = this.faceFields;
         await this.importProps(base, this.cmCard);
         await this.importProps(front, this.cmCard.front);
         await this.importOptions(this.cmCard.front);

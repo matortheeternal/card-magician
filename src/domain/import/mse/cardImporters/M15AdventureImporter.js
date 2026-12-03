@@ -1,4 +1,10 @@
 import M15AlteredImporter from './M15AlteredImporter.js';
+import { onFace, skipped } from '../faceFields.js';
+
+const adventureFieldLocations = {
+    ...onFace('front', ['additional_credit_2', 'additional_credit_brush_2']),
+    ...skipped(['illustrator_2', 'vorthos_box_2'])
+};
 
 const pageStyleMap = [
     'name and type',
@@ -21,14 +27,12 @@ export default class M15AdventureImporter extends M15AlteredImporter {
         return 'magic/M15/Adventure';
     }
 
-    getPropertyGroup([key]) {
-        return key.endsWith('_2') ? 'adventure' : super.getPropertyGroup([key]);
+    get secondFace() {
+        return 'adventure';
     }
 
-    getPropImporter(key) {
-        return super.getPropImporter(
-            key.endsWith('_2') ? key.slice(0, -2) : key
-        );
+    get fieldLocations() {
+        return adventureFieldLocations;
     }
 
     get isReversed() {
@@ -50,7 +54,7 @@ export default class M15AdventureImporter extends M15AlteredImporter {
 
     async import() {
         this.cmCard.front.template = this.template;
-        const { base, front, adventure } = this.groupedProperties;
+        const { base, front, adventure } = this.faceFields;
         await this.importProps(base, this.cmCard);
         await this.importProps(front, this.cmCard.front);
         await this.importOptions(this.cmCard.front);

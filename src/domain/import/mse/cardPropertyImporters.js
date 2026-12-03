@@ -71,6 +71,14 @@ export function combineLevelText(mseCard) {
     return text;
 }
 
+function importCredit(slot) {
+    return (value, cmCardFace, adapter, faceFields) => {
+        const brush = faceFields[`additional_credit_brush${slot}`];
+        if (!DESIGNER_BRUSHES.includes(brush)) return;
+        cmCardFace.designer ||= value;
+    };
+}
+
 export const tokenPropImporters = {
     casting_cost: (value, cmCardFace) => {
         const cost = ManaCost.parse(value);
@@ -126,10 +134,9 @@ export default {
         cmCardFace.faceSymbol = faceSymbolMap[lastOption] || 'autodetect';
     },
     illustrator: (value, cmCardFace) => cmCardFace.illustrator = value,
-    additional_credit: (value, cmCardFace, adapter, mseCard) => {
-        if (!DESIGNER_BRUSHES.includes(mseCard.additional_credit_brush)) return;
-        cmCardFace.designer = value;
-    },
+    additional_credit: importCredit(''),
+    additional_credit_2: importCredit('_2'),
+    additional_credit_3: importCredit('_3'),
     vorthos_box: (value, cmCardFace) => cmCardFace.footnote = stripTags(value),
     border_color: (value, cmCardFace) => {
         cmCardFace.borderColor = parseRgbStringToHex(value);

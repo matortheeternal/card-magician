@@ -2,14 +2,11 @@ import M15HalvesImporter from './M15HalvesImporter.js';
 import ImageFieldValue from '../../../card/ImageFieldValue.js';
 import { convertRulesText } from '../cardPropertyImporters.js';
 import composeSplitArt from '../composeSplitArt.js';
+import { skipped } from '../faceFields.js';
 
-const splitPropertyGroups = {
-    image: 'art',
-    image_2: 'art',
-    mainframe_image_2: 'art',
-    rule_text_3: 'ignored',
-    rule_text_4: 'ignored'
-};
+const splitFieldLocations = skipped([
+    'image', 'image_2', 'mainframe_image_2', 'rule_text_3', 'rule_text_4'
+]);
 
 const ROOM_SUBTYPE = /\broom\b/i;
 const ROOM_TEXT_FIELD_CHANGE = '2026-08-15';
@@ -23,8 +20,8 @@ export default class M15SplitImporter extends M15HalvesImporter {
         return this.isRoom ? 'magic/M15/Room' : 'magic/M15/Split';
     }
 
-    get propertyGroups() {
-        return { ...super.propertyGroups, ...splitPropertyGroups };
+    get fieldLocations() {
+        return { ...super.fieldLocations, ...splitFieldLocations };
     }
 
     get firstHalf() {

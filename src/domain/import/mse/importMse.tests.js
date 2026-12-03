@@ -49,10 +49,9 @@ describe('partial MSE card import', () => {
         expect(card.front.name).toBe('Single');
     });
 
-    async function importSingle(source) {
+    async function importSingle(source, stylesheet = 'm15-altered') {
         return importCard({
-            card: [source], stylesheet: 'm15-altered',
-            stylesheet_version: '2026-09-06'
+            card: [source], stylesheet, stylesheet_version: '2026-09-06'
         }, source, {});
     }
 
@@ -72,6 +71,41 @@ describe('partial MSE card import', () => {
             name: 'Flavor', additional_credit: 'Writer', additional_credit_brush: 'flavor'
         });
         expect(card.front.designer).toBeUndefined();
+    });
+
+    it('imports a mechanics credit from a later credit slot', async () => {
+        const card = await importSingle({
+            name: 'Second Slot',
+            additional_credit: 'Writer', additional_credit_brush: 'flavor',
+            additional_credit_2: 'Mator', additional_credit_brush_2: 'wide mechanics'
+        });
+        expect(card.front.designer).toBe('Mator');
+    });
+
+    it('imports each double-faced credit with its own face', async () => {
+        const card = await importSingle({
+            name: 'Front', name_2: 'Back',
+            additional_credit_2: 'Front Designer',
+            additional_credit_brush_2: 'mechanics',
+            additional_credit_4: 'Back Designer',
+            additional_credit_brush_4: 'mechanics',
+            vorthos_box_2: 'back note'
+        }, 'm15-mainframe-dfc');
+        expect(card.front.designer).toBe('Front Designer');
+        expect(card.back.designer).toBe('Back Designer');
+        expect(card.back.footnote).toBe('back note');
+    });
+
+    it('imports split card credits for the whole card', async () => {
+        const card = await importSingle({
+            name: 'Fire', name_2: 'Ice',
+            additional_credit_2: 'Mator', additional_credit_brush_2: 'mechanics',
+            vorthos_box: 'note', vorthos_box_2: 'second note'
+        }, 'm15-split-fusable');
+        expect(card.front.designer).toBe('Mator');
+        expect(card.front.footnote).toBe('note');
+        expect(card.front.top.designer).toBeUndefined();
+        expect(card.front.top.footnote).toBeUndefined();
     });
 
     it('reports the card name and preserves the original error and stack', async () => {
