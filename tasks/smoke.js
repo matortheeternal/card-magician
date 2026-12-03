@@ -37,7 +37,9 @@ async function runSuite(suite) {
         profile: profilePath,
         url: '/tests/smoke.html',
         id: 'cardmagician.test',
-        args: [`--test-suite=${suite}`, ...startArgs(suite)]
+        args: [
+            `--test-suite=${suite}`, '--no-extension-update-check', ...startArgs(suite)
+        ]
     });
 
     try {
