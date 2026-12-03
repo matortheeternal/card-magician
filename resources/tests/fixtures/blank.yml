@@ -29,9 +29,11 @@ front:
   showPT: ""
   rarity: common
   illustrator: ""
+  designer: ""
   collectorNumber: ""
   setCode: ""
   language: ""
+  footnote: ""
   legalText: ""
   showFooterOverrides: false
   frame: auto
