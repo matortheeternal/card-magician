@@ -49,6 +49,31 @@ describe('partial MSE card import', () => {
         expect(card.front.name).toBe('Single');
     });
 
+    async function importSingle(source) {
+        return importCard({
+            card: [source], stylesheet: 'm15-altered',
+            stylesheet_version: '2026-09-06'
+        }, source, {});
+    }
+
+    it('imports the mechanics credit and vorthos box', async () => {
+        const card = await importSingle({
+            name: 'Credited',
+            additional_credit: 'Mator',
+            additional_credit_brush: 'mechanics',
+            vorthos_box: 'vorthos'
+        });
+        expect(card.front.designer).toBe('Mator');
+        expect(card.front.footnote).toBe('vorthos');
+    });
+
+    it('ignores additional credits without a mechanics brush', async () => {
+        const card = await importSingle({
+            name: 'Flavor', additional_credit: 'Writer', additional_credit_brush: 'flavor'
+        });
+        expect(card.front.designer).toBeUndefined();
+    });
+
     it('reports the card name and preserves the original error and stack', async () => {
         const source = { name: 'Broken', image: 'broken.png' };
         const mseSet = {

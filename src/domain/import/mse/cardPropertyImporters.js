@@ -3,6 +3,7 @@ import ImageFieldValue from '../../card/ImageFieldValue.js';
 import faceSymbolMap from './faceSymbolMap.js';
 
 const XML_TAG_PATTERN = /<[^>]*>/g;
+const DESIGNER_BRUSHES = ['mechanics', 'wide mechanics'];
 const SYMBOL_TAG_PATTERN = /<sym(?:-auto)?>([^<]+)<\/sym(?:-auto)?>/g;
 
 /**
@@ -125,6 +126,11 @@ export default {
         cmCardFace.faceSymbol = faceSymbolMap[lastOption] || 'autodetect';
     },
     illustrator: (value, cmCardFace) => cmCardFace.illustrator = value,
+    additional_credit: (value, cmCardFace, adapter, mseCard) => {
+        if (!DESIGNER_BRUSHES.includes(mseCard.additional_credit_brush)) return;
+        cmCardFace.designer = value;
+    },
+    vorthos_box: (value, cmCardFace) => cmCardFace.footnote = stripTags(value),
     border_color: (value, cmCardFace) => {
         cmCardFace.borderColor = parseRgbStringToHex(value);
     },

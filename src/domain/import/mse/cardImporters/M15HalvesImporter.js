@@ -6,9 +6,13 @@ const halvesPropertyGroups = {
     notes: 'base',
     rarity: 'front',
     illustrator: 'front',
+    additional_credit: 'front',
+    vorthos_box: 'front',
     border_color: 'front',
     rarity_2: 'ignored',
-    illustrator_2: 'ignored'
+    illustrator_2: 'ignored',
+    additional_credit_2: 'ignored',
+    vorthos_box_2: 'ignored'
 };
 
 export default class M15HalvesImporter extends M15AlteredImporter {
