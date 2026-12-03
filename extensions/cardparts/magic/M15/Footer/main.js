@@ -48,6 +48,9 @@ export default class FooterModule extends CardMagicianModule {
         watch(card, ['footnote', 'legalText'],
               () => this.requestRender({ render: 'renderLegal' })
         );
+        watch(activeProject, 'legalText',
+              () => this.requestRender({ render: 'renderLegal' })
+        );
         watch(card, 'autoCollectorNumber',
               () => this.updateCollectorNumberPlaceholder(card)
         );
