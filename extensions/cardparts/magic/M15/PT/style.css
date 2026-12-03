@@ -59,3 +59,7 @@ module-container[render="renderNotchPT"] {
     font-size: 15px;
     text-align: right;
 }
+
+div:has(> module-container[render="renderPT"] .pt-text) {
+    --footer-corner-clearance: 71px;
+}

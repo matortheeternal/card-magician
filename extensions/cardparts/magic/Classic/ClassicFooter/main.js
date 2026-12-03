@@ -28,7 +28,7 @@ export default class ClassicFooterModule extends FooterModule {
 
     renderLegal(card) {
         const number = card.collectorNumber || card.autoCollectorNumber;
-        return [super.renderLegal(card), this.escapeHTML(number || '')]
+        return [this.legalText(card), this.escapeHTML(number || '')]
             .filter(Boolean)
             .join(' ');
     }

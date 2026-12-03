@@ -43,6 +43,14 @@ module-container[module="Footer"][render="renderLegal"] {
     font-family: "MPlantin", sans-serif;
 }
 
+module-container[module="Footer"][render="renderLegal"] > div {
+    text-align: right;
+}
+
+module-container[module="Footer"][render="renderLegal"] > .footnote {
+    margin-right: var(--footer-corner-clearance, 0);
+}
+
 module-container[module="Footer"][render="renderInfo"] .credit-icon svg {
     width: 10px;
     height: 6px;

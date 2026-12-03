@@ -19,3 +19,7 @@ module-container[module="Loyalty"] {
     justify-content: center;
     height: 100%;
 }
+
+div:has(> module-container[module="Loyalty"] .loyalty-text) {
+    --footer-corner-clearance: 65px;
+}

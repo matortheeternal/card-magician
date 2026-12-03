@@ -9,6 +9,7 @@ export default class FooterModule extends CardMagicianModule {
             { id: 'collectorNumber', label: L`Collector Number` },
             { id: 'setCode', label: L`Set Code` },
             { id: 'language', label: L`Language` },
+            { id: 'footnote', label: L`Footnote` },
             { id: 'legalText', label: L`Legal Text` },
             { id: 'showFooterOverrides', default: false }
         ];
@@ -44,7 +45,9 @@ export default class FooterModule extends CardMagicianModule {
         watch(activeProject, ['rarityOrder', 'language', 'illustrator', 'setCode'],
               () => this.requestRender({ render: 'renderInfo' })
         );
-        watch(card, 'legalText', () => this.requestRender({ render: 'renderLegal' }));
+        watch(card, ['footnote', 'legalText'],
+              () => this.requestRender({ render: 'renderLegal' })
+        );
         watch(card, 'autoCollectorNumber',
               () => this.updateCollectorNumberPlaceholder(card)
         );
@@ -100,7 +103,16 @@ export default class FooterModule extends CardMagicianModule {
         );
     }
 
-    renderLegal(card) {
+    legalText(card) {
         return card.legalText || activeProject.legalText;
+    }
+
+    renderFootnote(card) {
+        if (!card.footnote) return '';
+        return `<div class="footnote">${this.escapeHTML(card.footnote)}</div>`;
+    }
+
+    renderLegal(card) {
+        return `${this.renderFootnote(card)}<div>${this.legalText(card) || ''}</div>`;
     }
 }
