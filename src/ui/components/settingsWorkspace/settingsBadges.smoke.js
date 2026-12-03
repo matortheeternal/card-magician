@@ -9,6 +9,7 @@ describe('Settings navigation badges', () => {
     const catalog = version => [{ id: 'frame', type: 'cardpart', metadata: { version } }];
 
     beforeEach(() => {
+        trackAvailableUpdates([], []);
         panel = document.createElement('sl-tab-panel');
         workspace = document.createElement('cm-settings-workspace');
         panel.appendChild(workspace);
