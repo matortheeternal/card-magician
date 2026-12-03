@@ -60,6 +60,16 @@ export const rarityOrderField = {
     ]
 };
 
+export const designerField = {
+    id: 'designer',
+    label: L`Default Designer`,
+};
+
+export const footnoteField = {
+    id: 'footnote',
+    label: L`Default Footnote`,
+};
+
 export const symbolField = {
     id: 'symbol',
     label: L`Set Symbol`,
@@ -78,5 +88,7 @@ export default [
     languageField,
     collectorNumberFormatField,
     rarityOrderField,
+    designerField,
+    footnoteField,
     symbolField
 ];

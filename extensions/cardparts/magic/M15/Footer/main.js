@@ -26,6 +26,8 @@ export default class FooterModule extends CardMagicianModule {
             this.fields.map(field => [field.id, field])
         );
         fields.illustrator.placeholder = activeProject.illustrator;
+        fields.designer.placeholder = activeProject.designer;
+        fields.footnote.placeholder = activeProject.footnote;
         fields.setCode.placeholder = activeProject.setCode;
         fields.language.placeholder = activeProject.language;
         fields.legalText.placeholder = activeProject.legalText;
@@ -42,13 +44,13 @@ export default class FooterModule extends CardMagicianModule {
             'rarityCharacter', 'autoCollectorNumber', 'collectorNumber',
             'setCode', 'language', 'illustrator', 'designer'
         ], () => this.requestRender({ render: 'renderInfo' }));
-        watch(activeProject, ['rarityOrder', 'language', 'illustrator', 'setCode'],
-              () => this.requestRender({ render: 'renderInfo' })
-        );
+        watch(activeProject, [
+            'rarityOrder', 'language', 'illustrator', 'designer', 'setCode'
+        ], () => this.requestRender({ render: 'renderInfo' }));
         watch(card, ['footnote', 'legalText'],
               () => this.requestRender({ render: 'renderLegal' })
         );
-        watch(activeProject, 'legalText',
+        watch(activeProject, ['footnote', 'legalText'],
               () => this.requestRender({ render: 'renderLegal' })
         );
         watch(card, 'autoCollectorNumber',
@@ -74,10 +76,11 @@ export default class FooterModule extends CardMagicianModule {
 
     renderCredits(card) {
         const illustrator = card.illustrator || activeProject.illustrator || '';
+        const designer = card.designer || activeProject.designer || '';
         return (
             `<div class="credits">
                 ${this.renderCredit(illustrator, this.brushSvg)}
-                ${this.renderCredit(card.designer, this.wrenchSvg)}
+                ${this.renderCredit(designer, this.wrenchSvg)}
             </div>`
         );
     }
@@ -111,8 +114,9 @@ export default class FooterModule extends CardMagicianModule {
     }
 
     renderFootnote(card) {
-        if (!card.footnote) return '';
-        return `<div class="footnote">${this.escapeHTML(card.footnote)}</div>`;
+        const footnote = card.footnote || activeProject.footnote;
+        if (!footnote) return '';
+        return `<div class="footnote">${this.escapeHTML(footnote)}</div>`;
     }
 
     renderLegal(card) {
