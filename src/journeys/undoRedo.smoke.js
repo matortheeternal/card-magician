@@ -486,12 +486,16 @@ describe('Undo and redo', () => {
             expect(templateField().value).toBe('auto');
         });
 
-        it('keeps type edits made while a picked template loads', async () => {
+        it('blocks the card form while a picked template loads', async () => {
             await changeTemplate('magic/M15/Main');
             delayCardFaceLoads(300);
+            const form = document.querySelector('cm-card-form');
             const picker = await openTemplatePicker();
             picker.firstResult.click();
+            await eventually(() => activeEditorCard.front.template === 'auto');
+            expect(form.inert).toBeTrue();
             await templateChange();
+            expect(form.inert).toBeFalse();
             await setCardFields({ superType: 'Enchantment Creature', subType: 'Saga' });
             await flushCard();
             await eventually(() =>

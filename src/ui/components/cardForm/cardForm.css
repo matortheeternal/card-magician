@@ -38,6 +38,11 @@ sl-details[open]::part(header) {
     border-bottom: 1px solid var(--sl-input-border-color);
 }
 
+cm-card-form[inert] {
+    opacity: 0.6;
+    transition: opacity var(--sl-transition-fast) var(--sl-transition-fast);
+}
+
 sl-details::part(header) {
     padding: var(--sl-spacing-small);
 }

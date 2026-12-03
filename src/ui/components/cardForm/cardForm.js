@@ -306,6 +306,12 @@ class CardForm extends ReactiveComponent {
 
     async applyTemplateChange(card, faceId, value) {
         if (!this.isEditing(card)) return;
+        this.inert = true;
+        await this.replaceTemplate(card, faceId, value)
+            .finally(() => { this.inert = false; });
+    }
+
+    async replaceTemplate(card, faceId, value) {
         await flushPendingCardSaves();
         if (!this.isEditing(card)) return;
         const field = this.getTemplateField(faceId);
