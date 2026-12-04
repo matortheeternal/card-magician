@@ -36,6 +36,7 @@ import MagicSettings from './ui/settings/MagicSettings.js';
 import SetIconEditorSettings from './ui/settings/SetIconEditorSettings.js';
 import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
 import CustomManaSymbolSettings from './ui/settings/CustomManaSymbolSettings.js';
+import CustomStampSettings from './ui/settings/CustomStampSettings.js';
 import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import CardStamps from './domain/stamps/CardStamps.js';
@@ -133,6 +134,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.registerSettings(MechanicSettings);
         this.registerSettings(FaceSymbolSettings);
         this.registerSettings(CustomManaSymbolSettings);
+        this.registerSettings(CustomStampSettings);
         this.registerSettings(SetIconEditorSettings);
         this.registerSettings(MagicProjectDetails);
         for (const inspection of [...pieInspections(), ...CARD_INSPECTIONS])

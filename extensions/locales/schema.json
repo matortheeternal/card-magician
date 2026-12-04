@@ -77,7 +77,10 @@
     "After Collector Number": 1,
     "EN": 2,
     "Default Stamp": 1,
-    "Stamp Behavior": 1
+    "Stamp Behavior": 1,
+    "Custom Stamps": 1,
+    "Create and manage custom security stamps.": 1,
+    "Add Stamp": 1
   },
   "display-card": {
     "Turn over": 1

@@ -31,7 +31,9 @@ export default class CardStamps {
     }
 
     get customKinds() {
-        return this.customStampManager.collection.map(customKind);
+        return this.customStampManager.collection
+            .filter(stamp => stamp.image?.imageUrl)
+            .map(customKind);
     }
 
     get kinds() {

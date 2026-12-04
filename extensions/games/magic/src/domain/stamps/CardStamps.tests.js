@@ -30,9 +30,12 @@ describe('Card stamps', () => {
         manager.collection = [{
             id: 'custom_owl', name: 'Owl', backing: 'triangle',
             image: { imageUrl: 'owl.png' }
+        }, {
+            id: 'custom_blank', name: 'Blank', backing: 'round'
         }];
         const owl = stamps.findKind('custom_owl');
         expect(owl.imageUrls).toEqual({ holo: 'owl.png', flat: 'owl.png' });
+        expect(stamps.findKind('custom_blank')).toBeUndefined();
         expect(defaultStamp({ defaultStamp: 'custom_owl' }, 'rare'))
             .toEqual(['custom_owl']);
     });
