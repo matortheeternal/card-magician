@@ -3,12 +3,14 @@ import Border from '../../Frame/src/mixins/Border.js';
 import PT from '../../Frame/src/mixins/PT.js';
 import TopFrame from './mixins/TopFrame.js';
 import BottomFrame from './mixins/BottomFrame.js';
+import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
 export default class AftermathFrame extends CardFrame.with(
     TopFrame,
     BottomFrame,
     Border,
     PT,
+    StampBacking,
 ) {
     static matches() {
         return true;

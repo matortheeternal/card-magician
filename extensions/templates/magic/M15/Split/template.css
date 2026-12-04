@@ -103,3 +103,15 @@
 :host(.back) :is(.split-top, .split-bottom) module-container[module="Type"] {
     color: black !important;
 }
+
+module-container[module="Stamp"] {
+    .stamp-backing {
+        left: 165px;
+        top: 477px;
+        width: 46px;
+    }
+
+    .stamp {
+        top: 478px;
+    }
+}

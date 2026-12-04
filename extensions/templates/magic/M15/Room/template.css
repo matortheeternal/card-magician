@@ -115,3 +115,15 @@
 :host(.back) module-container[module="Name"] {
     color: black !important;
 }
+
+module-container[module="Stamp"] {
+    .stamp-backing {
+        left: 165px;
+        top: 477px;
+        width: 46px;
+    }
+
+    .stamp {
+        top: 478px;
+    }
+}
