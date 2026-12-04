@@ -103,11 +103,9 @@ export default class TextModule extends CardMagicianModule {
 
     getAvoidSelectors(card) {
         if (card.hasLevels?.()) return [];
-        const a = [];
+        const a = [`module-container[module='Stamp']`];
         if (card.showPT || card.showNotchPT)
             a.push(`module-container[module='PT']`);
-        if (card.showStamp)
-            a.push(`module-container[module='Stamp']`);
         return a;
     }
 
