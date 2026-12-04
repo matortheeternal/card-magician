@@ -1,4 +1,3 @@
-import { ActivationCost, ManaCost } from 'mana-scribe';
 import ImageFieldValue from '../../card/ImageFieldValue.js';
 import faceSymbolMap from './faceSymbolMap.js';
 
@@ -21,7 +20,7 @@ function convertSymbols(str) {
     if (!str) return '';
     const expr = SYMBOL_TAG_PATTERN;
     return str.replaceAll(expr, (match, g1) => {
-        return ActivationCost.parse(g1).toString(true);
+        return activeGame.ManaScribe.ActivationCost.parse(g1).toString(true);
     }).replaceAll('–', '-');
 }
 
@@ -81,7 +80,7 @@ function importCredit(slot) {
 
 export const tokenPropImporters = {
     casting_cost: (value, cmCardFace) => {
-        const cost = ManaCost.parse(value);
+        const cost = activeGame.ManaScribe.ManaCost.parse(value);
         cmCardFace.colorOverride = cost.colors.map(c => c.toLowerCase());
     },
 };
@@ -107,7 +106,7 @@ export default {
     name: (value, cmCardFace) => cmCardFace.name = value,
     alias: (value, cmCardFace) => cmCardFace.alias = value,
     casting_cost: (value, cmCardFace) => {
-        cmCardFace.manaCost = ManaCost.parse(value);
+        cmCardFace.manaCost = activeGame.ManaScribe.ManaCost.parse(value);
     },
     image: async (value, cmCardFace, adapter) => {
         const blob = await adapter.getImage(value);
