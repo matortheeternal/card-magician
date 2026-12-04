@@ -67,7 +67,7 @@ export default class FrameModule extends CardMagicianModule {
             'parent', 'frame', 'artSize', 'hybridStyle', 'hybridBlendStyle', 'crownStyle',
             'nyxStyle', 'vehicleStyle', 'snowStyle', 'scrollsStyle', 'draftStyle',
             'miracleStyle', 'ubStyle', 'meldStyle', 'otherFrameOptions', 'borderColor',
-            'resolvedFaceSymbol'
+            'resolvedFaceSymbol', 'resolvedStamp'
         ], () => this.updateFrame(card));
     }
 

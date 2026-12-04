@@ -14,6 +14,7 @@ import PT from './mixins/PT.js';
 import LevelPTs from './mixins/LevelPTs.js';
 import NyxTrim from './mixins/NyxTrim.js';
 import Alias from './mixins/Alias.js';
+import StampBacking from './mixins/StampBacking.js';
 
 export default class StandardFrame extends CardFrame.with(
     Frame,
@@ -31,6 +32,7 @@ export default class StandardFrame extends CardFrame.with(
     Alias,
     PT,
     LevelPTs,
+    StampBacking,
 ) {
     static matches() {
         return true;
