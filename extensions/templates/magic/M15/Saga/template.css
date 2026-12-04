@@ -22,7 +22,9 @@
 }
 
 module-container[module="Stamp"] {
+    left: 165px;
     top: 473px;
+    width: 46px;
     height: 43px;
 
     &:has(.triangle) {
@@ -30,6 +32,7 @@ module-container[module="Stamp"] {
     }
 
     .stamp {
+        left: 1px;
         top: 0;
     }
 }
