@@ -11,7 +11,12 @@ cm-color {
     display: flex;
     flex-direction: column;
 
+    > sl-color-picker {
+        display: flex;
+    }
+
     > sl-color-picker::part(trigger) {
+        display: block;
         border-radius: 0;
         width: 100px;
     }
