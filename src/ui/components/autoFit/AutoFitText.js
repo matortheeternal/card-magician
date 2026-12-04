@@ -83,8 +83,22 @@ class AutoFitText extends AutoFit {
         super.fit();
     }
 
+    applyFit(size) {
+        this.checkFit(size);
+    }
+
     checkFit(size) {
         this.style.fontSize = `${size}px`;
+        return this.fitsAligned(false) || this.fitsRaised();
+    }
+
+    fitsRaised() {
+        if (!this.forbiddenRects.length) return false;
+        return this.fitsAligned(true);
+    }
+
+    fitsAligned(raised) {
+        this.toggleAttribute('raised', raised);
         const fitsWidth = this.scrollWidth <= this.clientWidth;
         const fitsHeight = this.scrollHeight <= this.clientHeight;
         return fitsWidth && fitsHeight && !this.textIntersects();

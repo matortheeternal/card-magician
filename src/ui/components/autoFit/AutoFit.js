@@ -125,7 +125,11 @@ export default class AutoFit extends HTMLElement {
             this.checkFit.bind(this),
             6
         );
-        this.style.fontSize = `${best}px`;
+        this.applyFit(best);
         emit(this, 'text-resized', this);
+    }
+
+    applyFit(size) {
+        this.style.fontSize = `${size}px`;
     }
 }

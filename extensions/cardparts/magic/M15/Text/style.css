@@ -37,6 +37,10 @@ module-container[module="Text"] {
     margin-top: var(--chop-top);
     margin-bottom: var(--chop-bottom);
 
+    &[raised] {
+        justify-content: flex-start;
+    }
+
     &.flag-padding {
         padding-bottom: 20px;
     }
