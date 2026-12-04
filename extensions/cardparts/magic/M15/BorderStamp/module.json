@@ -1,0 +1,11 @@
+{
+  "id": "magic/M15/BorderStamp",
+  "gameId": "magic",
+  "description": "Defines M15 security stamps backed by a tab in the card's border color.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": {
+    "magic/M15/Stamp": "^1.0"
+  }
+}

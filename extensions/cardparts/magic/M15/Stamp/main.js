@@ -41,11 +41,14 @@ export default class StampModule extends CardMagicianModule {
             : option;
     }
 
-    updateStamp(card) {
+    async updateStamp(card) {
         card.resolvedStamp = this.resolveStamp(card) ?? null;
         changed(card, 'resolvedStamp');
+        await this.prepareBacking(card);
         this.requestRender();
     }
+
+    async prepareBacking(card) {}
 
     bind(card, watch) {
         watch(card, ['cardStamp', 'rarity'], () => this.updateStamp(card));
@@ -59,9 +62,13 @@ export default class StampModule extends CardMagicianModule {
         if (!stamp?.imageUrl) return;
         return (
             `<div class="card-stamp ${stamp.backing}">
-                <div class="stamp-backing"></div>
+                ${this.renderBacking(card)}
                 <img class="stamp" src="${stamp.imageUrl}" />
             </div>`
         );
+    }
+
+    renderBacking() {
+        return '<div class="stamp-backing"></div>';
     }
 }
