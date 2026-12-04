@@ -5,6 +5,11 @@ import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 const L = localize('card-form');
 
+function maxLengthAttribute(field) {
+    if (!field.maxLength) return '';
+    return `maxlength="${field.maxLength}"`;
+}
+
 export default class InputField extends FieldComponent {
     static tagName = 'cm-input';
     #inspectionFindings = [];
@@ -61,6 +66,7 @@ export default class InputField extends FieldComponent {
               placeholder="${esc(this.field.placeholder || '')}"
               autocomplete="off"
               type="${this.field.inputType || 'text'}"
+              ${maxLengthAttribute(this.field)}
             ></sl-input>`
         );
         this.loadValue();
