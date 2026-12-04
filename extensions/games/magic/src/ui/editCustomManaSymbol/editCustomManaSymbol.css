@@ -1,0 +1,83 @@
+:is(cm-edit-colored-mana-symbol, cm-edit-typed-mana-symbol, cm-edit-non-mana-symbol) {
+    position: relative;
+    border: 1px solid var(--sl-color-neutral-600);
+    border-radius: var(--sl-border-radius-medium);
+    padding: var(--sl-spacing-medium);
+    background: var(--sl-color-neutral-100);
+    box-shadow: var(--sl-shadow-large);
+
+    header {
+        padding-right: var(--sl-spacing-x-large);
+    }
+
+    header sl-icon-button {
+        position: absolute;
+        top: var(--sl-spacing-3x-small);
+        right: var(--sl-spacing-3x-small);
+    }
+
+    header sl-icon-button::part(base) {
+        color: var(--sl-color-danger-600);
+    }
+
+    .identity-fields {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--sl-spacing-small);
+
+        > form-field {
+            flex: none;
+            width: 4.5rem;
+        }
+
+        > form-field[field-id="name"] {
+            flex: 1;
+            width: auto;
+        }
+
+        cm-color > sl-color-picker::part(trigger) {
+            width: 4.5rem;
+            height: var(--sl-input-height-small);
+        }
+    }
+
+    .registration-error {
+        display: block;
+        margin-top: var(--sl-spacing-x-small);
+        color: var(--sl-color-danger-600);
+    }
+
+    .symbol-preview {
+        margin-top: var(--sl-spacing-small);
+    }
+
+    .symbol-preview > small {
+        font-weight: var(--sl-font-weight-semibold);
+        color: var(--sl-input-label-color);
+    }
+
+    :is(.registration-error, .symbol-preview)[hidden] {
+        display: none;
+    }
+
+    .preview-symbols {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sl-spacing-x-small);
+        margin-top: var(--sl-spacing-3x-small);
+    }
+
+    .preview-symbols abbr.sym {
+        width: 2rem;
+        height: 2rem;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .preview-symbols abbr.sym.oversized {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+}

@@ -1,0 +1,15 @@
+cm-settings-workspace .content-container > cm-custom-mana-symbol-settings {
+    width: 50rem;
+}
+
+cm-custom-mana-symbol-settings {
+    .symbol-availability {
+        margin-top: 0;
+    }
+
+    .items-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: var(--sl-spacing-medium);
+    }
+}
