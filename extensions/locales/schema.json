@@ -75,7 +75,9 @@
     "Default Footnote": 1,
     "Before Collector Number": 1,
     "After Collector Number": 1,
-    "EN": 2
+    "EN": 2,
+    "Default Stamp": 1,
+    "Stamp Behavior": 1
   },
   "display-card": {
     "Turn over": 1
@@ -313,5 +315,18 @@
     "Includes reminder text; excludes mana symbols and formatting.": 1,
     "Rules text length by color and rarity": 1,
     "Wordiest cards": 1
+  },
+  "game-magic-stamps": {
+    "Standard": 1,
+    "Universes Beyond": 1,
+    "Acorn": 1,
+    "Heart": 1,
+    "Alchemy": 1,
+    "Alchemy (Old)": 1,
+    "Rares holostamped": 1,
+    "Rares holostamped, others flatstamped": 1,
+    "All holostamped": 1,
+    "All flatstamped": 1,
+    "All unstamped": 1
   }
 }

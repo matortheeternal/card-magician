@@ -33,3 +33,19 @@ describe('Magic auto numbering', () => {
         }
     });
 });
+
+describe('Magic project stamp defaults', () => {
+    useGame('magic');
+
+    it('holostamps rares in new projects', () => {
+        expect(new activeGame.Project().stampBehavior).toBe('raresHolo');
+    });
+
+    it('leaves projects from before stamps unstamped', () => {
+        const project = new activeGame.Project({ version: 1 });
+        expect(project.stampBehavior).toBe('none');
+        expect(project.version).toBe(2);
+        const chosen = new activeGame.Project({ version: 1, stampBehavior: 'allHolo' });
+        expect(chosen.stampBehavior).toBe('allHolo');
+    });
+});

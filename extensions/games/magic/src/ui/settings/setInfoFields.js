@@ -1,4 +1,5 @@
 import defaultSetSymbol from './defaultSymbol.svg.js';
+import stampBehaviors from '../../domain/stamps/stampBehaviors.js';
 
 const L = localize('game-magic');
 
@@ -70,6 +71,24 @@ export const footnoteField = {
     label: L`Default Footnote`,
 };
 
+export const defaultStampField = {
+    id: 'defaultStamp',
+    label: L`Default Stamp`,
+    type: 'select',
+    default: 'standard',
+    get options() {
+        return activeGame.stamps.kinds.map(({ id, name }) => ({ id, name }));
+    }
+};
+
+export const stampBehaviorField = {
+    id: 'stampBehavior',
+    label: L`Stamp Behavior`,
+    type: 'select',
+    default: 'raresHolo',
+    options: stampBehaviors.map(({ id, name }) => ({ id, name }))
+};
+
 export const symbolField = {
     id: 'symbol',
     label: L`Set Symbol`,
@@ -90,5 +109,7 @@ export default [
     rarityOrderField,
     designerField,
     footnoteField,
+    defaultStampField,
+    stampBehaviorField,
     symbolField
 ];

@@ -38,6 +38,7 @@ import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
 import CustomManaSymbolSettings from './ui/settings/CustomManaSymbolSettings.js';
 import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
+import CardStamps from './domain/stamps/CardStamps.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -125,6 +126,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         });
         await this.faceSymbolManager.load();
         await this.loadCustomManaSymbols();
+        await this.loadStamps();
         this.autoNumberCards = autoNumberCards;
         this.registerSettings(MagicSettings);
         this.registerSettings(MagicEditorSettings);
@@ -156,6 +158,18 @@ export default class MagicTheGathering extends CardMagicianGame {
         await this.customManaSymbols.refresh().catch(error => {
             log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
         });
+    }
+
+    async loadStamps() {
+        this.customStampManager = this.manageCollection({
+            path: () => [appEnvironment.paths.data, 'magic', 'customStamps.yml'],
+            matches: (stamp, name) => stamp.name === name,
+            next: tryCount => `Custom Stamp`
+                + (tryCount <= 1 ? '' : ` ${tryCount}`),
+            create: name => ({ id: `custom_${randomId()}`, name, backing: 'round' })
+        });
+        await this.customStampManager.load();
+        this.stamps = new CardStamps(this.customStampManager);
     }
 
     prepareRulesSyntax(project) {

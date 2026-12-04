@@ -4,9 +4,15 @@ import ProjectKeywordIndex from './domain/ProjectKeywordIndex.js';
 import { autoNumberCards } from './domain/autoNumber.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 
-const SET_FILE_VERSION = 1;
+const SET_FILE_VERSION = 2;
+const FIRST_STAMPED_VERSION = 2;
 const BACKGROUND_KEYWORD_THRESHOLD = 256;
 const LEGACY_EDITOR_SETTINGS = ['suggestOracleTags', 'highlightUnrecognizedRules'];
+
+function stampDefaults(data) {
+    const predatesStamps = data.version < FIRST_STAMPED_VERSION;
+    return predatesStamps ? { stampBehavior: 'none' } : {};
+}
 
 export default class MagicProject extends CardMagicianProject {
     #keywordIndex = new ProjectKeywordIndex(this);
@@ -15,11 +21,12 @@ export default class MagicProject extends CardMagicianProject {
         const info = activeGame.initializeFields(setInfoFields);
         super({
             game: 'magic',
-            version: SET_FILE_VERSION,
             defaultBackImage: activeGame.resolveAsset('back.png'),
             pack: defaultPackStructure(),
             ...info,
-            ...data
+            ...stampDefaults(data),
+            ...data,
+            version: SET_FILE_VERSION
         });
     }
 
