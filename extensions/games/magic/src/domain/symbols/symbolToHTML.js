@@ -86,6 +86,8 @@ function circleWithText(ctx, sym, size) {
 }
 
 export function symbolToHTML(ctx, sym, size) {
+    const artwork = ctx.customManaSymbols.artwork(sym, size);
+    if (artwork) return symbolAbbr(artwork.url, '', artwork.oversized);
     const adapter = imagePathAdapters.find(adapter => adapter.match(sym));
     if (!adapter && sym.raw.length > 1)
         return noSymbol(sym);

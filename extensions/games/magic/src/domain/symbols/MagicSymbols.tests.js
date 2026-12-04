@@ -1,8 +1,22 @@
+import { symbolRegistry } from 'mana-scribe';
 import MagicSymbols from './MagicSymbols.js';
+import CustomManaSymbols from './custom/CustomManaSymbols.js';
+
+const GLYPH = 'data:image/png;base64,iVBORw0KGgo=';
 
 describe('Magic game symbols', () => {
+    const manager = { collection: [] };
+    const customManaSymbols = new CustomManaSymbols(
+        symbolRegistry, manager, async () => GLYPH
+    );
     const symbols = new MagicSymbols({
-        resolveAsset: path => `games/magic/assets/${path}`
+        resolveAsset: path => `games/magic/assets/${path}`,
+        customManaSymbols
+    });
+
+    afterEach(async () => {
+        manager.collection = [];
+        await customManaSymbols.refresh();
     });
 
     it('installs bound symbol methods without adding them to saved data', () => {
@@ -43,6 +57,25 @@ describe('Magic game symbols', () => {
         ]);
         expect(html).toContain('games/magic/assets/symbols/flat/circle.png');
         expect(html).toContain('>A</abbr>');
+    });
+
+    it('renders generated artwork for custom mana symbols', async () => {
+        manager.collection = [
+            { symbol: 'o', name: 'Orange', kind: 'color', color: '#ff8800' },
+            {
+                symbol: 'K', name: 'Kindling', kind: 'nonMana',
+                image: { imageUrl: 'k.png' }
+            }
+        ];
+        await customManaSymbols.refresh();
+        const html = symbols.symbolsToHTML(symbols.parseSymbols('{O}{W/O}{K}', false));
+        expect(html).toContain(
+            `<abbr class="sym" style="background-image: url('data:image/svg+xml;base64,`
+        );
+        expect(html).toContain('class="sym oversized"');
+        expect(html).toContain(`url('k.png')`);
+        expect(html).not.toContain('single/o.png');
+        expect(html).not.toContain('hybrid2');
     });
 
     it('uses individual icons for multicolor cards and one for hybrid mana', () => {

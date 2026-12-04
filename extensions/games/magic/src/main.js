@@ -35,6 +35,8 @@ import MagicEditorSettings from './ui/settings/MagicEditorSettings.js';
 import MagicSettings from './ui/settings/MagicSettings.js';
 import SetIconEditorSettings from './ui/settings/SetIconEditorSettings.js';
 import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
+import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
+import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -121,6 +123,7 @@ export default class MagicTheGathering extends CardMagicianGame {
             create: name => ({ id: `custom_${randomId()}`, name })
         });
         await this.faceSymbolManager.load();
+        await this.loadCustomManaSymbols();
         this.autoNumberCards = autoNumberCards;
         this.registerSettings(MagicSettings);
         this.registerSettings(MagicEditorSettings);
@@ -135,6 +138,22 @@ export default class MagicTheGathering extends CardMagicianGame {
             'mtg', () => mtg(), await this.loadFile('hljsMtg.css')
         );
         this.setupSearch();
+    }
+
+    async loadCustomManaSymbols() {
+        this.customManaSymbolManager = this.manageCollection({
+            path: () => [appEnvironment.paths.data, 'magic', 'customManaSymbols.yml'],
+            matches: (manaSymbol, name) => manaSymbol.name === name,
+            create: name => ({ id: `custom_${randomId()}`, name })
+        });
+        await this.customManaSymbolManager.load();
+        this.customManaSymbols = new CustomManaSymbols(
+            ManaScribe.symbolRegistry, this.customManaSymbolManager,
+            path => loadDataUrl('/' + this.resolveAsset(path))
+        );
+        await this.customManaSymbols.refresh().catch(error => {
+            log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
+        });
     }
 
     prepareRulesSyntax(project) {

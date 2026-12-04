@@ -1,0 +1,125 @@
+import { ActivationCost, ManaCost, symbolRegistry } from 'mana-scribe';
+import CustomManaSymbols from './CustomManaSymbols.js';
+
+const GLYPH = 'data:image/png;base64,iVBORw0KGgo=';
+
+function decodeSvg({ url }) {
+    return atob(url.slice('data:image/svg+xml;base64,'.length));
+}
+
+describe('Custom mana symbols', () => {
+    const manager = { collection: [] };
+    const loadAsset = jasmine.createSpy('loadAsset').and.callFake(async path => {
+        return `${GLYPH}#${path}`;
+    });
+    const customSymbols = new CustomManaSymbols(symbolRegistry, manager, loadAsset);
+
+    async function register(...items) {
+        manager.collection = items;
+        await customSymbols.refresh();
+        return items;
+    }
+
+    function artwork(text, size = 'flat') {
+        const [symbol] = ActivationCost.parse(text).symbols;
+        return customSymbols.artwork(symbol, size);
+    }
+
+    afterEach(() => register());
+
+    it('registers each kind with mana-scribe', async () => {
+        await register(
+            { symbol: 'o', name: 'Orange', kind: 'color' },
+            { symbol: 'M', name: 'Mechanical', kind: 'manaType' },
+            { symbol: 'K', name: 'Kindling', kind: 'nonMana' }
+        );
+        expect(ManaCost.parse('{2}{O}').colors).toEqual(['O']);
+        expect(ActivationCost.parse('{M}{K}').symbols.map(symbol => symbol.type))
+            .toEqual(['typedMana', 'nonMana']);
+        expect(ManaCost.parse('{K}').remainingStr).toBe('{K}');
+    });
+
+    it('skips items whose kind is unknown', async () => {
+        await register({ symbol: 'O', name: 'Orange', kind: 'retired' });
+        expect(customSymbols.isCustom('O')).toBeFalse();
+        expect(symbolRegistry.colorKeys).not.toContain('O');
+    });
+
+    it('reports conflicts and keeps the symbols they conflict with', async () => {
+        const [energy, blank, tap] = await register(
+            { symbol: 'E', name: 'Ember', kind: 'color' },
+            { symbol: '', name: 'Blank', kind: 'color' },
+            { symbol: 'T', name: 'Teal', kind: 'color' }
+        );
+        expect(customSymbols.errorFor(energy)).toContain('already in use');
+        expect(customSymbols.errorFor(blank)).toContain('single character');
+        expect(customSymbols.errorFor(tap)).toContain('cannot be used');
+        await register();
+        expect(symbolRegistry.nonManaSymbolKeys).toContain('E');
+        expect(ActivationCost.parse('{T}').symbols[0].type).toBe('tap');
+    });
+
+    it('retries a symbol once the conflicting one is removed', async () => {
+        const [first, second] = await register(
+            { symbol: 'O', name: 'Orange', kind: 'color' },
+            { symbol: 'O', name: 'Ochre', kind: 'manaType' }
+        );
+        expect(customSymbols.errorFor(second)).toContain('already in use');
+        await register(second);
+        expect(customSymbols.errorFor(second)).toBe('');
+        expect(customSymbols.errorFor(first)).toBe('');
+        expect(symbolRegistry.manaTypeKeys).toContain('O');
+    });
+
+    it('lists the letters that are still available', async () => {
+        expect(customSymbols.availableLetters).toContain('O');
+        expect(customSymbols.availableLetters).not.toContain('W');
+        expect(customSymbols.availableLetters).not.toContain('T');
+        await register({ symbol: 'O', name: 'Orange', kind: 'color' });
+        expect(customSymbols.availableLetters).not.toContain('O');
+    });
+
+    it('draws a colored symbol from its color and glyph', async () => {
+        await register({
+            symbol: 'O', name: 'Orange', kind: 'color', color: '#ff8800',
+            glyph: { imageUrl: GLYPH }
+        });
+        const flat = decodeSvg(artwork('{O}'));
+        expect(flat).toContain('fill="#ff8800"');
+        expect(flat).toContain(`href="${GLYPH}"`);
+        expect(flat).toContain('width="160" height="160"');
+        expect(decodeSvg(artwork('{O}', 'tall'))).toContain('width="165" height="178"');
+    });
+
+    it('draws a letter without a glyph and ignores invalid colors', async () => {
+        await register({ symbol: 'O', name: 'Orange', kind: 'color', color: 'orange' });
+        const svg = decodeSvg(artwork('{O}'));
+        expect(svg).toContain('>O</text>');
+        expect(svg).not.toContain('fill="orange"');
+    });
+
+    it('draws hybrids that combine custom and base colors', async () => {
+        await register({ symbol: 'O', name: 'Orange', kind: 'color', color: '#ff8800' });
+        for (const text of ['{W/O}', '{2/O}', '{C/O}']) {
+            const result = artwork(text);
+            expect(result.oversized).withContext(text).toBeTrue();
+            expect(decodeSvg(result)).withContext(text).toContain('fill="#ff8800"');
+        }
+        expect(decodeSvg(artwork('{W/O}'))).toContain('symbols/glyphs/w.png');
+        expect(decodeSvg(artwork('{2/O}'))).toContain('symbols/glyphs/2.png');
+        expect(decodeSvg(artwork('{O/H}'))).toContain('symbols/glyphs/h.png');
+    });
+
+    it('uses a non-mana symbol image as is', async () => {
+        await register({
+            symbol: 'K', name: 'Kindling', kind: 'nonMana', image: { imageUrl: 'k.png' }
+        });
+        expect(artwork('{K}')).toEqual({ url: 'k.png', oversized: false });
+    });
+
+    it('leaves built-in symbols to the asset renderer', async () => {
+        await register({ symbol: 'O', name: 'Orange', kind: 'color' });
+        for (const text of ['{W}', '{W/U}', '{2/W}', '{T}', '{E}'])
+            expect(artwork(text)).withContext(text).toBeNull();
+    });
+});
