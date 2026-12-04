@@ -20,3 +20,15 @@
 .text-box {
     position: relative;
 }
+
+module-container[module="Stamp"] {
+    .stamp-backing {
+        left: 165px;
+        top: 475px;
+        width: 46px;
+    }
+
+    .stamp {
+        top: 477px;
+    }
+}

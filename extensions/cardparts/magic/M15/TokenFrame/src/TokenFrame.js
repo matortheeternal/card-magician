@@ -7,6 +7,7 @@ import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
 import Border from '../../Frame/src/mixins/Border.js';
 import Crowns from '../../Frame/src/mixins/Crowns.js';
 import PT from '../../Frame/src/mixins/PT.js';
+import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
 export default class TokenFrame extends CardFrame.with(
     Frame,
@@ -16,7 +17,8 @@ export default class TokenFrame extends CardFrame.with(
     NyxTrim,
     Border,
     Crowns,
-    PT
+    PT,
+    StampBacking,
 ) {
     static matches() {
         return true;

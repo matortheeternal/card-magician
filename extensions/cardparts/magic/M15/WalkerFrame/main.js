@@ -42,7 +42,8 @@ export default class WalkerFrameModule extends FrameModule {
     bind(card, watch) {
         watch(card, [
             'colorIdentity', 'superType', 'subType', 'rulesHTML', 'parent', 'frame',
-            'artSize', 'meldStyle', 'otherFrameOptions', 'faceSymbol', 'abilityRects'
+            'artSize', 'meldStyle', 'otherFrameOptions', 'faceSymbol', 'abilityRects',
+            'resolvedStamp'
         ], () => this.updateFrame(card));
     }
 }

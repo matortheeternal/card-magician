@@ -4,6 +4,7 @@ import TrimMasks from '../../Frame/src/mixins/TrimMasks.js';
 import Border from '../../Frame/src/mixins/Border.js';
 import Node from '../../Frame/src/mixins/Node.js';
 import WalkerAbilities from './WalkerAbilities.js';
+import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
 export default class WalkerFrame extends CardFrame.with(
     Frame,
@@ -11,6 +12,7 @@ export default class WalkerFrame extends CardFrame.with(
     Border,
     Node,
     WalkerAbilities,
+    StampBacking,
 ) {
     get frameExt() {
         return '.png';

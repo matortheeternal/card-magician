@@ -14,6 +14,7 @@ import Binding from './mixins/Binding.js';
 import LeftPage from './mixins/LeftPage.js';
 import RightPage from './mixins/RightPage.js';
 import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
+import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
 export default class AdventureFrame extends CardFrame.with(
     Frame,
@@ -30,7 +31,8 @@ export default class AdventureFrame extends CardFrame.with(
     PT,
     Binding,
     LeftPage,
-    RightPage
+    RightPage,
+    StampBacking,
 ) {
     static matches() {
         return true;

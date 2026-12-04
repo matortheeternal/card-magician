@@ -10,6 +10,7 @@ import PT from '../../Frame/src/mixins/PT.js';
 import Bookmark from './Bookmark.js';
 import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
 import BookmarkStripe from './BookmarkStripe.js';
+import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
 export default class SagaFrame extends CardFrame.with(
     Frame,
@@ -23,6 +24,7 @@ export default class SagaFrame extends CardFrame.with(
     Bookmark,
     BookmarkStripe,
     PT,
+    StampBacking,
 ) {
     static matches() {
         return true;

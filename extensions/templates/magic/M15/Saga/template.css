@@ -20,3 +20,17 @@
         right: unset;
     }
 }
+
+module-container[module="Stamp"] {
+    .round .stamp-backing {
+        top: 473px;
+    }
+
+    .triangle .stamp-backing {
+        top: 475px;
+    }
+
+    .triangle .stamp {
+        top: 475px;
+    }
+}
