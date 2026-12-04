@@ -56,7 +56,7 @@ const imagePathAdapters = [{
     },
     resolve: (sym, size) => `${size}/single/${getKey(sym)}.png`,
 }, {
-    match: sym => sym.raw === 'E',
+    match: sym => sym.type === 'energy',
     resolve: () => `flat/single/e.png`
 }, {
     match: sym => sym.type === 'tap' || sym.type === 'untap',
