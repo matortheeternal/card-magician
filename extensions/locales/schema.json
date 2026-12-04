@@ -328,5 +328,12 @@
     "All holostamped": 1,
     "All flatstamped": 1,
     "All unstamped": 1
+  },
+  "module-M15-stamp": {
+    "Stamp": 1,
+    "Auto": 1,
+    "None": 1,
+    "Custom": 1,
+    "Flatstamped": 1
   }
 }

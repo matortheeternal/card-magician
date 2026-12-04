@@ -1,0 +1,8 @@
+{
+  "id": "magic/M15/Stamp",
+  "gameId": "magic",
+  "description": "Defines the M15 security stamp field and its rendering.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" }
+}
