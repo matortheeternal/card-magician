@@ -31,24 +31,40 @@ class AutoFitText extends AutoFit {
 
     constructor() {
         super();
+        this.avoidSelectors = [];
+        this.avoidedElements = [];
         this.forbiddenRects = [];
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        this.observeAvoidedElements();
     }
 
     attributeChangedCallback(name, _, value) {
-        if (name === 'avoid') this.updateForbiddenRects(value);
+        if (name === 'avoid') this.updateAvoidSelectors(value);
         super.attributeChangedCallback(name, _, value);
     }
 
-    updateForbiddenRects(value) {
-        const selectors = value.split(';')
+    updateAvoidSelectors(value) {
+        this.avoidSelectors = value.split(';')
             .map(s => s.trim())
             .filter(Boolean);
+        this.observeAvoidedElements();
+    }
+
+    observeAvoidedElements() {
+        for (const el of this.avoidedElements)
+            this.resizeObserver.unobserve(el);
         const root = this.getRootNode();
-        this.forbiddenRects = [];
-        selectors.forEach(selector => {
-            for (const el of root.querySelectorAll(selector))
-                this.forbiddenRects.push(...el.getClientRects());
-        });
+        this.avoidedElements = this.avoidSelectors
+            .flatMap(selector => [...root.querySelectorAll(selector)]);
+        for (const el of this.avoidedElements)
+            this.resizeObserver.observe(el);
+    }
+
+    get avoidedRects() {
+        return this.avoidedElements.flatMap(el => [...el.getClientRects()]);
     }
 
     intersectsForbidden(textRect) {
@@ -60,6 +76,11 @@ class AutoFitText extends AutoFit {
 
         const textRects = getTextRects(this, []);
         return textRects.some(textRect => this.intersectsForbidden(textRect));
+    }
+
+    fit() {
+        this.forbiddenRects = this.avoidedRects;
+        super.fit();
     }
 
     checkFit(size) {
