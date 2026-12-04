@@ -2,8 +2,10 @@ import M15AlteredImporter from './M15AlteredImporter.js';
 import { FRONT_CREDIT_FIELDS, onFace, skipped } from '../faceFields.js';
 
 const halvesFieldLocations = {
-    ...onFace('front', ['rarity', 'illustrator', 'border_color', ...FRONT_CREDIT_FIELDS]),
-    ...skipped(['rarity_2', 'illustrator_2', 'vorthos_box_2'])
+    ...onFace('front', [
+        'rarity', 'illustrator', 'border_color', 'card_stamp', ...FRONT_CREDIT_FIELDS
+    ]),
+    ...skipped(['rarity_2', 'illustrator_2', 'vorthos_box_2', 'card_stamp_2'])
 };
 
 export default class M15HalvesImporter extends M15AlteredImporter {

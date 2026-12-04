@@ -4,6 +4,7 @@ import * as progress from '../../../ui/systems/progressSystem.js';
 import MseFileAdapter from './MseFileAdapter.js';
 import { getStructure } from './cardStructureRegistry.js';
 import convertSetSymbol from './setSymbol/convertSetSymbol.js';
+import { convertDefaultStamp, convertStampBehavior } from './mseStamps.js';
 
 const L = localize('import-mse');
 const report = createReporter({ unit: 'ImportMSE', label: 'MSE Set Importer' });
@@ -59,6 +60,13 @@ const setInfoImporters = {
     copyright: (value, cmSet) => cmSet.legalText = value,
     set_code: (value, cmSet) => cmSet.setCode = value,
     set_language: (value, cmSet) => cmSet.language = value,
+    default_stamp: (value, cmSet) => {
+        if (value === 'none') cmSet.stampBehavior = 'none';
+        cmSet.defaultStamp = convertDefaultStamp(value);
+    },
+    stamp_behavior: (value, cmSet) => {
+        cmSet.stampBehavior ??= convertStampBehavior(value);
+    },
     symbol: async (value, cmSet, adapter) => {
         if (!value) return;
         try {

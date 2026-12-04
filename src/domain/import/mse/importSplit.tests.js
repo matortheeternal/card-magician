@@ -90,6 +90,15 @@ describe('MSE split import', () => {
         expect(front.bottom.fuseText).toBeUndefined();
     });
 
+    it('imports the stamp onto the whole card', async () => {
+        const { front } = await importSplit({
+            ...turnBurn, card_stamp: 'acorn', card_stamp_2: 'heart'
+        });
+        expect(front.cardStamp).toBe('acorn');
+        expect(front.top.cardStamp).toBeUndefined();
+        expect(front.bottom.cardStamp).toBeUndefined();
+    });
+
     it('leaves fuse text unset on unfused split cards', async () => {
         const { front } = await importSplit({ ...turnBurn, rule_text_3: '' });
         expect(front.fuseText).toBeUndefined();

@@ -233,3 +233,52 @@ describe('MSE set import into a Magic project', () => {
         expect(numbers.sort()).toEqual(['CC01', 'CC02']);
     });
 });
+
+describe('MSE security stamp import', () => {
+    useGame('magic');
+
+    async function importSet(setInfo, card) {
+        spyOn(MseFileAdapter, 'load').and.resolveTo({
+            setInfo: async () => ({
+                card, mse_version: '2.6.0', game: 'magic', game_version: '2026-09-06',
+                stylesheet: 'm15-altered', stylesheet_version: '2026-09-06',
+                set_info: setInfo
+            })
+        });
+        const [project] = await importMseFile('test.mse-set');
+        return project;
+    }
+
+    it('imports the stamp each card chose', async () => {
+        const project = await importSet({}, [
+            { name: 'Holo', card_stamp: 'universes beyond' },
+            { name: 'Flat', card_stamp: 'flatstamped alchemy old' },
+            { name: 'Bare', card_stamp: 'none' },
+            { name: 'Odd', card_stamp: 'iderp classicshifted teal' },
+            { name: 'Default' }
+        ]);
+        const stamps = Object.fromEntries(project.cards.map(card => {
+            return [card.front.name, card.front.cardStamp];
+        }));
+        expect(stamps).toEqual({
+            Holo: 'universes-beyond', Flat: 'flat/alchemy-old', Bare: 'none',
+            Odd: 'standard', Default: undefined
+        });
+    });
+
+    it('imports the set stamp defaults', async () => {
+        const project = await importSet({
+            default_stamp: 'heart',
+            stamp_behavior: 'UB, rares holostamped, others flatstamped'
+        }, [{ name: 'Card' }]);
+        expect(project.defaultStamp).toBe('heart');
+        expect(project.stampBehavior).toBe('raresHoloOthersFlat');
+    });
+
+    it('leaves a set unstamped when its default stamp is none', async () => {
+        const project = await importSet({
+            default_stamp: 'none', stamp_behavior: 'All holostamped'
+        }, [{ name: 'Card' }]);
+        expect(project.stampBehavior).toBe('none');
+    });
+});

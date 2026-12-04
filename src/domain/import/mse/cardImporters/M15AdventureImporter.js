@@ -3,7 +3,7 @@ import { onFace, skipped } from '../faceFields.js';
 
 const adventureFieldLocations = {
     ...onFace('front', ['additional_credit_2', 'additional_credit_brush_2']),
-    ...skipped(['illustrator_2', 'vorthos_box_2'])
+    ...skipped(['illustrator_2', 'vorthos_box_2', 'card_stamp_2'])
 };
 
 const pageStyleMap = [

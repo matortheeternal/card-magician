@@ -1,5 +1,6 @@
 import ImageFieldValue from '../../card/ImageFieldValue.js';
 import faceSymbolMap from './faceSymbolMap.js';
+import { convertCardStamp } from './mseStamps.js';
 
 const XML_TAG_PATTERN = /<[^>]*>/g;
 const DESIGNER_BRUSHES = ['mechanics', 'wide mechanics'];
@@ -137,6 +138,9 @@ export default {
     additional_credit_2: importCredit('_2'),
     additional_credit_3: importCredit('_3'),
     vorthos_box: (value, cmCardFace) => cmCardFace.footnote = stripTags(value),
+    card_stamp: (value, cmCardFace) => {
+        cmCardFace.cardStamp = convertCardStamp(value);
+    },
     border_color: (value, cmCardFace) => {
         cmCardFace.borderColor = parseRgbStringToHex(value);
     },
