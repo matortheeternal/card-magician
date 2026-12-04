@@ -41,6 +41,6 @@
     padding-right: 15px;
 }
 
-module-container[module="Stamp"] .triangle .stamp {
-    top: 476px;
+module-container[module="Stamp"]:has(.triangle) {
+    top: 474px;
 }

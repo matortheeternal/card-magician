@@ -104,15 +104,11 @@ module-container[render="renderPT"] {
 }
 
 module-container[module="Stamp"] {
-    .stamp-backing {
-        background-image: var(--bottom-stamp-backing);
-    }
-
-    .triangle .stamp-backing {
+    &:has(.triangle) {
         top: 467px;
     }
 
-    .triangle .stamp {
-        top: 469px;
+    .stamp-backing {
+        background-image: var(--bottom-stamp-backing);
     }
 }

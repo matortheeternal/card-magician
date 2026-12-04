@@ -105,13 +105,13 @@
 }
 
 module-container[module="Stamp"] {
-    .stamp-backing {
-        left: 165px;
-        top: 477px;
-        width: 46px;
-    }
+    left: 165px;
+    top: 477px;
+    width: 46px;
+    height: 44px;
 
     .stamp {
-        top: 478px;
+        left: 1px;
+        top: 1px;
     }
 }

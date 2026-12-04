@@ -22,15 +22,14 @@
 }
 
 module-container[module="Stamp"] {
-    .round .stamp-backing {
-        top: 473px;
-    }
+    top: 473px;
+    height: 43px;
 
-    .triangle .stamp-backing {
+    &:has(.triangle) {
         top: 475px;
     }
 
-    .triangle .stamp {
-        top: 475px;
+    .stamp {
+        top: 0;
     }
 }
