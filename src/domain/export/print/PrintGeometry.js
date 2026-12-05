@@ -1,4 +1,4 @@
-const MILLIMETRES_PER_INCH = 25.4;
+import { MILLIMETRES_PER_INCH } from './units.js';
 
 export default class PrintGeometry {
     constructor(printSize, { dpi, bleed }) {
