@@ -12,7 +12,7 @@ import MiracleTrim from './mixins/MiracleTrim.js';
 import PT from './mixins/PT.js';
 import NyxTrim from './mixins/NyxTrim.js';
 import Alias from './mixins/Alias.js';
-import StampBacking from './mixins/StampBacking.js';
+import StampNotch from './mixins/StampNotch.js';
 
 export default class FNMPromoFrame extends CardFrame.with(
     Frame,
@@ -28,7 +28,7 @@ export default class FNMPromoFrame extends CardFrame.with(
     MiracleTrim,
     Alias,
     PT,
-    StampBacking,
+    StampNotch,
 ) {
     static matches(card) {
         return card.frame === 'fnm';

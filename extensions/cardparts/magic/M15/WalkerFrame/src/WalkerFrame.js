@@ -4,7 +4,7 @@ import TrimMasks from '../../Frame/src/mixins/TrimMasks.js';
 import Border from '../../Frame/src/mixins/Border.js';
 import Node from '../../Frame/src/mixins/Node.js';
 import WalkerAbilities from './WalkerAbilities.js';
-import StampNotch from './StampNotch.js';
+import StampNotch from '../../Frame/src/mixins/StampNotch.js';
 
 export default class WalkerFrame extends CardFrame.with(
     Frame,
@@ -52,5 +52,18 @@ export default class WalkerFrame extends CardFrame.with(
 
     get frameFolder() {
         return this.resolveWalkerAssetPath(`frame/${this.frameHeight}`);
+    }
+
+    get stampNotchSubfolder() {
+        return this.stampNotchShape;
+    }
+
+    resolveStampNotchAssetPath(path) {
+        return this.resolveWalkerAssetPath(path);
+    }
+
+    get stampNotchFill() {
+        const fill = `fill/${this.frameHeight}/${this.frameMaskFilename}`;
+        return `${this.stampNotchFolder}/${fill}`;
     }
 }

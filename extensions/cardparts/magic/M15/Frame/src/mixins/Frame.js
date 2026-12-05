@@ -46,6 +46,10 @@ const FrameMixin = {
         return this.ctx.maskImage(image, this.frameMaskUrl);
     },
 
+    get frameCutMasks() {
+        return [];
+    },
+
     get frameId() {
         if (this.card.artSize === 'borderless') return 'borderless';
         if (this.card.artSize === 'frameless') return 'frameless';
@@ -58,7 +62,7 @@ const FrameMixin = {
             blendMaskFolder: this.frameBlendMaskFolder,
             hasLandTemplates: this.frameHasLandTemplates
         });
-        const maskedImg = this.maskFrame(image);
+        const maskedImg = this.applyMasks(this.maskFrame(image), this.frameCutMasks);
         return this.background(this.frameId, maskedImg);
     },
 };

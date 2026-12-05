@@ -36,10 +36,6 @@ module-container[module="Stamp"] {
     width: 43.5px;
     height: 44.5px;
 
-    .stamp-backing {
-        display: none;
-    }
-
     .stamp {
         left: 0;
         top: 0.5px;
