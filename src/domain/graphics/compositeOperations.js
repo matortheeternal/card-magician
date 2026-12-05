@@ -2,7 +2,7 @@ import { imageToCanvas, newCanvas } from '../../shared/imageUtils.js';
 import { blendAlgorithms } from './blendAlgorithms.js';
 import Color from './Color.js';
 import ImageOp from './ImageOp.js';
-import PixelSampler from './PixelSampler.js';
+import alignedPixels from './alignedPixels.js';
 
 function blendImageData(baseData, topData, mode) {
     const func = blendAlgorithms[mode];
@@ -70,17 +70,16 @@ export function maskBlend(img1, img2, mask) {
     const { canvas, ctx, imageData } = imageToCanvas(img1);
     const d = imageData.data;
 
-    const img2Sampler = new PixelSampler(img1, img2);
-    const maskSampler = new PixelSampler(img1, mask);
+    const d2 = alignedPixels(img1, img2);
+    const m = alignedPixels(img1, mask);
 
     for (let i = 0; i < d.length; i += 4) {
-        const d2 = img2Sampler.sample(i);
-        const m = maskSampler.sample(i);
-        const inv = 255 - m[0];
+        const weight = m[i];
+        const inv = 255 - weight;
 
-        d[i]     = (d[i]     * m[0] + d2[0] * inv) / 255;
-        d[i + 1] = (d[i + 1] * m[0] + d2[1] * inv) / 255;
-        d[i + 2] = (d[i + 2] * m[0] + d2[2] * inv) / 255;
+        d[i]     = (d[i]     * weight + d2[i]     * inv) / 255;
+        d[i + 1] = (d[i + 1] * weight + d2[i + 1] * inv) / 255;
+        d[i + 2] = (d[i + 2] * weight + d2[i + 2] * inv) / 255;
     }
 
     ctx.putImageData(imageData, 0, 0);
@@ -90,12 +89,10 @@ export function maskBlend(img1, img2, mask) {
 export function maskImage(sourceImg, maskImg) {
     const { canvas, ctx, imageData } = imageToCanvas(sourceImg);
     const data = imageData.data;
-    const maskSampler = new PixelSampler(sourceImg, maskImg);
+    const mask = alignedPixels(sourceImg, maskImg);
 
-    for (let i = 0; i < data.length; i += 4) {
-        const m = maskSampler.sample(i);
-        data[i + 3] = Math.round(data[i + 3] * m[0] / 255);
-    }
+    for (let i = 0; i < data.length; i += 4)
+        data[i + 3] = Math.round(data[i + 3] * mask[i] / 255);
 
     ctx.putImageData(imageData, 0, 0);
     return canvas;
