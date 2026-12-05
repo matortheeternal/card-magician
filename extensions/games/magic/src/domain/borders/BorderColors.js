@@ -4,6 +4,7 @@ import { createCondition } from './conditions/borderConditions.js';
 const L = localize('game-magic');
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 const DEFAULT_PRESET_ID = 'black';
+const AUTO_OPTION_ID = 'auto';
 
 const builtInPresets = () => [
     { id: 'black', name: L`Black`, color: '#000000' },
@@ -30,6 +31,10 @@ export default class BorderColors {
 
     get custom() {
         return this.customBorderColorManager.collection;
+    }
+
+    get reservedIds() {
+        return [AUTO_OPTION_ID, ...this.builtIn.map(preset => preset.id)];
     }
 
     get presets() {

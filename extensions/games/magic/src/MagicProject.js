@@ -23,6 +23,7 @@ function stampDefaults(data) {
 export default class MagicProject extends CardMagicianProject {
     #keywordIndex = new ProjectKeywordIndex(this);
     #adoptsUserCollections;
+    #migratedReferences = null;
 
     constructor(data = {}) {
         const info = activeGame.initializeFields(setInfoFields);
@@ -82,6 +83,17 @@ export default class MagicProject extends CardMagicianProject {
 
     onActivated() {
         this.#keywordIndex.start();
+        this.saveMigratedReferences().catch(error => {
+            log('state').warn('Could not save renamed collection references', error);
+        });
+    }
+
+    async saveMigratedReferences() {
+        const migrated = this.#migratedReferences;
+        this.#migratedReferences = null;
+        if (!migrated) return;
+        for (const card of migrated.cards) await card.save();
+        if (migrated.projectChanged) await this.save();
     }
 
     prioritizeCard(card) {
@@ -94,6 +106,7 @@ export default class MagicProject extends CardMagicianProject {
     }
 
     async afterLoad() {
+        this.#migratedReferences = activeGame.applyAdoptedRenames(this);
         activeGame.borderColors.adoptLegacyColors(this.cards);
         this.#keywordIndex.prepare();
         this.updateNumbering();

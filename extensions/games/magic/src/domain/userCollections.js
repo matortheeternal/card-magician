@@ -14,18 +14,20 @@ async function readUserCollection(name) {
 }
 
 async function adoptUserCollection(manager) {
-    if (manager.isStored) return;
+    if (manager.isStored) return [];
     const fileName = userFileNames[manager.options.name];
     try {
         const items = await readUserCollection(fileName);
-        if (!items.length) return;
-        manager.collection = items;
-        manager.scheduleSave();
+        return manager.adopt(items);
     } catch (error) {
         log('state').warn(`Could not copy ${fileName}.yml into the project`, error);
+        return [];
     }
 }
 
 export async function adoptUserCollections(managers) {
-    for (const manager of managers) await adoptUserCollection(manager);
+    const adoptedRenames = [];
+    for (const manager of managers)
+        adoptedRenames.push([manager.options.name, await adoptUserCollection(manager)]);
+    return adoptedRenames;
 }

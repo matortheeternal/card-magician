@@ -43,6 +43,10 @@ import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import CardStamps from './domain/stamps/CardStamps.js';
 import BorderColors from './domain/borders/BorderColors.js';
 import { adoptUserCollections } from './domain/userCollections.js';
+import stampKinds from './domain/stamps/stampKinds.js';
+import {
+    applyRenames, collectionReferences
+} from './domain/references/referenceRegistry.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -79,16 +83,13 @@ class MagicSearchCard extends CardMagicianCard {
     }
 }
 
-function randomId() {
-    return Math.random().toString(36).substring(2, 10);
-}
-
 const ROOM_SUBTYPE = /\broom\b/i;
 
 export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
     #collectionsProject = null;
+    #adoptedRenames = [];
 
     constructor(metadata) {
         super(metadata);
@@ -123,7 +124,8 @@ export default class MagicTheGathering extends CardMagicianGame {
             matches: (faceSymbol, name) => faceSymbol.name === name,
             next: tryCount => `Custom Face Symbol`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ id: `custom_${randomId()}`, name })
+            create: name => ({ name }),
+            onRename: this.referenceRenamer('faceSymbols')
         });
         this.loadCustomManaSymbols();
         this.loadStamps();
@@ -151,7 +153,8 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.customManaSymbolManager = this.manageProjectCollection({
             name: 'manaSymbols',
             matches: (manaSymbol, name) => manaSymbol.name === name,
-            create: name => ({ id: `custom_${randomId()}`, name })
+            create: name => ({ name }),
+            onRename: this.referenceRenamer('manaSymbols')
         });
         this.customManaSymbols = new CustomManaSymbols(
             ManaScribe.symbolRegistry, this.customManaSymbolManager,
@@ -165,9 +168,9 @@ export default class MagicTheGathering extends CardMagicianGame {
             matches: (stamp, name) => stamp.name === name,
             next: tryCount => `Custom Stamp`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({
-                id: `custom_${randomId()}`, name, mask: 'oval', backing: 'round'
-            })
+            create: name => ({ name, mask: 'oval', backing: 'round' }),
+            reservedNames: () => stampKinds.map(kind => kind.id),
+            onRename: this.referenceRenamer('stamps')
         });
         this.stamps = new CardStamps(
             this.customStampManager, path => '/' + this.resolveAsset(path)
@@ -180,7 +183,9 @@ export default class MagicTheGathering extends CardMagicianGame {
             matches: (borderColor, name) => borderColor.name === name,
             next: tryCount => `Custom Border Color`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ id: `custom_${randomId()}`, name, color: '#000000' })
+            create: name => ({ name, color: '#000000' }),
+            reservedNames: () => this.borderColors.reservedIds,
+            onRename: this.referenceRenamer('borderColors')
         });
         this.borderColors = new BorderColors(this.customBorderColorManager);
     }
@@ -197,8 +202,19 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.#collectionsProject = project;
         const managers = this.projectCollectionManagers;
         for (const manager of managers) await manager.bind(project);
-        if (adoptUserItems) await adoptUserCollections(managers);
+        if (adoptUserItems) this.#adoptedRenames = await adoptUserCollections(managers);
         await this.refreshProjectCollections();
+    }
+
+    referenceRenamer(collectionName) {
+        return async (oldId, newId) => {
+            await collectionReferences[collectionName].rename(oldId, newId);
+            await this.refreshProjectCollections();
+        };
+    }
+
+    applyAdoptedRenames(project) {
+        return applyRenames(project, this.#adoptedRenames.splice(0));
     }
 
     async saveProjectCollections() {
