@@ -4,16 +4,10 @@ import ProjectKeywordIndex from './domain/ProjectKeywordIndex.js';
 import { autoNumberCards } from './domain/autoNumber.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 
-const SET_FILE_VERSION = 3;
+const SET_FILE_VERSION = 2;
 const FIRST_STAMPED_VERSION = 2;
-const FIRST_PROJECT_COLLECTIONS_VERSION = 3;
 const BACKGROUND_KEYWORD_THRESHOLD = 256;
 const LEGACY_EDITOR_SETTINGS = ['suggestOracleTags', 'highlightUnrecognizedRules'];
-
-function predatesProjectCollections(data) {
-    return Object.keys(data).length > 0
-        && (data.version ?? 0) < FIRST_PROJECT_COLLECTIONS_VERSION;
-}
 
 function stampDefaults(data) {
     const predatesStamps = data.version < FIRST_STAMPED_VERSION;
@@ -22,8 +16,6 @@ function stampDefaults(data) {
 
 export default class MagicProject extends CardMagicianProject {
     #keywordIndex = new ProjectKeywordIndex(this);
-    #adoptsUserCollections;
-    #migratedReferences = null;
 
     constructor(data = {}) {
         const info = activeGame.initializeFields(setInfoFields);
@@ -36,13 +28,10 @@ export default class MagicProject extends CardMagicianProject {
             ...data,
             version: SET_FILE_VERSION
         });
-        this.#adoptsUserCollections = predatesProjectCollections(data);
     }
 
     async prepareForCards() {
-        const adoptUserItems = this.#adoptsUserCollections;
-        this.#adoptsUserCollections = false;
-        await activeGame.useProjectCollections(this, { adoptUserItems });
+        await activeGame.useProjectCollections(this);
     }
 
     async saveAll(filePath) {
@@ -83,17 +72,6 @@ export default class MagicProject extends CardMagicianProject {
 
     onActivated() {
         this.#keywordIndex.start();
-        this.saveMigratedReferences().catch(error => {
-            log('state').warn('Could not save renamed collection references', error);
-        });
-    }
-
-    async saveMigratedReferences() {
-        const migrated = this.#migratedReferences;
-        this.#migratedReferences = null;
-        if (!migrated) return;
-        for (const card of migrated.cards) await card.save();
-        if (migrated.projectChanged) await this.save();
     }
 
     prioritizeCard(card) {
@@ -106,7 +84,6 @@ export default class MagicProject extends CardMagicianProject {
     }
 
     async afterLoad() {
-        this.#migratedReferences = activeGame.applyAdoptedRenames(this);
         activeGame.borderColors.adoptLegacyColors(this.cards);
         this.#keywordIndex.prepare();
         this.updateNumbering();

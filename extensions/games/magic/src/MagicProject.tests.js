@@ -46,7 +46,7 @@ describe('Magic project stamp defaults', () => {
     it('leaves projects from before stamps unstamped', () => {
         const project = new activeGame.Project({ version: 1 });
         expect(project.stampBehavior).toBe('none');
-        expect(project.version).toBe(3);
+        expect(project.version).toBe(2);
         const chosen = new activeGame.Project({ version: 1, stampBehavior: 'allHolo' });
         expect(chosen.stampBehavior).toBe('allHolo');
     });
@@ -55,10 +55,8 @@ describe('Magic project stamp defaults', () => {
 describe('Magic project collections', () => {
     useGame('magic');
 
-    const userBorders = [{ id: 'custom_teal', name: 'Teal', color: '#008080' }];
     let folder;
     let previousProject;
-    let userFile;
 
     async function projectAt(data) {
         const project = new activeGame.Project(data);
@@ -73,33 +71,27 @@ describe('Magic project collections', () => {
         const { data } = appEnvironment.paths;
         folder = await platform.getJoinedPath(data, 'collections-set');
         await platform.rmrf(folder);
-        userFile = activeGame.manageCollection({
-            path: () => [appEnvironment.paths.data, 'magic', 'customBorderColors.yml']
-        });
-        userFile.collection = userBorders;
-        await userFile.write();
     });
 
     afterEach(async () => {
         await activeGame.useProjectCollections(previousProject);
         await platform.rmrf(folder);
-        await platform.rmrf(await userFile.path);
     });
 
-    it('copies per-user items into projects saved before collections moved', async () => {
-        const project = await projectAt({ version: 2, title: 'Old' });
-        await project.prepareForCards();
-        const names = activeGame.borderColors.custom.map(border => border.name);
-        expect(names).toEqual(['Teal']);
-        await activeGame.customBorderColorManager.flush();
-        const saved = await platform.getJoinedPath(
-            folder, 'custom', 'borderColors', 'Teal.yml'
+    it('loads the custom items stored with the project', async () => {
+        const borders = await platform.getJoinedPath(folder, 'custom', 'borderColors');
+        await platform.createDirectory(borders);
+        await platform.writeFile(
+            await platform.getJoinedPath(borders, 'Teal.yml'), 'color: "#008080"\n'
         );
-        expect(await platform.readFile(saved)).toContain('#008080');
+        const project = await projectAt({ title: 'Stored' });
+        await project.prepareForCards();
+        expect(activeGame.borderColors.custom)
+            .toEqual([jasmine.objectContaining({ id: 'Teal', color: '#008080' })]);
     });
 
-    it('leaves current projects with only their own items', async () => {
-        const project = await projectAt({ version: 3, title: 'Current' });
+    it('starts projects without custom items empty', async () => {
+        const project = await projectAt({ title: 'Empty' });
         await project.prepareForCards();
         expect(activeGame.borderColors.custom).toEqual([]);
     });

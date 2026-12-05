@@ -42,11 +42,8 @@ import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import CardStamps from './domain/stamps/CardStamps.js';
 import BorderColors from './domain/borders/BorderColors.js';
-import { adoptUserCollections } from './domain/userCollections.js';
 import stampKinds from './domain/stamps/stampKinds.js';
-import {
-    applyRenames, collectionReferences
-} from './domain/references/referenceRegistry.js';
+import { collectionReferences } from './domain/references/referenceRegistry.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -89,7 +86,6 @@ export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
     #collectionsProject = null;
-    #adoptedRenames = [];
 
     constructor(metadata) {
         super(metadata);
@@ -197,12 +193,10 @@ export default class MagicTheGathering extends CardMagicianGame {
         ];
     }
 
-    async useProjectCollections(project, { adoptUserItems = false } = {}) {
+    async useProjectCollections(project) {
         if (this.#collectionsProject === project) return;
         this.#collectionsProject = project;
-        const managers = this.projectCollectionManagers;
-        for (const manager of managers) await manager.bind(project);
-        if (adoptUserItems) this.#adoptedRenames = await adoptUserCollections(managers);
+        for (const manager of this.projectCollectionManagers) await manager.bind(project);
         await this.refreshProjectCollections();
     }
 
@@ -211,10 +205,6 @@ export default class MagicTheGathering extends CardMagicianGame {
             await collectionReferences[collectionName].rename(oldId, newId);
             await this.refreshProjectCollections();
         };
-    }
-
-    applyAdoptedRenames(project) {
-        return applyRenames(project, this.#adoptedRenames.splice(0));
     }
 
     async saveProjectCollections() {

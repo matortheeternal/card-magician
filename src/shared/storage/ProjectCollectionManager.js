@@ -46,7 +46,6 @@ export default class ProjectCollectionManager extends CollectionManager {
     #collection = [];
     #files = new WeakMap();
     #removedFiles = [];
-    #stored = false;
 
     get project() {
         return this.#project;
@@ -58,10 +57,6 @@ export default class ProjectCollectionManager extends CollectionManager {
 
     set collection(value) {
         this.#collection = value;
-    }
-
-    get isStored() {
-        return this.#stored;
     }
 
     get folderPath() {
@@ -79,7 +74,6 @@ export default class ProjectCollectionManager extends CollectionManager {
     async load() {
         this.#collection = [];
         this.#removedFiles = [];
-        this.#stored = false;
         if (!this.#project?.folderPath) return;
         const folder = await this.folderPath;
         if (!await platform.checkFolderExists(folder)) return;
@@ -89,7 +83,6 @@ export default class ProjectCollectionManager extends CollectionManager {
             if (!entry.endsWith(ITEM_EXTENSION)) continue;
             await this.loadItem(path, splitFileName(entry).stem, fileNames, folder);
         }
-        this.#stored = true;
     }
 
     async loadItem(path, baseName, fileNames, folder) {
@@ -137,20 +130,6 @@ export default class ProjectCollectionManager extends CollectionManager {
         return item;
     }
 
-    adopt(items) {
-        if (!items.length) return [];
-        const renames = [];
-        for (const item of items) {
-            const previousId = item.id;
-            item.id = item.name = this.claimName(item);
-            for (const [, image] of imageEntries(item)) image.dirty = true;
-            this.#collection.push(item);
-            if (previousId && previousId !== item.id) renames.push([previousId, item.id]);
-        }
-        this.scheduleSave();
-        return renames;
-    }
-
     remove(item) {
         const files = this.#files.get(item);
         if (files) this.#removedFiles.push(files);
@@ -165,7 +144,6 @@ export default class ProjectCollectionManager extends CollectionManager {
             await this.deleteFiles(folder, itemFileNames(files));
         for (const item of [...this.#collection])
             await this.writeItem(folder, item, force);
-        this.#stored = true;
     }
 
     async writeItem(folder, item, force) {

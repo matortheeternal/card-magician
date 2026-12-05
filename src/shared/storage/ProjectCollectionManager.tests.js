@@ -121,18 +121,11 @@ describe('ProjectCollectionManager', () => {
         expect(await storedFiles()).toEqual(['Dragon.svg', 'Dragon.yml', 'notes.txt']);
     });
 
-    it('names adopted items and reports their previous ids', () => {
-        const renames = manager.adopt([{ id: 'custom_owl', name: 'Owl' }]);
-        expect(manager.collection.map(item => item.id)).toEqual(['Owl']);
-        expect(renames).toEqual([['custom_owl', 'Owl']]);
-    });
-
     it('keeps items in memory for a project without a folder', async () => {
         await manager.bind({});
         manager.create('Phoenix');
         await manager.write();
         expect(manager.collection.map(item => item.name)).toEqual(['Phoenix']);
-        expect(manager.isStored).toBeFalse();
         expect(await platform.checkFolderExists(await stampsPath())).toBeFalse();
     });
 });

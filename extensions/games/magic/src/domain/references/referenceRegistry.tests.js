@@ -1,27 +1,24 @@
-import { applyRenames } from './referenceRegistry.js';
+import { collectionReferences } from './referenceRegistry.js';
 
-describe('collection reference renames', () => {
-    it('renames card and project references to renamed items', () => {
-        const owlCard = {
-            front: { cardStamp: 'flat/custom_owl', borderColor: 'custom_teal' },
-            back: { faceSymbol: 'custom_moon' }
-        };
-        const plainCard = { front: { cardStamp: 'standard', borderColor: 'auto' } };
-        const project = {
-            cards: [owlCard, plainCard],
-            defaultStamp: 'custom_owl',
-            defaultBorderColor: 'black'
-        };
-        const result = applyRenames(project, [
-            ['stamps', [['custom_owl', 'Owl']]],
-            ['borderColors', [['custom_teal', 'Teal']]],
-            ['faceSymbols', [['custom_moon', 'Moon']]]
-        ]);
-        expect(owlCard.front).toEqual({ cardStamp: 'flat/Owl', borderColor: 'Teal' });
-        expect(owlCard.back.faceSymbol).toBe('Moon');
-        expect(plainCard.front).toEqual({ cardStamp: 'standard', borderColor: 'auto' });
-        expect(project.defaultStamp).toBe('Owl');
-        expect([...result.cards]).toEqual([owlCard]);
-        expect(result.projectChanged).toBeTrue();
+describe('collection references', () => {
+    it('renames the cards and project defaults that use a renamed stamp', () => {
+        const owlCard = { front: { cardStamp: 'flat/Owl' }, back: { cardStamp: 'Owl' } };
+        const plainCard = { front: { cardStamp: 'standard' } };
+        const project = { defaultStamp: 'Owl' };
+        const stamps = collectionReferences.stamps;
+        const renamed = stamps.renameInCards([owlCard, plainCard], 'Owl', 'Barn Owl');
+        expect(renamed).toEqual([owlCard]);
+        expect(owlCard.front.cardStamp).toBe('flat/Barn Owl');
+        expect(owlCard.back.cardStamp).toBe('Barn Owl');
+        expect(plainCard.front.cardStamp).toBe('standard');
+        expect(stamps.renameInProject(project, 'Owl', 'Barn Owl')).toBeTrue();
+        expect(project.defaultStamp).toBe('Barn Owl');
+    });
+
+    it('renames border colors on every face model', () => {
+        const card = { front: { borderColor: 'Teal' }, back: { borderColor: 'auto' } };
+        collectionReferences.borderColors.renameInCards([card], 'Teal', 'Sea');
+        expect(card.front.borderColor).toBe('Sea');
+        expect(card.back.borderColor).toBe('auto');
     });
 });

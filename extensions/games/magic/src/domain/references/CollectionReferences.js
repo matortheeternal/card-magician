@@ -10,18 +10,11 @@ export default class CollectionReferences {
         return value === oldId ? newId : value;
     }
 
-    renamedValue(value, renames) {
-        let renamed = value;
-        for (const [oldId, newId] of renames)
-            renamed = this.renameValue(renamed, oldId, newId);
-        return renamed;
-    }
-
-    renameFields(target, fields, renames) {
+    renameFields(target, fields, oldId, newId) {
         let renamed = false;
         for (const field of fields) {
             const value = target[field];
-            const next = this.renamedValue(value, renames);
+            const next = this.renameValue(value, oldId, newId);
             if (next === value) continue;
             target[field] = next;
             changed(target, field);
@@ -30,26 +23,27 @@ export default class CollectionReferences {
         return renamed;
     }
 
-    renameInCard(card, renames) {
+    renameInCard(card, oldId, newId) {
         const results = getCardModels(card)
-            .map(model => this.renameFields(model, this.cardFields, renames));
+            .map(model => this.renameFields(model, this.cardFields, oldId, newId));
         return results.includes(true);
     }
 
-    renameInCards(cards, renames) {
-        return cards.filter(card => this.renameInCard(card, renames));
+    renameInCards(cards, oldId, newId) {
+        return cards.filter(card => this.renameInCard(card, oldId, newId));
     }
 
-    renameInProject(project, renames) {
-        return this.renameFields(project, this.projectFields, renames);
+    renameInProject(project, oldId, newId) {
+        return this.renameFields(project, this.projectFields, oldId, newId);
     }
 
     async rename(oldId, newId) {
         const project = window.activeProject;
         if (!project) return;
-        const renames = [[oldId, newId]];
-        for (const card of this.renameInCards(project.cards, renames)) await card.save();
-        if (window.activeEditorCard) this.renameInCard(window.activeEditorCard, renames);
-        if (this.renameInProject(project, renames)) await project.save();
+        const renamedCards = this.renameInCards(project.cards, oldId, newId);
+        for (const card of renamedCards) await card.save();
+        const editor = window.activeEditorCard;
+        if (editor) this.renameInCard(editor, oldId, newId);
+        if (this.renameInProject(project, oldId, newId)) await project.save();
     }
 }
