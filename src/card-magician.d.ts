@@ -7,6 +7,7 @@ export type { OutputItem } from './domain/export/CardMagicianExporter.js';
 export type { CollectionOptions } from './shared/storage/CollectionManager.js';
 export type { default as CollectionManager } from './shared/storage/CollectionManager.js';
 export type GameMetadata = { path: string; id: string; version: string };
+export type PrintSize = { width: number; height: number };
 export type CardMagicianCardConstructor = typeof CardMagicianCardValue;
 export type CardMagicianProjectConstructor = typeof CardMagicianProjectValue;
 export type ExporterConfig = Record<string, unknown>;

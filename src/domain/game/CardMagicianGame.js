@@ -15,6 +15,8 @@ import * as styleManager from '../../ui/systems/styleManager.js';
 import { manageCollection } from '../../shared/storageUtils.js';
 import StatisticsRegistry from '../statistics/StatisticsRegistry.js';
 
+const POKER_PRINT_SIZE = Object.freeze({ width: 63.5, height: 88.9 });
+
 /** @type {typeof platform & { watchFile: typeof watchFile }} */
 const gamePlatform = Object.assign(Object.create(platform), { watchFile });
 
@@ -95,6 +97,16 @@ export default class CardMagicianGame {
     get defaultTemplateId() {
         return undefined;
     };
+
+    /**
+     * Returns the physical trim size of this game's cards, used when producing
+     * printable output. Defaults to poker size.
+     *
+     * @returns {PrintSize} Card width and height in millimetres.
+     */
+    get printSize() {
+        return POKER_PRINT_SIZE;
+    }
 
     /**
      * Returns all column definitions this game.

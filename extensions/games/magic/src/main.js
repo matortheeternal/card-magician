@@ -43,6 +43,7 @@ import CardStamps from './domain/stamps/CardStamps.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
+const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
 
 class MagicSearchCard extends CardMagicianCard {
     constructor(sifter, card, waitForIndex = false) {
@@ -222,6 +223,10 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get defaultTemplateId() {
         return 'magic/M15/Main';
+    }
+
+    get printSize() {
+        return MAGIC_PRINT_SIZE;
     }
 
     resolveLegacyTemplateId(templateId, face) {
