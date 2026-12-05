@@ -1,6 +1,9 @@
 import { reconcileCardTags } from './domain/cardTagInheritance.js';
 import { collectMap } from './ui/listView/columns.js';
 import { getCardFaces } from './domain/cardModels.js';
+import ColorIdentity from './domain/ColorIdentity.js';
+
+const INDICATOR_COLOR_COUNTS = [1, 2];
 
 function lowercaseKeywords(card) {
     if (!card.keywords) return;
@@ -55,6 +58,30 @@ export default class MagicCard extends window.CardMagicianCard {
     ensureKeywords() {
         if (this.keywords || !this.#keywordProject) return;
         this.updateKeywords(this.#keywordProject);
+    }
+
+    resolve() {
+        const { oracleAssistance } = activeGame;
+        return {
+            ...super.resolve(),
+            producedMana: oracleAssistance.cardProducedMana(this),
+            isFrenchVanilla: oracleAssistance.cardIsFrenchVanilla(this)
+        };
+    }
+
+    faceModel(data, key, parent, fields) {
+        const model = super.faceModel(data, key, parent, fields);
+        model.colorIdentity = ColorIdentity.fromCardFace(data);
+        model.getCardColorKey = () => model.colorIdentity.colorKey(model);
+        return model;
+    }
+
+    faceFacts(model, data) {
+        const indicatorCount = model.colorIdentity.indicatorColors.length;
+        return {
+            commanderColors: ColorIdentity.commanderColors(data),
+            hasColorIndicator: INDICATOR_COLOR_COUNTS.includes(indicatorCount)
+        };
     }
 
     async saveData() {

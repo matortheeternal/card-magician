@@ -2,6 +2,7 @@ import { isArtifact, isLand, getImplicitLandSymbols } from './cardTraits/cardTyp
 import { ActivationCost, ManaCost } from 'mana-scribe';
 
 const MANA_SYMBOL_PATTERN = /{[^{}]+}/g;
+const REMINDER_TEXT_PATTERN = /\([^()]*\)/g;
 
 const colorNames = {
     w: 'white',
@@ -53,6 +54,14 @@ export default class ColorIdentity {
         if (includeOverride && cardFace.colorOverride)
             identity.setOverride(cardFace.colorOverride.join(''));
         return identity;
+    }
+
+    static commanderColors(face) {
+        const identity = this.fromCardFace(face);
+        const rulesText = (face.rulesText ?? '').replace(REMINDER_TEXT_PATTERN, '');
+        identity.addColorSource('rules', getTextSymbols(rulesText));
+        const overrideColors = identity.override ? identity.getColorsFromOverride() : {};
+        return Object.keys({ ...identity.getColorsFromSources(), ...overrideColors });
     }
 
     static normalizeColorOverride(face) {

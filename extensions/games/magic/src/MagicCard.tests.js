@@ -1,4 +1,10 @@
+import { buildCard } from '../../../../src/domain/card/cardBuilder.js';
+import RenderScheduler from '../../../../src/domain/template/renderScheduler.js';
 import { useGame } from '../../../../src/shared/testing/gameFixture.js';
+
+const AUTO_FIELDS = [
+    'frame', 'nyxStyle', 'crownStyle', 'watermark', 'faceSymbol', 'cardStamp'
+];
 
 describe('MagicCard keywords', () => {
     useGame('magic');
@@ -6,5 +12,102 @@ describe('MagicCard keywords', () => {
     it('lowercases keywords saved by earlier versions', () => {
         const card = new activeGame.Card({ front: {}, keywords: ['Flying'] });
         expect(card.keywords).toEqual(['flying']);
+    });
+});
+
+describe('MagicCard.resolve', () => {
+    useGame('magic');
+
+    const cost = text => activeGame.ManaScribe.ManaCost.parse(text);
+    const magicCard = data => new activeGame.Card(data);
+
+    async function renderedValues(card, key) {
+        const editor = await buildCard(card);
+        try {
+            await RenderScheduler.settle();
+            return Object.fromEntries(
+                AUTO_FIELDS.map(field => [field, editor[key].resolved[field]])
+            );
+        } finally {
+            await RenderScheduler.settle();
+            Object.values(editor).forEach(face => face?.dispose?.());
+        }
+    }
+
+    function resolvedValues(card, key) {
+        const face = card.resolve()[key];
+        return Object.fromEntries(AUTO_FIELDS.map(field => [field, face[field]]));
+    }
+
+    it('resolves auto options exactly as the rendered card does', async () => {
+        const card = magicCard({
+            front: {
+                template: 'magic/M15/Main', name: 'Grove Spirit',
+                superType: 'Legendary Enchantment Creature', manaCost: cost('1G'),
+                rulesText: 'Devoid', rarity: 'rare', watermark: 'autodetect'
+            },
+            back: {
+                template: 'magic/M15/Main', name: 'Night Spirit', superType: 'Creature',
+                faceSymbol: 'autodetect'
+            }
+        });
+        for (const key of ['front', 'back']) {
+            const rendered = await renderedValues(card, key);
+            expect(resolvedValues(card, key)).withContext(key).toEqual(rendered);
+        }
+        const front = card.resolve().front;
+        expect(front.frame).toBe('devoid');
+        expect(front.nyxStyle).toBe('standard');
+        expect(front.crownStyle).toBe('nyx');
+        expect(front.watermark).toBe('mana/g');
+        expect(card.resolve().back.faceSymbol).toBe('back_triangle');
+    });
+
+    it('resolves the auto template to the template that renders the face', () => {
+        const card = magicCard({
+            front: { template: 'auto', superType: 'Enchantment', subType: 'Saga' }
+        });
+        expect(card.resolve().front.template).toBe('magic/M15/Saga');
+        expect(card.front.template).toBe('auto');
+    });
+
+    it('adds commander colors and color indicators without changing project data', () => {
+        const card = magicCard({
+            front: {
+                template: 'magic/M15/Main', superType: 'Creature', manaCost: cost('W/U'),
+                rulesText: 'Extort (Pay {W/B}.)\n{R}: Draw a card.',
+                colorOverride: ['g']
+            }
+        });
+        const front = card.resolve().front;
+        expect(front.commanderColors.sort()).toEqual(['g', 'r', 'u', 'w']);
+        expect(front.hasColorIndicator).toBeTrue();
+        expect(card.front.commanderColors).toBeUndefined();
+        expect(front.manaCost).toBe(card.front.manaCost);
+        const frameOnly = magicCard({
+            front: { template: 'magic/M15/Main', colorOverride: ['a'] }
+        });
+        expect(frameOnly.resolve().front.hasColorIndicator).toBeFalse();
+    });
+
+    it('adds lowercase keywords, produced mana and french vanilla status', () => {
+        const card = magicCard({
+            front: {
+                template: 'magic/M15/Main', superType: 'Creature', subType: 'Bird',
+                rulesText: 'Flying\nVigilance'
+            }
+        });
+        card.updateKeywords(activeProject);
+        const resolved = card.resolve();
+        expect(resolved.keywords).toEqual(['flying', 'vigilance']);
+        expect(resolved.isFrenchVanilla).toBeTrue();
+        const land = magicCard({
+            front: {
+                template: 'magic/M15/Main', superType: 'Land',
+                rulesText: '{T}: Add {G}.\nLandfall — Draw a card.'
+            }
+        });
+        expect(land.resolve().producedMana).toEqual(['G']);
+        expect(land.resolve().isFrenchVanilla).toBeFalse();
     });
 });

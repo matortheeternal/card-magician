@@ -1,5 +1,6 @@
 import Oracle, { Keyword } from 'oracle-of-pie';
 import { getPrintedColors } from './ColorIdentity.js';
+import { isCreature } from './cardTraits/cardTypes.js';
 import { mechanicFields, projectDefinitions } from './projectMechanics.js';
 import { getCardFaces, getCardModels } from './cardModels.js';
 import { eligibilityFields, isOracleCard } from './oracleCardEligibility.js';
@@ -113,6 +114,19 @@ export default class OracleAssistance {
             for (const name of printedKeywords(parsed)) keywords.add(name.toLowerCase());
         }
         return [...keywords].sort();
+    }
+
+    cardIsFrenchVanilla(card) {
+        if (!isOracleCard(card)) return false;
+        const faceCount = getCardFaces(card).length;
+        return this.getSuggestionModels(card)
+            .some(face => this.isFrenchVanillaFace(face, faceCount));
+    }
+
+    isFrenchVanillaFace(face, faceCount) {
+        if (!isCreature(face) || !face.rulesText?.trim()) return false;
+        const { abilities } = this.parse(face, face.rulesText, faceCount).text;
+        return abilities.every(ability => ability.isKeywordAbility);
     }
 
     cardProducedMana(card) {
