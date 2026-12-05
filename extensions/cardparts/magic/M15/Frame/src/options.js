@@ -3,9 +3,15 @@ import autoOption from './autoOption.js';
 const DEVOID_PATTERN = /\bdevoid\b/i;
 const L = localize('module-M15-frame');
 
+function isColorlessSpell(card) {
+    if (card.isLand() || card.isArtifact()) return false;
+    if (!card.manaCost) return false;
+    return Boolean(card.colorIdentity?.isColorless());
+}
+
 function computeFrame(card) {
     if (DEVOID_PATTERN.test(card.rulesText)) return 'devoid';
-    if (card.isColorless?.() && !card.isArtifact?.()) return 'clear';
+    if (isColorlessSpell(card)) return 'clear';
     return 'standard';
 }
 

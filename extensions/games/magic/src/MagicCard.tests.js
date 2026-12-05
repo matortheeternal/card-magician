@@ -63,6 +63,27 @@ describe('MagicCard.resolve', () => {
         expect(card.resolve().back.faceSymbol).toBe('back_triangle');
     });
 
+    it('gives colorless spells the clear frame, unlike lands and artifacts', async () => {
+        const faces = {
+            clear: { superType: 'Creature', manaCost: cost('7') },
+            standard: { superType: 'Artifact Creature', manaCost: cost('7') }
+        };
+        const blank = magicCard({ front: { template: 'magic/M15/Main' } });
+        const land = magicCard({
+            front: {
+                template: 'magic/M15/Main', superType: 'Land', rulesText: '{T}: Add {C}.'
+            }
+        });
+        expect(blank.resolve().front.frame).toBe('standard');
+        expect(land.resolve().front.frame).toBe('standard');
+        for (const [frame, face] of Object.entries(faces)) {
+            const card = magicCard({ front: { template: 'magic/M15/Main', ...face } });
+            expect(card.resolve().front.frame).withContext(frame).toBe(frame);
+            const rendered = await renderedValues(card, 'front');
+            expect(rendered.frame).withContext(frame).toBe(frame);
+        }
+    });
+
     it('resolves the auto template to the template that renders the face', () => {
         const card = magicCard({
             front: { template: 'auto', superType: 'Enchantment', subType: 'Saga' }
