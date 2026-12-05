@@ -9,7 +9,8 @@ export default class DraftmancerCard {
         this.card = card;
         this.setCode = setCode;
         this.imageUrls = imageUrls;
-        this.front = createFaceWriter(card.front);
+        this.resolved = card.resolve();
+        this.front = createFaceWriter(this.resolved.front);
     }
 
     get name() {
@@ -30,9 +31,9 @@ export default class DraftmancerCard {
     }
 
     get back() {
-        if (!this.card.back) return undefined;
+        if (!this.resolved.back) return undefined;
         return {
-            ...createFaceWriter(this.card.back).toJSON(),
+            ...createFaceWriter(this.resolved.back).toJSON(),
             ...compactObject({ image: this.imageUrls.urlFor(this.card, 'back') })
         };
     }
