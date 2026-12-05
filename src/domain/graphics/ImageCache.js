@@ -39,6 +39,12 @@ export class ImageCache {
         this.objectUrlMap.clear();
     }
 
+    async clear() {
+        this.cache.clear();
+        await platform.rmrf(this.cachePath);
+        await platform.createDirectory(this.cachePath);
+    }
+
     async saveBlobToDisk(blob, localPath, fullPath) {
         const arrayBuffer = await blob.arrayBuffer();
         const uint8 = new Uint8Array(arrayBuffer);
