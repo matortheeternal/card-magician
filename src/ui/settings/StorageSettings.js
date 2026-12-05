@@ -16,7 +16,7 @@ export default class StorageSettings extends CardMagicianSettings {
     static id = 'cm-storage-settings';
     static parentId = 'cm-application-settings';
     static label = L`Storage`;
-    static groupWeight = 4;
+    static groupWeight = 160;
 
     static async search() {
         return [];

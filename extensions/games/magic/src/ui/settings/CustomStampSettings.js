@@ -7,7 +7,7 @@ export default class CustomStampSettings extends CardMagicianSettings {
     static id = 'cm-custom-stamp-settings';
     static parentId = 'cm-project-settings';
     static label = L`Custom Stamps`;
-    static groupWeight = 0;
+    static groupWeight = 110;
 
     static search() {
         return [];

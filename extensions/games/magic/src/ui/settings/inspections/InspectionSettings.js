@@ -41,7 +41,7 @@ export default class InspectionSettings extends CardMagicianSettings {
     static id = 'cm-magic-inspection-settings';
     static parentId = 'cm-project-settings';
     static label = L`Inspections`;
-    static groupWeight = 768;
+    static groupWeight = 160;
 
     static hide() {
         return window.activeGame?.id !== 'magic' || !window.activeProject;

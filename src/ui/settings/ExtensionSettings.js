@@ -23,7 +23,7 @@ export default class ExtensionSettings extends CardMagicianSettings {
     static id = 'cm-extension-settings';
     static label = L`Extensions`;
     static parentId = 'cm-application-settings';
-    static groupWeight = 8;
+    static groupWeight = 140;
 
     static async search() {
         return [];

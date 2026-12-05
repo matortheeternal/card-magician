@@ -21,7 +21,7 @@ export default class PreferredTemplateFamily extends ReactiveComponent {
         return [{
             id: 'preferredTemplateFamily',
             type: 'select',
-            label: L`Preferred template family`,
+            label: L`Default template family`,
             options: familyOptions()
         }];
     }

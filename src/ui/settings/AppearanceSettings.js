@@ -42,7 +42,7 @@ export default class AppearanceSettings extends CardMagicianSettings {
     static id = 'cm-appearance-settings';
     static parentId = 'cm-application-settings';
     static label = L`Appearance`;
-    static groupWeight = 10;
+    static groupWeight = 200;
 
     static search(query) {
         return fields.filter(field => this.fieldMatches(field, query));

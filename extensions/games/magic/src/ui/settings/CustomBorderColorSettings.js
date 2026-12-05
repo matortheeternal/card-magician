@@ -7,7 +7,7 @@ export default class CustomBorderColorSettings extends CardMagicianSettings {
     static id = 'cm-custom-border-color-settings';
     static parentId = 'cm-project-settings';
     static label = L`Custom Border Colors`;
-    static groupWeight = 0;
+    static groupWeight = 140;
 
     static search() {
         return [];

@@ -7,7 +7,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
     static id = 'cm-magic-project-details';
     static parentId = 'cm-project-settings';
     static label = L`Details`;
-    static groupWeight = 1024;
+    static groupWeight = 200;
 
     static search(query) {
         const familyFields = customElements.get('cm-preferred-template-family')?.fields;
@@ -35,8 +35,9 @@ export default class MagicProjectDetails extends CardMagicianSettings {
         this.innerHTML = (
             `<form-field field-id="title"></form-field>
             <form-field field-id="description"></form-field>
-            <cm-preferred-template-family></cm-preferred-template-family>
             <div class="field-group">
+                <cm-preferred-template-family></cm-preferred-template-family>
+                <form-field field-id="defaultBorderColor"></form-field>
                 <form-field field-id="illustrator"></form-field>
                 <form-field field-id="designer"></form-field>
                 <form-field field-id="legalText"></form-field>
@@ -47,7 +48,6 @@ export default class MagicProjectDetails extends CardMagicianSettings {
                 <form-field field-id="rarityOrder"></form-field>
                 <form-field field-id="defaultStamp"></form-field>
                 <form-field field-id="stampBehavior"></form-field>
-                <form-field field-id="defaultBorderColor"></form-field>
             </div>
             <cm-edit-set-symbol></cm-edit-set-symbol>`
         );

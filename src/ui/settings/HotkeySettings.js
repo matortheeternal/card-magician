@@ -14,6 +14,7 @@ export default class HotkeySettings extends CardMagicianSettings {
     static id = 'cm-hotkey-settings';
     static parentId = 'cm-application-settings';
     static label = L`Hotkeys`;
+    static weight = 180;
 
     static search(query) {
         return [...hotkeyBindings.values()]

@@ -12,7 +12,7 @@ export default class MechanicSettings extends CardMagicianSettings {
     static id = 'cm-mechanic-settings';
     static parentId = 'cm-project-settings';
     static label = L`Custom Mechanics`;
-    static groupWeight = 704;
+    static groupWeight = 150;
     #selected = null;
     #updatingRows = false;
     model = { draft: { name: '', kind: 'keywords', reminders: [] } };

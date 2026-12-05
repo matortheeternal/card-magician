@@ -12,7 +12,7 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
     static id = 'cm-custom-mana-symbol-settings';
     static parentId = 'cm-project-settings';
     static label = L`Custom Mana Symbols`;
-    static groupWeight = 0;
+    static groupWeight = 120;
 
     static search() {
         return [];

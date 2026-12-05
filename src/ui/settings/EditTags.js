@@ -10,9 +10,9 @@ const L = localize('settings');
 
 export default class EditTags extends CardMagicianSettings {
     static id = 'cm-edit-tags';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-application-settings';
     static label = L`Tags`;
-    static groupWeight = 896;
+    static groupWeight = 170;
 
     static search(query) {
         const field = { label: L`Tag styles` };

@@ -7,7 +7,7 @@ export default class FaceSymbolSettings extends CardMagicianSettings {
     static id = 'cm-face-symbol-settings';
     static parentId = 'cm-project-settings';
     static label = L`Custom Face Symbols`;
-    static groupWeight = 0;
+    static groupWeight = 130;
 
     static search() {
         return [];

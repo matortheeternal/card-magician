@@ -26,7 +26,7 @@ export default class UpdateSettings extends CardMagicianSettings {
     static id = 'cm-update-settings';
     static parentId = 'cm-application-settings';
     static label = L`Updates`;
-    static groupWeight = 6;
+    static groupWeight = 150;
 
     static search(query) {
         return fields.filter(field => this.fieldMatches(field, query));

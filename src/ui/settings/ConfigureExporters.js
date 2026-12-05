@@ -9,7 +9,7 @@ export default class ConfigureExporters extends CardMagicianSettings {
     static id = 'cm-configure-exporters';
     static parentId = 'cm-project-settings';
     static label = L`Exporters`;
-    static groupWeight = 640;
+    static groupWeight = 180;
 
     static async search(query) {
         return [];

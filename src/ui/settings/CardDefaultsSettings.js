@@ -172,7 +172,7 @@ export default class CardDefaultsSettings extends CardMagicianSettings {
     static id = 'cm-card-defaults-settings';
     static parentId = 'cm-project-settings';
     static label = L`Card Defaults`;
-    static groupWeight = 512;
+    static groupWeight = 190;
 
     static hide() {
         return !window.activeProject

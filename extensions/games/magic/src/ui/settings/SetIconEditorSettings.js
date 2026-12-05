@@ -2,9 +2,9 @@ const L = localize('game-magic');
 
 export default class SetIconEditorSettings extends CardMagicianSettings {
     static id = 'cm-set-icon-editor-settings';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-application-settings';
     static label = L`Set Icon Editor`;
-    static groupWeight = 0;
+    static groupWeight = 130;
 
     static search(query) {
         const field = { label: L`Set Icon Editor`, description: L`Executable path` };

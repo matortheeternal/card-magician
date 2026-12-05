@@ -8,7 +8,7 @@ export default class MagicEditorSettings extends CardMagicianSettings {
     static id = 'cm-magic-editor-settings';
     static parentId = 'cm-magic-settings';
     static label = L`Editor`;
-    static groupWeight = 1024;
+    static groupWeight = 190;
 
     static search(query) {
         return editorSettings.filter(field => this.fieldMatches(field, query));

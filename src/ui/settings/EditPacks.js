@@ -8,7 +8,7 @@ export default class EditPacks extends CardMagicianSettings {
     static id = 'cm-edit-packs';
     static parentId = 'cm-project-settings';
     static label = L`Packs`;
-    static groupWeight = 512;
+    static groupWeight = 170;
 
     static search(query) {
         return [];
