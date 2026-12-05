@@ -1,0 +1,11 @@
+cm-settings-workspace .content-container > cm-custom-border-color-settings {
+    width: 50rem;
+}
+
+cm-custom-border-color-settings {
+    .items-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+        gap: var(--sl-spacing-medium);
+    }
+}

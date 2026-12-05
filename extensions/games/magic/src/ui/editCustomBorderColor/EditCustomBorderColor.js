@@ -1,0 +1,48 @@
+import './editCustomBorderColor.css';
+
+const L = localize('edit-custom-border-color');
+
+export default class EditCustomBorderColor extends window.ReactiveComponent {
+    #borderColor = null;
+
+    connectedCallback() {
+        this.setAttribute('data-form-provider', '');
+        this.render();
+        this.bind();
+    }
+
+    bind() {
+        this.handleEvents('click', {
+            deleteBorderColor: () => this.deleteBorderColor()
+        });
+    }
+
+    set borderColor(value) { this.#borderColor = value; }
+    get borderColor() { return this.#borderColor; }
+    get model() { return this.#borderColor; }
+
+    get fields() {
+        return [
+            { id: 'name', label: L`Name` },
+            { id: 'color', type: 'color', label: L`Color` },
+        ];
+    }
+
+    render() {
+        this.innerHTML = (
+            `<sl-icon-button name="x-lg" label="${L`Delete border color`}"
+                data-click-action="deleteBorderColor"></sl-icon-button>
+            <form-field field-id="name"></form-field>
+            <form-field field-id="color"></form-field>`
+        );
+    }
+
+    async deleteBorderColor() {
+        const confirmed = await dialog.confirm(L`Delete ${this.borderColor.name}?`);
+        if (!confirmed) return;
+        this.emit('delete-border-color', { borderColor: this.borderColor });
+        this.remove();
+    }
+}
+
+customElements.define('cm-edit-custom-border-color', EditCustomBorderColor);

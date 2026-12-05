@@ -1,0 +1,27 @@
+cm-edit-custom-border-color {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--sl-spacing-medium);
+    border: 1px solid var(--sl-color-neutral-600);
+    border-radius: var(--sl-border-radius-medium);
+    padding: var(--sl-spacing-medium) var(--sl-spacing-2x-large) var(--sl-spacing-medium)
+        var(--sl-spacing-medium);
+    background: var(--sl-color-neutral-100);
+    box-shadow: var(--sl-shadow-large);
+
+    > sl-icon-button {
+        position: absolute;
+        top: var(--sl-spacing-3x-small);
+        right: var(--sl-spacing-3x-small);
+    }
+
+    > sl-icon-button::part(base) {
+        color: var(--sl-color-danger-600);
+    }
+
+    > form-field {
+        margin-top: 0;
+    }
+}
