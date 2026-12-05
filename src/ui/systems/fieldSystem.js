@@ -22,8 +22,14 @@ export function getDefaultValue(field) {
     return getInitialValue(field);
 }
 
+function isMissing(value) {
+    return value === undefined || value === null || value === '';
+}
+
 export function initializeFields(fields, obj = {}) {
-    for (const field of fields)
-        obj[field.id] ||= getDefaultValue(field);
+    for (const field of fields) {
+        if (!isMissing(obj[field.id])) continue;
+        obj[field.id] = getDefaultValue(field);
+    }
     return obj;
 }
