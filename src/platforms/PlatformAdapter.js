@@ -22,6 +22,14 @@
  */
 
 /**
+ * Disk space used by a file or by every file inside a directory.
+ *
+ * @typedef {object} DiskUsage
+ * @property {number} size Total size in bytes.
+ * @property {number} fileCount Number of files counted.
+ */
+
+/**
  * Syntactic path components parsed using the host platform's path rules.
  *
  * @typedef {object} PathParts
@@ -444,6 +452,19 @@ export default class PlatformAdapter {
      */
     getStats(filename) {
         throw new Error('getStats must be implemented');
+    }
+
+    /**
+     * Measures the disk space used by a file, or by every file inside a directory
+     * and its descendants. A missing path uses no space.
+     *
+     * @abstract
+     * @param {string} filename File or directory path to measure.
+     * @returns {Promise<DiskUsage>} Total size and number of files.
+     * @throws {Error} Rejects if the target exists but cannot be read.
+     */
+    getDiskUsage(filename) {
+        throw new Error('getDiskUsage must be implemented');
     }
 
     /**

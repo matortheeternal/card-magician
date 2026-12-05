@@ -3,6 +3,24 @@ import { stat } from 'node:fs';
 import path from 'node:path';
 import { writeFile } from './atomicFile.js';
 
+const MISSING_CODES = ['ENOENT', 'ENOTDIR'];
+
+function ignoreMissing(error) {
+    if (MISSING_CODES.includes(error.code)) return null;
+    throw error;
+}
+
+async function directoryUsage(directory) {
+    const entries = await fs.readdir(directory, { withFileTypes: true, recursive: true });
+    const files = entries.filter(entry => entry.isFile());
+    const sizes = await Promise.all(files.map(async entry => {
+        const stats = await fs.stat(path.join(entry.parentPath, entry.name));
+        return stats.size;
+    }));
+    const size = sizes.reduce((total, fileSize) => total + fileSize, 0);
+    return { size, fileCount: files.length };
+}
+
 export default class FileSystem {
     constructor(contentPath) {
         this.contentPath = contentPath;
@@ -42,6 +60,14 @@ export default class FileSystem {
 
     writeBinaryFile(filename, data) {
         return this.writeFile(filename, Buffer.from(data));
+    }
+
+    async getDiskUsage(filename) {
+        const target = this.absolute(filename);
+        const stats = await fs.stat(target).catch(ignoreMissing);
+        if (!stats) return { size: 0, fileCount: 0 };
+        if (stats.isFile()) return { size: stats.size, fileCount: 1 };
+        return directoryUsage(target);
     }
 
     async getStats(filename) {

@@ -10,7 +10,7 @@ import { origin } from './ResourceServer.js';
 
 const fileOperations = [
     'readDirectory', 'readFile', 'writeFile', 'readBinaryFile', 'writeBinaryFile',
-    'getStats', 'getAbsolutePath', 'getJoinedPath', 'getPathParts',
+    'getStats', 'getDiskUsage', 'getAbsolutePath', 'getJoinedPath', 'getPathParts',
     'checkFileExists', 'checkFolderExists',
     'moveFile', 'copyFile', 'createDirectory', 'rmrf'
 ];

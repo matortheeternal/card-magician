@@ -40,3 +40,18 @@ test('existence checks distinguish files, folders, and missing paths', async () 
         }
     } finally { await fs.rm(temp, { recursive: true, force: true }); }
 });
+
+test('disk usage totals nested files and treats missing paths as empty', async () => {
+    const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'card-magician-usage-'));
+    const files = new FileSystem(temp);
+    try {
+        await fs.mkdir(path.join(temp, 'folder/nested'), { recursive: true });
+        await fs.writeFile(path.join(temp, 'folder/a.txt'), '1234');
+        await fs.writeFile(path.join(temp, 'folder/nested/b.txt'), '123456');
+        assert.deepEqual(await files.getDiskUsage('folder'), { size: 10, fileCount: 2 });
+        assert.deepEqual(
+            await files.getDiskUsage('folder/a.txt'), { size: 4, fileCount: 1 }
+        );
+        assert.deepEqual(await files.getDiskUsage('missing'), { size: 0, fileCount: 0 });
+    } finally { await fs.rm(temp, { recursive: true, force: true }); }
+});

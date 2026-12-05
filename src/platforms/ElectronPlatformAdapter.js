@@ -154,6 +154,14 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     /**
      * @param {string} filename
+     * @returns {Promise<DiskUsage>}
+     */
+    getDiskUsage(filename) {
+        return call('getDiskUsage', filename);
+    }
+
+    /**
+     * @param {string} filename
      * @returns {Promise<boolean>}
      */
     checkFileExists(filename) {
