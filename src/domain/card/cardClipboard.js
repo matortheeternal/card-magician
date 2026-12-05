@@ -32,10 +32,12 @@ async function restoreSnapshotImages(card) {
     }
 }
 
+function clipboardRootPath() {
+    return platform.getJoinedPath(appEnvironment.paths.data, 'card-clipboard');
+}
+
 async function createSnapshot(cards) {
-    const rootPath = await platform.getJoinedPath(
-        appEnvironment.paths.data, 'card-clipboard'
-    );
+    const rootPath = await clipboardRootPath();
     const snapshotPath = await platform.getJoinedPath(rootPath, crypto.randomUUID());
     await platform.createDirectory(rootPath);
     await platform.createDirectory(snapshotPath);
@@ -124,9 +126,7 @@ function hasValidPayloadShape(payload) {
 
 async function validatePayload(payload) {
     if (!hasValidPayloadShape(payload)) return false;
-    const rootPath = await platform.getJoinedPath(
-        appEnvironment.paths.data, 'card-clipboard'
-    );
+    const rootPath = await clipboardRootPath();
     const { filename, parentPath } = await platform.getPathParts(payload.snapshotPath);
     return parentPath === rootPath && UUID_FILENAME_PATTERN.test(filename);
 }
@@ -152,4 +152,25 @@ export async function readCardsFromClipboard() {
         cards.push(card);
     }
     return cards;
+}
+
+async function snapshotFolderName(snapshotPath) {
+    if (!snapshotPath) return null;
+    return (await platform.getPathParts(snapshotPath)).filename;
+}
+
+async function snapshotsInUse() {
+    const payload = await getClipboardPayload();
+    const paths = [previousSnapshotPath, payload?.snapshotPath];
+    return new Set(await Promise.all(paths.map(snapshotFolderName)));
+}
+
+export async function clearUnusedSnapshots() {
+    const rootPath = await clipboardRootPath();
+    if (!await platform.checkFolderExists(rootPath)) return;
+    const inUse = await snapshotsInUse();
+    for (const { entry, path } of await platform.readDirectory(rootPath)) {
+        if (inUse.has(entry)) continue;
+        await platform.rmrf(path);
+    }
 }
