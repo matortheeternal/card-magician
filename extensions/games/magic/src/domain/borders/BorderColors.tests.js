@@ -56,4 +56,59 @@ describe('BorderColors', () => {
         expect(cards[1].front.adventure.borderColor).toBeNull();
         expect(cards[2].front.borderColor).toBe('gold');
     });
+
+    describe('auto presets', () => {
+        const fusion = {
+            id: 'custom_fusion', name: 'Fusion', color: '#ff00ff',
+            conditions: [{ kind: 'keyword', value: 'Flying' }]
+        };
+        const legends = {
+            id: 'custom_legends', name: 'Legends', color: '#c0a000',
+            conditions: [{ kind: 'type', value: 'Legendary' }]
+        };
+        const manual = { id: 'custom_manual', name: 'Manual', color: '#123456' };
+        const project = { defaultBorderColor: 'white' };
+        const borders = () => new BorderColors(memoryManager([manual, fusion, legends]));
+
+        it('chooses the first custom border whose condition matches', () => {
+            const face = { superType: 'Legendary Creature', rulesText: 'Flying' };
+            expect(borders().autoPresetId(face, project)).toBe('custom_fusion');
+            const legend = { superType: 'Legendary Creature', subType: 'Elf' };
+            expect(borders().autoPresetId(legend, project)).toBe('custom_legends');
+        });
+
+        it('falls back to the project default when nothing matches', () => {
+            const face = { superType: 'Creature', rulesText: 'Trample' };
+            expect(borders().autoPresetId(face, project)).toBe('white');
+            expect(borders().autoPresetId(face, {})).toBe('black');
+            expect(borders().autoPresetId(face, { defaultBorderColor: 'custom_gone' }))
+                .toBe('black');
+        });
+
+        it('matches every word of a type condition, ignoring case', () => {
+            const elves = {
+                id: 'custom_elves', name: 'Elves', color: '#00aa00',
+                conditions: [{ kind: 'type', value: 'creature elf' }]
+            };
+            const elfBorders = new BorderColors(memoryManager([elves]));
+            const elf = { superType: 'Creature', subType: 'Elf Druid' };
+            const human = { superType: 'Creature', subType: 'Human' };
+            expect(elfBorders.autoPresetId(elf, project)).toBe('custom_elves');
+            expect(elfBorders.autoPresetId(human, project)).toBe('white');
+        });
+
+        it('ignores empty and unknown conditions', () => {
+            const odd = {
+                id: 'custom_odd', name: 'Odd', color: '#000001',
+                conditions: [{ kind: 'mystery', value: 'x' }]
+            };
+            const blank = {
+                id: 'custom_blank', name: 'Blank', color: '#000002',
+                conditions: [{ kind: 'type', value: ' ' }]
+            };
+            const oddBorders = new BorderColors(memoryManager([odd, blank]));
+            const face = { superType: 'Creature' };
+            expect(oddBorders.autoPresetId(face, project)).toBe('white');
+        });
+    });
 });

@@ -1,4 +1,5 @@
 import './editCustomBorderColor.css';
+import '../borderColorCondition/BorderColorCondition.js';
 
 const L = localize('edit-custom-border-color');
 
@@ -35,6 +36,13 @@ export default class EditCustomBorderColor extends window.ReactiveComponent {
             <form-field field-id="name"></form-field>
             <form-field field-id="color"></form-field>`
         );
+        this.append(this.createCondition());
+    }
+
+    createCondition() {
+        const condition = document.createElement('cm-border-color-condition');
+        condition.borderColor = this.borderColor;
+        return condition;
     }
 
     async deleteBorderColor() {

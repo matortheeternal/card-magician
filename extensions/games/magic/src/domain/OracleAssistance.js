@@ -116,6 +116,15 @@ export default class OracleAssistance {
         return [...keywords].sort();
     }
 
+    faceKeywords(face, project = window.activeProject) {
+        if (!face.rulesText?.trim()) return [];
+        const oracle = this.oracleFor(project);
+        const hasCustomKeywords = Boolean(project?.customKeywords?.length);
+        if (!hasCustomKeywords && !mayPrintKeywords(oracle, face.rulesText)) return [];
+        const parsed = this.parse(face, face.rulesText, 1, project);
+        return printedKeywords(parsed).map(name => name.toLowerCase());
+    }
+
     cardIsFrenchVanilla(card) {
         if (!isOracleCard(card)) return false;
         const faceCount = getCardFaces(card).length;

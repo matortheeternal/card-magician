@@ -1,4 +1,5 @@
 import { getCardModels } from '../cardModels.js';
+import { createCondition } from './conditions/borderConditions.js';
 
 const L = localize('game-magic');
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
@@ -13,6 +14,12 @@ const builtInPresets = () => [
 
 function isHexColor(value) {
     return HEX_COLOR.test(value ?? '');
+}
+
+function presetMatches(preset, face) {
+    const conditions = (preset.conditions ?? []).map(createCondition);
+    if (!conditions.length) return false;
+    return conditions.every(condition => condition?.matches(face));
 }
 
 export default class BorderColors {
@@ -39,7 +46,8 @@ export default class BorderColors {
     }
 
     autoPresetId(face, project = window.activeProject) {
-        return this.find(project?.defaultBorderColor).id;
+        const preset = this.custom.find(custom => presetMatches(custom, face));
+        return preset?.id ?? this.find(project?.defaultBorderColor).id;
     }
 
     colorFor(value) {
