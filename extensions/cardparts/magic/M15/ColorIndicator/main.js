@@ -1,7 +1,6 @@
 export default class ColorIndicatorModule extends CardMagicianModule {
     async getIndicatorImage(card) {
-        if (!card.colorOverride?.length) return '';
-        const colors = card.colorIdentity.colors.filter(c => c.sources.override);
+        const colors = card.colorIdentity.indicatorColors;
         if (colors.length === 1) {
             const key = card.getCardColorKey();
             return this.resolveAsset(`indicator/${key}.png`);

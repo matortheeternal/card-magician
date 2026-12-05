@@ -129,6 +129,17 @@ export default class ColorIdentity {
             && this.colors.every(c => c.sources.hybrid && !c.sources.normal);
     }
 
+    get indicatorColors() {
+        return this.override ? this.colors : [];
+    }
+
+    colorKey(face) {
+        if (this.isMulticolor()) return 'm';
+        if (this.isArtifact()) return 'a';
+        if (this.colors.length === 1) return this.colors[0].char;
+        return isArtifact(face) ? 'a' : 'c';
+    }
+
     isLand() {
         return this.override && this.override.includes('l');
     }

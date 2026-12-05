@@ -27,16 +27,7 @@ export default class ColorModule extends CardMagicianModule {
     async init(card) {
         card.colorIdentity = new activeGame.ColorIdentity();
 
-        card.getCardColorKey = function() {
-            const colors = card.colorIdentity.colors;
-            if (card.colorIdentity.isMulticolor())
-                return 'm';
-            if (card.colorIdentity.isArtifact())
-                return 'a';
-            if (colors.length === 1)
-                return colors[0].char;
-            return card.isArtifact?.() ? 'a' : 'c';
-        };
+        card.getCardColorKey = () => card.colorIdentity.colorKey(card);
     }
 
     updateCardColors(card) {
