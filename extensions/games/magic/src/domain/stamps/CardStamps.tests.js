@@ -36,7 +36,7 @@ describe('Card stamps', () => {
         return canvas.toDataURL();
     }
 
-    async function centerPixel(url) {
+    async function pixelAt(url, x, y) {
         const image = new Image();
         image.src = url;
         await image.decode();
@@ -45,7 +45,7 @@ describe('Card stamps', () => {
         canvas.height = image.height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(image, 0, 0);
-        return [...ctx.getImageData(image.width / 2, image.height / 2, 1, 1).data];
+        return [...ctx.getImageData(x, y, 1, 1).data];
     }
 
     it('offers rendered custom stamps alongside the built-in stamps', async () => {
@@ -58,8 +58,8 @@ describe('Card stamps', () => {
         await stamps.refresh();
         const owl = stamps.findKind('custom_owl');
         expect(owl.backing).toBe('triangle');
-        expect(await centerPixel(owl.imageUrls.holo)).toEqual([255, 0, 0, 255]);
-        expect(await centerPixel(owl.imageUrls.flat)).toEqual([95, 96, 96, 255]);
+        expect(await pixelAt(owl.imageUrls.holo, 86, 50)).toEqual([255, 0, 0, 255]);
+        expect(await pixelAt(owl.imageUrls.flat, 86, 50)).toEqual([95, 96, 96, 255]);
         expect(stamps.findKind('custom_blank')).toBeUndefined();
         expect(defaultStamp({ defaultStamp: 'custom_owl' }, 'rare'))
             .toEqual(['custom_owl']);

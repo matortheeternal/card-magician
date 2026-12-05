@@ -17,23 +17,24 @@ export async function loadImageElement(url) {
     return image;
 }
 
-function drawScaled(canvas, image, scale) {
+function drawScaled(canvas, image, scale, x, y) {
     const width = image.width * scale;
     const height = image.height * scale;
-    const x = (STAMP_SIZE - width) / 2;
-    const y = (STAMP_SIZE - height) / 2;
     canvas.getContext('2d').drawImage(image, x, y, width, height);
     return canvas;
 }
 
-export function drawCover(canvas, image) {
-    const scale = STAMP_SIZE / Math.min(image.width, image.height);
-    return drawScaled(canvas, image, scale);
+export function drawCover(canvas, image, area) {
+    const scale = Math.max(area.width / image.width, area.height / image.height);
+    const x = area.x + (area.width - image.width * scale) / 2;
+    const y = area.y + (area.height - image.height * scale) / 2;
+    return drawScaled(canvas, image, scale, x, y);
 }
 
-export function drawContain(canvas, image) {
-    const scale = STAMP_SIZE / Math.max(image.width, image.height);
-    return drawScaled(canvas, image, scale);
+export function drawContainTop(canvas, image, area) {
+    const scale = Math.min(area.width / image.width, area.height / image.height);
+    const x = area.x + (area.width - image.width * scale) / 2;
+    return drawScaled(canvas, image, scale, x, area.y);
 }
 
 export function silhouette(source) {
