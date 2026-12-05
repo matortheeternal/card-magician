@@ -36,10 +36,15 @@ describe('Card stamps', () => {
         return canvas.toDataURL();
     }
 
-    async function pixelAt(url, x, y) {
+    async function decoded(url) {
         const image = new Image();
         image.src = url;
         await image.decode();
+        return image;
+    }
+
+    async function pixelAt(url, x, y) {
+        const image = await decoded(url);
         const canvas = document.createElement('canvas');
         canvas.width = image.width;
         canvas.height = image.height;
@@ -58,6 +63,7 @@ describe('Card stamps', () => {
         await stamps.refresh();
         const owl = stamps.findKind('custom_owl');
         expect(owl.backing).toBe('triangle');
+        expect((await decoded(owl.imageUrls.holo)).height).toBe(106);
         expect(await pixelAt(owl.imageUrls.holo, 86, 50)).toEqual([255, 0, 0, 255]);
         expect(await pixelAt(owl.imageUrls.flat, 86, 50)).toEqual([95, 96, 96, 255]);
         expect(stamps.findKind('custom_blank')).toBeUndefined();

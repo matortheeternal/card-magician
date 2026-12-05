@@ -22,6 +22,6 @@ module-container[module="Stamp"] {
         left: 7px;
         top: 2px;
         width: 43px;
-        height: 43px;
+        height: auto;
     }
 }

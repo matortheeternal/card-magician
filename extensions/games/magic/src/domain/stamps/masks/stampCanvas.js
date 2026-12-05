@@ -3,10 +3,10 @@ import loadDataUrl from '../../symbols/art/loadDataUrl.js';
 export const STAMP_SIZE = 172;
 const FLAT_COLOR = '#5f6060';
 
-export function newStampCanvas() {
+export function newStampCanvas(height = STAMP_SIZE) {
     const canvas = document.createElement('canvas');
     canvas.width = STAMP_SIZE;
-    canvas.height = STAMP_SIZE;
+    canvas.height = height;
     return canvas;
 }
 
@@ -37,12 +37,17 @@ export function drawContainTop(canvas, image, area) {
     return drawScaled(canvas, image, scale, x, area.y);
 }
 
+export function cropToHeight(source, height) {
+    const canvas = newStampCanvas(height);
+    canvas.getContext('2d').drawImage(source, 0, 0);
+    return canvas;
+}
+
 export function silhouette(source) {
-    const canvas = newStampCanvas();
+    const canvas = cropToHeight(source, source.height);
     const ctx = canvas.getContext('2d');
-    ctx.drawImage(source, 0, 0);
     ctx.globalCompositeOperation = 'source-in';
     ctx.fillStyle = FLAT_COLOR;
-    ctx.fillRect(0, 0, STAMP_SIZE, STAMP_SIZE);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     return canvas;
 }

@@ -1,4 +1,10 @@
-import { loadImageElement, silhouette } from './stampCanvas.js';
+import opaqueBounds from './opaqueBounds.js';
+import { cropToHeight, loadImageElement, silhouette } from './stampCanvas.js';
+
+function balancePadding(canvas) {
+    const { y, height } = opaqueBounds(canvas);
+    return cropToHeight(canvas, y + height + y);
+}
 
 export default class StampMask {
     constructor({ id, name, backing = null }) {
@@ -9,7 +15,7 @@ export default class StampMask {
 
     async render(imageUrl, resolveAssetUrl) {
         const image = await loadImageElement(imageUrl);
-        const holo = await this.renderHolo(image, resolveAssetUrl);
+        const holo = balancePadding(await this.renderHolo(image, resolveAssetUrl));
         return {
             holo: holo.toDataURL(),
             flat: silhouette(holo).toDataURL()
