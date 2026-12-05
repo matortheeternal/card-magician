@@ -43,6 +43,7 @@ export default class MechanicSettings extends CardMagicianSettings {
     get nameInput() { return this.querySelector('form-field[field-id="name"] sl-input'); }
     get removeButton() { return this.querySelector('[data-click-action="remove"]'); }
     get status() { return this.querySelector('[role="status"]'); }
+    get noContentPrompt() { return this.querySelector('.no-content-prompt'); }
 
     bind() {
         this.handleEvents('click', {
@@ -87,10 +88,17 @@ export default class MechanicSettings extends CardMagicianSettings {
         this.#updatingRows = true;
         this.list.rows = entriesFor(this.project);
         this.#updatingRows = false;
+        this.updateNoContentPrompt();
         const current = this.list.rows.find(entry =>
             entry.kind === preferred?.kind
             && entry.definition.name === preferred.definition.name);
         this.selectEntry(current ?? this.list.activeRows[0]?.original, renderDraft);
+    }
+
+    updateNoContentPrompt() {
+        const empty = this.list.rows.length === 0;
+        this.list.hidden = empty;
+        this.noContentPrompt.hidden = !empty;
     }
 
     selectEntry(entry, renderDraft = true) {
@@ -195,6 +203,9 @@ export default class MechanicSettings extends CardMagicianSettings {
                     </header>
                     <cm-list-view tabindex="0" aria-label="${L`Mechanics`}">
                     </cm-list-view>
+                    <div class="no-content-prompt">
+                        <h2>${L`No custom mechanics have been added.`}</h2>
+                    </div>
                 </div>
                 <div class="mechanic-editor">
                     <div class="mechanic-form">

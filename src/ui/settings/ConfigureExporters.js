@@ -1,7 +1,7 @@
 import CardMagicianSettings from './CardMagicianSettings.js';
 import { registerSettings } from './settingsRegistry.js';
 import { hasExporter } from '../../domain/export/exporterManager.js';
-import { esc, toggleDisplay } from '../../shared/htmlUtils.js';
+import { esc } from '../../shared/htmlUtils.js';
 
 const L = localize('settings');
 
@@ -39,8 +39,12 @@ export default class ConfigureExporters extends CardMagicianSettings {
         return this.querySelector('.configured-exporters');
     }
 
-    get noExportersMessage() {
-        return this.querySelector('.exporters-empty');
+    get noContentPrompt() {
+        return this.querySelector('.no-content-prompt');
+    }
+
+    get configuredExporterIds() {
+        return Object.keys(this.model).filter(hasExporter);
     }
 
     addExporter(exporterId) {
@@ -48,7 +52,7 @@ export default class ConfigureExporters extends CardMagicianSettings {
         exporterConfig.setAttribute('exporter-id', exporterId);
         this.exportersContainer.appendChild(exporterConfig);
         this.saveExporters();
-        this.updateNoExportersMessage();
+        this.updateNoContentPrompt();
         exporterConfig.scrollIntoView({ block: 'nearest' });
     }
 
@@ -59,20 +63,17 @@ export default class ConfigureExporters extends CardMagicianSettings {
         delete this.model[exporterId];
         this.saveExporters();
         event.target.remove();
-        this.updateNoExportersMessage();
+        this.updateNoContentPrompt();
     }
 
-    updateNoExportersMessage() {
-        const showNoExporters = Object.keys(this.model).length === 0;
-        toggleDisplay(showNoExporters, this.noExportersMessage);
+    updateNoContentPrompt() {
+        this.noContentPrompt.hidden = this.configuredExporterIds.length > 0;
     }
 
     render() {
-        const configuredExporters = Object.keys(this.model)
-            .filter(hasExporter)
-            .map(id => (
-                `<cm-exporter-config exporter-id="${esc(id)}"></cm-exporter-config>`
-            )).join('');
+        const configuredExporters = this.configuredExporterIds.map(id => (
+            `<cm-exporter-config exporter-id="${esc(id)}"></cm-exporter-config>`
+        )).join('');
         this.innerHTML = (
             `<div class="header">
                 <p class="text-muted">
@@ -80,11 +81,12 @@ export default class ConfigureExporters extends CardMagicianSettings {
                 </p>
                 <cm-add-exporter></cm-add-exporter>
             </div>
-            <p class="exporters-empty" ${configuredExporters ? 'hidden' : ''}>
-                ${L`No exporters are configured.`}
-            </p>
-            <section class="configured-exporters">${configuredExporters}</section>`
+            <section class="configured-exporters">${configuredExporters}</section>
+            <div class="no-content-prompt">
+                <h2>${L`No exporters are configured.`}</h2>
+            </div>`
         );
+        this.updateNoContentPrompt();
     }
 }
 

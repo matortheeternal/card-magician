@@ -27,8 +27,12 @@ export default class EditTags extends CardMagicianSettings {
         return this.querySelector('sl-switch');
     }
 
-    get emptyMessage() {
-        return this.querySelector('.no-project-tags');
+    get noContentPrompt() {
+        return this.querySelector('.no-content-prompt');
+    }
+
+    get noContentHeading() {
+        return this.noContentPrompt.querySelector('h2');
     }
 
     bind() {
@@ -52,9 +56,15 @@ export default class EditTags extends CardMagicianSettings {
             .map(text => ({ text, style: tagStyle(text) }))
             .sort((a, b) => a.text.localeCompare(b.text));
         this.board.tags = tags;
-        const empty = this.projectOnlyToggle.checked && !tags.length;
-        this.board.hidden = empty;
-        this.emptyMessage.hidden = !empty;
+        this.board.hidden = !tags.length;
+        this.noContentPrompt.hidden = tags.length > 0;
+        this.noContentHeading.textContent = this.noContentMessage;
+    }
+
+    get noContentMessage() {
+        return this.projectOnlyToggle.checked
+            ? L`No tags are in use in this project.`
+            : L`No tags have been added.`;
     }
 
     render() {
@@ -70,10 +80,8 @@ export default class EditTags extends CardMagicianSettings {
                 </sl-button>
             </div>
             <sl-switch ${filterState}>${L`Used in this project`}</sl-switch>
-            <p class="no-project-tags text-muted" hidden>
-                ${L`No tags are in use in this project.`}
-            </p>
-            <cm-tag-style-board></cm-tag-style-board>`;
+            <cm-tag-style-board></cm-tag-style-board>
+            <div class="no-content-prompt" hidden><h2></h2></div>`;
         this.refreshTags();
     }
 

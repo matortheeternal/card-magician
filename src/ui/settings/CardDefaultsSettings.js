@@ -274,7 +274,9 @@ export default class CardDefaultsSettings extends CardMagicianSettings {
             settingsField(field, inheritedDefaults, this.model.options[field.id])
         );
         if (!fields.length) {
-            this.optionsContainer.innerHTML = `<p>${L`No card options available.`}</p>`;
+            this.optionsContainer.innerHTML = `<div class="no-content-prompt">
+                <h2>${L`No card options are available for this template.`}</h2>
+            </div>`;
             return;
         }
         this.optionsContainer.innerHTML = groupFields(this.optionFields)

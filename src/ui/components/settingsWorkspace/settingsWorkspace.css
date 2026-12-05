@@ -73,6 +73,10 @@ cm-settings-workspace {
         height: initial;
         margin-top: 30%;
 
+        &[hidden] {
+            display: none;
+        }
+
         h2 {
             font-size: var(--sl-font-size-x-large);
             padding: 0 6em;

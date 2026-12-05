@@ -25,6 +25,7 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
         this.addEventListener('cm-field-changed', () => this.symbolsChanged());
         this.addEventListener('delete-symbol', event => {
             this.manager.remove(event.detail.symbol);
+            this.updateNoContentPrompt();
             this.symbolsChanged();
         });
     }
@@ -43,6 +44,14 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
 
     get availabilityText() {
         return this.querySelector('.symbol-availability');
+    }
+
+    get noContentPrompt() {
+        return this.querySelector('.no-content-prompt');
+    }
+
+    updateNoContentPrompt() {
+        this.noContentPrompt.hidden = this.manager.collection.length > 0;
     }
 
     get itemsContainer() {
@@ -87,9 +96,13 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
                 </sl-dropdown>
             </div>
             <p class="symbol-availability"></p>
-            <div class="items-container"></div>`
+            <div class="items-container"></div>
+            <div class="no-content-prompt">
+                <h2>${L`No custom mana symbols found.`}</h2>
+            </div>`
         );
         this.renderSymbols();
+        this.updateNoContentPrompt();
         this.renderAvailability();
     }
 
@@ -108,6 +121,7 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
         const symbol = this.manager.create(kind.defaultName);
         kind.initialize(symbol);
         this.renderSymbol(symbol);
+        this.updateNoContentPrompt();
         await this.symbolsChanged();
     }
 

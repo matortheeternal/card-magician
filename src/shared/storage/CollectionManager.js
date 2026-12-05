@@ -10,6 +10,22 @@ const report = createReporter({
     label: L`Data Persistence`
 });
 
+/**
+ * @typedef {object} CollectionOptions
+ * @property {function(): string[]} [path] - Returns YAML file path segments;
+ *   evaluated for each load or save. Required for file-backed collections.
+ * @property {string} [name] - File and image folder name of a project-backed
+ *   collection. Required for project-backed collections.
+ * @property {function(any, any): boolean} matches - Tests a stored item against
+ *   a lookup value, in that argument order.
+ * @property {function(any): any} create - Builds an item from a lookup value.
+ * @property {function(number): any} [next] - Generates a candidate lookup value
+ *   from a one-based attempt count. Required by getNextValue() and when create()
+ *   receives null or undefined. Must eventually produce a value with no match.
+ * @property {number} [saveDelay=3000] - Debounce delay in milliseconds.
+ *   Falsy values use the default delay.
+ */
+
 export default class CollectionManager {
     #collection = null;
     #saveFailed = false;
@@ -200,19 +216,3 @@ export default class CollectionManager {
             await this.save.flush();
     }
 }
-
-/**
- * @typedef {object} CollectionOptions
- * @property {function(): string[]} [path] - Returns YAML file path segments;
- *   evaluated for each load or save. Required for file-backed collections.
- * @property {string} [name] - File and image folder name of a project-backed
- *   collection. Required for project-backed collections.
- * @property {function(any, any): boolean} matches - Tests a stored item against
- *   a lookup value, in that argument order.
- * @property {function(any): any} create - Builds an item from a lookup value.
- * @property {function(number): any} [next] - Generates a candidate lookup value
- *   from a one-based attempt count. Required by getNextValue() and when create()
- *   receives null or undefined. Must eventually produce a value with no match.
- * @property {number} [saveDelay=3000] - Debounce delay in milliseconds.
- *   Falsy values use the default delay.
- */

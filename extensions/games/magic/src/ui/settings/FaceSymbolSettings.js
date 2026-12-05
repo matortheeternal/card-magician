@@ -20,6 +20,7 @@ export default class FaceSymbolSettings extends CardMagicianSettings {
         this.addEventListener('cm-field-changed', () => this.manager.scheduleSave());
         this.addEventListener('delete-symbol', event => {
             this.manager.remove(event.detail.symbol);
+            this.updateNoContentPrompt();
             this.manager.scheduleSave();
         });
     }
@@ -30,6 +31,14 @@ export default class FaceSymbolSettings extends CardMagicianSettings {
 
     get model() {
         return this.manager.collection;
+    }
+
+    get noContentPrompt() {
+        return this.querySelector('.no-content-prompt');
+    }
+
+    updateNoContentPrompt() {
+        this.noContentPrompt.hidden = this.model.length > 0;
     }
 
     get itemsContainer() {
@@ -58,14 +67,19 @@ export default class FaceSymbolSettings extends CardMagicianSettings {
                     ${L`Add Face Symbol`}
                 </sl-button>
             </div>
-            <div class="items-container"></div>`
+            <div class="items-container"></div>
+            <div class="no-content-prompt">
+                <h2>${L`No custom face symbols found.`}</h2>
+            </div>`
         );
         this.renderSymbols();
+        this.updateNoContentPrompt();
     }
 
     addSymbol() {
         const symbol = this.manager.create();
         this.renderSymbol(symbol);
+        this.updateNoContentPrompt();
         this.manager.scheduleSave();
     }
 }

@@ -20,6 +20,7 @@ export default class CustomStampSettings extends CardMagicianSettings {
         this.addEventListener('cm-field-changed', () => this.stampsChanged());
         this.addEventListener('delete-stamp', event => {
             this.manager.remove(event.detail.stamp);
+            this.updateNoContentPrompt();
             this.stampsChanged();
         });
     }
@@ -30,6 +31,14 @@ export default class CustomStampSettings extends CardMagicianSettings {
 
     get model() {
         return this.manager.collection;
+    }
+
+    get noContentPrompt() {
+        return this.querySelector('.no-content-prompt');
+    }
+
+    updateNoContentPrompt() {
+        this.noContentPrompt.hidden = this.model.length > 0;
     }
 
     get itemsContainer() {
@@ -62,14 +71,19 @@ export default class CustomStampSettings extends CardMagicianSettings {
                     ${L`Add Stamp`}
                 </sl-button>
             </div>
-            <div class="items-container"></div>`
+            <div class="items-container"></div>
+            <div class="no-content-prompt">
+                <h2>${L`No custom stamps found.`}</h2>
+            </div>`
         );
         this.renderStamps();
+        this.updateNoContentPrompt();
     }
 
     async addStamp() {
         const stamp = this.manager.create();
         this.renderStamp(stamp);
+        this.updateNoContentPrompt();
         await this.stampsChanged();
     }
 
