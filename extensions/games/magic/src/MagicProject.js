@@ -4,10 +4,16 @@ import ProjectKeywordIndex from './domain/ProjectKeywordIndex.js';
 import { autoNumberCards } from './domain/autoNumber.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 
-const SET_FILE_VERSION = 2;
+const SET_FILE_VERSION = 3;
 const FIRST_STAMPED_VERSION = 2;
+const FIRST_PROJECT_COLLECTIONS_VERSION = 3;
 const BACKGROUND_KEYWORD_THRESHOLD = 256;
 const LEGACY_EDITOR_SETTINGS = ['suggestOracleTags', 'highlightUnrecognizedRules'];
+
+function predatesProjectCollections(data) {
+    return Object.keys(data).length > 0
+        && (data.version ?? 0) < FIRST_PROJECT_COLLECTIONS_VERSION;
+}
 
 function stampDefaults(data) {
     const predatesStamps = data.version < FIRST_STAMPED_VERSION;
@@ -16,6 +22,7 @@ function stampDefaults(data) {
 
 export default class MagicProject extends CardMagicianProject {
     #keywordIndex = new ProjectKeywordIndex(this);
+    #adoptsUserCollections;
 
     constructor(data = {}) {
         const info = activeGame.initializeFields(setInfoFields);
@@ -28,6 +35,18 @@ export default class MagicProject extends CardMagicianProject {
             ...data,
             version: SET_FILE_VERSION
         });
+        this.#adoptsUserCollections = predatesProjectCollections(data);
+    }
+
+    async prepareForCards() {
+        const adoptUserItems = this.#adoptsUserCollections;
+        this.#adoptsUserCollections = false;
+        await activeGame.useProjectCollections(this, { adoptUserItems });
+    }
+
+    async saveAll(filePath) {
+        await super.saveAll(filePath);
+        await activeGame.saveProjectCollections();
     }
 
     async editSetSymbol() {

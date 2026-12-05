@@ -42,6 +42,7 @@ import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import CardStamps from './domain/stamps/CardStamps.js';
 import BorderColors from './domain/borders/BorderColors.js';
+import { adoptUserCollections } from './domain/userCollections.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -87,6 +88,7 @@ const ROOM_SUBTYPE = /\broom\b/i;
 export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
+    #collectionsProject = null;
 
     constructor(metadata) {
         super(metadata);
@@ -116,17 +118,16 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.addSerializerAdapter(SerializerAdapter => {
             return MakeManaCostAdapter(SerializerAdapter, ManaScribe.ManaCost);
         });
-        this.faceSymbolManager = this.manageCollection({
-            path: () => [appEnvironment.paths.data, 'magic', 'faceSymbols.yml'],
+        this.faceSymbolManager = this.manageProjectCollection({
+            name: 'faceSymbols',
             matches: (faceSymbol, name) => faceSymbol.name === name,
             next: tryCount => `Custom Face Symbol`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
             create: name => ({ id: `custom_${randomId()}`, name })
         });
-        await this.faceSymbolManager.load();
-        await this.loadCustomManaSymbols();
-        await this.loadStamps();
-        await this.loadBorderColors();
+        this.loadCustomManaSymbols();
+        this.loadStamps();
+        this.loadBorderColors();
         this.autoNumberCards = autoNumberCards;
         this.registerSettings(MagicSettings);
         this.registerSettings(MagicEditorSettings);
@@ -146,25 +147,21 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.setupSearch();
     }
 
-    async loadCustomManaSymbols() {
-        this.customManaSymbolManager = this.manageCollection({
-            path: () => [appEnvironment.paths.data, 'magic', 'customManaSymbols.yml'],
+    loadCustomManaSymbols() {
+        this.customManaSymbolManager = this.manageProjectCollection({
+            name: 'manaSymbols',
             matches: (manaSymbol, name) => manaSymbol.name === name,
             create: name => ({ id: `custom_${randomId()}`, name })
         });
-        await this.customManaSymbolManager.load();
         this.customManaSymbols = new CustomManaSymbols(
             ManaScribe.symbolRegistry, this.customManaSymbolManager,
             path => loadDataUrl('/' + this.resolveAsset(path))
         );
-        await this.customManaSymbols.refresh().catch(error => {
-            log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
-        });
     }
 
-    async loadStamps() {
-        this.customStampManager = this.manageCollection({
-            path: () => [appEnvironment.paths.data, 'magic', 'customStamps.yml'],
+    loadStamps() {
+        this.customStampManager = this.manageProjectCollection({
+            name: 'stamps',
             matches: (stamp, name) => stamp.name === name,
             next: tryCount => `Custom Stamp`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
@@ -172,23 +169,48 @@ export default class MagicTheGathering extends CardMagicianGame {
                 id: `custom_${randomId()}`, name, mask: 'oval', backing: 'round'
             })
         });
-        await this.customStampManager.load();
         this.stamps = new CardStamps(
             this.customStampManager, path => '/' + this.resolveAsset(path)
         );
-        await this.stamps.refresh();
     }
 
-    async loadBorderColors() {
-        this.customBorderColorManager = this.manageCollection({
-            path: () => [appEnvironment.paths.data, 'magic', 'customBorderColors.yml'],
+    loadBorderColors() {
+        this.customBorderColorManager = this.manageProjectCollection({
+            name: 'borderColors',
             matches: (borderColor, name) => borderColor.name === name,
             next: tryCount => `Custom Border Color`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
             create: name => ({ id: `custom_${randomId()}`, name, color: '#000000' })
         });
-        await this.customBorderColorManager.load();
         this.borderColors = new BorderColors(this.customBorderColorManager);
+    }
+
+    get projectCollectionManagers() {
+        return [
+            this.faceSymbolManager, this.customManaSymbolManager,
+            this.customStampManager, this.customBorderColorManager
+        ];
+    }
+
+    async useProjectCollections(project, { adoptUserItems = false } = {}) {
+        if (this.#collectionsProject === project) return;
+        this.#collectionsProject = project;
+        const managers = this.projectCollectionManagers;
+        for (const manager of managers) await manager.bind(project);
+        if (adoptUserItems) await adoptUserCollections(managers);
+        await this.refreshProjectCollections();
+    }
+
+    async saveProjectCollections() {
+        for (const manager of this.projectCollectionManagers) await manager.write(true);
+    }
+
+    async refreshProjectCollections() {
+        await this.customManaSymbols.refresh().catch(error => {
+            log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
+        });
+        await this.stamps.refresh();
+        this.borderColors.changed();
     }
 
     prepareRulesSyntax(project) {
