@@ -92,8 +92,10 @@ describe('Magic project collections', () => {
         const names = activeGame.borderColors.custom.map(border => border.name);
         expect(names).toEqual(['Teal']);
         await activeGame.customBorderColorManager.flush();
-        const saved = await platform.getJoinedPath(folder, 'custom', 'borderColors.yml');
-        expect(await platform.readFile(saved)).toContain('Teal');
+        const saved = await platform.getJoinedPath(
+            folder, 'custom', 'borderColors', 'Teal.yml'
+        );
+        expect(await platform.readFile(saved)).toContain('#008080');
     });
 
     it('leaves current projects with only their own items', async () => {

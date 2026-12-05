@@ -20,14 +20,12 @@ export default class ImageFieldValue {
     }
 
     static async load(data) {
-        const value = new this(
+        return new this(
             data.imageUrl,
             data.width || 0,
             data.height || 0,
             ImageCrop.load(data)
         );
-        if (data.file) value.file = data.file;
-        return value;
     }
 
     async loadImageData() {
@@ -37,7 +35,6 @@ export default class ImageFieldValue {
 
     async save() {
         return {
-            ...(this.file ? { file: this.file } : {}),
             width: this.width,
             height: this.height,
             ...this.crop.save()
