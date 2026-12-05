@@ -12,7 +12,7 @@ import MiracleTrim from './mixins/MiracleTrim.js';
 import PT from './mixins/PT.js';
 import NyxTrim from './mixins/NyxTrim.js';
 import Alias from './mixins/Alias.js';
-import StampBacking from './mixins/StampBacking.js';
+import StampNotch from './mixins/StampNotch.js';
 
 export default class DevoidFrame extends CardFrame.with(
     Frame,
@@ -28,7 +28,7 @@ export default class DevoidFrame extends CardFrame.with(
     MiracleTrim,
     Alias,
     PT,
-    StampBacking,
+    StampNotch,
 ) {
     static matches(card) {
         return card.frame === 'devoid';
@@ -53,11 +53,10 @@ export default class DevoidFrame extends CardFrame.with(
         return this.resolveAssetPath('frame/devoid');
     }
 
-    maskFrame(imageUrl) {
+    get frameMaskUrl() {
         if (this.card.artSize !== 'frameless')
-            return super.maskFrame(imageUrl);
-        const maskUrl = this.resolveAssetPath('mask/frame/clear.png');
-        return this.ctx.maskImage(imageUrl, maskUrl);
+            return super.frameMaskUrl;
+        return this.resolveAssetPath('mask/frame/clear.png');
     }
 
     get frameId() {
