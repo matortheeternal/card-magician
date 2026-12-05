@@ -1,5 +1,4 @@
 import { buildCard } from '../../../../src/domain/card/cardBuilder.js';
-import RenderScheduler from '../../../../src/domain/template/renderScheduler.js';
 import { useGame } from '../../../../src/shared/testing/gameFixture.js';
 
 const AUTO_FIELDS = [
@@ -21,16 +20,20 @@ describe('MagicCard.resolve', () => {
     const cost = text => activeGame.ManaScribe.ManaCost.parse(text);
     const magicCard = data => new activeGame.Card(data);
 
+    function editorFaces(editor) {
+        return ['front', 'back'].map(faceKey => editor[faceKey]).filter(Boolean);
+    }
+
     async function renderedValues(card, key) {
         const editor = await buildCard(card);
+        const faces = editorFaces(editor);
         try {
-            await RenderScheduler.settle();
+            await Promise.all(faces.map(face => face.pendingWork.settled()));
             return Object.fromEntries(
                 AUTO_FIELDS.map(field => [field, editor[key].resolved[field]])
             );
         } finally {
-            await RenderScheduler.settle();
-            Object.values(editor).forEach(face => face?.dispose?.());
+            faces.forEach(face => face.dispose());
         }
     }
 

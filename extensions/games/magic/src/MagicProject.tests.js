@@ -29,6 +29,7 @@ describe('Magic auto numbering', () => {
             expect(editor.front.autoCollectorNumber).toBe('0001');
         } finally {
             await RenderScheduler.settle();
+            await editor.front.pendingWork.settled();
             editor.front.dispose();
         }
     });
