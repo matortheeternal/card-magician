@@ -22,8 +22,9 @@ cm-nested-menu {
     }
 }
 
-sl-dropdown.select-like.has-icons sl-menu-item::part(prefix) {
-    width: 2em;
+.has-icons > sl-dropdown.select-like sl-menu-item::part(prefix) {
+    width: 32px;
+    justify-content: center;
 }
 
 sl-dropdown.select-like img.icon {
