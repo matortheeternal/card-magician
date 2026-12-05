@@ -29,3 +29,31 @@
 .walker-tall module-container[module="Art"] crop-image {
     height: 210%;
 }
+
+module-container[module="Stamp"] {
+    left: 166px;
+    top: 471.5px;
+    width: 43.5px;
+    height: 44.5px;
+
+    .stamp-backing {
+        display: none;
+    }
+
+    .stamp {
+        left: 0;
+        top: 0.5px;
+    }
+
+    &:has(.triangle) {
+        left: 160px;
+        top: 471px;
+        width: 55.5px;
+        height: 46px;
+
+        .stamp {
+            left: 6px;
+            top: 2px;
+        }
+    }
+}

@@ -38,9 +38,12 @@ const FrameMixin = {
         return this.resolveAssetPath('mask/standard');
     },
 
+    get frameMaskUrl() {
+        return `${this.frameMaskFolder}/${this.frameMaskFilename}`;
+    },
+
     maskFrame(image) {
-        const maskUrl = `${this.frameMaskFolder}/${this.frameMaskFilename}`;
-        return this.ctx.maskImage(image, maskUrl);
+        return this.ctx.maskImage(image, this.frameMaskUrl);
     },
 
     get frameId() {
