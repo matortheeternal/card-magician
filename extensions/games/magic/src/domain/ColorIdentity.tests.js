@@ -17,6 +17,13 @@ describe('card face colors', () => {
         })).toEqual(['u', 'r', 'g']);
     });
 
+    it('reads each text symbol as the rendered rules text does', () => {
+        for (const symbol of ['{GU}', '{HW}', '{G/P}']) {
+            const face = { superType: 'Land', rulesText: `{T}: Add ${symbol}.` };
+            expect(colors(face)).withContext(symbol).toEqual([]);
+        }
+    });
+
     it('handles colorless lands and explicit overrides', () => {
         expect(colors({ superType: 'Land', rulesText: '{T}: Add {C}.' })).toEqual([]);
         expect(colors({

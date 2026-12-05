@@ -1,7 +1,7 @@
 import { isArtifact, isLand, getImplicitLandSymbols } from './cardTraits/cardTypes.js';
 import { ActivationCost, ManaCost } from 'mana-scribe';
 
-const MANA_SYMBOL_PATTERN = /{(.+?)}/g;
+const MANA_SYMBOL_PATTERN = /{[^{}]+}/g;
 
 const colorNames = {
     w: 'white',
@@ -141,7 +141,7 @@ export default class ColorIdentity {
 function getTextSymbols(rulesText) {
     const symbols = [];
     for (const match of rulesText.matchAll(MANA_SYMBOL_PATTERN)) {
-        const cost = ActivationCost.parse(match[1]);
+        const cost = ActivationCost.parse(match[0]);
         symbols.push(...cost.symbols);
     }
     return symbols;
