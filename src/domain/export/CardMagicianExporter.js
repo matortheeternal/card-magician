@@ -2,6 +2,15 @@ import { loadTextFile } from '../../shared/fsUtils.js';
 import { initializeFields } from '../../ui/systems/fieldSystem.js';
 
 export default class CardMagicianExporter {
+    /**
+     * Aborted when the user cancels the export. Assigned before prepare() is
+     * invoked; null when the export cannot be cancelled. Exporters that do long
+     * work before yielding an output can call signal?.throwIfAborted() to stop
+     * early. Exporters that ignore it are stopped between outputs.
+     *
+     * @type {AbortSignal|null}
+     */
+    signal = null;
 
     /**
      * Returns the option field definitions for this exporter.

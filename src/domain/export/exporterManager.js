@@ -99,6 +99,7 @@ export async function runExporters(exporterParams, signal) {
         exporterParams.map(params => createExporter(params))
     );
     signal?.throwIfAborted();
+    for (const exporter of exporters) exporter.signal = signal ?? null;
     await Promise.all(exporters.map(exporter => exporter.prepare()));
     signal?.throwIfAborted();
     progress.setOperation('Building dependency tree');
