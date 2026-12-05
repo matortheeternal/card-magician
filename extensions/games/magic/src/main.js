@@ -32,7 +32,6 @@ import InspectionSettings from './ui/settings/inspections/InspectionSettings.js'
 import filterPresets from './ui/buildFilterModal/filterPresets.js';
 import MechanicSettings from './ui/settings/MechanicSettings.js';
 import MagicEditorSettings from './ui/settings/MagicEditorSettings.js';
-import MagicSettings from './ui/settings/MagicSettings.js';
 import SetIconEditorSettings from './ui/settings/SetIconEditorSettings.js';
 import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
 import CustomManaSymbolSettings from './ui/settings/CustomManaSymbolSettings.js';
@@ -127,7 +126,6 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.loadStamps();
         this.loadBorderColors();
         this.autoNumberCards = autoNumberCards;
-        this.registerSettings(MagicSettings);
         this.registerSettings(MagicEditorSettings);
         this.registerSettings(MechanicSettings);
         this.registerSettings(FaceSymbolSettings);
