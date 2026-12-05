@@ -46,11 +46,6 @@ export default class ProjectKeywordIndex {
 
     index(card) {
         if (card.keywords) return;
-        try {
-            card.updateKeywords(this.project);
-        } catch (error) {
-            console.error('Could not index keywords for', card.baseName, error);
-            card.keywords = [];
-        }
+        card.updateKeywords(this.project);
     }
 }

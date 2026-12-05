@@ -8,9 +8,10 @@ const AUTO_FIELDS = [
 describe('MagicCard keywords', () => {
     useGame('magic');
 
-    it('lowercases keywords saved by earlier versions', () => {
+    it('ignores keywords saved by earlier versions', () => {
         const card = new activeGame.Card({ front: {}, keywords: ['Flying'] });
-        expect(card.keywords).toEqual(['flying']);
+        expect(card.keywords).toBeNull();
+        expect(Object.keys(card)).not.toContain('keywords');
     });
 });
 

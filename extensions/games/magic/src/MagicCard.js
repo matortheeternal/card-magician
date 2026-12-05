@@ -9,17 +9,13 @@ function dropDerivedColors(card) {
     for (const model of getCardModels(card)) delete model.colors;
 }
 
-function lowercaseKeywords(card) {
-    if (!card.keywords) return;
-    card.keywords = card.keywords.map(keyword => keyword.toLowerCase());
-}
-
 // we extend window.CardMagicianCard so the IDE does not get confused
 // with the class of the same name from sigil-sifter
 export default class MagicCard extends window.CardMagicianCard {
-    #keywordProject;
+    #keywords = null;
+    #keywordProject = null;
 
-    constructor(data = {}) {
+    constructor({ keywords, ...data } = {}) {
         super({
             front: {},
             notes: '',
@@ -30,7 +26,6 @@ export default class MagicCard extends window.CardMagicianCard {
         this.tags = tags;
         if (inheritedTags.length || Object.hasOwn(this, 'inheritedTags'))
             this.inheritedTags = inheritedTags;
-        lowercaseKeywords(this);
         dropDerivedColors(this);
     }
 
@@ -50,18 +45,27 @@ export default class MagicCard extends window.CardMagicianCard {
         ];
     }
 
+    get keywords() {
+        return this.#keywords;
+    }
+
     updateKeywords(project) {
-        this.keywords = activeGame.oracleAssistance.cardKeywords(this, project);
         this.#keywordProject = null;
+        try {
+            this.#keywords = activeGame.oracleAssistance.cardKeywords(this, project);
+        } catch (error) {
+            console.error('Could not index keywords for', this.baseName, error);
+            this.#keywords = [];
+        }
     }
 
     deferKeywords(project) {
-        delete this.keywords;
+        this.#keywords = null;
         this.#keywordProject = project;
     }
 
     ensureKeywords() {
-        if (this.keywords || !this.#keywordProject) return;
+        if (this.#keywords || !this.#keywordProject) return;
         this.updateKeywords(this.#keywordProject);
     }
 
@@ -69,6 +73,7 @@ export default class MagicCard extends window.CardMagicianCard {
         const { oracleAssistance } = activeGame;
         return {
             ...super.resolve(),
+            keywords: this.keywords ?? [],
             producedMana: oracleAssistance.cardProducedMana(this),
             isFrenchVanilla: oracleAssistance.cardIsFrenchVanilla(this)
         };

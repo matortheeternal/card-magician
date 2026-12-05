@@ -36,7 +36,7 @@ describe('Project loading', () => {
         expect(next.sequence).toBe(5);
     });
 
-    it('indexes keywords across faces and saves them on the card', async () => {
+    it('indexes keywords across faces without saving them', async () => {
         await platform.createDirectory(activeProject.cardsFolderPath);
         const front = {
             rulesText: 'Flying, trample\nTarget creature gains haste.',
@@ -57,8 +57,8 @@ describe('Project loading', () => {
             project.cardsFolderPath, 'Keywords.yml'
         );
         const saved = await YAMLSerializer.load(path);
-        expect(saved.keywords).toEqual(['flying', 'vigilance']);
-        expect(saved.front.keywords).toBeUndefined();
+        expect(saved.keywords).toBeUndefined();
+        expect(card.keywords).toEqual(['flying', 'vigilance']);
         expect(activeGame.filter(project.cards, 'kw:trample')).toEqual([]);
     });
 });
