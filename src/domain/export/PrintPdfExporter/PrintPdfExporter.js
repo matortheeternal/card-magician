@@ -111,12 +111,21 @@ export default class PrintPdfExporter extends CardMagicianExporter {
         let slotIndex = 0;
         const options = { width: this.renderer.renderWidth };
         for await (const { cardCanvas } of sheet.cardOutputs(options))
-            await page.drawFace(slotIndex++, this.renderer.render(cardCanvas));
+            await this.printFace(page, slotIndex++, cardCanvas);
         if (this.config.cropMarks) page.drawCropMarks();
     }
 
+    async printFace(page, slotIndex, cardCanvas) {
+        await page.drawFace(slotIndex, this.renderer.render(cardCanvas));
+        progress.increment();
+    }
+
+    get faceCount() {
+        return this.sheets.reduce((total, sheet) => total + sheet.front.length, 0);
+    }
+
     getOutputCount() {
-        return 1;
+        return this.faceCount + 1;
     }
 }
 
