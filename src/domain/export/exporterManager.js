@@ -116,23 +116,29 @@ function addDependencyParams(exporterId, set, params) {
     }
 }
 
+function targetExporterConfigs(targetExporterId) {
+    if (targetExporterId === 'all') {
+        return Object.entries(activeProject.export)
+            .filter(([id]) => hasExporter(id));
+    }
+    if (!hasExporter(targetExporterId)) return [];
+    return [[targetExporterId, activeProject.export[targetExporterId]]];
+}
+
 export function gatherExporterParams(targetExporterId) {
     const params = {};
-    for (const [id, config] of Object.entries(activeProject.export)) {
-        if (!hasExporter(id)) continue;
-        if (targetExporterId !== 'all' && targetExporterId !== id)
-            continue;
+    for (const [id, config] of targetExporterConfigs(targetExporterId)) {
         addDependencyParams(id, activeProject, params);
         params[id] ??= { id, config };
     }
     return Object.values(params);
 }
 
-registerAction('run-exporter', async exporterId => {
-    if (exportInProgress) return;
+export async function runExport(exporterId) {
+    if (exportInProgress) return false;
     if (!activeProject.folderPath) {
         await dialog.alert(L`Project must be saved before exporting.`);
-        return;
+        return false;
     }
     const controller = new AbortController();
     const { signal } = controller;
@@ -149,7 +155,7 @@ registerAction('run-exporter', async exporterId => {
         if (Object.keys(params).length === 0) {
             progress.setTitle('Exporter not found.');
             progress.onError(new Error(`Could not export ${exporterId}`));
-            return;
+            return false;
         }
         await runExporters(params, signal).catch(error => {
             if (!signal.aborted || error !== signal.reason) throw error;
@@ -158,16 +164,20 @@ registerAction('run-exporter', async exporterId => {
         await activeProject.saveExportInfo();
         if (signal.aborted) {
             progress.cancelled(L`Export cancelled`);
-            return;
+            return false;
         }
         progress.setTitle(L`Export Complete`);
         progress.complete();
+        return true;
     } catch (error) {
         progress.setTitle(L`Export failed`);
         progress.onError(error);
         report('runExport', error, [exporterId, exporters]);
         log('user').error(`Error during export`, error);
+        return false;
     } finally {
         exportInProgress = false;
     }
-});
+}
+
+registerAction('run-exporter', runExport);
