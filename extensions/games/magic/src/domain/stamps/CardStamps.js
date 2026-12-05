@@ -38,6 +38,7 @@ export default class CardStamps {
         );
         if (generation !== this.#generation) return;
         this.#art = new Map(entries.filter(Boolean));
+        changed(this, 'customKinds');
     }
 
     async renderArt(stamp) {

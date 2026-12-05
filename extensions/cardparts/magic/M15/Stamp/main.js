@@ -15,8 +15,18 @@ export default class StampModule extends CardMagicianModule {
 
     async init() {
         this.stampField = this.fields[0];
+        this.loadImages();
+    }
+
+    loadImages() {
         for (const option of this.selectableOptions)
             this.loadImage(option);
+    }
+
+    refreshOptions() {
+        this.stampField.options = makeStampOptions();
+        this.loadImages();
+        changed(this.stampField);
     }
 
     get selectableOptions() {
@@ -55,6 +65,12 @@ export default class StampModule extends CardMagicianModule {
         watch(activeProject, ['defaultStamp', 'stampBehavior'],
               () => this.updateStamp(card)
         );
+        watch(activeGame.stamps, 'customKinds', () => this.stampsChanged(card));
+    }
+
+    async stampsChanged(card) {
+        this.refreshOptions();
+        await this.updateStamp(card);
     }
 
     render(card) {
