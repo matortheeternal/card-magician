@@ -15,6 +15,7 @@ import {
 import {
     copy, deleteSelectedCards, duplicateSelectedCards, paste, redo, undo
 } from '../shared/testing/steps/editMenu.js';
+import { clearStorage, openStorageSettings } from '../shared/testing/steps/storage.js';
 
 describe('Clipboard', () => {
     const clipboard = useFakeClipboard();
@@ -138,6 +139,40 @@ describe('Clipboard', () => {
         await duplicateIndependently(source);
         await pasteAfterSourceIsRemoved(pasted);
     }, 30000);
+
+    async function copiedSnapshotPath() {
+        const [item] = clipboard.items;
+        const cardData = await item.getType(CARD_CLIPBOARD_TYPE);
+        return JSON.parse(await cardData.text()).snapshotPath;
+    }
+
+    async function seedOldSnapshot() {
+        const folder = await platform.getJoinedPath(
+            appEnvironment.paths.data, 'card-clipboard', crypto.randomUUID()
+        );
+        await platform.writeFile(await platform.getJoinedPath(folder, 'old.yml'), '');
+        return folder;
+    }
+
+    async function clearCardClipboard() {
+        const { settings } = await openStorageSettings();
+        try {
+            await clearStorage(settings, 'card-clipboard');
+        } finally {
+            await window.cmTest.closeSettings();
+        }
+    }
+
+    it('keeps the copied cards when the card clipboard is cleared', async () => {
+        await addNamedCard('carrot', { artImage: art });
+        await copy();
+        const oldSnapshot = await seedOldSnapshot();
+        await clearCardClipboard();
+        expect(await platform.checkFolderExists(oldSnapshot)).toBeFalse();
+        expect(await platform.checkFolderExists(await copiedSnapshotPath())).toBeTrue();
+        await paste();
+        await expectPastedCopy('carrot-2');
+    });
 
     it('copies, pastes and duplicates a card before it is saved', async () => {
         await createCard();

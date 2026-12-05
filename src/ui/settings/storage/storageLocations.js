@@ -1,5 +1,7 @@
 import StorageLocation from './StorageLocation.js';
+import ClearableLocation from './ClearableLocation.js';
 import ImageCacheLocation from './ImageCacheLocation.js';
+import CardClipboardLocation from './CardClipboardLocation.js';
 import ExtensionsLocation from './ExtensionsLocation.js';
 
 const L = localize('storage-settings');
@@ -9,10 +11,9 @@ export function createStorageLocations() {
         new ImageCacheLocation({
             id: 'image-cache',
             label: L`Composite image cache`,
-            description: L`Card frame layers built by combining images, masks and colors
-                are saved here so cards render faster. Clearing the cache is safe: images
-                are rebuilt as cards are displayed. Clear it if card frames look out of
-                date after their images change.`,
+            description: L`Card frame layers built by combining images are saved here so
+                cards render faster. Clearing the cache is safe: images are rebuilt as
+                cards are displayed.`,
             segments: ['cache', 'images']
         }),
         new ExtensionsLocation({
@@ -21,11 +22,12 @@ export function createStorageLocations() {
             description: L`Installed games, templates, card parts and exporters.`,
             root: 'extensions'
         }),
-        new StorageLocation({
+        new CardClipboardLocation({
             id: 'card-clipboard',
             label: L`Card clipboard`,
             description: L`Copies of cards placed on the clipboard, including their
-                images, so they can be pasted into other projects.`,
+                images, so they can be pasted into other projects. Clearing keeps the
+                cards currently on the clipboard.`,
             segments: ['card-clipboard']
         }),
         new StorageLocation({
@@ -40,13 +42,13 @@ export function createStorageLocations() {
             description: L`Application and game preferences, such as recent projects.`,
             segments: ['storage']
         }),
-        new StorageLocation({
+        new ClearableLocation({
             id: 'error-reports',
             label: L`Error reports`,
             description: L`Details of errors, saved to help diagnose problems.`,
             segments: ['errors']
         }),
-        new StorageLocation({
+        new ClearableLocation({
             id: 'log',
             label: L`Application log`,
             description: L`A record of application activity, used for troubleshooting.`,
