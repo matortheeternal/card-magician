@@ -37,11 +37,7 @@ export default class WatermarkModule extends CardMagicianModule {
     }
 
     resolveWatermark(card) {
-        const options = this.watermarkField.options;
-        const option = resolveOption(options, card.watermark);
-        return option?.compute
-            ? option.compute(card, options)
-            : option;
+        return resolveOption(this.watermarkField.options, card.resolved.watermark);
     }
 
     async updateWatermark(card) {

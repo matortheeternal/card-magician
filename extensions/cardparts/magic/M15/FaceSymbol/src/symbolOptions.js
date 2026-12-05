@@ -1,4 +1,5 @@
 import computeAutoSymbol from './computeAutoSymbol.js';
+import { autoColorSymbolId, symbolColors } from './symbolColors.js';
 
 const separator = () => ({ separator: true });
 
@@ -9,38 +10,32 @@ const faceSymbol = (id, name, imagePath, extra) => ({
     ...(extra ? extra.except('id', 'name', 'imagePath') : {})
 });
 
-function computeAutoColor(card, options) {
-    const colorKey = card.getCardColorKey();
-    return options.find(opt => opt.c === colorKey);
-}
-
 const autodetectOption = (compute) => ({
     id: 'autodetect',
     name: 'Auto',
     compute
 });
 
-const colorOptions = [
-    autodetectOption(computeAutoColor),
-    { id: 'white', c: 'w' },
-    { id: 'blue', c: 'u' },
-    { id: 'black', c: 'b' },
-    { id: 'red', c: 'r' },
-    { id: 'green', c: 'g' },
-    { id: 'multicolor', c: 'm' },
-    { id: 'colorless', c: 'c' },
-    { id: 'artifact', c: 'a' },
+const autoColorOption = groupId => ({
+    id: `${groupId}/autodetect`,
+    name: 'Auto',
+    compute: card => autoColorSymbolId(card, groupId)
+});
+
+const colorSymbols = groupId => [
+    autoColorOption(groupId),
+    ...symbolColors.map(opt => faceSymbol(
+        `${groupId}/${opt.id}`,
+        opt.id.toTitleCase(),
+        `${groupId}/${opt.c}.png`,
+        opt
+    ))
 ];
 
 const faceSymbolGroup = (groupId, items) => ({
     id: groupId,
     name: groupId.normalizeWords().toTitleCase(),
-    items: items || colorOptions.map(opt => faceSymbol(
-        `${groupId}/${opt.id}`,
-        opt.name || opt.id.toTitleCase(),
-        `${groupId}/${opt.c}.png`,
-        opt
-    ))
+    items: items || colorSymbols(groupId)
 });
 
 export default () => {

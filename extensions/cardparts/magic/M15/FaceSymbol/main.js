@@ -31,10 +31,7 @@ export default class FaceSymbolModule extends CardMagicianModule {
 
     updateFaceSymbol(card) {
         const options = this.faceSymbolField.options;
-        const option = resolveOption(options, card.faceSymbol);
-        card.resolvedFaceSymbol = option?.compute
-            ? option.compute(card, options)
-            : option;
+        card.resolvedFaceSymbol = resolveOption(options, card.resolved.faceSymbol);
         this.requestRender();
     }
 

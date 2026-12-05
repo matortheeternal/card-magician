@@ -26,9 +26,3 @@ export function getFaceSymbolClass(option) {
     const id = option.res ? option.res.id : option.id;
     return id.replaceAll('_', '-').replaceAll('/', ' ');
 }
-
-export function computeOption(card, option, optionsToSearch) {
-    if (!option.compute) return;
-    option.resolved = option.compute(card, optionsToSearch);
-    if (option.resolved) option.imageUrl = option.resolved.imageUrl;
-}

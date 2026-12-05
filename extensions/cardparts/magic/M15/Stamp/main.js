@@ -45,10 +45,7 @@ export default class StampModule extends CardMagicianModule {
     }
 
     resolveStamp(card) {
-        const option = this.findOption(card.cardStamp);
-        return option?.compute
-            ? this.findOption(option.compute(card))
-            : option;
+        return this.findOption(card.resolved.cardStamp);
     }
 
     async updateStamp(card) {
