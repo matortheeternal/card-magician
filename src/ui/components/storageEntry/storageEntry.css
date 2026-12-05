@@ -1,0 +1,27 @@
+cm-storage-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--sl-spacing-large);
+    padding: var(--sl-spacing-medium);
+    border: 1px solid var(--sl-input-border-color);
+    background: var(--sl-color-neutral-50);
+    border-radius: var(--sl-border-radius-medium);
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: var(--sl-spacing-small);
+    }
+
+    p {
+        grid-column: 1;
+        margin: var(--sl-spacing-2x-small) 0 0;
+    }
+
+    sl-button {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}

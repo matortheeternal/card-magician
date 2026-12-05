@@ -1,0 +1,56 @@
+import StorageLocation from './StorageLocation.js';
+import ImageCacheLocation from './ImageCacheLocation.js';
+import ExtensionsLocation from './ExtensionsLocation.js';
+
+const L = localize('storage-settings');
+
+export function createStorageLocations() {
+    return [
+        new ImageCacheLocation({
+            id: 'image-cache',
+            label: L`Composite image cache`,
+            description: L`Card frame layers built by combining images, masks and colors
+                are saved here so cards render faster. Clearing the cache is safe: images
+                are rebuilt as cards are displayed. Clear it if card frames look out of
+                date after their images change.`,
+            segments: ['cache', 'images']
+        }),
+        new ExtensionsLocation({
+            id: 'extensions',
+            label: L`Extensions`,
+            description: L`Installed games, templates, card parts and exporters.`,
+            root: 'extensions'
+        }),
+        new StorageLocation({
+            id: 'card-clipboard',
+            label: L`Card clipboard`,
+            description: L`Copies of cards placed on the clipboard, including their
+                images, so they can be pasted into other projects.`,
+            segments: ['card-clipboard']
+        }),
+        new StorageLocation({
+            id: 'scripts',
+            label: L`Scripts`,
+            description: L`Your scripts for automating card edits.`,
+            segments: ['scripts']
+        }),
+        new StorageLocation({
+            id: 'preferences',
+            label: L`Preferences`,
+            description: L`Application and game preferences, such as recent projects.`,
+            segments: ['storage']
+        }),
+        new StorageLocation({
+            id: 'error-reports',
+            label: L`Error reports`,
+            description: L`Details of errors, saved to help diagnose problems.`,
+            segments: ['errors']
+        }),
+        new StorageLocation({
+            id: 'log',
+            label: L`Application log`,
+            description: L`A record of application activity, used for troubleshooting.`,
+            segments: ['app.log']
+        })
+    ];
+}

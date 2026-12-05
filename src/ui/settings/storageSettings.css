@@ -1,0 +1,9 @@
+cm-settings-workspace .content-container > cm-storage-settings {
+    width: min(100%, 44rem);
+}
+
+cm-storage-settings .storage-entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-medium);
+}
