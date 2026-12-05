@@ -6,6 +6,7 @@ import {
 } from '../shared/testing/testUtils.js';
 import { finishProgress } from '../shared/testing/steps/progress.js';
 import { getActiveModal } from '../ui/modals/modalManager.js';
+import PrintPage from '../domain/export/PrintPdfExporter/PrintPage.js';
 import { executeAction } from '../ui/systems/actionSystem.js';
 import { checkForApplicationUpdate } from '../ui/systems/applicationUpdateCheck.js';
 import { trackAvailableUpdates } from '../domain/extensions/updateAvailability.js';
@@ -107,6 +108,23 @@ async function cancelImageExport() {
     expect(getActiveModal()).toBeNull();
 }
 
+async function cancelPrintAfterFirstFace() {
+    const drawFace = PrintPage.prototype.drawFace;
+    const draw = spyOn(PrintPage.prototype, 'drawFace');
+    draw.and.callFake(async function(...args) {
+        await drawFace.apply(this, args);
+        getActiveModal().querySelector('[data-click-action="cancel"]').click();
+    });
+    await executeAction('run-exporter', 'PrintPdfExporter');
+    draw.and.callThrough();
+    expect(draw).toHaveBeenCalledTimes(1);
+    expect(getActiveModal()).toBeNull();
+    const pdfPath = await platform.getJoinedPath(
+        activeProject.folderPath, 'dist', 'print', 'cards.pdf'
+    );
+    expect(await platform.checkFileExists(pdfPath)).toBeFalse();
+}
+
 async function closeDuringImageExport() {
     const write = platform.writeBinaryFile.bind(platform);
     const writeSpy = spyOn(platform, 'writeBinaryFile');
@@ -172,6 +190,7 @@ describe('Project lifecycle', () => {
         await flushCard();
         await cancelImageExport();
         expect(Object.keys(activeProject.exportInfo).length).toBe(0);
+        await cancelPrintAfterFirstFace();
 
         await closeDuringImageExport();
         expect(Object.keys(activeProject.exportInfo).length).toBe(1);

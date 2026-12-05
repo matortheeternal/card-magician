@@ -118,6 +118,7 @@ export default class PrintPdfExporter extends CardMagicianExporter {
     async printFace(page, slotIndex, cardCanvas) {
         await page.drawFace(slotIndex, this.renderer.render(cardCanvas));
         progress.increment();
+        this.signal?.throwIfAborted();
     }
 
     get faceCount() {
