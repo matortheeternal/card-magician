@@ -58,12 +58,12 @@ export function getExporter(id) {
 }
 
 /**
- * Returns the loaded extension exporters, excluding native exporters.
+ * Returns the exporters users can add to a project, excluding internal exporters.
  *
  * @returns {Array<CardMagicianExporter>}
  */
 export function getLoadedExporters() {
-    return exporters.filter(e => !e.native);
+    return exporters.filter(e => !e.internal);
 }
 
 /**

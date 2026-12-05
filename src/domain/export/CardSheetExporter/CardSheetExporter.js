@@ -99,6 +99,7 @@ export default class CardSheetExporter extends CardMagicianExporter {
 
 addNativeExporter({
     id: 'CardSheetExporter',
+    internal: true,
     folder: 'sheets',
     description: 'Exports to a sheet of cards.',
     version: '0.0',
