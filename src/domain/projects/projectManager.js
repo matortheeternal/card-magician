@@ -64,6 +64,7 @@ export async function switchProject(createProject, activate = setActiveProject) 
         return project;
     } catch (error) {
         restoreContext(previousContext);
+        await window.activeProject?.prepareForCards();
         throw error;
     }
 }
@@ -71,6 +72,7 @@ export async function switchProject(createProject, activate = setActiveProject) 
 export async function createProjectAt(filePath) {
     const project = new activeGame.Project();
     await project.setFilePath(filePath);
+    await project.prepareForCards();
     await project.save();
     return project;
 }

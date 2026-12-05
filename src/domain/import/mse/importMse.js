@@ -142,9 +142,8 @@ function makeFailureReporter(filePath, failures) {
     };
 }
 
-export async function importMseFile(filePath) {
+export async function importMseFile(filePath, project = new activeGame.Project()) {
     const failures = [];
-    const project = new activeGame.Project();
     progress.setStatus(L`Loading MSE set file`);
     const adapter = await MseFileAdapter.load(filePath);
     const mseSet = await adapter.setInfo();

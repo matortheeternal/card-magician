@@ -76,8 +76,7 @@ export default class CollectionManager {
     async save() {
         try {
             executeAction('set-status', 'saving');
-            const filePath = await this.path;
-            await YAMLSerializer.save(filePath, this.collection, { embedImages: true });
+            await this.write();
             executeAction('set-status', 'saved');
             this.#saveFailed = false;
         } catch (error) {
@@ -85,6 +84,17 @@ export default class CollectionManager {
             executeAction('set-status', 'failed');
             throw error;
         }
+    }
+
+    /**
+     * Writes the collection to its YAML file, embedding images. Subclasses
+     * override this to store the collection elsewhere.
+     *
+     * @returns {Promise<void>} Resolves when the write completes.
+     */
+    async write() {
+        const filePath = await this.path;
+        await YAMLSerializer.save(filePath, this.collection, { embedImages: true });
     }
 
     /**
@@ -193,8 +203,10 @@ export default class CollectionManager {
 
 /**
  * @typedef {object} CollectionOptions
- * @property {function(): string[]} path - Returns YAML file path segments;
- *   evaluated for each load or save.
+ * @property {function(): string[]} [path] - Returns YAML file path segments;
+ *   evaluated for each load or save. Required for file-backed collections.
+ * @property {string} [name] - File and image folder name of a project-backed
+ *   collection. Required for project-backed collections.
  * @property {function(any, any): boolean} matches - Tests a stored item against
  *   a lookup value, in that argument order.
  * @property {function(any): any} create - Builds an item from a lookup value.

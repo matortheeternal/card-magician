@@ -38,6 +38,7 @@ export default class CardMagicianProject {
         const data = await YAMLSerializer.load(filePath);
         const project = new this(data);
         await project.setFilePath(filePath);
+        await project.prepareForCards();
         const entries = await readFileEntries(project.cardsFolderPath);
         await project.loadCards(entries);
         await project.loadCardFiles(entries);
@@ -273,6 +274,8 @@ export default class CardMagicianProject {
         progress.setStatus('Remounting project');
         await this.setFilePath(filePath);
     }
+
+    async prepareForCards() {}
 
     async afterLoad() {}
 

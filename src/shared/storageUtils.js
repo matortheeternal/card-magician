@@ -1,10 +1,17 @@
 import CollectionManager from './storage/CollectionManager.js';
+import ProjectCollectionManager from './storage/ProjectCollectionManager.js';
 import { beforeExit } from '../lifecycle.js';
 
 const managers = [];
 
 export function manageCollection(options) {
     const manager = new CollectionManager(options);
+    managers.push(manager);
+    return manager;
+}
+
+export function manageProjectCollection(options) {
+    const manager = new ProjectCollectionManager(options);
     managers.push(manager);
     return manager;
 }

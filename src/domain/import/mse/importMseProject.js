@@ -44,7 +44,9 @@ async function openInWorkspace(createProject, saveProject) {
 async function importNewProject(filePath, projectPath, openProject) {
     let result;
     await openProject(async () => {
-        result = await importMseFile(filePath);
+        const project = new activeGame.Project();
+        await project.prepareForCards();
+        result = await importMseFile(filePath, project);
         return result[0];
     }, project => saveNewProject(project, projectPath));
     const [project, failures] = result;

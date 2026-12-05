@@ -12,7 +12,7 @@ import { registerSettings } from '../../ui/settings/settingsRegistry.js';
 import { loadFont } from '../template/dynamicFontLoader.js';
 import hljs from 'highlight.js';
 import * as styleManager from '../../ui/systems/styleManager.js';
-import { manageCollection } from '../../shared/storageUtils.js';
+import { manageCollection, manageProjectCollection } from '../../shared/storageUtils.js';
 import StatisticsRegistry from '../statistics/StatisticsRegistry.js';
 
 const POKER_PRINT_SIZE = Object.freeze({ width: 63.5, height: 88.9 });
@@ -152,6 +152,20 @@ export default class CardMagicianGame {
      */
     manageCollection(options) {
         return manageCollection(options);
+    }
+
+    /**
+     * Creates a manager for a collection stored with a project, in
+     * custom/<options.name>.yml beside the cards folder, with its images saved as
+     * files in custom/<options.name>/. bind() switches the manager to a project and
+     * loads that project's items, after saving pending changes to the previous one.
+     * A project without a folder keeps its items in memory until it is saved.
+     *
+     * @param {CollectionOptions} options - Item callbacks and the collection name.
+     * @returns {ProjectCollectionManager} A new manager bound to no project.
+     */
+    manageProjectCollection(options) {
+        return manageProjectCollection(options);
     }
 
     /**
