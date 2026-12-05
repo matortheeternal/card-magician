@@ -3,6 +3,7 @@ import RenderScheduler from '../template/renderScheduler.js';
 import { resolveContainerNames } from '../template/moduleContainers.js';
 import { loadModuleStylesheets } from '../template/moduleStylesheets.js';
 import { initializeFields } from '../../ui/systems/fieldSystem.js';
+import { resolvedView } from './autoChoices.js';
 
 const report = createReporter({ unit: 'BaseCardModel', label: 'Card' });
 
@@ -61,6 +62,10 @@ export default class BaseCardModel {
     loadModules(components) {
         const modules = components.map(component => this.loadModule(component));
         this.modules.push(...modules.filter(Boolean));
+    }
+
+    get resolved() {
+        return resolvedView(this, this.fields.concat(this.options));
     }
 
     get renderRoot() {

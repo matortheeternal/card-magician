@@ -1,5 +1,4 @@
 import NameModule from '../../M15/Name/main.js';
-import proxyAutoOptions from '../../M15/Frame/src/proxyAutoOptions.js';
 
 const L = localize('module-classic-name');
 
@@ -41,7 +40,7 @@ export default class ClassicNameModule extends NameModule {
     render(card) {
         const frame = card.activeFrame?.();
         if (!frame) return '';
-        const { nameFont } = proxyAutoOptions(card, this.options);
+        const { nameFont } = card.resolved;
         const font = NAME_FONTS[nameFont];
         const size = frame.nameFontSizes[nameFont];
         const style = [

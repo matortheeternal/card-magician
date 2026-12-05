@@ -3,7 +3,6 @@ import DevoidFrame from './src/DevoidFrame.js';
 import StandardFrame from './src/StandardFrame.js';
 import ClearFrame from './src/ClearFrame.js';
 import FNMPromoFrame from './src/FNMPromoFrame.js';
-import proxyAutoOptions from './src/proxyAutoOptions.js';
 import InvertedFrame from './src/InvertedFrame.js';
 
 export default class FrameModule extends CardMagicianModule {
@@ -30,13 +29,13 @@ export default class FrameModule extends CardMagicianModule {
     }
 
     get cardClasses() {
-        const wrapped = proxyAutoOptions(this.card, this.options);
-        const classes = [`color-${wrapped.getCardColorKey()}`];
-        const meldStyle = wrapped.meldStyle || 'none';
+        const resolved = this.card.resolved;
+        const classes = [`color-${resolved.getCardColorKey()}`];
+        const meldStyle = resolved.meldStyle || 'none';
         if (meldStyle !== 'none') classes.push(`meld-${meldStyle}`);
         for (const bg of this.backgrounds)
             classes.push(`frame-${bg.id}`);
-        if (wrapped.artSize) classes.push(`art-${wrapped.artSize}`);
+        if (resolved.artSize) classes.push(`art-${resolved.artSize}`);
         return classes;
     }
 
@@ -48,9 +47,9 @@ export default class FrameModule extends CardMagicianModule {
 
     async updateFrame(card) {
         if (!card.parent || card.rulesHTML === undefined) return;
-        const wrapped = proxyAutoOptions(card, this.options);
-        const Frame = card.frames.find(frame => frame.matches(wrapped));
-        this.activeFrame = new Frame(wrapped, this);
+        const resolved = card.resolved;
+        const Frame = card.frames.find(frame => frame.matches(resolved));
+        this.activeFrame = new Frame(resolved, this);
         card.setAspectRatio(this.activeFrame.artDimensions);
         card.activeFrame = () => this.activeFrame;
         changed(card, 'activeFrame');

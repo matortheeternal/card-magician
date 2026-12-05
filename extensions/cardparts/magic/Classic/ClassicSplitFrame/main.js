@@ -1,5 +1,4 @@
 import ClassicFrameModule from '../ClassicFrame/main.js';
-import proxyAutoOptions from '../../M15/Frame/src/proxyAutoOptions.js';
 import ClassicSplitFrame from './src/ClassicSplitFrame.js';
 import ShiftedSplitFrame from './src/ShiftedSplitFrame.js';
 import sideVars from '../../M15/SplitFrame/src/sideVars.js';
@@ -42,9 +41,9 @@ export default class ClassicSplitFrameModule extends ClassicFrameModule {
     }
 
     selectFrames(card) {
-        const wrapped = proxyAutoOptions(card, this.options);
-        const Frame = card.frames.find(frame => frame.matches(wrapped));
-        this.activeFrame = new Frame(wrapped, this);
+        const resolved = card.resolved;
+        const Frame = card.frames.find(frame => frame.matches(resolved));
+        this.activeFrame = new Frame(resolved, this);
         card.activeFrame = () => this.activeFrame;
         changed(card, 'activeFrame');
         for (const side of SIDES) {
