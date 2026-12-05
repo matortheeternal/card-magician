@@ -20,7 +20,7 @@ const save = registerHotkey(
 );
 const print = registerHotkey(
     'project', 'print', () => L`Print`, 'Ctrl+P',
-    () => log('user').info('Print')
+    () => executeAction('print-project')
 );
 
 const pathRegex = /[\/\\]/;

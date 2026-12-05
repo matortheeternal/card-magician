@@ -1,3 +1,4 @@
+import { PDFDocument } from 'pdf-lib';
 import platform from '../shared/platformAdapter.js';
 import YAMLSerializer from '../domain/projects/serializers/YAMLSerializer.js';
 import {
@@ -124,6 +125,15 @@ async function closeDuringImageExport() {
     expect(getActiveModal()).toBeNull();
 }
 
+async function printProject() {
+    const open = spyOn(platform, 'sysopen').and.resolveTo();
+    findMenuItem('file', 'Print').click();
+    await finishProgress('print');
+    await eventually(() => open.calls.count() === 1);
+    const [pdfPath] = open.calls.mostRecent().args;
+    return PDFDocument.load(await platform.readBinaryFile(pdfPath));
+}
+
 async function reopenFromRecentProjects() {
     const previous = activeProject;
     findMenuItem('file', `${PROJECT_NAME}.cmproj`).click();
@@ -174,6 +184,11 @@ describe('Project lifecycle', () => {
         );
         expect(await platform.checkFileExists(exportedPath)).toBeTrue();
         expect(await platform.checkFileExists(activeProject.exportInfoPath)).toBeTrue();
+
+        const printed = await printProject();
+        expect(printed.getPageCount()).toBe(1);
+        expect(printed.getPage(0).getWidth()).toBeCloseTo(612, 0);
+        expect(printed.getPage(0).getHeight()).toBeCloseTo(792, 0);
 
         await activeProject.save();
         const savedProject = await YAMLSerializer.load(projectPath);
