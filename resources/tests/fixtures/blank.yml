@@ -38,6 +38,7 @@ front:
   showFooterOverrides: false
   frame: auto
   artSize: auto
+  cardStamp: autodetect
   crownStyle: auto
   nyxStyle: auto
   vehicleStyle: auto
