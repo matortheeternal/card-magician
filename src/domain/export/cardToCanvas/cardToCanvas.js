@@ -144,8 +144,9 @@ function applyTransforms(transforms) {
     transforms.clear();
 }
 
-export async function cardToCanvas(root, { scale = 2 } = {}) {
+export async function cardToCanvas(root, { scale: defaultScale = 2, width } = {}) {
     const rootRect = root.getBoundingClientRect();
+    const scale = width ? width / rootRect.width : defaultScale;
 
     const transforms = new Map();
     findAllShadowRoots(root).forEach(
