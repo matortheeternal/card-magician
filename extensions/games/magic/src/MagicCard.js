@@ -2,6 +2,11 @@ import { reconcileCardTags } from './domain/cardTagInheritance.js';
 import { collectMap } from './ui/listView/columns.js';
 import { getCardFaces } from './domain/cardModels.js';
 
+function lowercaseKeywords(card) {
+    if (!card.keywords) return;
+    card.keywords = card.keywords.map(keyword => keyword.toLowerCase());
+}
+
 // we extend window.CardMagicianCard so the IDE does not get confused
 // with the class of the same name from sigil-sifter
 export default class MagicCard extends window.CardMagicianCard {
@@ -18,6 +23,7 @@ export default class MagicCard extends window.CardMagicianCard {
         this.tags = tags;
         if (inheritedTags.length || Object.hasOwn(this, 'inheritedTags'))
             this.inheritedTags = inheritedTags;
+        lowercaseKeywords(this);
     }
 
     get fileDefinitions() {

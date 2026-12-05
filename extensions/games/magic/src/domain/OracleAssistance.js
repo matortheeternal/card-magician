@@ -110,7 +110,7 @@ export default class OracleAssistance {
             if (!face.rulesText?.trim()) continue;
             if (!hasCustomKeywords && !mayPrintKeywords(oracle, face.rulesText)) continue;
             const parsed = this.parse(face, face.rulesText, faceCount, project);
-            for (const name of printedKeywords(parsed)) keywords.add(name);
+            for (const name of printedKeywords(parsed)) keywords.add(name.toLowerCase());
         }
         return [...keywords].sort();
     }
