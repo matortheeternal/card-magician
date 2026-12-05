@@ -5,7 +5,7 @@ const L = localize('game-magic');
 
 export default class CustomStampSettings extends CardMagicianSettings {
     static id = 'cm-custom-stamp-settings';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-project-settings';
     static label = L`Custom Stamps`;
     static groupWeight = 0;
 

@@ -10,7 +10,7 @@ const L = localize('game-magic');
 
 export default class CustomManaSymbolSettings extends CardMagicianSettings {
     static id = 'cm-custom-mana-symbol-settings';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-project-settings';
     static label = L`Custom Mana Symbols`;
     static groupWeight = 0;
 

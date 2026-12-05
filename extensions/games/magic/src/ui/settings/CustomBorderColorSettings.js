@@ -5,7 +5,7 @@ const L = localize('game-magic');
 
 export default class CustomBorderColorSettings extends CardMagicianSettings {
     static id = 'cm-custom-border-color-settings';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-project-settings';
     static label = L`Custom Border Colors`;
     static groupWeight = 0;
 
