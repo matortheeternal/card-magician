@@ -3,8 +3,8 @@
   "version": "0.2.0",
   "type": "module",
   "dependencies": {
-    "@sigil-sifter/magic": "^1.2.0",
-    "@sigil-sifter/magic-cm": "^1.2.0",
+    "@sigil-sifter/magic": "^2.0.0",
+    "@sigil-sifter/magic-cm": "^2.0.0",
     "mana-scribe": "^5.0.0",
     "sigil-sifter": "^1.0.0"
   },
