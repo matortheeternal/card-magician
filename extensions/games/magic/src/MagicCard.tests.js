@@ -113,11 +113,11 @@ describe('MagicCard.resolve', () => {
         const lazy = card.resolveLazily();
         expect(lazy.front.name).toBe('Grove Spirit');
         expect(lazy.front.adventure.name).toBe('Stomp');
-        expect(lazy.front.border).toBe('black');
         expect(lazy.front.subcards.map(subcard => subcard.name)).toEqual(['Stomp']);
         expect(card.faceModel).not.toHaveBeenCalled();
         expect(lazy.front.watermark).toBe(card.resolve().front.watermark);
         expect(lazy.front.watermark).toBe('mana/g');
+        expect(lazy.front.border).toBe('black');
     });
 
     it('resolves the auto template to the template that renders the face', () => {

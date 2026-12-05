@@ -1,4 +1,5 @@
 import autoOption from './autoOption.js';
+import borderColorOptions from './borderColorOptions.js';
 
 const DEVOID_PATTERN = /\bdevoid\b/i;
 const L = localize('module-M15-frame');
@@ -203,6 +204,6 @@ export default (frameOptions) => ([{
     id: 'borderColor',
     type: 'select',
     label: L`Border Color`,
-    options: activeGame.borderColors.options,
-    default: 'black'
+    options: borderColorOptions(),
+    default: 'auto'
 }]);

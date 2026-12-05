@@ -1,4 +1,5 @@
 import makeOptions from './src/options.js';
+import borderColorOptions from './src/borderColorOptions.js';
 import DevoidFrame from './src/DevoidFrame.js';
 import StandardFrame from './src/StandardFrame.js';
 import ClearFrame from './src/ClearFrame.js';
@@ -69,6 +70,7 @@ export default class FrameModule extends CardMagicianModule {
             'resolvedFaceSymbol', 'resolvedStamp'
         ], () => this.updateFrame(card));
         watch(activeGame.borderColors, 'presets', () => this.borderColorsChanged(card));
+        watch(activeProject, 'defaultBorderColor', () => this.updateFrame(card));
     }
 
     get borderColorField() {
@@ -83,7 +85,7 @@ export default class FrameModule extends CardMagicianModule {
     refreshBorderColorOptions() {
         const field = this.borderColorField;
         if (!field) return;
-        field.options = activeGame.borderColors.options;
+        field.options = borderColorOptions();
         changed(field);
     }
 

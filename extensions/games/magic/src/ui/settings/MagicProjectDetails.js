@@ -47,6 +47,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
                 <form-field field-id="rarityOrder"></form-field>
                 <form-field field-id="defaultStamp"></form-field>
                 <form-field field-id="stampBehavior"></form-field>
+                <form-field field-id="defaultBorderColor"></form-field>
             </div>
             <cm-edit-set-symbol></cm-edit-set-symbol>`
         );

@@ -5,14 +5,16 @@ export default class BorderStampModule extends StampModule {
         const backing = card.resolvedStamp?.backing;
         if (!backing) return;
         const mask = this.resolveAsset(`tab/${backing}.png`);
-        const borderColor = activeGame.borderColors.colorFor(card.borderColor);
+        const borderColor = activeGame.borderColors.colorFor(card.resolved.borderColor);
         const tab = this.maskColor(mask, borderColor);
         this.tabUrl = await tab.publish();
     }
 
     bind(card, watch) {
         super.bind(card, watch);
-        watch(card, 'borderColor', () => this.updateStamp(card));
+        watch(card, ['borderColor', 'superType', 'subType', 'rulesText'],
+              () => this.updateStamp(card));
+        watch(activeProject, 'defaultBorderColor', () => this.updateStamp(card));
         watch(activeGame.borderColors, 'presets', () => this.updateStamp(card));
     }
 

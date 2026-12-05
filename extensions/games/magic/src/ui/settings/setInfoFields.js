@@ -81,6 +81,16 @@ export const defaultStampField = {
     }
 };
 
+export const defaultBorderColorField = {
+    id: 'defaultBorderColor',
+    label: L`Default Border Color`,
+    type: 'select',
+    default: 'black',
+    get options() {
+        return activeGame.borderColors.options;
+    }
+};
+
 export const stampBehaviorField = {
     id: 'stampBehavior',
     label: L`Stamp Behavior`,
@@ -111,5 +121,6 @@ export default [
     footnoteField,
     defaultStampField,
     stampBehaviorField,
+    defaultBorderColorField,
     symbolField
 ];

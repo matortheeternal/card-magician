@@ -23,6 +23,7 @@ export default class RoomFrameModule extends FrameModule {
     bind(card, watch) {
         card.setAspectRatio(card.activeFrame.artDimensions);
         watch(card, 'borderColor', () => this.updateFrame(card));
+        watch(activeProject, 'defaultBorderColor', () => this.updateFrame(card));
         watch(card.top, 'colorIdentity', () => this.updateFrame(card));
         watch(card.bottom, 'colorIdentity', () => this.updateFrame(card));
     }

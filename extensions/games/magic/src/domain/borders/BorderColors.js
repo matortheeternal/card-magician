@@ -38,6 +38,10 @@ export default class BorderColors {
             ?? this.presets.find(preset => preset.id === DEFAULT_PRESET_ID);
     }
 
+    autoPresetId(face, project = window.activeProject) {
+        return this.find(project?.defaultBorderColor).id;
+    }
+
     colorFor(value) {
         return isHexColor(value) ? value : this.find(value).color;
     }
