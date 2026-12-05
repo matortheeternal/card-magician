@@ -168,10 +168,15 @@ export default class MagicTheGathering extends CardMagicianGame {
             matches: (stamp, name) => stamp.name === name,
             next: tryCount => `Custom Stamp`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ id: `custom_${randomId()}`, name, backing: 'round' })
+            create: name => ({
+                id: `custom_${randomId()}`, name, mask: 'oval', backing: 'round'
+            })
         });
         await this.customStampManager.load();
-        this.stamps = new CardStamps(this.customStampManager);
+        this.stamps = new CardStamps(
+            this.customStampManager, path => '/' + this.resolveAsset(path)
+        );
+        await this.stamps.refresh();
     }
 
     prepareRulesSyntax(project) {

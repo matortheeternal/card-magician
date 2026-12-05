@@ -1,7 +1,11 @@
+cm-settings-workspace .content-container > cm-custom-stamp-settings {
+    width: 50rem;
+}
+
 cm-custom-stamp-settings {
     .items-container {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--sl-spacing-small);
+        grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+        gap: var(--sl-spacing-medium);
     }
 }

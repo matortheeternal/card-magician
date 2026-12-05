@@ -26,15 +26,40 @@ describe('Card stamps', () => {
         expect(defaultStamp({ stampBehavior: 'none' }, 'rare')).toEqual([null]);
     });
 
-    it('offers custom stamps alongside the built-in stamps', () => {
+    function redImageUrl() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 20;
+        canvas.height = 10;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'red';
+        ctx.fillRect(0, 0, 20, 10);
+        return canvas.toDataURL();
+    }
+
+    async function centerPixel(url) {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        return [...ctx.getImageData(image.width / 2, image.height / 2, 1, 1).data];
+    }
+
+    it('offers rendered custom stamps alongside the built-in stamps', async () => {
         manager.collection = [{
-            id: 'custom_owl', name: 'Owl', backing: 'triangle',
-            image: { imageUrl: 'owl.png' }
+            id: 'custom_owl', name: 'Owl', backing: 'triangle', mask: 'none',
+            image: { imageUrl: redImageUrl() }
         }, {
-            id: 'custom_blank', name: 'Blank', backing: 'round'
+            id: 'custom_blank', name: 'Blank', backing: 'round', mask: 'oval'
         }];
+        await stamps.refresh();
         const owl = stamps.findKind('custom_owl');
-        expect(owl.imageUrls).toEqual({ holo: 'owl.png', flat: 'owl.png' });
+        expect(owl.backing).toBe('triangle');
+        expect(await centerPixel(owl.imageUrls.holo)).toEqual([255, 0, 0, 255]);
+        expect(await centerPixel(owl.imageUrls.flat)).toEqual([95, 96, 96, 255]);
         expect(stamps.findKind('custom_blank')).toBeUndefined();
         expect(defaultStamp({ defaultStamp: 'custom_owl' }, 'rare'))
             .toEqual(['custom_owl']);

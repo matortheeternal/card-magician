@@ -1,25 +1,69 @@
 import stampKinds from './stampKinds.js';
 import stampBehaviors from './stampBehaviors.js';
+import stampMasks from './masks/stampMasks.js';
 
 const RARE_RARITIES = new Set(['rare', 'mythic', 'special']);
 const DEFAULT_KIND_ID = 'standard';
 
-function customKind({ id, name, backing, image, flatImage }) {
-    const imageUrl = image?.imageUrl;
-    return {
-        id,
-        name,
-        backing,
-        imageUrls: {
-            holo: imageUrl,
-            flat: flatImage?.imageUrl || imageUrl
-        }
-    };
+function artKey(stamp) {
+    return `${stamp.image?.imageUrl}|${stamp.mask}`;
 }
 
 export default class CardStamps {
-    constructor(customStampManager) {
+    #art = new Map();
+    #generation = 0;
+
+    constructor(customStampManager, resolveAssetUrl) {
         this.customStampManager = customStampManager;
+        this.resolveAssetUrl = resolveAssetUrl;
+    }
+
+    get masks() {
+        return stampMasks;
+    }
+
+    findMask(id) {
+        return stampMasks.find(mask => mask.id === id) ?? stampMasks[0];
+    }
+
+    get illustratedStamps() {
+        return this.customStampManager.collection
+            .filter(stamp => stamp.image?.imageUrl);
+    }
+
+    async refresh() {
+        const generation = ++this.#generation;
+        const entries = await Promise.all(
+            this.illustratedStamps.map(stamp => this.renderArt(stamp))
+        );
+        if (generation !== this.#generation) return;
+        this.#art = new Map(entries.filter(Boolean));
+    }
+
+    async renderArt(stamp) {
+        const key = artKey(stamp);
+        const cached = this.#art.get(stamp.id);
+        if (cached?.key === key) return [stamp.id, cached];
+        try {
+            return [stamp.id, { key, imageUrls: await this.renderImageUrls(stamp) }];
+        } catch (error) {
+            log('custom-stamps').warn(`Failed to render stamp ${stamp.name}`, error);
+            return null;
+        }
+    }
+
+    renderImageUrls(stamp) {
+        const mask = this.findMask(stamp.mask);
+        return mask.render(stamp.image.imageUrl, this.resolveAssetUrl);
+    }
+
+    artFor(stamp) {
+        return this.#art.get(stamp.id)?.imageUrls ?? null;
+    }
+
+    customKind(stamp) {
+        const { id, name, backing } = stamp;
+        return { id, name, backing, imageUrls: this.artFor(stamp) };
     }
 
     get behaviors() {
@@ -32,8 +76,8 @@ export default class CardStamps {
 
     get customKinds() {
         return this.customStampManager.collection
-            .filter(stamp => stamp.image?.imageUrl)
-            .map(customKind);
+            .filter(stamp => this.artFor(stamp))
+            .map(stamp => this.customKind(stamp));
     }
 
     get kinds() {

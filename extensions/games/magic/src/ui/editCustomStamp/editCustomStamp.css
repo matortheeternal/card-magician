@@ -1,20 +1,67 @@
 cm-edit-custom-stamp {
     position: relative;
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    grid-template-areas:
+        "image settings"
+        "preview settings";
+    align-items: start;
+    gap: var(--sl-spacing-small) var(--sl-spacing-medium);
     border: 1px solid var(--sl-color-neutral-600);
     border-radius: var(--sl-border-radius-medium);
     padding: var(--sl-spacing-medium);
     background: var(--sl-color-neutral-100);
     box-shadow: var(--sl-shadow-large);
 
-    .delete-item {
+    > sl-icon-button {
         position: absolute;
-        cursor: pointer;
-        top: 0.5em;
-        right: 0.5em;
+        top: var(--sl-spacing-3x-small);
+        right: var(--sl-spacing-3x-small);
+    }
+
+    > sl-icon-button::part(base) {
         color: var(--sl-color-danger-600);
     }
 
-    > form-field:first-of-type {
+    > form-field[field-id="image"] {
+        grid-area: image;
         margin-top: 0;
+    }
+
+    > form-field[field-id="image"] img.preview-image {
+        max-width: 100%;
+        max-height: 7rem;
+    }
+
+    .stamp-settings {
+        grid-area: settings;
+        padding-right: var(--sl-spacing-large);
+    }
+
+    .stamp-settings > form-field:first-child {
+        margin-top: 0;
+    }
+
+    .stamp-preview {
+        grid-area: preview;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sl-spacing-x-small);
+    }
+
+    .stamp-preview[hidden] {
+        display: none;
+    }
+
+    .stamp-preview > small {
+        flex-basis: 100%;
+        font-weight: var(--sl-font-weight-semibold);
+        color: var(--sl-input-label-color);
+    }
+
+    .stamp-preview > img {
+        width: 3rem;
+        height: 3rem;
     }
 }

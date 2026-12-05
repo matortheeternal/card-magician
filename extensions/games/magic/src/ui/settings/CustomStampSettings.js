@@ -17,9 +17,10 @@ export default class CustomStampSettings extends CardMagicianSettings {
         this.handleEvents('click', {
             addStamp: () => this.addStamp()
         });
+        this.addEventListener('cm-field-changed', () => this.stampsChanged());
         this.addEventListener('delete-stamp', event => {
             this.manager.remove(event.detail.stamp);
-            this.manager.scheduleSave();
+            this.stampsChanged();
         });
     }
 
@@ -33,6 +34,10 @@ export default class CustomStampSettings extends CardMagicianSettings {
 
     get itemsContainer() {
         return this.querySelector('.items-container');
+    }
+
+    get stampEditors() {
+        return [...this.itemsContainer.children];
     }
 
     renderStamp(stamp) {
@@ -62,9 +67,16 @@ export default class CustomStampSettings extends CardMagicianSettings {
         this.renderStamps();
     }
 
-    addStamp() {
+    async addStamp() {
         const stamp = this.manager.create();
         this.renderStamp(stamp);
+        await this.stampsChanged();
+    }
+
+    async stampsChanged() {
         this.manager.scheduleSave();
+        await activeGame.stamps.refresh();
+        for (const editor of this.stampEditors)
+            editor.showPreview();
     }
 }
