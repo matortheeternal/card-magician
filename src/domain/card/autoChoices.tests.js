@@ -1,4 +1,4 @@
-import { findChoice, resolveFields, resolvedView } from './autoChoices.js';
+import { findChoice, resolvedView } from './autoChoices.js';
 
 describe('Auto choices', () => {
     const size = {
@@ -37,9 +37,9 @@ describe('Auto choices', () => {
         expect(face.size).toBe('auto');
     });
 
-    it('resolves only option fields, passing explicit and unknown values through', () => {
-        const face = { size: 'small', frame: 'custom/legacy', name: 'Bear' };
-        const expected = { size: 'small', frame: 'custom/legacy' };
-        expect(resolveFields(face, fields)).toEqual(expected);
+    it('passes explicit and unknown choices through', () => {
+        const view = resolvedView({ size: 'small', frame: 'custom/legacy' }, fields);
+        expect(view.size).toBe('small');
+        expect(view.frame).toBe('custom/legacy');
     });
 });

@@ -49,7 +49,7 @@ const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
 
 class MagicSearchCard extends CardMagicianCard {
     constructor(sifter, card, waitForIndex = false) {
-        super(sifter, card.resolve());
+        super(sifter, card.resolveLazily());
         this.projectCard = card;
         this.waitForIndex = waitForIndex;
     }

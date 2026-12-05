@@ -101,6 +101,25 @@ describe('MagicCard.resolve', () => {
         }
     });
 
+    it('resolves lazily, building a face model only for computed choices', () => {
+        const card = magicCard({
+            front: {
+                template: 'magic/M15/Main', name: 'Grove Spirit', superType: 'Creature',
+                manaCost: cost('1G'), watermark: 'autodetect',
+                adventure: { name: 'Stomp', rulesText: 'Deal 2 damage.' }
+            }
+        });
+        spyOn(card, 'faceModel').and.callThrough();
+        const lazy = card.resolveLazily();
+        expect(lazy.front.name).toBe('Grove Spirit');
+        expect(lazy.front.adventure.name).toBe('Stomp');
+        expect(lazy.front.border).toBe('black');
+        expect(lazy.front.subcards.map(subcard => subcard.name)).toEqual(['Stomp']);
+        expect(card.faceModel).not.toHaveBeenCalled();
+        expect(lazy.front.watermark).toBe(card.resolve().front.watermark);
+        expect(lazy.front.watermark).toBe('mana/g');
+    });
+
     it('resolves the auto template to the template that renders the face', () => {
         const card = magicCard({
             front: { template: 'auto', superType: 'Enchantment', subType: 'Saga' }

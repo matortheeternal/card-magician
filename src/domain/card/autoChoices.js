@@ -28,10 +28,3 @@ export function resolvedView(face, fields) {
         }
     });
 }
-
-export function resolveFields(face, fields) {
-    const view = resolvedView(face, fields);
-    const resolved = {};
-    for (const id of autoFieldsById(fields).keys()) resolved[id] = view[id];
-    return resolved;
-}

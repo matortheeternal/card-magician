@@ -5,6 +5,21 @@ import ColorIdentity from './domain/ColorIdentity.js';
 
 const INDICATOR_COLOR_COUNTS = [1, 2];
 
+const cardFacts = {
+    keywords: card => card.keywords ?? [],
+    producedMana: card => activeGame.oracleAssistance.cardProducedMana(card),
+    isFrenchVanilla: card => activeGame.oracleAssistance.cardIsFrenchVanilla(card)
+};
+
+const faceFacts = {
+    colors: data => ColorIdentity.fromCardFace(data).colors,
+    commanderColors: data => ColorIdentity.commanderColors(data),
+    hasColorIndicator: data => INDICATOR_COLOR_COUNTS.includes(
+        ColorIdentity.fromCardFace(data).indicatorColors.length
+    ),
+    border: (data, face) => activeGame.borderColors.searchName(face.borderColor)
+};
+
 function dropDerivedColors(card) {
     for (const model of getCardModels(card)) delete model.colors;
 }
@@ -69,14 +84,12 @@ export default class MagicCard extends window.CardMagicianCard {
         this.updateKeywords(this.#keywordProject);
     }
 
-    resolve() {
-        const { oracleAssistance } = activeGame;
-        return {
-            ...super.resolve(),
-            keywords: this.keywords ?? [],
-            producedMana: oracleAssistance.cardProducedMana(this),
-            isFrenchVanilla: oracleAssistance.cardIsFrenchVanilla(this)
-        };
+    static get cardFacts() {
+        return cardFacts;
+    }
+
+    static get faceFacts() {
+        return faceFacts;
     }
 
     faceModel(data, key, parent, fields) {
@@ -84,16 +97,6 @@ export default class MagicCard extends window.CardMagicianCard {
         model.colorIdentity = ColorIdentity.fromCardFace(data);
         model.getCardColorKey = () => model.colorIdentity.colorKey(model);
         return model;
-    }
-
-    faceFacts(model, data) {
-        const indicatorCount = model.colorIdentity.indicatorColors.length;
-        return {
-            colors: model.colorIdentity.colors,
-            commanderColors: ColorIdentity.commanderColors(data),
-            border: activeGame.borderColors.searchName(model.borderColor),
-            hasColorIndicator: INDICATOR_COLOR_COUNTS.includes(indicatorCount)
-        };
     }
 
     async saveData() {

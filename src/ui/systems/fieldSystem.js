@@ -22,7 +22,7 @@ export function getDefaultValue(field) {
     return getInitialValue(field);
 }
 
-function isMissing(value) {
+export function isMissing(value) {
     return value === undefined || value === null || value === '';
 }
 
