@@ -13,7 +13,7 @@ const BorderMixin = {
     },
 
     async resolveBorder(card) {
-        const borderColor = card.borderColor || '#000000';
+        const borderColor = activeGame.borderColors.colorFor(card.borderColor);
         const maskedImg = this.ctx.maskColor(this.borderMaskUrl, borderColor);
         return this.background('border', maskedImg);
     },

@@ -68,6 +68,23 @@ export default class FrameModule extends CardMagicianModule {
             'miracleStyle', 'ubStyle', 'meldStyle', 'otherFrameOptions', 'borderColor',
             'resolvedFaceSymbol', 'resolvedStamp'
         ], () => this.updateFrame(card));
+        watch(activeGame.borderColors, 'presets', () => this.borderColorsChanged(card));
+    }
+
+    get borderColorField() {
+        return this.options.find(field => field.id === 'borderColor');
+    }
+
+    borderColorsChanged(card) {
+        this.refreshBorderColorOptions();
+        return this.updateFrame(card);
+    }
+
+    refreshBorderColorOptions() {
+        const field = this.borderColorField;
+        if (!field) return;
+        field.options = activeGame.borderColors.options;
+        changed(field);
     }
 
     render() {

@@ -201,7 +201,8 @@ export default (frameOptions) => ([{
     default: { avoidCoveringDevoid: true }
 }, {
     id: 'borderColor',
-    type: 'color',
+    type: 'select',
     label: L`Border Color`,
-    default: null
+    options: activeGame.borderColors.options,
+    default: 'black'
 }]);

@@ -40,6 +40,7 @@ import CustomStampSettings from './ui/settings/CustomStampSettings.js';
 import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import CardStamps from './domain/stamps/CardStamps.js';
+import BorderColors from './domain/borders/BorderColors.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -124,6 +125,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         await this.faceSymbolManager.load();
         await this.loadCustomManaSymbols();
         await this.loadStamps();
+        await this.loadBorderColors();
         this.autoNumberCards = autoNumberCards;
         this.registerSettings(MagicSettings);
         this.registerSettings(MagicEditorSettings);
@@ -173,6 +175,18 @@ export default class MagicTheGathering extends CardMagicianGame {
             this.customStampManager, path => '/' + this.resolveAsset(path)
         );
         await this.stamps.refresh();
+    }
+
+    async loadBorderColors() {
+        this.customBorderColorManager = this.manageCollection({
+            path: () => [appEnvironment.paths.data, 'magic', 'customBorderColors.yml'],
+            matches: (borderColor, name) => borderColor.name === name,
+            next: tryCount => `Custom Border Color`
+                + (tryCount <= 1 ? '' : ` ${tryCount}`),
+            create: name => ({ id: `custom_${randomId()}`, name, color: '#000000' })
+        });
+        await this.customBorderColorManager.load();
+        this.borderColors = new BorderColors(this.customBorderColorManager);
     }
 
     prepareRulesSyntax(project) {

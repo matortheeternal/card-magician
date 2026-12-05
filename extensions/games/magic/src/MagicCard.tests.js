@@ -108,6 +108,7 @@ describe('MagicCard.resolve', () => {
         expect(front.hasColorIndicator).toBeTrue();
         expect(card.front.commanderColors).toBeUndefined();
         expect(front.manaCost).toBe(card.front.manaCost);
+        expect(front.border).toBe('black');
         const frameOnly = magicCard({
             front: { template: 'magic/M15/Main', colorOverride: ['a'] }
         });

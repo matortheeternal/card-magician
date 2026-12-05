@@ -80,6 +80,7 @@ export default class MagicCard extends window.CardMagicianCard {
         const indicatorCount = model.colorIdentity.indicatorColors.length;
         return {
             commanderColors: ColorIdentity.commanderColors(data),
+            border: activeGame.borderColors.searchName(model.borderColor),
             hasColorIndicator: INDICATOR_COLOR_COUNTS.includes(indicatorCount)
         };
     }

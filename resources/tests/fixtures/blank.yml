@@ -52,7 +52,7 @@ front:
   meldStyle: none
   otherFrameOptions:
     avoidCoveringDevoid: true
-  borderColor: null
+  borderColor: black
   symbolOrder: standard
   chopTop: ""
   chopBottom: ""

@@ -1,0 +1,81 @@
+import { getCardModels } from '../cardModels.js';
+
+const L = localize('game-magic');
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+const DEFAULT_PRESET_ID = 'black';
+
+const builtInPresets = () => [
+    { id: 'black', name: L`Black`, color: '#000000' },
+    { id: 'white', name: L`White`, color: '#ffffff' },
+    { id: 'silver', name: L`Silver`, color: '#b4b4b4' },
+    { id: 'gold', name: L`Gold`, color: '#c8a65a' },
+];
+
+function isHexColor(value) {
+    return HEX_COLOR.test(value ?? '');
+}
+
+export default class BorderColors {
+    constructor(customBorderColorManager) {
+        this.customBorderColorManager = customBorderColorManager;
+        this.builtIn = builtInPresets();
+    }
+
+    get custom() {
+        return this.customBorderColorManager.collection;
+    }
+
+    get presets() {
+        return [...this.builtIn, ...this.custom];
+    }
+
+    get options() {
+        return this.presets.map(({ id, name }) => ({ id, name }));
+    }
+
+    find(id) {
+        return this.presets.find(preset => preset.id === id)
+            ?? this.presets.find(preset => preset.id === DEFAULT_PRESET_ID);
+    }
+
+    colorFor(value) {
+        return isHexColor(value) ? value : this.find(value).color;
+    }
+
+    searchName(value) {
+        if (isHexColor(value)) return value.toLowerCase();
+        const preset = this.find(value);
+        return this.builtIn.includes(preset) ? preset.id : preset.name.toLowerCase();
+    }
+
+    presetIdFor(color) {
+        const normalized = color.toLowerCase();
+        const preset = this.findByColor(normalized) ?? this.createPreset(normalized);
+        return preset.id;
+    }
+
+    findByColor(color) {
+        return this.presets.find(preset => preset.color.toLowerCase() === color);
+    }
+
+    createPreset(color) {
+        const preset = this.customBorderColorManager.create(color);
+        preset.color = color;
+        this.changed();
+        return preset;
+    }
+
+    adoptLegacyColors(cards) {
+        for (const face of cards.flatMap(getCardModels))
+            this.adoptLegacyColor(face);
+    }
+
+    adoptLegacyColor(face) {
+        if (!isHexColor(face.borderColor)) return;
+        face.borderColor = this.presetIdFor(face.borderColor);
+    }
+
+    changed() {
+        changed(this, 'presets');
+    }
+}

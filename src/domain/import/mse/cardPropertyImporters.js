@@ -142,6 +142,8 @@ export default {
         cmCardFace.cardStamp = convertCardStamp(value);
     },
     border_color: (value, cmCardFace) => {
-        cmCardFace.borderColor = parseRgbStringToHex(value);
+        const color = parseRgbStringToHex(value);
+        if (!color) return;
+        cmCardFace.borderColor = activeGame.borderColors.presetIdFor(color);
     },
 };

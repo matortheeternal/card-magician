@@ -75,6 +75,7 @@ export default class MagicProject extends CardMagicianProject {
     }
 
     async afterLoad() {
+        activeGame.borderColors.adoptLegacyColors(this.cards);
         this.#keywordIndex.prepare();
         this.updateNumbering();
         for (const key of LEGACY_EDITOR_SETTINGS) {
