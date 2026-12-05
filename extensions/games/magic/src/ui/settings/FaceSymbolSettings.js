@@ -5,7 +5,7 @@ const L = localize('game-magic');
 
 export default class FaceSymbolSettings extends CardMagicianSettings {
     static id = 'cm-face-symbol-settings';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-project-settings';
     static label = L`Custom Face Symbols`;
     static groupWeight = 0;
 
@@ -17,6 +17,7 @@ export default class FaceSymbolSettings extends CardMagicianSettings {
         this.handleEvents('click', {
             addSymbol: () => this.addSymbol()
         });
+        this.addEventListener('cm-field-changed', () => this.manager.scheduleSave());
         this.addEventListener('delete-symbol', event => {
             this.manager.remove(event.detail.symbol);
             this.manager.scheduleSave();

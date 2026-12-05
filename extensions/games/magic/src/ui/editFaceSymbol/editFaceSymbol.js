@@ -15,9 +15,6 @@ export default class EditFaceSymbol extends window.ReactiveComponent {
         this.handleEvents('click', {
             deleteSymbol: () => this.deleteSymbol()
         });
-        this.addEventListener('cm-field-changed', () => {
-            activeGame.faceSymbolManager.scheduleSave();
-        });
     }
 
     set symbol(value) { this.#symbol = value; }

@@ -14,8 +14,11 @@ export async function setupExitFixture() {
     });
     if (!argument) throw new Error('Exit smoke tests require a temporary data folder.');
     const folder = argument.slice('--exit-test-folder='.length);
-    const manager = activeGame.faceSymbolManager;
-    manager.options.path = () => [folder, 'symbols.yml'];
+    const manager = activeGame.manageCollection({
+        path: () => [folder, 'symbols.yml'],
+        matches: (symbol, name) => symbol.name === name,
+        create: name => ({ id: 'custom_exit', name })
+    });
     await manager.load();
     if (!appEnvironment.args.includes('--exit-test-reopen')) {
         manager.collection = [];
@@ -31,6 +34,7 @@ export async function setupExitFixture() {
     manager.save = CollectionManager.prototype.save.debounce(DEBOUNCE_DELAY);
     const editor = document.createElement('cm-edit-face-symbol');
     editor.symbol = manager.collection[0];
+    editor.addEventListener('cm-field-changed', () => manager.scheduleSave());
     document.querySelector('sl-tab-panel[name="cards"]').replaceChildren(editor);
     let released = false;
     let release;
