@@ -14,6 +14,19 @@ describe('MagicCard keywords', () => {
     });
 });
 
+describe('MagicCard colors', () => {
+    useGame('magic');
+
+    it('drops colors saved by earlier versions and resolves them instead', () => {
+        const manaCost = activeGame.ManaScribe.ManaCost.parse('1G');
+        const card = new activeGame.Card({
+            front: { manaCost, colors: [{ char: 'w', name: 'white' }] }
+        });
+        expect(card.front.colors).toBeUndefined();
+        expect(card.resolve().front.colors.map(color => color.char)).toEqual(['g']);
+    });
+});
+
 describe('MagicCard.resolve', () => {
     useGame('magic');
 

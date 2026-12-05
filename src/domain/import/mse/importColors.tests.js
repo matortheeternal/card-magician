@@ -108,6 +108,10 @@ async function importFace(source, stylesheet = 'm15-altered') {
     return card;
 }
 
+function colorChars(face) {
+    return activeGame.ColorIdentity.fromCardFace(face).colors.map(color => color.char);
+}
+
 describe('MSE colors', () => {
     useGame('magic');
 
@@ -115,7 +119,7 @@ describe('MSE colors', () => {
         it(`removes a redundant override for ${label}`, async () => {
             const { front } = await importFace(source);
             expect(front.colorOverride).toBeUndefined();
-            expect(front.colors.map(color => color.char)).toEqual(colors);
+            expect(colorChars(front)).toEqual(colors);
         });
     }
 
@@ -129,8 +133,7 @@ describe('MSE colors', () => {
     it('allows automatic colors to follow later mana-cost edits', async () => {
         const { front } = await importFace({ card_color: 'red', casting_cost: 'R' });
         front.manaCost = activeGame.ManaScribe.ManaCost.parse('U');
-        activeGame.addComputedProps(front);
-        expect(front.colors.map(color => color.char)).toEqual(['u']);
+        expect(colorChars(front)).toEqual(['u']);
     });
 
     it('normalizes both faces of an older DFC', async () => {
@@ -140,7 +143,7 @@ describe('MSE colors', () => {
         }, 'm15-mainframe-dfc');
         expect(card.front.colorOverride).toBeUndefined();
         expect(card.back.colorOverride).toBeUndefined();
-        expect(card.back.colors.map(color => color.char)).toEqual(['g']);
+        expect(colorChars(card.back)).toEqual(['g']);
     });
 
     it('normalizes an Adventure subcard independently', async () => {
@@ -150,13 +153,13 @@ describe('MSE colors', () => {
         }, 'm15-adventure');
         expect(card.front.colorOverride).toBeUndefined();
         expect(card.front.adventure.colorOverride).toBeUndefined();
-        expect(card.front.adventure.colors.map(color => color.char)).toEqual(['r']);
+        expect(colorChars(card.front.adventure)).toEqual(['r']);
     });
 
     it('keeps token colors without assigning a casting cost', async () => {
         const { front } = await importFace({ casting_cost: 'R' }, 'm15-mainframe-tokens');
         expect(front.manaCost).toBeUndefined();
         expect(front.colorOverride).toEqual(['r']);
-        expect(front.colors.map(color => color.char)).toEqual(['r']);
+        expect(colorChars(front)).toEqual(['r']);
     });
 });

@@ -21,6 +21,10 @@ async function importAftermath(mseCard, adapter = {}) {
     return card;
 }
 
+function colorChars(face) {
+    return activeGame.ColorIdentity.fromCardFace(face).colors.map(color => color.char);
+}
+
 describe('MSE aftermath import', () => {
     useGame('magic');
 
@@ -34,8 +38,8 @@ describe('MSE aftermath import', () => {
         expect(bottom.manaCost.toString()).toBe('XBB');
         expect(bottom.superType).toBe('Sorcery');
         expect(bottom.rulesText).toBe('Aftermath\nEach opponent loses X life.');
-        expect(top.colors.map(color => color.char)).toEqual(['r']);
-        expect(bottom.colors.map(color => color.char)).toEqual(['b']);
+        expect(colorChars(top)).toEqual(['r']);
+        expect(colorChars(bottom)).toEqual(['b']);
     });
 
     it('keeps shared fields on the card face', async () => {

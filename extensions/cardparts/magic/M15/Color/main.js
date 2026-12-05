@@ -3,7 +3,6 @@ const L = localize('module-M15-color');
 export default class ColorModule extends CardMagicianModule {
     static createFields() {
         return [
-            { id: 'colors', type: 'computed' },
             {
                 id: 'colorOverride',
                 label: L`Color Override`,
@@ -30,10 +29,6 @@ export default class ColorModule extends CardMagicianModule {
         card.getCardColorKey = () => card.colorIdentity.colorKey(card);
     }
 
-    updateCardColors(card) {
-        card.colors = card.colorIdentity.colors;
-    }
-
     async updateColorIdentity(card) {
         const overrideColors = (card.colorOverride || []);
         card.colorIdentity.setOverride(overrideColors.join(''));
@@ -42,6 +37,5 @@ export default class ColorModule extends CardMagicianModule {
 
     bind(card, watch) {
         watch(card, 'colorOverride', () => this.updateColorIdentity(card));
-        watch(card, 'colorIdentity', () => this.updateCardColors(card));
     }
 }

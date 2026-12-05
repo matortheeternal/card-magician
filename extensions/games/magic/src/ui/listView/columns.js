@@ -3,6 +3,7 @@ import compareRowManaCosts from './compareRowManaCosts.js';
 import compareRowRarity from './compareRarity.js';
 import compareRowColors from './compareRowColors.js';
 import compareRowCNs from './compareRowCNs.js';
+import { getCardFaceColors } from '../../domain/ColorIdentity.js';
 
 const L = localize('game-magic-columns');
 
@@ -84,8 +85,8 @@ export function buildColumns() {
         label: L`Color`,
         width: '150px',
         data: row => collectUnique(row, f => {
-            if (!f?.colors) return [];
-            return f.colors.map(c => c.name);
+            if (!f) return [];
+            return getCardFaceColors(f).map(c => c.name);
         }),
         compare: compareRowColors
     }, {

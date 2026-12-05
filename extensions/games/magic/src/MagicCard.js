@@ -1,9 +1,13 @@
 import { reconcileCardTags } from './domain/cardTagInheritance.js';
 import { collectMap } from './ui/listView/columns.js';
-import { getCardFaces } from './domain/cardModels.js';
+import { getCardFaces, getCardModels } from './domain/cardModels.js';
 import ColorIdentity from './domain/ColorIdentity.js';
 
 const INDICATOR_COLOR_COUNTS = [1, 2];
+
+function dropDerivedColors(card) {
+    for (const model of getCardModels(card)) delete model.colors;
+}
 
 function lowercaseKeywords(card) {
     if (!card.keywords) return;
@@ -27,6 +31,7 @@ export default class MagicCard extends window.CardMagicianCard {
         if (inheritedTags.length || Object.hasOwn(this, 'inheritedTags'))
             this.inheritedTags = inheritedTags;
         lowercaseKeywords(this);
+        dropDerivedColors(this);
     }
 
     get fileDefinitions() {
@@ -79,6 +84,7 @@ export default class MagicCard extends window.CardMagicianCard {
     faceFacts(model, data) {
         const indicatorCount = model.colorIdentity.indicatorColors.length;
         return {
+            colors: model.colorIdentity.colors,
             commanderColors: ColorIdentity.commanderColors(data),
             border: activeGame.borderColors.searchName(model.borderColor),
             hasColorIndicator: INDICATOR_COLOR_COUNTS.includes(indicatorCount)

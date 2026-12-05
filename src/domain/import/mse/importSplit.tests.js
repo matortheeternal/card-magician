@@ -61,6 +61,10 @@ function captureArt() {
     spyOn(ImageFieldValue, 'fromFile').and.callFake(async blob => ({ blob }));
 }
 
+function colorChars(face) {
+    return activeGame.ColorIdentity.fromCardFace(face).colors.map(color => color.char);
+}
+
 describe('MSE split import', () => {
     useGame('magic');
 
@@ -74,8 +78,8 @@ describe('MSE split import', () => {
         expect([front.bottom.name, front.top.name]).toEqual(['Turn', 'Burn']);
         expect(front.bottom.manaCost.toString()).toBe('2U');
         expect(front.top.rulesText).toBe('Burn deals 2 damage to any target.');
-        expect(front.bottom.colors.map(color => color.char)).toEqual(['u']);
-        expect(front.top.colors.map(color => color.char)).toEqual(['r']);
+        expect(colorChars(front.bottom)).toEqual(['u']);
+        expect(colorChars(front.top)).toEqual(['r']);
         expect(front.rarity).toBe('uncommon');
         expect(front.illustrator).toBe('Ryan Barger');
         expect(front.top.illustrator).toBeUndefined();

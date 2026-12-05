@@ -1,5 +1,5 @@
 import {
-    isUninitializedCard, isColorless, isMonoColor,
+    isUninitializedCard, isColorless, frontColors, isMonoColor,
     isMulticolor, isArtifact, isLand, isBasicLand, isCreature
 } from './helpers.js';
 
@@ -77,14 +77,10 @@ function cardCodeSort(a, b) {
 
 function getCardCodeCategory(card) {
     if (isLand(card)) return 'L';
-    if (isArtifact(card) && !card.front.colors?.length) return 'A';
+    if (isArtifact(card) && !frontColors(card).length) return 'A';
     if (isColorless(card)) return 'C';
     if (isMulticolor(card)) return 'Z';
-    try {
-        return card.front.colors[0].char.toUpperCase();
-    } catch {
-        return '?';
-    }
+    return frontColors(card)[0]?.char.toUpperCase() ?? '?';
 }
 
 function getCardCodeGroup(card) {

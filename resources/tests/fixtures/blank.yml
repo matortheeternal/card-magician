@@ -1,7 +1,6 @@
 front:
   template: auto
   autoCollectorNumber: CC01
-  colors: []
   colorOverride: []
   faceSymbol: null
   name: ""

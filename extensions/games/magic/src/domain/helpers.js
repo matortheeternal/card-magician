@@ -1,18 +1,23 @@
 import * as cardTypes from './cardTraits/cardTypes.js';
+import { getCardFaceColors } from './ColorIdentity.js';
 
 export function isUninitializedCard(card) {
     return Object.keys(card.front).length < 2;
 }
 
+export function frontColors(card) {
+    return getCardFaceColors(card.front);
+}
+
 export function isColorless(card) {
-    if (card.front.colors?.length) return false;
+    if (frontColors(card).length) return false;
     return !isArtifact(card) && !isLand(card);
 }
 
 export function isMonoColor(card, color) {
     return !isLand(card)
-        && card.front.colors?.length === 1
-        && card.front.colors[0].name === color;
+        && frontColors(card).length === 1
+        && frontColors(card)[0].name === color;
 }
 
 export function isArtifact(card) {
@@ -29,8 +34,7 @@ export function isBasicLand(card) {
 
 export function isMulticolor(card) {
     return  !isLand(card)
-        && card.front.colors?.length
-        && card.front.colors.length > 1;
+        && frontColors(card).length > 1;
 }
 
 export function isToken(card) {

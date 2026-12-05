@@ -1,8 +1,10 @@
+import { getCardFaceColors } from '../../domain/ColorIdentity.js';
+
 const colorIndices = 'WUBRG';
 
 function extractFaceColors(face) {
-    if (!face?.colors) return [];
-    return face.colors.map(c => c.char.toUpperCase());
+    if (!face) return [];
+    return getCardFaceColors(face).map(c => c.char.toUpperCase());
 }
 
 function extractRowColors(card) {

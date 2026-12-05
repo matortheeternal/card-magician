@@ -18,7 +18,7 @@ import { autoNumberCards } from './domain/autoNumber.js';
 import MakeManaCostAdapter from './domain/ManaCostAdapter.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 import SigilSifter from 'sigil-sifter';
-import ColorIdentity, { getCardFaceColors } from './domain/ColorIdentity.js';
+import ColorIdentity from './domain/ColorIdentity.js';
 import OracleAssistance from './domain/OracleAssistance.js';
 import { getCardFaces, getCardModels } from './domain/cardModels.js';
 import mtg from './domain/hljsMtg.js';
@@ -250,7 +250,6 @@ export default class MagicTheGathering extends CardMagicianGame {
     addComputedProps(cardFace) {
         cardFace.showPT = Boolean(cardFace.power || cardFace.toughness);
         cardFace.rarity ??= 'common';
-        cardFace.colors = getCardFaceColors(cardFace);
     }
 
     get baseCardFields() {
