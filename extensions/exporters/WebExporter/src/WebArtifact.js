@@ -25,11 +25,11 @@ export default class WebArtifact extends ExportArtifact {
 
     get cards() {
         return window.activeProject.cards.map(card => {
-            const exportedCard = { ...card };
-            exportedCard.front = this.exportCardFace(card, 'front');
-            if (card.back)
-                exportedCard.back = this.exportCardFace(card, 'back');
-            exportedCard.baseName = card.baseName;
+            const resolved = card.resolve();
+            const exportedCard = { ...resolved };
+            exportedCard.front = this.exportCardFace(resolved, 'front');
+            if (resolved.back)
+                exportedCard.back = this.exportCardFace(resolved, 'back');
             exportedCard.imageExports = this.exportImageUrls(card);
             return exportedCard;
         });

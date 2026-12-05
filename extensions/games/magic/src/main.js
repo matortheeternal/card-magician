@@ -47,7 +47,8 @@ const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
 
 class MagicSearchCard extends CardMagicianCard {
     constructor(sifter, card, waitForIndex = false) {
-        super(sifter, card);
+        super(sifter, card.resolve());
+        this.projectCard = card;
         this.waitForIndex = waitForIndex;
     }
 
@@ -64,16 +65,10 @@ class MagicSearchCard extends CardMagicianCard {
         return super.isSplit || Boolean(front.top && front.bottom);
     }
 
-    get produces() {
-        return this.cache('produces', () =>
-            activeGame.oracleAssistance.cardProducedMana(this.card));
-    }
-
     get keywords() {
         if (this.waitForIndex) throw KEYWORD_INDEX_PENDING;
-        this.card.ensureKeywords?.();
-        const { keywords } = this.card;
-        return keywords?.map(keyword => keyword.toLowerCase()) ?? super.keywords;
+        this.projectCard.ensureKeywords?.();
+        return this.projectCard.keywords ?? [];
     }
 
     get tags() {
