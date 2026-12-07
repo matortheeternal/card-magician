@@ -1,8 +1,5 @@
-import {
-    CANON_ABILITY_WORDS,
-    DEFAULT_KEYWORDS,
-    RulesDefinitions
-} from 'oracle-of-pie';
+import { DEFAULT_KEYWORDS, RulesDefinitions } from 'oracle-of-pie';
+import { abilityWordLabelSource } from './cardTraits/textStructures.js';
 import { CHAPTERS, MACROS } from './hljsConstants.js';
 import unrecognizedRanges from './unrecognizedRanges.js';
 
@@ -10,6 +7,9 @@ const MANA_SYMBOL_PATTERN = /\{[^}]+\}/;
 const LEVEL_HEADER_PATTERN = /^LEVEL (?:\d+\+|\d+-\d+)\n[^\/\n]+\/[^\/\n]+\n/;
 const NEXT_LEVEL_PATTERN = /(?=^LEVEL)/;
 const STATION_HEADER_PATTERN = /^\d+\+ \| /;
+const ABILITY_WORD_PATTERN = new RegExp(
+    `(?<=^(?:[-*\u2022] |\\d+\\+ \\| )?)${abilityWordLabelSource}(?= [—-] )`, 'u'
+);
 
 const REGEX_SPECIAL = /[.*+?^${}()|[\]\\]/g;
 const WORD_CHARACTER = '[\\p{L}\\p{N}_]';
@@ -33,18 +33,7 @@ function keywordPattern(customNames) {
     return new RegExp(`(?<!${WORD_CHARACTER})(?i:${terms})(?!${WORD_CHARACTER})`, 'u');
 }
 
-function abilityWordPattern(customAbilityWords) {
-    const names = [...CANON_ABILITY_WORDS, ...customAbilityWords]
-        .map(name => name.toLowerCase());
-    const sources = [...new Set(names)]
-        .sort((a, b) => b.length - a.length)
-        .map(name => name.replace(REGEX_SPECIAL, '\\$&'));
-    return new RegExp(
-        `(?<!${WORD_CHARACTER})(?i:${sources.join('|')})(?=\\s+[—-])`, 'u'
-    );
-}
-
-export default function mtg(customNames = [], customAbilityWords = []) {
+export default function mtg(customNames = [], isKeyword = () => false) {
     const macroRule = {
         className: 'built_in',
         begin: new RegExp(`(?<!\\w)(${MACROS})(?!\\w)`)
@@ -57,7 +46,10 @@ export default function mtg(customNames = [], customAbilityWords = []) {
 
     const abilityWordRule = {
         className: 'ability-word',
-        begin: abilityWordPattern(customAbilityWords)
+        begin: ABILITY_WORD_PATTERN,
+        'on:begin': ([label], response) => {
+            if (isKeyword(label)) response.ignoreMatch();
+        }
     };
 
     const keywordRule = {

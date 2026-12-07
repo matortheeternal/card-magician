@@ -1,43 +1,71 @@
 body.sl-theme-light {
-    .codejar-editor {
-        .hljs-bullet, .hljs-link, .hljs-literal, .hljs-number, .hljs-quote, .hljs-regexp {
-            color: #604196;
-        }
-
-        .hljs-code, .hljs-section, .hljs-selector-class, .hljs-title {
-            color: #386311;
-        }
-
-        .hljs-attr, .hljs-keyword, .hljs-name, .hljs-selector-tag {
-            color: #9a2452;
-        }
-
-        .hljs-attribute, .hljs-symbol {
-            color: #075e73;
-        }
-
-        .hljs-addition, .hljs-built_in, .hljs-selector-attr, .hljs-selector-id,
-        .hljs-selector-pseudo, .hljs-string, .hljs-template-variable, .hljs-type, .hljs-variable {
-            color: #6c530c;
-        }
-
-        .hljs-comment, .hljs-deletion, .hljs-meta {
-            color: var(--cm-muted-text);
-        }
-
-        .hljs-subst, .hljs-tag, .hljs-emphasis, .hljs-strong, .hljs-class .hljs-title,
-        .hljs-params, .hljs-title.class_ {
-            color: var(--cm-text);
-        }
-    }
+    --cm-syntax-palette-keyword: #9a2452;
+    --cm-syntax-palette-symbol: #075e73;
+    --cm-syntax-palette-string: #6c530c;
+    --cm-syntax-palette-number: #604196;
+    --cm-syntax-palette-title: #386311;
+    --cm-syntax-palette-ability-word: #386311;
 }
 
-body.sl-theme-dark .codejar-editor {
-    .hljs-comment, .hljs-deletion, .hljs-meta {
+body.sl-theme-dark {
+    --cm-syntax-palette-keyword: #ff739d;
+    --cm-syntax-palette-symbol: #66d9ef;
+    --cm-syntax-palette-string: #e6db74;
+    --cm-syntax-palette-number: #d8b2ff;
+    --cm-syntax-palette-title: #a6e22e;
+    --cm-syntax-palette-ability-word: #a6e22e;
+}
+
+body {
+    --cm-syntax-weight: 100%;
+    --cm-syntax-keyword: color-mix(
+        in oklab, var(--cm-syntax-palette-keyword) var(--cm-syntax-weight), var(--cm-text));
+    --cm-syntax-symbol: color-mix(
+        in oklab, var(--cm-syntax-palette-symbol) var(--cm-syntax-weight), var(--cm-text));
+    --cm-syntax-string: color-mix(
+        in oklab, var(--cm-syntax-palette-string) var(--cm-syntax-weight), var(--cm-text));
+    --cm-syntax-number: color-mix(
+        in oklab, var(--cm-syntax-palette-number) var(--cm-syntax-weight), var(--cm-text));
+    --cm-syntax-title: color-mix(
+        in oklab, var(--cm-syntax-palette-title) var(--cm-syntax-weight), var(--cm-text));
+    --cm-syntax-ability-word: color-mix(
+        in oklab, var(--cm-syntax-palette-ability-word) var(--cm-syntax-weight), var(--cm-text));
+}
+
+body[data-appearance-contrast="increased"] {
+    --cm-syntax-weight: 70%;
+}
+
+.codejar-editor {
+    .hljs-bullet, .hljs-literal, .hljs-number, .hljs-regexp {
+        color: var(--cm-syntax-number);
+    }
+
+    .hljs-title {
+        color: var(--cm-syntax-title);
+    }
+
+    .hljs-attr, .hljs-keyword, .hljs-name {
+        color: var(--cm-syntax-keyword);
+    }
+
+    .hljs-keyword {
+        font-weight: bold;
+    }
+
+    .hljs-symbol {
+        color: var(--cm-syntax-symbol);
+    }
+
+    .hljs-built_in, .hljs-string, .hljs-template-variable, .hljs-type, .hljs-variable {
+        color: var(--cm-syntax-string);
+    }
+
+    .hljs-comment, .hljs-meta {
         color: var(--cm-muted-text);
     }
 
-    .hljs-attr, .hljs-keyword, .hljs-name, .hljs-selector-tag {
-        color: #ff739d;
+    .hljs-subst, .hljs-title.class_ {
+        color: var(--cm-text);
     }
 }

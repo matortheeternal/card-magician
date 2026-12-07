@@ -15,39 +15,8 @@
         font-style: italic;
     }
 
-    .hljs-static-ability {
-        &::before {
-            content: 's';
-            background-color: #17639a;
-            color: white;
-            font-weight: bold;
-            padding: 0 4px;
-            margin-right: 4px;
-            border-radius: 1em;
-        }
-    }
-
-    .hljs-activated-ability {
-        &::before {
-            content: 'A';
-            background-color: green;
-            color: white;
-            font-weight: bold;
-            padding: 0 4px;
-            margin-right: 4px;
-            border-top-left-radius: 1em;
-            border-top-right-radius: 1em;
-        }
-    }
-
-    .hljs-triggered-ability {
-        &::before {
-            content: 'T';
-            background-color: darkred;
-            color: white;
-            font-weight: bold;
-            padding: 0 4px;
-            margin-right: 4px;
-        }
+    .hljs-ability-word {
+        color: var(--cm-syntax-ability-word);
+        font-style: italic;
     }
 }

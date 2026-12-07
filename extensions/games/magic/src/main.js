@@ -85,6 +85,7 @@ export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
     #collectionsProject = null;
+    isKeyword = label => this.oracleAssistance.isKeyword(label, window.activeProject);
 
     constructor(metadata) {
         super(metadata);
@@ -138,7 +139,7 @@ export default class MagicTheGathering extends CardMagicianGame {
             this.registerInspection(inspection);
         this.registerSettings(InspectionSettings);
         this.#updateMtgLanguage = this.registerLanguage(
-            'mtg', () => mtg(), await this.loadFile('hljsMtg.css')
+            'mtg', () => mtg([], this.isKeyword), await this.loadFile('hljsMtg.css')
         );
         this.setupSearch();
     }
@@ -219,17 +220,13 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     prepareRulesSyntax(project) {
         if (!this.#updateMtgLanguage) return;
-        const enabled = entriesFor(project)
-            .filter(({ definition }) => !definition.disabled && definition.name?.trim());
-        const names = enabled
+        const names = entriesFor(project)
             .filter(({ kind }) => kind !== 'abilityWords')
+            .filter(({ definition }) => !definition.disabled && definition.name?.trim())
             .map(({ definition }) => definition.name);
-        const abilityWords = enabled
-            .filter(({ kind }) => kind === 'abilityWords')
-            .map(({ definition }) => definition.name);
-        const key = JSON.stringify({ names, abilityWords });
+        const key = JSON.stringify(names);
         if (key === this.#mechanicNames) return;
-        this.#updateMtgLanguage(() => mtg(names, abilityWords));
+        this.#updateMtgLanguage(() => mtg(names, this.isKeyword));
         this.#mechanicNames = key;
     }
 

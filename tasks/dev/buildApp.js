@@ -70,7 +70,6 @@ async function buildCss({ minify }) {
     const main = [
         '@shoelace-style/shoelace/dist/themes/light.css',
         '@shoelace-style/shoelace/dist/themes/dark.css',
-        'highlight.js/styles/monokai-sublime.min.css',
         ...(await getSourceFiles(file => {
             return file.endsWith('.css') && file !== 'main.css';
         })).sort(),
