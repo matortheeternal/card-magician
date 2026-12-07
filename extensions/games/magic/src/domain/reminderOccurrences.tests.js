@@ -239,4 +239,35 @@ describe('reminderOccurrences with parameterized templates', () => {
         const [mapOcc] = reminderOccurrences(map.parsed, map.project, map.oracle);
         expect(mapOcc.recommended).toContain('Target creature you control explores.');
     });
+
+    it('finds canon and custom batching terms and named rules concepts', () => {
+        const historic = parseWith('Whenever you cast a historic spell, draw a card.');
+        const [histOcc] = reminderOccurrences(
+            historic.parsed, historic.project, historic.oracle
+        );
+        expect(histOcc.keyword).toBe('Historic');
+        expect(histOcc.recommended).toBe(
+            'Artifacts, legendaries, and Sagas are historic.'
+        );
+
+        const crime = parseWith('Whenever you commit a crime, scry 1.');
+        const crimeOcc = reminderOccurrences(crime.parsed, crime.project, crime.oracle)
+            .find(item => item.keyword === 'Commit a crime');
+        expect(crimeOcc.recommended).toContain('is a crime.');
+
+        const relic = parseWith('Whenever you cast a relic spell, draw a card.');
+        const project = {
+            ...relic.project,
+            customBatchTerms: [{
+                name: 'Relic',
+                reminder: 'Artifacts, Enchantments, and Sagas are relics.'
+            }]
+        };
+        const [relicOcc] = reminderOccurrences(
+            relic.parsed, project, relic.oracle, 'rare'
+        );
+        expect(relicOcc.recommended).toBe(
+            'Artifacts, Enchantments, and Sagas are relics.'
+        );
+    });
 });

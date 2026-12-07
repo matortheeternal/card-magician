@@ -13,6 +13,7 @@ export const mechanicFields = {
     keywords: 'customKeywords',
     actions: 'customKeywordActions',
     abilityWords: 'customAbilityWords',
+    batchTerms: 'customBatchTerms',
     tokens: 'customTokens'
 };
 
@@ -21,6 +22,7 @@ export function projectDefinitions(project) {
         keywords: project?.customKeywords ?? [],
         actions: project?.customKeywordActions ?? [],
         abilityWords: project?.customAbilityWords ?? [],
+        batchTerms: project?.customBatchTerms ?? [],
         tokens: project?.customTokens ?? []
     };
 }
@@ -41,6 +43,8 @@ function discoverMechanics(cards) {
         ...result.actions.map(definition => ({ ...definition, kind: 'actions' })),
         ...(result.abilityWords ?? [])
             .map(definition => ({ ...definition, kind: 'abilityWords' })),
+        ...(result.batchTerms ?? [])
+            .map(definition => ({ ...definition, kind: 'batchTerms' })),
         ...result.tokens.filter(definition => definition.reminder)
             .map(definition => ({ ...definition, kind: 'tokens' }))
     ];

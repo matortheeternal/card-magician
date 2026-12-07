@@ -21,6 +21,7 @@ const TYPE_OPTIONS = {
     actions: {
         standalone: L`Standalone`, inline: L`Inline`, other: L`Other`
     },
+    batchTerms: null,
     tokens: null
 };
 const FORM_OPTIONS = {

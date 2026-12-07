@@ -12,6 +12,7 @@ const kinds = {
     actions: L`Action`,
     specialActions: L`Special action`,
     abilityWords: L`Ability word`,
+    batchTerms: L`Batching`,
     tokens: L`Token`
 };
 const arrowDirections = { ArrowDown: 1, ArrowUp: -1 };

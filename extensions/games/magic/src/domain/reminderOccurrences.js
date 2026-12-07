@@ -1,16 +1,11 @@
 import {
-    CreateTokenEffect,
-    Keyword,
-    KeywordActionEffect,
-    RulesDefinitions,
-    canonRemindersFor,
-    canonTokenRemindersFor,
-    normalizeReminderText,
-    renderReminderTemplate,
-    templateContextFor
+    CreateTokenEffect, Keyword, KeywordActionEffect, RulesDefinitions,
+    canonRemindersFor, canonTokenRemindersFor, normalizeReminderText,
+    renderReminderTemplate, templateContextFor
 } from 'oracle-of-pie';
 import { mechanicReminders, projectDefinitions } from './projectMechanics.js';
 import { shouldRecommendReminder } from './reminderPolicy.js';
+import { phraseReminderOccurrences } from './phraseReminderOccurrences.js';
 
 const PARENTHETICAL = /\([^()]*\)/g;
 const FOLLOWING_REMINDER = /^\.?([ \t]*\(([^()]+)\))/;
@@ -290,7 +285,10 @@ export function reminderOccurrences(parsed, project, oracle, rarity = 'common') 
         const item = occurrenceFor(parsed, match, definitions, oracle, policyContext);
         if (item) occurrences.push(item);
     }
-    return occurrences;
+    const phraseItems = phraseReminderOccurrences(
+        parsed.locator.source, defs.batchTerms ?? [], policyContext, occurrences
+    );
+    return [...occurrences, ...phraseItems].sort((a, b) => a.start - b.start);
 }
 
 export function sameReminder(left, right) {
