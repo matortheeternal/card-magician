@@ -1,8 +1,9 @@
 import rulesRange from '../rulesRange.js';
 import CardInspection from '../CardInspection.js';
 import { TEMPLATING, REMINDER_TEXT } from '../categories.js';
+import { rarityOf } from '../faceTraits.js';
+import { shouldRecommendReminder } from '../../reminderPolicy.js';
 import keywordAbilities from './keywordAbilities.js';
-import { isEvergreen } from './evergreenKeywords.js';
 
 const L = localize('game-magic');
 const PARENTHETICAL = /[ \t]*\(([^()]*)\)/g;
@@ -26,25 +27,27 @@ function reminderFinding(text, ability, range, label) {
     };
 }
 
-function explainsOnlyEvergreen(ability) {
-    return ability.reminders.length > 0 && ability.keywords.names.every(isEvergreen);
+function explainsOnlyOmitted(ability, rarity, project) {
+    return ability.reminders.length > 0 && ability.keywords.names.every(keyword =>
+        !shouldRecommendReminder(keyword, { rarity, project }));
 }
 
 export default class UnneededReminderText extends CardInspection {
     constructor() {
         super({
             id: 'unneeded-reminder-text',
-            title: L`Reminder text on evergreen keywords`,
+            title: L`Unneeded keyword reminder text`,
             resolution: L`Remove reminder text`,
             category: TEMPLATING,
             group: REMINDER_TEXT,
-            description: L`Evergreen keywords such as flying that carry reminder text.`
+            description: L`Keywords with reminder text that the project settings omit.`
         });
     }
 
-    findingsFor(face, card) {
+    findingsFor(face, card, project) {
+        const rarity = rarityOf(face);
         return keywordAbilities(face, card)
-            .filter(({ ability }) => explainsOnlyEvergreen(ability))
+            .filter(({ ability }) => explainsOnlyOmitted(ability, rarity, project))
             .map(({ ability, range }) =>
                 reminderFinding(face.rulesText, ability, range, this.resolution));
     }
