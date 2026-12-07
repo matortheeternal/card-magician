@@ -97,6 +97,10 @@ export default class OracleAssistance {
         return this.#oracle;
     }
 
+    isKeyword(name, project) {
+        return this.oracleFor(project).isKeyword(name);
+    }
+
     keywordTagStyles(project) {
         const keywords = projectDefinitions(project).keywords;
         const key = JSON.stringify(keywords);

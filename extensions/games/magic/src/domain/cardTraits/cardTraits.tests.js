@@ -1,7 +1,9 @@
 import { initializeCardFace } from './initializeCardFace.js';
 import { getCardTypes, isLand, isBasicLand, isPermanent } from './cardTypes.js';
-import { matchChoices, parseList, matchStation, parseStationLevels }
-    from './textStructures.js';
+import Oracle from 'oracle-of-pie';
+import {
+    matchChoices, parseList, matchStation, parseStationLevels, matchAbilityWord
+} from './textStructures.js';
 
 describe('Magic card face traits', () => {
     it('provides methods before fields are loaded and reads subsequent edits', () => {
@@ -98,5 +100,20 @@ describe('Magic card face traits', () => {
             { range: '2+', content: 'Flying\n' },
             { range: '5+', content: 'Vigilance' }
         ]);
+    });
+
+    it('recognizes ability and flavor words that are not keywords', () => {
+        const oracle = new Oracle();
+        const isKeyword = name => oracle.isKeyword(name);
+        const label = text => matchAbilityWord(text, isKeyword)?.[1];
+        expect(label('Mark of Chaos Ascendant — During your turn, you win.'))
+            .toBe('Mark of Chaos Ascendant');
+        expect(label('Landfall — Whenever a land you control enters, scry 1.'))
+            .toBe('Landfall');
+        expect(label('Hero’s Reward - Draw a card.')).toBe('Hero’s Reward');
+        expect(label('Ward — Pay 3 life.')).toBeUndefined();
+        expect(label('Cumulative upkeep — Pay 1 life.')).toBeUndefined();
+        expect(label('Draw a card. Then — discard a card.')).toBeUndefined();
+        expect(label('+{1} — Draw a card.')).toBeUndefined();
     });
 });

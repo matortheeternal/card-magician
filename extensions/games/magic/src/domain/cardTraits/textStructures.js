@@ -55,8 +55,13 @@ export function matchChoices(text = '') {
     return text.match(listExpr);
 }
 
-export const abilityWordExpr = /^((?:\w+ ){1,3})[-—] (.+)/;
+const labelWordExpr = /[\p{L}\p{N}'’,!?-]+/u;
+const labelWord = labelWordExpr.source;
+export const abilityWordLabelSource = `\\p{L}${labelWord}?(?: ${labelWord}){0,7}`;
+const abilityWordExpr = new RegExp(`^(${abilityWordLabelSource}) [—-] (.+)`, 'u');
 
-export function matchAbilityWord(text = '') {
-    return text.match(abilityWordExpr);
+export function matchAbilityWord(text = '', isKeyword = () => false) {
+    const match = text.match(abilityWordExpr);
+    if (!match || isKeyword(match[1])) return null;
+    return match;
 }
