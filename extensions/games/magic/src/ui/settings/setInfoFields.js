@@ -1,5 +1,10 @@
 import defaultSetSymbol from './defaultSymbol.svg.js';
 import stampBehaviors from '../../domain/stamps/stampBehaviors.js';
+import {
+    DEFAULT_COMMON_REMINDER_POLICY,
+    DEFAULT_RARE_REMINDER_POLICY,
+    REMINDER_POLICY_OPTIONS
+} from '../../domain/reminderPolicy.js';
 
 const L = localize('game-magic');
 
@@ -99,6 +104,22 @@ export const stampBehaviorField = {
     options: stampBehaviors.map(({ id, name }) => ({ id, name }))
 };
 
+export const commonReminderPolicyField = {
+    id: 'commonReminderPolicy',
+    label: L`Common/Uncommon Reminders`,
+    type: 'select',
+    default: DEFAULT_COMMON_REMINDER_POLICY,
+    options: REMINDER_POLICY_OPTIONS
+};
+
+export const rareReminderPolicyField = {
+    id: 'rareReminderPolicy',
+    label: L`Rare/Mythic Reminders`,
+    type: 'select',
+    default: DEFAULT_RARE_REMINDER_POLICY,
+    options: REMINDER_POLICY_OPTIONS
+};
+
 export const symbolField = {
     id: 'symbol',
     label: L`Set Symbol`,
@@ -121,6 +142,8 @@ export default [
     footnoteField,
     defaultStampField,
     stampBehaviorField,
+    commonReminderPolicyField,
+    rareReminderPolicyField,
     defaultBorderColorField,
     symbolField
 ];
