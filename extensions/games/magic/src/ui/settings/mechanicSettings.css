@@ -33,14 +33,6 @@ cm-mechanic-settings {
         gap: var(--sl-spacing-x-small);
         padding: var(--sl-spacing-x-small);
         border-bottom: 1px solid var(--sl-input-border-color);
-
-        small {
-            flex-basis: 100%;
-        }
-
-        small:empty {
-            display: none;
-        }
     }
 
     .mechanic-form {

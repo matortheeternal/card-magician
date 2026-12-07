@@ -10,7 +10,6 @@ export default (
                            data-click-action="newMechanic">
                     ${L`Add mechanic`}
                 </sl-button>
-                <small role="status" class="text-muted"></small>
             </header>
             <cm-list-view tabindex="0" aria-label="${L`Mechanics`}">
             </cm-list-view>

@@ -86,10 +86,6 @@ export default class MechanicSettings extends CardMagicianSettings {
         return this.querySelector('[data-click-action="remove"]');
     }
 
-    get status() {
-        return this.querySelector('[role="status"]');
-    }
-
     get noContentPrompt() {
         return this.querySelector('.no-content-prompt');
     }
@@ -148,12 +144,12 @@ export default class MechanicSettings extends CardMagicianSettings {
         const merged = autodetectMechanics(this.project, editor, entries);
         const updated = merged.filter(entry => !entries.includes(entry));
         if (!updated.length) {
-            this.status.textContent = L`No new mechanics, reminders, or affinity found.`;
+            toast.info(L`No new mechanics, reminders, or affinity found.`);
             return;
         }
         this.persist(merged);
         this.refreshList(this.#selected ?? updated[0]);
-        this.status.textContent = L`Updated ${updated.length} mechanics.`;
+        toast.success(L`Updated ${updated.length} mechanics.`);
     }
 
     refreshList(preferred, renderDraft = true) {

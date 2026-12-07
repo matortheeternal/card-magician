@@ -28,16 +28,15 @@ Hide and show elements using the native `hidden` attribute (`element.hidden = tr
 components and flex/grid containers.
 
 ## Status and errors
-Do not add a standalone status paragraph to report loading progress, results or errors.
-Report each message where the user is already looking:
+Do not use inline status messages (such as `<small role="status">` or `<output role="status">` in flow layout) anywhere in the application. They shift layout, are easy to miss, and linger until the view changes.
 
-- Show significant errors, such as a failed action or a failure that prevents the view
-  from loading, with `dialog.alert` (see `src/ui/systems/dialogSystem.md`).
-- When results cannot be produced, say so where the results would appear, in place of
-  the list or tree. For example, show "The extension registry could not be reached"
-  in the extension tree's empty state.
-- Put counts, progress and minor notices in a status bar below the results, like the
-  card list's. Report filtered counts as `Showing 21 / 56 extensions`.
+Report messages using the appropriate pattern:
+
+- Use bottom-right toasts via `toast` (`toast.info`, `toast.success`, `toast.warning`, `toast.error` from `src/ui/systems/toastSystem.js`) for transient action feedback (such as autodetect results or non-blocking save errors). Toasts stay out of flow layout and auto-dismiss.
+- Show significant errors, such as a failed action or a failure that prevents the view from loading, with `dialog.alert` (see `src/ui/systems/dialogSystem.md`).
+- When results cannot be produced, say so where the results would appear, in place of the list or tree. For example, show "The extension registry could not be reached" in the extension tree's empty state.
+- Put persistent counts and summary progress in a status bar below the results, like the card list's. Report filtered counts as `Showing 21 / 56 extensions`.
+- Reserve `cm-floating-status` (lower-left) for project persistence (`Saving...` / `Saved`).
 
 ## TODO
 

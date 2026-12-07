@@ -36,6 +36,7 @@ export default [
                 ReactiveComponent: 'readonly',
                 Modal: 'readonly',
                 dialog: 'readonly',
+                toast: 'readonly',
             }
         }
     },

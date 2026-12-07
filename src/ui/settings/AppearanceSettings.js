@@ -52,10 +52,6 @@ export default class AppearanceSettings extends CardMagicianSettings {
         return this.hasAttribute('compact') ? quickFields : fields;
     }
 
-    get status() {
-        return this.querySelector('output');
-    }
-
     connectedCallback() {
         this.model = { ...getAppearance() };
         super.connectedCallback();
@@ -74,7 +70,6 @@ export default class AppearanceSettings extends CardMagicianSettings {
                     <sl-button variant="warning" outline data-click-action="reset">
                         ${L`Reset to defaults`}
                     </sl-button>
-                    <output role="status"></output>
                 </footer>
             </form>
         `;
@@ -92,11 +87,10 @@ export default class AppearanceSettings extends CardMagicianSettings {
     }
 
     async save() {
-        this.status.textContent = '';
         try {
             await updateAppearance(this.model);
         } catch (error) {
-            this.status.textContent = L`Could not save appearance settings.`;
+            toast.error(L`Could not save appearance settings.`);
             report('save', error);
         }
     }
