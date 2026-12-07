@@ -77,7 +77,8 @@ cm-mechanic-settings {
         margin-top: var(--sl-spacing-small);
     }
 
-    [data-click-action="remove"][hidden] {
+    [data-click-action="remove"][hidden],
+    form-field[hidden] {
         display: none;
     }
 }

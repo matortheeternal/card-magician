@@ -20,7 +20,7 @@ export const DECIDUOUS_MECHANICS = new Set([
 ]);
 
 export const DEFAULT_COMMON_REMINDER_POLICY = 'nonEvergreen';
-export const DEFAULT_RARE_REMINDER_POLICY = 'custom';
+export const DEFAULT_RARE_REMINDER_POLICY = 'set';
 
 export const REMINDER_POLICY_OPTIONS = [
     { id: 'all', name: L`All` },

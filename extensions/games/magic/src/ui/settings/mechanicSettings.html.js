@@ -22,6 +22,7 @@ export default (
             <div class="mechanic-form">
                 <form-field model-key="draft" field-id="name"></form-field>
                 <form-field model-key="draft" field-id="kind"></form-field>
+                <form-field model-key="draft" field-id="linkedCard"></form-field>
                 <form-field model-key="draft" field-id="tiers"></form-field>
                 <form-field model-key="draft" field-id="reminders"></form-field>
                 <div>

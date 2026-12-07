@@ -249,17 +249,26 @@ function definitionMap(entries) {
         .map(definition => [definition.name.toLowerCase(), definition]));
 }
 
+function isSpecialAction(match, definition) {
+    if (match.kind !== 'actions') return false;
+    const source = definition ?? match.node.definition
+        ?? getCanonDefinition('actions', match.name);
+    return Boolean(source?.special);
+}
+
 function occurrenceFor(parsed, match, definitions, oracle, policyContext) {
     const { source } = parsed.locator;
     const { span } = match;
     const usage = usageOf(match);
-    const context = contextFor(match, parsed.card, oracle);
     const definition = definitions[match.kind].get(match.name);
+    const range = editRange(source, match, usage);
+    if (isSpecialAction(match, definition) && !range.current) return null;
+    const context = contextFor(match, parsed.card, oracle);
     const variants = reminderOptions(match, usage, definition, context, policyContext);
     const lineStart = source.lastIndexOf('\n', span.start - 1) + 1;
     const lineEnd = source.indexOf('\n', span.end);
     return {
-        ...editRange(source, match, usage),
+        ...range,
         keyword: match.label ?? source.slice(span.start, span.end),
         line: source.slice(lineStart, lineEnd < 0 ? source.length : lineEnd),
         lineNumber: source.slice(0, lineStart).split('\n').length,
@@ -269,18 +278,15 @@ function occurrenceFor(parsed, match, definitions, oracle, policyContext) {
 }
 
 export function reminderOccurrences(parsed, project, oracle, rarity = 'common') {
-    const projectDefs = projectDefinitions(project);
-    const definitions = {
-        keywords: definitionMap(projectDefs.keywords),
-        actions: definitionMap(projectDefs.actions),
-        tokens: definitionMap(projectDefs.tokens)
-    };
+    const defs = projectDefinitions(project);
+    const definitions = Object.fromEntries(
+        Object.entries(defs).map(([kind, entries]) => [kind, definitionMap(entries)])
+    );
     const policyContext = { project, rarity };
     const occurrences = [];
     for (const match of matchedOccurrences(parsed)) {
-        occurrences.push(
-            occurrenceFor(parsed, match, definitions, oracle, policyContext)
-        );
+        const item = occurrenceFor(parsed, match, definitions, oracle, policyContext);
+        if (item) occurrences.push(item);
     }
     return occurrences;
 }

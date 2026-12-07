@@ -70,4 +70,20 @@ describe('reminderPolicy', () => {
         const rareProwess = creatureCard('Prowess', 'rare');
         expect(missing.inspect([rareProwess], beginner).length).toBe(1);
     });
+
+    it('satisfies missing-token-cards when a custom token links to a card', () => {
+        const missingTokens = inspectionById('missing-token-cards');
+        const maker = creatureCard('Create an Ichor token.');
+        const helper = {
+            name: 'Ichor Emblem + Helper',
+            front: { name: 'Ichor Emblem', superType: 'Emblem' }
+        };
+        const project = {
+            cards: [maker, helper],
+            customTokens: [{ name: 'Ichor', linkedCard: 'Ichor Emblem + Helper' }]
+        };
+        expect(missingTokens.inspect([maker, helper], project)).toEqual([]);
+        expect(missingTokens.inspectCard(maker, project)).toEqual([]);
+        expect(missingTokens.inspect([maker], project).length).toBe(1);
+    });
 });

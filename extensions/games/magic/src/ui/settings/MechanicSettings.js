@@ -8,9 +8,26 @@ import html from './mechanicSettings.html.js';
 
 const L = localize('game-magic');
 const kinds = {
-    keywords: L`Ability`, actions: L`Action`, tokens: L`Token`
+    keywords: L`Ability`,
+    actions: L`Action`,
+    specialActions: L`Special action`,
+    tokens: L`Token`
 };
 const arrowDirections = { ArrowDown: 1, ArrowUp: -1 };
+
+function displayKind(entry) {
+    if (!entry) return 'keywords';
+    if (entry.kind === 'actions' && entry.definition.special) return 'specialActions';
+    return entry.kind;
+}
+
+function storageKind(kind) {
+    return kind === 'specialActions' ? 'actions' : kind;
+}
+
+function supportsLinkedCard(kind) {
+    return kind === 'tokens' || kind === 'specialActions';
+}
 
 export default class MechanicSettings extends CardMagicianSettings {
     static id = 'cm-mechanic-settings';
@@ -40,6 +57,8 @@ export default class MechanicSettings extends CardMagicianSettings {
             { id: 'name', label: L`Name`, eventKey: 'sl-change' },
             { id: 'kind', label: L`Mechanic type`, type: 'select',
                 options: Object.entries(kinds).map(([id, name]) => ({ id, name })) },
+            { id: 'linkedCard', label: L`Linked card`, type: 'select',
+                options: this.linkedCardOptions() },
             { id: 'tiers', label: L`Color affinity`, type: 'color-affinity',
                 options: Object.entries(colors).map(([id, name]) => ({
                     id, name,
@@ -73,13 +92,41 @@ export default class MechanicSettings extends CardMagicianSettings {
         return this.querySelector('cm-reminder-texts');
     }
 
+    get linkedCardFormField() {
+        return this.querySelector('form-field[field-id="linkedCard"]');
+    }
+
+    get remindersFormField() {
+        return this.querySelector('form-field[field-id="reminders"]');
+    }
+
+    linkedCardOptions() {
+        const names = [...new Set((this.project?.cards ?? [])
+            .map(card => card.name)
+            .filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b));
+        return [
+            { id: '', name: L`None` },
+            ...names.map(name => ({ id: name, name }))
+        ];
+    }
+
+    syncKindFields() {
+        const { kind } = this.model.draft;
+        this.linkedCardFormField.hidden = !supportsLinkedCard(kind);
+        this.remindersFormField.hidden = kind === 'specialActions';
+    }
+
     bind() {
         this.handleEvents('click', {
             scan: () => this.scan(),
             newMechanic: () => this.newMechanic(),
             remove: () => this.remove()
         });
-        this.on('cm-field-changed', () => this.autosave());
+        this.on('cm-field-changed', () => {
+            this.syncKindFields();
+            this.autosave();
+        });
         this.on('row-selected', event => {
             if (!this.#updatingRows) this.selectEntry(event.detail.row?.original);
         });
@@ -144,7 +191,8 @@ export default class MechanicSettings extends CardMagicianSettings {
             ? countMechanicReminders(this.project, entry.kind, definition) : {};
         this.model.draft = {
             name: definition.name ?? '',
-            kind: entry?.kind ?? 'keywords',
+            kind: displayKind(entry),
+            linkedCard: definition.linkedCard ?? '',
             reminders: mechanicReminders(definition).map(text => ({
                 text,
                 type: Object.hasOwn(types, text) ? types[text] : 'other',
@@ -154,6 +202,7 @@ export default class MechanicSettings extends CardMagicianSettings {
             tiers: definition.tiers
         };
         changed(this.model, 'draft');
+        this.syncKindFields();
         this.removeButton.hidden = !entry;
     }
 
@@ -186,14 +235,24 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     draftEntry(name, old) {
-        const { kind, reminders, tiers } = this.model.draft;
-        const metadata = old?.kind === kind ? old.definition : {};
-        const texts = [...new Set(reminders.map(reminder => reminder.text))];
+        const { kind, reminders, tiers, linkedCard } = this.model.draft;
+        const storedKind = storageKind(kind);
+        const metadata = old?.kind === storedKind ? old.definition : {};
+        const activeReminders = kind === 'specialActions' ? [] : reminders;
+        const texts = [...new Set(activeReminders.map(reminder => reminder.text))];
         const definition = withMechanicReminders({ ...metadata, name }, texts);
-        this.applyReminderTypes(definition, reminders);
-        this.applyReminderForms(definition, reminders);
+        this.applyKindMetadata(definition, kind, linkedCard);
+        this.applyReminderTypes(definition, activeReminders);
+        this.applyReminderForms(definition, activeReminders);
         if (tiers !== undefined) definition.tiers = tiers;
-        return { kind, definition };
+        return { kind: storedKind, definition };
+    }
+
+    applyKindMetadata(definition, kind, linkedCard) {
+        delete definition.special;
+        delete definition.linkedCard;
+        if (kind === 'specialActions') definition.special = true;
+        if (supportsLinkedCard(kind) && linkedCard) definition.linkedCard = linkedCard;
     }
 
     applyReminderTypes(definition, reminders) {
@@ -218,7 +277,8 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     updateSavedEntry(old, entry) {
-        if (old?.kind === entry.kind && old.definition.name === entry.definition.name) {
+        if (displayKind(old) === displayKind(entry)
+            && old?.definition.name === entry.definition.name) {
             old.definition = entry.definition;
             return;
         }
@@ -253,7 +313,7 @@ export default class MechanicSettings extends CardMagicianSettings {
         this.innerHTML = html;
         this.list.columns = [
             { id: 'name', label: L`Name`, data: entry => entry.definition.name },
-            { id: 'type', label: L`Type`, data: entry => kinds[entry.kind] }
+            { id: 'type', label: L`Type`, data: entry => kinds[displayKind(entry)] }
         ];
         this.refreshList();
     }

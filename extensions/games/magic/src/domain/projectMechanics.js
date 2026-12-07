@@ -100,6 +100,14 @@ function pruneMap(map, allowed) {
     return entries.length ? Object.fromEntries(entries) : undefined;
 }
 
+function withSpecialMetadata(definition, discovery) {
+    const result = { ...definition };
+    if (discovery.special && !result.special) result.special = true;
+    if (discovery.linkedCard && !result.linkedCard)
+        result.linkedCard = discovery.linkedCard;
+    return result;
+}
+
 function mergeDiscovery(original, discovery) {
     const reminders = consolidateSelfReminders(
         mechanicReminders(original), mechanicReminders(discovery)
@@ -112,7 +120,8 @@ function mergeDiscovery(original, discovery) {
     };
     const definition = withMechanicReminders(base, reminders);
     const typed = withDiscoveredTypes(definition, discovery.reminderTypes);
-    return withDiscoveredForms(typed, discovery.reminderForms);
+    const formed = withDiscoveredForms(typed, discovery.reminderForms);
+    return withSpecialMetadata(formed, discovery);
 }
 
 function isUnchanged(original, merged) {
@@ -121,7 +130,9 @@ function isUnchanged(original, merged) {
     return before.length === after.length
         && before.every((text, index) => text === after[index])
         && typeCount(original) === typeCount(merged)
-        && formCount(original) === formCount(merged);
+        && formCount(original) === formCount(merged)
+        && Boolean(original.special) === Boolean(merged.special)
+        && (original.linkedCard ?? '') === (merged.linkedCard ?? '');
 }
 
 export function mergeDiscoveries(entries, discoveries) {

@@ -21,12 +21,23 @@ function tokenKey(name) {
     return name?.trim().replace(WHITESPACE, ' ').toLowerCase();
 }
 
-function tokenKeys(cards) {
+function addLinkedTokenKeys(keys, cards, project) {
+    const customTokens = project?.customTokens ?? [];
+    if (!customTokens.length) return;
+    const cardNames = new Set(cards.map(card => tokenKey(card.name)).filter(Boolean));
+    for (const token of customTokens) {
+        if (token.disabled || !token.linkedCard) continue;
+        if (cardNames.has(tokenKey(token.linkedCard))) keys.add(tokenKey(token.name));
+    }
+}
+
+function tokenKeys(cards, project) {
     const keys = new Set();
     for (const face of cards.flatMap(getCardModels).filter(isTokenCardFace)) {
         keys.add(tokenKey(face.name));
         keys.add(tokenKey(face.subType));
     }
+    addLinkedTokenKeys(keys, cards, project);
     return keys;
 }
 
@@ -40,8 +51,8 @@ export default class MissingTokenCards extends Inspection {
         });
     }
 
-    inspect(cards) {
-        const known = tokenKeys(cards);
+    inspect(cards, project) {
+        const known = tokenKeys(cards, project);
         const findings = [];
         for (const card of cards.filter(isOracleCard)) {
             for (const face of getCardModels(card).filter(item => !isTokenCardFace(item)))
@@ -50,8 +61,8 @@ export default class MissingTokenCards extends Inspection {
         return findings;
     }
 
-    projectContext(cards) {
-        return tokenKeys(cards);
+    projectContext(cards, project) {
+        return tokenKeys(cards, project);
     }
 
     inspectCard(card, project, tokenIndex) {
@@ -67,7 +78,7 @@ export default class MissingTokenCards extends Inspection {
     editorTokenKeys(card, project) {
         const otherCards = (project.cards ?? []).filter(other =>
             other !== (card.baseCard ?? card));
-        return tokenKeys([...otherCards, card]);
+        return tokenKeys([...otherCards, card], project);
     }
 
     collect(findings, card, face, known) {

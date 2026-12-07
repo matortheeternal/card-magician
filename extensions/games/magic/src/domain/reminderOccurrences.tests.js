@@ -203,4 +203,20 @@ describe('reminderOccurrences with parameterized templates', () => {
             ichorCard.parsed, ichorCard.oracle, 'Ichor', oldIchor, singularIchor
         )).toBe(`Create an Ichor token. (${singularIchor})`);
     });
+
+    it('omits canon and custom special actions without existing reminder text', () => {
+        const ring = parseWith('When ~ enters, the Ring tempts you.');
+        expect(reminderOccurrences(ring.parsed, ring.project, ring.oracle)).toEqual([]);
+
+        const transform = parseWith('Transform ~.');
+        expect(reminderOccurrences(transform.parsed, transform.project, transform.oracle))
+            .toEqual([]);
+
+        const custom = parseWith(
+            'When ~ enters, choose your protagonist.',
+            { actions: [{ name: 'choose your protagonist', special: true }] }
+        );
+        expect(reminderOccurrences(custom.parsed, custom.project, custom.oracle))
+            .toEqual([]);
+    });
 });

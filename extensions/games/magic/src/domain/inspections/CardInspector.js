@@ -66,7 +66,7 @@ export default class CardInspector {
         const contexts = new Map();
         for (const inspection of CARD_INSPECTIONS) {
             if (inspection.projectContext)
-                contexts.set(inspection.id, inspection.projectContext(cards));
+                contexts.set(inspection.id, inspection.projectContext(cards, project));
         }
         for (const card of cards)
             yield [card, this.inspect(card, project, contexts)];
