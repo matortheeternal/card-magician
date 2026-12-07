@@ -134,7 +134,9 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     async newMechanic() {
-        this.selectEntry(null);
+        const entry = { kind: 'keywords', definition: { name: '', reminder: '' } };
+        this.persist([...entriesFor(this.project), entry]);
+        this.refreshList(entry);
         const input = this.nameInput;
         await input.updateComplete;
         input.focus();
@@ -160,8 +162,10 @@ export default class MechanicSettings extends CardMagicianSettings {
         this.#updatingRows = false;
         this.updateNoContentPrompt();
         const current = this.list.rows.find(entry =>
-            entry.kind === preferred?.kind
-            && entry.definition.name === preferred.definition.name);
+            entry.definition === preferred?.definition)
+            ?? this.list.rows.find(entry =>
+                entry.kind === preferred?.kind
+                && entry.definition.name === preferred.definition.name);
         this.selectEntry(current ?? this.list.activeRows[0]?.original, renderDraft);
     }
 
@@ -203,10 +207,10 @@ export default class MechanicSettings extends CardMagicianSettings {
 
     autosave() {
         const name = this.model.draft.name.trim();
-        if (!name) return;
+        const old = this.#selected;
+        if (!name && !old) return;
         if (this.isDuplicateName(name)) return this.reportDuplicateName();
         this.nameInput.setCustomValidity('');
-        const old = this.#selected;
         const entry = this.draftEntry(name, old);
         this.persist(this.entriesWithSaved(old, entry));
         this.updateSavedEntry(old, entry);
@@ -216,6 +220,7 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     isDuplicateName(name) {
+        if (!name) return false;
         const lowerName = name.toLowerCase();
         const selectedDefinition = this.#selected?.definition;
         return entriesFor(this.project).some(({ definition }) =>
@@ -286,7 +291,9 @@ export default class MechanicSettings extends CardMagicianSettings {
         const project = this.project;
         if (!selected) return;
         const { name } = selected.definition;
-        if (!await dialog.confirm(L`Remove mechanic ${name}?`)) return;
+        const prompt = name
+            ? L`Remove mechanic ${name}?` : L`Remove unnamed mechanic?`;
+        if (!await dialog.confirm(prompt)) return;
         if (project !== this.project) return;
         const entries = entriesFor(project)
             .filter(entry => entry.definition !== selected.definition);

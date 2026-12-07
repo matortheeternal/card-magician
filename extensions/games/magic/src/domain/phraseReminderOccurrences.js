@@ -48,23 +48,26 @@ function lineMetadata(source, index) {
     };
 }
 
-function buildDescriptors(customBatchTerms) {
+function customDescriptors(customBatchTerms) {
     const descriptors = [];
-    const customKeys = new Set();
     for (const definition of customBatchTerms) {
-        if (definition.disabled) continue;
+        const name = definition.name?.trim();
         const reminders = mechanicReminders(definition);
-        if (!reminders.length) continue;
-        const key = definition.name.toLowerCase();
-        customKeys.add(key);
+        if (definition.disabled || !name || !reminders.length) continue;
         descriptors.push({
-            key,
-            name: definition.name,
-            phrases: [definition.name],
+            key: name.toLowerCase(),
+            name,
+            phrases: [name],
             reminders,
             isCustom: true
         });
     }
+    return descriptors;
+}
+
+function buildDescriptors(customBatchTerms) {
+    const descriptors = customDescriptors(customBatchTerms);
+    const customKeys = new Set(descriptors.map(item => item.key));
     for (const [key, entry] of Object.entries(CANON_BATCH_REMINDERS)) {
         if (customKeys.has(key)) continue;
         descriptors.push({

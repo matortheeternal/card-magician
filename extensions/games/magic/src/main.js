@@ -220,7 +220,7 @@ export default class MagicTheGathering extends CardMagicianGame {
     prepareRulesSyntax(project) {
         if (!this.#updateMtgLanguage) return;
         const enabled = entriesFor(project)
-            .filter(({ definition }) => !definition.disabled);
+            .filter(({ definition }) => !definition.disabled && definition.name?.trim());
         const names = enabled
             .filter(({ kind }) => kind !== 'abilityWords')
             .map(({ definition }) => definition.name);

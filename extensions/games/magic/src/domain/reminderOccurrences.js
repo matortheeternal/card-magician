@@ -242,7 +242,7 @@ export function* matchedOccurrences(parsed) {
 
 function definitionMap(entries) {
     return new Map(entries
-        .filter(definition => !definition.disabled)
+        .filter(definition => !definition.disabled && definition.name?.trim())
         .map(definition => [definition.name.toLowerCase(), definition]));
 }
 
