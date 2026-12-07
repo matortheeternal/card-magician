@@ -9,6 +9,8 @@ const typeLabels = {
     static: () => L`Static`,
     granted: () => L`Granted`,
     anthem: () => L`Anthem`,
+    standalone: () => L`Standalone`,
+    inline: () => L`Inline`,
     other: () => L`Other`
 };
 

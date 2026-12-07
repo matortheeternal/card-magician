@@ -1,0 +1,52 @@
+cm-edit-reminder-modal {
+    width: min(44rem, 100%);
+
+    .modal {
+        min-width: 0;
+    }
+
+    .modal-body {
+        gap: var(--sl-spacing-medium);
+    }
+
+    .reminder-previews {
+        h3 {
+            margin: 0 0 var(--sl-spacing-x-small);
+            font-size: var(--sl-font-size-small);
+        }
+
+        dl {
+            display: grid;
+            gap: var(--sl-spacing-x-small);
+            margin: 0;
+            padding: var(--sl-spacing-small);
+            border: var(--sl-input-border-width) solid var(--sl-input-border-color);
+            border-radius: var(--sl-input-border-radius-small);
+            background: var(--sl-input-background-color);
+        }
+
+        dt {
+            font-size: var(--sl-font-size-x-small);
+            font-weight: var(--sl-font-weight-semibold);
+            color: var(--sl-color-neutral-600);
+        }
+
+        dd {
+            margin: 0 0 var(--sl-spacing-2x-small);
+            font-size: var(--sl-input-font-size-small);
+            font-style: italic;
+            white-space: pre-wrap;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            mark {
+                padding: 0 2px;
+                border-radius: var(--sl-border-radius-small);
+                background: var(--sl-color-primary-100);
+                color: inherit;
+            }
+        }
+    }
+}

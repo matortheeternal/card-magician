@@ -1,0 +1,39 @@
+cm-reminder-template {
+    display: block;
+
+    .marker-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sl-spacing-2x-small);
+        padding: var(--sl-spacing-2x-small);
+        background-color: var(--sl-color-neutral-400);
+        border-start-start-radius: var(--sl-input-border-radius-small);
+        border-start-end-radius: var(--sl-input-border-radius-small);
+
+        button {
+            padding: var(--sl-spacing-3x-small) var(--sl-spacing-x-small);
+            border: 0;
+            border-radius: var(--sl-border-radius-small);
+            background: transparent;
+            color: var(--sl-color-neutral-0);
+            font-family: var(--sl-font-mono);
+            font-size: var(--sl-font-size-x-small);
+            cursor: pointer;
+
+            &:is(:hover, :focus-visible) {
+                background-color: rgba(255, 255, 255, 0.16);
+            }
+        }
+    }
+
+    sl-textarea::part(form-control-label) {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+
+    sl-textarea::part(base) {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+}

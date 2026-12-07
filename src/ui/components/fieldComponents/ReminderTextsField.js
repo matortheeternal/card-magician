@@ -1,15 +1,34 @@
 import FieldComponent from './FieldComponent.js';
-import { emit, esc } from '../../../shared/htmlUtils.js';
+import { emit } from '../../../shared/htmlUtils.js';
+import { openModal } from '../../modals/modalManager.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import { beforeExit } from '../../../lifecycle.js';
 import {
     rewriteMechanicReminders
 } from '../../../domain/projects/rewriteMechanicReminders.js';
+import {
+    buildHighlightFragment,
+    buildReplaceDiffFragment,
+    closestReminder
+} from './reminderDiff.js';
+import { fieldHTML, rowHTML } from './reminderTextsField.html.js';
 
 const L = localize('reminder-texts-field');
-const types = {
-    static: L`Static`, granted: L`Granted`, anthem: L`Anthem`, other: L`Other`
+const TYPE_OPTIONS = {
+    keywords: {
+        static: L`Static`, granted: L`Granted`, anthem: L`Anthem`, other: L`Other`
+    },
+    actions: {
+        standalone: L`Standalone`, inline: L`Inline`, other: L`Other`
+    },
+    tokens: null
 };
+const FORM_OPTIONS = {
+    keywords: { general: L`Any value`, singular: L`When 1`, variable: L`When X` },
+    actions: { general: L`Any value`, singular: L`When 1`, variable: L`When X` },
+    tokens: { general: L`Any value`, singular: L`When 1` }
+};
+let showDifferences = true;
 
 export default class ReminderTextsField extends FieldComponent {
     static tagName = 'cm-reminder-texts';
@@ -21,15 +40,25 @@ export default class ReminderTextsField extends FieldComponent {
     get list() { return this.querySelector('.reminder-rows'); }
     get dialog() { return this.querySelector('sl-dialog'); }
     get operation() { return this.dialog.querySelector('sl-select'); }
+    get replaceDiff() { return this.dialog.querySelector('.replace-diff'); }
+    get diffButton() {
+        return this.querySelector('[data-click-action="toggleDifferences"]');
+    }
     get replaceButtons() {
         return this.list.querySelectorAll('[data-click-action="replaceReminder"]');
     }
     get applyButton() { return this.dialog.querySelector('[data-click-action="apply"]'); }
 
+    get kind() { return this.model?.kind ?? 'keywords'; }
+    get typeOptions() { return TYPE_OPTIONS[this.kind] ?? null; }
+    get formOptions() { return FORM_OPTIONS[this.kind] ?? FORM_OPTIONS.keywords; }
+
     bind() {
         super.bind();
+        this.watch('kind', this.model, 'kind', () => this.syncRowControls());
         this.handleEvents('click', {
             add: () => this.add(),
+            toggleDifferences: () => this.toggleDifferences(),
             editReminder: event => this.edit(event.target.closest('.reminder-row')),
             removeReminder: event => this.remove(event.target.closest('.reminder-row')),
             replaceReminder: event => this.replace(event.target.closest('.reminder-row')),
@@ -38,14 +67,22 @@ export default class ReminderTextsField extends FieldComponent {
         });
         this.on('sl-change', event => {
             if (this.list.contains(event.target)) this.commit();
+            if (event.target === this.operation) this.updateReplaceDiff();
         });
     }
 
     getChangedValue(event) { return event.detail; }
 
-    async promptText(title, defaultValue = '') {
-        const text = await dialog.prompt(L`Reminder text`, { title, defaultValue });
-        return text?.trim() ?? '';
+    promptText(title, defaultValue = '') {
+        return new Promise(resolve => {
+            openModal('cm-edit-reminder-modal', {
+                title,
+                text: defaultValue,
+                mechanicName: this.model.name.trim(),
+                onSave: text => resolve(text),
+                onClose: () => resolve('')
+            });
+        });
     }
 
     async add() {
@@ -59,7 +96,8 @@ export default class ReminderTextsField extends FieldComponent {
         const current = this.rowText(row);
         const text = await this.promptText(L`Edit reminder`, current);
         if (!text || text === current) return;
-        this.reminderText(row).textContent = text;
+        row.dataset.text = text;
+        this.refreshHighlights();
         this.commit();
     }
 
@@ -73,27 +111,7 @@ export default class ReminderTextsField extends FieldComponent {
     }
 
     render() {
-        this.innerHTML = `
-            <fieldset>
-                <legend>${this.field.label}</legend>
-                <div class="field-box">
-                    <div class="reminder-rows"></div>
-                    <sl-button class="add-btn" size="small" variant="success" outline
-                               data-click-action="add">
-                        <sl-icon slot="prefix" name="plus-lg"></sl-icon>
-                        ${L`Add reminder`}
-                    </sl-button>
-                </div>
-            </fieldset>
-            <sl-dialog label="${esc(L`Remove reminder`)}">
-                <sl-select hoist></sl-select>
-                <sl-button slot="footer" data-click-action="cancel">
-                    ${L`Cancel`}
-                </sl-button>
-                <sl-button slot="footer" variant="danger" data-click-action="apply">
-                    ${L`Remove reminder`}
-                </sl-button>
-            </sl-dialog>`;
+        this.innerHTML = fieldHTML(this.field.label);
         this.loadValue();
     }
 
@@ -101,40 +119,87 @@ export default class ReminderTextsField extends FieldComponent {
         if (this.#committing) return;
         this.list.replaceChildren();
         for (const entry of this.value ?? []) this.addRow(entry);
+        this.refreshHighlights();
         this.updateReplaceButtons();
     }
 
-    addRow({ text, type = 'other' }) {
+    addRow({ text, type = 'other', form = 'general', count }) {
         const row = document.createElement('div');
         row.className = 'reminder-row';
-        row.innerHTML = `
-            <p></p>
-            <sl-select size="small" label="${esc(L`Type`)}"></sl-select>
-            <div class="reminder-actions">
-                <sl-tooltip content="${esc(L`Edit reminder`)}">
-                    <sl-icon-button name="pencil" label="${esc(L`Edit reminder`)}"
-                                    data-click-action="editReminder">
-                    </sl-icon-button>
-                </sl-tooltip>
-                <sl-tooltip content="${esc(L`Replace reminder`)}">
-                    <sl-icon-button name="arrow-left-right"
-                                    label="${esc(L`Replace reminder`)}"
-                                    data-click-action="replaceReminder" disabled>
-                    </sl-icon-button>
-                </sl-tooltip>
-                <sl-tooltip content="${esc(L`Remove reminder`)}">
-                    <sl-icon-button name="trash3" label="${esc(L`Remove reminder`)}"
-                                    data-click-action="removeReminder">
-                    </sl-icon-button>
-                </sl-tooltip>
-            </div>`;
-        const select = row.querySelector('sl-select');
-        for (const [id, label] of Object.entries(types))
-            this.addOption(select, id, label);
-        select.value = type;
+        row.dataset.text = text;
+        row.innerHTML = rowHTML;
+        this.configureRowSelects(row, type, form);
         this.reminderText(row).textContent = text;
+        this.setRowCount(row, count);
         this.list.append(row);
         return row;
+    }
+
+    configureRowSelects(row, type, form) {
+        const typeSelect = row.querySelector('[data-role="type"]');
+        const formSelect = row.querySelector('[data-role="form"]');
+        typeSelect.hidden = !this.typeOptions;
+        if (this.typeOptions)
+            this.populateSelect(typeSelect, this.typeOptions, type, 'other');
+        this.populateSelect(formSelect, this.formOptions, form, 'general');
+    }
+
+    syncRowControls() {
+        for (const row of this.list.children) {
+            const type = row.querySelector('[data-role="type"]').value;
+            const form = row.querySelector('[data-role="form"]').value;
+            this.configureRowSelects(row, type, form);
+        }
+    }
+
+    setCounts(counts) {
+        for (const row of this.list.children)
+            this.setRowCount(row, counts[this.rowText(row)]);
+    }
+
+    setRowCount(row, count) {
+        const badge = row.querySelector('.reminder-count');
+        const show = typeof count === 'number';
+        row.dataset.count = show ? String(count) : '';
+        badge.hidden = !show;
+        if (show) badge.textContent = count === 1 ? L`1 card` : L`${count} cards`;
+    }
+
+    renderRowDiff(row, reference) {
+        const target = this.reminderText(row);
+        const text = this.rowText(row);
+        if (!reference) {
+            target.textContent = text;
+            return;
+        }
+        target.replaceChildren(buildHighlightFragment(reference, text));
+    }
+
+    toggleDifferences() {
+        showDifferences = !showDifferences;
+        this.refreshHighlights();
+    }
+
+    refreshHighlights() {
+        const rows = [...this.list.children];
+        this.diffButton.hidden = rows.length < 2;
+        this.diffButton.textContent = showDifferences
+            ? L`Hide differences` : L`Show differences`;
+        this.diffButton.setAttribute('aria-pressed', String(showDifferences));
+        const seen = [];
+        for (const row of rows) {
+            const text = this.rowText(row);
+            const reference = showDifferences ? closestReminder(text, seen) : null;
+            this.renderRowDiff(row, reference);
+            seen.push(text);
+        }
+    }
+
+    populateSelect(select, options, value, fallback) {
+        select.replaceChildren();
+        for (const [id, label] of Object.entries(options))
+            this.addOption(select, id, label);
+        select.value = Object.hasOwn(options, value) ? value : fallback;
     }
 
     addOption(select, value, label) {
@@ -147,8 +212,11 @@ export default class ReminderTextsField extends FieldComponent {
     commit() {
         const values = [...this.list.children].map(row => ({
             text: this.rowText(row),
-            type: row.querySelector('sl-select').value
+            type: this.typeOptions
+                ? row.querySelector('[data-role="type"]').value : 'other',
+            form: row.querySelector('[data-role="form"]').value
         }));
+        this.refreshHighlights();
         this.updateReplaceButtons();
         emit(this, this.eventKey, values);
     }
@@ -158,7 +226,7 @@ export default class ReminderTextsField extends FieldComponent {
     }
 
     rowText(row) {
-        return this.reminderText(row).textContent;
+        return row.dataset.text ?? this.reminderText(row).textContent;
     }
 
     replacementsFor(row) {
@@ -174,9 +242,14 @@ export default class ReminderTextsField extends FieldComponent {
         }
     }
 
-    remove(row) {
+    async remove(row) {
         const text = this.rowText(row);
         if (!this.model.name.trim()) return this.finishRemoval(row);
+        if (row.dataset.count === '0') {
+            if (!await dialog.confirm(L`Remove this reminder?`)) return;
+            if (this.isConnected && row.isConnected) this.finishRemoval(row);
+            return;
+        }
         this.prepareDialog(row, text, 'remove');
         this.addOption(this.operation, 'keep', L`Leave card text as written`);
         this.addOption(this.operation, 'delete', L`Delete matching reminders from cards`);
@@ -191,7 +264,19 @@ export default class ReminderTextsField extends FieldComponent {
         alternatives.forEach((text, index) =>
             this.addOption(this.operation, String(index), text));
         this.operation.value = '0';
+        this.updateReplaceDiff();
         this.dialog.show();
+    }
+
+    updateReplaceDiff() {
+        const pending = this.pendingRemoval;
+        const replacement = pending?.mode === 'replace'
+            ? pending.alternatives[this.operation.value] : null;
+        this.replaceDiff.hidden = !replacement;
+        if (!replacement) return;
+        this.replaceDiff.replaceChildren(
+            buildReplaceDiffFragment(pending.text, replacement)
+        );
     }
 
     prepareDialog(row, text, mode, alternatives = []) {
@@ -204,6 +289,7 @@ export default class ReminderTextsField extends FieldComponent {
         this.operation.label = replacing ? L`Replacement reminder`
             : L`Matching reminder text on cards`;
         this.operation.replaceChildren();
+        this.replaceDiff.hidden = true;
     }
 
     finishRemoval(row) {

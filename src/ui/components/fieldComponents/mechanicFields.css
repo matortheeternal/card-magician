@@ -79,14 +79,17 @@ cm-reminder-texts {
         display: none;
     }
 
-    .add-btn {
-        justify-self: start;
+    .reminder-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sl-spacing-x-small);
     }
 
     .reminder-row {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas: "text actions" "type actions";
+        grid-template-areas: "text actions" "type count";
         gap: var(--sl-spacing-x-small);
         padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
         border: 1px solid var(--sl-panel-border-color);
@@ -101,15 +104,35 @@ cm-reminder-texts {
             white-space: pre-wrap;
         }
 
-        > sl-select {
+        .reminder-diff {
+            padding: 0 2px;
+            border-radius: var(--sl-border-radius-small);
+            background: var(--sl-color-warning-100);
+            color: inherit;
+        }
+
+        .reminder-controls {
             grid-area: type;
-            justify-self: start;
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sl-spacing-x-small);
+        }
+
+        .reminder-controls sl-select {
             width: 9rem;
         }
 
-        > sl-select::part(form-control-label) {
+        .reminder-controls sl-select::part(form-control-label) {
             position: absolute;
             clip-path: inset(50%);
+        }
+
+        .reminder-count {
+            grid-area: count;
+            align-self: center;
+            justify-self: end;
+            font-size: var(--sl-font-size-x-small);
+            white-space: nowrap;
         }
     }
 
@@ -117,5 +140,31 @@ cm-reminder-texts {
         grid-area: actions;
         display: flex;
         align-self: start;
+    }
+
+    .replace-diff {
+        margin: var(--sl-spacing-small) 0 0;
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        border: var(--sl-input-border-width) solid var(--sl-input-border-color);
+        border-radius: var(--sl-input-border-radius-small);
+        background: var(--sl-input-background-color);
+        font-size: var(--sl-input-font-size-small);
+        font-style: italic;
+        white-space: pre-wrap;
+
+        del {
+            padding: 0 2px;
+            border-radius: var(--sl-border-radius-small);
+            background: var(--sl-color-danger-100);
+            color: var(--sl-color-danger-800);
+        }
+
+        ins {
+            padding: 0 2px;
+            border-radius: var(--sl-border-radius-small);
+            background: var(--sl-color-success-100);
+            color: var(--sl-color-success-800);
+            text-decoration: none;
+        }
     }
 }

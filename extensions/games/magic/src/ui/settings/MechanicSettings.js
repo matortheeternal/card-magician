@@ -2,10 +2,14 @@ import {
     autodetectMechanics, entriesFor, mechanicFields, mechanicReminders,
     withMechanicReminders
 } from '../../domain/projectMechanics.js';
+import { countMechanicReminders } from '../../domain/reminderCounts.js';
 import './mechanicSettings.css';
+import html from './mechanicSettings.html.js';
 
 const L = localize('game-magic');
-const kinds = { keywords: L`Keyword ability`, actions: L`Keyword action` };
+const kinds = {
+    keywords: L`Ability`, actions: L`Action`, tokens: L`Token`
+};
 const arrowDirections = { ArrowDown: 1, ArrowUp: -1 };
 
 export default class MechanicSettings extends CardMagicianSettings {
@@ -17,14 +21,19 @@ export default class MechanicSettings extends CardMagicianSettings {
     #updatingRows = false;
     model = { draft: { name: '', kind: 'keywords', reminders: [] } };
 
-    static hide() { return !window.activeProject; }
+    static hide() {
+        return !window.activeProject;
+    }
 
     static search(query) {
-        const fields = [{ label: this.label }, { label: L`Keyword ability` }];
+        const fields = [{ label: this.label }, { label: L`Ability` }];
         return fields.filter(field => this.fieldMatches(field, query));
     }
 
-    get project() { return window.activeProject; }
+    get project() {
+        return window.activeProject;
+    }
+
     get fields() {
         const colors = { W: L`White`, U: L`Blue`, B: L`Black`, R: L`Red`, G: L`Green` };
         return [
@@ -39,11 +48,30 @@ export default class MechanicSettings extends CardMagicianSettings {
             { id: 'reminders', label: L`Reminder texts`, type: 'reminder-texts' }
         ];
     }
-    get list() { return this.querySelector('cm-list-view'); }
-    get nameInput() { return this.querySelector('form-field[field-id="name"] sl-input'); }
-    get removeButton() { return this.querySelector('[data-click-action="remove"]'); }
-    get status() { return this.querySelector('[role="status"]'); }
-    get noContentPrompt() { return this.querySelector('.no-content-prompt'); }
+
+    get list() {
+        return this.querySelector('cm-list-view');
+    }
+
+    get nameInput() {
+        return this.querySelector('form-field[field-id="name"] sl-input');
+    }
+
+    get removeButton() {
+        return this.querySelector('[data-click-action="remove"]');
+    }
+
+    get status() {
+        return this.querySelector('[role="status"]');
+    }
+
+    get noContentPrompt() {
+        return this.querySelector('.no-content-prompt');
+    }
+
+    get reminderField() {
+        return this.querySelector('cm-reminder-texts');
+    }
 
     bind() {
         this.handleEvents('click', {
@@ -110,13 +138,18 @@ export default class MechanicSettings extends CardMagicianSettings {
 
     renderDraft(entry) {
         const definition = entry?.definition ?? {};
+        const types = definition.reminderTypes ?? {};
+        const forms = definition.reminderForms ?? {};
+        const counts = entry
+            ? countMechanicReminders(this.project, entry.kind, definition) : {};
         this.model.draft = {
             name: definition.name ?? '',
             kind: entry?.kind ?? 'keywords',
             reminders: mechanicReminders(definition).map(text => ({
                 text,
-                type: Object.hasOwn(definition.reminderTypes ?? {}, text)
-                    ? definition.reminderTypes[text] : 'other'
+                type: Object.hasOwn(types, text) ? types[text] : 'other',
+                form: Object.hasOwn(forms, text) ? forms[text] : 'general',
+                count: counts[text]
             })),
             tiers: definition.tiers
         };
@@ -125,35 +158,63 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     autosave() {
-        const draft = this.model.draft;
-        const name = draft.name.trim();
+        const name = this.model.draft.name.trim();
         if (!name) return;
-        const old = this.#selected;
-        const entries = entriesFor(this.project);
-        const duplicate = entries.some(({ definition }) => definition !== old?.definition
-            && definition.name.toLowerCase() === name.toLowerCase());
-        if (duplicate) {
-            const message = L`A mechanic with this name is already configured.`;
-            this.nameInput.setCustomValidity(message);
-            this.nameInput.reportValidity();
-            return;
-        }
+        if (this.isDuplicateName(name)) return this.reportDuplicateName();
         this.nameInput.setCustomValidity('');
-        const { kind } = draft;
-        const metadata = old?.kind === kind ? old.definition : {};
-        const reminders = [...new Set(draft.reminders.map(entry => entry.text))];
-        const definition = withMechanicReminders({ ...metadata, name }, reminders);
-        const types = draft.reminders.filter(entry => entry.type !== 'other');
-        definition.reminderTypes = Object.fromEntries(types.map(({ text, type }) =>
-            [text, type]));
-        if (!types.length) delete definition.reminderTypes;
-        if (draft.tiers !== undefined) definition.tiers = draft.tiers;
-        const entry = { kind, definition };
-        const updated = old
-            ? entries.map(item => item.definition === old.definition ? entry : item)
-            : [...entries, entry];
-        this.persist(updated);
+        const old = this.#selected;
+        const entry = this.draftEntry(name, old);
+        this.persist(this.entriesWithSaved(old, entry));
         this.updateSavedEntry(old, entry);
+        this.reminderField?.setCounts(
+            countMechanicReminders(this.project, entry.kind, entry.definition)
+        );
+    }
+
+    isDuplicateName(name) {
+        const lowerName = name.toLowerCase();
+        const selectedDefinition = this.#selected?.definition;
+        return entriesFor(this.project).some(({ definition }) =>
+            definition !== selectedDefinition
+            && definition.name.toLowerCase() === lowerName);
+    }
+
+    reportDuplicateName() {
+        const message = L`A mechanic with this name is already configured.`;
+        this.nameInput.setCustomValidity(message);
+        this.nameInput.reportValidity();
+    }
+
+    draftEntry(name, old) {
+        const { kind, reminders, tiers } = this.model.draft;
+        const metadata = old?.kind === kind ? old.definition : {};
+        const texts = [...new Set(reminders.map(reminder => reminder.text))];
+        const definition = withMechanicReminders({ ...metadata, name }, texts);
+        this.applyReminderTypes(definition, reminders);
+        this.applyReminderForms(definition, reminders);
+        if (tiers !== undefined) definition.tiers = tiers;
+        return { kind, definition };
+    }
+
+    applyReminderTypes(definition, reminders) {
+        const typed = reminders.filter(reminder => reminder.type !== 'other');
+        definition.reminderTypes = Object.fromEntries(typed.map(({ text, type }) =>
+            [text, type]));
+        if (!typed.length) delete definition.reminderTypes;
+    }
+
+    applyReminderForms(definition, reminders) {
+        const marked = reminders.filter(reminder =>
+            reminder.form && reminder.form !== 'general');
+        definition.reminderForms = Object.fromEntries(marked.map(({ text, form }) =>
+            [text, form]));
+        if (!marked.length) delete definition.reminderForms;
+    }
+
+    entriesWithSaved(old, entry) {
+        const entries = entriesFor(this.project);
+        if (!old) return [...entries, entry];
+        return entries.map(item => item.definition === old.definition ? entry : item);
     }
 
     updateSavedEntry(old, entry) {
@@ -189,39 +250,7 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     render() {
-        this.innerHTML = `
-            <div class="mechanics-layout">
-                <div class="mechanic-list">
-                    <header class="mechanic-toolbar">
-                        <sl-button size="medium"
-                                   data-click-action="scan">${L`Autodetect`}</sl-button>
-                        <sl-button size="medium" variant="primary"
-                                   data-click-action="newMechanic">
-                            ${L`Add mechanic`}
-                        </sl-button>
-                        <small role="status" class="text-muted"></small>
-                    </header>
-                    <cm-list-view tabindex="0" aria-label="${L`Mechanics`}">
-                    </cm-list-view>
-                    <div class="no-content-prompt">
-                        <h2>${L`No custom mechanics have been added.`}</h2>
-                    </div>
-                </div>
-                <div class="mechanic-editor">
-                    <div class="mechanic-form">
-                        <form-field model-key="draft" field-id="name"></form-field>
-                        <form-field model-key="draft" field-id="kind"></form-field>
-                        <form-field model-key="draft" field-id="tiers"></form-field>
-                        <form-field model-key="draft" field-id="reminders"></form-field>
-                        <div>
-                            <sl-button data-click-action="remove" variant="danger"
-                                       outline>
-                                ${L`Delete mechanic`}
-                            </sl-button>
-                        </div>
-                    </div>
-                </div>
-            </div>`;
+        this.innerHTML = html;
         this.list.columns = [
             { id: 'name', label: L`Name`, data: entry => entry.definition.name },
             { id: 'type', label: L`Type`, data: entry => kinds[entry.kind] }
