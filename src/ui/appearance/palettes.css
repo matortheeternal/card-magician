@@ -3,6 +3,7 @@
     --cm-panel: #ffffff;
     --cm-text: #171a21;
     --cm-accent: #115b90;
+    --cm-palette-field-surface: #e9edf2;
 }
 
 [data-appearance-theme="classic"][data-appearance-scheme="dark"] {

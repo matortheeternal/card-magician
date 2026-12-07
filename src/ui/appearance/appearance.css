@@ -20,7 +20,8 @@ body {
 }
 
 body[data-appearance-theme][data-appearance-scheme] {
-    --cm-field-surface: color-mix(in srgb, var(--cm-panel) 88%, var(--cm-text));
+    --cm-field-surface: var(--cm-palette-field-surface,
+        color-mix(in srgb, var(--cm-panel) 88%, var(--cm-text)));
     --cm-muted-text: color-mix(in srgb, var(--cm-text) 70%, var(--cm-panel));
     --cm-field-border: color-mix(in srgb, var(--cm-text) 52%, var(--cm-panel));
     --cm-focus-ring: var(--cm-accent);
@@ -68,15 +69,12 @@ body[data-appearance-theme="classic"][data-appearance-scheme="dark"] {
 }
 
 body[data-appearance-theme][data-appearance-scheme="light"] {
-    --cm-field-surface: color-mix(in srgb, var(--cm-panel) 20%, white);
+    --cm-field-surface: var(--cm-palette-field-surface,
+        color-mix(in srgb, var(--cm-panel) 20%, white));
     --cm-field-border: color-mix(in srgb, var(--cm-text) 54%, var(--cm-panel));
     --cm-chart-shade: 44%;
     --sl-color-success-600: var(--sl-color-green-700);
     --sl-color-warning-600: var(--sl-color-amber-800);
-}
-
-body[data-appearance-theme="classic"][data-appearance-scheme="light"] {
-    --cm-field-surface: #e9edf2;
 }
 
 body[data-appearance-theme][data-appearance-contrast="increased"] {
