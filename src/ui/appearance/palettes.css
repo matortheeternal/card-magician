@@ -179,10 +179,11 @@
 }
 
 [data-appearance-theme="midnight"][data-appearance-scheme="dark"] {
-    --cm-workspace: #05070e;
-    --cm-panel: #0e1422;
-    --cm-text: #e8f2ff;
-    --cm-accent: #f1d597;
-    --cm-palette-selection: #1b2a44;
-    --cm-palette-secondary: #91cdfc;
+    --cm-workspace: #000000;
+    --cm-panel: #0a0d16;
+    --cm-text: #f5f8ff;
+    --cm-accent: #ffe09e;
+    --cm-palette-field-surface: #000000;
+    --cm-palette-selection: #15243d;
+    --cm-palette-secondary: #9fd4ff;
 }
