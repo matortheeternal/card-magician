@@ -27,6 +27,17 @@ export function projectDefinitions(project) {
     };
 }
 
+const NORMAL_RARITIES = new Set(['common', 'uncommon', 'rare', 'mythic']);
+const HELPER_TEMPLATE = /mechanic|emblem|token|dungeon|helper/i;
+
+export function isHelperCard(card) {
+    return getCardModels(card).some(face => {
+        const rarity = face.rarity?.trim().toLowerCase();
+        if (rarity && !NORMAL_RARITIES.has(rarity)) return true;
+        return Boolean(face.template && HELPER_TEMPLATE.test(face.template));
+    });
+}
+
 function collectCards(project, editorCard) {
     return project.cards.flatMap(card => {
         const source = editorCard?.baseCard === card ? editorCard : card;

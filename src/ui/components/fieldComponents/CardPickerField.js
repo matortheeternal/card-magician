@@ -45,9 +45,11 @@ export default class CardPickerField extends FieldComponent {
     }
 
     openPicker() {
+        const allCards = window.activeProject?.cards ?? [];
+        const cards = this.field.filter ? allCards.filter(this.field.filter) : allCards;
         openModal('cm-card-picker-modal', {
             title: this.field.modalTitle ?? L`Choose a card`,
-            cards: window.activeProject?.cards ?? [],
+            cards,
             selected: this.value ?? '',
             onSelect: name => this.inputValue(name),
             onClose: () => this.chooseButton?.focus()

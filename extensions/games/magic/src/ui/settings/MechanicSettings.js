@@ -1,5 +1,5 @@
 import {
-    autodetectMechanics, entriesFor, mechanicFields, mechanicReminders,
+    autodetectMechanics, entriesFor, isHelperCard, mechanicFields, mechanicReminders,
     withMechanicReminders
 } from '../../domain/projectMechanics.js';
 import { countMechanicReminders } from '../../domain/reminderCounts.js';
@@ -63,7 +63,8 @@ export default class MechanicSettings extends CardMagicianSettings {
             { id: 'name', label: L`Name`, eventKey: 'sl-change' },
             { id: 'kind', label: L`Mechanic type`, type: 'select',
                 options: Object.entries(kinds).map(([id, name]) => ({ id, name })) },
-            { id: 'linkedCard', label: L`Linked card`, type: 'card-picker' },
+            { id: 'linkedCard', label: L`Linked card`, type: 'card-picker',
+                filter: isHelperCard },
             { id: 'tiers', label: L`Color affinity`, type: 'color-affinity',
                 options: Object.entries(colors).map(([id, name]) => ({
                     id, name,
