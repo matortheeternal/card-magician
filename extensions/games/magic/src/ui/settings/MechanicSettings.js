@@ -63,8 +63,7 @@ export default class MechanicSettings extends CardMagicianSettings {
             { id: 'name', label: L`Name`, eventKey: 'sl-change' },
             { id: 'kind', label: L`Mechanic type`, type: 'select',
                 options: Object.entries(kinds).map(([id, name]) => ({ id, name })) },
-            { id: 'linkedCard', label: L`Linked card`, type: 'select',
-                options: this.linkedCardOptions() },
+            { id: 'linkedCard', label: L`Linked card`, type: 'card-picker' },
             { id: 'tiers', label: L`Color affinity`, type: 'color-affinity',
                 options: Object.entries(colors).map(([id, name]) => ({
                     id, name,
@@ -104,17 +103,6 @@ export default class MechanicSettings extends CardMagicianSettings {
 
     get remindersFormField() {
         return this.querySelector('form-field[field-id="reminders"]');
-    }
-
-    linkedCardOptions() {
-        const names = [...new Set((this.project?.cards ?? [])
-            .map(card => card.name)
-            .filter(Boolean))]
-            .sort((a, b) => a.localeCompare(b));
-        return [
-            { id: '', name: L`None` },
-            ...names.map(name => ({ id: name, name }))
-        ];
     }
 
     syncKindFields() {

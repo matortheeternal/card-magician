@@ -1,0 +1,28 @@
+cm-card-picker-modal {
+    .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-small);
+        width: min(36rem, 80vw);
+        height: min(26rem, 60vh);
+    }
+
+    cm-list-view {
+        display: block;
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        border: 1px solid var(--sl-input-border-color);
+        border-radius: var(--sl-input-border-radius-small);
+    }
+
+    cm-list-view[hidden],
+    .empty-state[hidden] {
+        display: none;
+    }
+
+    .empty-state {
+        margin: var(--sl-spacing-large) 0;
+        text-align: center;
+    }
+}
