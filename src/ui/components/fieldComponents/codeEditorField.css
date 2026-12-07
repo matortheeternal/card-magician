@@ -25,3 +25,15 @@
 .layout-mobile .codejar-editor {
     font-size: var(--sl-font-size-x-small);
 }
+
+cm-rules-text .codejar-editor {
+    line-height: 1.25;
+
+    .cm-paragraph-break::before {
+        content: '';
+        display: inline-block;
+        width: 0;
+        height: calc(1lh + 0.8em);
+        vertical-align: top;
+    }
+}

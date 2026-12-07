@@ -1,6 +1,7 @@
 import CodeField, { isLegacyRulesTextField } from './CodeField.js';
 import RulesTextToolbar from './RulesTextToolbar.js';
 import { applyReminderEdits } from './reminderEdits.js';
+import { markParagraphBreaks } from './rulesParagraphs.js';
 import { openModal } from '../../modals/modalManager.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 
@@ -23,9 +24,9 @@ export default class RulesTextField extends CodeField {
         const game = window.activeGame;
         if (this.rulesAssistance) game.prepareRulesSyntax?.(window.activeProject);
         super.highlight(editor);
-        if (this.usesCardInspections) return;
-        if (game?.config?.get('highlightUnrecognizedRules'))
+        if (!this.usesCardInspections && game?.config?.get('highlightUnrecognizedRules'))
             this.rulesAssistance?.highlightRules(editor, this.model);
+        markParagraphBreaks(editor);
     }
 
     render() {
