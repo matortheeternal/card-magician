@@ -4,6 +4,7 @@ import {
     KeywordActionEffect,
     RulesDefinitions,
     canonRemindersFor,
+    canonTokenRemindersFor,
     normalizeReminderText,
     renderReminderTemplate,
     templateContextFor
@@ -192,7 +193,8 @@ function compareVariants(a, b, usage, activeForm) {
 
 function canonVariantsFor(kind, name, context, activeForm) {
     const canon = getCanonDefinition(kind, name);
-    const catalog = kind !== 'tokens' ? canonRemindersFor(name) : null;
+    const catalog = kind === 'tokens'
+        ? canonTokenRemindersFor(name) : canonRemindersFor(name);
     const templates = catalog?.reminders ?? canon?.reminders ?? [];
     if (!templates.length) return [];
     const def = {

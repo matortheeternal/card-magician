@@ -219,4 +219,24 @@ describe('reminderOccurrences with parameterized templates', () => {
         expect(reminderOccurrences(custom.parsed, custom.project, custom.oracle))
             .toEqual([]);
     });
+
+    it('uses singular and plural canon token reminders for predefined tokens', () => {
+        const one = parseWith('Create a Treasure token.');
+        const [oneOcc] = reminderOccurrences(one.parsed, one.project, one.oracle);
+        expect(oneOcc.recommended).toBe(
+            'It\'s an artifact with "{T}, Sacrifice this token: '
+            + 'Add one mana of any color."'
+        );
+
+        const two = parseWith('Create two Treasure tokens.');
+        const [twoOcc] = reminderOccurrences(two.parsed, two.project, two.oracle);
+        expect(twoOcc.recommended).toBe(
+            'They\'re artifacts with "{T}, Sacrifice this token: '
+            + 'Add one mana of any color."'
+        );
+
+        const map = parseWith('Create a Map token.');
+        const [mapOcc] = reminderOccurrences(map.parsed, map.project, map.oracle);
+        expect(mapOcc.recommended).toContain('Target creature you control explores.');
+    });
 });

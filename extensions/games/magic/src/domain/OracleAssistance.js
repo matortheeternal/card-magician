@@ -50,6 +50,26 @@ function printedKeywords(parsed) {
         .flatMap(ability => ability.conferredKeywordNames);
 }
 
+function enrichLinkedToken(token, cardsByName) {
+    if (!token.linkedCard || token.typeLine) return token;
+    const card = cardsByName.get(token.linkedCard.toLowerCase());
+    if (!card?.front) return token;
+    const superType = card.front.superType ?? '';
+    const typeLine = card.front.subType
+        ? `${superType} — ${card.front.subType}` : superType;
+    return typeLine ? { ...token, typeLine } : token;
+}
+
+function oracleDefinitionsFor(project) {
+    const definitions = projectDefinitions(project);
+    const cardsByName = new Map((project?.cards ?? [])
+        .map(card => [card.name?.toLowerCase(), card]));
+    return {
+        ...definitions,
+        tokens: definitions.tokens.map(token => enrichLinkedToken(token, cardsByName))
+    };
+}
+
 export default class OracleAssistance {
     eligibilityFields = eligibilityFields;
     faceFields = [
@@ -65,7 +85,7 @@ export default class OracleAssistance {
     #keywordStyles = new Map();
 
     oracleFor(project) {
-        const definitions = projectDefinitions(project);
+        const definitions = oracleDefinitionsFor(project);
         const key = JSON.stringify(definitions);
         if (key === this.#definitionKey) return this.#oracle;
         const enabled = Object.entries(definitions).map(([kind, entries]) =>
