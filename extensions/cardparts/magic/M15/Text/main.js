@@ -63,7 +63,11 @@ export default class TextModule extends CardMagicianModule {
     }
 
     get structureConverters() {
-        return [ListConverter, LevelConverter, StationConverter, AbilityWordConverter];
+        return [ListConverter, LevelConverter, StationConverter];
+    }
+
+    get lineConverters() {
+        return [AbilityWordConverter];
     }
 
     async renderRulesHTML(card) {
@@ -71,6 +75,7 @@ export default class TextModule extends CardMagicianModule {
         card.rulesHTML = card.textToHTML(card.rulesText, {
             outputSymbols: textSymbols,
             structureConverters: this.structureConverters,
+            lineConverters: this.lineConverters
         });
         const oldColors = card.colorIdentity?.colors || [];
         card.colorIdentity?.addColorSource('text', textSymbols, !card.isLand());

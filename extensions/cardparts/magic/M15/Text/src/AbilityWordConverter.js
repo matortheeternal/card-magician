@@ -1,12 +1,12 @@
-export const abilityExpr = activeGame.textStructures.abilityWordExpr;
+function isKeyword(label) {
+    return activeGame.oracleAssistance.isKeyword(label, window.activeProject);
+}
 
 export const AbilityWordConverter = {
-    match(str) {
-        return activeGame.textStructures.matchAbilityWord(str);
+    match(line) {
+        return activeGame.textStructures.matchAbilityWord(line, isKeyword);
     },
-    convert(match, { convertParagraphs }) {
-        return (
-            convertParagraphs(`<i>${match[1]}</i> — ${match[2]}`)
-        );
+    convert(match) {
+        return `<i>${match[1]}</i> — ${match[2]}`;
     }
 };

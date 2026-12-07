@@ -12,12 +12,21 @@ function makeCitation(content, options) {
     return `<cite class="${cssClass}">${content}</cite>`;
 }
 
+function rewriteLine(line, lineConverters = []) {
+    for (const converter of lineConverters) {
+        const match = converter.match(line);
+        if (match) return converter.convert(match);
+    }
+    return line;
+}
+
 const ParagraphConverter = {
     match(str) {
         return str.match(FIRST_LINE_PATTERN);
     },
     convert(match, options) {
-        const content = convertText(match[1], tokenConverters, options);
+        const line = rewriteLine(match[1], options.lineConverters);
+        const content = convertText(line, tokenConverters, options);
         const useQuoteTag = content.match(QUOTED_TEXT_PATTERN);
         const useCiteTag = content.match(CITATION_PATTERN);
         if (useCiteTag) return makeCitation(content, options);
@@ -63,10 +72,20 @@ function convertText(text, converters, options = {}) {
  */
 
 /**
+ * @typedef LineConverter
+ * @property {function(string): RegExpMatchArray | null} match
+ * @property {function(RegExpMatchArray): string} convert
+ *   Returns the rewritten line, which is then token converted.
+ */
+
+/**
  * @typedef TextToHTMLOptions
  * @property {Array<StructureConverter>} structureConverters
  *   An ordered list of structural converters.
  *   Converters are checked in order: first match wins.
+ * @property {Array<LineConverter>} lineConverters
+ *   An ordered list of converters that rewrite each paragraph line,
+ *   including lines nested inside structures. First match wins.
  * @property {Array} outputSymbols
  *   If provided, symbol objects encountered during token conversion
  *   are pushed into this array.
@@ -79,7 +98,8 @@ function convertText(text, converters, options = {}) {
  * - Input text is escaped.
  * - Then text is processed in two phases:
  *   1. Structural conversion, where the first matching structureConverter is applied.
- *   2. Token conversion (inline, left-to-right) using the global token converters.
+ *   2. Line rewriting, where the first matching lineConverter is applied.
+ *   3. Token conversion (inline, left-to-right) using the global token converters.
  *
  * @param {string} text - Raw rules or flavor text.
  * @param {Object} card - The card object being rendered.
@@ -89,13 +109,14 @@ function convertText(text, converters, options = {}) {
  */
 export default function textToHTML(text, card, {
     outputSymbols = [],
-    structureConverters = []
+    structureConverters = [],
+    lineConverters = []
 } = {}) {
     if (!text || !text.length) return '';
 
     const convertParagraphs = str => {
         if (!str || !str.length) return '';
-        const paragraphOptions = { state: {}, card, outputSymbols };
+        const paragraphOptions = { state: {}, card, outputSymbols, lineConverters };
         return str.split(/\n+/).filter(Boolean).map(paragraph => {
             const match = ParagraphConverter.match(paragraph);
             if (!match) {
@@ -106,7 +127,9 @@ export default function textToHTML(text, card, {
         }).join('\n');
     };
 
-    const options = { state: {}, convertParagraphs, card, outputSymbols };
+    const options = {
+        state: {}, convertParagraphs, card, outputSymbols, lineConverters
+    };
     const converters = [...structureConverters, ParagraphConverter];
     const content = text.trim().replace(MULTILINE_REMINDER, reminder =>
         reminder.replace(REMINDER_LINE_BREAK, ' '));
