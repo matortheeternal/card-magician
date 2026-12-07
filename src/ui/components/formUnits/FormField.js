@@ -1,5 +1,5 @@
 import { resolveFieldComponent } from '../../systems/fieldComponentRegistry.js';
-import { emit, esc, escapeHTML, toggleDisplay } from '../../../shared/htmlUtils.js';
+import { emit, esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import FormToggle from './FormToggle.js';
 import { getInitialValue } from '../../systems/fieldSystem.js';
@@ -106,7 +106,7 @@ export default class FormField extends ReactiveComponent {
         this.model[this.fieldId] = newValue;
         if (!this.fieldElement)
             this.generateFieldElement();
-        toggleDisplay(show, this.fieldElement);
+        this.fieldElement.hidden = !show;
         changed(this.model, this.fieldId);
         emit(this, 'cm-field-changed', { fieldId: this.fieldId, oldValue, newValue });
     }

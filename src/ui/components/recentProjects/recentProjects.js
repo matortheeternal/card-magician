@@ -1,5 +1,4 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import { toggleDisplay } from '../../../shared/htmlUtils.js';
 import { openProject } from '../../../domain/projects/projectManager.js';
 
 const PATH_SEPARATOR_PATTERN = /[\/\\]/;
@@ -33,7 +32,7 @@ export default class RecentProjects extends ReactiveComponent {
 
     async render() {
         const recentProjects = activeGame.config.recentProjects;
-        toggleDisplay(recentProjects.length > 0, this);
+        this.hidden = recentProjects.length === 0;
         if (!recentProjects.length) return;
 
         this.innerHTML = (

@@ -1,5 +1,5 @@
 import { registerAction } from '../../systems/actionSystem.js';
-import { esc, escapeHTML, hide, show } from '../../../shared/htmlUtils.js';
+import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 
 const states = {
     changes: {
@@ -31,14 +31,17 @@ export default class FloatingStatus extends ReactiveComponent {
     bind() {
         registerAction('set-status', stateId => {
             this.state = states[stateId];
-            show(this);
+            this.hidden = false;
             this.render();
         });
     }
 
     render() {
         if (this.timeout) clearTimeout(this.timeout);
-        if (!this.state) return hide(this);
+        if (!this.state) {
+            this.hidden = true;
+            return;
+        }
         this.classList.remove('hidden');
         this.innerHTML = [
             (this.state.icon === 'spinner'

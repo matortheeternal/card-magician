@@ -1,6 +1,5 @@
 import html from './ErrorsDropdown.html.js';
 import { subscribe } from '../../../shared/reporting.js';
-import { toggleDisplay } from '../../../shared/htmlUtils.js';
 import ErrorReport from '../../../shared/reporting/ErrorReport.js';
 
 export default class ErrorsDropdown extends ReactiveComponent {
@@ -44,9 +43,8 @@ export default class ErrorsDropdown extends ReactiveComponent {
     }
 
     toggleContentMessage(container) {
-        const show = container.children.length === 1;
         const element = container.querySelector('.no-content-prompt');
-        toggleDisplay(show, element);
+        element.hidden = container.children.length !== 1;
     }
 
     prependError(errorItem) {

@@ -11,7 +11,6 @@ import {
     saveCard
 } from '../../../domain/projects/projectManager.js';
 import { pushState, registerState } from '../../systems/navigationSystem.js';
-import { toggleDisplay } from '../../../shared/htmlUtils.js';
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import { flushPendingCardSaves } from '../../systems/cardEditingSystem.js';
@@ -80,13 +79,13 @@ class CardForm extends ReactiveComponent {
 
     get activeFaceId() {
         const frontSection = this.querySelector(`div.face-front`);
-        return frontSection.style.display !== 'none' ? 'front' : 'back';
+        return !frontSection.hidden ? 'front' : 'back';
     }
 
     get activeFaceElement() {
         const frontSection = this.querySelector(`div.face-front`);
         const backSection = this.querySelector(`div.face-back`);
-        return frontSection.style.display !== 'none' ? frontSection  : backSection;
+        return !frontSection.hidden ? frontSection : backSection;
     }
 
     disconnectedCallback() {
@@ -194,7 +193,8 @@ class CardForm extends ReactiveComponent {
         this.inspectionPopup?.close();
         const frontSection = this.querySelector(`div.face-front`);
         const backSection = this.querySelector(`div.face-back`);
-        toggleDisplay(faceId === 'front', frontSection, backSection);
+        frontSection.hidden = faceId !== 'front';
+        backSection.hidden = faceId === 'front';
         this.toggleFrontButton.variant = faceId === 'front' ? 'primary' : 'default';
         this.toggleBackButton.variant = faceId === 'front' ? 'default' : 'primary';
     }

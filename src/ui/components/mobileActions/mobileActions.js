@@ -1,7 +1,6 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import mobileActionsHtml from './mobileActions.html.js';
 import { popAllStates, popState } from '../../systems/navigationSystem.js';
-import { show, hide } from '../../../shared/htmlUtils.js';
 
 export default class MobileActions extends ReactiveComponent {
     showingMenu = false;
@@ -33,20 +32,20 @@ export default class MobileActions extends ReactiveComponent {
     onMenuClick() {
         log('user').info('Menu touch');
         this.showingMenu = true;
-        show(this.mobileMenu);
+        this.mobileMenu.hidden = false;
     }
 
     closeMenu(e) {
         if (!this.showingMenu) return;
         this.showingMenu = false;
-        hide(this.mobileMenu);
+        this.mobileMenu.hidden = true;
         e.stopImmediatePropagation();
     }
 
     renderMenu() {
         this.mobileMenu = document.createElement('cm-mobile-menu');
         this.mobileMenu.addEventListener('click', e => this.closeMenu(e));
-        hide(this.mobileMenu);
+        this.mobileMenu.hidden = true;
         document.body.prepend(this.mobileMenu);
     }
 

@@ -1,10 +1,8 @@
-import { hide, show } from '../../shared/htmlUtils.js';
-
 const loadingContainer = document.querySelector('.loading-container');
 
 export function showLoading() {
     loadingContainer.innerHTML = '<cm-loader></cm-loader>';
-    show(loadingContainer);
+    loadingContainer.hidden = false;
 }
 
 export function showLoadingError() {
@@ -13,5 +11,5 @@ export function showLoadingError() {
 
 export function hideLoading() {
     loadingContainer.innerHTML = '';
-    hide(loadingContainer);
+    loadingContainer.hidden = true;
 }

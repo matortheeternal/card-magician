@@ -21,6 +21,12 @@ Only use dialogs (sl-dialog) for extremely simple inputs, like yes/no, and singl
 field prompts.  When you need any greater complexity, use the modalSystem and a
 component that extends the base Modal class.
 
+## Visibility
+Hide and show elements using the native `hidden` attribute (`element.hidden = true` /
+`false`) rather than inline `style.display`. `src/main.css` enforces
+`[hidden] { display: none !important; }` globally so it works consistently on web
+components and flex/grid containers.
+
 ## Status and errors
 Do not add a standalone status paragraph to report loading progress, results or errors.
 Report each message where the user is already looking:

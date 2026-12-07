@@ -1,7 +1,7 @@
 import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
-import { emit, hide, toggleDisplay } from '../../../shared/htmlUtils.js';
+import { emit } from '../../../shared/htmlUtils.js';
 import { openModal } from '../../modals/modalManager.js';
 import imageFieldHtml from './imageField.html.js';
 
@@ -81,7 +81,7 @@ export default class ImageField extends FieldComponent {
         if (!this.field || !this.model) return;
         this.innerHTML = `<label>${this.field.label}</label>\n` + imageFieldHtml;
         const cropButton = this.querySelector('.crop-btn');
-        if (this.field.disableCrop) hide(cropButton);
+        if (this.field.disableCrop) cropButton.hidden = true;
         requestAnimationFrame(() => this.loadValue());
     }
 
@@ -97,8 +97,9 @@ export default class ImageField extends FieldComponent {
         if (!this.value) return;
         const prompt = this.querySelector('.upload-prompt');
         const preview = this.querySelector('.preview');
-        const hasImage = this.value?.imageUrl;
-        toggleDisplay(hasImage, preview, prompt);
+        const hasImage = Boolean(this.value?.imageUrl);
+        preview.hidden = !hasImage;
+        prompt.hidden = hasImage;
         if (!hasImage) return;
 
         const img = preview.querySelector('img.preview-image');

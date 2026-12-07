@@ -1,7 +1,6 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { flushBeforeExit } from '../../../lifecycle.js';
 import platform from '../../../shared/platformAdapter.js';
-import { hide, show } from '../../../shared/htmlUtils.js';
 import { selectCard } from '../../../domain/projects/projectManager.js';
 import { executeAction } from '../../systems/actionSystem.js';
 
@@ -60,7 +59,7 @@ export default class DevState extends ReactiveComponent {
 
     render() {
         if (!this.dirty) {
-            hide(this);
+            this.hidden = true;
             return;
         }
         this.innerHTML ||= (
@@ -72,7 +71,7 @@ export default class DevState extends ReactiveComponent {
                 Dismiss
             </sl-button>`
         );
-        show(this);
+        this.hidden = false;
     }
 
     async rebuild() {
@@ -93,7 +92,7 @@ export default class DevState extends ReactiveComponent {
         this.labelContainer.textContent = 'Rebuilding...';
         this.primaryButton.loading = true;
         this.primaryButton.disabled = true;
-        hide(this.dismissButton);
+        this.dismissButton.hidden = true;
     }
 
     handleRebuildError(error) {
@@ -103,7 +102,7 @@ export default class DevState extends ReactiveComponent {
         this.primaryButton.loading = false;
         this.primaryButton.disabled = false;
         this.primaryButton.variant = 'success';
-        show(this.dismissButton);
+        this.dismissButton.hidden = false;
         this.primaryButton.textContent = 'Retry';
     }
 
@@ -136,7 +135,7 @@ export default class DevState extends ReactiveComponent {
     }
 
     async onDismissClick() {
-        hide(this);
+        this.hidden = true;
     }
 }
 

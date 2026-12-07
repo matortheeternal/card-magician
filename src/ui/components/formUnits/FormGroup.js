@@ -1,4 +1,4 @@
-import { emit, esc, escapeHTML, toggleDisplay } from '../../../shared/htmlUtils.js';
+import { emit, esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import FormToggle from './FormToggle.js';
 
@@ -59,7 +59,7 @@ export default class FormGroup extends ReactiveComponent {
     updateDisplay(show) {
         for (const child of this.children) {
             if (child === this.toggle) continue;
-            toggleDisplay(show, child);
+            child.hidden = !show;
         }
     }
 

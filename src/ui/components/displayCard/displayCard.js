@@ -3,7 +3,6 @@ import html from './displayCard.html.js';
 import { onActiveCardChanged } from '../../../domain/projects/projectManager.js';
 import { registerAction } from '../../systems/actionSystem.js';
 import { exportCardImages } from '../../../domain/export/cardImageExporter.js';
-import { toggleDisplay } from '../../../shared/htmlUtils.js';
 import { registerState } from '../../systems/navigationSystem.js';
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 
@@ -63,9 +62,9 @@ export default class DisplayCard extends ReactiveComponent {
         onActiveCardChanged((card) => {
             this.useFlip = Boolean(card?.front && card?.back);
             this.useRotate = Boolean(card?.front?.canRotate);
-            toggleDisplay(this.useFlip || this.useRotate, this.buttons);
-            toggleDisplay(this.useFlip, this.flipButton);
-            toggleDisplay(this.useRotate, this.rotateButton);
+            this.buttons.hidden = !(this.useFlip || this.useRotate);
+            this.flipButton.hidden = !this.useFlip;
+            this.rotateButton.hidden = !this.useRotate;
             this.querySelector('cm-card').card = card;
             return this.querySelector('cm-card-properties').setCard(card);
         });

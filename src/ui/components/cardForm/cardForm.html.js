@@ -34,7 +34,7 @@ export default
         <cm-options-form data-face-id="front"></cm-options-form>
     </sl-details>
 </div>
-<div class="face-back" style="display: none;">
+<div class="face-back" hidden>
     <sl-details summary="${L`Fields`}" open>
         <cm-face-form data-face-id="back"></cm-face-form>
     </sl-details>

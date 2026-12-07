@@ -4,7 +4,7 @@ export default
         <sl-icon name="image"></sl-icon>
         <div>Select image</div>
     </div>
-    <div class="preview" style="display: none">
+    <div class="preview" hidden>
         <div class="actions">
             <sl-tooltip content="Remove image">
                 <sl-icon-button

@@ -1,6 +1,5 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { getLogMessages } from '../../../shared/log.js';
-import { show } from '../../../shared/htmlUtils.js';
 import safeStringify from '../../../shared/thePrinter.js';
 
 export default class Loader extends ReactiveComponent {
@@ -36,14 +35,14 @@ export default class Loader extends ReactiveComponent {
                 + msg.args.map(arg => '\n' + safeStringify(arg)).join('');
         }).join('\n');
         this.loadingMessage.textContent = 'Error loading.  :(';
-        show(this.errorContainer);
+        this.errorContainer.hidden = false;
     }
 
     render() {
         this.innerHTML = (
             `<div class="square-spinner"></div>
             <div class="loading-message">Loading...</div>
-            <div class="error-container" style="display: none">
+            <div class="error-container" hidden>
                 <pre class="error-log"></pre>
                 <div class="actions-container">
                     <button data-click-action="copyLog">

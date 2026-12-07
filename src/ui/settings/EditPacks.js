@@ -1,6 +1,5 @@
 import CardMagicianSettings from './CardMagicianSettings.js';
 import { registerSettings } from './settingsRegistry.js';
-import { toggleDisplay } from '../../shared/htmlUtils.js';
 
 const L = localize('settings');
 
@@ -39,7 +38,7 @@ export default class EditPacks extends CardMagicianSettings {
     }
 
     updateNoContentVisibility() {
-        toggleDisplay(this.model.length === 0, this.noContentPrompt);
+        this.noContentPrompt.hidden = this.model.length !== 0;
     }
 
     renderSlots() {

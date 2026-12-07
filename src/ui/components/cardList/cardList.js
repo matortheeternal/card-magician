@@ -7,7 +7,6 @@ import {
     selectCard,
 } from '../../../domain/projects/projectManager.js';
 import { registerAction } from '../../systems/actionSystem.js';
-import { hide, show, toggleDisplay } from '../../../shared/htmlUtils.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import { AUTO_TEMPLATE } from '../../../domain/template/autoTemplate.js';
 import { openModal } from '../../modals/modalManager.js';
@@ -169,8 +168,9 @@ export default class CardList extends ReactiveComponent {
     updateCards(project) {
         this.listView.rows = this.getVisibleCards(project.cards || [], project);
         const hasCards = Boolean(project.cards?.length);
-        toggleDisplay(hasCards, this.listView, this.noContentPrompt);
-        toggleDisplay(hasCards, this.statusBar, this.noContentPrompt);
+        this.listView.hidden = !hasCards;
+        this.statusBar.hidden = !hasCards;
+        this.noContentPrompt.hidden = hasCards;
         const canShowProblems = Boolean(hasCards && window.activeGame?.cardInspector);
         this.problemsToggle.parentElement.hidden = !canShowProblems;
         if (!canShowProblems) this.setProblemsOpen(false);
@@ -224,7 +224,7 @@ export default class CardList extends ReactiveComponent {
     }
 
     showFilter() {
-        show(this.filterBar);
+        this.filterBar.hidden = false;
         const input = this.filterBar.querySelector('sl-input');
         setTimeout(() => input.focus());
     }
@@ -269,7 +269,7 @@ export default class CardList extends ReactiveComponent {
         if (event.key !== 'Escape') return;
         event.preventDefault();
         this.filterValue = '';
-        hide(this.filterBar);
+        this.filterBar.hidden = true;
         this.updateFilter();
     }
 
