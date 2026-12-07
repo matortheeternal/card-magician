@@ -88,6 +88,50 @@ describe('reminderOccurrences with parameterized templates', () => {
             '{2}, Discard this card: Search your library for an Island card, '
             + 'reveal it, put it into your hand, then shuffle.'
         );
+
+        const ward = parseWith('Ward—Sacrifice a creature.');
+        const [wardOcc] = reminderOccurrences(ward.parsed, ward.project, ward.oracle);
+        expect(wardOcc.recommended).toContain(
+            'unless that player sacrifices a creature.'
+        );
+
+        const flying = parseWith('Flying', {}, 'Artifact — Vehicle');
+        const [flyOcc] = reminderOccurrences(
+            flying.parsed, flying.project, flying.oracle
+        );
+        expect(flyOcc.recommended).toBe('');
+        expect(flyOcc.options[0].text).toBe(
+            'This artifact can\'t be blocked except by creatures with flying or reach.'
+        );
+
+        const beginnerProject = { ...flying.project, commonReminderPolicy: 'all' };
+        const [beginnerFly] = reminderOccurrences(
+            flying.parsed, beginnerProject, flying.oracle, 'common'
+        );
+        expect(beginnerFly.recommended).toBe(
+            'This artifact can\'t be blocked except by creatures with flying or reach.'
+        );
+
+        const [rareWard] = reminderOccurrences(
+            ward.parsed, ward.project, ward.oracle, 'rare'
+        );
+        expect(rareWard.recommended).toBe('');
+        expect(rareWard.options[0].text).toContain(
+            'unless that player sacrifices a creature.'
+        );
+
+        const madness = parseWith('Madness {B}');
+        const [setCommon] = reminderOccurrences(
+            madness.parsed, { ...madness.project, commonReminderPolicy: 'set' },
+            madness.oracle, 'common'
+        );
+        expect(setCommon.recommended).toContain('cast it for its madness cost');
+
+        const [deciduousCommon] = reminderOccurrences(
+            ward.parsed, { ...ward.project, commonReminderPolicy: 'set' },
+            ward.oracle, 'common'
+        );
+        expect(deciduousCommon.recommended).toBe('');
     });
 
     it('rewrites and deletes parameterized reminders across different values', () => {

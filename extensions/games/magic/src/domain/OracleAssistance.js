@@ -174,7 +174,8 @@ export default class OracleAssistance {
         const faceCount = this.getRulesCardFaces(face).length;
         const oracle = this.oracleFor(project);
         const parsed = this.parse(face, text, faceCount, project);
-        return reminderOccurrences(parsed, project, oracle);
+        const rarity = face?.rarity ?? face?.parent?.()?.rarity;
+        return reminderOccurrences(parsed, project, oracle, rarity);
     }
 
     rewriteMechanicReminder(

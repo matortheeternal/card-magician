@@ -3,18 +3,14 @@ import {
     Keyword,
     KeywordActionEffect,
     RulesDefinitions,
+    canonRemindersFor,
     normalizeReminderText,
     renderReminderTemplate,
     templateContextFor
 } from 'oracle-of-pie';
 import { mechanicReminders, projectDefinitions } from './projectMechanics.js';
+import { shouldRecommendReminder } from './reminderPolicy.js';
 
-const STOCK_REMINDERS = {
-    flying: 'This creature can’t be blocked except by creatures with flying or reach.',
-    haste: 'This creature can attack and {T} as soon as it comes under your control.',
-    trample: 'This creature can deal excess combat damage to the player or planeswalker'
-        + ' it’s attacking.'
-};
 const PARENTHETICAL = /\([^()]*\)/g;
 const FOLLOWING_REMINDER = /^\.?([ \t]*\(([^()]+)\))/;
 const MULTI_OBJECT = new RegExp(
@@ -194,35 +190,44 @@ function compareVariants(a, b, usage, activeForm) {
         || variantPriority(a, usage) - variantPriority(b, usage);
 }
 
-function canonTemplatesFor(kind, name) {
+function canonVariantsFor(kind, name, context, activeForm) {
     const canon = getCanonDefinition(kind, name);
-    if (canon?.reminders?.length) return canon.reminders;
-    if (kind === 'keywords' && Object.hasOwn(STOCK_REMINDERS, name))
-        return [STOCK_REMINDERS[name]];
-    return [];
+    const catalog = kind !== 'tokens' ? canonRemindersFor(name) : null;
+    const templates = catalog?.reminders ?? canon?.reminders ?? [];
+    if (!templates.length) return [];
+    const def = {
+        reminders: templates,
+        reminderTypes: catalog?.reminderTypes,
+        reminderForms: catalog?.reminderForms
+    };
+    return projectVariants(def, context, activeForm).map(variant => ({
+        ...variant,
+        type: variant.type === 'other' ? 'static' : variant.type
+    }));
 }
 
-function appendUnique(options, templates, context) {
-    for (const template of templates) {
-        const text = renderReminderTemplate(template, context);
-        if (text === null) continue;
-        if (!options.some(option => option.text === text))
-            options.push({ text, template, type: 'static', form: 'general' });
+function appendUnique(options, variants) {
+    for (const variant of variants) {
+        if (!options.some(option => option.text === variant.text))
+            options.push(variant);
     }
 }
 
-function reminderOptions(match, usage, definition, context) {
+function reminderOptions(match, usage, definition, context, policyContext) {
     const activeForm = occurrenceForm(match, context);
     const sorted = projectVariants(definition, context, activeForm).sort((a, b) =>
         compareVariants(a, b, usage, activeForm));
     const options = [];
-    for (const variant of sorted) {
-        if (!options.some(option => option.text === variant.text))
-            options.push(variant);
-    }
-    const recommended = options[0]?.text ?? '';
-    appendUnique(options, canonTemplatesFor(match.kind, match.name), context);
-    return { options, recommended: recommended || options[0]?.text || '' };
+    appendUnique(options, sorted);
+    const canon = canonVariantsFor(match.kind, match.name, context, activeForm)
+        .sort((a, b) => compareVariants(a, b, usage, activeForm));
+    appendUnique(options, canon);
+    const recommend = shouldRecommendReminder(match.name, {
+        ...policyContext,
+        kind: match.kind,
+        isCustom: Boolean(definition)
+    });
+    return { options, recommended: recommend ? (options[0]?.text ?? '') : '' };
 }
 
 export function* matchedOccurrences(parsed) {
@@ -244,13 +249,13 @@ function definitionMap(entries) {
         .map(definition => [definition.name.toLowerCase(), definition]));
 }
 
-function occurrenceFor(parsed, match, definitions, oracle) {
+function occurrenceFor(parsed, match, definitions, oracle, policyContext) {
     const { source } = parsed.locator;
     const { span } = match;
     const usage = usageOf(match);
     const context = contextFor(match, parsed.card, oracle);
     const definition = definitions[match.kind].get(match.name);
-    const variants = reminderOptions(match, usage, definition, context);
+    const variants = reminderOptions(match, usage, definition, context, policyContext);
     const lineStart = source.lastIndexOf('\n', span.start - 1) + 1;
     const lineEnd = source.indexOf('\n', span.end);
     return {
@@ -263,16 +268,20 @@ function occurrenceFor(parsed, match, definitions, oracle) {
     };
 }
 
-export function reminderOccurrences(parsed, project, oracle) {
+export function reminderOccurrences(parsed, project, oracle, rarity = 'common') {
     const projectDefs = projectDefinitions(project);
     const definitions = {
         keywords: definitionMap(projectDefs.keywords),
         actions: definitionMap(projectDefs.actions),
         tokens: definitionMap(projectDefs.tokens)
     };
+    const policyContext = { project, rarity };
     const occurrences = [];
-    for (const match of matchedOccurrences(parsed))
-        occurrences.push(occurrenceFor(parsed, match, definitions, oracle));
+    for (const match of matchedOccurrences(parsed)) {
+        occurrences.push(
+            occurrenceFor(parsed, match, definitions, oracle, policyContext)
+        );
+    }
     return occurrences;
 }
 
