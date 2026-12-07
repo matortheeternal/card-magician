@@ -26,11 +26,10 @@ const cardChangedCallbacks = [];
 const projectChangedCallbacks = [];
 let unwatchActiveCards = () => {};
 
-export async function saveProject(saveCards = false) {
+export async function saveProject() {
     try {
+        await flushBeforeExit();
         await activeProject.save();
-        if (saveCards)
-            await activeProject.saveCards(false);
     } catch (error) {
         report('save', error, [activeProject]);
         log('state').error(error);
@@ -232,7 +231,7 @@ platform.onOpenFile(async filePath => {
 registerAction('new-project', newProject);
 
 registerAction('save-project', async () => {
-    await saveProject(true);
+    await saveProject();
 });
 
 registerAction('select-card', selectCard);

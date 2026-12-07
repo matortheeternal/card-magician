@@ -233,9 +233,7 @@ export default class CardMagicianProject {
 
     async saveCards(withImages = true) {
         for (const card of this.cards) {
-            await card.save(this.cardsFolderPath);
-            if (withImages)
-                await card.saveImages(this.cardsFolderPath, true);
+            await card.save(withImages);
             progress.increment();
         }
     }

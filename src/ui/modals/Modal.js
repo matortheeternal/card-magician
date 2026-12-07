@@ -1,7 +1,6 @@
 import { registerPendingSave } from '../../lifecycle.js';
 import { closeModal } from './modalManager.js';
 import ReactiveComponent from '../components/ReactiveComponent.js';
-import { executeAction } from '../systems/actionSystem.js';
 
 export default class Modal extends ReactiveComponent {
     static id = 'base-modal';
@@ -56,7 +55,7 @@ export default class Modal extends ReactiveComponent {
 
     saveProject() {
         if (!activeProject.filePath) return;
-        return executeAction('save-project');
+        return activeProject.save();
     }
 
     close() {

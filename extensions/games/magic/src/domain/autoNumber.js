@@ -1,6 +1,6 @@
 import {
-    isUninitializedCard, isColorless, frontColors, isMonoColor,
-    isMulticolor, isArtifact, isLand, isBasicLand, isCreature
+    isUninitializedCard, isColorless, frontColors, isMulticolor,
+    isArtifact, isLand, isBasicLand, isCreature
 } from './helpers.js';
 
 const mainRarities = [
@@ -8,26 +8,40 @@ const mainRarities = [
 ];
 
 export const numberingRules = [
-    card => isUninitializedCard(card) || isColorless(card),
-    card => isMonoColor(card, 'white'),
-    card => isMonoColor(card, 'blue'),
-    card => isMonoColor(card, 'black'),
-    card => isMonoColor(card, 'red'),
-    card => isMonoColor(card, 'green'),
-    card => isMulticolor(card),
-    card => isArtifact(card) && !isLand(card),
-    card => isLand(card) && !isBasicLand(card),
-    card => isBasicLand(card),
+    ({ card, colors, land }) => isUninitializedCard(card)
+        || !colors.length && !land && !isArtifact(card),
+    ({ monoColor }) => monoColor === 'white',
+    ({ monoColor }) => monoColor === 'blue',
+    ({ monoColor }) => monoColor === 'black',
+    ({ monoColor }) => monoColor === 'red',
+    ({ monoColor }) => monoColor === 'green',
+    ({ colors, land }) => !land && colors.length > 1,
+    ({ card, land }) => !land && isArtifact(card),
+    ({ card, land }) => land && !isBasicLand(card),
+    ({ card }) => isBasicLand(card),
     () => true
 ];
 
-export function getSortIndex(card) {
-    return numberingRules.findIndex(rule => rule(card));
+function numberingTraits(card) {
+    const colors = frontColors(card);
+    const land = isLand(card);
+    const monoColor = !land && colors.length === 1 ? colors[0].name : null;
+    return { card, colors, land, monoColor };
 }
 
-export function collectorNumberSort(a, b) {
-    return getSortIndex(a) - getSortIndex(b)
-        || (a.front.name || '').localeCompare(b.front.name || '');
+export function getSortIndex(card) {
+    const traits = numberingTraits(card);
+    return numberingRules.findIndex(rule => rule(traits));
+}
+
+const nameCollator = new Intl.Collator();
+
+function collectorNumberKey(card) {
+    return { card, sortIndex: getSortIndex(card), name: card.front.name || '' };
+}
+
+function compareCollectorNumberKeys(a, b) {
+    return a.sortIndex - b.sortIndex || nameCollator.compare(a.name, b.name);
 }
 
 export function formatCollectorNumber(project, num, suffix = '') {
@@ -60,8 +74,8 @@ export function setAutoNumber(project, card, num) {
 
 function sortAndNumber(project, cards) {
     if (!cards) return;
-    const sortedCards = cards.sort(collectorNumberSort);
-    for (const [i, card] of sortedCards.entries())
+    const sortedKeys = cards.map(collectorNumberKey).sort(compareCollectorNumberKeys);
+    for (const [i, { card }] of sortedKeys.entries())
         setAutoNumber(project, card, i + 1);
 }
 
