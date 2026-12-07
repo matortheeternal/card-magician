@@ -8,7 +8,11 @@ import { markUnrecognizedText } from './hljsMtg.js';
 import { defaultOracleTagStyle, oracleTagStyles } from './oracleTagStyles.js';
 import { projectKeywordTagStyles } from './projectKeywordTagStyles.js';
 import producedMana from './producedMana.js';
-import { reminderOccurrences } from './reminderOccurrences.js';
+import {
+    reminderOccurrences,
+    rewriteReminderInText
+} from './reminderOccurrences.js';
+import { previewReminderTemplate } from './reminderPreviews.js';
 
 const REMINDER = /\s*\([^()]*\)/g;
 const MULTILINE_REMINDER = /\([^()]*\n[^()]*\)/g;
@@ -53,7 +57,7 @@ export default class OracleAssistance {
         ...eligibilityFields
     ];
     defaultTagStyles = oracleTagStyles;
-    definitionFields = [...Object.values(mechanicFields), 'customTokens'];
+    definitionFields = Object.values(mechanicFields);
     #cache = new WeakMap();
     #definitionKey;
     #oracle;
@@ -168,7 +172,22 @@ export default class OracleAssistance {
 
     reminderOccurrences(face, text, project = window.activeProject) {
         const faceCount = this.getRulesCardFaces(face).length;
-        return reminderOccurrences(this.parse(face, text, faceCount, project), project);
+        const oracle = this.oracleFor(project);
+        const parsed = this.parse(face, text, faceCount, project);
+        return reminderOccurrences(parsed, project, oracle);
+    }
+
+    rewriteMechanicReminder(
+        face, text, name, oldTemplate, newTemplate, project = window.activeProject
+    ) {
+        const faceCount = this.getRulesCardFaces(face).length;
+        const oracle = this.oracleFor(project);
+        const parsed = this.parse(face, text, faceCount, project);
+        return rewriteReminderInText(parsed, oracle, name, oldTemplate, newTemplate);
+    }
+
+    previewReminderTemplate(template, mechanicName) {
+        return previewReminderTemplate(template, mechanicName);
     }
 
     highlightRules(editor, face) {

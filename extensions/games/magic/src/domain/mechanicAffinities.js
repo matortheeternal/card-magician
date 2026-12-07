@@ -1,14 +1,16 @@
-import Oracle, { Keyword, KeywordActionEffect } from 'oracle-of-pie';
+import Oracle, { CreateTokenEffect, Keyword, KeywordActionEffect } from 'oracle-of-pie';
 import { getPrintedColors } from './ColorIdentity.js';
 
 function keyFor(kind, name) {
     return `${kind}:${name.toLowerCase()}`;
 }
 
-function mechanicKey(node) {
-    if (node instanceof Keyword) return keyFor('keywords', node.name);
-    if (node instanceof KeywordActionEffect) return keyFor('actions', node.action);
-    return null;
+function mechanicKeys(node) {
+    if (node instanceof Keyword) return [keyFor('keywords', node.name)];
+    if (node instanceof KeywordActionEffect) return [keyFor('actions', node.action)];
+    if (node instanceof CreateTokenEffect)
+        return node.tokenDefinitions.map(token => keyFor('tokens', token.name));
+    return [];
 }
 
 function faceMechanics(face, oracle) {
@@ -16,8 +18,7 @@ function faceMechanics(face, oracle) {
     const pending = [oracle.parseFace({ name: name ?? '', text }).text];
     const keys = new Set();
     for (const node of pending) {
-        const key = mechanicKey(node);
-        if (key) keys.add(key);
+        for (const key of mechanicKeys(node)) keys.add(key);
         pending.push(...node.children);
     }
     return keys;
@@ -65,7 +66,7 @@ function inferEntry(entry, counts) {
 
 export function inferMechanicAffinities(entries, cards) {
     const counts = new Map();
-    const definitions = { keywords: [], actions: [] };
+    const definitions = { keywords: [], actions: [], tokens: [] };
     for (const { kind, definition } of entries) {
         if (definition.disabled) continue;
         definitions[kind].push({ name: definition.name });

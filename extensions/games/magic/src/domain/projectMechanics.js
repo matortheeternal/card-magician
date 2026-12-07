@@ -1,13 +1,18 @@
-import Oracle, { inferMechanics } from 'oracle-of-pie';
+import Oracle, { inferMechanics, renderReminderTemplate } from 'oracle-of-pie';
 import { inferMechanicAffinities } from './mechanicAffinities.js';
 import { getCardModels } from './cardModels.js';
 import { isOracleCard } from './oracleCardEligibility.js';
+
+const SELF_TYPES = [
+    'creature', 'planeswalker', 'battle', 'land', 'artifact', 'enchantment'
+];
 
 let stockOracle;
 
 export const mechanicFields = {
     keywords: 'customKeywords',
-    actions: 'customKeywordActions'
+    actions: 'customKeywordActions',
+    tokens: 'customTokens'
 };
 
 export function projectDefinitions(project) {
@@ -18,7 +23,7 @@ export function projectDefinitions(project) {
     };
 }
 
-function scanCards(project, editorCard) {
+function collectCards(project, editorCard) {
     return project.cards.flatMap(card => {
         const source = editorCard?.baseCard === card ? editorCard : card;
         if (!isOracleCard(source)) return [];
@@ -31,7 +36,9 @@ function discoverMechanics(cards) {
     const result = inferMechanics(cards, { oracle: stockOracle, includeEvidence: true });
     return [
         ...result.keywords.map(definition => ({ ...definition, kind: 'keywords' })),
-        ...result.actions.map(definition => ({ ...definition, kind: 'actions' }))
+        ...result.actions.map(definition => ({ ...definition, kind: 'actions' })),
+        ...result.tokens.filter(definition => definition.reminder)
+            .map(definition => ({ ...definition, kind: 'tokens' }))
     ];
 }
 
@@ -61,21 +68,60 @@ function withDiscoveredTypes(definition, discovered = {}) {
     return { ...definition, reminderTypes };
 }
 
+function withDiscoveredForms(definition, discovered = {}) {
+    const reminderForms = { ...discovered, ...definition.reminderForms };
+    if (!Object.keys(reminderForms).length) return definition;
+    return { ...definition, reminderForms };
+}
+
 function typeCount(definition) {
     return Object.keys(definition.reminderTypes ?? {}).length;
 }
 
+function formCount(definition) {
+    return Object.keys(definition.reminderForms ?? {}).length;
+}
+
+function isCoveredBySelfTemplate(text, templates) {
+    return templates.some(template => SELF_TYPES.some(self =>
+        renderReminderTemplate(template, { self }) === text));
+}
+
+function consolidateSelfReminders(existing, discovered) {
+    const selfTemplates = discovered.filter(text => text.includes('{self}'));
+    if (!selfTemplates.length) return [...new Set([...existing, ...discovered])];
+    const kept = existing.filter(text => !isCoveredBySelfTemplate(text, selfTemplates));
+    return [...new Set([...kept, ...discovered])];
+}
+
+function pruneMap(map, allowed) {
+    if (!map) return undefined;
+    const entries = Object.entries(map).filter(([key]) => allowed.has(key));
+    return entries.length ? Object.fromEntries(entries) : undefined;
+}
+
 function mergeDiscovery(original, discovery) {
-    const reminders = [...new Set([
-        ...mechanicReminders(original), ...mechanicReminders(discovery)
-    ])];
-    const definition = withMechanicReminders(original, reminders);
-    return withDiscoveredTypes(definition, discovery.reminderTypes);
+    const reminders = consolidateSelfReminders(
+        mechanicReminders(original), mechanicReminders(discovery)
+    );
+    const allowed = new Set(reminders);
+    const base = {
+        ...original,
+        reminderTypes: pruneMap(original.reminderTypes, allowed),
+        reminderForms: pruneMap(original.reminderForms, allowed)
+    };
+    const definition = withMechanicReminders(base, reminders);
+    const typed = withDiscoveredTypes(definition, discovery.reminderTypes);
+    return withDiscoveredForms(typed, discovery.reminderForms);
 }
 
 function isUnchanged(original, merged) {
-    return mechanicReminders(original).length === mechanicReminders(merged).length
-        && typeCount(original) === typeCount(merged);
+    const before = mechanicReminders(original);
+    const after = mechanicReminders(merged);
+    return before.length === after.length
+        && before.every((text, index) => text === after[index])
+        && typeCount(original) === typeCount(merged)
+        && formCount(original) === formCount(merged);
 }
 
 export function mergeDiscoveries(entries, discoveries) {
@@ -98,7 +144,7 @@ export function mergeDiscoveries(entries, discoveries) {
 }
 
 export function autodetectMechanics(project, editorCard, entries) {
-    const cards = scanCards(project, editorCard);
+    const cards = collectCards(project, editorCard);
     const merged = mergeDiscoveries(entries, discoverMechanics(cards));
     return inferMechanicAffinities(merged, cards);
 }
