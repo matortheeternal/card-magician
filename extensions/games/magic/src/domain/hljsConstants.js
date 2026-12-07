@@ -1,12 +1,3 @@
-export const ABILITY_WORDS = [
-    'Landfall',
-    'Raid',
-    'Metalcraft',
-    'Morbid',
-    'Revolt',
-    'Delirium'
-].join('|');
-
 export const TYPES = [
     'artifacts?',
     'enchantments?',

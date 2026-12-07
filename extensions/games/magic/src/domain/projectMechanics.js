@@ -12,6 +12,7 @@ let stockOracle;
 export const mechanicFields = {
     keywords: 'customKeywords',
     actions: 'customKeywordActions',
+    abilityWords: 'customAbilityWords',
     tokens: 'customTokens'
 };
 
@@ -19,6 +20,7 @@ export function projectDefinitions(project) {
     return {
         keywords: project?.customKeywords ?? [],
         actions: project?.customKeywordActions ?? [],
+        abilityWords: project?.customAbilityWords ?? [],
         tokens: project?.customTokens ?? []
     };
 }
@@ -37,6 +39,8 @@ function discoverMechanics(cards) {
     return [
         ...result.keywords.map(definition => ({ ...definition, kind: 'keywords' })),
         ...result.actions.map(definition => ({ ...definition, kind: 'actions' })),
+        ...(result.abilityWords ?? [])
+            .map(definition => ({ ...definition, kind: 'abilityWords' })),
         ...result.tokens.filter(definition => definition.reminder)
             .map(definition => ({ ...definition, kind: 'tokens' }))
     ];

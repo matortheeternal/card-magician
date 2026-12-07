@@ -26,4 +26,17 @@ describe('Magic keyword syntax highlighting', () => {
         ]);
         expect(highlightKeywords(text)).toEqual([]);
     });
+
+    it('highlights canon and custom ability words before an em dash', () => {
+        const highlighter = hljs.newInstance();
+        highlighter.registerLanguage('mtg', () => mtg([], ['Spellcraft']));
+        const editor = document.createElement('div');
+        editor.innerHTML = highlighter.highlight(
+            'Constellation — Draw a card.\nSpellcraft — Scry 1.',
+            { language: 'mtg' }
+        ).value;
+        const words = [...editor.querySelectorAll('.hljs-ability-word')]
+            .map(span => span.textContent);
+        expect(words).toEqual(['Constellation', 'Spellcraft']);
+    });
 });

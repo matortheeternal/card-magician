@@ -11,6 +11,7 @@ const kinds = {
     keywords: L`Ability`,
     actions: L`Action`,
     specialActions: L`Special action`,
+    abilityWords: L`Ability word`,
     tokens: L`Token`
 };
 const arrowDirections = { ArrowDown: 1, ArrowUp: -1 };
@@ -27,6 +28,10 @@ function storageKind(kind) {
 
 function supportsLinkedCard(kind) {
     return kind === 'tokens' || kind === 'specialActions';
+}
+
+function supportsReminders(kind) {
+    return kind !== 'specialActions' && kind !== 'abilityWords';
 }
 
 export default class MechanicSettings extends CardMagicianSettings {
@@ -114,7 +119,7 @@ export default class MechanicSettings extends CardMagicianSettings {
     syncKindFields() {
         const { kind } = this.model.draft;
         this.linkedCardFormField.hidden = !supportsLinkedCard(kind);
-        this.remindersFormField.hidden = kind === 'specialActions';
+        this.remindersFormField.hidden = !supportsReminders(kind);
     }
 
     bind() {
@@ -238,7 +243,7 @@ export default class MechanicSettings extends CardMagicianSettings {
         const { kind, reminders, tiers, linkedCard } = this.model.draft;
         const storedKind = storageKind(kind);
         const metadata = old?.kind === storedKind ? old.definition : {};
-        const activeReminders = kind === 'specialActions' ? [] : reminders;
+        const activeReminders = supportsReminders(kind) ? reminders : [];
         const texts = [...new Set(activeReminders.map(reminder => reminder.text))];
         const definition = withMechanicReminders({ ...metadata, name }, texts);
         this.applyKindMetadata(definition, kind, linkedCard);

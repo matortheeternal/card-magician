@@ -61,12 +61,13 @@ function enrichLinkedToken(token, cardsByName) {
 }
 
 function oracleDefinitionsFor(project) {
-    const definitions = projectDefinitions(project);
+    const { keywords, actions, tokens } = projectDefinitions(project);
     const cardsByName = new Map((project?.cards ?? [])
         .map(card => [card.name?.toLowerCase(), card]));
     return {
-        ...definitions,
-        tokens: definitions.tokens.map(token => enrichLinkedToken(token, cardsByName))
+        keywords,
+        actions,
+        tokens: tokens.map(token => enrichLinkedToken(token, cardsByName))
     };
 }
 

@@ -1,5 +1,9 @@
-import { DEFAULT_KEYWORDS, RulesDefinitions } from 'oracle-of-pie';
-import { ABILITY_WORDS, CHAPTERS, MACROS } from './hljsConstants.js';
+import {
+    CANON_ABILITY_WORDS,
+    DEFAULT_KEYWORDS,
+    RulesDefinitions
+} from 'oracle-of-pie';
+import { CHAPTERS, MACROS } from './hljsConstants.js';
 import unrecognizedRanges from './unrecognizedRanges.js';
 
 const MANA_SYMBOL_PATTERN = /\{[^}]+\}/;
@@ -29,7 +33,18 @@ function keywordPattern(customNames) {
     return new RegExp(`(?<!${WORD_CHARACTER})(?i:${terms})(?!${WORD_CHARACTER})`, 'u');
 }
 
-export default function mtg(customNames = []) {
+function abilityWordPattern(customAbilityWords) {
+    const names = [...CANON_ABILITY_WORDS, ...customAbilityWords]
+        .map(name => name.toLowerCase());
+    const sources = [...new Set(names)]
+        .sort((a, b) => b.length - a.length)
+        .map(name => name.replace(REGEX_SPECIAL, '\\$&'));
+    return new RegExp(
+        `(?<!${WORD_CHARACTER})(?i:${sources.join('|')})(?=\\s+[—-])`, 'u'
+    );
+}
+
+export default function mtg(customNames = [], customAbilityWords = []) {
     const macroRule = {
         className: 'built_in',
         begin: new RegExp(`(?<!\\w)(${MACROS})(?!\\w)`)
@@ -42,7 +57,7 @@ export default function mtg(customNames = []) {
 
     const abilityWordRule = {
         className: 'ability-word',
-        begin: new RegExp(`\\b(${ABILITY_WORDS})\\b(?=\\s+[—-])`, 'i')
+        begin: abilityWordPattern(customAbilityWords)
     };
 
     const keywordRule = {

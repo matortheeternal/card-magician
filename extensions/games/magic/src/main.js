@@ -219,12 +219,17 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     prepareRulesSyntax(project) {
         if (!this.#updateMtgLanguage) return;
-        const names = entriesFor(project)
-            .filter(({ definition }) => !definition.disabled)
+        const enabled = entriesFor(project)
+            .filter(({ definition }) => !definition.disabled);
+        const names = enabled
+            .filter(({ kind }) => kind !== 'abilityWords')
             .map(({ definition }) => definition.name);
-        const key = JSON.stringify(names);
+        const abilityWords = enabled
+            .filter(({ kind }) => kind === 'abilityWords')
+            .map(({ definition }) => definition.name);
+        const key = JSON.stringify({ names, abilityWords });
         if (key === this.#mechanicNames) return;
-        this.#updateMtgLanguage(() => mtg(names));
+        this.#updateMtgLanguage(() => mtg(names, abilityWords));
         this.#mechanicNames = key;
     }
 
