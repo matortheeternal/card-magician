@@ -13,7 +13,10 @@ export default class Chart extends ReactiveComponent {
     optionHandlers = {
         type: value => { this.selectedType = value; },
         measure: value => { this.selectedMeasure = value; },
-        view: value => { this.selectedView = value; },
+        view: value => {
+            this.selectedView = value;
+            this.selectedType = null;
+        },
         filter: value => { this.filterChecked = value; },
         series: value => this.toggleSeries(value),
         rows: value => { this.showAllRows = value; }
