@@ -21,9 +21,20 @@ cm-mobile-actions {
 }
 
 cm-mobile-menu {
-    position: absolute;
-    bottom: 47px;
+    position: fixed;
+    top: env(safe-area-inset-top);
     left: 0;
-    width: 100%;
+    right: 0;
+    bottom: calc(47px + env(safe-area-inset-bottom));
     z-index: 200;
+    overflow-y: auto;
+    background: var(--sl-panel-background-color);
+    border-top: 1px solid var(--sl-input-border-color);
+
+    > sl-menu {
+        min-height: 100%;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+    }
 }

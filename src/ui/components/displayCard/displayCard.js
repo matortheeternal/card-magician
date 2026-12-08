@@ -3,7 +3,8 @@ import html from './displayCard.html.js';
 import { onActiveCardChanged } from '../../../domain/projects/projectManager.js';
 import { registerAction } from '../../systems/actionSystem.js';
 import { exportCardImages } from '../../../domain/export/cardImageExporter.js';
-import { registerState } from '../../systems/navigationSystem.js';
+import { popState, registerState } from '../../systems/navigationSystem.js';
+import { bindDrawerSwipe } from '../../systems/drawerSwipe.js';
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 
 const L = localize('display-card');
@@ -20,6 +21,7 @@ export default class DisplayCard extends ReactiveComponent {
     disconnectedCallback() {
         super.disconnectedCallback();
         this.resizeObserver.disconnect();
+        this.unbindSwipe?.();
         this.flipHotkey.remove();
     }
 
@@ -83,6 +85,10 @@ export default class DisplayCard extends ReactiveComponent {
         registerState('preview-card', {
             onEnter: () => this.classList.add('open'),
             onExit: () => this.classList.remove('open'),
+        });
+        this.unbindSwipe = bindDrawerSwipe(this, {
+            direction: 'left',
+            onClose: () => popState()
         });
     }
 

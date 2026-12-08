@@ -11,6 +11,7 @@ import {
     saveCard
 } from '../../../domain/projects/projectManager.js';
 import { popState, pushState, registerState } from '../../systems/navigationSystem.js';
+import { bindDrawerSwipe } from '../../systems/drawerSwipe.js';
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import { flushPendingCardSaves } from '../../systems/cardEditingSystem.js';
@@ -66,7 +67,6 @@ class CardForm extends ReactiveComponent {
         await this.save.flush();
         this.editorCard = editorCard;
         this.projectCard = window.selectedProjectCard;
-        pushState('card-form');
     }
 
     async rebuildEditor(editorCard) {
@@ -92,6 +92,7 @@ class CardForm extends ReactiveComponent {
         super.disconnectedCallback();
         this.inspections.stop();
         this.unregisterExitSave?.();
+        this.unbindSwipe?.();
         this.hotkeys.forEach(binding => binding.remove());
     }
 
@@ -108,6 +109,10 @@ class CardForm extends ReactiveComponent {
         ];
         bindInspectionInteractions(this);
         registerAction('cancel-card-save', () => this.save.cancel());
+        registerAction('open-card-form', () => {
+            if (this.classList.contains('open')) return;
+            pushState('card-form');
+        });
         this.handleEvents('click', {
             toggleFront: () => this.toggleFace('front'),
             toggleBack: () => this.toggleFace('back'),
@@ -118,6 +123,10 @@ class CardForm extends ReactiveComponent {
         registerState('card-form', {
             onEnter: () => this.classList.add('open'),
             onExit: () => this.classList.remove('open'),
+        });
+        this.unbindSwipe = bindDrawerSwipe(this, {
+            direction: 'right',
+            onClose: () => popState()
         });
     }
 

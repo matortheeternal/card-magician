@@ -13,9 +13,16 @@ function withLock(fn) {
 }
 
 export function registerState(name, { onEnter, onExit }) {
-    if (Object.hasOwn(states, name))
-        throw new Error(`State "${name}" is already registered`);
     states[name] = { onEnter, onExit };
+}
+
+export function hasActiveState() {
+    return currentState !== null;
+}
+
+export function resetNavigationState() {
+    keepGoing = false;
+    currentState = null;
 }
 
 export const pushState = withLock(name => {
@@ -42,10 +49,11 @@ function resolveState(name) {
         : null;
 }
 
-window.addEventListener('popstate', (e) => {
+window.addEventListener('popstate', e => {
     const entry = resolveState(currentState);
     currentState = e.state;
     if (!entry) return;
     entry.onExit?.();
-    if (keepGoing) history.back();
+    if (keepGoing && currentState !== null) history.back();
+    if (currentState === null) keepGoing = false;
 });

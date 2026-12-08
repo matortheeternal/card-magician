@@ -27,7 +27,10 @@ export default class MobileMenu extends ReactiveComponent {
     createMenuItem(item) {
         const menuItem = document.createElement('sl-menu-item');
         menuItem.value = item.value;
-        menuItem.addEventListener('touchend', item.action);
+        menuItem.addEventListener('click', () => {
+            this.emit('cm-mobile-menu-select');
+            item.action();
+        });
         menuItem.innerText = item.label;
         return menuItem;
     }

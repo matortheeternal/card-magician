@@ -35,3 +35,16 @@ cm-project-stats {
 @media (max-width: 1250px) {
     cm-project-stats .stats-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.layout-mobile cm-project-stats {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+
+    .stats-main {
+        padding: var(--sl-spacing-medium);
+    }
+
+    .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

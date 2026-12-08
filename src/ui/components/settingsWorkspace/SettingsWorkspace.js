@@ -2,7 +2,10 @@ import ReactiveComponent from '../ReactiveComponent.js';
 import { onActiveProjectChanged } from '../../../domain/projects/projectManager.js';
 import { getSettingsTabs } from '../../settings/settingsRegistry.js';
 import { registerPendingSave } from '../../../lifecycle.js';
+import { popState, pushState, registerState } from '../../systems/navigationSystem.js';
+import { bindDrawerSwipe } from '../../systems/drawerSwipe.js';
 
+const L = localize('settings');
 const report = createReporter({ unit: 'SettingsWorkspace' });
 
 export default class SettingsWorkspace extends ReactiveComponent {
@@ -27,6 +30,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
         this.unwatchBadges?.();
         this.unsubscribeProject?.();
         this.unregisterSave?.();
+        this.unbindSwipe?.();
         super.disconnectedCallback();
     }
 
@@ -55,11 +59,25 @@ export default class SettingsWorkspace extends ReactiveComponent {
             this.saveProject(window.activeProject).catch(error => report('save', error));
         });
         this.handleEvents('click', {
+            toggleNav: () => this.toggleNav(),
             navigate: event => {
                 event.preventDefault();
                 this.selectNavItem(event.target.closest('[data-page-id]').dataset.pageId);
             }
         });
+        registerState('settings-nav', {
+            onEnter: () => this.navigation.classList.add('open'),
+            onExit: () => this.navigation.classList.remove('open')
+        });
+        this.unbindSwipe = bindDrawerSwipe(this.navigation, {
+            direction: 'left',
+            onClose: () => popState()
+        });
+    }
+
+    toggleNav() {
+        if (this.navigation.classList.contains('open')) return popState();
+        pushState('settings-nav');
     }
 
     saveProject(project) {
@@ -102,6 +120,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
         this.contentContainer.replaceChildren(document.createElement(id));
         this.contentContainer.scrollTop = 0;
         window.activeGame?.config.set('lastSettingsTab', id);
+        if (this.navigation.classList.contains('open')) popState();
     }
 
     renderBadge(item, tab) {
@@ -145,9 +164,15 @@ export default class SettingsWorkspace extends ReactiveComponent {
 
     render() {
         this.innerHTML = `
-            <nav class="navigation"></nav>
+            <nav class="navigation drawer-left"></nav>
             <div class="settings-pane">
-                <header class="settings-title"><h1></h1></header>
+                <header class="settings-title">
+                    <sl-icon-button class="nav-toggle" name="list"
+                        label="${L`Settings sections`}"
+                        data-click-action="toggleNav">
+                    </sl-icon-button>
+                    <h1></h1>
+                </header>
                 <div class="content-container"></div>
             </div>`;
     }

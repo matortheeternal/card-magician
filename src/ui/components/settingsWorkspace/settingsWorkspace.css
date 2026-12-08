@@ -27,10 +27,18 @@ cm-settings-workspace {
     }
 
     .settings-title {
+        display: flex;
+        align-items: center;
+        gap: var(--sl-spacing-x-small);
         flex: none;
         padding: var(--sl-spacing-x-small) var(--sl-spacing-large);
         background: var(--cm-workspace);
         border-bottom: 1px solid var(--sl-input-border-color);
+
+        .nav-toggle {
+            display: none;
+            font-size: var(--sl-font-size-large);
+        }
 
         h1 {
             margin: 0;
@@ -53,7 +61,8 @@ cm-settings-workspace {
         position: relative;
 
         > * {
-            width: 44rem;
+            width: 100%;
+            max-width: 44rem;
         }
 
         > :is(cm-edit-tags, cm-extension-settings, cm-mechanic-settings,
@@ -104,6 +113,27 @@ cm-settings-workspace {
     }
 }
 
-.layout-mobile cm-settings-workspace .field-group {
-    grid-template-columns: minmax(0, 1fr);
+.layout-mobile cm-settings-workspace {
+    position: relative;
+
+    .settings-title {
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-medium);
+
+        .nav-toggle {
+            display: inline-flex;
+        }
+    }
+
+    .content-container {
+        align-items: stretch;
+        padding: var(--sl-spacing-medium);
+    }
+
+    .no-content-prompt h2 {
+        padding: 0 var(--sl-spacing-medium);
+    }
+
+    .field-group {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

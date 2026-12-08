@@ -1,5 +1,5 @@
 import { mountExtensions } from './shared/extensionManager.js';
-import { setupExitHandling } from './lifecycle.js';
+import { flushBeforeExit, setupExitHandling } from './lifecycle.js';
 import { loadTemplates } from './domain/template/templateRegistry.js';
 import { loadGames, setGame } from './domain/game/gameManager.js';
 import { chooseMseImport } from './domain/import/mse/importMseProject.js';
@@ -13,6 +13,7 @@ import { initializeLayout } from './ui/layout/workspaceLayout.js';
 import { initializeHotkeyBindings } from './ui/systems/hotkeyBindings.js';
 import { startHotkeyDispatch } from './ui/systems/hotkeySystem.js';
 import { applyDeviceLayout } from './ui/systems/deviceLayout.js';
+import { resetNavigationState } from './ui/systems/navigationSystem.js';
 import { tagManager } from './domain/game/tagManager.js';
 import {
     hideLoading,
@@ -135,8 +136,16 @@ async function startGameSession(gameId, createProject, saveProject) {
     void showWorkspaceExtensionUpdates();
 }
 
+function teardownWorkspaceChrome() {
+    document.querySelector('cm-mobile-actions')?.remove();
+    document.querySelector('cm-mobile-menu')?.remove();
+    document.querySelector('cm-floating-status')?.remove();
+    resetNavigationState();
+}
+
 function showStartScreen() {
     startupLog.info('Showing start screen');
+    teardownWorkspaceChrome();
     document.querySelector('main').innerHTML = '<cm-start-screen></cm-start-screen>';
     hideLoading();
     return platform.compactWindow();
@@ -167,6 +176,11 @@ async function readProjectGame(filePath) {
 
 registerAction('open-settings', section => {
     document.querySelector('cm-settings-workspace')?.open(section);
+});
+
+registerAction('return-to-start-screen', async () => {
+    await flushBeforeExit();
+    await showStartScreen();
 });
 
 registerAction('start-project', filePath => startSession(async () => {

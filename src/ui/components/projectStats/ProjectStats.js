@@ -1,4 +1,6 @@
 import { executeAction } from '../../systems/actionSystem.js';
+import { popState, pushState, registerState } from '../../systems/navigationSystem.js';
+import { bindDrawerSwipe } from '../../systems/drawerSwipe.js';
 import './StatisticsCards.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import { onActiveProjectChanged } from '../../../domain/projects/projectManager.js';
@@ -47,7 +49,7 @@ export default class ProjectStats extends ReactiveComponent {
                 </p>
                 <div class="stats-page"></div>
             </section>
-            <cm-statistics-cards></cm-statistics-cards>`;
+            <cm-statistics-cards class="drawer-right"></cm-statistics-cards>`;
     }
 
     bind() {
@@ -56,17 +58,28 @@ export default class ProjectStats extends ReactiveComponent {
         this.unsubscribeProject = onActiveProjectChanged(project => {
             this.observeProject(project);
         });
+        registerState('stats-cards', {
+            onEnter: () => this.cardsPanel.classList.add('open'),
+            onExit: () => this.cardsPanel.classList.remove('open')
+        });
+        this.unbindSwipe = bindDrawerSwipe(this.cardsPanel, {
+            direction: 'right',
+            onClose: () => popState()
+        });
     }
 
     showSelection(event) {
         if (event.detail.project !== this.project) return;
         this.cardsPanel.showSelection(event.detail);
+        if (!document.body.classList.contains('layout-mobile')) return;
+        if (!this.cardsPanel.classList.contains('open')) pushState('stats-cards');
     }
 
     openCard(event) {
         if (event.target !== this.cardsPanel) return;
         const { card } = event.detail;
         if (!this.project.cards.includes(card)) return;
+        if (this.cardsPanel.classList.contains('open')) popState();
         this.workspaceTabs.show('cards');
         executeAction('reveal-card', card)
             .catch(error => report('openCard', error, [card]));
@@ -74,6 +87,7 @@ export default class ProjectStats extends ReactiveComponent {
 
     disconnectedCallback() {
         super.disconnectedCallback();
+        this.unbindSwipe?.();
         this.unsubscribeProject?.();
     }
 

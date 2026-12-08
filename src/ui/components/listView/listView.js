@@ -291,7 +291,7 @@ export default class ListView extends ReactiveComponent {
         const index = this.activeRows.findIndex(row => row.original === original);
         if (index < 0) return;
         this.selection = [index];
-        emit(this, 'row-selected', { row: this.activeRow });
+        emit(this, 'row-selected', { row: this.activeRow, userInitiated: true });
         const headerHeight = Math.ceil(this.thead.getBoundingClientRect().height);
         this.style.scrollPaddingBlockStart = `${headerHeight}px`;
         this.#viewport.reveal(index);
@@ -304,7 +304,7 @@ export default class ListView extends ReactiveComponent {
     applyRowSelection(row, multiSelect, rangeSelect) {
         selectRow(this.activeRows, row, multiSelect, rangeSelect);
         this.#viewport.updateSelection();
-        emit(this, 'row-selected', { row });
+        emit(this, 'row-selected', { row, userInitiated: true });
     }
 
     findEventRow(event) {

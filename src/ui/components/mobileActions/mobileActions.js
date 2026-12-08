@@ -1,6 +1,9 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import mobileActionsHtml from './mobileActions.html.js';
-import { popAllStates, popState } from '../../systems/navigationSystem.js';
+import {
+    hasActiveState, popAllStates, popState
+} from '../../systems/navigationSystem.js';
+import { executeAction } from '../../systems/actionSystem.js';
 
 export default class MobileActions extends ReactiveComponent {
     showingMenu = false;
@@ -10,8 +13,12 @@ export default class MobileActions extends ReactiveComponent {
         this.bind();
     }
 
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this.mobileMenu?.remove();
+    }
+
     bind() {
-        this.addEventListener('click', e => this.closeMenu(e));
         this.handleEvents('click', {
             back: () => this.onBackClick(),
             home: () => this.onHomeClick(),
@@ -21,30 +28,37 @@ export default class MobileActions extends ReactiveComponent {
 
     onBackClick() {
         log('user').info('Back touch');
-        popState();
+        if (this.showingMenu) return this.closeMenu();
+        if (hasActiveState()) popState();
     }
 
     onHomeClick() {
         log('user').info('Home touch');
-        popAllStates();
+        if (this.showingMenu) this.closeMenu();
+        if (hasActiveState()) return popAllStates();
+        const tabs = document.querySelector('#workspace-tabs');
+        const activePanel = tabs?.querySelector('sl-tab[active]')?.panel;
+        if (activePanel && activePanel !== 'cards') return tabs.show('cards');
+        void executeAction('return-to-start-screen');
     }
 
     onMenuClick() {
         log('user').info('Menu touch');
+        if (this.showingMenu) return this.closeMenu();
         this.showingMenu = true;
         this.mobileMenu.hidden = false;
+        this.mobileMenu.scrollTop = 0;
     }
 
-    closeMenu(e) {
+    closeMenu() {
         if (!this.showingMenu) return;
         this.showingMenu = false;
         this.mobileMenu.hidden = true;
-        e.stopImmediatePropagation();
     }
 
     renderMenu() {
         this.mobileMenu = document.createElement('cm-mobile-menu');
-        this.mobileMenu.addEventListener('click', e => this.closeMenu(e));
+        this.mobileMenu.addEventListener('cm-mobile-menu-select', () => this.closeMenu());
         this.mobileMenu.hidden = true;
         document.body.prepend(this.mobileMenu);
     }

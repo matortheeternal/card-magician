@@ -6,7 +6,7 @@ import {
     onActiveProjectChanged,
     selectCard,
 } from '../../../domain/projects/projectManager.js';
-import { registerAction } from '../../systems/actionSystem.js';
+import { executeAction, registerAction } from '../../systems/actionSystem.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import { AUTO_TEMPLATE } from '../../../domain/template/autoTemplate.js';
 import { openModal } from '../../modals/modalManager.js';
@@ -93,9 +93,7 @@ export default class CardList extends ReactiveComponent {
         registerAction('get-shown-cards', () => this.listView.rows);
     }
 
-    get filterBar() {
-        return this.querySelector('.filter-bar');
-    }
+    get filterBar() { return this.querySelector('.filter-bar'); }
 
     get filterInput() { return this.filterBar.querySelector('sl-input'); }
 
@@ -288,20 +286,21 @@ export default class CardList extends ReactiveComponent {
 
     onRowSelected(event) {
         event.stopPropagation();
-        const { row } = event.detail;
+        const { row, userInitiated } = event.detail;
         const card = row?.original || null;
         const request = {};
         this.#selectionRequest = request;
         this.selectionUpdate = this.selectionUpdate.catch(() => {})
-            .then(() => this.applySelection(card, request));
-        this.selectionUpdate.catch(error => report('selectCard', error, [card]));
+            .then(() => this.applySelection(card, request, Boolean(userInitiated)))
+            .catch(error => report('selectCard', error, [card]));
     }
 
-    async applySelection(card, request) {
+    async applySelection(card, request, userInitiated = false) {
         if (request !== this.#selectionRequest) return;
         await flushPendingCardSaves();
         if (request !== this.#selectionRequest) return;
         if (window.selectedProjectCard !== card) await selectCard(card);
+        if (userInitiated && card) executeAction('open-card-form');
         this.updateStatus();
     }
 
