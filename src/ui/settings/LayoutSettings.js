@@ -26,6 +26,13 @@ const fields = [
         min: CARD_ZOOM_RANGE.min,
         max: CARD_ZOOM_RANGE.max,
         step: 5
+    },
+    {
+        id: 'paneLayout',
+        type: 'radio',
+        label: L`Pane layout`,
+        description: L`Arrange the card preview, card list, and card editor.`,
+        options: layoutOptions.paneLayout
     }
 ];
 

@@ -1,13 +1,20 @@
+const L = localize('workspace-layout');
+
 export const CARD_ZOOM_RANGE = Object.freeze({ min: 50, max: 300 });
 
 const zoomOption = percent => ({ id: String(percent), name: `${percent}%` });
 
 export const layoutOptions = {
-    uiZoom: [80, 90, 100, 110, 125, 150, 175, 200].map(zoomOption)
+    uiZoom: [80, 90, 100, 110, 125, 150, 175, 200].map(zoomOption),
+    paneLayout: [
+        { id: 'list-center', name: L`Card list in the middle` },
+        { id: 'list-right', name: L`Card list on the right` },
+        { id: 'list-left', name: L`Card list on the left` }
+    ]
 };
 
 export const layoutDefaults = Object.freeze({
-    uiZoom: '100', cardZoom: null
+    uiZoom: '100', paneLayout: 'list-center', cardZoom: null
 });
 
 function normalizeOption(key, value) {
@@ -25,6 +32,7 @@ export function normalizeCardZoom(value) {
 export function normalizeLayout(stored) {
     return {
         uiZoom: normalizeOption('uiZoom', stored?.uiZoom),
+        paneLayout: normalizeOption('paneLayout', stored?.paneLayout),
         cardZoom: normalizeCardZoom(stored?.cardZoom)
     };
 }

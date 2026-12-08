@@ -20,6 +20,7 @@ function applyCardZoom(cardZoom) {
 }
 
 function applyLayout() {
+    document.body.dataset.paneLayout = preferences.paneLayout;
     applyCardZoom(preferences.cardZoom);
 }
 

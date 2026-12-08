@@ -1,0 +1,15 @@
+body.layout-desktop:not(.layout-compact) {
+    &[data-pane-layout="list-right"] {
+        cm-display-card { order: 1; }
+        cm-pane-resizer { order: 2; }
+        cm-card-form { order: 3; }
+        cm-card-list { order: 4; }
+    }
+
+    &[data-pane-layout="list-left"] {
+        cm-card-list { order: 1; }
+        cm-card-form { order: 2; }
+        cm-pane-resizer { order: 3; }
+        cm-display-card { order: 4; }
+    }
+}

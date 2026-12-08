@@ -3,12 +3,14 @@ import { layoutDefaults, normalizeLayout } from './layoutOptions.js';
 describe('Workspace layout options', () => {
     it('falls back to defaults for missing or unknown values', () => {
         expect(normalizeLayout(undefined)).toEqual({ ...layoutDefaults });
-        expect(normalizeLayout({ uiZoom: '333' }))
+        expect(normalizeLayout({ uiZoom: '333', paneLayout: 'diagonal' }))
             .toEqual({ ...layoutDefaults });
     });
 
-    it('keeps known zoom options', () => {
-        expect(normalizeLayout({ uiZoom: '125' }).uiZoom).toBe('125');
+    it('keeps known zoom and pane layout options', () => {
+        const layout = normalizeLayout({ uiZoom: '125', paneLayout: 'list-left' });
+        expect(layout.uiZoom).toBe('125');
+        expect(layout.paneLayout).toBe('list-left');
     });
 
     it('treats an empty card zoom as automatic sizing', () => {
