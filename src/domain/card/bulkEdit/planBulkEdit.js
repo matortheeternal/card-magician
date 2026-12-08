@@ -1,6 +1,7 @@
 import { buildCardFace } from '../cardBuilder.js';
 import { compatibleOptionValue } from '../cardOptionValues.js';
 import { initializeProjectOptionDefaults } from '../projectOptionDefaults.js';
+import { applyTemplateFieldValues } from '../templateFieldValues.js';
 import { resolveFaceTemplate } from '../../template/templateRegistry.js';
 
 const WHITESPACE = /\s+/;
@@ -23,6 +24,7 @@ function patch(card, modelPath, values) {
 async function changeTemplate(card, face, key, edit, project) {
     if (face.template === edit.template) return [];
     const updated = { ...card, [key]: { ...face, template: edit.template } };
+    applyTemplateFieldValues(updated, [key]);
     await initializeProjectOptionDefaults(updated, project, [key]);
     const subcards = resolveFaceTemplate(updated[key])?.subcards ?? {};
     const entries = Object.entries(updated[key])

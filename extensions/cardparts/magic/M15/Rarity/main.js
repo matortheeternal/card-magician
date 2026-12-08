@@ -36,11 +36,6 @@ export default class RarityModule extends CardMagicianModule {
         }];
     }
 
-    async init(parent, template) {
-        if (template?.rarity !== undefined)
-            this.fields[0].override = template.rarity;
-    }
-
     getRarityCharacter(card) {
         return card.rarity.slice(0, 1).toUpperCase();
     }

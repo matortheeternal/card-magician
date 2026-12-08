@@ -4,6 +4,7 @@ import { executeAction, registerAction } from '../../ui/systems/actionSystem.js'
 import platform from '../../shared/platformAdapter.js';
 import { buildCard, getFaceKeys } from '../card/cardBuilder.js';
 import { initializeProjectOptionDefaults } from '../card/projectOptionDefaults.js';
+import { applyTemplateFieldValues } from '../card/templateFieldValues.js';
 import {
     openContext, releaseContext, restoreContext
 } from '../../ui/systems/objectUrlSystem.js';
@@ -162,7 +163,7 @@ export async function refreshAutoTemplate(card, isSaveCurrent = () => true) {
     const faceKeys = getFaceKeys(editor)
         .filter(key => needsAutoTemplateRefresh(editor[key], card[key]));
     if (!faceKeys.length) return;
-    await applyOptionDefaults(card, faceKeys, isCurrent);
+    await applyFaceDefaults(card, faceKeys, isCurrent);
     if (!isCurrent()) return;
     const updated = await buildCard(card);
     if (!isCurrent()) return disposeEditorCard(updated);
@@ -182,9 +183,10 @@ export function removeTagFromSet(tag) {
         changed(window.activeEditorCard, 'tags');
 }
 
-async function applyOptionDefaults(card, faceKeys, isCurrent) {
+async function applyFaceDefaults(card, faceKeys, isCurrent) {
     const project = window.activeProject;
     const updated = { ...card };
+    applyTemplateFieldValues(updated, faceKeys);
     await initializeProjectOptionDefaults(updated, project, faceKeys);
     if (window.activeProject !== project || !isCurrent()) return;
     const changedFaces = faceKeys.filter(key => updated[key] !== card[key]);
@@ -198,7 +200,7 @@ registerAction('add-face', async faceId => {
     const card = selectedProjectCard;
     const isCurrent = () => selectedProjectCard === card;
     card[faceId] = {};
-    await applyOptionDefaults(card, [faceId], isCurrent);
+    await applyFaceDefaults(card, [faceId], isCurrent);
     if (isCurrent()) await setActiveEditorCard(card);
 });
 
@@ -214,7 +216,7 @@ registerAction('change-template', async (faceId, newTemplateId) => {
     const isCurrent = () => selectedProjectCard === card
         && card[faceId]?.template === newTemplateId;
     card[faceId].template = newTemplateId;
-    await applyOptionDefaults(card, [faceId], isCurrent);
+    await applyFaceDefaults(card, [faceId], isCurrent);
     if (isCurrent()) await setActiveEditorCard(card);
 });
 
