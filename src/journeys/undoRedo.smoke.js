@@ -1,6 +1,7 @@
 import * as history from '../ui/systems/historySystem.js';
 import { getActiveModal } from '../ui/modals/modalManager.js';
 import platform from '../shared/platformAdapter.js';
+import { getGameTemplates } from '../domain/template/templateRegistry.js';
 import FieldInteractor from '../shared/testing/FieldInteractor.js';
 import ImageCrop from '../domain/card/ImageCrop.js';
 import ImageFieldValue from '../domain/card/ImageFieldValue.js';
@@ -474,6 +475,17 @@ describe('Undo and redo', () => {
             options[0].click();
             await eventually(() => activeEditorCard.front.template === sagaCreature);
             expect((await readCardData(card)).front.template).toBe(sagaCreature);
+        });
+
+        it('shows an icon for every template', async () => {
+            const picker = await openTemplatePicker();
+            const tiles = [...picker.familyGroups]
+                .flatMap(group => [...group.querySelectorAll('button')]);
+            const missing = tiles.filter(tile => !tile.querySelector('img'))
+                .map(tile => tile.textContent.trim());
+            expect(tiles.length).toBe(getGameTemplates(activeGame.id).length);
+            expect(missing).toEqual([]);
+            getActiveModal().close();
         });
 
         it('cancels with Escape and puts focus back on the template button', async () => {
