@@ -5,12 +5,31 @@ function keyFor(kind, name) {
     return `${kind}:${name.toLowerCase()}`;
 }
 
+const MECHANIC_SOURCES = [{
+    matches: node => node instanceof Keyword,
+    keys: node => [keyFor('keywords', node.name)]
+}, {
+    matches: node => node instanceof KeywordActionEffect,
+    keys: node => [keyFor('actions', node.action)]
+}, {
+    matches: node => node instanceof CreateTokenEffect,
+    keys: node => node.tokenDefinitions.map(token => keyFor('tokens', token.name))
+}, {
+    matches: node => typeof node.abilityWord === 'string',
+    keys: node => [keyFor('abilityWords', node.abilityWord)]
+}];
+
 function mechanicKeys(node) {
-    if (node instanceof Keyword) return [keyFor('keywords', node.name)];
-    if (node instanceof KeywordActionEffect) return [keyFor('actions', node.action)];
-    if (node instanceof CreateTokenEffect)
-        return node.tokenDefinitions.map(token => keyFor('tokens', token.name));
-    return [];
+    return MECHANIC_SOURCES.find(source => source.matches(node))?.keys(node) ?? [];
+}
+
+function oracleDefinitions(entries) {
+    const definitions = { keywords: [], actions: [], tokens: [] };
+    for (const { kind, definition } of entries) {
+        if (definition.disabled || !Object.hasOwn(definitions, kind)) continue;
+        definitions[kind].push({ name: definition.name });
+    }
+    return definitions;
 }
 
 function faceMechanics(face, oracle) {
@@ -66,15 +85,12 @@ function inferEntry(entry, counts) {
 
 export function inferMechanicAffinities(entries, cards) {
     const counts = new Map();
-    const definitions = { keywords: [], actions: [], tokens: [] };
     for (const { kind, definition } of entries) {
-        if (definition.disabled) continue;
-        definitions[kind].push({ name: definition.name });
-        if (!Object.hasOwn(definition, 'tiers'))
-            counts.set(keyFor(kind, definition.name), {});
+        if (definition.disabled || Object.hasOwn(definition, 'tiers')) continue;
+        counts.set(keyFor(kind, definition.name), {});
     }
     if (!counts.size) return entries;
-    const oracle = new Oracle({ definitions });
+    const oracle = new Oracle({ definitions: oracleDefinitions(entries) });
     for (const card of cards) countCard(counts, cardEvidence(card, oracle));
     return entries.map(entry => inferEntry(entry, counts));
 }
