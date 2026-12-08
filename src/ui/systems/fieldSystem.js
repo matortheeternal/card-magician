@@ -11,7 +11,6 @@ const INITIAL_VALUES = new Map([
 ]);
 
 export function getInitialValue(field) {
-    if (field.override) return field.override;
     const createValue = INITIAL_VALUES.get(field.type);
     if (!createValue) return '';
     return createValue(field);

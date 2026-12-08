@@ -13,7 +13,7 @@ function missingOptions(model, data, defaults) {
     const values = new Map();
     for (const option of model.options) {
         const { id } = option;
-        if (Object.hasOwn(data, id) || option.override) continue;
+        if (Object.hasOwn(data, id)) continue;
         const value = defaultValue(option, defaults);
         if (value !== undefined) values.set(id, value);
     }

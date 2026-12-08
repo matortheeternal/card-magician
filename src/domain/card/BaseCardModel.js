@@ -27,7 +27,6 @@ export default class BaseCardModel {
     }
 
     async loadField(cardFaceData, field) {
-        if (field.override) return field.override;
         if (Object.hasOwn(field, 'load'))
             return field.load(cardFaceData);
         return cardFaceData[field.id];

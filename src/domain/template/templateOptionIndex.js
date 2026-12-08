@@ -39,8 +39,8 @@ function optionsForTemplate(template, modules) {
 
 function indexTemplate(options, template, modules) {
     for (const definition of optionsForTemplate(template, modules)) {
-        const { id, override } = definition.field;
-        if (!id || override) continue;
+        const { id } = definition.field;
+        if (!id) continue;
         if (!options.has(id)) options.set(id, new Map());
         const definitions = options.get(id);
         if (!definitions.has(template.id)) definitions.set(template.id, []);

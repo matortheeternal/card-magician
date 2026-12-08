@@ -38,8 +38,7 @@ async function changeTemplate(card, face, key, edit, project) {
 
 function optionValue(model, edit) {
     const option = model.options.find(field =>
-        field.id === edit.option.id && field.type === edit.option.type
-        && !Object.hasOwn(field, 'override'));
+        field.id === edit.option.id && field.type === edit.option.type);
     if (option) return compatibleOptionValue(option, edit.value);
 }
 

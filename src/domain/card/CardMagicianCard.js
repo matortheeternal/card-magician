@@ -9,7 +9,6 @@ import { initializeFields } from '../../ui/systems/fieldSystem.js';
 import ResolvedCard from './resolved/ResolvedCard.js';
 
 function loadedValue(data, field) {
-    if (field.override) return field.override;
     if (Object.hasOwn(field, 'load')) return field.load(data);
     return data[field.id];
 }
