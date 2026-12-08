@@ -4,11 +4,11 @@
 }
 
 .frame-token module-container[module="Art"] {
-    margin-bottom: 1px;
+    margin: 0 12px;
 }
 
 .frame-token .type-line {
-    height: 29px;
+    height: 25px;
 }
 
 .hide-rarity module-container[module="Rarity"] {
