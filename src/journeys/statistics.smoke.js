@@ -192,6 +192,8 @@ describe('Statistics', () => {
         activeProject.pack[0].count = 4;
         changed(activeProject, 'pack');
         await eventually(() => chart('creature-as-fan').data.total === 4);
+        statistics().querySelector('cm-pack-scale sl-radio-button[value="6"]').click();
+        await eventually(() => chart('creature-as-fan').data.total === 24);
         pageButton('project').click();
         expect(page('project').hidden).toBeFalse();
         expect(page('as-fan').hidden).toBeTrue();

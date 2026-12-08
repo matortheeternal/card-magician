@@ -1,0 +1,4 @@
+cm-magic-as-fan-statistics {
+    display: grid;
+    gap: var(--sl-spacing-large);
+}

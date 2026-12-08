@@ -2,13 +2,15 @@ const L = localize('statistics');
 const decimal = new Intl.NumberFormat(undefined, {
     minimumFractionDigits: 2, maximumFractionDigits: 2
 });
+const packCount = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const percentage = new Intl.NumberFormat(undefined, {
     style: 'percent', maximumFractionDigits: 1
 });
-const PACK_SCALES = [
-    { id: 'as-fan', packs: 1, label: () => L`Per pack` },
-    { id: 'as-fan-3-packs', packs: 3, label: () => L`Per 3 packs` },
-    { id: 'as-fan-sealed', packs: 6, label: () => L`Per sealed pool (6 packs)` }
+
+export const PACK_SCALES = [
+    { packs: 1, label: () => L`Per pack` },
+    { packs: 3, label: () => L`Per 3 packs` },
+    { packs: 6, label: () => L`Per sealed pool (6 packs)` }
 ];
 
 function sum(values) {
@@ -25,23 +27,14 @@ function formatDecimal(value) {
     return decimal.format(value);
 }
 
-function formatPercentage(value) {
-    if (value === null) return '—';
-    return percentage.format(value);
+function formatPackOdds(value) {
+    if (!value) return '—';
+    return L`1 in ${packCount.format(1 / value)}`;
 }
 
 function describePackOdds(value) {
-    if (!value) return formatPercentage(value);
-    return L`${formatPercentage(value)} per pack (1 in ${formatDecimal(1 / value)})`;
-}
-
-function registerScaleMeasure(registry, { id, packs, label }) {
-    registry.registerMeasure(id, {
-        label: label(), field: 'pack-rate', additive: true,
-        reduce: values => sum(values) * packs,
-        format: formatDecimal,
-        describe: value => L`${formatDecimal(value)} copies`
-    });
+    if (!value) return '—';
+    return L`${percentage.format(value)} of packs (1 in ${packCount.format(1 / value)})`;
 }
 
 function packPresence(record) {
@@ -53,10 +46,17 @@ export function registerPackStatistics(registry) {
     registry.registerField('pack-rate', {
         label: L`Copies per pack`, value: record => record.packRate
     });
-    for (const scale of PACK_SCALES) registerScaleMeasure(registry, scale);
+    registry.registerField('expected-copies', {
+        label: L`Expected copies`, value: record => record.expectedCopies
+    });
+    registry.registerMeasure('as-fan', {
+        label: L`Expected copies`, field: 'expected-copies', additive: true,
+        reduce: sum, format: formatDecimal,
+        describe: value => L`${formatDecimal(value)} copies`
+    });
     registry.registerMeasure('pack-odds', {
-        label: L`Chance per card`, field: 'pack-rate', reduce: average,
-        format: formatPercentage, describe: describePackOdds
+        label: L`Each card`, field: 'pack-rate', reduce: average,
+        format: formatPackOdds, describe: describePackOdds
     });
     registry.registerFilter('in-packs', {
         label: L`Cards in packs`, test: record => record.packRate > 0
@@ -64,7 +64,7 @@ export function registerPackStatistics(registry) {
     registry.registerDimension('pack-presence', {
         label: L`Pack slots`, values: packPresence,
         categories: [
-            { id: 'in-packs', label: L`In a pack slot` },
+            { id: 'in-packs', label: L`In packs` },
             { id: 'missing', label: L`In no pack slot` }
         ]
     });

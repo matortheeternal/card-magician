@@ -1,3 +1,5 @@
+import './magicAsFanStatistics.css';
+
 const L = localize('game-magic-statistics');
 
 function describePool({ slot, entry }) {
@@ -8,7 +10,8 @@ function describePool({ slot, entry }) {
 class MagicAsFanStatistics extends HTMLElement {
     connectedCallback() {
         this.innerHTML = (
-            `<div class="stats-grid">
+            `<cm-pack-scale></cm-pack-scale>
+            <div class="stats-grid">
                 <cm-chart report="removal-share"></cm-chart>
                 <cm-chart report="fixing-share"></cm-chart>
                 <cm-chart report="removal-as-fan"></cm-chart>
@@ -27,7 +30,7 @@ class MagicAsFanStatistics extends HTMLElement {
         if (!project?.pack?.length)
             return L`This project has no pack slots. Add them in Settings under Packs.`;
         const policy = L([
-            'Average copies per pack from this project\'s pack slots. '
+            'Pack statistics use this project\'s pack slots. '
             + 'Tokens and emblems are excluded.'
         ]);
         if (!emptyPools.length) return policy;

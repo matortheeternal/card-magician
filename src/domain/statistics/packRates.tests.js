@@ -60,13 +60,15 @@ describe('Pack statistics', () => {
         pack: [{ count: 2, pool: [{ expression: 'c', weight: 1 }] }]
     };
 
-    function prepare() {
+    function prepare(packs = 1) {
         const registry = new StatisticsRegistry();
         registry.packEligible = card => !card.token;
         registry.registerDimension('rarity', {
             label: 'Rarity', values: card => [card.rarity]
         });
-        return { registry, ...prepareStatisticsRecords(registry, project, filter) };
+        return {
+            registry, ...prepareStatisticsRecords(registry, project, filter, packs)
+        };
     }
 
     it('keeps generator rates while excluding ineligible records', () => {
@@ -75,16 +77,25 @@ describe('Pack statistics', () => {
             .toEqual([2 / 3, 2 / 3, 0, 0, null]);
     });
 
-    it('sums copies per pack with additive scale measures', () => {
-        const { registry, records } = prepare();
+    it('sums expected copies for the selected number of packs', () => {
         const query = { rows: 'rarity', columns: 'pack-presence', measure: 'as-fan' };
-        const perPack = queryStatistics(records, registry, query);
-        expect(perPack.total).toBeCloseTo(4 / 3);
-        expect(perPack.cardCount).toBe(4);
-        const sealed = queryStatistics(records, registry,
-                                       { ...query, measure: 'as-fan-sealed' });
-        expect(sealed.total).toBeCloseTo(8);
-        expect(registry.measures.get('as-fan').additive).toBeTrue();
+        const perPack = prepare();
+        const result = queryStatistics(perPack.records, perPack.registry, query);
+        expect(result.total).toBeCloseTo(4 / 3);
+        expect(result.cardCount).toBe(4);
+        const sealed = prepare(6);
+        expect(queryStatistics(sealed.records, sealed.registry, query).total)
+            .toBeCloseTo(8);
+        expect(sealed.records[0].packRate).toBeCloseTo(2 / 3);
+    });
+
+    it('describes per-card frequency as one in some number of packs', () => {
+        const { registry, records } = prepare();
+        const result = queryStatistics(records, registry, {
+            rows: 'rarity', columns: 'pack-presence', measure: 'pack-odds',
+            filters: ['in-packs']
+        });
+        expect(result.formatValue(result.total)).toBe('1 in 1.5');
     });
 
     it('separates cards in no pack slot from ineligible cards', () => {

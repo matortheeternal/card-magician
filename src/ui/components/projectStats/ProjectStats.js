@@ -2,6 +2,7 @@ import { executeAction } from '../../systems/actionSystem.js';
 import { popState, pushState, registerState } from '../../systems/navigationSystem.js';
 import { bindDrawerSwipe } from '../../systems/drawerSwipe.js';
 import './StatisticsCards.js';
+import '../packScale/PackScale.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import { onActiveProjectChanged } from '../../../domain/projects/projectManager.js';
 import {
@@ -46,6 +47,8 @@ function pageId(event) {
 }
 
 export default class ProjectStats extends ReactiveComponent {
+    packs = 1;
+
     get workspaceTabs() { return document.querySelector('#workspace-tabs'); }
     get scrollRegion() { return this.querySelector('.stats-main'); }
     get pageContainer() { return this.querySelector('.stats-page'); }
@@ -88,6 +91,7 @@ export default class ProjectStats extends ReactiveComponent {
         this.handleEvents('click', {
             showPage: event => this.showPage(pageId(event))
         });
+        this.on('pack-scale-changed', event => this.changePackScale(event.detail.packs));
         this.on('chart-selection', event => this.showSelection(event));
         this.on('card-activated', event => this.openCard(event));
         this.unsubscribeProject = onActiveProjectChanged(project => {
@@ -129,6 +133,7 @@ export default class ProjectStats extends ReactiveComponent {
     updateGame(game) {
         if (this.game === game) return;
         this.game = game;
+        this.packs = 1;
         const pages = game?.statisticsPages ?? [];
         this.pageToggle.replaceChildren(...pages.map(createPageButton));
         this.pageToggle.hidden = pages.length < 2;
@@ -149,6 +154,11 @@ export default class ProjectStats extends ReactiveComponent {
         this.scope.hidden = !this.scope.textContent;
     }
 
+    changePackScale(packs) {
+        this.packs = packs;
+        this.refresh();
+    }
+
     observeProject(project) {
         this.project = project;
         this.updateGame(window.activeGame);
@@ -161,7 +171,8 @@ export default class ProjectStats extends ReactiveComponent {
         this.cardsPanel.clear();
         const registry = this.game.statistics;
         const filter = (cards, expression) => this.game.filter(cards, expression);
-        const prepared = prepareStatisticsRecords(registry, this.project, filter);
+        const prepared = prepareStatisticsRecords(registry, this.project, filter,
+                                                  this.packs);
         this.context = { registry, project: this.project, ...prepared };
         this.summary.textContent = cardCountLabel(prepared.records.length);
         this.emptyMessage.hidden = prepared.records.length > 0;
