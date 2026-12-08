@@ -30,6 +30,12 @@ export default class WatermarkModule extends CardMagicianModule {
         this.loadWatermarkImages(this.watermarkField.options);
     }
 
+    refreshOptions() {
+        this.watermarkField.options = makeWatermarkOptions();
+        this.loadWatermarkImages(this.watermarkField.options);
+        changed(this.watermarkField);
+    }
+
     async generateWatermarkImage(card) {
         if (!card.resolvedWatermark?.imageUrl) return null;
         const watermark = new Watermark(card, this);
@@ -48,6 +54,12 @@ export default class WatermarkModule extends CardMagicianModule {
 
     bind(card, watch) {
         watch(card, ['watermark', 'colorIdentity'], () => this.updateWatermark(card));
+        watch(activeGame.watermarks, 'options', () => this.watermarksChanged(card));
+    }
+
+    async watermarksChanged(card) {
+        this.refreshOptions();
+        await this.updateWatermark(card);
     }
 
     render(card) {

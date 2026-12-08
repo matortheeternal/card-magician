@@ -1,0 +1,11 @@
+cm-settings-workspace .content-container > cm-custom-watermark-settings {
+    width: 50rem;
+}
+
+cm-custom-watermark-settings {
+    .items-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+        gap: var(--sl-spacing-medium);
+    }
+}

@@ -38,6 +38,8 @@ import SetIconEditorSettings from './ui/settings/SetIconEditorSettings.js';
 import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
 import CustomManaSymbolSettings from './ui/settings/CustomManaSymbolSettings.js';
 import CustomStampSettings from './ui/settings/CustomStampSettings.js';
+import CustomWatermarkSettings from './ui/settings/CustomWatermarkSettings.js';
+import CustomWatermarks from './domain/watermarks/CustomWatermarks.js';
 import CustomBorderColorSettings from './ui/settings/CustomBorderColorSettings.js';
 import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
@@ -127,6 +129,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         });
         this.loadCustomManaSymbols();
         this.loadStamps();
+        this.loadWatermarks();
         this.loadBorderColors();
         this.autoNumberCards = autoNumberCards;
         this.registerSettings(MagicEditorSettings);
@@ -134,6 +137,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.registerSettings(FaceSymbolSettings);
         this.registerSettings(CustomManaSymbolSettings);
         this.registerSettings(CustomStampSettings);
+        this.registerSettings(CustomWatermarkSettings);
         this.registerSettings(CustomBorderColorSettings);
         this.registerSettings(SetIconEditorSettings);
         this.registerSettings(MagicProjectDetails);
@@ -174,6 +178,18 @@ export default class MagicTheGathering extends CardMagicianGame {
         );
     }
 
+    loadWatermarks() {
+        this.customWatermarkManager = this.manageProjectCollection({
+            name: 'watermarks',
+            matches: (watermark, name) => watermark.name === name,
+            next: tryCount => `Custom Watermark`
+                + (tryCount <= 1 ? '' : ` ${tryCount}`),
+            create: name => ({ name, keepColors: false }),
+            onRename: this.referenceRenamer('watermarks')
+        });
+        this.watermarks = new CustomWatermarks(this.customWatermarkManager);
+    }
+
     loadBorderColors() {
         this.customBorderColorManager = this.manageProjectCollection({
             name: 'borderColors',
@@ -190,7 +206,8 @@ export default class MagicTheGathering extends CardMagicianGame {
     get projectCollectionManagers() {
         return [
             this.faceSymbolManager, this.customManaSymbolManager,
-            this.customStampManager, this.customBorderColorManager
+            this.customStampManager, this.customWatermarkManager,
+            this.customBorderColorManager
         ];
     }
 
@@ -217,6 +234,7 @@ export default class MagicTheGathering extends CardMagicianGame {
             log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
         });
         await this.stamps.refresh();
+        this.watermarks.changed();
         this.borderColors.changed();
     }
 

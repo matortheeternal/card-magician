@@ -1,0 +1,39 @@
+cm-edit-custom-watermark {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    align-items: start;
+    gap: var(--sl-spacing-small) var(--sl-spacing-medium);
+    border: 1px solid var(--sl-color-neutral-600);
+    border-radius: var(--sl-border-radius-medium);
+    padding: var(--sl-spacing-medium);
+    background: var(--sl-color-neutral-100);
+    box-shadow: var(--sl-shadow-large);
+
+    > sl-icon-button {
+        position: absolute;
+        top: var(--sl-spacing-3x-small);
+        right: var(--sl-spacing-3x-small);
+    }
+
+    > sl-icon-button::part(base) {
+        color: var(--sl-color-danger-600);
+    }
+
+    > form-field[field-id="image"] {
+        margin-top: 0;
+    }
+
+    > form-field[field-id="image"] img.preview-image {
+        max-width: 100%;
+        max-height: 7rem;
+    }
+
+    .watermark-settings {
+        padding-right: var(--sl-spacing-large);
+    }
+
+    .watermark-settings > form-field:first-child {
+        margin-top: 0;
+    }
+}

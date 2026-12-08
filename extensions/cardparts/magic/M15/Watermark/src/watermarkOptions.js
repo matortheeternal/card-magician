@@ -39,6 +39,12 @@ const watermarkGuildGroup = (groupId, extraOptions) => watermarkGroup(
     ))
 );
 
+function customGroup() {
+    const options = activeGame.watermarks.options;
+    if (!options.length) return [];
+    return [separator(), { id: 'custom', name: L`Custom`, items: options }];
+}
+
 const autodetectOption = (compute) => ({
     id: 'autodetect',
     name: 'Auto',
@@ -122,4 +128,5 @@ export default () => ([
         watermark('other/planeswalker',    L`Planeswalker`),
         watermark('other/seekersofcarmot', L`Seekers of Carmot`),
     ]),
+    ...customGroup(),
 ]);
