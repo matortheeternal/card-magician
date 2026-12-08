@@ -16,7 +16,7 @@
 }
 
 .frame-token module-container[module="Text"] {
-    padding: 12px 24px;
+    padding: 12px 16px 12px 13px;
     height: 161px;
     margin-bottom: 6px;
 }
