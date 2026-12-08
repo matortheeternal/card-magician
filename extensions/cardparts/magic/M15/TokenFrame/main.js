@@ -14,7 +14,7 @@ export default class TokenFrameModule extends FrameModule {
         const allowedOptions = [
             'frame', 'crownStyle', 'nyxStyle',
             'vehicleStyle', 'snowStyle',
-            'hybridStyle', 'hybridBlendStyle'
+            'hybridStyle', 'hybridBlendStyle', 'borderColor'
         ];
         return super.createOptions().filter(opt => {
             return allowedOptions.includes(opt.id);
