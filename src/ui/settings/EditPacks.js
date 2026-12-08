@@ -13,6 +13,8 @@ export default class EditPacks extends CardMagicianSettings {
         return [];
     }
 
+    notifyPackChanged = (() => changed(activeProject, 'pack')).debounce(250);
+
     get model() {
         return activeProject.pack;
     }
@@ -26,7 +28,10 @@ export default class EditPacks extends CardMagicianSettings {
             this.model.remove(event.detail);
             this.updateNoContentVisibility();
             this.emit('project-changed');
+            this.notifyPackChanged();
         });
+        this.addEventListener('cm-field-changed', () => this.notifyPackChanged());
+        this.addEventListener('cm-remove-pool-entry', () => this.notifyPackChanged());
     }
 
     get slotsContainer() {
@@ -87,12 +92,14 @@ export default class EditPacks extends CardMagicianSettings {
         this.slotsContainer.appendChild(element);
         this.updateNoContentVisibility();
         this.emit('project-changed');
+        this.notifyPackChanged();
     }
 
     addDefaultSlots() {
         activeProject.pack = activeGame.defaultPackStructure;
         this.renderSlots();
         this.emit('project-changed');
+        this.notifyPackChanged();
     }
 }
 

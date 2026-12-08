@@ -110,4 +110,5 @@ export type StatisticsContext = {
     registry: StatisticsRegistry;
     records: any[];
     project?: any;
+    emptyPools?: Array<{ slot: any; entry: any }>;
 };

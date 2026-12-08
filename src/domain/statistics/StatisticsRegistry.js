@@ -1,4 +1,5 @@
 import { getChartType, validateChartType } from './chartTypes.js';
+import { registerPackStatistics } from './packStatistics.js';
 
 const L = localize('statistics');
 
@@ -67,7 +68,7 @@ export default class StatisticsRegistry {
      * Project paths that invalidate prepared records, including game-specific defaults.
      * @type Array<string>
      */
-    projectProperties = ['cards'];
+    projectProperties = ['cards', 'pack'];
     cardForRecord = record => record;
     /**
      * Determines eligibility before every report's filters are evaluated.
@@ -75,9 +76,17 @@ export default class StatisticsRegistry {
      * @type {(record: any) => boolean}
      */
     include = () => true;
+    /**
+     * Determines whether a record counts toward pack statistics. Pack pools still
+     * match every project card; ineligible records receive a null pack rate.
+     * Defaults to every record.
+     * @type {(record: any) => boolean}
+     */
+    packEligible = () => true;
 
     /**
-     * Creates an empty registry and installs the distinct card-count measure.
+     * Creates an empty registry and installs the distinct card-count measure and
+     * the pack measures, filter, field, and dimension based on each record's packRate.
      *
      * @returns {StatisticsRegistry}
      *   A registry ready for game-specific registrations.
@@ -89,6 +98,7 @@ export default class StatisticsRegistry {
             format: value => String(value),
             describe: describeCardCount
         });
+        registerPackStatistics(this);
     }
 
     /**

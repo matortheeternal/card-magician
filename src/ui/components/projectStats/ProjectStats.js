@@ -4,6 +4,9 @@ import { bindDrawerSwipe } from '../../systems/drawerSwipe.js';
 import './StatisticsCards.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import { onActiveProjectChanged } from '../../../domain/projects/projectManager.js';
+import {
+    prepareStatisticsRecords
+} from '../../../domain/statistics/prepareStatisticsRecords.js';
 
 const L = localize('project-statistics');
 const report = createReporter({ unit: 'ProjectStats' });
@@ -109,13 +112,12 @@ export default class ProjectStats extends ReactiveComponent {
 
     refresh() {
         this.cardsPanel.clear();
-        const cards = this.project?.cards || [];
-        this.context = {
-            registry: this.game.statistics, project: this.project,
-            records: cards.map(card => this.game.statistics.prepare(card, this.project))
-        };
-        this.summary.textContent = cardCountLabel(cards.length);
-        this.emptyMessage.hidden = cards.length > 0;
+        const registry = this.game.statistics;
+        const filter = (cards, expression) => this.game.filter(cards, expression);
+        const prepared = prepareStatisticsRecords(registry, this.project, filter);
+        this.context = { registry, project: this.project, ...prepared };
+        this.summary.textContent = cardCountLabel(prepared.records.length);
+        this.emptyMessage.hidden = prepared.records.length > 0;
         for (const chart of this.charts) chart.requestUpdate();
     }
 }
