@@ -134,6 +134,10 @@ main > cm-loader {
     overflow: hidden;
 }
 
+.layout-compact #workspace-tabs > sl-tab-panel[name="cards"]::part(base) {
+    position: relative;
+}
+
 .layout-mobile main {
     grid-template-columns: minmax(0, 1fr);
 }

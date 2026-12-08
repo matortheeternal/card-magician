@@ -18,6 +18,28 @@ cm-card-form {
     display: none;
 }
 
+body:not(.layout-compact) .face-actions .close-form {
+    display: none;
+}
+
+.layout-compact cm-card-form {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    max-width: 100%;
+    z-index: 100;
+    box-shadow: var(--sl-shadow-x-large);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.3s ease, visibility 0.3s;
+
+    &.open {
+        visibility: visible;
+        transform: translateX(0);
+    }
+}
+
 cm-face-form section > * {
     margin-bottom: var(--sl-spacing-x-small);
 }

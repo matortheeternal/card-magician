@@ -20,6 +20,13 @@ export default
         variant="success"
         data-click-action="showPreview"
     >${L`Preview`}</sl-button>
+
+    <sl-icon-button
+        class="close-form"
+        name="x-lg"
+        label="${L`Close editor`}"
+        data-click-action="closeForm"
+    ></sl-icon-button>
 </div>
 
 <ul class="inspection-summary" aria-label="${L`Inspection warnings`}" hidden></ul>

@@ -10,7 +10,7 @@ import {
     refreshAutoTemplate,
     saveCard
 } from '../../../domain/projects/projectManager.js';
-import { pushState, registerState } from '../../systems/navigationSystem.js';
+import { popState, pushState, registerState } from '../../systems/navigationSystem.js';
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import { flushPendingCardSaves } from '../../systems/cardEditingSystem.js';
@@ -113,6 +113,7 @@ class CardForm extends ReactiveComponent {
             toggleBack: () => this.toggleFace('back'),
             removeBack: () => this.removeBackFace(),
             showPreview: () => pushState('preview-card'),
+            closeForm: () => popState(),
         });
         registerState('card-form', {
             onEnter: () => this.classList.add('open'),
