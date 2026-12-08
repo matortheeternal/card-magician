@@ -48,6 +48,22 @@ describe('SheetLayout', () => {
         expect(layout.cutsY.length).toBe(4);
         expect(new SheetLayout(LETTER, MAGIC, 2).cutsX.length).toBe(6);
     });
+
+    it('mirrors slot indices horizontally within each row', () => {
+        const layout = new SheetLayout(A4, MAGIC, 2);
+        const mirrored = Array.from({ length: 9 }, (_, i) => layout.mirroredSlotIndex(i));
+        expect(mirrored).toEqual([2, 1, 0, 5, 4, 3, 8, 7, 6]);
+    });
+
+    it('aligns mirrored slots with their front slots when flipped horizontally', () => {
+        const layout = new SheetLayout(LETTER, MAGIC, 2);
+        for (let index = 0; index < layout.slotsPerPage; index++) {
+            const front = layout.slot(index);
+            const back = layout.slot(layout.mirroredSlotIndex(index));
+            expect(back.y).toBeCloseTo(front.y);
+            expect(back.x + front.x + MAGIC.width).toBeCloseTo(LETTER.width);
+        }
+    });
 });
 
 describe('cropMarks', () => {

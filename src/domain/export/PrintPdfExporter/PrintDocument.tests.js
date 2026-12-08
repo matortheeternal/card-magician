@@ -28,4 +28,17 @@ describe('PrintDocument', () => {
         expect(width).toBeCloseTo(595.28, 1);
         expect(height).toBeCloseTo(841.89, 1);
     });
+
+    it('reuses a single embedded face across multiple slots and pages', async () => {
+        const document = await PrintDocument.create(new SheetLayout(A4, MAGIC, 0));
+        const sharedFace = await document.embedFace(createFace());
+        const firstPage = document.addPage();
+        firstPage.drawEmbeddedFace(0, sharedFace);
+        firstPage.drawEmbeddedFace(2, sharedFace);
+        const secondPage = document.addPage();
+        secondPage.drawEmbeddedFace(1, sharedFace);
+
+        const pdf = await PDFDocument.load(await document.toBuffer());
+        expect(pdf.getPageCount()).toBe(2);
+    });
 });

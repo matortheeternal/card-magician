@@ -1,3 +1,5 @@
+import CardMagicianExporter from '../CardMagicianExporter.js';
+import CardSheetArtifact from '../CardSheetExporter/CardSheetArtifact.js';
 import CardSheetPair from '../CardSheetExporter/CardSheetPair.js';
 import { addNativeExporter } from '../exporterManager.js';
 import PrintGeometry from '../print/PrintGeometry.js';
@@ -6,6 +8,7 @@ import {
     bleedStrategyOptions,
     createBleedStrategy
 } from '../print/bleed/bleedStrategies.js';
+import { loadImage } from '../../../shared/imageUtils.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import PrintDocument from './PrintDocument.js';
 import SheetLayout from './SheetLayout.js';
@@ -44,6 +47,13 @@ export default class PrintPdfExporter extends CardMagicianExporter {
             label: L`Crop Marks`,
             type: 'switch',
             default: true
+        }, {
+            id: 'printBacks',
+            label: L`Print Card Backs`,
+            type: 'switch',
+            default: true,
+            hint: L`Adds an alternating mirrored back page after each front page
+                    so card backs line up when laminated or printed duplex.`
         }];
     }
 
@@ -73,7 +83,7 @@ export default class PrintPdfExporter extends CardMagicianExporter {
 
     get sheetConfig() {
         return {
-            backFaceMode: 'adjacent',
+            backFaceMode: this.config.printBacks ? 'separate' : 'adjacent',
             columns: this.layout.columns,
             rows: this.layout.rows,
             gap: 0,
@@ -83,6 +93,12 @@ export default class PrintPdfExporter extends CardMagicianExporter {
 
     get activeSheet() {
         return this.sheets.at(-1);
+    }
+
+    get pageCount() {
+        return this.sheets.reduce((total, sheet) => {
+            return total + 1 + (sheet.back.length ? 1 : 0);
+        }, 0);
     }
 
     appendSheet() {
@@ -98,20 +114,81 @@ export default class PrintPdfExporter extends CardMagicianExporter {
         }
     }
 
+    async embedDefaultBack(document) {
+        const imageUrl = activeProject.backImageUrl;
+        if (!imageUrl) return null;
+        const image = await loadImage(imageUrl);
+        return await document.embedFace(this.renderer.render(image));
+    }
+
+    async getDefaultBack(document) {
+        this._defaultBackPromise ??= this.embedDefaultBack(document);
+        return await this._defaultBackPromise;
+    }
+
     async *produce() {
+        this._defaultBackPromise = null;
         const document = await PrintDocument.create(this.layout);
-        for (const [index, sheet] of this.sheets.entries()) {
-            progress.setOperation(L`Printing page ${index + 1} of ${this.sheets.length}`);
-            await this.printSheet(document.addPage(), sheet.front);
+        const totalPages = this.pageCount;
+        let pageNumber = 0;
+        for (const sheet of this.sheets) {
+            progress.setOperation(L`Printing page ${++pageNumber} of ${totalPages}`);
+            await this.printFrontSheet(document.addPage(), sheet.front);
+            if (!sheet.back.length) continue;
+            progress.setOperation(L`Printing page ${++pageNumber} of ${totalPages}`);
+            await this.printBackSheet(document, document.addPage(), sheet.back);
         }
         yield { filePath: PRINT_PDF_FILE_NAME, artifact: document };
     }
 
-    async printSheet(page, sheet) {
+    async printFrontSheet(page, sheet) {
         let slotIndex = 0;
         const options = { width: this.renderer.renderWidth };
         for await (const { cardCanvas } of sheet.cardOutputs(options))
             await this.printFace(page, slotIndex++, cardCanvas);
+        if (this.config.cropMarks) page.drawCropMarks();
+    }
+
+    partitionBackSlots(sheet) {
+        const customBacks = new CardSheetArtifact(this.sheetConfig);
+        const customSlots = [];
+        const defaultSlots = [];
+        for (const [slotIndex, entry] of sheet.cards.entries()) {
+            if (entry.card.baseCard.back) {
+                customBacks.add(entry);
+                customSlots.push(slotIndex);
+                continue;
+            }
+            defaultSlots.push(slotIndex);
+        }
+        return { customBacks, customSlots, defaultSlots };
+    }
+
+    async printDefaultBacks(document, page, slotIndices) {
+        if (!slotIndices.length) return;
+        const defaultBack = await this.getDefaultBack(document);
+        for (const slotIndex of slotIndices) {
+            const mirroredSlot = this.layout.mirroredSlotIndex(slotIndex);
+            if (defaultBack) page.drawEmbeddedFace(mirroredSlot, defaultBack);
+            progress.increment();
+            this.signal?.throwIfAborted();
+        }
+    }
+
+    async printCustomBacks(page, customBacks, slotIndices) {
+        if (!customBacks.length) return;
+        let index = 0;
+        const options = { width: this.renderer.renderWidth };
+        for await (const { cardCanvas } of customBacks.cardOutputs(options)) {
+            const mirroredSlot = this.layout.mirroredSlotIndex(slotIndices[index++]);
+            await this.printFace(page, mirroredSlot, cardCanvas);
+        }
+    }
+
+    async printBackSheet(document, page, sheet) {
+        const { customBacks, customSlots, defaultSlots } = this.partitionBackSlots(sheet);
+        await this.printDefaultBacks(document, page, defaultSlots);
+        await this.printCustomBacks(page, customBacks, customSlots);
         if (this.config.cropMarks) page.drawCropMarks();
     }
 
@@ -122,7 +199,9 @@ export default class PrintPdfExporter extends CardMagicianExporter {
     }
 
     get faceCount() {
-        return this.sheets.reduce((total, sheet) => total + sheet.front.length, 0);
+        return this.sheets.reduce((total, sheet) => {
+            return total + sheet.front.length + sheet.back.length;
+        }, 0);
     }
 
     getOutputCount() {

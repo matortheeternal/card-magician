@@ -1,5 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
 import ExportArtifact from '../ExportArtifact.js';
+import { canvasToJpeg } from '../print/canvasToJpeg.js';
 import { millimetresToPoints } from '../print/units.js';
 import PrintPage from './PrintPage.js';
 
@@ -22,6 +23,10 @@ export default class PrintDocument extends ExportArtifact {
     addPage() {
         const page = this.pdf.addPage(this.pageDimensions);
         return new PrintPage(this.pdf, page, this.layout);
+    }
+
+    async embedFace(faceCanvas) {
+        return await this.pdf.embedJpg(await canvasToJpeg(faceCanvas));
     }
 
     async toBuffer() {

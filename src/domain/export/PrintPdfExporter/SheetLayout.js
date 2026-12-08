@@ -79,6 +79,12 @@ export default class SheetLayout {
         return cutPositions(this.top, this.rows, this.pitchY, this.printSize.height);
     }
 
+    mirroredSlotIndex(index) {
+        const column = index % this.columns;
+        const row = Math.floor(index / this.columns);
+        return row * this.columns + (this.columns - 1 - column);
+    }
+
     slot(index) {
         const column = index % this.columns;
         const row = Math.floor(index / this.columns);

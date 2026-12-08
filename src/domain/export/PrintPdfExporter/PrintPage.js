@@ -28,9 +28,13 @@ export default class PrintPage {
         };
     }
 
+    drawEmbeddedFace(slotIndex, image) {
+        this.page.drawImage(image, this.toPdfRect(this.layout.printedArea(slotIndex)));
+    }
+
     async drawFace(slotIndex, faceCanvas) {
         const image = await this.pdf.embedJpg(await canvasToJpeg(faceCanvas));
-        this.page.drawImage(image, this.toPdfRect(this.layout.printedArea(slotIndex)));
+        this.drawEmbeddedFace(slotIndex, image);
     }
 
     drawCropMarks() {
