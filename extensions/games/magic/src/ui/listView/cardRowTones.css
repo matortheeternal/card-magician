@@ -1,0 +1,12 @@
+body[data-card-row-colors="colored"] cm-list-view tr[data-tone] {
+    color: var(--card-row-tone, inherit);
+
+    &[data-tone="blue"] { --card-row-tone: var(--sl-color-sky-700); }
+    &[data-tone="black"] { --card-row-tone: var(--sl-color-violet-700); }
+    &[data-tone="red"] { --card-row-tone: var(--sl-color-red-700); }
+    &[data-tone="green"] { --card-row-tone: var(--sl-color-green-800); }
+    &[data-tone="multicolor"] { --card-row-tone: var(--sl-color-amber-800); }
+    &[data-tone="artifact"] { --card-row-tone: var(--sl-color-cyan-800); }
+    &[data-tone="colorless"] { --card-row-tone: var(--sl-color-neutral-600); }
+    &[data-tone="land"] { --card-row-tone: var(--sl-color-orange-700); }
+}

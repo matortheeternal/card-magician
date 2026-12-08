@@ -1,6 +1,8 @@
 import { initializeCardFace } from './domain/cardTraits/initializeCardFace.js';
 import * as textStructures from './domain/cardTraits/textStructures.js';
 import './ui/editSetSymbol/editSetSymbol.css';
+import cardRowTone from './ui/listView/cardRowTone.js';
+import './ui/listView/cardRowTones.css';
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';
 import CardInspector from './domain/inspections/CardInspector.js';
@@ -256,6 +258,10 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get columns() {
         return buildColumns();
+    }
+
+    cardRowTone(card) {
+        return cardRowTone(card);
     }
 
     get statisticsComponent() { return 'cm-magic-statistics'; }

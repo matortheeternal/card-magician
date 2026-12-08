@@ -28,13 +28,19 @@ const fields = [
         description: L`Adjust spacing in the card list.`
     },
     {
+        id: 'rowColors',
+        label: L`Card list colors`,
+        description: L`Color card list rows by the card's colors.`
+    },
+    {
         id: 'contrast',
         label: L`Contrast`,
         description: L`Strengthen text, field borders, selection, and focus.`
     }
 ].map(field => ({ ...field, type: 'radio', options: appearanceOptions[field.id] }));
 
-const quickFields = fields.filter(field => field.id !== 'density').map(field => (
+const QUICK_EXCLUDED = new Set(['density', 'rowColors']);
+const quickFields = fields.filter(field => !QUICK_EXCLUDED.has(field.id)).map(field => (
     field.id === 'theme' ? { ...field, type: 'select' } : field
 ));
 

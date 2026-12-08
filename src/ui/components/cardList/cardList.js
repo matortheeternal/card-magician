@@ -144,6 +144,7 @@ export default class CardList extends ReactiveComponent {
 
     render() {
         this.innerHTML = html;
+        this.listView.rowTone = card => activeGame.cardRowTone?.(card);
         this.listView.columns = activeGame.columns;
     }
 

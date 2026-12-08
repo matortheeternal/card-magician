@@ -91,6 +91,7 @@ export default class ListView extends ReactiveComponent {
             const oldRow = oldRowMap.get(row);
             return {
                 data,
+                tone: this.rowTone?.(row) ?? null,
                 selected: oldRow?.selected || false,
                 lastSelected: oldRow?.lastSelected || false,
                 original: row

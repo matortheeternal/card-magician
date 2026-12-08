@@ -14,13 +14,14 @@ export function getAppearance() {
 }
 
 function applyAppearance() {
-    const { scheme, theme, density, contrast } = preferences;
+    const { scheme, theme, density, contrast, rowColors } = preferences;
     const resolvedSystemScheme = systemDark.matches ? 'dark' : 'light';
     const mode = scheme === 'system' ? resolvedSystemScheme : scheme;
     const { body } = document;
     Object.assign(body.dataset, {
         appearanceScheme: mode, appearanceTheme: theme,
-        cardListDensity: density, appearanceContrast: contrast
+        cardListDensity: density, appearanceContrast: contrast,
+        cardRowColors: rowColors
     });
     body.classList.toggle('sl-theme-dark', mode === 'dark');
     body.classList.toggle('sl-theme-light', mode === 'light');

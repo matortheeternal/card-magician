@@ -79,6 +79,7 @@ export default class ListViewViewport {
         const row = document.createElement('tr');
         row.dataset.rowIndex = index;
         row.setAttribute('aria-rowindex', index + 2);
+        if (model.tone) row.dataset.tone = model.tone;
         row.addEventListener('click', event => this.onRowClick(event, model));
         for (const column of this.list.activeColumns) {
             const content = document.createElement('div');

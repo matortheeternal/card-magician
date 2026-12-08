@@ -28,11 +28,16 @@ export const appearanceOptions = {
     contrast: [
         { id: 'standard', name: L`Standard` },
         { id: 'increased', name: L`Increased` }
+    ],
+    rowColors: [
+        { id: 'colored', name: L`Colored` },
+        { id: 'plain', name: L`Plain` }
     ]
 };
 
 export const appearanceDefaults = Object.freeze({
-    scheme: 'dark', theme: 'classic', density: 'standard', contrast: 'standard'
+    scheme: 'dark', theme: 'classic', density: 'standard', contrast: 'standard',
+    rowColors: 'colored'
 });
 
 export function normalizeAppearance(stored) {
