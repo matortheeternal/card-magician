@@ -69,6 +69,7 @@ function showMainUI() {
 
             <sl-tab-panel name="cards">
                 <cm-display-card class="drawer-left"></cm-display-card>
+                <cm-pane-resizer></cm-pane-resizer>
                  <cm-card-list></cm-card-list>
                  <cm-card-form class="drawer-right"></cm-card-form>
             </sl-tab-panel>

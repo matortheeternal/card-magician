@@ -12,6 +12,10 @@ cm-layout-settings {
         margin-bottom: var(--sl-spacing-x-small);
     }
 
+    [field-id="cardZoom"] sl-input::part(base) {
+        max-width: 10rem;
+    }
+
     footer {
         display: flex;
         gap: var(--sl-spacing-small);

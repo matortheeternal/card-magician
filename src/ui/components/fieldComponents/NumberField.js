@@ -24,6 +24,7 @@ export default class NumberField extends FieldComponent {
                 step="${esc(this.field.step ?? '1')}"
                 placeholder="${esc(this.field.placeholder || '')}"
                 label="${esc(this.field.label || '')}"
+                help-text="${esc(this.field.description || '')}"
             ></sl-input>
         `;
         this.loadValue();

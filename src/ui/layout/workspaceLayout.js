@@ -13,6 +13,16 @@ export function getLayout() {
     return preferences;
 }
 
+function applyCardZoom(cardZoom) {
+    const { body } = document;
+    body.dataset.cardPreviewSize = cardZoom ? 'custom' : 'auto';
+    body.style.setProperty('--cm-card-zoom', String((cardZoom ?? 100) / 100));
+}
+
+function applyLayout() {
+    applyCardZoom(preferences.cardZoom);
+}
+
 async function applyUiZoom() {
     await platform.setZoomFactor(Number(preferences.uiZoom) / 100)
         .catch(error => report('zoom', error));
@@ -23,12 +33,14 @@ export async function initializeLayout() {
         .catch(error => report('load', error));
     preferences = normalizeLayout(stored);
     registerPendingSave(save);
+    applyLayout();
     await applyUiZoom();
 }
 
 export async function updateLayout(values) {
     const previousZoom = preferences.uiZoom;
     preferences = normalizeLayout({ ...preferences, ...values });
+    applyLayout();
     if (previousZoom !== preferences.uiZoom) await applyUiZoom();
     await save();
 }

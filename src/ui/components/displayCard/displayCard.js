@@ -44,8 +44,16 @@ export default class DisplayCard extends ReactiveComponent {
     }
 
     applyTransform() {
-        const scaleFactor = Math.min(1, this.viewport.offsetWidth / 375);
+        const scaleFactor = this.viewport.offsetWidth / this.canvas.offsetWidth;
         this.canvas.style.transform = `scale(${scaleFactor})`;
+    }
+
+    get cardWidth() {
+        return this.canvas.offsetWidth;
+    }
+
+    get zoom() {
+        return 100 * this.viewport.offsetWidth / this.cardWidth;
     }
 
     bind() {

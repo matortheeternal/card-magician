@@ -35,6 +35,7 @@ cm-display-card .buttons-container {
 }
 
 cm-display-card .card-viewport {
+    flex: none;
     position: relative;
     overflow: hidden;
     max-width: 100%;
@@ -60,5 +61,31 @@ cm-display-card .card-canvas {
 @media (max-width: 1440px) {
     cm-display-card {
         min-width: 316px;
+    }
+}
+
+body.layout-desktop[data-card-preview-size="custom"] {
+    cm-display-card {
+        flex: none;
+        scrollbar-gutter: stable;
+        min-width: 0;
+        width: fit-content;
+        max-width: calc(100% - 30em - 16rem);
+    }
+
+    &.layout-compact cm-display-card {
+        max-width: calc(100% - 16rem);
+    }
+
+    cm-display-card .card-viewport {
+        width: calc(var(--card-width) * var(--cm-card-zoom));
+    }
+
+    cm-display-card .card-canvas {
+        margin: 0;
+    }
+
+    cm-display-card cm-card-properties {
+        contain: inline-size;
     }
 }

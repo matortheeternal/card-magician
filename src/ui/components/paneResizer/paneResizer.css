@@ -1,0 +1,22 @@
+cm-pane-resizer {
+    flex: none;
+    width: var(--sl-spacing-2x-small);
+    cursor: col-resize;
+    touch-action: none;
+    background-color: var(--cm-preview-surface);
+    transition: background-color var(--sl-transition-fast);
+
+    &:hover, &:focus-visible, body.resizing-pane & {
+        background-color: var(--sl-color-primary-600);
+        outline: none;
+    }
+}
+
+body.resizing-pane {
+    cursor: col-resize;
+    user-select: none;
+}
+
+.layout-mobile cm-pane-resizer {
+    display: none;
+}
