@@ -11,7 +11,8 @@ describe('Template field values', () => {
         };
         applyTemplateFieldValues(card, ['front', 'back']);
         expect(card.front).toEqual({
-            template: 'magic/M15/Token', rarity: 'token', name: 'Soldier'
+            template: 'magic/M15/Token', rarity: 'token', centerText: 'short',
+            name: 'Soldier'
         });
         expect(card.back.rarity).toBe('emblem');
     });

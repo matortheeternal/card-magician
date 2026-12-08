@@ -10,7 +10,7 @@
   "autoMatch": {
     "superType": ["Token"]
   },
-  "fieldValues": { "rarity": "token" },
+  "fieldValues": { "rarity": "token", "centerText": "short" },
   "card": [
     "magic/M15/CardLayout",
     "magic/M15/TokenFrame",
