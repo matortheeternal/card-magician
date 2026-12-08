@@ -17,6 +17,7 @@ const shellFiles = {
 };
 
 async function copyShellFiles(outdir) {
+    await fs.cp('resources/icons', path.join(outdir, 'icons'), { recursive: true });
     for (const [target, source] of Object.entries(shellFiles)) {
         const destination = path.join(outdir, target);
         await fs.mkdir(path.dirname(destination), { recursive: true });

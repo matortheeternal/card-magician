@@ -71,12 +71,30 @@ export default class ProjectSelect extends ReactiveComponent {
         this.handleEvents('click', {
             newProject: () => this.emit('cm-project-select-new'),
             openProject: () => this.emit('cm-project-select-browse'),
-            openRecent: event => this.openRecent(event.target)
+            openRecent: event => this.openRecent(event.target),
+            openSearch: () => this.openSearch(),
+            closeSearch: () => this.closeSearch()
         });
         this.on('sl-select', event => {
             if (event.detail.item.value === 'mse') this.emit('cm-project-select-import');
         });
         this.on('sl-input', () => this.renderProjects());
+        this.on('keydown', event => {
+            if (event.key === 'Escape' && this.hasAttribute('data-search-open'))
+                this.closeSearch();
+        });
+    }
+
+    openSearch() {
+        this.setAttribute('data-search-open', '');
+        this.searchInput.focus();
+    }
+
+    closeSearch() {
+        this.removeAttribute('data-search-open');
+        if (!this.searchInput.value) return;
+        this.searchInput.value = '';
+        this.renderProjects();
     }
 
     openRecent(target) {
@@ -141,11 +159,17 @@ export default class ProjectSelect extends ReactiveComponent {
     render() {
         this.innerHTML = (
             `<header>
+                <sl-icon-button class="search-toggle" name="search"
+                    label="${L`Search projects`}" data-click-action="openSearch">
+                </sl-icon-button>
                 <sl-input type="search" clearable
                     placeholder="${L`Search projects`}"
                     aria-label="${L`Search projects`}">
                     <sl-icon slot="prefix" name="search"></sl-icon>
                 </sl-input>
+                <sl-icon-button class="search-close" name="x-lg"
+                    label="${L`Close search`}" data-click-action="closeSearch">
+                </sl-icon-button>
                 <sl-button variant="primary" data-click-action="newProject">
                     ${L`New`}
                 </sl-button>

@@ -4,7 +4,7 @@ const SHELL_URLS = [
     '/', '/index.html', '/js/shell.js', '/js/main.js', '/css/main.css',
     '/manifest.webmanifest', '/favicon.ico', '/icons/icon-192.png', '/icons/icon-512.png'
 ];
-const SHELL_PREFIXES = ['/shoelace/'];
+const SHELL_PREFIXES = ['/shoelace/', '/icons/'];
 
 function isShellRequest(request) {
     const url = new URL(request.url);

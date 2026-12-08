@@ -14,5 +14,35 @@ cm-start-nav > nav {
 
 .layout-mobile cm-start-nav > nav {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    > button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    &[data-fade-right] {
+        mask-image: linear-gradient(
+            to right, #000 calc(100% - 2rem), transparent 100%
+        );
+    }
+
+    &[data-fade-left] {
+        mask-image: linear-gradient(
+            to right, transparent 0, #000 1.5rem
+        );
+    }
+
+    &[data-fade-left][data-fade-right] {
+        mask-image: linear-gradient(
+            to right, transparent 0, #000 1.5rem,
+            #000 calc(100% - 2rem), transparent 100%
+        );
+    }
 }
