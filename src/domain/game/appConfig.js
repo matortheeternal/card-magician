@@ -18,13 +18,34 @@ async function readStoredConfig(gameId) {
     }
 }
 
+async function checkProjectStatus(filePath) {
+    try {
+        return (await platform.checkFileExists(filePath)) ? 'exists' : 'missing';
+    } catch (error) {
+        if (error.code === 'ACCESS_DENIED') return 'denied';
+        log('startup').warn(`Could not check project ${filePath}`, error);
+        return 'denied';
+    }
+}
+
 async function findExistingProjects(projects) {
     const existing = [];
     for (const project of Array.isArray(projects) ? projects : []) {
-        if (await platform.checkFileExists(project.filePath))
+        if ((await checkProjectStatus(project.filePath)) === 'exists')
             existing.push(project);
     }
     return existing;
+}
+
+async function pruneMissingProjects(projects, deniedPaths) {
+    const kept = [];
+    for (const project of Array.isArray(projects) ? projects : []) {
+        const status = await checkProjectStatus(project.filePath);
+        if (status === 'missing') continue;
+        if (status === 'denied') deniedPaths.add(project.filePath);
+        kept.push(project);
+    }
+    return kept;
 }
 
 function prependRecent(entries, entry) {
@@ -46,6 +67,7 @@ export default class AppConfig {
     #write = Promise.resolve();
     #activeWrites = 0;
     #recentProjectsChangedCallbacks = [];
+    #deniedPaths = new Set();
     #loadPromise;
 
     constructor(gameId) {
@@ -63,9 +85,12 @@ export default class AppConfig {
 
     async load() {
         this.#data = await readStoredConfig(this.gameId);
-        this.#data.recentProjects = await findExistingProjects(this.#data.recentProjects);
-        this.#data.recentMoveTargets = await findExistingProjects(
-            this.#data.recentMoveTargets
+        this.#deniedPaths.clear();
+        this.#data.recentProjects = await pruneMissingProjects(
+            this.#data.recentProjects, this.#deniedPaths
+        );
+        this.#data.recentMoveTargets = await pruneMissingProjects(
+            this.#data.recentMoveTargets, this.#deniedPaths
         );
         this.queueSave();
     }
@@ -83,7 +108,8 @@ export default class AppConfig {
     }
 
     get recentProjects() {
-        return this.#data?.recentProjects?.slice() || [];
+        return (this.#data?.recentProjects || [])
+            .filter(project => !this.#deniedPaths.has(project.filePath));
     }
 
     async addRecentProject() {
@@ -103,7 +129,8 @@ export default class AppConfig {
     }
 
     get recentMoveTargets() {
-        return this.#data?.recentMoveTargets?.slice() || [];
+        return (this.#data?.recentMoveTargets || [])
+            .filter(project => !this.#deniedPaths.has(project.filePath));
     }
 
     async addRecentMoveTarget({ filePath, title }) {
