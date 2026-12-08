@@ -8,6 +8,14 @@ cm-project-stats {
     color: var(--sl-color-neutral-900);
 
     h1 { margin: 0; font-size: var(--sl-font-size-x-large); }
+    .stats-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--sl-spacing-medium);
+    }
+    .stats-page-toggle[hidden] { display: none; }
     p { margin: 0.4rem 0; }
     .stats-summary, .stats-scope {
         font-size: var(--sl-font-size-small);

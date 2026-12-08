@@ -127,12 +127,15 @@ export default class CardMagicianGame {
     get columns() { return []; }
 
     /**
-     * Custom element name for the game's default Statistics page.
+     * Pages offered by the Statistics workspace, in the order of its page toggle.
+     * The workspace shows the first page initially and offers a toggle only when
+     * more than one page is provided.
      *
-     * @returns {string|null}
-     *   Registered custom element name, or null when statistics are not provided.
+     * @returns {Array<StatisticsPage>}
+     *   Pages naming registered custom elements, or an empty array when the game
+     *   does not provide statistics.
      */
-    get statisticsComponent() { return null; }
+    get statisticsPages() { return []; }
 
     /**
      * Registers a SerializerAdapter constructed by a passed factory

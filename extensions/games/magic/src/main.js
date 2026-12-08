@@ -49,6 +49,7 @@ import stampKinds from './domain/stamps/stampKinds.js';
 import { collectionReferences } from './domain/references/referenceRegistry.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
 
+const L = localize('game-magic-statistics');
 const KEYWORD_INDEX_PENDING = Symbol();
 const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
 
@@ -287,7 +288,11 @@ export default class MagicTheGathering extends CardMagicianGame {
         return cardRowTone(card);
     }
 
-    get statisticsComponent() { return 'cm-magic-statistics'; }
+    get statisticsPages() {
+        return [
+            { id: 'project', label: L`Project`, component: 'cm-magic-statistics' }
+        ];
+    }
 
     get defaultTemplateId() {
         return 'magic/M15/Main';

@@ -20,6 +20,12 @@ export type StatisticsDimension = {
     compare?: (a: CategoryId, b: CategoryId) => number;
 };
 
+export type StatisticsPage = {
+    id: string;
+    label: string;
+    component: string;
+};
+
 export type StatisticsField = {
     label: string;
     value: (record: any) => number | null;

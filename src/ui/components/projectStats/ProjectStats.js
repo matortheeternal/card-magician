@@ -16,18 +16,45 @@ function cardCountLabel(count) {
     return L`${count} cards`;
 }
 
-function createGamePage(game) {
-    if (game?.statisticsComponent)
-        return document.createElement(game.statisticsComponent);
+function createPage(page) {
+    const element = document.createElement(page.component);
+    element.dataset.pageId = page.id;
+    return element;
+}
+
+function createPageButton(page) {
+    const button = document.createElement('sl-button');
+    button.dataset.pageId = page.id;
+    button.dataset.clickAction = 'showPage';
+    button.textContent = page.label;
+    return button;
+}
+
+function createUnsupportedMessage() {
     const message = document.createElement('p');
     message.textContent = L`This game does not provide statistics yet.`;
     return message;
 }
 
+function createPages(pages) {
+    if (!pages.length) return [createUnsupportedMessage()];
+    return pages.map(createPage);
+}
+
+function pageId(event) {
+    return event.target.closest('[data-page-id]').dataset.pageId;
+}
+
 export default class ProjectStats extends ReactiveComponent {
     get workspaceTabs() { return document.querySelector('#workspace-tabs'); }
     get scrollRegion() { return this.querySelector('.stats-main'); }
-    get page() { return this.querySelector('.stats-page'); }
+    get pageContainer() { return this.querySelector('.stats-page'); }
+    get pageToggle() { return this.querySelector('.stats-page-toggle'); }
+    get pageButtons() { return this.pageToggle.querySelectorAll('sl-button'); }
+    get pages() { return this.pageContainer.querySelectorAll('[data-page-id]'); }
+    get activePage() {
+        return this.pageContainer.querySelector('[data-page-id]:not([hidden])');
+    }
     get scope() { return this.querySelector('.stats-scope'); }
     get summary() { return this.querySelector('.stats-summary'); }
     get emptyMessage() { return this.querySelector('.stats-empty'); }
@@ -45,6 +72,8 @@ export default class ProjectStats extends ReactiveComponent {
                 <header class="stats-header">
                     <div><h1>${L`Project statistics`}</h1>
                         <p class="stats-summary"></p></div>
+                    <sl-button-group class="stats-page-toggle"
+                        label="${L`Statistics page`}" hidden></sl-button-group>
                 </header>
                 <p class="stats-scope" hidden></p>
                 <p class="stats-empty" hidden>
@@ -56,6 +85,9 @@ export default class ProjectStats extends ReactiveComponent {
     }
 
     bind() {
+        this.handleEvents('click', {
+            showPage: event => this.showPage(pageId(event))
+        });
         this.on('chart-selection', event => this.showSelection(event));
         this.on('card-activated', event => this.openCard(event));
         this.unsubscribeProject = onActiveProjectChanged(project => {
@@ -97,8 +129,23 @@ export default class ProjectStats extends ReactiveComponent {
     updateGame(game) {
         if (this.game === game) return;
         this.game = game;
-        this.page.replaceChildren(createGamePage(game));
-        this.scope.textContent = this.page.firstElementChild?.countingPolicy || '';
+        const pages = game?.statisticsPages ?? [];
+        this.pageToggle.replaceChildren(...pages.map(createPageButton));
+        this.pageToggle.hidden = pages.length < 2;
+        this.pageContainer.replaceChildren(...createPages(pages));
+        this.showPage(pages[0]?.id);
+    }
+
+    showPage(pageId) {
+        for (const page of this.pages) page.hidden = page.dataset.pageId !== pageId;
+        for (const button of this.pageButtons)
+            button.variant = button.dataset.pageId === pageId ? 'primary' : 'default';
+        this.cardsPanel.clear();
+        this.updateScope();
+    }
+
+    updateScope() {
+        this.scope.textContent = this.activePage?.describeScope?.(this.context) || '';
         this.scope.hidden = !this.scope.textContent;
     }
 
@@ -118,6 +165,7 @@ export default class ProjectStats extends ReactiveComponent {
         this.context = { registry, project: this.project, ...prepared };
         this.summary.textContent = cardCountLabel(prepared.records.length);
         this.emptyMessage.hidden = prepared.records.length > 0;
+        this.updateScope();
         for (const chart of this.charts) chart.requestUpdate();
     }
 }
