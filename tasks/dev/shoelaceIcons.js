@@ -7,9 +7,10 @@ export const shoelaceIcons = [
     'arrow-counterclockwise', 'arrow-down', 'arrow-left', 'arrow-left-right',
     'arrow-repeat', 'arrow-up', 'arrows-fullscreen', 'box-arrow-up',
     'check-circle', 'chevron-contract', 'chevron-expand',
-    'chevron-left', 'chevron-right', 'circle', 'circle-half',
+    'chevron-left', 'chevron-right', 'circle', 'circle-half', 'clipboard',
     'collection', 'discord', 'download', 'exclamation-circle',
     'exclamation-triangle', 'eye', 'eye-slash',
-    'folder2-open', 'heart', 'image', 'info-circle', 'list', 'lock', 'pencil', 'plus-lg',
-    'scissors', 'search', 'trash', 'trash3', 'unlock', 'x-lg'
+    'folder2-open', 'heart', 'image', 'info-circle', 'list', 'lock', 'pencil',
+    'play-fill', 'plus-lg', 'scissors', 'search', 'stop-fill', 'trash', 'trash3',
+    'unlock', 'x-lg'
 ];

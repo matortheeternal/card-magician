@@ -1,3 +1,5 @@
+import platform from '../../../shared/platformAdapter.js';
+
 const L = localize('start-screen');
 
 function startTab(id, label, tagName = 'cm-under-construction') {
@@ -7,7 +9,9 @@ function startTab(id, label, tagName = 'cm-under-construction') {
 export function getStartTabs() {
     return [
         startTab('projects', L`Projects`, 'cm-project-select'),
-        startTab('remote-design', L`Remote Design`),
+        ...(platform.canHostRemoteServer
+            ? [startTab('remote-design', L`Remote Design`, 'cm-remote-design-settings')]
+            : []),
         startTab('customize', L`Customize`, 'cm-start-customize'),
         startTab('extensions', L`Extensions`, 'cm-extension-settings'),
         startTab('learn', L`Learn`)

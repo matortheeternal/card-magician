@@ -61,7 +61,7 @@ body:has(cm-start-screen) {
     }
 }
 
-cm-start-screen > section:has(> cm-start-customize) {
+cm-start-screen > section:has(> :is(cm-start-customize, cm-remote-design-settings)) {
     overflow-y: auto;
 }
 

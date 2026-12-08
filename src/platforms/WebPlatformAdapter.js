@@ -89,6 +89,30 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return false;
     }
 
+    get canHostRemoteServer() {
+        return false;
+    }
+
+    getRemoteServerStatus() {
+        return unsupported('Hosting a remote server');
+    }
+
+    updateRemoteServerConfig(changes) {
+        return unsupported('Hosting a remote server');
+    }
+
+    startRemoteServer() {
+        return unsupported('Hosting a remote server');
+    }
+
+    stopRemoteServer() {
+        return unsupported('Hosting a remote server');
+    }
+
+    createRemotePairingCode() {
+        return unsupported('Hosting a remote server');
+    }
+
     async chooseProject(label) {
         const { chooseProject } = await loadProjectDialogs();
         return chooseProject(this, label);

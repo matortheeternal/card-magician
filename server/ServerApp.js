@@ -26,7 +26,7 @@ export default class ServerApp {
     constructor({ paths, config, policy, version }) {
         Object.assign(this, { paths, config, policy, version });
         this.files = new FileSystem(paths.appData);
-        this.storage = new Storage(paths.appData);
+        this.storage = new Storage(config.storagePath ?? paths.appData);
         this.devices = new DeviceStore(paths.devices);
         this.invitations = new PairingInvitations(paths.invitations);
         this.hosts = new HostPolicy(config);

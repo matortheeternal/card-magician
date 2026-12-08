@@ -42,6 +42,30 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return true;
     }
 
+    get canHostRemoteServer() {
+        return true;
+    }
+
+    getRemoteServerStatus() {
+        return call('getRemoteServerStatus');
+    }
+
+    updateRemoteServerConfig(changes) {
+        return call('updateRemoteServerConfig', changes);
+    }
+
+    startRemoteServer() {
+        return call('startRemoteServer');
+    }
+
+    stopRemoteServer() {
+        return call('stopRemoteServer');
+    }
+
+    createRemotePairingCode() {
+        return call('createRemotePairingCode');
+    }
+
     chooseProject(label) {
         return this.openSingleFileDialog(label, projectFilters());
     }

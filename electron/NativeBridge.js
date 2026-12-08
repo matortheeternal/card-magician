@@ -6,6 +6,7 @@ import { launchSvgEditor } from './launchSvgEditor.js';
 import FileSystem from '../host/FileSystem.js';
 import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
+import RemoteServer from './RemoteServer.js';
 import { origin } from './ResourceServer.js';
 
 const fileOperations = [
@@ -21,13 +22,17 @@ export default class NativeBridge {
         this.files = new FileSystem(environment.paths.content);
         this.storage = new Storage(environment.paths.data);
         this.registry = new ExtensionRegistry(environment);
+        this.remoteServer = new RemoteServer(environment);
         this.operations = this.createOperations();
         this.fileWatches = new FileWatchSet(event => this.sendFileWatchEvent(event));
         window.webContents.on('did-start-navigation', (_event, _url, inPlace, main) => {
             if (main && !inPlace) this.closeFileWatchers();
         });
         window.webContents.on('render-process-gone', () => this.closeFileWatchers());
-        window.on('closed', () => this.closeFileWatchers());
+        window.on('closed', () => {
+            this.closeFileWatchers();
+            void this.remoteServer.stop();
+        });
     }
 
     trusted(event, bootstrap = false) {
@@ -106,7 +111,15 @@ export default class NativeBridge {
                 (await this.applicationUpdates())?.requestInstall(this.lifecycle);
             },
             readyToClose: () => this.lifecycle.readyToClose(),
-            terminateApp: code => this.lifecycle.exit(code)
+            terminateApp: async code => {
+                await this.remoteServer.stop();
+                return this.lifecycle.exit(code);
+            },
+            getRemoteServerStatus: () => this.remoteServer.getStatus(),
+            updateRemoteServerConfig: changes => this.remoteServer.updateConfig(changes),
+            startRemoteServer: () => this.remoteServer.start(),
+            stopRemoteServer: () => this.remoteServer.stop(),
+            createRemotePairingCode: () => this.remoteServer.createPairingCode()
         });
 
         this.addTestOperations(operations);

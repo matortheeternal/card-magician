@@ -1,0 +1,71 @@
+cm-remote-design-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-x-large);
+    max-width: 40rem;
+    height: fit-content;
+    padding-bottom: var(--sl-spacing-x-large);
+
+    > section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-medium);
+
+        > header {
+            display: flex;
+            align-items: center;
+            gap: var(--sl-spacing-small);
+        }
+
+        h3, p {
+            margin: 0;
+        }
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-medium);
+    }
+
+    .server-actions, .tailscale-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-small);
+    }
+}
+
+cm-remote-pairing-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--sl-spacing-large);
+    padding: var(--sl-spacing-medium);
+    border: 1px solid var(--sl-input-border-color);
+    border-radius: var(--sl-border-radius-medium);
+    background: var(--sl-color-neutral-50);
+
+    .qr-frame {
+        padding: var(--sl-spacing-small);
+        border-radius: var(--sl-border-radius-small);
+        background: #ffffff;
+    }
+
+    .pairing-details {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 16rem;
+        gap: var(--sl-spacing-small);
+        min-width: 0;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .pairing-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-small);
+    }
+}
