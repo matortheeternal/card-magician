@@ -49,6 +49,18 @@ form-group {
     > .full-width {
         grid-column: 1 / -1;
     }
+
+    > form-field:has(> cm-switch-field, > cm-checkbox-field) {
+        align-self: end;
+
+        > cm-switch-field,
+        > cm-checkbox-field {
+            display: flex;
+            align-items: center;
+            min-height: var(--sl-input-height-small);
+            margin-bottom: 0;
+        }
+    }
 }
 
 form-group[optional][active] {

@@ -45,13 +45,21 @@ export default class PrintPdfExporter extends CardMagicianExporter {
         }, {
             id: 'cropMarks',
             label: L`Crop Marks`,
-            type: 'switch',
-            default: true
+            type: 'select',
+            default: 'show',
+            options: [
+                { id: 'show', name: L`Show` },
+                { id: 'hide', name: L`Hide` }
+            ]
         }, {
             id: 'printBacks',
             label: L`Print Card Backs`,
-            type: 'switch',
-            default: true,
+            type: 'select',
+            default: 'yes',
+            options: [
+                { id: 'yes', name: L`Yes` },
+                { id: 'no', name: L`No` }
+            ],
             hint: L`Adds an alternating mirrored back page after each front page
                     so card backs line up when laminated or printed duplex.`
         }];
@@ -81,9 +89,17 @@ export default class PrintPdfExporter extends CardMagicianExporter {
         );
     }
 
+    get showCropMarks() {
+        return this.config.cropMarks === 'show' || this.config.cropMarks === true;
+    }
+
+    get includeCardBacks() {
+        return this.config.printBacks === 'yes' || this.config.printBacks === true;
+    }
+
     get sheetConfig() {
         return {
-            backFaceMode: this.config.printBacks ? 'separate' : 'adjacent',
+            backFaceMode: this.includeCardBacks ? 'separate' : 'adjacent',
             columns: this.layout.columns,
             rows: this.layout.rows,
             gap: 0,
@@ -146,7 +162,7 @@ export default class PrintPdfExporter extends CardMagicianExporter {
         const options = { width: this.renderer.renderWidth };
         for await (const { cardCanvas } of sheet.cardOutputs(options))
             await this.printFace(page, slotIndex++, cardCanvas);
-        if (this.config.cropMarks) page.drawCropMarks();
+        if (this.showCropMarks) page.drawCropMarks();
     }
 
     partitionBackSlots(sheet) {
@@ -189,7 +205,7 @@ export default class PrintPdfExporter extends CardMagicianExporter {
         const { customBacks, customSlots, defaultSlots } = this.partitionBackSlots(sheet);
         await this.printDefaultBacks(document, page, defaultSlots);
         await this.printCustomBacks(page, customBacks, customSlots);
-        if (this.config.cropMarks) page.drawCropMarks();
+        if (this.showCropMarks) page.drawCropMarks();
     }
 
     async printFace(page, slotIndex, cardCanvas) {

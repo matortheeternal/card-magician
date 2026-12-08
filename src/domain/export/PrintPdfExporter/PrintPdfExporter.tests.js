@@ -56,7 +56,8 @@ describe('PrintPdfExporter', () => {
 
     it('enables printing card backs by default', () => {
         const exporter = createExporter();
-        expect(exporter.config.printBacks).toBe(true);
+        expect(exporter.config.printBacks).toBe('yes');
+        expect(exporter.includeCardBacks).toBe(true);
     });
 
     it('alternates front and back pages across sheets when enabled', async () => {
@@ -128,7 +129,7 @@ describe('PrintPdfExporter', () => {
             ],
             backImageUrl: createBackDataUrl()
         };
-        const exporter = createExporter({ pageSize: 'a4', printBacks: false });
+        const exporter = createExporter({ pageSize: 'a4', printBacks: 'no' });
         const pdf = await collectPdf(exporter);
 
         expect(pdf.getPageCount()).toBe(1);

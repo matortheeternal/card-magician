@@ -14,11 +14,15 @@ export default class DraftmancerExporter extends CardMagicianExporter {
             hint: L`The base URL where the project's dist folder will be hosted.`
         }, {
             id: 'withReplacement',
-            label: L`Draft With Replacement`,
-            type: 'switch',
-            default: true,
-            hint: L`Allows each card to appear any number of times in a draft.
-                    Disable to include each card only once.`
+            label: L`Card Copies in Draft`,
+            type: 'select',
+            default: 'withReplacement',
+            options: [
+                { id: 'withReplacement', name: L`Unlimited (with replacement)` },
+                { id: 'withoutReplacement', name: L`One copy each (without replacement)` }
+            ],
+            hint: L`Controls whether each card can appear any number of times in a draft
+                    or only once.`
         }];
     }
 

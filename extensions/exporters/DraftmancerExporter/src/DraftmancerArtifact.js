@@ -38,10 +38,15 @@ export default class DraftmancerArtifact extends ExportArtifact {
         ]));
     }
 
+    get draftWithReplacement() {
+        const value = this.config.withReplacement;
+        return value === 'withReplacement' || value === true;
+    }
+
     createSettings(layout) {
         return {
             name: this.project.title || this.project.setCode,
-            withReplacement: Boolean(this.config.withReplacement),
+            withReplacement: this.draftWithReplacement,
             layouts: {
                 [LAYOUT_NAME]: { weight: 1, slots: layout.slots }
             }
