@@ -22,6 +22,10 @@ cm-display-card {
     gap: var(--sl-spacing-small);
 }
 
+cm-display-card cm-card-properties {
+    flex: none;
+}
+
 cm-display-card .buttons-container {
     display: flex;
     flex-direction: row;
