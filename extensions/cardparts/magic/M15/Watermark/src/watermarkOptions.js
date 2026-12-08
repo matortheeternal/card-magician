@@ -60,6 +60,7 @@ export default () => ([
     watermarkGuildGroup('mana-pair',      { colored: true }),
     watermarkGuildGroup('ravnica'),
     watermarkGuildGroup('og-ravnica'),
+    watermarkGuildGroup('ancient-ravnica'),
     watermarkGroup('strixhaven', [
         watermark('strixhaven/lorehold',    L`Lorehold`),
         watermark('strixhaven/prismari',    L`Prismari`),
