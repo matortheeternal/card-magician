@@ -31,7 +31,7 @@ function createSummary(data, index, activate) {
 function createHeader(table, data, index) {
     const row = table.createTHead().insertRow();
     const labels = [
-        data.rowLabel, data.columns[index].label, data.measureLabel, L`Percentage`
+        data.rowLabel, data.columns[index].label, L`Total`, L`Percentage`
     ];
     for (const label of labels) {
         const cell = document.createElement('th');
