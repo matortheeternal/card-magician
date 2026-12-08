@@ -1,0 +1,107 @@
+import { useGame } from '../../../../../../src/shared/testing/gameFixture.js';
+import {
+    prepareStatisticsRecords
+} from '../../../../../../src/domain/statistics/prepareStatisticsRecords.js';
+import {
+    queryStatistics
+} from '../../../../../../src/domain/statistics/queryStatistics.js';
+import {
+    resolveChartDefinition
+} from '../../../../../../src/domain/statistics/chartDefinition.js';
+import '../../../../../../src/ui/components/chart/renderers/builtins.js';
+import reports from './asFanReports.json';
+import { colorPairsWithin } from './colorPairs.js';
+import { fixingColors } from './fixing.js';
+import { isCreatureRemoval, isRemoval, removalMethods } from './removal.js';
+
+describe('Magic as-fan classification', () => {
+    it('classifies removal by reach and method', () => {
+        const tags = new Set(['removal-creature', 'burn-creature', 'removal-fight']);
+        expect(isRemoval(tags)).toBeTrue();
+        expect(isCreatureRemoval(tags)).toBeTrue();
+        expect(removalMethods(tags)).toEqual(['damage', 'fight']);
+        const enchantmentRemoval = new Set(['removal-enchantment']);
+        expect(isRemoval(enchantmentRemoval)).toBeTrue();
+        expect(isCreatureRemoval(enchantmentRemoval)).toBeFalse();
+    });
+
+    it('detects fixing from produced colors and any-color tags', () => {
+        expect(fixingColors(['W', 'U', 'C'], new Set())).toEqual(['w', 'u']);
+        expect(fixingColors(['G', 'C'], new Set())).toEqual([]);
+        expect(fixingColors([], new Set(['tutor-land-basic'])))
+            .toEqual([...'wubrg']);
+    });
+
+    it('finds every color pair within a color set', () => {
+        expect(colorPairsWithin('wub')).toEqual(['wu', 'ub', 'wb']);
+        expect(colorPairsWithin('g')).toEqual([]);
+    });
+});
+
+describe('Magic as-fan statistics', () => {
+    useGame('magic');
+
+    function makeCard(front, tags = []) {
+        return new activeGame.Card({ front: { rarity: 'common', ...front }, tags });
+    }
+
+    function prepareProject() {
+        const project = new activeGame.Project();
+        project.cards = [
+            makeCard({ name: 'Murder', manaCost: '1BB', superType: 'Instant' },
+                     ['removal-creature', 'removal-destroy']),
+            makeCard({ name: 'Bear', manaCost: '1G', superType: 'Creature',
+                subType: 'Bear', power: '2', toughness: '2' }),
+            makeCard({ name: 'Charm', manaCost: 'WU', superType: 'Instant',
+                rarity: 'uncommon' }),
+            makeCard({ name: 'Dual', superType: 'Land',
+                rulesText: '{T}: Add {W} or {U}.' }),
+            makeCard({ name: 'Bear Token', superType: 'Token Creature',
+                subType: 'Bear', power: '2', toughness: '2' })
+        ];
+        project.pack = [
+            { label: 'Commons', count: 4, pool: [{ expression: 'r=c', weight: 1 }] },
+            { label: 'Uncommons', count: 1, pool: [{ expression: 'r=u', weight: 1 }] },
+            { label: 'Mythics', count: 1, pool: [{ expression: 'r=m', weight: 1 }] }
+        ];
+        const registry = activeGame.statistics;
+        const filter = (cards, query) => activeGame.filter(cards, query);
+        return { registry, ...prepareStatisticsRecords(registry, project, filter) };
+    }
+
+    function query(registry, records, id, view) {
+        const resolved = resolveChartDefinition(registry, reports[id], { view });
+        return queryStatistics(records, registry, resolved.query);
+    }
+
+    it('excludes tokens from pack totals without renormalizing slots', () => {
+        const { registry, records, emptyPools } = prepareProject();
+        const token = records.find(record => record.name === 'Bear Token');
+        expect(token.packRate).toBeNull();
+        expect(records.find(record => record.name === 'Bear').packRate).toBe(1);
+        expect(emptyPools.map(pool => pool.slot.label)).toEqual(['Mythics']);
+        const share = query(registry, records, 'removal-share');
+        expect(share.total).toBeCloseTo(4);
+        expect(share.columnTotals[0]).toBeCloseTo(1);
+    });
+
+    it('compares gold demand with fixing for each color pair', () => {
+        const { registry, records } = prepareProject();
+        const result = query(registry, records, 'fixing-demand');
+        const pair = result.columns.findIndex(column => column.id === 'wu');
+        expect(result.rows.map(row => row.id)).toEqual(['gold', 'fixing']);
+        expect(result.cells[0][pair]).toBeCloseTo(1);
+        expect(result.cells[1][pair]).toBeCloseTo(1);
+    });
+
+    it('resolves every report and view', () => {
+        const { registry, records } = prepareProject();
+        const cases = Object.entries(reports).flatMap(([id, report]) => (
+            (report.views ?? [{}]).map(view => [id, view.id])
+        ));
+        for (const [id, view] of cases) {
+            expect(() => query(registry, records, id, view))
+                .withContext(id).not.toThrow();
+        }
+    });
+});

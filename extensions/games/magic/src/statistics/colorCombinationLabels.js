@@ -29,3 +29,7 @@ export function colorCombinationLabel(id) {
     const [name, colors] = faction;
     return `${localizeStatisticsText(name)} (${colors})`;
 }
+
+export function colorCombinationSymbols(id) {
+    return FACTIONS.get(id)?.[1] ?? id.toUpperCase();
+}

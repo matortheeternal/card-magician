@@ -1,5 +1,8 @@
 import { COLORS, RARITIES, CARD_TYPES, cardRecord } from './cardRecord.js';
 import './MagicStatistics.js';
+import './asFan/MagicAsFanStatistics.js';
+import { asFanRecord } from './asFan/asFanRecord.js';
+import { registerAsFanStatistics } from './asFan/registerAsFanStatistics.js';
 import { registerCardDimensions } from './registerCardDimensions.js';
 import {
     average, max, median, wordCountBucket, wordCountCategories
@@ -53,7 +56,8 @@ function createRecordPreparer(game) {
         if (!cardIds.has(card)) cardIds.set(card, nextId++);
         return {
             card, analysisId: cardIds.get(card),
-            ...cardRecord(card, game, project)
+            ...cardRecord(card, game, project),
+            ...asFanRecord(card, game, project)
         };
     };
 }
@@ -202,7 +206,7 @@ export function registerStatistics(game) {
     const registry = game.statistics;
     registry.prepare = createRecordPreparer(game);
     registry.cardForRecord = record => record.card;
-    registry.projectProperties.push('illustrator');
+    registry.projectProperties.push('illustrator', 'customKeywords');
     registry.include = record => RARITIES.includes(record.rarity);
     registerDimensions(registry, game);
     registerCardDimensions(registry);
@@ -210,4 +214,5 @@ export function registerStatistics(game) {
     registerMeasures(registry);
     registerFilters(registry);
     registerReports(registry);
+    registerAsFanStatistics(registry);
 }

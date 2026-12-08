@@ -164,6 +164,39 @@ describe('Statistics', () => {
         await clearStaleSelection(panel);
     }, 30000);
 
+    function pageButton(pageId) {
+        const toggle = statistics().querySelector('.stats-page-toggle');
+        return toggle.querySelector(`[data-page-id="${pageId}"]`);
+    }
+
+    function page(pageId) {
+        return statistics().querySelector(`.stats-page > [data-page-id="${pageId}"]`);
+    }
+
+    async function showAsFan() {
+        pageButton('as-fan').click();
+        expect(page('as-fan').hidden).toBeFalse();
+        expect(page('project').hidden).toBeTrue();
+        expect(pageButton('as-fan').variant).toBe('primary');
+        const creatures = chart('creature-as-fan');
+        await eventually(() => creatures.data?.cardCount === 2);
+        return creatures;
+    }
+
+    it('switches to as-fan statistics that follow the pack structure', async () => {
+        await addCard({ name: 'Bear', manaCost: '1G', superType: 'Creature' });
+        await addCard({ name: 'Wolf', manaCost: '2G', superType: 'Creature' });
+        await openStatistics();
+        const creatures = await showAsFan();
+        expect(creatures.data.total).toBeCloseTo(10);
+        activeProject.pack[0].count = 4;
+        changed(activeProject, 'pack');
+        await eventually(() => chart('creature-as-fan').data.total === 4);
+        pageButton('project').click();
+        expect(page('project').hidden).toBeFalse();
+        expect(page('as-fan').hidden).toBeTrue();
+    });
+
     describe('regressions', () => {
         it('shows only its own tooltip over chart marks', async () => {
             await addCard({ name: 'Bear', manaCost: '1W', superType: 'Creature' });

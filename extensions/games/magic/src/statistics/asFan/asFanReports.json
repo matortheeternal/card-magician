@@ -1,0 +1,249 @@
+{
+    "removal-share": {
+        "type": "proportion",
+        "title": "Removal share of each pack",
+        "description": "Share of an average pack's cards that remove creatures.",
+        "rows": "all-cards",
+        "columns": "creature-removal",
+        "numerator": "creature-removal",
+        "measure": "as-fan",
+        "filters": ["in-packs"],
+        "views": [
+            {
+                "id": "creature",
+                "label": "Creature removal",
+                "definition": {}
+            },
+            {
+                "id": "all",
+                "label": "All removal",
+                "definition": {
+                    "columns": "removal",
+                    "numerator": "removal",
+                    "description": "Share of an average pack's cards that remove any permanent."
+                }
+            },
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {
+                    "rows": "color",
+                    "breakdown": true
+                }
+            }
+        ]
+    },
+    "fixing-share": {
+        "type": "proportion",
+        "title": "Fixing share of each pack",
+        "description": "Share of an average pack's cards that produce two or more colors, search for basic lands, or make Treasure repeatedly.",
+        "rows": "all-cards",
+        "columns": "fixing",
+        "numerator": "fixing",
+        "measure": "as-fan",
+        "filters": ["in-packs"],
+        "views": [
+            {
+                "id": "total",
+                "label": "Total",
+                "definition": {}
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "rows": "rarity",
+                    "breakdown": true
+                }
+            }
+        ]
+    },
+    "removal-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Removal per pack",
+        "rows": "color",
+        "columns": "rarity",
+        "measure": "as-fan",
+        "measures": ["as-fan", "as-fan-3-packs", "as-fan-sealed"],
+        "filters": ["in-packs", "creature-removal"],
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "views": [
+            {
+                "id": "creature",
+                "label": "Creature removal",
+                "definition": {}
+            },
+            {
+                "id": "all",
+                "label": "All removal",
+                "definition": {
+                    "filters": ["in-packs", "removal"]
+                }
+            },
+            {
+                "id": "method",
+                "label": "By method",
+                "definition": {
+                    "rows": "removal-method",
+                    "columns": "color",
+                    "filters": ["in-packs", "removal"],
+                    "sortRows": "descending"
+                }
+            }
+        ]
+    },
+    "fixing-demand": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Gold cards and fixing by color pair",
+        "description": "Gold cards that need each pair, compared with fixing that can produce both of its colors.",
+        "rows": "pair-role",
+        "columns": "color-pair",
+        "measure": "as-fan",
+        "measures": ["as-fan", "as-fan-3-packs", "as-fan-sealed"],
+        "filters": ["in-packs"],
+        "toggleSeries": true,
+        "dataTable": false,
+        "totals": false
+    },
+    "tag-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Tags per pack",
+        "rows": "tag",
+        "columns": "color",
+        "measure": "as-fan",
+        "measures": ["as-fan", "as-fan-3-packs", "as-fan-sealed"],
+        "filters": ["in-packs"],
+        "sortRows": "descending",
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "displayLimit": 20,
+        "views": [
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {}
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "columns": "rarity"
+                }
+            }
+        ]
+    },
+    "tag-color": {
+        "type": "matrix",
+        "title": "Tags × color per pack",
+        "rows": "tag",
+        "columns": "color",
+        "measure": "as-fan",
+        "measures": ["as-fan", "as-fan-3-packs", "as-fan-sealed"],
+        "filters": ["in-packs"],
+        "sortRows": "descending",
+        "limitRows": 25
+    },
+    "mechanic-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Mechanics per pack",
+        "description": "Set mechanics are the keywords and mechanics defined in this project's settings.",
+        "rows": "set-mechanic",
+        "columns": "rarity",
+        "measure": "as-fan",
+        "measures": ["as-fan", "as-fan-3-packs", "as-fan-sealed"],
+        "filters": ["in-packs"],
+        "sortRows": "descending",
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "displayLimit": 15,
+        "views": [
+            {
+                "id": "set",
+                "label": "Set mechanics",
+                "definition": {}
+            },
+            {
+                "id": "all",
+                "label": "All keywords",
+                "definition": {
+                    "rows": "keyword"
+                }
+            }
+        ]
+    },
+    "creature-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Creatures per pack",
+        "rows": "color",
+        "columns": "rarity",
+        "measure": "as-fan",
+        "measures": ["as-fan", "as-fan-3-packs", "as-fan-sealed"],
+        "filters": ["in-packs", "creatures"],
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "views": [
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {}
+            },
+            {
+                "id": "curve",
+                "label": "By mana value",
+                "definition": {
+                    "type": "bar",
+                    "types": ["bar", "line", "matrix"],
+                    "columns": "mana-value",
+                    "seriesAxis": "rows",
+                    "dataTable": false,
+                    "totals": false
+                }
+            }
+        ]
+    },
+    "card-pack-odds": {
+        "type": "matrix",
+        "title": "Card frequency by rarity",
+        "description": "Average chance that a specific card appears in a pack.",
+        "rows": "rarity",
+        "columns": "pack-presence",
+        "measure": "pack-odds",
+        "measures": ["pack-odds", "card-count"],
+        "filters": ["in-packs"],
+        "excludedColumns": ["missing"],
+        "totals": false
+    },
+    "unpacked-cards": {
+        "type": "proportion",
+        "title": "Cards in no pack slot",
+        "description": "Cards that no pack slot can open. Tokens and emblems are excluded.",
+        "rows": "all-cards",
+        "columns": "pack-presence",
+        "numerator": "missing",
+        "views": [
+            {
+                "id": "total",
+                "label": "Total",
+                "definition": {}
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "rows": "rarity",
+                    "breakdown": true
+                }
+            }
+        ]
+    }
+}

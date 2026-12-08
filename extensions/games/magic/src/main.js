@@ -290,7 +290,8 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get statisticsPages() {
         return [
-            { id: 'project', label: L`Project`, component: 'cm-magic-statistics' }
+            { id: 'project', label: L`Project`, component: 'cm-magic-statistics' },
+            { id: 'as-fan', label: L`As-fan`, component: 'cm-magic-as-fan-statistics' }
         ];
     }
 

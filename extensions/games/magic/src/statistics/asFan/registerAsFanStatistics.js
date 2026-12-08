@@ -1,0 +1,82 @@
+import { colorPairCategories, colorPairsWithin } from './colorPairs.js';
+import { removalMethodCategories } from './removal.js';
+import reports from './asFanReports.json';
+import { localizeReport } from '../localization.js';
+
+const L = localize('game-magic-statistics');
+
+function hasFixing(record) {
+    return record.fixingColors.length > 1;
+}
+
+function goldPairs(record) {
+    return colorPairsWithin(record.colorCombination ?? '');
+}
+
+const PAIR_ROLES = [
+    { id: 'gold', test: record => goldPairs(record).length > 0 },
+    { id: 'fixing', test: hasFixing }
+];
+
+function flagDimensions() {
+    return [
+        { id: 'removal', label: L`Removal`, test: record => record.isRemoval },
+        {
+            id: 'creature-removal', label: L`Creature removal`,
+            test: record => record.isCreatureRemoval
+        },
+        { id: 'fixing', label: L`Fixing`, test: hasFixing }
+    ];
+}
+
+function pairRoles(record) {
+    return PAIR_ROLES.filter(role => role.test(record)).map(role => role.id);
+}
+
+function registerFlag(registry, { id, label, test }) {
+    registry.registerDimension(id, {
+        label, values: record => [test(record) ? id : 'other'],
+        categories: [{ id, label }, { id: 'other', label: L`Other cards` }]
+    });
+    registry.registerFilter(id, { label, test });
+}
+
+function registerTagDimensions(registry) {
+    const byName = (a, b) => a.localeCompare(b);
+    registry.registerDimension('tag', {
+        label: L`Tag`, values: record => record.tags, compare: byName
+    });
+    registry.registerDimension('set-mechanic', {
+        label: L`Set mechanic`, values: record => record.setMechanics, compare: byName
+    });
+    registry.registerDimension('keyword', {
+        label: L`Keyword`, values: record => record.keywords, compare: byName
+    });
+    registry.registerDimension('removal-method', {
+        label: L`Removal method`, values: record => record.removalMethods,
+        categories: removalMethodCategories()
+    });
+}
+
+function registerColorPairDimensions(registry) {
+    registry.registerDimension('color-pair', {
+        label: L`Color pair`, categories: colorPairCategories(),
+        values: record => [...goldPairs(record), ...colorPairsWithin(record.fixingColors)]
+    });
+    registry.registerDimension('pair-role', {
+        label: L`Pair support`, values: pairRoles,
+        categories: [
+            { id: 'gold', label: L`Gold cards`, color: '#d9ad51' },
+            { id: 'fixing', label: L`Fixing`, color: '#aab4c0' }
+        ]
+    });
+}
+
+export function registerAsFanStatistics(registry) {
+    registry.packEligible = record => !record.isTokenOrEmblem;
+    for (const flag of flagDimensions()) registerFlag(registry, flag);
+    registerTagDimensions(registry);
+    registerColorPairDimensions(registry);
+    for (const [id, definition] of Object.entries(reports))
+        registry.registerReport(id, localizeReport(definition));
+}
