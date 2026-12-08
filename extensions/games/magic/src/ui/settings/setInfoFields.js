@@ -96,6 +96,17 @@ export const defaultBorderColorField = {
     }
 };
 
+export const cardTextColorField = {
+    id: 'cardTextColor',
+    label: L`Card Text Color`,
+    type: 'select',
+    default: 'grey',
+    options: [
+        { id: 'grey', name: L`Grey` },
+        { id: 'black', name: L`Black` }
+    ]
+};
+
 export const stampBehaviorField = {
     id: 'stampBehavior',
     label: L`Stamp Behavior`,
@@ -152,6 +163,7 @@ export default [
     commonReminderPolicyField,
     rareReminderPolicyField,
     defaultBorderColorField,
+    cardTextColorField,
     backImageField,
     symbolField
 ];

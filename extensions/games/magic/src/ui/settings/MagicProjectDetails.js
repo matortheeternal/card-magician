@@ -38,6 +38,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
             <div class="field-group">
                 <cm-preferred-template-family></cm-preferred-template-family>
                 <form-field field-id="defaultBorderColor"></form-field>
+                <form-field field-id="cardTextColor"></form-field>
                 <form-field field-id="illustrator"></form-field>
                 <form-field field-id="designer"></form-field>
                 <form-field field-id="legalText"></form-field>

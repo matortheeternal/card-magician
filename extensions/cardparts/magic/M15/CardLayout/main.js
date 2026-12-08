@@ -8,4 +8,13 @@ export default class CardLayoutModule extends CardMagicianModule {
         await this.loadFont('Relay', 'relay.ttf');
         await this.loadFont('MPlantin', 'mplantin.ttf');
     }
+
+    bind(card, watch) {
+        this.applyTextColor(card);
+        watch(activeProject, 'cardTextColor', () => this.applyTextColor(card));
+    }
+
+    applyTextColor(card) {
+        card.dom.root.dataset.textColor = activeProject.cardTextColor;
+    }
 }
