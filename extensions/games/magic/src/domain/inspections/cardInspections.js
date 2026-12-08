@@ -7,6 +7,7 @@ import MissingTokenCards from './project/MissingTokenCards.js';
 import UnrecognizedText from './templating/UnrecognizedText.js';
 import SelfReference from './templating/SelfReference.js';
 import { OUTDATED_WORDINGS } from './templating/outdatedWordings.js';
+import { ORACLE_WORDINGS } from './templating/OracleWordingInspection.js';
 import MissingReminderText from './templating/MissingReminderText.js';
 import UnneededReminderText from './templating/UnneededReminderText.js';
 import WordyForRarity from './design/WordyForRarity.js';
@@ -26,6 +27,7 @@ export const CARD_INSPECTIONS = [
     new UnrecognizedText(),
     new SelfReference(),
     ...OUTDATED_WORDINGS,
+    ...ORACLE_WORDINGS,
     new MissingReminderText(),
     new UnneededReminderText(),
     new WordyForRarity(),
