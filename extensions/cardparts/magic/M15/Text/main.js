@@ -6,6 +6,8 @@ import { AbilityWordConverter } from './src/AbilityWordConverter.js';
 import { rulesTextToolbar } from './src/rulesTextToolbar.js';
 
 const L = localize('module-M15-text');
+const SENTENCE_PUNCTUATION = /[.;:!?]/;
+const MAX_SHORT_LINES = 2;
 
 export default class TextModule extends CardMagicianModule {
     static get rulesTextToolbar() {
@@ -121,10 +123,16 @@ export default class TextModule extends CardMagicianModule {
         ].join('; ');
     }
 
+    isShortText(card) {
+        const text = card.rulesText ?? '';
+        return text.split('\n').length <= MAX_SHORT_LINES
+            && !SENTENCE_PUNCTUATION.test(text);
+    }
+
     shouldCenter(card) {
         if (card.centerText === 'always') return true;
         return card.centerText === 'short'
-            && (card.rulesText?.length ?? 0) < 15
+            && this.isShortText(card)
             && !card.flavorText?.length;
     }
 

@@ -102,7 +102,13 @@ describe('Card faces', () => {
                 flavorText: null })).toBeTrue();
             expect(text.shouldCenter({ centerText: 'short' })).toBeTrue();
             expect(text.shouldCenter({
-                centerText: 'short', rulesText: '123456789012345'
+                centerText: 'short', rulesText: 'Flying, first strike\nWard {2}'
+            })).toBeTrue();
+            expect(text.shouldCenter({
+                centerText: 'short', rulesText: 'Draw a card.'
+            })).toBeFalse();
+            expect(text.shouldCenter({
+                centerText: 'short', rulesText: 'Flying\nHaste\nTrample'
             })).toBeFalse();
             expect(text.shouldCenter({ centerText: 'never' })).toBeFalse();
             expect(text.shouldCenter({ centerText: 'always', flavorText: 'Flavor' }))

@@ -29,6 +29,10 @@ export default class SagaText extends TextModule {
         return [ChapterConverter];
     }
 
+    isShortText(card) {
+        return (card.rulesText?.length ?? 0) < 15;
+    }
+
     get maxChapter() {
         const chapters = parseChapters(this.card.rulesText);
         if (!chapters.length) return 'III';
