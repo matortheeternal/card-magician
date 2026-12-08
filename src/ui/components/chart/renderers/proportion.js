@@ -71,11 +71,11 @@ function createBreakdown(data, index, activate) {
 export const proportionRenderer = {
     get label() { return L`Proportion`; },
     shape: 'matrix',
-    validateDefinition(definition) {
+    validateDefinition(definition, registry) {
         if (definition.numerator === undefined)
             throw new Error(L`Proportion requires a numerator category`);
-        if (definition.measure !== 'card-count')
-            throw new Error(L`Proportion requires the card-count measure`);
+        if (!registry.measures.get(definition.measure)?.additive)
+            throw new Error(L`Proportion requires an additive measure`);
     },
     validateData(data, definition) {
         numeratorIndex(data, definition);

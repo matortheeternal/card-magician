@@ -84,7 +84,7 @@ export default class StatisticsRegistry {
      */
     constructor() {
         this.registerMeasure('card-count', {
-            label: L`Cards`, integer: true,
+            label: L`Cards`, integer: true, additive: true,
             reduce: records => records.length,
             format: value => String(value),
             describe: describeCardCount

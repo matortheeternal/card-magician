@@ -30,6 +30,7 @@ export type StatisticsMeasure = {
     reduce: (values: any[]) => number | null;
     field?: string;
     integer?: boolean;
+    additive?: boolean;
     format?: (value: number | null) => string;
     describe?: (value: number | null) => string;
 };
