@@ -269,6 +269,8 @@ export default class WebPlatformAdapter extends PlatformAdapter {
 
     async maximizeWindow() {}
 
+    async setZoomFactor() {}
+
     startFileWatch(id, filename) {
         this.#fileWatches.open();
         return this.call('watchFile', id, filename);
