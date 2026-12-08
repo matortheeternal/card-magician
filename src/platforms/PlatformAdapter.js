@@ -720,6 +720,18 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Scales the whole window's content, like browser zoom. CSS pixel
+     * measurements and media queries follow the zoomed viewport.
+     *
+     * @abstract
+     * @param {number} factor Zoom factor, where 1 is unscaled.
+     * @returns {Promise<void>} Resolves after the host applies the zoom.
+     */
+    setZoomFactor(factor) {
+        throw new Error('setZoomFactor must be implemented');
+    }
+
+    /**
      * Starts watching one file after host metadata changes settle for 250 ms.
      * The parent directory must exist; the file itself may initially be absent.
      * Reports changes, deletion, recreation, and errors without an initial event.

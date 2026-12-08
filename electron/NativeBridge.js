@@ -95,6 +95,7 @@ export default class NativeBridge {
             setColorScheme: scheme => { nativeTheme.themeSource = scheme; },
             compactWindow: () => this.compactWindow(),
             maximizeWindow: () => this.window.maximize(),
+            setZoomFactor: factor => this.window.webContents.setZoomFactor(factor),
             checkApplicationUpdate: async () => {
                 return (await this.applicationUpdates())?.check();
             },

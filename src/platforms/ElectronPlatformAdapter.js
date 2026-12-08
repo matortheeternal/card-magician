@@ -275,6 +275,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('maximizeWindow');
     }
 
+    setZoomFactor(factor) {
+        return call('setZoomFactor', factor);
+    }
+
     startFileWatch(id, filename) {
         return call('watchFile', id, filename);
     }
