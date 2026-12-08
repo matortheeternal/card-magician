@@ -1,6 +1,7 @@
 const mainRarities = [
     'common', 'uncommon', 'rare', 'mythic'
 ];
+const PATH_SEPARATOR = /[\\/]/;
 
 export default class TTSArtifact extends ExportArtifact {
     constructor(config) {
@@ -17,10 +18,26 @@ export default class TTSArtifact extends ExportArtifact {
         return rarity;
     }
 
+    imageFileName(card) {
+        const { filePath } = activeProject.getImageExport(card);
+        return filePath?.split(PATH_SEPARATOR).at(-1);
+    }
+
+    warnMissingImage(card) {
+        log('export').warn(
+            `TTS Deck: skipped "${card.baseName}" because it has no exported image. `
+            + 'Export card images before exporting to Tabletop Simulator.'
+        );
+    }
+
     *cards() {
         for (const card of window.activeProject.cards) {
-            const key = this.getCardKey(card);
-            yield { key, card };
+            const imageFileName = this.imageFileName(card);
+            if (!imageFileName) {
+                this.warnMissingImage(card);
+                continue;
+            }
+            yield { key: this.getCardKey(card), card, imageFileName };
         }
     }
 
@@ -47,9 +64,9 @@ export default class TTSArtifact extends ExportArtifact {
         };
     }
 
-    createCustomDeckEntry(card) {
+    createCustomDeckEntry(imageFileName) {
         return {
-            FaceURL: this.basePath + encodeURI(card.imageExports.front),
+            FaceURL: this.basePath + encodeURIComponent(imageFileName),
             BackURL: this.basePath + `CardBack.jpg`,
             NumHeight: 1,
             NumWidth: 1,
@@ -57,18 +74,18 @@ export default class TTSArtifact extends ExportArtifact {
         };
     }
 
-    createDeckObject(rarity, cards, index) {
+    createDeckObject(rarity, entries, index) {
         const ContainedObjects = [];
         const DeckIDs = [];
         const CustomDeck = {};
-        for (let i = 0; i < cards.length; i++) {
-            const card = cards[i];
+        for (let i = 0; i < entries.length; i++) {
+            const { card, imageFileName } = entries[i];
             const CardID = 100 * i + 100;
             const DeckKey = (i + 1).toString();
             const cardObject = this.createCardObject(CardID, card);
             ContainedObjects.push(cardObject);
             DeckIDs.push(CardID);
-            CustomDeck[DeckKey] = this.createCustomDeckEntry(card);
+            CustomDeck[DeckKey] = this.createCustomDeckEntry(imageFileName);
         }
 
         return {
@@ -83,9 +100,9 @@ export default class TTSArtifact extends ExportArtifact {
 
     get objectStates() {
         const GroupedCards = {};
-        for (const { key, card } of this.cards()) {
-            GroupedCards[key] ||= [];
-            GroupedCards[key].push(card);
+        for (const entry of this.cards()) {
+            GroupedCards[entry.key] ||= [];
+            GroupedCards[entry.key].push(entry);
         }
         return Object.entries(GroupedCards).map(
             ([key, value], index) => this.createDeckObject(key, value, index)
