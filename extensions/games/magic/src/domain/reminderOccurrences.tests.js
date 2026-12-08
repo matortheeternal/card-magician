@@ -204,6 +204,15 @@ describe('reminderOccurrences with parameterized templates', () => {
         )).toBe(`Create an Ichor token. (${singularIchor})`);
     });
 
+    it('inserts new reminder text after a sentence-ending period', () => {
+        const surveil = parseWith('Surveil 2.');
+        const [occurrence] = reminderOccurrences(
+            surveil.parsed, surveil.project, surveil.oracle
+        );
+        expect(occurrence.start).toBe('Surveil 2.'.length);
+        expect(occurrence.end).toBe(occurrence.start);
+    });
+
     it('omits canon and custom special actions without existing reminder text', () => {
         const ring = parseWith('When ~ enters, the Ring tempts you.');
         expect(reminderOccurrences(ring.parsed, ring.project, ring.oracle)).toEqual([]);

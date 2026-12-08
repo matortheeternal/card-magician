@@ -115,7 +115,8 @@ export function phraseReminderOccurrences(
     source, customBatchTerms, policyContext, existing = []
 ) {
     const masked = source.replace(PARENTHETICAL, value => ' '.repeat(value.length));
-    const covered = new Set(existing.map(item => item.start));
+    const claimed = existing.filter(item => item.current);
+    const covered = new Set(claimed.map(item => item.start));
     const occurrences = [];
     for (const descriptor of buildDescriptors(customBatchTerms)) {
         const item = occurrenceForDescriptor(source, masked, descriptor, policyContext);

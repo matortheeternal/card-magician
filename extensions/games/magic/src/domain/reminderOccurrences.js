@@ -122,8 +122,9 @@ function readReminder(source, offset) {
 function editRange(source, { span, last, owner, ownerSpan }, usage) {
     const anchor = last && (usage === 'static' || owner?.grantsKeywords)
         ? ownerSpan.end : span.end;
+    const insertion = source[anchor] === '.' ? anchor + 1 : anchor;
     return readReminder(source, span.end) ?? readReminder(source, anchor)
-        ?? { start: anchor, end: anchor, current: '' };
+        ?? { start: insertion, end: insertion, current: '' };
 }
 
 function oracleDefinitionFor(kind, name, oracle) {
