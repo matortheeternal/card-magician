@@ -91,7 +91,10 @@ export default class OracleAssistance {
         if (key === this.#definitionKey) return this.#oracle;
         const enabled = Object.entries(definitions).map(([kind, entries]) =>
             [kind, entries.filter(entry => !entry.disabled && entry.name?.trim())]);
-        this.#oracle = new Oracle({ definitions: Object.fromEntries(enabled) });
+        this.#oracle = new Oracle({
+            recoverClauses: true,
+            definitions: Object.fromEntries(enabled)
+        });
         this.#definitionKey = key;
         this.#cache = new WeakMap();
         return this.#oracle;

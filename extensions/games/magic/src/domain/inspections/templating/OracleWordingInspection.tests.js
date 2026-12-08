@@ -55,4 +55,14 @@ describe('Oracle wording inspections', () => {
         );
         expect(modal.resolution.replacement).toBe('Choose one —');
     });
+
+    it('recovers downstream tags while keeping unrecognized text flagged', () => {
+        const text = 'When this creature enters, you may reappropriate,'
+            + ' then draw two cards.';
+        const target = cardWithRules(text);
+        const parsed = activeGame.oracleAssistance.parse(target.front, text, 1, {});
+        expect(parsed.tags.has('draw')).toBeTrue();
+        const unrecognized = inspectionById('unrecognized-text').inspect([target], {});
+        expect(unrecognized.map(item => item.message)).toEqual(['you may reappropriate']);
+    });
 });
