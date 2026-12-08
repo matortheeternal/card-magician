@@ -1,4 +1,5 @@
 import platform from '../../shared/platformAdapter.js';
+import ImageFieldValue from '../card/ImageFieldValue.js';
 import YAMLSerializer from './serializers/YAMLSerializer.js';
 import { useGame } from '../../shared/testing/gameFixture.js';
 import { useProjectOnDisk } from '../../shared/testing/projectFixture.js';
@@ -60,5 +61,48 @@ describe('Project loading', () => {
         expect(saved.keywords).toBeUndefined();
         expect(card.keywords).toEqual(['flying', 'vigilance']);
         expect(activeGame.filter(project.cards, 'kw:trample')).toEqual([]);
+    });
+
+    function createBackImageValue() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 12;
+        canvas.height = 16;
+        canvas.getContext('2d').fillRect(0, 0, canvas.width, canvas.height);
+        const value = new ImageFieldValue(canvas.toDataURL('image/png'), 12, 16);
+        value.dirty = true;
+        return value;
+    }
+
+    it('falls back to the game back image and drops defaultBackImage', async () => {
+        await YAMLSerializer.save(activeProject.filePath, {
+            game: 'magic',
+            defaultBackImage: 'games/magic/assets/back.png'
+        });
+        const project = await activeGame.Project.load(activeProject.filePath);
+
+        expect(project.defaultBackImage).toBeUndefined();
+        expect(project.backImage.imageUrl).toBeNull();
+        expect(project.backImageUrl).toBe('/extensions/games/magic/assets/back.png');
+
+        await project.save();
+        const saved = await YAMLSerializer.load(project.filePath);
+        expect(saved.defaultBackImage).toBeUndefined();
+        expect(saved.backImage).toBeUndefined();
+    });
+
+    it('saves, autoloads, and removes a custom back.png', async () => {
+        activeProject.backImage = createBackImageValue();
+        const loaded = await loadProject();
+
+        expect(await platform.checkFileExists(loaded.backImagePath)).toBe(true);
+        expect(loaded.backImage.imageUrl).toBe('/project/back.png');
+        expect(loaded.backImage.width).toBe(12);
+        expect(loaded.backImage.height).toBe(16);
+        expect(loaded.backImageUrl).toBe('/project/back.png');
+
+        loaded.backImage = new ImageFieldValue();
+        await loaded.save();
+        expect(await platform.checkFileExists(loaded.backImagePath)).toBe(false);
+        expect(loaded.backImageUrl).toBe('/extensions/games/magic/assets/back.png');
     });
 });

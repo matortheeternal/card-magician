@@ -21,7 +21,6 @@ export default class MagicProject extends CardMagicianProject {
         const info = activeGame.initializeFields(setInfoFields);
         super({
             game: 'magic',
-            defaultBackImage: activeGame.resolveAsset('back.png'),
             pack: defaultPackStructure(),
             ...info,
             ...stampDefaults(data),

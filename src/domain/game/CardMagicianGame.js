@@ -109,6 +109,16 @@ export default class CardMagicianGame {
     }
 
     /**
+     * Returns the URL path to this game's default card back image, or null
+     * when the game does not provide one.
+     *
+     * @returns {string|null}
+     */
+    get defaultBackImage() {
+        return null;
+    }
+
+    /**
      * Returns all column definitions this game.
      *
      * @abstract

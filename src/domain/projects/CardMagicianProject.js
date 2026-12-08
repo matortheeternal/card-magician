@@ -2,11 +2,29 @@ import platform from '../../shared/platformAdapter.js';
 import { clear as clearFileWatchers, watchTextFile } from '../../shared/fileWatcher.js';
 import YAMLSerializer from './serializers/YAMLSerializer.js';
 import { readFileEntries } from '../../shared/fsUtils.js';
+import { getImageSize, loadImage } from '../../shared/imageUtils.js';
+import ImageCrop from '../card/ImageCrop.js';
+import ImageFieldValue from '../card/ImageFieldValue.js';
 import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 
 const YAML_EXTENSION_PATTERN = /\.yml$/i;
 const CARD_LOAD_BATCH_SIZE = 64;
+const BACK_IMAGE_FILENAME = 'back.png';
+
+async function imageToPngBytes(url) {
+    const blob = await (await fetch(url)).blob();
+    if (blob.type === 'image/png') return await blob.arrayBuffer();
+    const img = await loadImage(url);
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    const pngBlob = await new Promise(resolve => {
+        canvas.toBlob(resolve, 'image/png');
+    });
+    return await pngBlob.arrayBuffer();
+}
 
 const report = createReporter({ unit: 'CardMagicianProject', label: 'Project' });
 
@@ -16,6 +34,7 @@ export default class CardMagicianProject {
     #cardsFolderPath = '';
     #tagsPath = '';
     #symbolPath = '';
+    #backImagePath = '';
     #exportInfoPath = '';
     #nextSequence = 1;
 
@@ -25,6 +44,9 @@ export default class CardMagicianProject {
             cards: [],
             exportInfo: {},
         });
+        delete this.defaultBackImage;
+        if (!(this.backImage instanceof ImageFieldValue))
+            this.backImage = new ImageFieldValue();
         this.export ??= this.defaultExportConfig;
     }
 
@@ -43,6 +65,7 @@ export default class CardMagicianProject {
         await project.loadCards(entries);
         await project.loadCardFiles(entries);
         await project.loadSymbol();
+        await project.loadBackImage();
         await project.loadExportInfo();
         await project.afterLoad();
         return project;
@@ -67,6 +90,23 @@ export default class CardMagicianProject {
      */
     get symbolPath() {
         return this.#symbolPath;
+    }
+
+    /**
+     * @returns {string}
+     */
+    get backImagePath() {
+        return this.#backImagePath;
+    }
+
+    /**
+     * Returns the project's custom card back image URL when set, falling back
+     * to the active game's default back image.
+     *
+     * @returns {string|null}
+     */
+    get backImageUrl() {
+        return this.backImage?.imageUrl || window.activeGame?.defaultBackImage || null;
     }
 
     /**
@@ -111,6 +151,9 @@ export default class CardMagicianProject {
         this.#cardsFolderPath = await platform.getJoinedPath(this.folderPath, 'cards');
         this.#tagsPath = await platform.getJoinedPath(this.folderPath, 'tags.yml');
         this.#symbolPath = await platform.getJoinedPath(this.folderPath, 'symbol.svg');
+        this.#backImagePath = await platform.getJoinedPath(
+            this.folderPath, BACK_IMAGE_FILENAME
+        );
         this.#exportInfoPath = await platform.getJoinedPath(
             this.folderPath, 'dist', 'exports.json'
         );
@@ -206,6 +249,18 @@ export default class CardMagicianProject {
             this.updateSymbol(await platform.readFile(this.symbolPath));
     }
 
+    async loadBackImage() {
+        if (!this.backImagePath || !await platform.checkFileExists(this.backImagePath)) {
+            this.backImage = new ImageFieldValue();
+            return;
+        }
+        const url = `/project/${BACK_IMAGE_FILENAME}`;
+        const { width, height } = await getImageSize(url);
+        this.backImage = new ImageFieldValue(
+            url, width, height, new ImageCrop(width, height)
+        );
+    }
+
     updateSymbol(source) {
         if (source === this.symbol) return;
         const document = new DOMParser().parseFromString(source, 'image/svg+xml');
@@ -243,6 +298,19 @@ export default class CardMagicianProject {
         await platform.writeFile(this.symbolPath, this.symbol);
     }
 
+    async saveBackImage(force = false) {
+        if (!this.backImagePath) return;
+        if (!this.backImage?.imageUrl) {
+            if (await platform.checkFileExists(this.backImagePath))
+                await platform.rmrf(this.backImagePath);
+            return;
+        }
+        if (!this.backImage.dirty && !force) return;
+        const data = await imageToPngBytes(this.backImage.imageUrl);
+        await platform.writeBinaryFile(this.backImagePath, data);
+        delete this.backImage.dirty;
+    }
+
     async editSetSymbol() {
         if (!this.symbolPath) {
             await dialog.alert('You must save the project first.');
@@ -252,9 +320,11 @@ export default class CardMagicianProject {
     }
 
     async save() {
+        await this.saveBackImage();
         const data = Object.assign({}, this);
         delete data.cards;
         delete data.symbol;
+        delete data.backImage;
         delete data.exportInfo;
         await YAMLSerializer.save(this.filePath, data);
     }
@@ -266,6 +336,7 @@ export default class CardMagicianProject {
         await this.saveCards(true);
         progress.setStatus('Saving set symbol');
         await this.saveSymbol();
+        await this.saveBackImage(true);
         progress.setStatus('Saving project file');
         await this.save();
         progress.increment();

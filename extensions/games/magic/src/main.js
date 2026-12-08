@@ -264,6 +264,10 @@ export default class MagicTheGathering extends CardMagicianGame {
         return 'magic/M15/Main';
     }
 
+    get defaultBackImage() {
+        return '/' + this.resolveAsset('back.png');
+    }
+
     get printSize() {
         return MAGIC_PRINT_SIZE;
     }

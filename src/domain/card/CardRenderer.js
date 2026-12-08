@@ -11,7 +11,7 @@ export default class CardRenderer {
             const img = document.createElement('img');
             img.onload = () => resolve(img);
             img.className = 'default-card-back';
-            img.src = activeProject.defaultBackImage;
+            img.src = activeProject.backImageUrl;
         });
     }
 
