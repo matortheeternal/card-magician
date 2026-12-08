@@ -61,6 +61,12 @@ cm-title-bar {
         }
     }
 
+    @media (max-width: 1100px) {
+        .button-label {
+            display: none;
+        }
+    }
+
     .errors-button sl-icon {
         color: var(--sl-color-danger-600);
 

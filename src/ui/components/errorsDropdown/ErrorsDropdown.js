@@ -29,6 +29,14 @@ export default class ErrorsDropdown extends ReactiveComponent {
         return this.querySelector('sl-button[slot="trigger"]');
     }
 
+    get triggerIcon() {
+        return this.triggerButton.querySelector('sl-icon');
+    }
+
+    get triggerLabel() {
+        return this.triggerButton.querySelector('.button-label');
+    }
+
     get errorsContainer() {
         return this.querySelector('sl-tab-panel[name="errors"]');
     }
@@ -68,12 +76,12 @@ export default class ErrorsDropdown extends ReactiveComponent {
     }
 
     updateTrigger() {
-        const iconNode = this.triggerButton.firstElementChild;
-        const textNode = this.triggerButton.lastChild;
         const errorCount = this.errorCount;
         const iconName = errorCount > 0 ? 'exclamation-circle' : 'check-circle';
-        iconNode.setAttribute('name', iconName);
-        textNode.textContent = this.getTriggerText(errorCount);
+        const text = this.getTriggerText(errorCount);
+        this.triggerIcon.setAttribute('name', iconName);
+        this.triggerLabel.textContent = text;
+        this.triggerButton.title = text;
     }
 
     render() {

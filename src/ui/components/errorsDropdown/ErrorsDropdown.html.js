@@ -6,10 +6,11 @@ export default (
             slot="trigger"
             size="small"
             class="errors-button"
+            title="${L`No issues`}"
             data-click-action="showErrors"
         >
             <sl-icon slot="prefix" name="check-circle"></sl-icon>
-            ${L`No issues`}
+            <span class="button-label">${L`No issues`}</span>
         </sl-button>
         <div class="dropdown">
             <sl-tab-group>

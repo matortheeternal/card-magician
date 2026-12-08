@@ -43,18 +43,20 @@ export default class TitleBar extends ReactiveComponent {
                 <sl-button
                     size="small"
                     class="discord-button"
+                    title="${L`Join the Discord!`}"
                     data-click-action="joinDiscord"
                 >
                     <sl-icon slot="prefix" name="discord"></sl-icon>
-                    ${L`Join the Discord!`}
+                    <span class="button-label">${L`Join the Discord!`}</span>
                 </sl-button>
                 <sl-button
                     size="small"
                     class="support-button"
+                    title="${L`Support this project`}"
                     data-click-action="openKofi"
                 >
                     <sl-icon slot="prefix" name="heart"></sl-icon>
-                    ${L`Support this project`}
+                    <span class="button-label">${L`Support this project`}</span>
                 </sl-button>
             </div>`
         );
