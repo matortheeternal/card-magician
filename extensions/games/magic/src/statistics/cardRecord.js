@@ -6,7 +6,7 @@ import {
     countRulesWords, creatureTypes, nonCreatureSubtypes
 } from './textAnalysis.js';
 import { localizeStatisticsText } from './localization.js';
-import { getSubcardModels } from '../domain/cardModels.js';
+import { getReadingOrderHalves, getSubcardModels } from '../domain/cardModels.js';
 
 export { CARD_TYPES };
 
@@ -73,7 +73,7 @@ export function cardRecord(card, game, project) {
     const face = card.front || {};
     const subcards = getSubcardModels(face);
     const split = Boolean(face.top && face.bottom);
-    const parts = split ? [face.bottom, face.top] : subcards;
+    const parts = split ? getReadingOrderHalves(face) : subcards;
     const faces = split ? parts : [face, ...parts];
     const cost = split ? splitCost(parts, game) : faceCost(face, game);
     const types = uniqueValues(faces, getCardTypes);

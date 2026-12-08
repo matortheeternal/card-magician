@@ -4,13 +4,12 @@ import compareRowRarity from './compareRarity.js';
 import compareRowColors from './compareRowColors.js';
 import compareRowCNs from './compareRowCNs.js';
 import { getCardFaceColors } from '../../domain/ColorIdentity.js';
+import { getReadingOrderHalves } from '../../domain/cardModels.js';
 
 const L = localize('game-magic-columns');
 
 function faceParts(face) {
-    if (face.template === 'magic/M15/Aftermath')
-        return [face, face.top, face.bottom];
-    return [face, face.bottom, face.top, face.adventure];
+    return [face, ...getReadingOrderHalves(face), face.adventure];
 }
 
 function cardFaces(row) {
