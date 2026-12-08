@@ -68,6 +68,7 @@ cm-settings-workspace {
         > :is(cm-edit-tags, cm-extension-settings, cm-mechanic-settings,
             cm-magic-inspection-settings) {
             width: 100%;
+            max-width: none;
         }
     }
 
