@@ -12,12 +12,33 @@ export const REMOVAL_METHODS = [
     { id: 'tuck', label: () => L`Tuck`, tag: 'removal-tuck' },
     { id: 'sweeper', label: () => L`Sweeper`, tag: 'sweeper' }
 ];
-const CREATURE_REMOVAL_TAGS = ['removal-creature', 'creaturefall'];
-const REMOVAL_TAGS = [
-    ...CREATURE_REMOVAL_TAGS, ...REMOVAL_METHODS.map(method => method.tag),
-    'removal-nonland', 'removal-artifact', 'removal-enchantment',
-    'removal-planeswalker', 'removal-land', 'spot-removal', 'repeatable-removal'
+
+export const REMOVAL_TARGETS = [
+    {
+        id: 'creature', label: () => L`Creature`,
+        tags: ['removal-creature', 'creaturefall']
+    },
+    {
+        id: 'artifact', label: () => L`Artifact`,
+        tags: ['removal-artifact', 'artifactfall']
+    },
+    { id: 'enchantment', label: () => L`Enchantment`, tags: ['removal-enchantment'] },
+    {
+        id: 'planeswalker', label: () => L`Planeswalker`,
+        tags: ['removal-planeswalker', 'burn-planeswalker']
+    },
+    { id: 'land', label: () => L`Land`, tags: ['removal-land'] }
 ];
+
+const REMOVAL_TAGS = [
+    ...REMOVAL_METHODS.map(method => method.tag),
+    ...REMOVAL_TARGETS.flatMap(target => target.tags),
+    'removal-nonland', 'spot-removal', 'repeatable-removal'
+];
+
+function hasAny(tags, candidates) {
+    return candidates.some(tag => tags.has(tag));
+}
 
 export function removalMethodCategories() {
     return REMOVAL_METHODS.map(method => ({ id: method.id, label: method.label() }));
@@ -28,10 +49,11 @@ export function removalMethods(tags) {
     return methods.map(method => method.id);
 }
 
-export function isRemoval(tags) {
-    return REMOVAL_TAGS.some(tag => tags.has(tag));
+export function removalTargets(tags) {
+    const targets = REMOVAL_TARGETS.filter(target => hasAny(tags, target.tags));
+    return targets.map(target => target.id);
 }
 
-export function isCreatureRemoval(tags) {
-    return CREATURE_REMOVAL_TAGS.some(tag => tags.has(tag));
+export function isRemoval(tags) {
+    return hasAny(tags, REMOVAL_TAGS);
 }

@@ -1,5 +1,5 @@
 import { colorPairCategories, colorPairsWithin } from './colorPairs.js';
-import { removalMethodCategories } from './removal.js';
+import { REMOVAL_TARGETS, removalMethodCategories } from './removal.js';
 import reports from './asFanReports.json';
 import { localizeReport } from '../localization.js';
 
@@ -23,7 +23,7 @@ function flagDimensions() {
         { id: 'removal', label: L`Removal`, test: record => record.isRemoval },
         {
             id: 'creature-removal', label: L`Creature removal`,
-            test: record => record.isCreatureRemoval
+            test: record => record.removalTargets.includes('creature')
         },
         { id: 'fixing', label: L`Fixing`, test: hasFixing }
     ];
@@ -39,6 +39,15 @@ function registerFlag(registry, { id, label, test }) {
         categories: [{ id, label }, { id: 'other', label: L`Other cards` }]
     });
     registry.registerFilter(id, { label, test });
+}
+
+function registerRemovalTargetFilters(registry) {
+    for (const target of REMOVAL_TARGETS) {
+        registry.registerFilter(`removes-${target.id}`, {
+            label: target.label(),
+            test: record => record.removalTargets.includes(target.id)
+        });
+    }
 }
 
 function registerTagDimensions(registry) {
@@ -75,6 +84,7 @@ function registerColorPairDimensions(registry) {
 export function registerAsFanStatistics(registry) {
     registry.packEligible = record => !record.isTokenOrEmblem;
     for (const flag of flagDimensions()) registerFlag(registry, flag);
+    registerRemovalTargetFilters(registry);
     registerTagDimensions(registry);
     registerColorPairDimensions(registry);
     for (const [id, definition] of Object.entries(reports))

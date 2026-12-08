@@ -12,17 +12,23 @@ import '../../../../../../src/ui/components/chart/renderers/builtins.js';
 import reports from './asFanReports.json';
 import { colorPairsWithin } from './colorPairs.js';
 import { fixingColors } from './fixing.js';
-import { isCreatureRemoval, isRemoval, removalMethods } from './removal.js';
+import { isRemoval, removalMethods, removalTargets } from './removal.js';
 
 describe('Magic as-fan classification', () => {
     it('classifies removal by reach and method', () => {
         const tags = new Set(['removal-creature', 'burn-creature', 'removal-fight']);
         expect(isRemoval(tags)).toBeTrue();
-        expect(isCreatureRemoval(tags)).toBeTrue();
+        expect(removalTargets(tags)).toEqual(['creature']);
         expect(removalMethods(tags)).toEqual(['damage', 'fight']);
         const enchantmentRemoval = new Set(['removal-enchantment']);
         expect(isRemoval(enchantmentRemoval)).toBeTrue();
-        expect(isCreatureRemoval(enchantmentRemoval)).toBeFalse();
+        expect(removalTargets(enchantmentRemoval)).toEqual(['enchantment']);
+        const nonland = new Set([
+            'removal-nonland', 'removal-creature', 'removal-artifact',
+            'removal-enchantment', 'removal-planeswalker'
+        ]);
+        expect(removalTargets(nonland))
+            .toEqual(['creature', 'artifact', 'enchantment', 'planeswalker']);
     });
 
     it('detects fixing from produced colors and any-color tags', () => {
@@ -80,7 +86,7 @@ describe('Magic as-fan statistics', () => {
         expect(token.packRate).toBeNull();
         expect(records.find(record => record.name === 'Bear').packRate).toBe(1);
         expect(emptyPools.map(pool => pool.slot.label)).toEqual(['Mythics']);
-        const share = query(registry, records, 'removal-share');
+        const share = query(registry, records, 'removal-rate');
         expect(share.total).toBeCloseTo(4);
         expect(share.columnTotals[0]).toBeCloseTo(1);
     });

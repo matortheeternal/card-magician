@@ -3,7 +3,7 @@ import { getCardModels } from '../../domain/cardModels.js';
 import { isEmblem, isToken } from '../../domain/cardTraits/cardTypes.js';
 import { projectDefinitions } from '../../domain/projectMechanics.js';
 import { fixingColors } from './fixing.js';
-import { isCreatureRemoval, isRemoval, removalMethods } from './removal.js';
+import { isRemoval, removalMethods, removalTargets } from './removal.js';
 
 const TOKEN_OR_EMBLEM_TEMPLATE = /token|emblem/i;
 
@@ -40,7 +40,7 @@ export function asFanRecord(card, game, project) {
         setMechanics: keywords.filter(keyword => mechanics.includes(keyword)),
         isTokenOrEmblem: getCardModels(card).some(isTokenOrEmblemFace),
         isRemoval: isRemoval(roles),
-        isCreatureRemoval: isCreatureRemoval(roles),
+        removalTargets: removalTargets(roles),
         removalMethods: removalMethods(roles),
         fixingColors: fixingColors(producedMana, detectedTags(card, game, roles))
     };
