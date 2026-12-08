@@ -5,7 +5,7 @@ cm-chart {
     color: var(--sl-color-neutral-900);
 
     h2 {
-        margin: 0 0 0.5rem;
+        margin: 0;
         font-size: var(--sl-font-size-medium);
     }
 
@@ -22,24 +22,27 @@ cm-chart {
     }
 
     .stats-description {
+        margin: 0.25rem 0 0;
         font-size: var(--sl-font-size-small);
         color: var(--sl-color-neutral-600);
     }
 
     .stats-block-header {
-        flex-wrap: nowrap;
+        row-gap: var(--sl-spacing-small);
+        margin-bottom: var(--sl-spacing-small);
     }
+
     .stats-block-header > div:first-child {
-        flex: 1;
+        flex: 1 1 12rem;
         min-width: 0;
     }
 
     .stats-header-controls {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
-        gap: var(--sl-spacing-medium);
-        flex-shrink: 0;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-small) var(--sl-spacing-medium);
+        max-width: 100%;
     }
 
     .stats-measure {

@@ -29,6 +29,7 @@ export default class ChartControls extends ReactiveComponent {
     get filterInput() { return this.querySelector('[data-filter-toggle]'); }
     get measureControl() { return this.querySelector('.stats-measure'); }
     get measureSelect() { return this.querySelector('[data-measure]'); }
+    get headerControls() { return this.querySelector('.stats-header-controls'); }
     get controlsRow() { return this.querySelector('.stats-curve-controls'); }
     get typeButtons() { return [...this.querySelectorAll('[data-chart-type]')]; }
     get rowLimitButton() { return this.querySelector('[data-row-limit]'); }
@@ -79,6 +80,8 @@ export default class ChartControls extends ReactiveComponent {
         this.updateFilter();
         this.updateMeasure();
         this.updateRowLimit();
+        this.headerControls.hidden = this.typeSwitch.hidden
+            && this.viewSwitch.hidden && this.measureControl.hidden;
         this.controlsRow.hidden = !model.definition.filterToggle
             && !this.legend.children.length && this.rowLimitButton.hidden;
         this.restoreFocus(focus);
