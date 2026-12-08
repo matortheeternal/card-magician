@@ -79,13 +79,12 @@ export default class CardList extends ReactiveComponent {
         this.addEventListener('drop', event => this.onDrop(event));
 
         registerAction('filter', query => {
-            const input = this.filterBar.querySelector('sl-input');
-            input.value = query;
+            this.filterInput.value = query;
             this.filterValue = query;
-            this.showFilter();
+            this.focusFilter();
             this.updateFilter();
         });
-        registerAction('toggle-filter', () => this.showFilter());
+        registerAction('toggle-filter', () => this.focusFilter());
         registerAction('add-card', () => this.addCard());
         registerAction('reveal-card', card => this.revealCard(card));
         registerAction('create-cards', cards => this.createCards(cards));
@@ -170,6 +169,7 @@ export default class CardList extends ReactiveComponent {
         const hasCards = Boolean(project.cards?.length);
         this.listView.hidden = !hasCards;
         this.statusBar.hidden = !hasCards;
+        this.filterBar.hidden = !hasCards;
         this.noContentPrompt.hidden = hasCards;
         const canShowProblems = Boolean(hasCards && window.activeGame?.cardInspector);
         this.problemsToggle.parentElement.hidden = !canShowProblems;
@@ -223,10 +223,8 @@ export default class CardList extends ReactiveComponent {
         await this.createCards([card]);
     }
 
-    showFilter() {
-        this.filterBar.hidden = false;
-        const input = this.filterBar.querySelector('sl-input');
-        setTimeout(() => input.focus());
+    focusFilter() {
+        setTimeout(() => this.filterInput.focus());
     }
 
     updateFilter(event) {
@@ -269,7 +267,7 @@ export default class CardList extends ReactiveComponent {
         if (event.key !== 'Escape') return;
         event.preventDefault();
         this.filterValue = '';
-        this.filterBar.hidden = true;
+        this.filterInput.value = '';
         this.updateFilter();
     }
 

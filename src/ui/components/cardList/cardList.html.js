@@ -3,7 +3,7 @@ const L = localize('card-list');
 export default
 `<sl-split-panel class="problems-split" vertical disabled position="100">
 <div slot="start" class="card-list-region">
-<div class="filter-bar" hidden>
+<div class="filter-bar">
     <sl-input
         autocomplete="off"
         placeholder="${L`Filter cards`}"
