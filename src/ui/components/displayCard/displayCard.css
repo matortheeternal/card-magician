@@ -49,7 +49,6 @@ cm-display-card .card-canvas {
     height: var(--card-height);
     margin: auto;
     transform-origin: top left;
-    will-change: transform;
 }
 
 @media (max-width: 1680px) {
