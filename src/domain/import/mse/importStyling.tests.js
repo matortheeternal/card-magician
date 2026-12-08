@@ -26,6 +26,17 @@ describe('MSE styling import', () => {
         expect(disabled.commonSymbolStyle).toBe('standard');
     });
 
+    it('defaults center text to each style\'s MSE initial value', async () => {
+        const main = await importStyled('m15-altered', {});
+        const token = await importStyled('m15-mainframe-tokens', {});
+        const neverToken = await importStyled('m15-mainframe-tokens', {
+            center_text: 'never'
+        });
+        expect(main.centerText).toBe('never');
+        expect(token.centerText).toBe('short');
+        expect(neverToken.centerText).toBe('never');
+    });
+
     it('imports classic frame options from the old style', async () => {
         const face = await importStyled('old', {
             alpha_style_blending: 'yes',

@@ -15,6 +15,10 @@ export default class M15MainframeTokensImporter extends M15AlteredImporter {
             : 'magic/M15/Token';
     }
 
+    get defaultCenterText() {
+        return 'short';
+    }
+
     get otherOptions() {
         const optionsValue = this.stylingData?.other_options;
         return optionsValue ? optionsValue.split(', ') : [];

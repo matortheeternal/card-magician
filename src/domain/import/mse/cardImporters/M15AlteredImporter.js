@@ -97,9 +97,13 @@ export default class M15AlteredImporter extends BaseCardImporter {
         return this.centerTextFrom(this.stylingData?.center_text);
     }
 
+    get defaultCenterText() {
+        return 'never';
+    }
+
     centerTextFrom(centerText) {
         if (centerText === 'short text only') return 'short';
-        return centerText || 'never';
+        return centerText || this.defaultCenterText;
     }
 
     get commonSymbolStyle() {
