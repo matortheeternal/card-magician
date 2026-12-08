@@ -1,6 +1,9 @@
 import ImageFieldValue from '../../card/ImageFieldValue.js';
 import faceSymbolMap from './faceSymbolMap.js';
 import { convertCardStamp } from './mseStamps.js';
+import { convertWatermark } from './mseWatermarks.js';
+
+const L = localize('import-mse');
 
 const XML_TAG_PATTERN = /<[^>]*>/g;
 const DESIGNER_BRUSHES = ['mechanics', 'wide mechanics'];
@@ -140,6 +143,12 @@ export default {
     vorthos_box: (value, cmCardFace) => cmCardFace.footnote = stripTags(value),
     card_stamp: (value, cmCardFace) => {
         cmCardFace.cardStamp = convertCardStamp(value);
+    },
+    watermark: (value, cmCardFace) => {
+        const watermark = convertWatermark(value);
+        if (watermark === undefined)
+            return log('import').warn(L`Skipped unsupported MSE watermark "${value}"`);
+        cmCardFace.watermark = watermark;
     },
     border_color: (value, cmCardFace) => {
         const color = parseRgbStringToHex(value);
