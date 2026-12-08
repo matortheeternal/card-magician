@@ -9,6 +9,8 @@ import Crowns from '../../Frame/src/mixins/Crowns.js';
 import PT from '../../Frame/src/mixins/PT.js';
 import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
+const ART_HEIGHTS = { short: 363, normal: 290, tall: 229 };
+
 export default class TokenFrame extends CardFrame.with(
     Frame,
     TrimMasks,
@@ -30,7 +32,7 @@ export default class TokenFrame extends CardFrame.with(
 
     // --- LAYOUT ---
     get artDimensions() {
-        return { width: 316, height: 290 };
+        return { width: 316, height: ART_HEIGHTS[this.frameHeight] };
     }
 
     get frameHeight() {
