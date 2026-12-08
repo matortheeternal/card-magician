@@ -8,6 +8,16 @@ import { createChartTooltip, chartTooltipPosition } from '../chartTooltip.js';
 const L = localize('statistics');
 
 let nextChart = 0;
+const MIN_LEFT_MARGIN = 50;
+const AXIS_LABEL_SPACE = 26;
+const TICK_GAP = 10;
+const TICK_CHARACTER_WIDTH = 8;
+
+function leftMargin(tickLabels) {
+    const characters = Math.max(0, ...tickLabels.map(label => label.length));
+    const width = AXIS_LABEL_SPACE + TICK_GAP + characters * TICK_CHARACTER_WIDTH;
+    return Math.max(MIN_LEFT_MARGIN, width);
+}
 
 function appendLine(group, points, color, { type, x, y }) {
     if (type !== 'line') return;
@@ -71,19 +81,21 @@ export function renderD3Curve(container, {
     const labels = columns.map(column => column.label);
     const series = rows.map((row, i) => ({ ...row, values: cells[i] }));
     const height = 320;
-    const margin = { top: 20, right: 20, bottom: 48, left: 50 };
+    const margin = { top: 20, right: 20, bottom: 48 };
     const bottom = height - margin.bottom;
-    const x = scaleBand(labels.map((_, i) => i),
-                        [margin.left, width - margin.right]).padding(0.2);
     const values = series.flatMap(item => item.values).filter(value => value !== null);
     const y = scaleLinear([
         Math.min(0, ...values), Math.max(1, ...values)
     ], [bottom, margin.top]).nice();
+    const ticks = y.ticks(6).filter(value => !integer || Number.isInteger(value));
+    margin.left = leftMargin(ticks.map(formatValue));
+    const x = scaleBand(labels.map((_, i) => i),
+                        [margin.left, width - margin.right]).padding(0.2);
     const svg = select(container).append('svg')
         .attr('viewBox', `0 0 ${width} ${height}`)
         .attr('role', 'group').attr('aria-label', title || measureLabel);
     const chartId = ++nextChart;
-    for (const tick of y.ticks(6).filter(value => !integer || Number.isInteger(value))) {
+    for (const tick of ticks) {
         svg.append('line').attr('class', 'stats-gridline')
             .attr('x1', margin.left).attr('x2', width - margin.right)
             .attr('y1', y(tick)).attr('y2', y(tick));
