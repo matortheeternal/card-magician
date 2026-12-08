@@ -120,6 +120,13 @@ export const rareReminderPolicyField = {
     options: REMINDER_POLICY_OPTIONS
 };
 
+export const backImageField = {
+    id: 'backImage',
+    label: L`Card Back Image`,
+    type: 'image',
+    disableCrop: true
+};
+
 export const symbolField = {
     id: 'symbol',
     label: L`Set Symbol`,
@@ -145,5 +152,6 @@ export default [
     commonReminderPolicyField,
     rareReminderPolicyField,
     defaultBorderColorField,
+    backImageField,
     symbolField
 ];
