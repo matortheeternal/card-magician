@@ -75,7 +75,7 @@
     "strongest-cards": {
         "type": "matrix",
         "title": "Strongest and weakest cards",
-        "description": "Cards with the highest and lowest estimated win rate, with the features that moved each estimate most.",
+        "description": "Cards with the highest and lowest estimated win rate.",
         "rows": "rated-card",
         "columns": "win-rate-column",
         "measure": "average-win-rate",

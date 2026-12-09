@@ -2,16 +2,13 @@ import { archetypePairCategories, archetypePairs } from './archetypePairs.js';
 import { canonFlagCategories, canonFlagIds } from './canonFlags.js';
 
 const L = localize('game-magic-statistics');
-const SUMMARY_FACTORS = 2;
 
 function cardCategories(records, label) {
     return records.map(record => ({ id: record.analysisId, label: label(record) }));
 }
 
 function ratedCardLabel(record) {
-    const factors = record.power.winRateFactors.slice(0, SUMMARY_FACTORS);
-    if (!factors.length) return record.name;
-    return `${record.name} (${factors.join(', ')})`;
+    return record.name;
 }
 
 function curveCardLabel(record) {

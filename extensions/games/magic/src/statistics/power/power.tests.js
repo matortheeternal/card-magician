@@ -115,7 +115,7 @@ describe('Magic power statistics', () => {
         const result = query(scope, 'strongest-cards', 'weakest');
         const values = result.cells.map(([value]) => value);
         expect(values).toEqual([...values].sort((a, b) => a - b));
-        expect(result.rows[0].label).toContain('(');
+        expect(result.rows[0].label).not.toContain('(');
     });
 
     it('reports how many cards have fully recognized rules text', () => {
