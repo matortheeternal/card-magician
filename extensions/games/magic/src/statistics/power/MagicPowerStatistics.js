@@ -18,9 +18,9 @@ class MagicPowerStatistics extends HTMLElement {
                 <cm-chart report="power-outliers"></cm-chart>
                 <cm-chart report="strongest-cards"></cm-chart>
                 <cm-chart class="stats-curve" report="win-rate-rarity"></cm-chart>
+                <cm-chart report="archetype-speed"></cm-chart>
                 <cm-chart report="color-balance"></cm-chart>
                 <cm-chart report="canon-fit"></cm-chart>
-                <cm-chart report="archetype-speed"></cm-chart>
                 <cm-chart report="rules-recognition"></cm-chart>
             </div>`
         );

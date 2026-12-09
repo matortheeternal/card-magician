@@ -65,7 +65,7 @@
         "types": ["horizontal-bar", "matrix"],
         "title": "Color balance",
         "description": "Average estimated win rate of each color's mono-colored cards. The estimate compresses differences, so compare colors by rank rather than by the size of the gap.",
-        "rows": "color",
+        "rows": "exact-color",
         "columns": "win-rate-column",
         "measure": "average-win-rate",
         "filters": ["rated", "mono-colored"],
