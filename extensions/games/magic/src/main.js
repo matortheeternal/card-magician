@@ -49,6 +49,7 @@ import stampKinds from './domain/stamps/stampKinds.js';
 import { collectionReferences } from './domain/references/referenceRegistry.js';
 import { registerStatistics, statisticsPages } from './statistics/registerStatistics.js';
 import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
+import './ui/cardEstimates/MagicCardEstimates.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
 const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
@@ -290,6 +291,10 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get statisticsPages() {
         return statisticsPages();
+    }
+
+    get cardDisplayComponent() {
+        return 'cm-magic-card-estimates';
     }
 
     get cacheLocations() {

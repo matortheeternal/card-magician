@@ -90,4 +90,31 @@ describe('Card display', () => {
         await textarea.updateComplete;
         await eventually(() => input.getBoundingClientRect().height === initialHeight);
     });
+
+    it('displays live card estimates below card properties for Magic cards', async () => {
+        await createCard();
+        const card = selectedProjectCard;
+        card.front.name = 'Serra Angel';
+        card.front.superType = 'Creature';
+        card.front.subType = 'Angel';
+        card.front.manaCost = '{3}{W}{W}';
+        card.front.power = '4';
+        card.front.toughness = '4';
+        card.front.rulesText = 'Flying, vigilance';
+        card.front.rarity = 'uncommon';
+        await selectCard(card);
+        await flushCard();
+
+        const preview = document.querySelector('cm-display-card');
+        const estimates = preview.querySelector('cm-magic-card-estimates');
+        expect(estimates).toBeTruthy();
+        expect(estimates.hidden).toBe(false);
+        expect(estimates.powerScoreValue.textContent).toBe('11');
+        expect(estimates.winRateValue.textContent).toMatch(/%$/);
+        expect(estimates.speedSubtext.textContent).toBe('Strong in aggro decks');
+
+        activeEditorCard.front.power = '6';
+        changed(activeEditorCard.front, 'power');
+        await eventually(() => estimates.powerScoreValue.textContent === '14');
+    });
 });
