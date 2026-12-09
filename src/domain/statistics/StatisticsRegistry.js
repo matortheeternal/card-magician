@@ -1,5 +1,6 @@
 import { getChartType, validateChartType } from './chartTypes.js';
 import { registerPackStatistics } from './packStatistics.js';
+import { registerShareStatistics } from './shareStatistics.js';
 
 const L = localize('statistics');
 
@@ -85,8 +86,9 @@ export default class StatisticsRegistry {
     packEligible = () => true;
 
     /**
-     * Creates an empty registry and installs the distinct card-count measure and
-     * the pack measures, filter, field, and dimension based on each record's packRate.
+     * Creates an empty registry and installs the distinct card-count and row-share
+     * measures and the pack measures, filter, field, and dimension based on each
+     * record's packRate.
      *
      * @returns {StatisticsRegistry}
      *   A registry ready for game-specific registrations.
@@ -98,6 +100,7 @@ export default class StatisticsRegistry {
             format: value => String(value),
             describe: describeCardCount
         });
+        registerShareStatistics(this);
         registerPackStatistics(this);
     }
 
@@ -141,6 +144,8 @@ export default class StatisticsRegistry {
      * @param {StatisticsMeasure} definition
      *   Reducer and presentation options. Reducers handle empty groups and return
      *   a finite number or null. Field measures receive only finite numeric values.
+     *   The second reducer argument holds the records of the group's row, or of the
+     *   whole scope for column totals and the grand total.
      * @returns {void}
      * @throws {Error} If the identifier is empty/duplicated or reduce is not callable.
      */

@@ -33,7 +33,7 @@ export type StatisticsField = {
 
 export type StatisticsMeasure = {
     label: string;
-    reduce: (values: any[]) => number | null;
+    reduce: (values: any[], scope: any[]) => number | null;
     field?: string;
     integer?: boolean;
     additive?: boolean;

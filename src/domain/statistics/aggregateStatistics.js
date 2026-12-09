@@ -15,20 +15,26 @@ function measureValues(group, field) {
 
 function createReducer(registry, measure) {
     const field = getMeasureField(registry, measure);
-    return group => {
-        const value = measure.reduce(measureValues(group, field));
+    return (group, scope) => {
+        const value = measure.reduce(measureValues(group, field), scope);
         if (value !== null && (typeof value !== 'number' || !Number.isFinite(value)))
             throw new Error(L`Measure ${measure.id} returned a non-finite value`);
         return value;
     };
 }
 
+function reduceCells(groups, reduce) {
+    return groups.cells.map((cells, row) => (
+        cells.map(cell => reduce(cell, groups.rows[row]))
+    ));
+}
+
 export function aggregateStatistics(groups, registry, measure) {
     const reduce = createReducer(registry, measure);
     return {
-        cells: groups.cells.map(row => row.map(reduce)),
-        rowTotals: groups.rows.map(reduce),
-        columnTotals: groups.columns.map(reduce),
-        total: reduce(groups.included)
+        cells: reduceCells(groups, reduce),
+        rowTotals: groups.rows.map(row => reduce(row, row)),
+        columnTotals: groups.columns.map(column => reduce(column, groups.included)),
+        total: reduce(groups.included, groups.included)
     };
 }

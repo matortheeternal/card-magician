@@ -55,6 +55,19 @@ describe('Statistics queries', () => {
         }).total).toBeNull();
     });
 
+    it('measures each cell as a share of the distinct records in its row', () => {
+        const result = queryStatistics(records, registry, {
+            ...definition, measure: 'row-share'
+        });
+        expect(result.cells).toEqual([[1, 0.5], [0.5, 1]]);
+        expect(result.rowTotals).toEqual([1, 1]);
+        expect(result.columnTotals).toEqual([2 / 3, 2 / 3]);
+        expect(result.total).toBe(1);
+        expect(result.formatValue(0.5)).toBe(new Intl.NumberFormat(undefined, {
+            style: 'percent', maximumFractionDigits: 1
+        }).format(0.5));
+    });
+
     it('applies filters and reports records without valid category memberships', () => {
         registry.registerFilter('strong', {
             test: record => record.power >= 4
