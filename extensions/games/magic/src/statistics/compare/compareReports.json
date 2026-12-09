@@ -9,6 +9,7 @@
         "measure": "row-share",
         "filters": ["nonland"],
         "toggleSeries": true,
+        "dataTable": false,
         "totals": false,
         "views": [
             { "id": "all", "label": "All rarities", "definition": {} },
@@ -29,6 +30,7 @@
         "measure": "row-share",
         "filters": ["nonland"],
         "toggleSeries": true,
+        "dataTable": false,
         "totals": false,
         "views": [
             { "id": "nonland", "label": "Nonland cards", "definition": {} },
@@ -49,6 +51,7 @@
         "measure": "as-fan",
         "filters": ["in-packs", "removes-creature"],
         "toggleSeries": true,
+        "dataTable": false,
         "totals": false,
         "views": [
             { "id": "creature", "label": "Creature removal", "definition": {} },
@@ -69,6 +72,7 @@
         "measure": "pack-chance",
         "filters": ["in-packs"],
         "toggleSeries": true,
+        "dataTable": false,
         "totals": false
     },
     "compare-creature-types": {
@@ -93,6 +97,7 @@
         "measure": "as-fan",
         "filters": ["in-packs"],
         "toggleSeries": true,
+        "dataTable": false,
         "totals": false
     },
     "compare-rules-text": {
@@ -106,6 +111,7 @@
         "measures": ["average-words", "median-words"],
         "excludedColumns": ["special", "invertedCommon"],
         "toggleSeries": true,
+        "dataTable": false,
         "totals": false
     }
 }
