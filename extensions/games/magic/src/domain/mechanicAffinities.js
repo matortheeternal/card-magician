@@ -1,27 +1,6 @@
-import Oracle, { CreateTokenEffect, Keyword, KeywordActionEffect } from 'oracle-of-pie';
+import Oracle from 'oracle-of-pie';
 import { getPrintedColors } from './ColorIdentity.js';
-
-function keyFor(kind, name) {
-    return `${kind}:${name.toLowerCase()}`;
-}
-
-const MECHANIC_SOURCES = [{
-    matches: node => node instanceof Keyword,
-    keys: node => [keyFor('keywords', node.name)]
-}, {
-    matches: node => node instanceof KeywordActionEffect,
-    keys: node => [keyFor('actions', node.action)]
-}, {
-    matches: node => node instanceof CreateTokenEffect,
-    keys: node => node.tokenDefinitions.map(token => keyFor('tokens', token.name))
-}, {
-    matches: node => typeof node.abilityWord === 'string',
-    keys: node => [keyFor('abilityWords', node.abilityWord)]
-}];
-
-function mechanicKeys(node) {
-    return MECHANIC_SOURCES.find(source => source.matches(node))?.keys(node) ?? [];
-}
+import { mechanicKey, parsedMechanicKeys } from './parsedMechanics.js';
 
 function oracleDefinitions(entries) {
     const definitions = { keywords: [], actions: [], tokens: [] };
@@ -34,13 +13,7 @@ function oracleDefinitions(entries) {
 
 function faceMechanics(face, oracle) {
     const { name, rulesText: text } = face;
-    const pending = [oracle.parseFace({ name: name ?? '', text }).text];
-    const keys = new Set();
-    for (const node of pending) {
-        for (const key of mechanicKeys(node)) keys.add(key);
-        pending.push(...node.children);
-    }
-    return keys;
+    return parsedMechanicKeys(oracle.parseFace({ name: name ?? '', text }));
 }
 
 function cardEvidence(card, oracle) {
@@ -75,7 +48,7 @@ function tierFor(count, peak) {
 
 function inferEntry(entry, counts) {
     if (Object.hasOwn(entry.definition, 'tiers')) return entry;
-    const byColor = counts.get(keyFor(entry.kind, entry.definition.name));
+    const byColor = counts.get(mechanicKey(entry.kind, entry.definition.name));
     const peak = Math.max(0, ...Object.values(byColor ?? {}));
     if (!peak) return entry;
     const tiers = Object.fromEntries(Object.entries(byColor).map(([color, count]) =>
@@ -87,7 +60,7 @@ export function inferMechanicAffinities(entries, cards) {
     const counts = new Map();
     for (const { kind, definition } of entries) {
         if (definition.disabled || Object.hasOwn(definition, 'tiers')) continue;
-        counts.set(keyFor(kind, definition.name), {});
+        counts.set(mechanicKey(kind, definition.name), {});
     }
     if (!counts.size) return entries;
     const oracle = new Oracle({ definitions: oracleDefinitions(entries) });
