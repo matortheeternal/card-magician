@@ -75,6 +75,20 @@ describe('Scryfall card conversion', () => {
         expect(result.manaValue).toBe(3);
     });
 
+    it('preserves the Scryfall card page URL when present', () => {
+        const uri = 'https://scryfall.com/card/tst/1/elf-scout?utm_source=api';
+        const withUri = scryfallCardData({
+            layout: 'normal', rarity: 'common', scryfall_uri: uri,
+            ...face('Elf Scout', '{1}{G}', 'Creature — Elf')
+        });
+        expect(withUri.scryfallUrl).toBe(uri);
+        const withoutUri = scryfallCardData({
+            layout: 'normal', rarity: 'common',
+            ...face('Elf Scout', '{1}{G}', 'Creature — Elf')
+        });
+        expect(withoutUri.scryfallUrl).toBeUndefined();
+    });
+
     it('measures double-faced cards by their front face', () => {
         const card = new activeGame.Card(scryfallCardData({
             layout: 'transform', rarity: 'mythic', card_faces: [

@@ -118,7 +118,10 @@ export default class ProjectStats extends ReactiveComponent {
     openCard(event) {
         if (event.target !== this.cardsPanel) return;
         const { card } = event.detail;
-        if (!this.project.cards.includes(card)) return;
+        if (!this.project.cards.includes(card)) {
+            this.activePage?.openCard?.(card);
+            return;
+        }
         if (this.cardsPanel.classList.contains('open')) popState();
         this.workspaceTabs.show('cards');
         executeAction('reveal-card', card)

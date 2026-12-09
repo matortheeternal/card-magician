@@ -132,9 +132,11 @@ export default class CardMagicianGame {
      * more than one page is provided.
      *
      * A page element may implement `describeScope(context)`, returning text shown
-     * above the page, and `updateContext(context)`, which receives the workspace's
+     * above the page, `updateContext(context)`, which receives the workspace's
      * StatisticsContext, or undefined before a project is open, whenever the page
-     * is shown and whenever the context is rebuilt while the page is visible.
+     * is shown and whenever the context is rebuilt while the page is visible, and
+     * `openCard(card)`, called when the user activates a card from the selection
+     * panel that does not belong to the open project.
      *
      * @returns {Array<StatisticsPage>}
      *   Pages naming registered custom elements, or an empty array when the game

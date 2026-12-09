@@ -64,6 +64,13 @@ class MagicCompareStatistics extends window.ReactiveComponent {
         this.updateCharts();
     }
 
+    openCard(card) {
+        if (!this.comparison?.canonSet.cards.includes(card) || !card.scryfallUrl) return;
+        Promise.resolve(activeGame.platform.openUrl(card.scryfallUrl)).catch(error => {
+            log('canon-sets').warn('Could not open Scryfall card', error);
+        });
+    }
+
     async start() {
         this.showMessage(L`Loading canon sets from Scryfall…`);
         try {

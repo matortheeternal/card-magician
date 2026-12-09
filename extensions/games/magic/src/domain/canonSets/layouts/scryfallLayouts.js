@@ -8,5 +8,7 @@ const LAYOUTS = [AftermathLayout, SplitLayout, DoubleFacedLayout, AdventureLayou
 
 export function scryfallCardData(card) {
     const Layout = LAYOUTS.find(layout => layout.matches(card)) ?? ScryfallLayout;
-    return new Layout(card).cardData();
+    const data = new Layout(card).cardData();
+    if (card.scryfall_uri) data.scryfallUrl = card.scryfall_uri;
+    return data;
 }

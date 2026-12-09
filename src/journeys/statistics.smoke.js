@@ -22,18 +22,22 @@ const SCRYFALL_SETS = {
         }
     ]
 };
+const CANON_MURDER_URL = 'https://scryfall.com/card/tst/1/canon-murder?utm_source=api';
+const CANON_BEAR_URL = 'https://scryfall.com/card/tst/2/canon-bear?utm_source=api';
 const SCRYFALL_CARDS = {
     has_more: false,
     data: [
         {
             layout: 'normal', rarity: 'common', name: 'Canon Murder',
             mana_cost: '{1}{B}{B}', type_line: 'Instant',
-            oracle_text: 'Destroy target creature.'
+            oracle_text: 'Destroy target creature.',
+            scryfall_uri: CANON_MURDER_URL
         },
         {
             layout: 'normal', rarity: 'common', name: 'Canon Bear',
             mana_cost: '{1}{G}', type_line: 'Creature — Bear',
-            power: '2', toughness: '2'
+            power: '2', toughness: '2',
+            scryfall_uri: CANON_BEAR_URL
         }
     ]
 };
@@ -343,6 +347,9 @@ describe('Statistics', () => {
         bar.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         expect(panel.source.textContent).toBe('Removal per pack');
         expect(listedNames(panel)).toEqual(['Canon Murder']);
+        panel.list.children[0].click();
+        expect(activeGame.platform.openUrl).toHaveBeenCalledWith(CANON_MURDER_URL);
+        expect(workspaceTabs().activeTab.panel).toBe('statistics');
     }
 
     async function clearCanonSetCache() {
@@ -352,6 +359,7 @@ describe('Statistics', () => {
 
     it('compares the set with a canon set downloaded from Scryfall', async () => {
         const scryfall = stubScryfall();
+        spyOn(activeGame.platform, 'openUrl').and.resolveTo();
         await addCard({ name: 'Bear', manaCost: '1G', superType: 'Creature' });
         const panel = await openStatistics();
         try {

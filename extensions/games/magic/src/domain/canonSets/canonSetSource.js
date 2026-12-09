@@ -8,7 +8,7 @@ const CANON_SET_TYPES = new Set(['expansion', 'core', 'draft_innovation']);
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
 const cache = new JsonFileCache({
-    segments: CACHE_SEGMENTS, version: 1, freshness: WEEK
+    segments: CACHE_SEGMENTS, version: 2, freshness: WEEK
 });
 
 function isReleasedBoosterSet(set, today) {
