@@ -250,6 +250,62 @@
             }
         ]
     },
+    "creature-type-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Creature subtypes per pack",
+        "rows": "creature-type",
+        "columns": "color",
+        "measure": "as-fan",
+        "filters": ["in-packs", "creatures"],
+        "sortRows": "descending",
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "displayLimit": 15,
+        "views": [
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {}
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "columns": "rarity"
+                }
+            }
+        ]
+    },
+    "subtype-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Noncreature subtypes per pack",
+        "rows": "non-creature-subtype",
+        "columns": "color",
+        "measure": "as-fan",
+        "filters": ["in-packs"],
+        "sortRows": "descending",
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "displayLimit": 15,
+        "views": [
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {}
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "columns": "rarity"
+                }
+            }
+        ]
+    },
     "tag-as-fan": {
         "type": "horizontal-bar",
         "types": ["horizontal-bar", "matrix"],

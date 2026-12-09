@@ -124,6 +124,13 @@ describe('Magic as-fan statistics', () => {
         expect(chances.legendary).toBeCloseTo(1 - (3 / 4) ** 4);
     });
 
+    it('counts creature subtypes in packs without tokens', () => {
+        const { registry, records } = prepareProject();
+        const result = query(registry, records, 'creature-type-as-fan');
+        expect(result.rows.map(row => row.id)).toEqual(['Bear']);
+        expect(result.total).toBeCloseTo(1);
+    });
+
     it('lists only the card types that appear in packs', () => {
         const { registry, records } = prepareProject();
         const result = query(registry, records, 'card-type-as-fan');
