@@ -63,6 +63,7 @@ export default class ProjectStats extends ReactiveComponent {
     get emptyMessage() { return this.querySelector('.stats-empty'); }
     get cardsPanel() { return this.querySelector('cm-statistics-cards'); }
     get charts() { return this.querySelectorAll('cm-chart'); }
+    get packScales() { return this.querySelectorAll('cm-pack-scale'); }
 
     connectedCallback() {
         this.render();
@@ -161,6 +162,7 @@ export default class ProjectStats extends ReactiveComponent {
 
     changePackScale(packs) {
         this.packs = packs;
+        for (const scale of this.packScales) scale.packs = packs;
         this.refresh();
     }
 

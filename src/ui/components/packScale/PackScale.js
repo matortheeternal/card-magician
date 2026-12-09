@@ -10,6 +10,8 @@ function scaleButton({ packs, label }) {
 export default class PackScale extends ReactiveComponent {
     get radioGroup() { return this.querySelector('sl-radio-group'); }
 
+    set packs(packs) { this.radioGroup.value = String(packs); }
+
     connectedCallback() {
         this.render();
         this.bind();
