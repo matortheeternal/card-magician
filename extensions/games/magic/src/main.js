@@ -48,6 +48,7 @@ import BorderColors from './domain/borders/BorderColors.js';
 import stampKinds from './domain/stamps/stampKinds.js';
 import { collectionReferences } from './domain/references/referenceRegistry.js';
 import { registerStatistics } from './statistics/registerStatistics.js';
+import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
 
 const L = localize('game-magic-statistics');
 const KEYWORD_INDEX_PENDING = Symbol();
@@ -293,6 +294,10 @@ export default class MagicTheGathering extends CardMagicianGame {
             { id: 'project', label: L`Project`, component: 'cm-magic-statistics' },
             { id: 'as-fan', label: L`As-fan`, component: 'cm-magic-as-fan-statistics' }
         ];
+    }
+
+    get cacheLocations() {
+        return [canonSetCacheLocation()];
     }
 
     get defaultTemplateId() {
