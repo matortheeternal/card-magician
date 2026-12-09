@@ -273,11 +273,21 @@ cm-chart .stats-chart-error {
     color: var(--sl-color-danger-600);
 }
 
+cm-chart .stats-ranking {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(6rem, 4fr) minmax(3rem, max-content);
+    column-gap: 0.75rem;
+}
+
+cm-chart .stats-ranking > p {
+    grid-column: 1 / -1;
+}
+
 cm-chart .stats-ranking-row {
     display: grid;
-    grid-template-columns: minmax(8rem, 1fr) minmax(6rem, 4fr) 3rem;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: center;
-    gap: 0.75rem;
     padding: 0.5rem 0.25rem;
     font-size: var(--sl-font-size-small);
 }
