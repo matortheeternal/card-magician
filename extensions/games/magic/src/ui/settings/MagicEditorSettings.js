@@ -6,7 +6,7 @@ const editorSettings = [
 
 export default class MagicEditorSettings extends CardMagicianSettings {
     static id = 'cm-magic-editor-settings';
-    static parentId = 'cm-magic-settings';
+    static parentId = 'cm-application-settings';
     static label = L`Editor`;
     static groupWeight = 190;
 
