@@ -38,7 +38,6 @@ export default class MagicProjectDetails extends CardMagicianSettings {
             <div class="field-group">
                 <cm-preferred-template-family></cm-preferred-template-family>
                 <form-field field-id="defaultBorderColor"></form-field>
-                <form-field field-id="cardTextColor"></form-field>
                 <form-field field-id="illustrator"></form-field>
                 <form-field field-id="designer"></form-field>
                 <form-field field-id="legalText"></form-field>
@@ -51,6 +50,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
                 <form-field field-id="stampBehavior"></form-field>
                 <form-field field-id="commonReminderPolicy"></form-field>
                 <form-field field-id="rareReminderPolicy"></form-field>
+                <form-field field-id="cardTextColor"></form-field>
             </div>
             <form-field field-id="backImage"></form-field>
             <cm-edit-set-symbol></cm-edit-set-symbol>`
