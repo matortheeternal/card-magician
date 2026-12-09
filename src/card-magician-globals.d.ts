@@ -12,6 +12,7 @@ declare global {
     type ChartRendererInstance = import('./card-magician.js').ChartRendererInstance;
     type StatisticsContext = import('./card-magician.js').StatisticsContext;
     type StatisticsPage = import('./card-magician.js').StatisticsPage;
+    type CacheLocation = import('./card-magician.js').CacheLocation;
     type PreparedPackRecords = import('./card-magician.js').PreparedPackRecords;
     type StatisticsRegistry = import('./card-magician.js').StatisticsRegistry;
     type Field = import('./card-magician.js').Field;

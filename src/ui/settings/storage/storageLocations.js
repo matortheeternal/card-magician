@@ -6,6 +6,11 @@ import ExtensionsLocation from './ExtensionsLocation.js';
 
 const L = localize('storage-settings');
 
+function gameCacheLocations() {
+    const locations = window.activeGame?.cacheLocations ?? [];
+    return locations.map(location => new ClearableLocation(location));
+}
+
 export function createStorageLocations() {
     return [
         new ImageCacheLocation({
@@ -16,6 +21,7 @@ export function createStorageLocations() {
                 cards are displayed.`,
             segments: ['cache', 'images']
         }),
+        ...gameCacheLocations(),
         new ExtensionsLocation({
             id: 'extensions',
             label: L`Extensions`,

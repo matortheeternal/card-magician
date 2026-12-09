@@ -143,6 +143,16 @@ export default class CardMagicianGame {
     get statisticsPages() { return []; }
 
     /**
+     * Folders of downloaded data that this game keeps in the application data
+     * folder. Storage settings lists each one with its disk usage and a Clear
+     * button, so the game must download the data again when it is missing.
+     *
+     * @returns {Array<CacheLocation>}
+     *   Locations whose path segments are relative to the application data folder.
+     */
+    get cacheLocations() { return []; }
+
+    /**
      * Registers a SerializerAdapter constructed by a passed factory
      * function with the adapter registry, allowing it to be used when
      * loading and saving set files.
