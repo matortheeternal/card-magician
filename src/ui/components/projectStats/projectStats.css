@@ -44,6 +44,32 @@ cm-project-stats {
     cm-project-stats .stats-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 1080px) {
+    cm-project-stats {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body:not(.layout-mobile) cm-project-stats cm-statistics-cards {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 20rem;
+        max-width: 100%;
+        z-index: 100;
+        box-shadow: var(--sl-shadow-x-large);
+        visibility: hidden;
+        transform: translateX(100%);
+        transition: transform 0.3s ease, visibility 0.3s;
+
+        &.open {
+            visibility: visible;
+            transform: translateX(0);
+        }
+    }
+}
+
 .layout-mobile cm-project-stats {
     position: relative;
     grid-template-columns: minmax(0, 1fr);

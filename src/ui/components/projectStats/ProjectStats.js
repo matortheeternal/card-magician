@@ -11,6 +11,7 @@ import {
 
 const L = localize('project-statistics');
 const report = createReporter({ unit: 'ProjectStats' });
+const DRAWER_QUERY = '(max-width: 1080px)';
 
 function cardCountLabel(count) {
     if (count === 1) return L`${count} card`;
@@ -64,6 +65,8 @@ export default class ProjectStats extends ReactiveComponent {
     get cardsPanel() { return this.querySelector('cm-statistics-cards'); }
     get charts() { return this.querySelectorAll('cm-chart'); }
     get packScales() { return this.querySelectorAll('cm-pack-scale'); }
+    get isMobileLayout() { return document.body.classList.contains('layout-mobile'); }
+    get isDrawerMode() { return this.isMobileLayout || this.drawerMedia.matches; }
 
     connectedCallback() {
         this.render();
@@ -94,7 +97,18 @@ export default class ProjectStats extends ReactiveComponent {
         });
         this.on('pack-scale-changed', event => this.changePackScale(event.detail.packs));
         this.on('chart-selection', event => this.showSelection(event));
+        this.on('selection-cleared', () => this.closeDrawer());
         this.on('card-activated', event => this.openCard(event));
+        this.scrollRegion.addEventListener('click', event => this.onMainClick(event));
+        this.drawerMedia = window.matchMedia(DRAWER_QUERY);
+        this.onDrawerMediaChange = () => {
+            if (!this.isDrawerMode) this.closeDrawer();
+        };
+        this.drawerMedia.addEventListener('change', this.onDrawerMediaChange);
+        this.onKeyDown = event => {
+            if (event.key === 'Escape') this.closeDrawer();
+        };
+        document.addEventListener('keydown', this.onKeyDown);
         this.unsubscribeProject = onActiveProjectChanged(project => {
             this.observeProject(project);
         });
@@ -108,11 +122,28 @@ export default class ProjectStats extends ReactiveComponent {
         });
     }
 
+    openDrawer() {
+        if (!this.isDrawerMode || this.cardsPanel.classList.contains('open')) return;
+        if (this.isMobileLayout) return pushState('stats-cards');
+        this.cardsPanel.classList.add('open');
+    }
+
+    closeDrawer() {
+        if (!this.cardsPanel.classList.contains('open')) return;
+        if (this.isMobileLayout) return popState();
+        this.cardsPanel.classList.remove('open');
+    }
+
+    onMainClick(event) {
+        if (!this.isDrawerMode || !this.cardsPanel.classList.contains('open')) return;
+        if (event.target.closest('[data-chart-selection]')) return;
+        this.closeDrawer();
+    }
+
     showSelection(event) {
         if (event.detail.project !== this.project) return;
         this.cardsPanel.showSelection(event.detail);
-        if (!document.body.classList.contains('layout-mobile')) return;
-        if (!this.cardsPanel.classList.contains('open')) pushState('stats-cards');
+        this.openDrawer();
     }
 
     openCard(event) {
@@ -122,7 +153,7 @@ export default class ProjectStats extends ReactiveComponent {
             this.activePage?.openCard?.(card);
             return;
         }
-        if (this.cardsPanel.classList.contains('open')) popState();
+        this.closeDrawer();
         this.workspaceTabs.show('cards');
         executeAction('reveal-card', card)
             .catch(error => report('openCard', error, [card]));
@@ -130,6 +161,8 @@ export default class ProjectStats extends ReactiveComponent {
 
     disconnectedCallback() {
         super.disconnectedCallback();
+        this.drawerMedia?.removeEventListener('change', this.onDrawerMediaChange);
+        document.removeEventListener('keydown', this.onKeyDown);
         this.unbindSwipe?.();
         this.unsubscribeProject?.();
     }
@@ -150,6 +183,7 @@ export default class ProjectStats extends ReactiveComponent {
         for (const button of this.pageButtons)
             button.variant = button.dataset.pageId === pageId ? 'primary' : 'default';
         this.cardsPanel.clear();
+        this.closeDrawer();
         this.updateActivePage();
     }
 
@@ -179,6 +213,7 @@ export default class ProjectStats extends ReactiveComponent {
 
     refresh() {
         this.cardsPanel.clear();
+        this.closeDrawer();
         const registry = this.game.statistics;
         const filter = (cards, expression) => this.game.filter(cards, expression);
         const prepared = prepareStatisticsRecords(registry, this.project, filter,

@@ -58,6 +58,7 @@ export default class StatisticsCards extends ReactiveComponent {
         this.on('click', event => {
             if (event.target !== this.clearButton) return;
             this.clear();
+            this.emit('selection-cleared');
         });
     }
 
