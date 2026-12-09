@@ -1,0 +1,15 @@
+cm-magic-compare-statistics {
+    display: grid;
+    gap: var(--sl-spacing-large);
+
+    > header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--sl-spacing-large);
+    }
+
+    cm-canon-set-picker {
+        flex: 0 1 22rem;
+    }
+}

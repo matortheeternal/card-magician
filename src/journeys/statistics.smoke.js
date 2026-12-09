@@ -6,8 +6,50 @@ import {
 import { selectCards, selectedCards } from '../shared/testing/steps/cardList.js';
 import { deleteSelectedCards } from '../shared/testing/steps/editMenu.js';
 import { selectSettingsTab } from '../shared/testing/steps/settings.js';
+import { clearStorage, openStorageSettings } from '../shared/testing/steps/storage.js';
 
 const EMPTY_SELECTION = 'Select a chart row, column, or cell';
+const SCRYFALL_API = 'https://api.scryfall.com';
+const SCRYFALL_SETS = {
+    data: [
+        {
+            code: 'tst', name: 'Test Set', set_type: 'expansion', digital: false,
+            card_count: 2, released_at: '2020-01-10'
+        },
+        {
+            code: 'ttst', name: 'Test Set Tokens', set_type: 'token', digital: false,
+            card_count: 1, released_at: '2020-01-10'
+        }
+    ]
+};
+const SCRYFALL_CARDS = {
+    has_more: false,
+    data: [
+        {
+            layout: 'normal', rarity: 'common', name: 'Canon Murder',
+            mana_cost: '{1}{B}{B}', type_line: 'Instant',
+            oracle_text: 'Destroy target creature.'
+        },
+        {
+            layout: 'normal', rarity: 'common', name: 'Canon Bear',
+            mana_cost: '{1}{G}', type_line: 'Creature — Bear',
+            power: '2', toughness: '2'
+        }
+    ]
+};
+
+function stubScryfall() {
+    const fetchApplication = window.fetch.bind(window);
+    const responses = new Map([
+        [`${SCRYFALL_API}/sets`, SCRYFALL_SETS],
+        [`${SCRYFALL_API}/cards/search`, SCRYFALL_CARDS]
+    ]);
+    return spyOn(window, 'fetch').and.callFake((input, ...args) => {
+        const url = String(input).split('?')[0];
+        if (!responses.has(url)) return fetchApplication(input, ...args);
+        return Promise.resolve(Response.json(responses.get(url)));
+    });
+}
 
 function workspaceTabs() {
     return document.querySelector('#workspace-tabs');
@@ -242,4 +284,49 @@ describe('Statistics', () => {
             expect(listedNames(panel)).toEqual(['Leader', 'Follower']);
         });
     });
+
+    async function chooseCanonSet() {
+        pageButton('compare').click();
+        const picker = page('compare').querySelector('cm-canon-set-picker');
+        await eventually(() => !picker.select.disabled);
+        const options = [...picker.select.querySelectorAll('sl-option')];
+        expect(options.map(option => option.textContent)).toEqual(['Test Set (TST)']);
+        picker.select.value = 'tst';
+        picker.select.dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+        const colors = chart('compare-colors');
+        await eventually(() => colors.data?.rows.length === 2);
+        expect(colors.data.rows.map(row => row.label)).toEqual(['Your set', 'Test Set']);
+    }
+
+    async function showCanonRemoval(panel) {
+        const removal = chart('compare-removal');
+        const bar = await eventually(() => removal.viewport.querySelector(
+            'rect[aria-label^="Show cards: Test Set, Destroy"]'
+        ));
+        bar.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        expect(panel.source.textContent).toBe('Removal per pack');
+        expect(listedNames(panel)).toEqual(['Canon Murder']);
+    }
+
+    async function clearCanonSetCache() {
+        const { settings } = await openStorageSettings();
+        expect(await clearStorage(settings, 'canon-sets')).toBe('Empty');
+    }
+
+    it('compares the set with a canon set downloaded from Scryfall', async () => {
+        const scryfall = stubScryfall();
+        await addCard({ name: 'Bear', manaCost: '1G', superType: 'Creature' });
+        const panel = await openStatistics();
+        try {
+            await chooseCanonSet();
+            await showCanonRemoval(panel);
+            expect(scryfall.calls.allArgs().map(([url]) => String(url)))
+                .toContain(`${SCRYFALL_API}/cards/search?q=e%3Atst+is%3Abooster+`
+                    + '-t%3Abasic+-is%3Adigital&unique=cards&order=set');
+            await clearCanonSetCache();
+        } finally {
+            pageButton('project').click();
+            await activeGame.config.set('compareCanonSet', null);
+        }
+    }, 30000);
 });

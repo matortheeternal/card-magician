@@ -1,0 +1,111 @@
+{
+    "compare-colors": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Color spread",
+        "description": "Share of each set's nonland cards in each color.",
+        "rows": "comparison-set",
+        "columns": "color",
+        "measure": "row-share",
+        "filters": ["nonland"],
+        "toggleSeries": true,
+        "totals": false,
+        "views": [
+            { "id": "all", "label": "All rarities", "definition": {} },
+            {
+                "id": "commons",
+                "label": "Commons",
+                "definition": { "filters": ["nonland", "commons"] }
+            }
+        ]
+    },
+    "compare-curve": {
+        "type": "line",
+        "types": ["line", "bar", "matrix"],
+        "title": "Mana curve",
+        "description": "Share of each set's cards at each mana value.",
+        "rows": "comparison-set",
+        "columns": "mana-value",
+        "measure": "row-share",
+        "filters": ["nonland"],
+        "toggleSeries": true,
+        "totals": false,
+        "views": [
+            { "id": "nonland", "label": "Nonland cards", "definition": {} },
+            {
+                "id": "common-creatures",
+                "label": "Common creatures",
+                "definition": { "filters": ["common-creatures"] }
+            }
+        ]
+    },
+    "compare-removal": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Removal per pack",
+        "description": "Expected removal cards in each pack by method, from suggested tags on both sets.",
+        "rows": "comparison-set",
+        "columns": "removal-method",
+        "measure": "as-fan",
+        "filters": ["in-packs", "removes-creature"],
+        "toggleSeries": true,
+        "totals": false,
+        "views": [
+            { "id": "creature", "label": "Creature removal", "definition": {} },
+            {
+                "id": "all",
+                "label": "All removal",
+                "definition": { "filters": ["in-packs", "removal"] }
+            }
+        ]
+    },
+    "compare-pack-chance": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Packs with at least one",
+        "description": "Chance that a pack contains at least one of these cards.",
+        "rows": "comparison-set",
+        "columns": "pack-highlight",
+        "measure": "pack-chance",
+        "filters": ["in-packs"],
+        "toggleSeries": true,
+        "totals": false
+    },
+    "compare-creature-types": {
+        "type": "matrix",
+        "title": "Creature subtypes per pack",
+        "description": "Expected creatures of each subtype in each pack, for the most common subtypes of both sets.",
+        "rows": "creature-type",
+        "columns": "comparison-set",
+        "measure": "as-fan",
+        "filters": ["in-packs", "creatures"],
+        "sortRows": "descending",
+        "displayLimit": 8,
+        "totals": false
+    },
+    "compare-card-types": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Card types per pack",
+        "description": "Expected cards of each type in each pack.",
+        "rows": "comparison-set",
+        "columns": "present-card-type",
+        "measure": "as-fan",
+        "filters": ["in-packs"],
+        "toggleSeries": true,
+        "totals": false
+    },
+    "compare-rules-text": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Rules text length",
+        "description": "Words of rules text per card at each rarity.",
+        "rows": "comparison-set",
+        "columns": "rarity",
+        "measure": "average-words",
+        "measures": ["average-words", "median-words"],
+        "excludedColumns": ["special", "invertedCommon"],
+        "toggleSeries": true,
+        "totals": false
+    }
+}

@@ -1,8 +1,10 @@
 import { COLORS, RARITIES, CARD_TYPES, cardRecord } from './cardRecord.js';
 import './MagicStatistics.js';
 import './asFan/MagicAsFanStatistics.js';
+import './compare/MagicCompareStatistics.js';
 import { asFanRecord } from './asFan/asFanRecord.js';
 import { registerAsFanStatistics } from './asFan/registerAsFanStatistics.js';
+import { registerCompareStatistics } from './compare/registerCompareStatistics.js';
 import { registerCardDimensions } from './registerCardDimensions.js';
 import {
     average, max, median, wordCountBucket, wordCountCategories
@@ -215,4 +217,13 @@ export function registerStatistics(game) {
     registerFilters(registry);
     registerReports(registry);
     registerAsFanStatistics(registry);
+    registerCompareStatistics(registry);
+}
+
+export function statisticsPages() {
+    return [
+        { id: 'project', label: L`Project`, component: 'cm-magic-statistics' },
+        { id: 'as-fan', label: L`As-fan`, component: 'cm-magic-as-fan-statistics' },
+        { id: 'compare', label: L`Compare`, component: 'cm-magic-compare-statistics' }
+    ];
 }
