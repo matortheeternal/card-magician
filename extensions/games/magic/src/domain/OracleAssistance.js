@@ -183,25 +183,26 @@ export default class OracleAssistance {
         return abilities.every(ability => ability.isKeywordAbility);
     }
 
-    cardProducedMana(card) {
+    cardProducedMana(card, project = window.activeProject) {
         if (!isOracleCard(card)) return [];
         const faceCount = getCardFaces(card).length;
         const colors = new Set();
         for (const face of this.getSuggestionModels(card)) {
+            const text = face.rulesText ?? '';
             const mana = face.producedMana
-                ?? producedMana(this.parse(face, face.rulesText ?? '', faceCount));
+                ?? producedMana(this.parse(face, text, faceCount, project));
             for (const color of mana) colors.add(color);
         }
         return [...colors];
     }
 
-    suggestTags(card) {
+    suggestTags(card, project = window.activeProject) {
         if (!isOracleCard(card)) return [];
         const faceCount = getCardFaces(card).length;
         const suggestions = new Set();
         for (const face of this.getSuggestionModels(card)) {
             if (!face.rulesText?.trim()) continue;
-            const parsed = this.parse(face, face.rulesText, faceCount);
+            const parsed = this.parse(face, face.rulesText, faceCount, project);
             for (const tag of parsed.tagMatches.keys()) suggestions.add(tag);
         }
         return [...suggestions].sort();

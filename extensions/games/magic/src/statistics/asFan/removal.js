@@ -57,3 +57,11 @@ export function removalTargets(tags) {
 export function isRemoval(tags) {
     return hasAny(tags, REMOVAL_TAGS);
 }
+
+export function removalRecord(tags) {
+    return {
+        isRemoval: isRemoval(tags),
+        removalTargets: removalTargets(tags),
+        removalMethods: removalMethods(tags)
+    };
+}

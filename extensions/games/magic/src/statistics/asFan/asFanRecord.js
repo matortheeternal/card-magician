@@ -4,7 +4,7 @@ import { isEmblem, isToken } from '../../domain/cardTraits/cardTypes.js';
 import { entriesFor } from '../../domain/projectMechanics.js';
 import { mechanicKey } from '../../domain/parsedMechanics.js';
 import { fixingColors } from './fixing.js';
-import { isRemoval, removalMethods, removalTargets } from './removal.js';
+import { removalRecord } from './removal.js';
 
 const TOKEN_OR_EMBLEM_TEMPLATE = /token|emblem/i;
 
@@ -30,24 +30,18 @@ function setMechanics(card, game, project) {
     return used.map(({ definition }) => definition.name.trim());
 }
 
-function detectedTags(card, game, tags) {
-    const suggested = game.oracleAssistance.suggestTags(card);
-    return new Set([...tags, ...suggested]);
-}
-
 export function asFanRecord(card, game, project) {
     const { tags } = card;
     const roles = new Set(effectiveTags(tags));
-    const keywords = cardKeywords(card);
-    const producedMana = game.oracleAssistance.cardProducedMana(card);
+    const suggestedTags = game.oracleAssistance.suggestTags(card, project);
+    const producedMana = game.oracleAssistance.cardProducedMana(card, project);
     return {
         tags,
-        keywords,
+        suggestedTags,
+        keywords: cardKeywords(card),
         setMechanics: setMechanics(card, game, project),
         isTokenOrEmblem: getCardModels(card).some(isTokenOrEmblemFace),
-        isRemoval: isRemoval(roles),
-        removalTargets: removalTargets(roles),
-        removalMethods: removalMethods(roles),
-        fixingColors: fixingColors(producedMana, detectedTags(card, game, roles))
+        ...removalRecord(roles),
+        fixingColors: fixingColors(producedMana, new Set([...roles, ...suggestedTags]))
     };
 }
