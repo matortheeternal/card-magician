@@ -26,6 +26,14 @@ export default class StorageSettings extends CardMagicianSettings {
         return this.querySelector('.storage-entries');
     }
 
+    get entries() {
+        return this.querySelectorAll('cm-storage-entry');
+    }
+
+    activate() {
+        for (const entry of this.entries) void entry.measure();
+    }
+
     bind() {
         this.on('storage-action', event => this.perform(event.target));
     }

@@ -45,8 +45,9 @@ describe('Inspections', () => {
             .not.toBeNull();
         await cmTest.click(item.querySelector(':scope > sl-checkbox'));
         const white = settings.querySelector(WHITE_TIER);
+        const targetTier = inspection.tiers.W === 'primary' ? 'secondary' : 'primary';
         expect(white.value).toBe(inspection.tiers.W);
-        changeValue(white, 'primary');
+        changeValue(white, targetTier);
         const displayField = settings.querySelector('form-field[field-id="display"]');
         const display = displayField.querySelector('sl-select');
         expect(getComputedStyle(displayField).maxInlineSize).not.toBe('none');
@@ -68,7 +69,7 @@ describe('Inspections', () => {
         expect(overrides).toEqual({
             disabled: true,
             display: 'scan-only',
-            tiers: { W: 'primary' },
+            tiers: { W: targetTier },
             exceptions
         });
     });

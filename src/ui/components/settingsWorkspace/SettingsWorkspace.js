@@ -95,7 +95,11 @@ export default class SettingsWorkspace extends ReactiveComponent {
             this.activeNavItem = null;
             this.renderNav();
         }
-        if (!section && this.activeNavItem) return;
+        if (this.activeNavItem
+            && (!section || section === this.activeNavItem.dataset.tabId)) {
+            this.contentContainer.firstElementChild?.activate?.();
+            return;
+        }
         const saved = window.activeGame?.config.get('lastSettingsTab');
         this.selectNavItem(section ?? saved);
         if (this.activeNavItem) return;

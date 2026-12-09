@@ -41,6 +41,7 @@ export default class StorageEntry extends ReactiveComponent {
     }
 
     async measure() {
+        this.usageElement.textContent = L`Measuring…`;
         try {
             this.usageElement.textContent = describeUsage(await this.location.measure());
         } catch (error) {

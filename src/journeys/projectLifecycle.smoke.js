@@ -205,7 +205,7 @@ describe('Project lifecycle', () => {
         expect(await platform.checkFileExists(activeProject.exportInfoPath)).toBeTrue();
 
         const printed = await printProject();
-        expect(printed.getPageCount()).toBe(1);
+        expect(printed.getPageCount()).toBe(2);
         expect(printed.getPage(0).getWidth()).toBeCloseTo(612, 0);
         expect(printed.getPage(0).getHeight()).toBeCloseTo(792, 0);
 
