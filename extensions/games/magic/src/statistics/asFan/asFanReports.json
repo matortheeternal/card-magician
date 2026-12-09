@@ -262,7 +262,7 @@
         "stacked": true,
         "toggleSeries": true,
         "seriesAxis": "columns",
-        "displayLimit": 15,
+        "displayLimit": 8,
         "views": [
             {
                 "id": "color",
