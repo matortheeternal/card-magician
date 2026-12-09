@@ -13,6 +13,7 @@ import { selectSettingsTab } from '../shared/testing/steps/settings.js';
 import { reopenProject } from '../shared/testing/steps/projects.js';
 import { searchTags, tagManager } from '../domain/game/tagManager.js';
 import { redo, undo } from '../shared/testing/steps/editMenu.js';
+import { getActiveModal } from '../ui/modals/modalManager.js';
 
 const UNRECOGNIZED_ID = 'unrecognized-text';
 
@@ -203,7 +204,7 @@ describe('Card editing', () => {
            changed(activeProject, 'customKeywords');
            const initial = 'Retreat\nTarget creature gains retreat until end of turn.\n'
                + 'Creatures you control have retreat.\nFlying (Keep this wording.)';
-           await setCardFields({ rulesText: initial });
+           await setCardFields({ superType: 'Creature', rulesText: initial });
            const rules = new FieldInteractor('rulesText', { faceKey: 'front' });
            const field = rules.fieldElement;
            const button = label => field.querySelector(`button[aria-label="${label}"]`);
@@ -216,8 +217,8 @@ describe('Card editing', () => {
 
            await cmTest.click(auto);
            const added = `Retreat (${staticText})\n`
-               + `Target creature gains retreat until end of turn (${granted}).\n`
-               + `Creatures you control have retreat (${anthem}).\n`
+               + `Target creature gains retreat until end of turn. (${granted})\n`
+               + `Creatures you control have retreat. (${anthem})\n`
                + 'Flying (Keep this wording.)';
            await cmTest.eventually(() => rules.value === added);
            await cmTest.click(auto);
@@ -259,7 +260,7 @@ describe('Card editing', () => {
            expect(getComputedStyle(first.customText).display).toBe('none');
            expect(flying.value).toBe('Keep this wording.');
            expect(flying.menu.querySelector('sl-menu-item').textContent)
-               .toContain('can’t be blocked');
+               .toContain('blocked except by creatures with flying or reach');
 
            const multilineHeight = first.trigger.getBoundingClientRect().height;
            await first.dropdown.show();
@@ -277,8 +278,8 @@ describe('Card editing', () => {
            const input = new CustomEvent('sl-input', { bubbles: true });
            second.customText.dispatchEvent(input);
            const configured = 'Retreat\n'
-               + 'Target creature gains retreat until end of turn (New wording.).\n'
-               + `Creatures you control have retreat (${anthem}).\n`
+               + 'Target creature gains retreat until end of turn. (New wording.)\n'
+               + `Creatures you control have retreat. (${anthem})\n`
                + 'Flying (Keep this wording.)';
            expect(preview.textContent).toBe(configured);
            expect(rules.value).toBe(added);
@@ -657,7 +658,7 @@ describe('Card editing', () => {
            expect(scan.textContent).toBe('Autodetect');
            await cmTest.click(scan);
            expect(settings.list.activeRow.data.name).toBe('Mistsong');
-           expect(settings.list.activeRow.data.type).toBe('Keyword ability');
+           expect(settings.list.activeRow.data.type).toBe('Ability');
            const kind = settings.querySelector('form-field[field-id="kind"] sl-select');
            await expectTypeMenuAligned(kind);
            await cmTest.eventually(() =>
@@ -667,7 +668,9 @@ describe('Card editing', () => {
                .map(row => row.querySelector(':scope > p').textContent);
            expect(reminderTexts()).toEqual([reminder, variant]);
            expect(reminders.querySelector('sl-textarea')).toBeNull();
-           const typeSelects = [...reminders.querySelectorAll('.reminder-row sl-select')];
+           const typeSelects = [
+               ...reminders.querySelectorAll('.reminder-row [data-role="type"]')
+           ];
            expect(typeSelects.map(select => select.value)).toEqual(['static', 'static']);
 
            const blue = settings.querySelector('[data-color="U"]');
@@ -686,16 +689,17 @@ describe('Card editing', () => {
            const action = name =>
                settings.querySelector(`[data-click-action="${name}"]`);
            const third = 'Gain 2 life.';
-           const prompt = spyOn(dialog, 'prompt').and.resolveTo('Gain 1 life.');
            await cmTest.click(reminders.querySelector('[data-click-action="add"]'));
+           expect(await enterReminderText('Gain 1 life.')).toBe('');
            await cmTest.eventually(() => reminderTexts().length === 3);
-           prompt.and.resolveTo(third);
            await cmTest.click(reminders.querySelector(
                '.reminder-row:last-child [data-click-action="editReminder"]'
            ));
-           expect(prompt.calls.mostRecent().args[1].defaultValue).toBe('Gain 1 life.');
+           expect(await enterReminderText(third)).toBe('Gain 1 life.');
            await cmTest.eventually(() => reminderTexts()[2] === third);
-           const type = reminders.querySelector('.reminder-row:last-child sl-select');
+           const type = reminders.querySelector(
+               '.reminder-row:last-child [data-role="type"]'
+           );
            await expectTypeMenuAligned(type);
            type.value = 'granted';
            type.dispatchEvent(new Event('sl-change', { bubbles: true }));
@@ -724,8 +728,8 @@ describe('Card editing', () => {
            field('kind').inputValue('actions');
            const actionReminders = field('reminders');
            expect(actionReminders.list.childElementCount).toBe(0);
-           prompt.and.resolveTo('Draw a card.');
            await cmTest.click(actionReminders.querySelector('[data-click-action="add"]'));
+           await enterReminderText('Draw a card.');
            await cmTest.eventually(() => actionReminders.list.childElementCount === 1);
            field('name').inputValue('Glimmer');
            await cmTest.eventually(() => activeProject.customKeywordActions.length);
@@ -733,7 +737,7 @@ describe('Card editing', () => {
            const currentEditor = currentRules.fieldElement.editor;
            await cmTest.eventually(() =>
                !currentEditor.querySelector('.hljs-unrecognized'));
-           expect(settings.list.activeRow.data.type).toBe('Keyword action');
+           expect(settings.list.activeRow.data.type).toBe('Action');
            await cmTest.closeSettings();
 
            const project = await reopenProject();
@@ -749,6 +753,20 @@ describe('Card editing', () => {
            const tags = new FieldInteractor('tags', { mode: CARD_PROPERTIES });
            expect(tags.fieldElement.suggestions).toContain('cantrip');
        });
+
+    async function enterReminderText(text) {
+        const modal = await cmTest.eventually(() =>
+            document.querySelector('cm-edit-reminder-modal'));
+        const area = modal.textarea;
+        await area.updateComplete;
+        const previous = area.value;
+        area.value = text;
+        area.dispatchEvent(new Event('sl-input', { bubbles: true }));
+        await cmTest.eventually(() => !modal.saveButton.disabled);
+        await cmTest.click(modal.saveButton);
+        await cmTest.eventually(() => !getActiveModal());
+        return previous;
+    }
 
     async function expectTypeMenuAligned(select) {
         await select.updateComplete;
