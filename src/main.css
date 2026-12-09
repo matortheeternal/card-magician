@@ -32,7 +32,7 @@ body {
 }
 
 main {
-    --workspace-nav-offset: 396px;
+    --workspace-nav-offset: 391px;
     position: relative;
     flex: 1;
     min-height: 0;

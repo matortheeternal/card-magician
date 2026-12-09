@@ -10,6 +10,10 @@ body.layout-desktop:not(.layout-compact) {
         cm-card-list { order: 1; }
         cm-card-form { order: 2; }
         cm-pane-resizer { order: 3; }
-        cm-display-card { order: 4; }
+        cm-display-card {
+            order: 4;
+            padding-left: calc(var(--sl-spacing-x-small) - var(--sl-spacing-2x-small));
+            padding-right: var(--sl-spacing-x-small);
+        }
     }
 }
