@@ -13,7 +13,7 @@ const AXIS_LABEL_SPACE = 26;
 const TICK_GAP = 10;
 const TICK_CHARACTER_WIDTH = 8;
 
-function leftMargin(tickLabels) {
+export function leftMargin(tickLabels) {
     const characters = Math.max(0, ...tickLabels.map(label => label.length));
     const width = AXIS_LABEL_SPACE + TICK_GAP + characters * TICK_CHARACTER_WIDTH;
     return Math.max(MIN_LEFT_MARGIN, width);

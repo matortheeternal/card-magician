@@ -129,7 +129,9 @@ export default class StatisticsRegistry {
      * @param {string} id
      *   Unique field identifier within this registry.
      * @param {StatisticsField} definition
-     *   Field label and numeric value accessor for prepared records.
+     *   Field label and numeric value accessor for prepared records, with an
+     *   optional explain(record) returning a title and lines that point charts
+     *   such as scatter show for a single record.
      * @returns {void}
      * @throws {Error} If the identifier is empty/duplicated or value is not callable.
      */

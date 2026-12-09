@@ -203,6 +203,24 @@ cm-chart {
         cursor: pointer;
     }
 
+    .stats-scatter-median {
+        fill: none;
+        stroke: var(--sl-color-neutral-600);
+        stroke-width: 2;
+        stroke-dasharray: 6 4;
+        pointer-events: none;
+    }
+
+    .stats-scatter-point {
+        fill-opacity: 0.85;
+    }
+
+    .stats-scatter-point:focus-visible {
+        outline: none;
+        stroke: var(--sl-color-primary-600);
+        stroke-width: 2px;
+    }
+
     .stats-hover-guide {
         stroke: var(--sl-color-neutral-500);
         stroke-dasharray: 4 4;

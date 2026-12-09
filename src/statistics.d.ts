@@ -29,6 +29,7 @@ export type StatisticsPage = {
 export type StatisticsField = {
     label: string;
     value: (record: any) => number | null;
+    explain?: (record: any) => { title: string; lines: string[] } | null;
 };
 
 export type StatisticsMeasure = {
@@ -81,6 +82,7 @@ export type ChartRenderOptions = {
 
 export type ChartDefinition = Partial<StatisticsQuery> & {
     type: string;
+    field?: string;
     title?: string;
     description?: string;
     series?: string;
