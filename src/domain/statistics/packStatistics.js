@@ -12,7 +12,8 @@ const percentage = new Intl.NumberFormat(undefined, {
 export const PACK_SCALES = [
     { packs: 1, label: () => L`Per pack` },
     { packs: 3, label: () => L`Per 3 packs` },
-    { packs: 6, label: () => L`Per sealed pool (6 packs)` }
+    { packs: 6, label: () => L`Per sealed pool (6 packs)` },
+    { packs: 24, label: () => L`Per 8-person draft (24 packs)` }
 ];
 
 function sum(values) {
