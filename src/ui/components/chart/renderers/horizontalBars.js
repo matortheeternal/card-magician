@@ -88,6 +88,13 @@ function createRankingRow(data, index, scale, definition, tooltip, activate) {
     return row;
 }
 
+function rankingDomain(totals) {
+    const values = totals.filter(value => value !== null);
+    const lower = Math.min(0, ...values);
+    const upper = Math.max(0, ...values);
+    return [lower, upper > lower ? upper : lower + 1];
+}
+
 function populateRanking(ranking, data, definition, tooltip, activate) {
     if (!data.rows.length) {
         const message = document.createElement('p');
@@ -95,10 +102,7 @@ function populateRanking(ranking, data, definition, tooltip, activate) {
         ranking.appendChild(message);
         return;
     }
-    const values = data.rowTotals.filter(value => value !== null);
-    const scale = scaleLinear([
-        Math.min(0, ...values), Math.max(1, ...values)
-    ], [0, 100]);
+    const scale = scaleLinear(rankingDomain(data.rowTotals), [0, 100]);
     ranking.append(...data.rows.map((_, i) => (
         createRankingRow(data, i, scale, definition, tooltip, activate)
     )));
