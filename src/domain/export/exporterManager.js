@@ -35,6 +35,7 @@ export async function loadExporters() {
 
 export function addNativeExporter(exporter) {
     exporter.native = true;
+    exporter.form ??= NO_EXPORTER_FORM_HTML;
     exporters.push(exporter);
 }
 
