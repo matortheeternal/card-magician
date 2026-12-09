@@ -51,6 +51,12 @@ describe('Magic as-fan statistics', () => {
         return new activeGame.Card({ front: { rarity: 'common', ...front }, tags });
     }
 
+    function prepareRecords(project) {
+        const registry = activeGame.statistics;
+        const filter = (cards, query) => activeGame.filter(cards, query);
+        return { registry, ...prepareStatisticsRecords(registry, project, filter) };
+    }
+
     function prepareProject() {
         const project = new activeGame.Project();
         project.cards = [
@@ -70,9 +76,7 @@ describe('Magic as-fan statistics', () => {
             { label: 'Uncommons', count: 1, pool: [{ expression: 'r=u', weight: 1 }] },
             { label: 'Mythics', count: 1, pool: [{ expression: 'r=m', weight: 1 }] }
         ];
-        const registry = activeGame.statistics;
-        const filter = (cards, query) => activeGame.filter(cards, query);
-        return { registry, ...prepareStatisticsRecords(registry, project, filter) };
+        return prepareRecords(project);
     }
 
     function query(registry, records, id, view) {
@@ -98,6 +102,22 @@ describe('Magic as-fan statistics', () => {
         expect(result.rows.map(row => row.id)).toEqual(['gold', 'fixing']);
         expect(result.cells[0][pair]).toBeCloseTo(1);
         expect(result.cells[1][pair]).toBeCloseTo(1);
+    });
+
+    it('counts ability words, keyword actions, and tokens as set mechanics', () => {
+        const project = new activeGame.Project();
+        project.customAbilityWords = [{ name: 'Trailblaze' }];
+        project.customKeywordActions = [{ name: 'archive', reminder: '' }];
+        project.customTokens = [{ name: 'Ichor', reminder: '' }];
+        project.cards = [
+            makeCard({ name: 'Scout', superType: 'Creature', subType: 'Human',
+                rulesText: 'Trailblaze — Whenever ~ attacks, draw a card.' }),
+            makeCard({ name: 'Study', superType: 'Sorcery',
+                rulesText: 'Archive target card. Create an Ichor token.' })
+        ];
+        const { records } = prepareRecords(project);
+        const mechanics = records.map(record => record.setMechanics);
+        expect(mechanics).toEqual([['Trailblaze'], ['archive', 'Ichor']]);
     });
 
     it('resolves every report and view', () => {

@@ -1,7 +1,8 @@
 import { effectiveTags } from 'oracle-of-pie';
 import { getCardModels } from '../../domain/cardModels.js';
 import { isEmblem, isToken } from '../../domain/cardTraits/cardTypes.js';
-import { projectDefinitions } from '../../domain/projectMechanics.js';
+import { entriesFor } from '../../domain/projectMechanics.js';
+import { mechanicKey } from '../../domain/parsedMechanics.js';
 import { fixingColors } from './fixing.js';
 import { isRemoval, removalMethods, removalTargets } from './removal.js';
 
@@ -17,10 +18,16 @@ function cardKeywords(card) {
     return card.keywords ?? [];
 }
 
-function projectMechanicNames(project) {
-    const definitions = Object.values(projectDefinitions(project)).flat();
-    return definitions.filter(definition => !definition.disabled && definition.name)
-        .map(definition => definition.name.trim().toLowerCase());
+function isEnabledMechanic({ definition }) {
+    return !definition.disabled && Boolean(definition.name?.trim());
+}
+
+function setMechanics(card, game, project) {
+    const keys = game.oracleAssistance.cardMechanicKeys(card, project);
+    const entries = entriesFor(project).filter(isEnabledMechanic);
+    const used = entries.filter(({ kind, definition }) =>
+        keys.has(mechanicKey(kind, definition.name.trim())));
+    return used.map(({ definition }) => definition.name.trim());
 }
 
 function detectedTags(card, game, tags) {
@@ -32,12 +39,11 @@ export function asFanRecord(card, game, project) {
     const { tags } = card;
     const roles = new Set(effectiveTags(tags));
     const keywords = cardKeywords(card);
-    const mechanics = projectMechanicNames(project);
     const producedMana = game.oracleAssistance.cardProducedMana(card);
     return {
         tags,
         keywords,
-        setMechanics: keywords.filter(keyword => mechanics.includes(keyword)),
+        setMechanics: setMechanics(card, game, project),
         isTokenOrEmblem: getCardModels(card).some(isTokenOrEmblemFace),
         isRemoval: isRemoval(roles),
         removalTargets: removalTargets(roles),

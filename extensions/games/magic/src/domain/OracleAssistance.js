@@ -8,6 +8,7 @@ import { markUnrecognizedText } from './hljsMtg.js';
 import { defaultOracleTagStyle, oracleTagStyles } from './oracleTagStyles.js';
 import { projectKeywordTagStyles } from './projectKeywordTagStyles.js';
 import producedMana from './producedMana.js';
+import { parsedMechanicKeys } from './parsedMechanics.js';
 import {
     reminderOccurrences,
     rewriteReminderInText
@@ -146,6 +147,18 @@ export default class OracleAssistance {
             for (const name of printedKeywords(parsed)) keywords.add(name.toLowerCase());
         }
         return [...keywords].sort();
+    }
+
+    cardMechanicKeys(card, project) {
+        if (!isOracleCard(card)) return new Set();
+        const faceCount = getCardFaces(card).length;
+        const keys = new Set();
+        for (const face of this.getSuggestionModels(card)) {
+            if (!face.rulesText?.trim()) continue;
+            const parsed = this.parse(face, face.rulesText, faceCount, project);
+            for (const key of parsedMechanicKeys(parsed)) keys.add(key);
+        }
+        return keys;
     }
 
     faceKeywords(face, project = window.activeProject) {
