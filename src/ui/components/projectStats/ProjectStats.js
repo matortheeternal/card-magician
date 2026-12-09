@@ -146,6 +146,11 @@ export default class ProjectStats extends ReactiveComponent {
         for (const button of this.pageButtons)
             button.variant = button.dataset.pageId === pageId ? 'primary' : 'default';
         this.cardsPanel.clear();
+        this.updateActivePage();
+    }
+
+    updateActivePage() {
+        this.activePage?.updateContext?.(this.context);
         this.updateScope();
     }
 
@@ -176,7 +181,7 @@ export default class ProjectStats extends ReactiveComponent {
         this.context = { registry, project: this.project, ...prepared };
         this.summary.textContent = cardCountLabel(prepared.records.length);
         this.emptyMessage.hidden = prepared.records.length > 0;
-        this.updateScope();
+        this.updateActivePage();
         for (const chart of this.charts) chart.requestUpdate();
     }
 }

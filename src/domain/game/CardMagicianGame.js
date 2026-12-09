@@ -131,6 +131,11 @@ export default class CardMagicianGame {
      * The workspace shows the first page initially and offers a toggle only when
      * more than one page is provided.
      *
+     * A page element may implement `describeScope(context)`, returning text shown
+     * above the page, and `updateContext(context)`, which receives the workspace's
+     * StatisticsContext, or undefined before a project is open, whenever the page
+     * is shown and whenever the context is rebuilt while the page is visible.
+     *
      * @returns {Array<StatisticsPage>}
      *   Pages naming registered custom elements, or an empty array when the game
      *   does not provide statistics.
