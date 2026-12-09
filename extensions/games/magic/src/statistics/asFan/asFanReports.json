@@ -101,6 +101,29 @@
             }
         ]
     },
+    "pack-chance": {
+        "type": "matrix",
+        "title": "Packs with at least one",
+        "description": "Chance that a pack contains at least one of these cards.",
+        "rows": "pack-highlight",
+        "columns": "color",
+        "measure": "pack-chance",
+        "filters": ["in-packs"],
+        "views": [
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {}
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "columns": "rarity"
+                }
+            }
+        ]
+    },
     "removal-methods": {
         "type": "horizontal-bar",
         "types": ["horizontal-bar", "matrix"],

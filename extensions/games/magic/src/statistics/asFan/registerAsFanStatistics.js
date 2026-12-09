@@ -56,6 +56,18 @@ function registerRemovalTargetFilters(registry) {
     }
 }
 
+const PACK_HIGHLIGHTS = ['creature-removal', 'removal', 'fixing', 'legendary'];
+
+function registerPackHighlights(registry, flags) {
+    const highlights = flags.filter(flag => PACK_HIGHLIGHTS.includes(flag.id));
+    registry.registerDimension('pack-highlight', {
+        label: L`Cards`,
+        categories: highlights.map(({ id, label }) => ({ id, label })),
+        values: record => highlights.filter(flag => flag.test(record))
+            .map(flag => flag.id)
+    });
+}
+
 function registerTagDimensions(registry) {
     const byName = (a, b) => a.localeCompare(b);
     registry.registerDimension('tag', {
@@ -101,7 +113,9 @@ function registerColorPairDimensions(registry) {
 
 export function registerAsFanStatistics(registry) {
     registry.packEligible = record => !record.isTokenOrEmblem;
-    for (const flag of flagDimensions()) registerFlag(registry, flag);
+    const flags = flagDimensions();
+    for (const flag of flags) registerFlag(registry, flag);
+    registerPackHighlights(registry, flags);
     registerRemovalTargetFilters(registry);
     registerTagDimensions(registry);
     registerCardTypeDimension(registry);

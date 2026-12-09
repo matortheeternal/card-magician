@@ -114,6 +114,16 @@ describe('Magic as-fan statistics', () => {
         expect(legendaries.columnTotals[0]).toBeCloseTo(1);
     });
 
+    it('reports the chance that a pack contains each highlighted kind of card', () => {
+        const { registry, records } = prepareProject();
+        const result = query(registry, records, 'pack-chance');
+        const chances = Object.fromEntries(result.rows.map((row, index) =>
+            [row.id, result.rowTotals[index]]));
+        expect(chances.removal).toBeCloseTo(1 - (3 / 4) ** 4);
+        expect(chances.fixing).toBeCloseTo(1 - (3 / 4) ** 4);
+        expect(chances.legendary).toBeCloseTo(1 - (3 / 4) ** 4);
+    });
+
     it('lists only the card types that appear in packs', () => {
         const { registry, records } = prepareProject();
         const result = query(registry, records, 'card-type-as-fan');
