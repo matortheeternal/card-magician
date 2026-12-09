@@ -14,6 +14,7 @@ import {
     rewriteReminderInText
 } from './reminderOccurrences.js';
 import { previewReminderTemplate } from './reminderPreviews.js';
+import { estimateLayout } from './estimateLayouts/estimateLayouts.js';
 
 const REMINDER = /\s*\([^()]*\)/g;
 const MULTILINE_REMINDER = /\([^()]*\n[^()]*\)/g;
@@ -38,6 +39,25 @@ function faceMetadata(face, faceCount) {
         colors: getPrintedColors(face),
         faceCount
     };
+}
+
+function estimateFace(face, faceCount, rarity) {
+    return {
+        ...faceMetadata(face, faceCount),
+        text: face.rulesText ?? '',
+        manaCost: String(face.manaCost ?? ''),
+        power: face.power?.toString(),
+        toughness: face.toughness?.toString(),
+        rarity
+    };
+}
+
+function estimateInput(card) {
+    const layout = estimateLayout(card);
+    const rarity = card.front.rarity;
+    const faceCount = layout.faces.length;
+    const faces = layout.faces.map(face => estimateFace(face, faceCount, rarity));
+    return { layout, input: { layout: layout.id, faces } };
 }
 
 function cardForFace(face) {
@@ -81,6 +101,7 @@ export default class OracleAssistance {
     defaultTagStyles = oracleTagStyles;
     definitionFields = Object.values(mechanicFields);
     #cache = new WeakMap();
+    #estimates = new WeakMap();
     #definitionKey;
     #oracle;
     #keywordStylesKey;
@@ -98,6 +119,7 @@ export default class OracleAssistance {
         });
         this.#definitionKey = key;
         this.#cache = new WeakMap();
+        this.#estimates = new WeakMap();
         return this.#oracle;
     }
 
@@ -194,6 +216,18 @@ export default class OracleAssistance {
             for (const color of mana) colors.add(color);
         }
         return [...colors];
+    }
+
+    cardEstimate(card, project = window.activeProject) {
+        if (!isOracleCard(card)) return null;
+        const oracle = this.oracleFor(project);
+        const { layout, input } = estimateInput(card);
+        const key = JSON.stringify(input);
+        const cached = this.#estimates.get(card);
+        if (cached?.key === key) return cached.estimate;
+        const estimate = { layout, parsed: oracle.parseCard(input) };
+        this.#estimates.set(card, { key, estimate });
+        return estimate;
     }
 
     suggestTags(card, project = window.activeProject) {
