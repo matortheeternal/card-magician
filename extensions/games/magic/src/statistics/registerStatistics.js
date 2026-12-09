@@ -2,9 +2,12 @@ import { COLORS, RARITIES, CARD_TYPES, cardRecord } from './cardRecord.js';
 import './MagicStatistics.js';
 import './asFan/MagicAsFanStatistics.js';
 import './compare/MagicCompareStatistics.js';
+import './power/MagicPowerStatistics.js';
 import { asFanRecord } from './asFan/asFanRecord.js';
 import { registerAsFanStatistics } from './asFan/registerAsFanStatistics.js';
 import { registerCompareStatistics } from './compare/registerCompareStatistics.js';
+import { registerPowerStatistics } from './power/registerPowerStatistics.js';
+import { powerRecord } from './power/powerRecord.js';
 import { registerCardDimensions } from './registerCardDimensions.js';
 import {
     average, max, median, wordCountBucket, wordCountCategories
@@ -59,7 +62,8 @@ function createRecordPreparer(game) {
         return {
             card, analysisId: cardIds.get(card),
             ...cardRecord(card, game, project),
-            ...asFanRecord(card, game, project)
+            ...asFanRecord(card, game, project),
+            ...powerRecord(card, game, project)
         };
     };
 }
@@ -218,11 +222,13 @@ export function registerStatistics(game) {
     registerReports(registry);
     registerAsFanStatistics(registry);
     registerCompareStatistics(registry);
+    registerPowerStatistics(registry);
 }
 
 export function statisticsPages() {
     return [
         { id: 'project', label: L`Project`, component: 'cm-magic-statistics' },
+        { id: 'power', label: L`Power`, component: 'cm-magic-power-statistics' },
         { id: 'as-fan', label: L`As-fan`, component: 'cm-magic-as-fan-statistics' },
         { id: 'compare', label: L`Compare`, component: 'cm-magic-compare-statistics' }
     ];

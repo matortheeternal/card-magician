@@ -1,0 +1,117 @@
+{
+    "power-curve": {
+        "type": "scatter",
+        "types": ["scatter", "matrix"],
+        "title": "Creature power curve",
+        "description": "Distraction Makers' creature points at each mana value: power and toughness, plus a point for each ability and for effects such as drawing cards or making mana. The dashed line is the median.",
+        "rows": "rarity",
+        "columns": "mana-value",
+        "measure": "median-points",
+        "field": "creature-points",
+        "filters": ["scored-creatures"],
+        "dataTable": false
+    },
+    "power-outliers": {
+        "type": "matrix",
+        "title": "Power outliers",
+        "description": "Creatures at least 3 points above or below the median of creatures with the same mana value.",
+        "rows": "curve-card",
+        "columns": "curve-gap-column",
+        "measure": "points-above-curve",
+        "filters": ["scored-creatures", "above-curve"],
+        "totals": false,
+        "sortRows": "descending",
+        "limitRows": 15,
+        "views": [
+            { "id": "above", "label": "Above the curve", "definition": {} },
+            {
+                "id": "below",
+                "label": "Below the curve",
+                "definition": {
+                    "filters": ["scored-creatures", "below-curve"],
+                    "sortRows": "ascending"
+                }
+            }
+        ]
+    },
+    "canon-fit": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Beyond printed Magic",
+        "description": "Cards that do more than any comparable printed card, or whose abilities are mostly inactive.",
+        "rows": "canon-flag",
+        "columns": "rarity",
+        "measure": "card-count",
+        "filters": ["canon-flagged"],
+        "sortRows": "descending",
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns"
+    },
+    "win-rate-rarity": {
+        "type": "scatter",
+        "types": ["scatter", "matrix"],
+        "title": "Estimated win rate by rarity",
+        "description": "Estimated Limited win rate against the set average, in percentage points. In printed sets the median common is about -0.9, uncommon -0.35, rare +1.0 and mythic +2.9.",
+        "rows": "color",
+        "columns": "rarity",
+        "measure": "median-win-rate",
+        "field": "win-rate",
+        "filters": ["rated"],
+        "dataTable": false
+    },
+    "color-balance": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Color balance",
+        "description": "Average estimated win rate of each color's mono-colored cards. The estimate compresses differences, so compare colors by rank rather than by the size of the gap.",
+        "rows": "color",
+        "columns": "win-rate-column",
+        "measure": "average-win-rate",
+        "filters": ["rated", "mono-colored"],
+        "sortRows": "descending",
+        "totals": false
+    },
+    "strongest-cards": {
+        "type": "matrix",
+        "title": "Strongest and weakest cards",
+        "description": "Cards with the highest and lowest estimated win rate, with the features that moved each estimate most.",
+        "rows": "rated-card",
+        "columns": "win-rate-column",
+        "measure": "average-win-rate",
+        "filters": ["rated"],
+        "totals": false,
+        "sortRows": "descending",
+        "limitRows": 15,
+        "views": [
+            { "id": "strongest", "label": "Strongest", "definition": {} },
+            {
+                "id": "weakest",
+                "label": "Weakest",
+                "definition": { "sortRows": "ascending" }
+            }
+        ]
+    },
+    "archetype-speed": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Archetype speed",
+        "description": "How fast decks playing each color pair's cards tend to be, including its mono-colored cards. The speed score is the estimated change in game length in hundredths of a turn: below -15 is very aggressive, -15 to -5 aggressive, -5 to +5 midrange, +5 to +15 controlling, and above +15 very controlling.",
+        "rows": "archetype-pair",
+        "columns": "speed-column",
+        "measure": "average-speed",
+        "filters": ["rated"],
+        "sortRows": "ascending",
+        "totals": false
+    },
+    "rules-recognition": {
+        "type": "proportion",
+        "title": "Recognized rules text",
+        "description": "Cards whose rules text oracle-of-pie fully understands. Estimates for other cards ignore the unrecognized text.",
+        "rows": "power-cards",
+        "columns": "recognition",
+        "measure": "card-count",
+        "numerator": "recognized",
+        "filters": ["estimated"]
+    }
+}

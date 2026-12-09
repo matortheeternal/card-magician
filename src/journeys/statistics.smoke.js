@@ -287,6 +287,41 @@ describe('Statistics', () => {
         });
     });
 
+    async function addCreature(name, size) {
+        await addCard({ name, manaCost: '1G', superType: 'Creature' });
+        await setCardFields({ power: size, toughness: size });
+        await flushCard();
+    }
+
+    async function showPowerCurve() {
+        pageButton('power').click();
+        const curve = chart('power-curve');
+        const points = await eventually(() => {
+            const marks = curve.viewport?.querySelectorAll('.stats-scatter-point');
+            return marks?.length === 3 && marks;
+        });
+        const tooltip = curve.viewport.querySelector('.stats-chart-tooltip');
+        points[2].dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+        expect(tooltip.hidden).toBeFalse();
+        expect(tooltip.textContent).toContain('Giant');
+        expect(tooltip.textContent).toContain('Power 5 or more +1');
+    }
+
+    it('scores creatures and their power outliers on the power page', async () => {
+        await addCreature('Bear', '2');
+        await addCreature('Cub', '2');
+        await addCreature('Giant', '6');
+        await openStatistics();
+        try {
+            await showPowerCurve();
+            const outliers = chart('power-outliers');
+            await eventually(() => outliers.data?.rows.length === 1);
+            expect(outliers.data.rows[0].label).toBe('Giant (mana value 2)');
+        } finally {
+            pageButton('project').click();
+        }
+    }, 30000);
+
     async function chooseCanonSet() {
         pageButton('compare').click();
         const picker = page('compare').querySelector('cm-canon-set-picker');
