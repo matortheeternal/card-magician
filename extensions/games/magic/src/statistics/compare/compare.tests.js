@@ -82,4 +82,33 @@ describe('Magic set comparison statistics', () => {
         expect(cell(result, 'canon', 'Creature')).toBeCloseTo(15);
         expect(cell(result, 'project', 'Creature')).toBeCloseTo(3);
     });
+
+    it('compares creature power curves across both sets', () => {
+        const context = compare();
+        const all = query(context, 'compare-power-curve');
+        expect(all.rows.map(row => row.id)).toEqual(['project', 'canon']);
+        expect(cell(all, 'project', 2)).toBe(4);
+        expect(cell(all, 'canon', 2)).toBe(4);
+
+        const commons = query(context, 'compare-power-curve', 'commons');
+        expect(cell(commons, 'project', 2)).toBe(4);
+        expect(cell(commons, 'canon', 2)).toBe(4);
+    });
+
+    it('compares estimated win rate by rarity across both sets', () => {
+        const result = query(compare(), 'compare-win-rate');
+        expect(result.rows.map(row => row.id)).toEqual(['project', 'canon']);
+        expect(result.columns.map(column => column.id)).not.toContain('special');
+        expect(cell(result, 'project', 'common')).toEqual(jasmine.any(Number));
+        expect(cell(result, 'canon', 'common')).toEqual(jasmine.any(Number));
+    });
+
+    it('compares archetype speed across both sets with compact axis numbers', () => {
+        const result = query(compare(), 'compare-archetype-speed');
+        expect(result.rows.map(row => row.id)).toEqual(['project', 'canon']);
+        expect(cell(result, 'project', 'rg')).toEqual(jasmine.any(Number));
+        expect(cell(result, 'canon', 'bg')).toEqual(jasmine.any(Number));
+        expect(result.formatValue(-12)).toBe('-12');
+        expect(result.describeValue(-12)).toContain('Aggressive');
+    });
 });

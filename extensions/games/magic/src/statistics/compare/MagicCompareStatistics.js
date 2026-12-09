@@ -41,6 +41,9 @@ class MagicCompareStatistics extends window.ReactiveComponent {
                 <cm-chart report="compare-creature-types"></cm-chart>
                 <cm-chart report="compare-card-types"></cm-chart>
                 <cm-chart class="stats-curve" report="compare-rules-text"></cm-chart>
+                <cm-chart class="stats-curve" report="compare-power-curve"></cm-chart>
+                <cm-chart report="compare-win-rate"></cm-chart>
+                <cm-chart report="compare-archetype-speed"></cm-chart>
             </div>`
         );
     }
@@ -54,7 +57,9 @@ class MagicCompareStatistics extends window.ReactiveComponent {
         return L([
             'The canon set uses a standard pack of 10 commons, 3 uncommons, 1 rare or '
             + 'mythic, and 1 land, without basic lands. Your set uses its own pack '
-            + 'slots. Removal comes from tag suggestions on both sets.'
+            + 'slots. Removal comes from tag suggestions on both sets. Win rate and '
+            + 'deck speed are oracle-of-pie estimates that ignore unrecognized rules '
+            + 'text.'
         ]);
     }
 

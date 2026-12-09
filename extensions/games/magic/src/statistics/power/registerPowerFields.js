@@ -2,7 +2,9 @@ import {
     describePointGap, describePoints, describeWinRate,
     formatPointGap, formatPoints, formatWinRate
 } from './powerFormat.js';
-import { describeSpeedScore, formatSpeedScore, speedScore } from './speedScore.js';
+import {
+    describeSpeedScore, formatSpeedNumber, formatSpeedScore, speedScore
+} from './speedScore.js';
 import { average, median } from '../textAnalysis.js';
 
 const L = localize('game-magic-statistics');
@@ -50,7 +52,9 @@ function registerMeasures(registry) {
         ['average-win-rate', L`Average win rate`, 'win-rate', average,
          formatWinRate, describeWinRate],
         ['average-speed', L`Average speed score`, 'speed', average,
-         formatSpeedScore, describeSpeedScore]
+         formatSpeedScore, describeSpeedScore],
+        ['average-speed-score', L`Average speed score`, 'speed', average,
+         formatSpeedNumber, describeSpeedScore]
     ];
     for (const [id, label, field, reduce, format, describe] of measures)
         registry.registerMeasure(id, { label, field, reduce, format, describe });

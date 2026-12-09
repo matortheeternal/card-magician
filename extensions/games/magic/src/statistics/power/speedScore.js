@@ -20,6 +20,11 @@ export function speedLabel(score) {
     return SPEED_BANDS.find(band => score < band.below).label();
 }
 
+export function formatSpeedNumber(score) {
+    if (score === null) return '—';
+    return integer.format(score);
+}
+
 export function formatSpeedScore(score) {
     if (score === null) return '—';
     return `${speedLabel(score)} (${integer.format(score)})`;

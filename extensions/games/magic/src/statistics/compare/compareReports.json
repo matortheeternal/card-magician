@@ -113,5 +113,54 @@
         "toggleSeries": true,
         "dataTable": false,
         "totals": false
+    },
+    "compare-power-curve": {
+        "type": "line",
+        "types": ["line", "bar", "matrix"],
+        "title": "Creature power curve",
+        "description": "Median Distraction Makers' creature points at each mana value.",
+        "rows": "comparison-set",
+        "columns": "mana-value",
+        "measure": "median-points",
+        "filters": ["scored-creatures"],
+        "toggleSeries": true,
+        "dataTable": false,
+        "totals": false,
+        "views": [
+            { "id": "all", "label": "All creatures", "definition": {} },
+            {
+                "id": "commons",
+                "label": "Common creatures",
+                "definition": { "filters": ["scored-creatures", "commons"] }
+            }
+        ]
+    },
+    "compare-win-rate": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Estimated win rate by rarity",
+        "description": "Estimated Limited win rate against the set average, in percentage points, at each rarity.",
+        "rows": "comparison-set",
+        "columns": "rarity",
+        "measure": "median-win-rate",
+        "measures": ["median-win-rate", "average-win-rate"],
+        "excludedColumns": ["special", "invertedCommon"],
+        "filters": ["rated"],
+        "toggleSeries": true,
+        "dataTable": false,
+        "totals": false
+    },
+    "compare-archetype-speed": {
+        "type": "bar",
+        "types": ["bar", "matrix"],
+        "title": "Archetype speed",
+        "description": "Average deck speed score for each color pair, including its mono-colored cards. Lower scores are more aggressive and higher scores are more controlling.",
+        "rows": "comparison-set",
+        "columns": "archetype-pair",
+        "measure": "average-speed-score",
+        "filters": ["rated"],
+        "toggleSeries": true,
+        "dataTable": false,
+        "totals": false
     }
 }
