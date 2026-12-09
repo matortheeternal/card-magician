@@ -62,7 +62,7 @@ describe('Magic as-fan statistics', () => {
         project.cards = [
             makeCard({ name: 'Murder', manaCost: '1BB', superType: 'Instant' },
                      ['removal-creature', 'removal-destroy']),
-            makeCard({ name: 'Bear', manaCost: '1G', superType: 'Creature',
+            makeCard({ name: 'Bear', manaCost: '1G', superType: 'Legendary Creature',
                 subType: 'Bear', power: '2', toughness: '2' }),
             makeCard({ name: 'Charm', manaCost: 'WU', superType: 'Instant',
                 rarity: 'uncommon' }),
@@ -102,6 +102,23 @@ describe('Magic as-fan statistics', () => {
         expect(result.rows.map(row => row.id)).toEqual(['gold', 'fixing']);
         expect(result.cells[0][pair]).toBeCloseTo(1);
         expect(result.cells[1][pair]).toBeCloseTo(1);
+    });
+
+    it('rates creatures among nonland cards and legendaries among all cards', () => {
+        const { registry, records } = prepareProject();
+        const creatures = query(registry, records, 'creature-rate');
+        expect(creatures.total).toBeCloseTo(3);
+        expect(creatures.columnTotals[0]).toBeCloseTo(1);
+        const legendaries = query(registry, records, 'legendary-rate');
+        expect(legendaries.total).toBeCloseTo(4);
+        expect(legendaries.columnTotals[0]).toBeCloseTo(1);
+    });
+
+    it('lists only the card types that appear in packs', () => {
+        const { registry, records } = prepareProject();
+        const result = query(registry, records, 'card-type-as-fan');
+        expect(result.rows.map(row => row.id).sort())
+            .toEqual(['Creature', 'Instant', 'Land']);
     });
 
     it('counts ability words, keyword actions, and tokens as set mechanics', () => {

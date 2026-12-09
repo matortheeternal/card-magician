@@ -1,7 +1,8 @@
 import { colorPairCategories, colorPairsWithin } from './colorPairs.js';
 import { REMOVAL_TARGETS, removalMethodCategories } from './removal.js';
 import reports from './asFanReports.json';
-import { localizeReport } from '../localization.js';
+import { localizeReport, localizeStatisticsText } from '../localization.js';
+import { CARD_TYPES } from '../cardRecord.js';
 
 const L = localize('game-magic-statistics');
 
@@ -25,7 +26,12 @@ function flagDimensions() {
             id: 'creature-removal', label: L`Creature removal`,
             test: record => record.removalTargets.includes('creature')
         },
-        { id: 'fixing', label: L`Fixing`, test: hasFixing }
+        { id: 'fixing', label: L`Fixing`, test: hasFixing },
+        {
+            id: 'creature', label: L`Creatures`,
+            test: record => record.types.includes('Creature')
+        },
+        { id: 'legendary', label: L`Legendary`, test: record => record.isLegendary }
     ];
 }
 
@@ -67,6 +73,18 @@ function registerTagDimensions(registry) {
     });
 }
 
+function presentCardTypes(records) {
+    const present = type => records.some(record => record.types.includes(type));
+    const types = CARD_TYPES.filter(present);
+    return types.map(id => ({ id, label: localizeStatisticsText(id) }));
+}
+
+function registerCardTypeDimension(registry) {
+    registry.registerDimension('present-card-type', {
+        label: L`Card type`, values: record => record.types, categories: presentCardTypes
+    });
+}
+
 function registerColorPairDimensions(registry) {
     registry.registerDimension('color-pair', {
         label: L`Color pair`, categories: colorPairCategories(),
@@ -86,6 +104,7 @@ export function registerAsFanStatistics(registry) {
     for (const flag of flagDimensions()) registerFlag(registry, flag);
     registerRemovalTargetFilters(registry);
     registerTagDimensions(registry);
+    registerCardTypeDimension(registry);
     registerColorPairDimensions(registry);
     for (const [id, definition] of Object.entries(reports))
         registry.registerReport(id, localizeReport(definition));

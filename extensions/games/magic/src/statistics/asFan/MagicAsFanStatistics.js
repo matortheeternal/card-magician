@@ -28,9 +28,12 @@ class MagicAsFanStatistics extends HTMLElement {
             <div class="stats-grid">
                 <cm-chart report="removal-rate"></cm-chart>
                 <cm-chart report="fixing-rate"></cm-chart>
+                <cm-chart report="creature-rate"></cm-chart>
+                <cm-chart report="legendary-rate"></cm-chart>
                 <cm-chart class="stats-curve" report="removal-methods"></cm-chart>
-                <cm-chart report="fixing-demand"></cm-chart>
                 <cm-chart report="creature-as-fan"></cm-chart>
+                <cm-chart report="card-type-as-fan"></cm-chart>
+                <cm-chart report="fixing-demand"></cm-chart>
                 <cm-chart class="stats-curve" report="tag-as-fan"></cm-chart>
                 <cm-chart class="stats-curve" report="tag-color"></cm-chart>
                 <cm-chart class="stats-curve" report="mechanic-as-fan"></cm-chart>

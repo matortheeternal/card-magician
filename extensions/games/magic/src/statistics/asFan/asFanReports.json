@@ -35,6 +35,72 @@
         "measure": "as-fan",
         "filters": ["in-packs"]
     },
+    "creature-rate": {
+        "type": "proportion",
+        "title": "Creature rate",
+        "description": "Share of the nonland cards in a pack that are creatures.",
+        "rows": "all-cards",
+        "columns": "creature",
+        "numerator": "creature",
+        "measure": "as-fan",
+        "filters": ["in-packs", "nonland"],
+        "views": [
+            {
+                "id": "total",
+                "label": "Total",
+                "definition": {}
+            },
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {
+                    "rows": "color",
+                    "breakdown": true
+                }
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "rows": "rarity",
+                    "breakdown": true
+                }
+            }
+        ]
+    },
+    "legendary-rate": {
+        "type": "proportion",
+        "title": "Legendary rate",
+        "description": "Share of the cards in a pack that are legendary.",
+        "rows": "all-cards",
+        "columns": "legendary",
+        "numerator": "legendary",
+        "measure": "as-fan",
+        "filters": ["in-packs"],
+        "views": [
+            {
+                "id": "total",
+                "label": "Total",
+                "definition": {}
+            },
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {
+                    "rows": "color",
+                    "breakdown": true
+                }
+            },
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {
+                    "rows": "rarity",
+                    "breakdown": true
+                }
+            }
+        ]
+    },
     "removal-methods": {
         "type": "horizontal-bar",
         "types": ["horizontal-bar", "matrix"],
@@ -130,6 +196,33 @@
                     "seriesAxis": "rows",
                     "dataTable": false,
                     "totals": false
+                }
+            }
+        ]
+    },
+    "card-type-as-fan": {
+        "type": "horizontal-bar",
+        "types": ["horizontal-bar", "matrix"],
+        "title": "Card types per pack",
+        "rows": "present-card-type",
+        "columns": "rarity",
+        "measure": "as-fan",
+        "filters": ["in-packs"],
+        "sortRows": "descending",
+        "stacked": true,
+        "toggleSeries": true,
+        "seriesAxis": "columns",
+        "views": [
+            {
+                "id": "rarity",
+                "label": "By rarity",
+                "definition": {}
+            },
+            {
+                "id": "color",
+                "label": "By color",
+                "definition": {
+                    "columns": "color"
                 }
             }
         ]
