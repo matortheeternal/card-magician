@@ -44,6 +44,10 @@ class MagicCompareStatistics extends window.ReactiveComponent {
                 <cm-chart class="stats-curve" report="compare-power-curve"></cm-chart>
                 <cm-chart report="compare-win-rate"></cm-chart>
                 <cm-chart report="compare-archetype-speed"></cm-chart>
+                <cm-chart class="stats-curve"
+                          report="compare-creature-outliers"></cm-chart>
+                <cm-chart class="stats-curve"
+                          report="compare-win-rate-outliers"></cm-chart>
             </div>`
         );
     }

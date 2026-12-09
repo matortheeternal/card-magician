@@ -1,5 +1,7 @@
 import { effectiveTags } from 'oracle-of-pie';
 import { removalRecord } from '../asFan/removal.js';
+import PowerCurve from '../power/PowerCurve.js';
+import WinRateCurve from './WinRateCurve.js';
 
 const L = localize('game-magic-statistics');
 const CANON_COLOR = '#aab4c0';
@@ -23,6 +25,23 @@ export default class SetComparison {
     get yourSet() { return this.sets[0]; }
     get canonSetCategory() { return this.sets[1]; }
 
+    get includedCanonRecords() {
+        this.cachedIncludedCanon ??= this.canonPrepared.entries
+            .map(entry => entry.record)
+            .filter(record => this.registry.include(record));
+        return this.cachedIncludedCanon;
+    }
+
+    get canonPowerCurve() {
+        this.cachedPowerCurve ??= new PowerCurve(this.includedCanonRecords);
+        return this.cachedPowerCurve;
+    }
+
+    get canonWinRateCurve() {
+        this.cachedWinRateCurve ??= new WinRateCurve(this.includedCanonRecords);
+        return this.cachedWinRateCurve;
+    }
+
     canonRecords(packs) {
         if (this.canonScale?.packs === packs) return this.canonScale.records;
         const { records } = this.registry.scalePackRecords(this.canonPrepared, packs);
@@ -31,8 +50,11 @@ export default class SetComparison {
     }
 
     compareRecord(record, set) {
+        const annotated = this.canonWinRateCurve.annotate(
+            this.canonPowerCurve.annotate(record)
+        );
         return {
-            ...record, ...suggestedRemoval(record),
+            ...annotated, ...suggestedRemoval(record),
             comparisonSet: set.id, comparisonSets: this.sets
         };
     }

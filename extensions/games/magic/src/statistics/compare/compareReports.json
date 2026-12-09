@@ -162,5 +162,52 @@
         "toggleSeries": true,
         "dataTable": false,
         "totals": false
+    },
+    "compare-creature-outliers": {
+        "type": "scatter",
+        "types": ["scatter", "matrix"],
+        "title": "Creature power outliers",
+        "description": "Creatures at least 3 points above the canon set's median for their mana value. Hover points to compare your pushed creatures against canon precedent.",
+        "rows": "comparison-set",
+        "columns": "mana-value",
+        "measure": "median-points",
+        "field": "creature-points",
+        "filters": ["scored-creatures", "above-curve"],
+        "toggleSeries": true,
+        "dataTable": false,
+        "totals": false,
+        "views": [
+            { "id": "all", "label": "All rarities", "definition": {} },
+            {
+                "id": "commons",
+                "label": "Commons",
+                "definition": {
+                    "filters": ["scored-creatures", "commons", "above-curve"]
+                }
+            }
+        ]
+    },
+    "compare-win-rate-outliers": {
+        "type": "scatter",
+        "types": ["scatter", "matrix"],
+        "title": "Win-rate outliers by rarity",
+        "description": "Cards at least 1.5 percentage points above the canon set's median estimated win rate for their rarity. Hover points to compare standout cards against canon precedent.",
+        "rows": "comparison-set",
+        "columns": "rarity",
+        "measure": "median-win-rate",
+        "field": "win-rate",
+        "excludedColumns": ["special", "invertedCommon"],
+        "filters": ["rated", "above-canon-win-rate"],
+        "toggleSeries": true,
+        "dataTable": false,
+        "totals": false,
+        "views": [
+            { "id": "outliers", "label": "Outliers", "definition": {} },
+            {
+                "id": "all",
+                "label": "All cards",
+                "definition": { "filters": ["rated"] }
+            }
+        ]
     }
 }

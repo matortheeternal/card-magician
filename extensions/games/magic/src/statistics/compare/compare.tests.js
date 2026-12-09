@@ -111,4 +111,66 @@ describe('Magic set comparison statistics', () => {
         expect(result.formatValue(-12)).toBe('-12');
         expect(result.describeValue(-12)).toContain('Aggressive');
     });
+
+    it('flags creature outliers relative to the canon power curve', () => {
+        const giant = {
+            front: {
+                name: 'Giant', manaCost: '{1}{G}', superType: 'Creature',
+                subType: 'Giant', power: '6', toughness: '6', rarity: 'rare'
+            }
+        };
+        const project = new activeGame.Project();
+        project.cards = [
+            new activeGame.Card({ ...bear, tags: [] }),
+            new activeGame.Card({ ...giant, tags: [] })
+        ];
+        const registry = activeGame.statistics;
+        const filter = (cards, queryText) => activeGame.filter(cards, queryText);
+        const prepared = registry.preparePackRecords(project, filter);
+        const scope = { registry, project, ...registry.scalePackRecords(prepared, 1) };
+        const canonSet = new CanonSet(
+            { code: 'tst', name: 'Test Set' }, [murder, bear], activeGame
+        );
+        const context = new SetComparison(canonSet, activeGame).context(scope);
+
+        const all = query(context, 'compare-creature-outliers');
+        expect(all.getRecords({ row: 'project', column: 2 }).map(r => r.name))
+            .toEqual(['Giant']);
+        expect(all.getRecords({ row: 'canon', column: 2 })).toEqual([]);
+
+        const commons = query(context, 'compare-creature-outliers', 'commons');
+        expect(commons.cardCount).toBe(0);
+    });
+
+    it('flags win-rate outliers relative to the canon rarity median', () => {
+        const bomb = {
+            front: {
+                name: 'Common Bomb', manaCost: '{1}{G}', superType: 'Creature',
+                subType: 'Dragon', power: '6', toughness: '6',
+                rulesText: 'Flying, lifelink\nWhen Common Bomb enters, draw two cards.',
+                rarity: 'common'
+            }
+        };
+        const project = new activeGame.Project();
+        project.cards = [
+            new activeGame.Card({ ...bear, tags: [] }),
+            new activeGame.Card({ ...bomb, tags: [] })
+        ];
+        const registry = activeGame.statistics;
+        const filter = (cards, queryText) => activeGame.filter(cards, queryText);
+        const prepared = registry.preparePackRecords(project, filter);
+        const scope = { registry, project, ...registry.scalePackRecords(prepared, 1) };
+        const canonSet = new CanonSet(
+            { code: 'tst', name: 'Test Set' }, [bear, bear], activeGame
+        );
+        const context = new SetComparison(canonSet, activeGame).context(scope);
+
+        const outliers = query(context, 'compare-win-rate-outliers');
+        expect(outliers.getRecords({ row: 'project', column: 'common' })
+            .map(r => r.name)).toEqual(['Common Bomb']);
+        expect(outliers.getRecords({ row: 'canon', column: 'common' })).toEqual([]);
+
+        const all = query(context, 'compare-win-rate-outliers', 'all');
+        expect(all.getRecords({ row: 'project', column: 'common' }).length).toBe(2);
+    });
 });
