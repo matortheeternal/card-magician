@@ -63,6 +63,19 @@ describe('Magic power statistics', () => {
         ]);
     });
 
+    it('scores Vehicles with a penalty equal to their crew cost', () => {
+        const skiff = {
+            name: 'Sky Skiff', manaCost: '{2}', power: '2', toughness: '3',
+            superType: 'Artifact', subType: 'Vehicle', rarity: 'common',
+            rulesText: 'Flying\nCrew 1'
+        };
+        const skiffPoints = points(skiff);
+        expect(skiffPoints.total).toBe(5);
+        expect(skiffPoints.lines).toEqual([
+            'Power +2', 'Toughness +3', 'Abilities +1', 'Crew -1'
+        ]);
+    });
+
     it('scores mana production and repeatable abilities', () => {
         expect(points(elf).lines).toEqual([
             'Power +1', 'Toughness +1', 'Abilities +1', 'Mana produced +1',

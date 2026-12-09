@@ -1,10 +1,14 @@
-import { isCreature } from '../../domain/cardTraits/cardTypes.js';
+import { isCreature, isVehicle } from '../../domain/cardTraits/cardTypes.js';
 import CreaturePoints from './creaturePoints/CreaturePoints.js';
 import { describeFactors } from './estimateFactors.js';
 
+function isScoredBody(face) {
+    return isCreature(face) || isVehicle(face);
+}
+
 function creatureFaceIndex({ layout }) {
     const scored = layout.scoredFaces;
-    return layout.faces.findIndex(face => scored.includes(face) && isCreature(face));
+    return layout.faces.findIndex(face => scored.includes(face) && isScoredBody(face));
 }
 
 function finiteValue(estimate) {

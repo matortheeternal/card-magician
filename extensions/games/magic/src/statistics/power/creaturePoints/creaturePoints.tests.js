@@ -4,15 +4,15 @@ import CreaturePoints from './CreaturePoints.js';
 describe('Creature points', () => {
     const oracle = new Oracle({ recoverClauses: true });
 
-    function parse(text, power = '2', toughness = '2') {
+    function parse(text, power = '2', toughness = '2', typeLine = 'Creature — Beast') {
         return oracle.parseFace({
-            name: 'Beast', typeLine: 'Creature — Beast', manaCost: '{3}{G}',
+            name: 'Beast', typeLine, manaCost: '{3}{G}',
             text, power, toughness
         });
     }
 
-    function lines(text, power, toughness) {
-        return new CreaturePoints(parse(text, power, toughness)).lines;
+    function lines(text, power, toughness, typeLine) {
+        return new CreaturePoints(parse(text, power, toughness, typeLine)).lines;
     }
 
     it('counts +1/+1 counters the creature enters with as power and toughness', () => {
@@ -62,5 +62,27 @@ describe('Creature points', () => {
     it('does not score creatures whose stats are not printed numbers', () => {
         expect(CreaturePoints.scores(parse('Trample', '*', '*'))).toBeFalse();
         expect(CreaturePoints.scores(parse('Trample'))).toBeTrue();
+    });
+
+    it('subtracts crew cost for Vehicles without counting crew as an ability', () => {
+        const vehicle = 'Artifact — Vehicle';
+        expect(lines('Flying\nCrew 2', '3', '3', vehicle)).toEqual([
+            'Power +3', 'Toughness +3', 'Abilities +1', 'Crew -2'
+        ]);
+        expect(lines('Flying, crew 2', '3', '3', vehicle)).toEqual([
+            'Power +3', 'Toughness +3', 'Abilities +1', 'Crew -2'
+        ]);
+        expect(lines('Crew 3\nCrew 1', '3', '3', vehicle)).toEqual([
+            'Power +3', 'Toughness +3', 'Crew -1'
+        ]);
+    });
+
+    it('does not penalize creatures or non-numeric crew costs', () => {
+        expect(lines('Crew 2', '3', '3', 'Artifact Creature — Vehicle')).toEqual([
+            'Power +3', 'Toughness +3'
+        ]);
+        expect(lines('Crew X', '3', '3', 'Artifact — Vehicle')).toEqual([
+            'Power +3', 'Toughness +3'
+        ]);
     });
 });

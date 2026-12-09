@@ -3,7 +3,7 @@
         "type": "scatter",
         "types": ["scatter", "matrix"],
         "title": "Creature power curve",
-        "description": "Distraction Makers' creature points at each mana value: power and toughness, plus a point for each ability and for effects such as drawing cards or making mana. The dashed line is the median.",
+        "description": "Distraction Makers' creature points at each mana value: power and toughness, plus a point for each ability and for effects such as drawing cards or making mana, and minus a point per crew cost for Vehicles. The dashed line is the median.",
         "rows": "rarity",
         "columns": "mana-value",
         "measure": "median-points",
