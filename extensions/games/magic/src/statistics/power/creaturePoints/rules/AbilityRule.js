@@ -11,7 +11,9 @@ export default class AbilityRule extends PointRule {
     get label() { return L`Abilities`; }
 
     get points() {
-        const counts = this.creature.abilities.map(abilityCount);
+        const abilities = this.creature.abilities.filter(ability =>
+            !this.creature.isEntryAbility(ability));
+        const counts = abilities.map(abilityCount);
         return counts.reduce((sum, count) => sum + count, 0);
     }
 }

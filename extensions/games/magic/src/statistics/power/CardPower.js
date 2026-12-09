@@ -54,7 +54,8 @@ export default class CardPower {
         if (this.cachedPoints !== undefined) return this.cachedPoints;
         const index = this.estimate ? creatureFaceIndex(this.estimate) : -1;
         const face = this.parsed?.faces[index];
-        this.cachedPoints = face ? new CreaturePoints(face) : null;
+        const isScored = face && CreaturePoints.scores(face);
+        this.cachedPoints = isScored ? new CreaturePoints(face) : null;
         return this.cachedPoints;
     }
 }

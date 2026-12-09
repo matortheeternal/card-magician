@@ -2,6 +2,8 @@ import PowerRule from './rules/PowerRule.js';
 import ToughnessRule from './rules/ToughnessRule.js';
 import { FourPowerRule, FivePowerRule } from './rules/PowerThresholdRule.js';
 import AbilityRule from './rules/AbilityRule.js';
+import KeywordCounterRule from './rules/KeywordCounterRule.js';
+import EntersDisabledRule from './rules/EntersDisabledRule.js';
 import PlayerDamageRule from './rules/PlayerDamageRule.js';
 import CardDrawRule from './rules/CardDrawRule.js';
 import ManaRule from './rules/ManaRule.js';
@@ -18,6 +20,7 @@ export const CREATURE_POINT_RULES = [
     FourPowerRule,
     FivePowerRule,
     AbilityRule,
+    KeywordCounterRule,
     PlayerDamageRule,
     CardDrawRule,
     ManaRule,
@@ -26,5 +29,6 @@ export const CREATURE_POINT_RULES = [
     ModalRule,
     LastingEffectRule,
     MassEffectRule,
-    LibrarySearchRule
+    LibrarySearchRule,
+    EntersDisabledRule
 ];
