@@ -112,6 +112,11 @@ export type ChartRendererInstance = {
     dispose?: () => void;
 };
 
+export type PreparedPackRecords = {
+    entries: Array<{ record: any; cardDraws?: any[] }>;
+    emptyPools: Array<{ slot: any; entry: any }>;
+};
+
 export type StatisticsContext = {
     registry: StatisticsRegistry;
     records: any[];

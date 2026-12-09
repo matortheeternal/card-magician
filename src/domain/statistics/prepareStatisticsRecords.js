@@ -14,18 +14,32 @@ function packDraws(rate, cardDraws = [], packs) {
     return cardDraws.map(draw => ({ ...draw, count: draw.count * packs }));
 }
 
-export function prepareStatisticsRecords(registry, project, filter, packs = 1) {
+function scaleRecord({ record, cardDraws }, packs) {
+    return {
+        ...record,
+        expectedCopies: expectedCopies(record.packRate, packs),
+        packDraws: packDraws(record.packRate, cardDraws, packs)
+    };
+}
+
+export function preparePackRecords(registry, project, filter) {
     const cards = project?.cards ?? [];
     const { rates, draws, emptyPools } = packRates(project?.pack ?? [], cards, filter);
-    const records = cards.map(card => {
+    const entries = cards.map(card => {
         const record = registry.prepare(card, project);
-        const rate = packRate(registry, record, rates);
         return {
-            ...record,
-            packRate: rate,
-            expectedCopies: expectedCopies(rate, packs),
-            packDraws: packDraws(rate, draws.get(card), packs)
+            record: { ...record, packRate: packRate(registry, record, rates) },
+            cardDraws: draws.get(card)
         };
     });
+    return { entries, emptyPools };
+}
+
+export function scalePackRecords({ entries, emptyPools }, packs = 1) {
+    const records = entries.map(entry => scaleRecord(entry, packs));
     return { records, emptyPools, packs };
+}
+
+export function prepareStatisticsRecords(registry, project, filter, packs = 1) {
+    return scalePackRecords(preparePackRecords(registry, project, filter), packs);
 }

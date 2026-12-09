@@ -38,7 +38,7 @@ export type {
     Category, StatisticsDimension, StatisticsField, StatisticsMeasure,
     ChartDefinition, ChartRenderer, ChartRendererInstance, StatisticsContext,
     StatisticsQuery, StatisticsResult, ChartSelection, ChartRenderOptions,
-    StatisticsPage
+    StatisticsPage, PreparedPackRecords
 } from './statistics.js';
 export { default as CardMagicianProject } from './domain/projects/CardMagicianProject.js';
 export { default as CardMagicianModule } from './domain/template/CardMagicianModule.js';

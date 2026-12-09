@@ -1,6 +1,9 @@
 import { getChartType, validateChartType } from './chartTypes.js';
 import { registerPackStatistics } from './packStatistics.js';
 import { registerShareStatistics } from './shareStatistics.js';
+import {
+    preparePackRecords, scalePackRecords
+} from './prepareStatisticsRecords.js';
 
 const L = localize('statistics');
 
@@ -202,6 +205,39 @@ export default class StatisticsRegistry {
         if (getChartType(id))
             throw new Error(L`Cannot replace built-in chart type: ${id}`);
         registerDefinition(this.chartTypes, id, renderer);
+    }
+
+    /**
+     * Prepares a record for every card of a card pool and computes each record's
+     * pack rate from the pool's pack slots. Games use this to analyze pools other
+     * than the open project, such as reference sets; the Statistics workspace
+     * prepares the open project itself.
+     *
+     * @param {{cards?: Array<card>, pack?: Array<object>}} project
+     *   Card pool with optional pack slots; it is passed to prepare() for each card.
+     * @param {(cards: Array<card>, expression: string) => Array<card>} filter
+     *   Game search used to match the cards of each pack pool expression.
+     * @returns {PreparedPackRecords}
+     *   Records that scalePackRecords() turns into a statistics context.
+     */
+    preparePackRecords(project, filter) {
+        return preparePackRecords(this, project, filter);
+    }
+
+    /**
+     * Scales prepared records to a number of opened packs.
+     *
+     * @param {PreparedPackRecords} prepared
+     *   Result of preparePackRecords(), which may be scaled repeatedly.
+     * @param {number} packs
+     *   Number of packs that expected copies and pack chances describe.
+     * @returns {{records: Array<any>, emptyPools: Array<{slot: any, entry: any}>,
+     *   packs: number}}
+     *   Records with expectedCopies and packDraws, the pools that matched no cards,
+     *   and the pack count.
+     */
+    scalePackRecords(prepared, packs) {
+        return scalePackRecords(prepared, packs);
     }
 
     /**
