@@ -98,6 +98,19 @@ describe('Pack statistics', () => {
         expect(result.formatValue(result.total)).toBe('1 in 1.5');
     });
 
+    it('estimates the chance of at least one matching card per draw', () => {
+        const query = {
+            rows: 'rarity', columns: 'pack-presence', measure: 'pack-chance',
+            filters: ['in-packs']
+        };
+        const perPack = prepare();
+        const result = queryStatistics(perPack.records, perPack.registry, query);
+        expect(result.total).toBeCloseTo(1 - (1 / 3) ** 2);
+        const sealed = prepare(3);
+        expect(queryStatistics(sealed.records, sealed.registry, query).total)
+            .toBeCloseTo(1 - (1 / 3) ** 6);
+    });
+
     it('separates cards in no pack slot from ineligible cards', () => {
         const { registry, records } = prepare();
         const result = queryStatistics(records, registry, {

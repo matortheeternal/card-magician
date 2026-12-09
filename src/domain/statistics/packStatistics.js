@@ -1,3 +1,5 @@
+import { chanceOfAny } from './packChance.js';
+
 const L = localize('statistics');
 const decimal = new Intl.NumberFormat(undefined, {
     minimumFractionDigits: 2, maximumFractionDigits: 2
@@ -37,6 +39,11 @@ function describePackOdds(value) {
     return L`${percentage.format(value)} of packs (1 in ${packCount.format(1 / value)})`;
 }
 
+function formatChance(value) {
+    if (value === null) return '—';
+    return percentage.format(value);
+}
+
 function packPresence(record) {
     if (record.packRate === null) return [];
     return [record.packRate > 0 ? 'in-packs' : 'missing'];
@@ -57,6 +64,10 @@ export function registerPackStatistics(registry) {
     registry.registerMeasure('pack-odds', {
         label: L`Each card`, field: 'pack-rate', reduce: average,
         format: formatPackOdds, describe: describePackOdds
+    });
+    registry.registerMeasure('pack-chance', {
+        label: L`Chance of at least one`, reduce: chanceOfAny,
+        format: formatChance, describe: value => L`${formatChance(value)} chance`
     });
     registry.registerFilter('in-packs', {
         label: L`Cards in packs`, test: record => record.packRate > 0

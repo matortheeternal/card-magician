@@ -26,26 +26,39 @@ function poolTotal(pools) {
     return pools.reduce((total, pool) => total + pool.weight * pool.matches.length, 0);
 }
 
-function addPoolRates(rates, pool, rate) {
-    for (const card of pool.matches) rates.set(card, (rates.get(card) ?? 0) + rate);
+function addPoolDraws(draws, pool, draw) {
+    for (const card of pool.matches) {
+        const cardDraws = draws.get(card) ?? [];
+        cardDraws.push(draw);
+        draws.set(card, cardDraws);
+    }
 }
 
-function addSlotRates(rates, slot, pools) {
+function addSlotDraws(draws, slot, pools) {
     const total = poolTotal(pools);
     if (!total) return;
     const count = positiveNumber(slot.count);
-    for (const pool of pools) addPoolRates(rates, pool, count * pool.weight / total);
+    for (const pool of pools)
+        addPoolDraws(draws, pool, { slot, count, chance: pool.weight / total });
+}
+
+function drawRate(cardDraws) {
+    return cardDraws.reduce((rate, draw) => rate + draw.count * draw.chance, 0);
+}
+
+function cardRates(draws) {
+    return new Map([...draws].map(([card, cardDraws]) => [card, drawRate(cardDraws)]));
 }
 
 export function packRates(slots, cards, filter) {
-    const rates = new Map();
+    const draws = new Map();
     const pools = [];
     for (const slot of slots) {
         const slotPools = matchSlot(slot, cards, filter);
-        addSlotRates(rates, slot, slotPools);
+        addSlotDraws(draws, slot, slotPools);
         pools.push(...slotPools);
     }
     const emptyPools = pools.filter(pool => !pool.matches.length)
         .map(({ slot, entry }) => ({ slot, entry }));
-    return { rates, emptyPools };
+    return { rates: cardRates(draws), draws, emptyPools };
 }
