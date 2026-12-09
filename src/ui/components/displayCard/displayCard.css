@@ -27,7 +27,8 @@ body.layout-desktop cm-display-card {
     min-width: calc(var(--card-width) + 2 * var(--sl-spacing-x-small) - var(--sl-spacing-2x-small));
 }
 
-cm-display-card cm-card-properties {
+cm-display-card cm-card-properties,
+cm-display-card [data-card-display-supplement] {
     flex: none;
 }
 
@@ -89,7 +90,8 @@ body.layout-desktop[data-card-preview-size="custom"] {
         margin: 0;
     }
 
-    cm-display-card cm-card-properties {
+    cm-display-card cm-card-properties,
+    cm-display-card [data-card-display-supplement] {
         contain: inline-size;
     }
 }

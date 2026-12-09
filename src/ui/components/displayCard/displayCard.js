@@ -11,6 +11,8 @@ const L = localize('display-card');
 
 export default class DisplayCard extends ReactiveComponent {
     useFlip = false;
+    #supplement = null;
+    #supplementTag = null;
 
     connectedCallback() {
         this.render();
@@ -76,6 +78,7 @@ export default class DisplayCard extends ReactiveComponent {
             this.flipButton.hidden = !this.useFlip;
             this.rotateButton.hidden = !this.useRotate;
             this.querySelector('cm-card').card = card;
+            this.syncSupplement(card);
             return this.querySelector('cm-card-properties').setCard(card);
         });
         this.flipHotkey = registerHotkey(
@@ -107,8 +110,26 @@ export default class DisplayCard extends ReactiveComponent {
         this.querySelector('cm-card').rotate();
     }
 
+    syncSupplement(card) {
+        const tag = window.activeGame?.cardDisplayComponent ?? null;
+        if (tag !== this.#supplementTag) this.mountSupplement(tag);
+        if (this.#supplement) this.#supplement.card = card;
+    }
+
+    mountSupplement(tag) {
+        this.#supplement?.remove();
+        this.#supplement = null;
+        this.#supplementTag = tag;
+        if (!tag) return;
+        this.#supplement = document.createElement(tag);
+        this.#supplement.setAttribute('data-card-display-supplement', '');
+        this.appendChild(this.#supplement);
+    }
+
     render() {
         this.innerHTML = html;
+        this.#supplement = null;
+        this.#supplementTag = null;
     }
 
     exportCardImage() {

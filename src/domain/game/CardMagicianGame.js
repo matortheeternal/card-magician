@@ -145,6 +145,15 @@ export default class CardMagicianGame {
     get statisticsPages() { return []; }
 
     /**
+     * Optional custom element tag name rendered below the card properties in
+     * the display card pane. When present, the element receives the selected
+     * card through its `card` property whenever the active card changes.
+     *
+     * @returns {string|null}
+     */
+    get cardDisplayComponent() { return null; }
+
+    /**
      * Folders of downloaded data that this game keeps in the application data
      * folder. Storage settings lists each one with its disk usage and a Clear
      * button, so the game must download the data again when it is missing.
