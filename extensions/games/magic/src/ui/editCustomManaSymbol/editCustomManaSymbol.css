@@ -1,4 +1,5 @@
-:is(cm-edit-custom-color, cm-edit-typed-mana-symbol, cm-edit-non-mana-symbol) {
+:is(cm-edit-project-color, cm-edit-cardskin-color, cm-edit-typed-mana-symbol,
+    cm-edit-non-mana-symbol) {
     position: relative;
     border: 1px solid var(--sl-color-neutral-600);
     border-radius: var(--sl-border-radius-medium);

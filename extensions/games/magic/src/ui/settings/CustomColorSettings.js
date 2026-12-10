@@ -1,8 +1,11 @@
-import '../editCustomColor/EditCustomColor.js';
+import '../editCustomColor/EditProjectColor.js';
+import '../editCustomColor/EditCardskinColor.js';
 import customColorEntries from '../../domain/colors/customColorEntries.js';
 import CustomColorEntry from '../../domain/colors/CustomColorEntry.js';
 
 const L = localize('game-magic');
+const CARDSKIN_COLOR_EDITOR = 'cm-edit-cardskin-color';
+const PROJECT_COLOR_EDITOR = 'cm-edit-project-color';
 
 export default class CustomColorSettings extends CardMagicianSettings {
     static id = 'cm-custom-color-settings';
@@ -54,7 +57,8 @@ export default class CustomColorSettings extends CardMagicianSettings {
     }
 
     createEditor(entry) {
-        const editor = document.createElement('cm-edit-custom-color');
+        const tag = entry.isFromCardskin ? CARDSKIN_COLOR_EDITOR : PROJECT_COLOR_EDITOR;
+        const editor = document.createElement(tag);
         editor.entry = entry;
         return editor;
     }

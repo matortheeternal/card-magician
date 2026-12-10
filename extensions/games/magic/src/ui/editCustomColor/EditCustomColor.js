@@ -1,21 +1,6 @@
 import EditCustomManaSymbol from '../editCustomManaSymbol/EditCustomManaSymbol.js';
 import CustomColoredMana from '../../domain/symbols/custom/CustomColoredMana.js';
 
-const L = localize('edit-custom-color');
-
-function recolorBaseOptions() {
-    return [
-        { id: 'w', name: L`White` },
-        { id: 'u', name: L`Blue` },
-        { id: 'b', name: L`Black` },
-        { id: 'r', name: L`Red` },
-        { id: 'g', name: L`Green` },
-        { id: 'c', name: L`Colorless` },
-        { id: 'a', name: L`Artifact` },
-        { id: 'm', name: L`Multicolor` }
-    ];
-}
-
 export default class EditCustomColor extends EditCustomManaSymbol {
     static kind = CustomColoredMana;
     #entry = null;
@@ -46,31 +31,12 @@ export default class EditCustomColor extends EditCustomManaSymbol {
         return this.querySelector('header strong');
     }
 
-    get identityFields() {
-        return [...super.identityFields, { id: 'color', type: 'color', label: L`Color` }];
-    }
-
-    get kindFields() {
-        return [
-            {
-                id: 'recolorBase', type: 'select', label: L`Recolor from`,
-                options: recolorBaseOptions()
-            },
-            { id: 'glyph', type: 'image', label: L`Glyph`, disableCrop: true },
-            { id: 'checkColorPie', type: 'checkbox', label: L`Check color pie` }
-        ];
-    }
-
     renderSource() {
-        if (!this.entry.isFromCardskin) return '';
-        const { sourceName } = this.entry.cardskinColor;
-        return `<small class="text-muted">${L`From ${sourceName}`}</small>`;
+        return '';
     }
 
     renderDeleteButton() {
-        if (this.entry.isFromCardskin) return '';
-        return `<sl-icon-button name="x-lg" label="${L`Delete color`}"
-            data-click-action="deleteSymbol"></sl-icon-button>`;
+        return '';
     }
 
     renderSettings() {
@@ -81,13 +47,14 @@ export default class EditCustomColor extends EditCustomManaSymbol {
                     ${this.renderFields(this.identityFields)}
                 </div>
                 <small class="registration-error" role="alert" hidden></small>
-                <div class="kind-fields">${this.renderFields(this.kindFields)}</div>
-                <section class="symbol-preview" hidden>
-                    <small>${L`Symbol Preview`}</small>
-                    <div class="preview-symbols"></div>
-                </section>
+                ${this.renderKindFields()}
             </section>`
         );
+    }
+
+    renderKindFields() {
+        if (!this.kindFields.length) return '';
+        return `<div class="kind-fields">${this.renderFields(this.kindFields)}</div>`;
     }
 
     renderName() {
@@ -100,6 +67,9 @@ export default class EditCustomColor extends EditCustomManaSymbol {
             `<header>
                 <sl-switch ${checked}><strong></strong></sl-switch>
                 ${this.renderSource()}
+                <div class="symbol-preview" hidden>
+                    <div class="preview-symbols"></div>
+                </div>
                 ${this.renderDeleteButton()}
             </header>
             ${this.renderSettings()}`
@@ -107,5 +77,3 @@ export default class EditCustomColor extends EditCustomManaSymbol {
         this.renderName();
     }
 }
-
-customElements.define('cm-edit-custom-color', EditCustomColor);

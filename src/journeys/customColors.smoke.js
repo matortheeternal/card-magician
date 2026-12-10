@@ -75,11 +75,14 @@ describe('Custom colors', () => {
 
         const enabled = await toggle(settings, 0);
         await eventually(() => parseTypes('{I}')[0] === 'coloredMana');
-        expect(enabled.querySelector('form-field[field-id="color"]')).not.toBeNull();
+        const fieldIds = [...enabled.querySelectorAll('form-field')]
+            .map(field => field.getAttribute('field-id'));
+        expect(fieldIds).toEqual(['symbol']);
         expect(enabled.symbol).toEqual(jasmine.objectContaining({
-            name: 'Silver', symbol: 'I', color: '#9c92b3', enabled: true,
+            name: 'Silver', symbol: 'I', enabled: true,
             cardskin: { id: 'smoke/silver', color: 'i' }
         }));
+        expect(enabled.symbol.color).toBeUndefined();
 
         await toggle(settings, 0);
         await eventually(() => !parseTypes('{I}').length);
@@ -89,6 +92,8 @@ describe('Custom colors', () => {
     it('adds project colors that register as they are edited', async () => {
         const orange = await addColor(settings);
         expect(errorOf(orange).textContent).toContain('single character');
+        expect(orange.querySelector('cm-compact-image-field')).not.toBeNull();
+        expect(orange.querySelector('cm-switch-field')).not.toBeNull();
         expect(orange.querySelector('[data-click-action="deleteSymbol"]')).not.toBeNull();
         await setSymbol(orange, 'O');
         await eventually(() => errorOf(orange).hidden);
@@ -108,7 +113,6 @@ describe('Custom colors', () => {
         const preview = orange.querySelector('.symbol-preview');
         await eventually(() => preview.querySelector('abbr.sym'));
         expect(preview.hidden).toBeFalse();
-        expect(preview.textContent).toContain('Symbol Preview');
         const symbols = [...preview.querySelectorAll('.preview-symbols abbr.sym')];
         expect(symbols.length).toBeGreaterThan(1);
         const isGenerated = symbol =>

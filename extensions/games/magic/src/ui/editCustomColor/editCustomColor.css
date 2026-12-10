@@ -1,10 +1,28 @@
-cm-edit-custom-color {
+:is(cm-edit-project-color, cm-edit-cardskin-color) {
     display: block;
 
     header {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         gap: var(--sl-spacing-small);
+    }
+
+    header .symbol-preview {
+        margin: 0 0 0 auto;
+    }
+
+    header .preview-symbols {
+        margin-top: 0;
+
+        abbr.sym {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        abbr.sym.oversized {
+            width: 1.875rem;
+            height: 1.875rem;
+        }
     }
 
     header + section {
@@ -12,9 +30,13 @@ cm-edit-custom-color {
     }
 
     .kind-fields {
-        display: grid;
-        grid-template-columns: 12rem 12rem 1fr;
-        align-items: start;
-        gap: var(--sl-spacing-medium);
+        display: flex;
+        align-items: flex-end;
+        gap: var(--sl-spacing-large);
+        margin-top: var(--sl-spacing-small);
+
+        > form-field[field-id="recolorBase"] {
+            width: 12rem;
+        }
     }
 }
