@@ -7,12 +7,16 @@ import stampKinds from './stamps/stampKinds.js';
 import { collectionReferences } from './references/referenceRegistry.js';
 import { updateCustomRowTones } from '../ui/listView/cardRowTone.js';
 
+const DEFAULT_CUSTOM_COLOR = '#e07b39';
+const DEFAULT_RECOLOR_BASE = 'w';
+
 export default class MagicProjectCollections {
     #project = null;
 
     constructor(game) {
         this.game = game;
         this.loadFaceSymbols();
+        this.loadCustomColors();
         this.loadCustomManaSymbols();
         this.loadStamps();
         this.loadWatermarks();
@@ -30,6 +34,19 @@ export default class MagicProjectCollections {
         });
     }
 
+    loadCustomColors() {
+        this.game.customColorManager = this.game.manageProjectCollection({
+            name: 'colors',
+            matches: (color, name) => color.name === name,
+            next: tryCount => `Custom Color`
+                + (tryCount <= 1 ? '' : ` ${tryCount}`),
+            create: name => ({
+                name, enabled: true, symbol: '',
+                color: DEFAULT_CUSTOM_COLOR, recolorBase: DEFAULT_RECOLOR_BASE
+            })
+        });
+    }
+
     loadCustomManaSymbols() {
         const manager = this.game.manageProjectCollection({
             name: 'manaSymbols',
@@ -39,7 +56,8 @@ export default class MagicProjectCollections {
         });
         this.game.customManaSymbolManager = manager;
         this.game.customManaSymbols = new CustomManaSymbols(
-            this.game.ManaScribe.symbolRegistry, manager,
+            this.game.ManaScribe.symbolRegistry,
+            { colors: this.game.customColorManager, symbols: manager },
             path => loadDataUrl('/' + this.game.resolveAsset(path))
         );
     }
@@ -89,7 +107,8 @@ export default class MagicProjectCollections {
 
     get managers() {
         return [
-            this.game.faceSymbolManager, this.game.customManaSymbolManager,
+            this.game.faceSymbolManager, this.game.customColorManager,
+            this.game.customManaSymbolManager,
             this.game.customStampManager, this.game.customWatermarkManager,
             this.game.customBorderColorManager
         ];

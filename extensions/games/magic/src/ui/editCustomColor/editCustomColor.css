@@ -1,0 +1,20 @@
+cm-edit-custom-color {
+    display: block;
+
+    header {
+        display: flex;
+        align-items: baseline;
+        gap: var(--sl-spacing-small);
+    }
+
+    header + section {
+        margin-top: var(--sl-spacing-medium);
+    }
+
+    .kind-fields {
+        display: grid;
+        grid-template-columns: 12rem 12rem 1fr;
+        align-items: start;
+        gap: var(--sl-spacing-medium);
+    }
+}

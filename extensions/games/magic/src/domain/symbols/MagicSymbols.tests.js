@@ -5,9 +5,9 @@ import CustomManaSymbols from './custom/CustomManaSymbols.js';
 const GLYPH = 'data:image/png;base64,iVBORw0KGgo=';
 
 describe('Magic game symbols', () => {
-    const manager = { collection: [] };
+    const managers = { colors: { collection: [] }, symbols: { collection: [] } };
     const customManaSymbols = new CustomManaSymbols(
-        symbolRegistry, manager, async () => GLYPH
+        symbolRegistry, managers, async () => GLYPH
     );
     const symbols = new MagicSymbols({
         resolveAsset: path => `games/magic/assets/${path}`,
@@ -15,7 +15,8 @@ describe('Magic game symbols', () => {
     });
 
     afterEach(async () => {
-        manager.collection = [];
+        managers.colors.collection = [];
+        managers.symbols.collection = [];
         await customManaSymbols.refresh();
     });
 
@@ -60,13 +61,12 @@ describe('Magic game symbols', () => {
     });
 
     it('renders generated artwork for custom mana symbols', async () => {
-        manager.collection = [
-            { symbol: 'o', name: 'Orange', kind: 'color', color: '#ff8800' },
-            {
-                symbol: 'K', name: 'Kindling', kind: 'nonMana',
-                image: { imageUrl: 'k.png' }
-            }
+        managers.colors.collection = [
+            { symbol: 'o', name: 'Orange', enabled: true, color: '#ff8800' }
         ];
+        managers.symbols.collection = [{
+            symbol: 'K', name: 'Kindling', kind: 'nonMana', image: { imageUrl: 'k.png' }
+        }];
         await customManaSymbols.refresh();
         const html = symbols.symbolsToHTML(symbols.parseSymbols('{O}{W/O}{K}', false));
         expect(html).toContain(

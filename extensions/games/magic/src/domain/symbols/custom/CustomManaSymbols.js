@@ -1,6 +1,7 @@
 import BaseSymbolFaces from '../art/baseSymbolFaces.js';
 import generatedSymbols from '../art/generatedSymbols.js';
 import { kindOf } from './customSymbolKinds.js';
+import CustomColoredMana from './CustomColoredMana.js';
 
 const L = localize('custom-mana-symbols');
 const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
@@ -25,27 +26,32 @@ export default class CustomManaSymbols {
     #base = null;
     #generation = 0;
 
-    constructor(registry, manager, loadAsset) {
+    constructor(registry, managers, loadAsset) {
         this.registry = registry;
-        this.manager = manager;
+        this.managers = managers;
         this.loadAsset = loadAsset;
     }
 
-    get collection() {
-        return this.manager.collection;
+    get enabledColors() {
+        return this.managers.colors.collection.filter(item => item.enabled);
     }
 
-    get knownItems() {
-        return this.collection.filter(item => kindOf(item));
+    get knownSymbols() {
+        return this.managers.symbols.collection.filter(item => kindOf(item));
+    }
+
+    prepareAll() {
+        return Promise.all([
+            ...this.enabledColors.map(item => CustomColoredMana.prepare(item)),
+            ...this.knownSymbols.map(item => kindOf(item).prepare(item))
+        ]);
     }
 
     async refresh() {
         const generation = ++this.#generation;
         this.#base ??= BaseSymbolFaces.load(this.loadAsset);
         const base = await this.#base;
-        const symbols = await Promise.all(
-            this.knownItems.map(item => kindOf(item).prepare(item))
-        );
+        const symbols = await this.prepareAll();
         if (generation !== this.#generation) return;
         this.base = base;
         this.clear();

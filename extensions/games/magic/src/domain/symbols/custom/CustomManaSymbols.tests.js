@@ -8,14 +8,15 @@ function decodeSvg({ url }) {
 }
 
 describe('Custom mana symbols', () => {
-    const manager = { collection: [] };
+    const managers = { colors: { collection: [] }, symbols: { collection: [] } };
     const loadAsset = jasmine.createSpy('loadAsset').and.callFake(async path => {
         return `${GLYPH}#${path}`;
     });
-    const customSymbols = new CustomManaSymbols(symbolRegistry, manager, loadAsset);
+    const customSymbols = new CustomManaSymbols(symbolRegistry, managers, loadAsset);
 
     async function register(...items) {
-        manager.collection = items;
+        managers.colors.collection = items.filter(item => !item.kind);
+        managers.symbols.collection = items.filter(item => item.kind);
         await customSymbols.refresh();
         return items;
     }
@@ -29,7 +30,7 @@ describe('Custom mana symbols', () => {
 
     it('registers each kind with mana-scribe', async () => {
         await register(
-            { symbol: 'o', name: 'Orange', kind: 'color' },
+            { symbol: 'o', name: 'Orange', enabled: true },
             { symbol: 'M', name: 'Mechanical', kind: 'manaType' },
             { symbol: 'K', name: 'Kindling', kind: 'nonMana' }
         );
@@ -47,9 +48,9 @@ describe('Custom mana symbols', () => {
 
     it('reports conflicts and keeps the symbols they conflict with', async () => {
         const [energy, blank, tap] = await register(
-            { symbol: 'E', name: 'Ember', kind: 'color' },
-            { symbol: '', name: 'Blank', kind: 'color' },
-            { symbol: 'T', name: 'Teal', kind: 'color' }
+            { symbol: 'E', name: 'Ember', enabled: true },
+            { symbol: '', name: 'Blank', enabled: true },
+            { symbol: 'T', name: 'Teal', enabled: true }
         );
         expect(customSymbols.errorFor(energy)).toContain('already in use');
         expect(customSymbols.errorFor(blank)).toContain('single character');
@@ -61,7 +62,7 @@ describe('Custom mana symbols', () => {
 
     it('retries a symbol once the conflicting one is removed', async () => {
         const [first, second] = await register(
-            { symbol: 'O', name: 'Orange', kind: 'color' },
+            { symbol: 'O', name: 'Orange', enabled: true },
             { symbol: 'O', name: 'Ochre', kind: 'manaType' }
         );
         expect(customSymbols.errorFor(second)).toContain('already in use');
@@ -71,8 +72,14 @@ describe('Custom mana symbols', () => {
         expect(symbolRegistry.manaTypeKeys).toContain('O');
     });
 
+    it('registers enabled colors only', async () => {
+        await register({ symbol: 'O', name: 'Orange', enabled: false });
+        expect(customSymbols.isCustom('O')).toBeFalse();
+        expect(symbolRegistry.colorKeys).not.toContain('O');
+    });
+
     it('reserves M for multicolor', async () => {
-        const [magenta] = await register({ symbol: 'm', name: 'Magenta', kind: 'color' });
+        const [magenta] = await register({ symbol: 'm', name: 'Magenta', enabled: true });
         expect(customSymbols.errorFor(magenta)).toContain('reserved for multicolor');
         expect(symbolRegistry.colorKeys).not.toContain('M');
     });
@@ -81,13 +88,13 @@ describe('Custom mana symbols', () => {
         expect(customSymbols.availableLetters).toContain('O');
         expect(customSymbols.availableLetters).not.toContain('W');
         expect(customSymbols.availableLetters).not.toContain('T');
-        await register({ symbol: 'O', name: 'Orange', kind: 'color' });
+        await register({ symbol: 'O', name: 'Orange', enabled: true });
         expect(customSymbols.availableLetters).not.toContain('O');
     });
 
     it('draws a colored symbol from its color and glyph', async () => {
         await register({
-            symbol: 'O', name: 'Orange', kind: 'color', color: '#ff8800',
+            symbol: 'O', name: 'Orange', enabled: true, color: '#ff8800',
             glyph: { imageUrl: GLYPH }
         });
         const flat = decodeSvg(artwork('{O}'));
@@ -98,14 +105,14 @@ describe('Custom mana symbols', () => {
     });
 
     it('draws a letter without a glyph and ignores invalid colors', async () => {
-        await register({ symbol: 'O', name: 'Orange', kind: 'color', color: 'orange' });
+        await register({ symbol: 'O', name: 'Orange', enabled: true, color: 'orange' });
         const svg = decodeSvg(artwork('{O}'));
         expect(svg).toContain('>O</text>');
         expect(svg).not.toContain('fill="orange"');
     });
 
     it('draws hybrids that combine custom and base colors', async () => {
-        await register({ symbol: 'O', name: 'Orange', kind: 'color', color: '#ff8800' });
+        await register({ symbol: 'O', name: 'Orange', enabled: true, color: '#ff8800' });
         for (const text of ['{W/O}', '{2/O}', '{C/O}']) {
             const result = artwork(text);
             expect(result.oversized).withContext(text).toBeTrue();
@@ -125,7 +132,7 @@ describe('Custom mana symbols', () => {
 
     it('finds custom colors by card color key', async () => {
         await register(
-            { symbol: 'O', name: 'Orange', kind: 'color', color: '#ff8800' },
+            { symbol: 'O', name: 'Orange', enabled: true, color: '#ff8800' },
             { symbol: 'M', name: 'Mechanical', kind: 'manaType' }
         );
         expect(customSymbols.customColor('o').color).toBe('#ff8800');
@@ -136,9 +143,9 @@ describe('Custom mana symbols', () => {
 
     it('recolors from white assets unless another base color is chosen', async () => {
         await register(
-            { symbol: 'O', name: 'Orange', kind: 'color' },
-            { symbol: 'V', name: 'Verdigris', kind: 'color', recolorBase: 'g' },
-            { symbol: 'K', name: 'Khaki', kind: 'color', recolorBase: 'x' }
+            { symbol: 'O', name: 'Orange', enabled: true },
+            { symbol: 'V', name: 'Verdigris', enabled: true, recolorBase: 'g' },
+            { symbol: 'K', name: 'Khaki', enabled: true, recolorBase: 'x' }
         );
         expect(customSymbols.customColor('o').recolorBase).toBe('w');
         expect(customSymbols.customColor('v').recolorBase).toBe('g');
@@ -146,7 +153,7 @@ describe('Custom mana symbols', () => {
     });
 
     it('leaves built-in symbols to the asset renderer', async () => {
-        await register({ symbol: 'O', name: 'Orange', kind: 'color' });
+        await register({ symbol: 'O', name: 'Orange', enabled: true });
         for (const text of ['{W}', '{W/U}', '{2/W}', '{T}', '{E}'])
             expect(artwork(text)).withContext(text).toBeNull();
     });

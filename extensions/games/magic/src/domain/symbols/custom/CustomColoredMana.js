@@ -3,19 +3,12 @@ import { COLORLESS } from '../art/baseSymbolFaces.js';
 import cardskinGlyphUrl from './cardskinGlyphUrl.js';
 import ReservedSymbolError from './ReservedSymbolError.js';
 
-const L = localize('custom-mana-symbols');
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 const RECOLOR_BASES = new Set(['w', 'u', 'b', 'r', 'g', 'c', 'a', 'm']);
 const DEFAULT_RECOLOR_BASE = 'w';
 const MULTICOLOR_SYMBOL = 'M';
 
 export default class CustomColoredMana extends CustomSymbol {
-    static kind = 'color';
-    static label = L`Colored mana`;
-    static defaultName = L`Color`;
-    static editorTag = 'cm-edit-colored-mana-symbol';
-    static defaults = { color: '#e07b39' };
-
     static glyphUrl(item) {
         return super.glyphUrl(item) ?? cardskinGlyphUrl(item.cardskin);
     }

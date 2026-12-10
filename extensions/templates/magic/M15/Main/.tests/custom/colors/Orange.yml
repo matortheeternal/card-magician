@@ -1,4 +1,3 @@
 symbol: O
-name: Orange
-kind: color
+enabled: true
 color: "#e07b39"
