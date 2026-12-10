@@ -118,6 +118,7 @@ async function prepareGameSession(gameId) {
 }
 
 async function startGameSession(gameId, createProject, saveProject) {
+    await platform.maximizeWindow();
     await prepareGameSession(gameId);
     startupLog.debug('Opening project');
     const project = await switchProject(createProject);
@@ -127,7 +128,6 @@ async function startGameSession(gameId, createProject, saveProject) {
     showMainUI();
     showWorkspaceUpdateNotices();
     startHotkeyDispatch();
-    await platform.maximizeWindow();
     if (appEnvironment.args.includes('--test-exit')) {
         const { setupExitFixture } = await import('./shared/testing/exitFixture.js');
         await setupExitFixture();
