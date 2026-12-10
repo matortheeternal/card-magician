@@ -65,7 +65,6 @@ describe('custom colors', () => {
     it('includes custom colors after the base colors', () => {
         const { colors } = identity('{O}{W}');
         expect(colors.map(color => color.char)).toEqual(['w', 'o']);
-        expect(colors[1].name).toBe('Orange');
     });
 
     it('uses a mono custom color as the card color key', () => {

@@ -14,12 +14,6 @@ export function isColorless(card) {
     return !isArtifact(card) && !isLand(card);
 }
 
-export function isMonoColor(card, color) {
-    return !isLand(card)
-        && frontColors(card).length === 1
-        && frontColors(card)[0].name === color;
-}
-
 export function isArtifact(card) {
     return cardTypes.isArtifact(card.front);
 }

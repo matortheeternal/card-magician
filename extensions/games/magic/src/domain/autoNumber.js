@@ -2,19 +2,16 @@ import {
     isUninitializedCard, isColorless, frontColors, isMulticolor,
     isArtifact, isLand, isBasicLand, isCreature
 } from './helpers.js';
+import { colorIndex } from './colors/colorOrder.js';
 
 const mainRarities = [
     'common', 'uncommon', 'rare', 'mythic', 'land'
 ];
 
-export const numberingRules = [
+const numberingRules = [
     ({ card, colors, land }) => isUninitializedCard(card)
         || !colors.length && !land && !isArtifact(card),
-    ({ monoColor }) => monoColor === 'white',
-    ({ monoColor }) => monoColor === 'blue',
-    ({ monoColor }) => monoColor === 'black',
-    ({ monoColor }) => monoColor === 'red',
-    ({ monoColor }) => monoColor === 'green',
+    ({ monoColor }) => Boolean(monoColor),
     ({ colors, land }) => !land && colors.length > 1,
     ({ card, land }) => !land && isArtifact(card),
     ({ card, land }) => land && !isBasicLand(card),
@@ -25,23 +22,29 @@ export const numberingRules = [
 function numberingTraits(card) {
     const colors = frontColors(card);
     const land = isLand(card);
-    const monoColor = !land && colors.length === 1 ? colors[0].name : null;
+    const monoColor = !land && colors.length === 1 ? colors[0].char : null;
     return { card, colors, land, monoColor };
 }
 
-export function getSortIndex(card) {
-    const traits = numberingTraits(card);
-    return numberingRules.findIndex(rule => rule(traits));
+function colorRank({ monoColor }) {
+    return monoColor ? colorIndex(monoColor) : 0;
 }
 
 const nameCollator = new Intl.Collator();
 
 function collectorNumberKey(card) {
-    return { card, sortIndex: getSortIndex(card), name: card.front.name || '' };
+    const traits = numberingTraits(card);
+    return {
+        card,
+        sortIndex: numberingRules.findIndex(rule => rule(traits)),
+        colorRank: colorRank(traits),
+        name: card.front.name || ''
+    };
 }
 
 function compareCollectorNumberKeys(a, b) {
-    return a.sortIndex - b.sortIndex || nameCollator.compare(a.name, b.name);
+    return a.sortIndex - b.sortIndex || a.colorRank - b.colorRank
+        || nameCollator.compare(a.name, b.name);
 }
 
 export function formatCollectorNumber(project, num, suffix = '') {

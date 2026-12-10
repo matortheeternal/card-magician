@@ -78,7 +78,7 @@ function buildDefaultColumns() {
         width: '150px',
         data: row => collectUnique(row, f => {
             if (!f) return [];
-            return getCardFaceColors(f).map(c => c.name);
+            return getCardFaceColors(f).map(c => activeGame.colors.name(c.char));
         }),
         compare: compareRowColors
     }, {

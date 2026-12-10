@@ -34,6 +34,25 @@ describe('Magic auto numbering', () => {
             editor.front.dispose();
         }
     });
+
+    it('numbers custom mono-colored cards after green and before gold', () => {
+        const { symbolRegistry } = activeGame.ManaScribe;
+        symbolRegistry.addColor({ id: 'O', name: 'Orange' });
+        try {
+            const project = new activeGame.Project({ collectorNumberFormat: 'four' });
+            installProject(project);
+            const cards = ['{W}{U}', '{O}', '{G}', '{W}'].map((manaCost, index) => {
+                const card = addCard(project, `Card ${index}`);
+                card.front.manaCost = activeGame.ManaScribe.ManaCost.parse(manaCost);
+                return card;
+            });
+            changed(project, 'cards');
+            expect(cards.map(card => card.front.autoCollectorNumber))
+                .toEqual(['0004', '0003', '0002', '0001']);
+        } finally {
+            symbolRegistry.remove('O');
+        }
+    });
 });
 
 describe('Magic project stamp defaults', () => {

@@ -1,32 +1,13 @@
 import { isArtifact, isLand, getImplicitLandSymbols } from './cardTraits/cardTypes.js';
-import { ActivationCost, ManaCost, symbolRegistry } from 'mana-scribe';
+import { ActivationCost, ManaCost } from 'mana-scribe';
 import { colorKeys, isColorKey } from './colors/colorOrder.js';
 
 const MANA_SYMBOL_PATTERN = /{[^{}]+}/g;
 const REMINDER_TEXT_PATTERN = /\([^()]*\)/g;
 
-const colorNames = {
-    w: 'white',
-    u: 'blue',
-    b: 'black',
-    r: 'red',
-    g: 'green',
-};
-
-function colorName(char) {
-    return colorNames[char] ?? symbolRegistry.colors.get(char.toUpperCase())?.name;
-}
-
 function addColor(colors, colorCharacter, sourceKey = 'normal') {
     const char = colorCharacter.toLowerCase();
-    if (!Object.hasOwn(colors, char)) {
-        colors[char] = {
-            char,
-            name: colorName(char),
-            sources: {}
-        };
-    }
-
+    colors[char] ??= { char, sources: {} };
     colors[char].sources[sourceKey] = true;
 }
 
