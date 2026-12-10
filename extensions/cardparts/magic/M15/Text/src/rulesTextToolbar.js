@@ -68,49 +68,87 @@ const station = structureCommand(
     'First station ability.'
 );
 
-const primary = [
-    symbolCommand('1', () => L`Insert generic mana`),
-    symbolCommand('W', () => L`Insert white mana`),
-    symbolCommand('U', () => L`Insert blue mana`),
-    symbolCommand('B', () => L`Insert black mana`),
-    symbolCommand('R', () => L`Insert red mana`),
-    symbolCommand('G', () => L`Insert green mana`),
-    symbolCommand('T', () => L`Insert tap symbol`),
-    symbolCommand('E', () => L`Insert energy symbol`),
-    emDash
-];
+function customColorCommand({ id, name }) {
+    return symbolCommand(id, () => L`Insert ${name} mana`);
+}
 
-const colors = [...'WUBRG'];
-const twoColorHybrids = [
+function primary() {
+    return [
+        symbolCommand('1', () => L`Insert generic mana`),
+        symbolCommand('W', () => L`Insert white mana`),
+        symbolCommand('U', () => L`Insert blue mana`),
+        symbolCommand('B', () => L`Insert black mana`),
+        symbolCommand('R', () => L`Insert red mana`),
+        symbolCommand('G', () => L`Insert green mana`),
+        ...activeGame.colors.custom.map(customColorCommand),
+        symbolCommand('T', () => L`Insert tap symbol`),
+        symbolCommand('E', () => L`Insert energy symbol`),
+        emDash
+    ];
+}
+
+const baseHybrids = [
     'W/U', 'U/B', 'B/R', 'R/G', 'G/W', 'W/B', 'U/R', 'B/G', 'R/W', 'G/U'
 ];
 
-const extra = [
-    ...Array.from({ length: 8 }, (_, index) => symbolCommand(String(index + 2))),
-    symbolCommand('X'),
-    ...twoColorHybrids.map(key => symbolCommand(key)),
-    symbolCommand('C'),
-    symbolCommand('S'),
-    symbolCommand('Q'),
-    ...colors.map(color => symbolCommand(`H/${color}`)),
-    ...Array.from({ length: 11 }, (_, index) => symbolCommand(String(index + 10))),
-    ...colors.map(color => symbolCommand(`2/${color}`)),
-    ...colors.map(color => symbolCommand(`C/${color}`)),
-    symbolCommand('0'),
-    symbolCommand('Y'),
-    symbolCommand('Z'),
-];
+function customHybridsWith(first, laterColors) {
+    return laterColors.filter(second => first.isCustom || second.isCustom)
+        .map(second => `${first.id}/${second.id}`);
+}
+
+function twoColorHybrids(colors) {
+    const custom = colors.flatMap((first, index) =>
+        customHybridsWith(first, colors.slice(index + 1)));
+    return [...baseHybrids, ...custom];
+}
+
+function prefixedSymbols(prefix, ids) {
+    return ids.map(id => symbolCommand(`${prefix}/${id}`));
+}
+
+function numberSymbols(from, to) {
+    return Array.from({ length: to - from + 1 }, (_, index) =>
+        symbolCommand(String(from + index)));
+}
+
+function extra() {
+    const colors = activeGame.colors.all;
+    const ids = colors.map(color => color.id);
+    return [
+        ...numberSymbols(2, 9),
+        symbolCommand('X'),
+        ...twoColorHybrids(colors).map(key => symbolCommand(key)),
+        symbolCommand('C'),
+        symbolCommand('S'),
+        symbolCommand('Q'),
+        ...prefixedSymbols('H', ids),
+        ...numberSymbols(10, 20),
+        ...prefixedSymbols('2', ids),
+        ...prefixedSymbols('C', ids),
+        symbolCommand('0'),
+        symbolCommand('Y'),
+        symbolCommand('Z'),
+    ];
+}
 
 export const rulesTextToolbar = {
-    primary,
-    extra,
+    get primary() {
+        return primary();
+    },
+    get extra() {
+        return extra();
+    },
     reminders: true,
     structures: [modalList('\n'), leveler, station]
 };
 
 export const mechanicRulesTextToolbar = {
-    primary,
-    extra,
+    get primary() {
+        return primary();
+    },
+    get extra() {
+        return extra();
+    },
     reminders: true,
     structures: [modalList('\n\n')]
 };
