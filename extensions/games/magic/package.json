@@ -3,10 +3,10 @@
   "version": "0.2.0",
   "type": "module",
   "dependencies": {
-    "@sigil-sifter/magic": "^2.0.0",
-    "@sigil-sifter/magic-cm": "^2.0.0",
-    "mana-scribe": "^5.0.0",
-    "oracle-of-pie": "^0.3.0",
+    "@sigil-sifter/magic": "^3.0.0",
+    "@sigil-sifter/magic-cm": "^3.0.0",
+    "mana-scribe": "^6.0.0",
+    "oracle-of-pie": "^0.4.0",
     "sigil-sifter": "^1.0.0"
   },
   "devDependencies": {
