@@ -24,6 +24,10 @@ export default class CustomColoredMana extends CustomSymbol {
         return HEX_COLOR.test(color) ? color : COLORLESS;
     }
 
+    get cardskin() {
+        return this.item.cardskin ?? null;
+    }
+
     get face() {
         return { color: this.color, glyph: this.glyph };
     }
