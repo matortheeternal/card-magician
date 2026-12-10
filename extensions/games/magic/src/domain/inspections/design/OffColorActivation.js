@@ -10,11 +10,10 @@ import { isLand } from '../../cardTraits/cardTypes.js';
 const L = localize('game-magic');
 const ACTIVATED_ABILITY = Query.compile({ kind: 'ActivatedAbility' });
 const SYMBOL = /\{([^{}]+)\}/g;
-const COLOR_LETTER = /^[WUBRG]$/;
 
 function cardColors(face) {
     const override = [face.colorOverride ?? []].flat().join('').toUpperCase();
-    const overridden = [...override].filter(letter => COLOR_LETTER.test(letter));
+    const overridden = [...override].filter(letter => activeGame.colors.has(letter));
     return new Set([...costColors(face), ...overridden]);
 }
 
