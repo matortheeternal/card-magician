@@ -57,7 +57,6 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     get fields() {
-        const colors = { W: L`White`, U: L`Blue`, B: L`Black`, R: L`Red`, G: L`Green` };
         return [
             { id: 'name', label: L`Name`, eventKey: 'sl-change' },
             { id: 'kind', label: L`Mechanic type`, type: 'select',
@@ -65,10 +64,8 @@ export default class MechanicSettings extends CardMagicianSettings {
             { id: 'linkedCard', label: L`Linked card`, type: 'card-picker',
                 filter: isHelperCard },
             { id: 'tiers', label: L`Color affinity`, type: 'color-affinity',
-                options: Object.entries(colors).map(([id, name]) => ({
-                    id, name,
-                    icon: activeGame.symbols.resolveColorSymbolIcon(id.toLowerCase())
-                })) },
+                options: activeGame.colors.all.map(({ id, name, icon }) =>
+                    ({ id, name, icon })) },
             { id: 'reminders', label: L`Reminder texts`, type: 'reminder-texts' }
         ];
     }
