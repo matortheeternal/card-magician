@@ -1,3 +1,6 @@
+import coloredAsset from '../../../Color/src/coloredAsset.js';
+import imageUrl from '../../../Color/src/imageUrl.js';
+
 const LevelsMixin = {
     get levelsSubfolder() {
         return this.card.isBackDFC?.() ? 'back' : 'standard';
@@ -19,10 +22,11 @@ const LevelsMixin = {
     },
 
     async resolveLevel(card, level) {
-        const basePath = `${this.levelsFolder}/${level}/${this.getLevelKey(card)}.png`;
-        if (!this.transparentLevels) return basePath;
+        const pathFor = key => `${this.levelsFolder}/${level}/${key}.png`;
+        const image = coloredAsset(this.ctx, this.getLevelKey(card), pathFor);
+        if (!this.transparentLevels) return imageUrl(image);
         const opacityValue = this.transparentLevels[level];
-        return this.ctx.makeTransparent(basePath, opacityValue).publish();
+        return this.ctx.makeTransparent(image, opacityValue).publish();
     },
 
     async resolveLevels(card) {

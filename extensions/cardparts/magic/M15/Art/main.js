@@ -1,3 +1,5 @@
+import coloredAsset from '../Color/src/coloredAsset.js';
+
 const L = localize('module-M15-art');
 
 export default class ArtModule extends CardMagicianModule {
@@ -21,15 +23,19 @@ export default class ArtModule extends CardMagicianModule {
         return this.resolveAsset(name + '.jpg');
     }
 
+    colorImage(colorKey) {
+        return coloredAsset(this, colorKey, key => this.defaultImage(key));
+    }
+
     getDefaultColorImage(card, colorCount) {
         const colors = card.colorIdentity?.colors || [];
         if (colorCount === 0)
             return this.defaultImage(card.isLand?.() ? 'l' : 'c');
         if (colorCount === 1)
-            return this.defaultImage(card.getCardColorKey());
+            return this.colorImage(card.getCardColorKey());
         if (colorCount === 2) {
-            const imgUrl1 = this.defaultImage(colors[0].char);
-            const imgUrl2 = this.defaultImage(colors[1].char);
+            const imgUrl1 = this.colorImage(colors[0].char);
+            const imgUrl2 = this.colorImage(colors[1].char);
             return this.combineBlend(imgUrl1, imgUrl2);
         }
         return this.defaultImage('m');

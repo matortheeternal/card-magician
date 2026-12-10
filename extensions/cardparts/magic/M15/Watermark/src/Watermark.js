@@ -1,3 +1,5 @@
+import coloredAsset from '../../Color/src/coloredAsset.js';
+
 export default class Watermark {
     constructor(card, ctx) {
         this.card = card;
@@ -18,8 +20,9 @@ export default class Watermark {
     }
 
     resolveSpotlightImage(color) {
-        const key = color + (this.card.isLand?.() ? 'l' : '');
-        return this.ctx.resolveAsset(`spotlight/${key}.png`);
+        const landSuffix = this.card.isLand?.() ? 'l' : '';
+        const pathFor = key => this.ctx.resolveAsset(`spotlight/${key}${landSuffix}.png`);
+        return coloredAsset(this.ctx, color, pathFor);
     }
 
     buildMaskedWatermark(imageUrl, color) {

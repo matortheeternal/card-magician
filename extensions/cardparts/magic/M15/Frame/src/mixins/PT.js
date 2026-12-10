@@ -1,3 +1,6 @@
+import coloredAsset from '../../../Color/src/coloredAsset.js';
+import imageUrl from '../../../Color/src/imageUrl.js';
+
 const PTMixin = {
     get ptSubfolder() {
         if (this.card.isStation?.()) return 'spacecraft';
@@ -16,11 +19,12 @@ const PTMixin = {
     getPtPath(card) {
         if (this.showVehicleTrim)
             return this.resolveAssetPath(`element/pt/vehicle.png`);
-        return `${this.ptFolder}/${this.getPtKey(card)}.png`;
+        const pathFor = key => `${this.ptFolder}/${key}.png`;
+        return coloredAsset(this.ctx, this.getPtKey(card), pathFor);
     },
 
     async resolvePt(card) {
-        const image = this.getPtPath(card);
+        const image = await imageUrl(this.getPtPath(card));
         const style = { '--pt-background': `url("${image}")` };
         return { id: 'pt', style };
     },

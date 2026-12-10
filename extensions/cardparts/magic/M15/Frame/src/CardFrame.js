@@ -1,4 +1,5 @@
 import subcardCard from './subcardCard.js';
+import coloredAsset from '../../Color/src/coloredAsset.js';
 
 const defaultColoredOptions = {
     ext: '.jpg',
@@ -93,9 +94,9 @@ export default class CardFrame {
     resolveColorKey(folder, key, options) {
         const isLand = this.isLand && options.hasLandTemplates;
         const landSuffix = isLand ? 'l' : '';
-        const isArtifactLand = key === 'a' && isLand;
-        const fixedKey = isArtifactLand ? 'cl' : key + landSuffix;
-        return `${folder}/${fixedKey}${options.ext}`;
+        const colorKey = key === 'a' && isLand ? 'c' : key;
+        const pathFor = assetKey => `${folder}/${assetKey}${landSuffix}${options.ext}`;
+        return coloredAsset(this.ctx, colorKey, pathFor);
     }
 
     getHybridOrder(card, c1, c2) {

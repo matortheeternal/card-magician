@@ -1,3 +1,6 @@
+import coloredAsset from '../Color/src/coloredAsset.js';
+import imageUrl from '../Color/src/imageUrl.js';
+
 const L = localize('module-M15-flag');
 
 export default class FlagModule extends CardMagicianModule {
@@ -8,10 +11,10 @@ export default class FlagModule extends CardMagicianModule {
         ];
     }
 
-    updateFlagStyle(card) {
-        const key = card.getCardColorKey();
+    async updateFlagStyle(card) {
         const folder = card.id === 'back' ? 'back' : 'front';
-        const url = this.resolveAsset(`${folder}/${key}.png`);
+        const pathFor = key => this.resolveAsset(`${folder}/${key}.png`);
+        const url = await imageUrl(coloredAsset(this, card.getCardColorKey(), pathFor));
         this.flagStyle = `background-image: url('${url}')`;
         this.requestRender();
     }

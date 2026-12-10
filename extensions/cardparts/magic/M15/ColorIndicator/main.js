@@ -1,14 +1,20 @@
+import coloredAsset from '../Color/src/coloredAsset.js';
+import imageUrl from '../Color/src/imageUrl.js';
+
 export default class ColorIndicatorModule extends CardMagicianModule {
+    indicatorImage(colorKey) {
+        const pathFor = key => this.resolveAsset(`indicator/${key}.png`);
+        return coloredAsset(this, colorKey, pathFor);
+    }
+
     async getIndicatorImage(card) {
         const colors = card.colorIdentity.indicatorColors;
-        if (colors.length === 1) {
-            const key = card.getCardColorKey();
-            return this.resolveAsset(`indicator/${key}.png`);
-        }
+        if (colors.length === 1)
+            return imageUrl(this.indicatorImage(card.getCardColorKey()));
         if (colors.length === 2) {
             const [c1, c2] = colors;
-            const img1 = this.resolveAsset(`indicator/${c1.char}.png`);
-            const img2 = this.resolveAsset(`indicator/${c2.char}.png`);
+            const img1 = this.indicatorImage(c1.char);
+            const img2 = this.indicatorImage(c2.char);
             return this.linearBlend(img1, img2, 0.5, 0.5, 0.499, 0.499).publish();
         }
         return '';
