@@ -3,11 +3,13 @@ import ListViewViewport from './ListViewViewport.js';
 import { getColumnSelectMode } from './columnSortService.js';
 import { getActiveRow, selectRow, updateRowSelection } from './rowSelectionService.js';
 import { emit, escapeHTML } from '../../../shared/htmlUtils.js';
+import { resolveColumnId } from './columnId.js';
 
 const L = localize('list-view');
 
 function makeDefaultDisplayFunction(column) {
-    return (row) => escapeHTML(`${row.data[column.id]}`);
+    const format = column.format ?? String;
+    return (row) => escapeHTML(format(row.data[column.id]));
 }
 
 export default class ListView extends ReactiveComponent {
@@ -55,6 +57,7 @@ export default class ListView extends ReactiveComponent {
     set columns(newValue) {
         this.#columns = newValue;
         this.computeColumns();
+        this.computeRows();
         if (this.#rows && this.#columns) this.render();
     }
 
@@ -72,9 +75,10 @@ export default class ListView extends ReactiveComponent {
     }
 
     computeColumns() {
+        const previousSorts = new Map(this.activeColumns.map(col => [col.id, col.sort]));
         this.activeColumns = this.columns.map(col => {
-            const active = { ...col };
-            if (!active.id) active.id = col.label.normalizeWords().toCamelCase();
+            const active = { ...col, id: resolveColumnId(col) };
+            active.sort = previousSorts.get(active.id) ?? col.sort;
             if (!active.display) active.display = makeDefaultDisplayFunction(active);
             return active;
         });
@@ -193,6 +197,7 @@ export default class ListView extends ReactiveComponent {
         const th = document.createElement('th');
         th.addEventListener('click', event => this.onHeaderClick(event, col));
         th.appendChild(document.createTextNode(col.label));
+        th.title = col.title ?? '';
         if (col.sort) this.renderSort(th, col.sort);
         th.appendChild(this.generateResizeHandle(index));
         return th;
