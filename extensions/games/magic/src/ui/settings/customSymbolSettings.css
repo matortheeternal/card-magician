@@ -1,8 +1,8 @@
-cm-settings-workspace .content-container > cm-custom-mana-symbol-settings {
+cm-settings-workspace .content-container > cm-custom-symbol-settings {
     width: 50rem;
 }
 
-cm-custom-mana-symbol-settings {
+cm-custom-symbol-settings {
     .symbol-availability {
         margin-top: 0;
     }

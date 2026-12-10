@@ -3,7 +3,7 @@ import {
     createTestProject, deleteTestProject, eventually
 } from '../shared/testing/testUtils.js';
 
-const SETTINGS_ID = 'cm-custom-mana-symbol-settings';
+const SETTINGS_ID = 'cm-custom-symbol-settings';
 const GENERATED_ART = 'data:image/svg+xml;base64,';
 
 function typeInto(editor, fieldId, value) {
@@ -44,7 +44,7 @@ function parseTypes(text) {
     return activeGame.symbols.parseSymbols(text, false).map(symbol => symbol.type);
 }
 
-describe('Custom mana symbols', () => {
+describe('Custom symbols', () => {
     let settings;
 
     beforeEach(async () => {

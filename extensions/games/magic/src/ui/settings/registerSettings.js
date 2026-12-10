@@ -1,7 +1,7 @@
 import MagicEditorSettings from './MagicEditorSettings.js';
 import MechanicSettings from './MechanicSettings.js';
 import FaceSymbolSettings from './FaceSymbolSettings.js';
-import CustomManaSymbolSettings from './CustomManaSymbolSettings.js';
+import CustomSymbolSettings from './CustomSymbolSettings.js';
 import CustomStampSettings from './CustomStampSettings.js';
 import CustomWatermarkSettings from './CustomWatermarkSettings.js';
 import CustomBorderColorSettings from './CustomBorderColorSettings.js';
@@ -13,7 +13,7 @@ export function registerSettings(game) {
     game.registerSettings(MagicEditorSettings);
     game.registerSettings(MechanicSettings);
     game.registerSettings(FaceSymbolSettings);
-    game.registerSettings(CustomManaSymbolSettings);
+    game.registerSettings(CustomSymbolSettings);
     game.registerSettings(CustomStampSettings);
     game.registerSettings(CustomWatermarkSettings);
     game.registerSettings(CustomBorderColorSettings);

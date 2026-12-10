@@ -7,7 +7,7 @@
     "Workspace": [
         "Card editing", "Card files", "Clipboard", "Undo and redo", "Projects",
         "Card display", "Set symbol", "Statistics", "MSE import", "Tag suggestions",
-        "Move cards", "Bulk edit", "Custom mana symbols",
+        "Move cards", "Bulk edit", "Custom symbols",
         "Storage settings"
     ]
 }

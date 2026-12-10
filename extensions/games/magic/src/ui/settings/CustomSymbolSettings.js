@@ -7,10 +7,10 @@ import {
 
 const L = localize('game-magic');
 
-export default class CustomManaSymbolSettings extends CardMagicianSettings {
-    static id = 'cm-custom-mana-symbol-settings';
+export default class CustomSymbolSettings extends CardMagicianSettings {
+    static id = 'cm-custom-symbol-settings';
     static parentId = 'cm-project-settings';
-    static label = L`Custom Mana Symbols`;
+    static label = L`Custom Symbols`;
     static groupWeight = 120;
 
     static search() {
@@ -84,12 +84,12 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
         this.innerHTML = (
             `<div class="header">
                 <p class="text-muted">
-                    ${L`Add mana symbols to use in mana costs and rules text.`}
+                    ${L`Add symbols to use in mana costs and rules text.`}
                 </p>
                 <sl-dropdown class="add-symbol">
                     <sl-button slot="trigger" variant="primary" caret>
                         <sl-icon slot="prefix" name="plus-lg"></sl-icon>
-                        ${L`Add Mana Symbol`}
+                        ${L`Add Symbol`}
                     </sl-button>
                     <sl-menu>${this.renderKindOptions()}</sl-menu>
                 </sl-dropdown>
@@ -97,7 +97,7 @@ export default class CustomManaSymbolSettings extends CardMagicianSettings {
             <p class="symbol-availability"></p>
             <div class="items-container"></div>
             <div class="no-content-prompt">
-                <h2>${L`No custom mana symbols found.`}</h2>
+                <h2>${L`No custom symbols found.`}</h2>
             </div>`
         );
         this.renderSymbols();
