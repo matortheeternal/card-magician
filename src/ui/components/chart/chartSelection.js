@@ -6,22 +6,26 @@ function setSelectionRole(element) {
     element.setAttribute('role', 'button');
 }
 
-export function bindChartSelection(element, selection, activate, label) {
-    if (!activate) return;
+export function bindChartAction(element, action, label) {
     setSelectionRole(element);
     element.setAttribute('tabindex', '0');
-    element.setAttribute('aria-label', L`Show cards: ${label}`);
+    element.setAttribute('aria-label', label);
     element.dataset.chartSelection = '';
     element.addEventListener('click', event => {
         event.stopPropagation();
-        activate(selection);
+        action();
     });
     element.addEventListener('keydown', event => {
         if (event.target !== element || !['Enter', ' '].includes(event.key)) return;
         event.preventDefault();
         event.stopPropagation();
-        activate(selection);
+        action();
     });
+}
+
+export function bindChartSelection(element, selection, activate, label) {
+    if (!activate) return;
+    bindChartAction(element, () => activate(selection), L`Show cards: ${label}`);
 }
 
 export function setSelectionValue(cell, value, selection, activate, label) {
