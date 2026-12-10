@@ -1,3 +1,6 @@
+import { encodeCanvas } from '../../../shared/canvasEncoding.js';
+import { newCanvas } from '../../../shared/imageUtils.js';
+
 const HALF_ASPECT_RATIO = 404 / 280;
 const CENTER_ART_FRACTION = 50 / 454;
 
@@ -28,8 +31,7 @@ export default async function composeSplitArt(leftImage, rightImage, {
         bitmap ? Math.max(bitmap.height, bitmap.width / aspectRatios[index]) : 0);
     const height = Math.round(Math.max(...heights));
     const halfWidth = Math.round(height * halfAspectRatio);
-    const canvas = new OffscreenCanvas(halfWidth * 2, height);
-    const ctx = canvas.getContext('2d');
+    const { canvas, ctx } = newCanvas(halfWidth * 2, height);
     const [left, right, center] = bitmaps;
     const centerWidth = Math.max(1, Math.round(canvas.width * CENTER_ART_FRACTION));
     const centerLeft = (canvas.width - centerWidth) / 2;
@@ -37,7 +39,7 @@ export default async function composeSplitArt(leftImage, rightImage, {
         if (left) drawRegion(ctx, left, 0, halfWidth, height);
         if (right) drawRegion(ctx, right, halfWidth, halfWidth, height);
         if (center) drawRegion(ctx, center, centerLeft, centerWidth, height);
-        return await canvas.convertToBlob({ type: 'image/png' });
+        return await encodeCanvas(canvas, 'image/png');
     } finally {
         bitmaps.forEach(bitmap => bitmap?.close());
     }

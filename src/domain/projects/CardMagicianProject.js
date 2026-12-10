@@ -7,6 +7,7 @@ import ImageCrop from '../card/ImageCrop.js';
 import ImageFieldValue from '../card/ImageFieldValue.js';
 import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
+import { encodeCanvas } from '../../shared/canvasEncoding.js';
 
 const YAML_EXTENSION_PATTERN = /\.yml$/i;
 const CARD_LOAD_BATCH_SIZE = 64;
@@ -20,9 +21,7 @@ async function imageToPngBytes(url) {
     canvas.width = img.naturalWidth;
     canvas.height = img.naturalHeight;
     canvas.getContext('2d').drawImage(img, 0, 0);
-    const pngBlob = await new Promise(resolve => {
-        canvas.toBlob(resolve, 'image/png');
-    });
+    const pngBlob = await encodeCanvas(canvas, 'image/png');
     return await pngBlob.arrayBuffer();
 }
 

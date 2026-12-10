@@ -4,6 +4,15 @@ const MIME_TYPES = {
     webp: 'image/webp',
 };
 
+const EMPTY_DATA_URL = 'data:,';
+
+async function encodeCanvas(canvas, type, quality) {
+    const dataUrl = canvas.toDataURL(type, quality);
+    if (dataUrl === EMPTY_DATA_URL) return null;
+    const response = await fetch(dataUrl);
+    return response.blob();
+}
+
 async function getCanvasHash(canvas) {
     const dataURL = canvas.toDataURL();
     const encoder = new TextEncoder();
@@ -39,9 +48,8 @@ export default class CardImageArtifact extends ExportArtifact {
     }
 
     async toBuffer() {
-        const blob = await new Promise(resolve => {
-            this.cardCanvas.toBlob(resolve, this.imageType, this.imageQuality);
-        });
+        const { cardCanvas, imageType, imageQuality } = this;
+        const blob = await encodeCanvas(cardCanvas, imageType, imageQuality);
         if (!blob) return;
         const arrayBuffer = await blob.arrayBuffer();
         return new Uint8Array(arrayBuffer);

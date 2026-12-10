@@ -1,4 +1,5 @@
 import CardSheetPair from './CardSheetExporter/CardSheetPair.js';
+import { encodeCanvas } from '../../shared/canvasEncoding.js';
 
 function downloadImage(imageUrl, filename) {
     const link = document.createElement('a');
@@ -9,16 +10,10 @@ function downloadImage(imageUrl, filename) {
     link.remove();
 }
 
-function canvasToBlob(canvas, type, quality) {
-    return new Promise((resolve, reject) => {
-        canvas.toBlob(blob => {
-            if (!blob) {
-                reject(new Error(`Failed to encode ${type} image`));
-                return;
-            }
-            resolve(blob);
-        }, type, quality);
-    });
+async function canvasToBlob(canvas, type, quality) {
+    const blob = await encodeCanvas(canvas, type, quality);
+    if (!blob) throw new Error(`Failed to encode ${type} image`);
+    return blob;
 }
 
 export async function cardsToBlob(cards) {

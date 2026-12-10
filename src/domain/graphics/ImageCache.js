@@ -1,5 +1,6 @@
 import { loadImage } from '../../shared/imageUtils.js';
 import platform from '../../shared/platformAdapter.js';
+import { encodeCanvas } from '../../shared/canvasEncoding.js';
 
 const report = createReporter({ unit: 'ImageCache' });
 
@@ -55,9 +56,7 @@ export class ImageCache {
     async save(filename, canvas, imageFormat, imageQuality) {
         const fullPath = `${this.cachePath}/${filename}`;
         const localPath = `${this.localPath}/${filename}`;
-        const blob = await new Promise(resolve => {
-            canvas.toBlob(resolve, imageFormat, imageQuality);
-        });
+        const blob = await encodeCanvas(canvas, imageFormat, imageQuality);
         const objectUrl = URL.createObjectURL(blob);
         this.objectUrlMap.set(objectUrl, localPath);
         this.cache.set(fullPath, objectUrl);

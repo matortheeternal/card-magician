@@ -1,6 +1,7 @@
 import ExportArtifact from '../ExportArtifact.js';
 import Stopwatch from '../../../shared/Stopwatch.js';
 import { cardToCanvas } from '../cardToCanvas/cardToCanvas.js';
+import { encodeCanvas } from '../../../shared/canvasEncoding.js';
 
 /**
  * @typedef CardOutput
@@ -135,9 +136,8 @@ export default class CardSheetArtifact extends ExportArtifact {
 
     async toBuffer() {
         const canvas = await this.capturePromise;
-        const blob = await new Promise(resolve => {
-            canvas.toBlob(resolve, this.config.imageType, this.config.quality);
-        });
+        const { imageType, quality } = this.config;
+        const blob = await encodeCanvas(canvas, imageType, quality);
         if (!blob) return;
         const arrayBuffer = await blob.arrayBuffer();
         return new Uint8Array(arrayBuffer);

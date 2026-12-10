@@ -4,7 +4,7 @@
   "folder": "images",
   "description": "Exports the set's cards to individual image files.",
   "author": "Mator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
     "CardSheetExporter": "^1.0"
