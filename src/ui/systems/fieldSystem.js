@@ -1,4 +1,7 @@
 import ImageFieldValue from '../../domain/card/ImageFieldValue.js';
+import {
+    compatibleOptionValue, isChoiceField
+} from '../../domain/card/cardOptionValues.js';
 
 function firstOption(field) { return field.options?.[0]?.id || null; }
 
@@ -19,6 +22,11 @@ export function getInitialValue(field) {
 export function getDefaultValue(field) {
     if (Object.hasOwn(field, 'default')) return field.default;
     return getInitialValue(field);
+}
+
+export function knownFieldValue(field, value) {
+    if (!isChoiceField(field)) return value;
+    return compatibleOptionValue(field, value) ?? getDefaultValue(field);
 }
 
 export function isMissing(value) {

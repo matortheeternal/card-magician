@@ -381,6 +381,37 @@ describe('Undo and redo', () => {
             return picker;
         }
 
+        async function setFrontOption(id, value) {
+            const field = document.querySelector(
+                `cm-options-form[data-face-id="front"] form-field[field-id="${id}"]`
+            ).fieldElement;
+            await new Promise(resolve => {
+                field.addEventListener('cm-field-changed', resolve, { once: true });
+                field.inputValue(value);
+            });
+        }
+
+        it('resets choices a template lacks and restores them on undo', async () => {
+            await changeTemplate('magic/M15/Main');
+            await setFrontOption('frame', 'extended');
+            await flushCard();
+            await changeTemplate('magic/M15/Land');
+            expect(activeEditorCard.front.frame).toBe('auto');
+            await setCardFields({ name: 'Edited as a land' });
+            await flushCard();
+            expect((await readCardData(card)).front.frame).toBe('auto');
+
+            await undo();
+            await undo();
+            expect(activeEditorCard.front.template).toBe('magic/M15/Main');
+            expect(activeEditorCard.front.frame).toBe('extended');
+            expect((await readCardData(card)).front.frame).toBe('extended');
+
+            await redo();
+            expect(activeEditorCard.front.template).toBe('magic/M15/Land');
+            expect(activeEditorCard.front.frame).toBe('auto');
+        });
+
         it('records the field event and rebuilds the face on change, undo and redo',
            async () => {
                const oldFace = activeEditorCard.front;

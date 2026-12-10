@@ -1,11 +1,11 @@
-import CardFieldChange from './CardFieldChange.js';
+import CardTemplateSwitchChange from './CardTemplateSwitchChange.js';
 import {
     AUTO_TEMPLATE, isAutoTemplateField
 } from '../../../domain/template/autoTemplate.js';
 import { refreshAutoTemplate } from '../../../domain/projects/projectManager.js';
 import { flushPendingCardSaves } from '../cardEditingSystem.js';
 
-export default class CardAutoTemplateTypeChange extends CardFieldChange {
+export default class CardAutoTemplateTypeChange extends CardTemplateSwitchChange {
     static supports(event) {
         return super.supports(event)
             && !event.detail.modelKey

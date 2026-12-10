@@ -2,7 +2,7 @@ import { getModuleClass } from '../template/moduleRegistry.js';
 import RenderScheduler from '../template/renderScheduler.js';
 import { resolveContainerNames } from '../template/moduleContainers.js';
 import { loadModuleStylesheets } from '../template/moduleStylesheets.js';
-import { initializeFields } from '../../ui/systems/fieldSystem.js';
+import { initializeFields, knownFieldValue } from '../../ui/systems/fieldSystem.js';
 import { resolvedView } from './autoChoices.js';
 
 const report = createReporter({ unit: 'BaseCardModel', label: 'Card' });
@@ -43,7 +43,8 @@ export default class BaseCardModel {
         if (!cardFaceData) return;
         for (const field of this.fields.concat(this.options)) {
             if (!Object.hasOwn(cardFaceData, field.id)) continue;
-            this[field.id] = await this.loadField(cardFaceData, field);
+            const value = await this.loadField(cardFaceData, field);
+            this[field.id] = knownFieldValue(field, value);
         }
     }
 

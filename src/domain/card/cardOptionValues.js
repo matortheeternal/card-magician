@@ -1,3 +1,5 @@
+const CHOICE_TYPES = new Set(['select', 'nested-menu', 'radio']);
+
 function hasChoice(choices, id) {
     return choices?.some(choice => {
         if (choice.disabled || choice.separator) return false;
@@ -44,6 +46,10 @@ const OPTION_VALUES = new Map([
     ['checkboxlist', checkboxValues],
     ['number', numberValue]
 ]);
+
+export function isChoiceField(field) {
+    return CHOICE_TYPES.has(field.type);
+}
 
 export function compatibleOptionValue(option, value) {
     const resolve = OPTION_VALUES.get(option.type) ?? scalarValue;

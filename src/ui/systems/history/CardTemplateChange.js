@@ -1,8 +1,8 @@
-import CardFieldChange from './CardFieldChange.js';
+import CardTemplateSwitchChange from './CardTemplateSwitchChange.js';
 import { flushPendingCardSaves } from '../cardEditingSystem.js';
 import { setActiveEditorCard } from '../../../domain/projects/projectManager.js';
 
-export default class CardTemplateChange extends CardFieldChange {
+export default class CardTemplateChange extends CardTemplateSwitchChange {
     static supports(event) {
         return super.supports(event) && event.detail.fieldId === 'template';
     }
