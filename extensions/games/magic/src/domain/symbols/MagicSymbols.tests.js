@@ -78,6 +78,16 @@ describe('Magic game symbols', () => {
         expect(html).not.toContain('hybrid2');
     });
 
+    it('draws color icons for custom colors from their generated artwork', async () => {
+        managers.colors.collection = [
+            { symbol: 'i', name: 'Silver', enabled: true, color: '#9c92b3' }
+        ];
+        await customManaSymbols.refresh();
+        const icon = symbols.resolveColorSymbolIcon('i');
+        expect(icon).toMatch(/^data:image\/svg\+xml;base64,/);
+        expect(atob(icon.split(',')[1])).toContain('fill="#9c92b3"');
+    });
+
     it('uses individual icons for multicolor cards and one for hybrid mana', () => {
         const paths = cost => symbols.cardColorIcons({ front: { manaCost: cost } });
         const root = '/games/magic/assets/symbols/flat';

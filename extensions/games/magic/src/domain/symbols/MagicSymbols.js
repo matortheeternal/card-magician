@@ -70,6 +70,8 @@ export default class MagicSymbols {
 
     resolveColorSymbolIcon(colorId) {
         if (colorId === 'm') return '/' + this.game.resolveAsset('multicolor.svg');
+        const customColor = this.game.customManaSymbols?.customColor(colorId);
+        if (customColor) return customColor.artwork('flat').url;
         return '/' + this.game.resolveAsset(`symbols/flat/single/${colorId}.png`);
     }
 }
