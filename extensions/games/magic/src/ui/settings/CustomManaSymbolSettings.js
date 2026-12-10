@@ -1,4 +1,3 @@
-import './customManaSymbolSettings.css';
 import '../editCustomManaSymbol/EditColoredManaSymbol.js';
 import '../editCustomManaSymbol/EditTypedManaSymbol.js';
 import '../editCustomManaSymbol/EditNonManaSymbol.js';

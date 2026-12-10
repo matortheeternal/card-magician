@@ -1,4 +1,3 @@
-import './customStampSettings.css';
 import '../editCustomStamp/EditCustomStamp.js';
 
 const L = localize('game-magic');

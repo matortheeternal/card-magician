@@ -1,4 +1,3 @@
-import './editCustomWatermark.css';
 
 const L = localize('edit-custom-watermark');
 

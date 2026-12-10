@@ -1,4 +1,3 @@
-import './editCustomManaSymbol.css';
 
 const L = localize('edit-custom-mana-symbol');
 

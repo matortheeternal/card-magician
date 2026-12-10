@@ -1,4 +1,3 @@
-import './borderColorCondition.css';
 import {
     NO_CONDITION, conditionKindOptions
 } from '../../domain/borders/conditions/borderConditions.js';

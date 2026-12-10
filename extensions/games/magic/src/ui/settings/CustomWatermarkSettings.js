@@ -1,4 +1,3 @@
-import './customWatermarkSettings.css';
 import '../editCustomWatermark/EditCustomWatermark.js';
 
 const L = localize('game-magic');

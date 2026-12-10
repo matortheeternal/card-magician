@@ -1,4 +1,3 @@
-import './editCustomBorderColor.css';
 import '../borderColorCondition/BorderColorCondition.js';
 
 const L = localize('edit-custom-border-color');

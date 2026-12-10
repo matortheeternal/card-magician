@@ -1,4 +1,3 @@
-import './editCustomStamp.css';
 
 const L = localize('edit-custom-stamp');
 

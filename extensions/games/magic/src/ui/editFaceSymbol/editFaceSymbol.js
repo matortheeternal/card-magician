@@ -1,4 +1,3 @@
-import './editFaceSymbol.css';
 
 const L = localize('edit-face-symbol');
 

@@ -1,4 +1,3 @@
-import './faceSymbolSettings.css';
 import '../editFaceSymbol/editFaceSymbol.js';
 
 const L = localize('game-magic');

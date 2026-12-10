@@ -1,4 +1,3 @@
-import './inspectionSettings.css';
 import './InspectionTree.js';
 import './InspectionTiers.js';
 import './InspectionExceptions.js';

@@ -1,4 +1,3 @@
-import './customBorderColorSettings.css';
 import '../editCustomBorderColor/EditCustomBorderColor.js';
 
 const L = localize('game-magic');

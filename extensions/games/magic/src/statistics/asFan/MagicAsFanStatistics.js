@@ -1,4 +1,3 @@
-import './magicAsFanStatistics.css';
 
 const L = localize('game-magic-statistics');
 

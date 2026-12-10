@@ -1,4 +1,3 @@
-import './inspectionTiers.css';
 import element from './element.js';
 import { COLORS, colorIcon } from './inspectionColors.js';
 

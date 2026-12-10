@@ -2,7 +2,6 @@ import { getCardFaceColors } from '../../domain/ColorIdentity.js';
 import { getCardModels } from '../../domain/cardModels.js';
 import { isArtifact, isLand } from '../../domain/cardTraits/cardTypes.js';
 import { customColorTone } from './customRowTones.js';
-import './cardRowTones.css';
 
 export { updateCustomRowTones } from './customRowTones.js';
 

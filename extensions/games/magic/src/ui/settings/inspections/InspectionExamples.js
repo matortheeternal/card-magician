@@ -1,4 +1,3 @@
-import './inspectionExamples.css';
 import element from './element.js';
 import { COLORS, colorIcon } from './inspectionColors.js';
 import { SEVERITIES } from './tierSeverities.js';

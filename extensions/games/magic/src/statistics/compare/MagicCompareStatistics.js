@@ -1,5 +1,4 @@
 import './CanonSetPicker.js';
-import './magicCompareStatistics.css';
 import CanonSet from '../../domain/canonSets/CanonSet.js';
 import { loadCanonSetCards } from '../../domain/canonSets/canonSetSource.js';
 import SetComparison from './SetComparison.js';

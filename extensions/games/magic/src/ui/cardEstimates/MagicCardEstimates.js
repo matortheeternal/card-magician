@@ -1,4 +1,3 @@
-import './magicCardEstimates.css';
 import { getCardModels } from '../../domain/cardModels.js';
 import { buildCardEstimates } from './cardEstimatesData.js';
 

@@ -1,6 +1,5 @@
 import { initializeCardFace } from './domain/cardTraits/initializeCardFace.js';
 import * as textStructures from './domain/cardTraits/textStructures.js';
-import './ui/editSetSymbol/editSetSymbol.css';
 import cardRowTone, { updateCustomRowTones } from './ui/listView/cardRowTone.js';
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';

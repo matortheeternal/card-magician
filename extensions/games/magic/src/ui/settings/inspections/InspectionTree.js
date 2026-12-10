@@ -1,4 +1,3 @@
-import './inspectionTree.css';
 import element from './element.js';
 
 const L = localize('game-magic');

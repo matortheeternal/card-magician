@@ -3,7 +3,6 @@ import {
     withMechanicReminders
 } from '../../domain/projectMechanics.js';
 import { countMechanicReminders } from '../../domain/reminderCounts.js';
-import './mechanicSettings.css';
 import html from './mechanicSettings.html.js';
 
 const L = localize('game-magic');
