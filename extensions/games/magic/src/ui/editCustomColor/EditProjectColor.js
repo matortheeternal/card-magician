@@ -29,7 +29,7 @@ export default class EditProjectColor extends EditCustomColor {
             { id: 'glyph', type: 'compactImage', label: L`Glyph` },
             {
                 id: 'checkColorPie', type: 'switch', size: 'small',
-                label: L`Check color pie`
+                label: L`Include in color pie inspections`
             }
         ];
     }
