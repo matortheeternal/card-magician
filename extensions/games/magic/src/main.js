@@ -1,6 +1,6 @@
 import { initializeCardFace } from './domain/cardTraits/initializeCardFace.js';
 import * as textStructures from './domain/cardTraits/textStructures.js';
-import cardRowTone, { updateCustomRowTones } from './ui/listView/cardRowTone.js';
+import cardRowTone from './ui/listView/cardRowTone.js';
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';
 import { registerInspections } from './domain/inspections/registerInspections.js';
@@ -23,13 +23,7 @@ import MagicCard from './MagicCard.js';
 import MagicSymbols from './domain/symbols/MagicSymbols.js';
 import { registerSettings } from './ui/settings/registerSettings.js';
 import filterPresets from './ui/buildFilterModal/filterPresets.js';
-import CustomWatermarks from './domain/watermarks/CustomWatermarks.js';
-import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
-import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
-import CardStamps from './domain/stamps/CardStamps.js';
-import BorderColors from './domain/borders/BorderColors.js';
-import stampKinds from './domain/stamps/stampKinds.js';
-import { collectionReferences } from './domain/references/referenceRegistry.js';
+import MagicProjectCollections from './domain/MagicProjectCollections.js';
 import { registerStatistics, statisticsPages } from './statistics/registerStatistics.js';
 import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
@@ -40,7 +34,6 @@ const ROOM_SUBTYPE = /\broom\b/i;
 export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
-    #collectionsProject = null;
     isKeyword = label => this.oracleAssistance.isKeyword(label, window.activeProject);
 
     constructor(metadata) {
@@ -70,18 +63,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.addSerializerAdapter(SerializerAdapter => {
             return MakeManaCostAdapter(SerializerAdapter, ManaScribe.ManaCost);
         });
-        this.faceSymbolManager = this.manageProjectCollection({
-            name: 'faceSymbols',
-            matches: (faceSymbol, name) => faceSymbol.name === name,
-            next: tryCount => `Custom Face Symbol`
-                + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ name }),
-            onRename: this.referenceRenamer('faceSymbols')
-        });
-        this.loadCustomManaSymbols();
-        this.loadStamps();
-        this.loadWatermarks();
-        this.loadBorderColors();
+        this.projectCollections = new MagicProjectCollections(this);
         this.autoNumberCards = autoNumberCards;
         registerInspections(this);
         registerSettings(this);
@@ -91,93 +73,16 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.setupSearch();
     }
 
-    loadCustomManaSymbols() {
-        this.customManaSymbolManager = this.manageProjectCollection({
-            name: 'manaSymbols',
-            matches: (manaSymbol, name) => manaSymbol.name === name,
-            create: name => ({ name }),
-            onRename: this.referenceRenamer('manaSymbols')
-        });
-        this.customManaSymbols = new CustomManaSymbols(
-            ManaScribe.symbolRegistry, this.customManaSymbolManager,
-            path => loadDataUrl('/' + this.resolveAsset(path))
-        );
+    useProjectCollections(project) {
+        return this.projectCollections.use(project);
     }
 
-    loadStamps() {
-        this.customStampManager = this.manageProjectCollection({
-            name: 'stamps',
-            matches: (stamp, name) => stamp.name === name,
-            next: tryCount => `Custom Stamp`
-                + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ name, mask: 'oval', backing: 'round' }),
-            reservedNames: () => stampKinds.map(kind => kind.id),
-            onRename: this.referenceRenamer('stamps')
-        });
-        this.stamps = new CardStamps(
-            this.customStampManager, path => '/' + this.resolveAsset(path)
-        );
+    saveProjectCollections() {
+        return this.projectCollections.save();
     }
 
-    loadWatermarks() {
-        this.customWatermarkManager = this.manageProjectCollection({
-            name: 'watermarks',
-            matches: (watermark, name) => watermark.name === name,
-            next: tryCount => `Custom Watermark`
-                + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ name, keepColors: false }),
-            onRename: this.referenceRenamer('watermarks')
-        });
-        this.watermarks = new CustomWatermarks(this.customWatermarkManager);
-    }
-
-    loadBorderColors() {
-        this.customBorderColorManager = this.manageProjectCollection({
-            name: 'borderColors',
-            matches: (borderColor, name) => borderColor.name === name,
-            next: tryCount => `Custom Border Color`
-                + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({ name, color: '#000000' }),
-            reservedNames: () => this.borderColors.reservedIds,
-            onRename: this.referenceRenamer('borderColors')
-        });
-        this.borderColors = new BorderColors(this.customBorderColorManager);
-    }
-
-    get projectCollectionManagers() {
-        return [
-            this.faceSymbolManager, this.customManaSymbolManager,
-            this.customStampManager, this.customWatermarkManager,
-            this.customBorderColorManager
-        ];
-    }
-
-    async useProjectCollections(project) {
-        if (this.#collectionsProject === project) return;
-        this.#collectionsProject = project;
-        for (const manager of this.projectCollectionManagers) await manager.bind(project);
-        await this.refreshProjectCollections();
-    }
-
-    referenceRenamer(collectionName) {
-        return async (oldId, newId) => {
-            await collectionReferences[collectionName].rename(oldId, newId);
-            await this.refreshProjectCollections();
-        };
-    }
-
-    async saveProjectCollections() {
-        for (const manager of this.projectCollectionManagers) await manager.write(true);
-    }
-
-    async refreshProjectCollections() {
-        await this.customManaSymbols.refresh().catch(error => {
-            log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
-        });
-        updateCustomRowTones(this.customManaSymbols.customColors);
-        await this.stamps.refresh();
-        this.watermarks.changed();
-        this.borderColors.changed();
+    refreshProjectCollections() {
+        return this.projectCollections.refresh();
     }
 
     prepareRulesSyntax(project) {
