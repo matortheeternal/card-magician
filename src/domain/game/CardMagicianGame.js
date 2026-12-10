@@ -14,7 +14,7 @@ import hljs from 'highlight.js';
 import * as styleManager from '../../ui/systems/styleManager.js';
 import { manageCollection, manageProjectCollection } from '../../shared/storageUtils.js';
 import StatisticsRegistry from '../statistics/StatisticsRegistry.js';
-import { getCardskin } from '../cardskins/cardskinRegistry.js';
+import { getCardskin, getCardskins } from '../cardskins/cardskinRegistry.js';
 
 const POKER_PRINT_SIZE = Object.freeze({ width: 63.5, height: 88.9 });
 
@@ -218,6 +218,15 @@ export default class CardMagicianGame {
      */
     getCardskin(id) {
         return getCardskin(id);
+    }
+
+    /**
+     * The installed cardskins made for this game, in no particular order.
+     *
+     * @type {Cardskin[]}
+     */
+    get cardskins() {
+        return getCardskins().filter(cardskin => cardskin.gameId === this.id);
     }
 
     /**

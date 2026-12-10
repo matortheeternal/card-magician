@@ -51,3 +51,7 @@ export async function loadCardskins() {
 export function getCardskin(id) {
     return cardskins.get(id);
 }
+
+export function getCardskins() {
+    return [...cardskins.values()];
+}
