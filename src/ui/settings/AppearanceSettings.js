@@ -1,37 +1,18 @@
 import CardMagicianSettings from './CardMagicianSettings.js';
 import { registerSettings } from './settingsRegistry.js';
-import {
-    appearanceDefaults, appearanceOptions
-} from '../appearance/appearanceOptions.js';
-import { getAppearance, updateAppearance } from '../appearance/appearance.js';
-import { escapeHTML } from '../../shared/htmlUtils.js';
+import { appearanceSection, quickAppearanceSection } from './appearanceFields.js';
+import { layoutSection } from './layoutFields.js';
 
 const L = localize('appearance');
 const report = createReporter({ unit: 'AppearanceSettings' });
 
-function renderThemeOption({ id, name }) {
-    return `
-        <span aria-hidden="true" class="theme-swatches">
-            <span data-appearance-theme="${id}" data-appearance-scheme="light"></span>
-            <span data-appearance-theme="${id}" data-appearance-scheme="dark"></span>
-        </span>
-        ${escapeHTML(name)}
-    `;
+function visibleSections() {
+    return [appearanceSection, layoutSection].filter(section => !section.hide?.());
 }
 
-const fields = [
-    { id: 'scheme', label: L`Color scheme` },
-    { id: 'theme', label: L`Theme`, renderOption: renderThemeOption },
-    {
-        id: 'contrast',
-        label: L`Contrast`,
-        description: L`Strengthen text, field borders, selection, and focus.`
-    }
-].map(field => ({ ...field, type: 'radio', options: appearanceOptions[field.id] }));
-
-const quickFields = fields.map(field => (
-    field.id === 'theme' ? { ...field, type: 'select' } : field
-));
+function sectionFieldValues(section, model) {
+    return Object.fromEntries(section.fields.map(({ id }) => [id, model[id]]));
+}
 
 export default class AppearanceSettings extends CardMagicianSettings {
     static id = 'cm-appearance-settings';
@@ -40,15 +21,21 @@ export default class AppearanceSettings extends CardMagicianSettings {
     static groupWeight = 200;
 
     static search(query) {
-        return fields.filter(field => this.fieldMatches(field, query));
+        return visibleSections().flatMap(section => section.fields)
+            .filter(field => this.fieldMatches(field, query));
+    }
+
+    get sections() {
+        if (this.hasAttribute('compact')) return [quickAppearanceSection];
+        return visibleSections();
     }
 
     get fields() {
-        return this.hasAttribute('compact') ? quickFields : fields;
+        return this.sections.flatMap(section => section.fields);
     }
 
     connectedCallback() {
-        this.model = { ...getAppearance() };
+        this.model = Object.assign({}, ...this.sections.map(section => section.load()));
         super.connectedCallback();
     }
 
@@ -71,26 +58,34 @@ export default class AppearanceSettings extends CardMagicianSettings {
     }
 
     bind() {
-        this.on('cm-field-changed', () => this.save());
+        this.on('cm-field-changed', ({ detail }) => {
+            return this.save(this.sectionOf(detail.fieldId));
+        });
         this.handleEvents('click', { reset: () => this.reset() });
     }
 
-    get fieldValues() {
-        return Object.fromEntries(this.fields.map(({ id }) => [id, this.model[id]]));
+    sectionOf(fieldId) {
+        return this.sections.find(section => {
+            return section.fields.some(field => field.id === fieldId);
+        });
     }
 
     reset() {
-        for (const { id } of this.fields) this.model[id] = appearanceDefaults[id];
+        for (const section of this.sections) this.resetSectionModel(section);
         changed(this.model);
-        return this.save();
+        return Promise.all(this.sections.map(section => this.save(section)));
     }
 
-    async save() {
+    resetSectionModel(section) {
+        for (const { id } of section.fields) this.model[id] = section.defaults[id];
+    }
+
+    async save(section) {
         try {
-            await updateAppearance(this.fieldValues);
+            await section.save(sectionFieldValues(section, this.model));
         } catch (error) {
-            toast.error(L`Could not save appearance settings.`);
-            report('save', error);
+            toast.error(section.saveError());
+            report(`save-${section.id}`, error);
         }
     }
 }

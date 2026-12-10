@@ -16,6 +16,10 @@ cm-appearance-settings {
         margin-bottom: var(--sl-spacing-x-small);
     }
 
+    [field-id="cardZoom"] sl-input::part(base) {
+        max-width: 10rem;
+    }
+
     [field-id="theme"] sl-radio-group::part(button-group) {
         display: block;
     }
