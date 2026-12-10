@@ -100,7 +100,7 @@ export default class MagicTheGathering extends CardMagicianGame {
     }
 
     setupSearch() {
-        this.search = new MagicSearch();
+        this.search = new MagicSearch(this.colors);
         this.sifter = this.search.sifter;
     }
 

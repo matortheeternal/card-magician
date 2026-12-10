@@ -38,10 +38,15 @@ class MagicSearchCard extends CardMagicianCard {
     }
 }
 
+function searchColors(colors) {
+    return colors.custom.map(({ id, name }) => ({ id, name }));
+}
+
 export default class MagicSearch {
-    constructor() {
+    constructor(colors) {
         this.sifter = new SigilSifter();
-        Magic(this.sifter, CardMagicianCard);
+        const customColors = () => searchColors(colors);
+        Magic(this.sifter, CardMagicianCard, { customColors });
         CardMagicianMagic(this.sifter);
         this.sifter.setInputAdapter(MagicSearchCard);
     }
