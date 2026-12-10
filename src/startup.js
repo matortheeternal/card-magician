@@ -10,6 +10,7 @@ import { loadExporters } from './domain/export/exporterManager.js';
 import { loadScripts } from './domain/scripts/scriptManager.js';
 import { initializeAppearance } from './ui/appearance/appearance.js';
 import { initializeLayout } from './ui/layout/workspaceLayout.js';
+import { initializeColumnPreferences } from './ui/cardListColumns/columnPreferences.js';
 import { initializeHotkeyBindings } from './ui/systems/hotkeyBindings.js';
 import { startHotkeyDispatch } from './ui/systems/hotkeySystem.js';
 import { applyDeviceLayout } from './ui/systems/deviceLayout.js';
@@ -202,6 +203,7 @@ window.addEventListener('resize', applyDeviceLayout.debounce(200));
     try {
         await initializeAppearance();
         await initializeLayout();
+        await initializeColumnPreferences();
         await initializeHotkeyBindings();
         await setupPlatform();
         const devState = setupDevState();

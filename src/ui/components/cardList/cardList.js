@@ -18,6 +18,8 @@ import {
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import CardContextMenu from '../../menus/CardContextMenu.js';
 import { moveCardsToProject } from '../../../domain/projects/cardMover.js';
+import { getVisibleCardListColumns } from '../../cardListColumns/cardListColumns.js';
+import { columnLayouts } from '../../cardListColumns/columnPreferences.js';
 import { describeSort } from './sortStatus.js';
 
 const L = localize('card-list');
@@ -59,10 +61,10 @@ export default class CardList extends ReactiveComponent {
                 this.updateCards(project);
             });
             this.watch('keywordIndex', project, 'keywordIndexPending', () => {
-                if (this.filterValue) return this.updateCards(project);
-                this.updateStatus();
+                this.updateCards(project);
             });
         });
+        this.watch('columns', columnLayouts, activeGame.id, () => this.updateColumns());
 
         this.handleEvents('click', {
             buildFilter: () => openModal('cm-build-filter-modal'),
@@ -144,7 +146,12 @@ export default class CardList extends ReactiveComponent {
     render() {
         this.innerHTML = html;
         this.listView.rowTone = card => activeGame.cardRowTone?.(card);
-        this.listView.columns = activeGame.columns;
+        this.listView.columns = getVisibleCardListColumns(activeGame);
+    }
+
+    updateColumns() {
+        this.listView.columns = getVisibleCardListColumns(activeGame);
+        this.updateStatus();
     }
 
     getVisibleCards(cards, project) {
