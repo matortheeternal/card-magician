@@ -1,5 +1,7 @@
 import { initializeCardFace } from './initializeCardFace.js';
-import { getCardTypes, isLand, isBasicLand, isPermanent } from './cardTypes.js';
+import {
+    getCardTypes, getPrimaryType, isLand, isBasicLand, isPermanent
+} from './cardTypes.js';
 import Oracle from 'oracle-of-pie';
 import {
     matchChoices, parseList, matchStation, parseStationLevels, matchAbilityWord
@@ -78,6 +80,16 @@ describe('Magic card face traits', () => {
         expect(getCardTypes({ superType: 'Tribal Kindred Instant' }))
             .toEqual(['Instant', 'Kindred']);
         expect(getCardTypes({})).toEqual(['Other']);
+    });
+
+    it('names primary types without supertypes', () => {
+        expect(getPrimaryType({ superType: 'Legendary Artifact Creature' }))
+            .toBe('Artifact Creature');
+        expect(getPrimaryType({ superType: 'Basic Snow Land' })).toBe('Land');
+        expect(getPrimaryType({ superType: 'token enchantment creature' }))
+            .toBe('Enchantment Creature');
+        expect(getPrimaryType({ superType: 'Legendary' })).toBe('');
+        expect(getPrimaryType({})).toBe('');
     });
 
     it('recognizes choices repeatedly without changing parser state', () => {

@@ -8,7 +8,7 @@ function extractFaceColors(face) {
     return getCardFaceColors(face).map(c => c.char.toUpperCase());
 }
 
-function colorIndex(color) {
+export function colorIndex(color) {
     return (colorIndices.indexOf(color) + 1) || 10;
 }
 
@@ -18,9 +18,7 @@ function extractRowColors(card) {
     return colors.sort((a, b) => colorIndex(a) - colorIndex(b));
 }
 
-export default function compareRowColors(a, b) {
-    const colorsA = extractRowColors(a);
-    const colorsB = extractRowColors(b);
+export function compareColorLists(colorsA, colorsB) {
     if (colorsA.length > colorsB.length) return 1;
     if (colorsA.length < colorsB.length) return -1;
 
@@ -31,4 +29,8 @@ export default function compareRowColors(a, b) {
         if (aIndex < bIndex) return -1;
     }
     return 0;
+}
+
+export default function compareRowColors(a, b) {
+    return compareColorLists(extractRowColors(a), extractRowColors(b));
 }

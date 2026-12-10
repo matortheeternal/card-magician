@@ -4,26 +4,11 @@ import compareRowRarity from './compareRarity.js';
 import compareRowColors from './compareRowColors.js';
 import compareRowCNs from './compareRowCNs.js';
 import { getCardFaceColors } from '../../domain/ColorIdentity.js';
-import { getReadingOrderHalves } from '../../domain/cardModels.js';
+import { collect, collectMap } from './faceValues.js';
+import { buildCardColumns } from './cardColumns.js';
+import { buildEstimateColumns } from './estimateColumns.js';
 
 const L = localize('game-magic-columns');
-
-function faceParts(face) {
-    return [face, ...getReadingOrderHalves(face), face.adventure];
-}
-
-function cardFaces(row) {
-    const back = row.back ? faceParts(row.back) : [];
-    return [...faceParts(row.front), ...back].filter(Boolean);
-}
-
-export function collect(row, key, separator = ' // ') {
-    return cardFaces(row).map(face => face[key]).filter(Boolean).join(separator);
-}
-
-export function collectMap(row, fn, separator = ' // ') {
-    return cardFaces(row).map(face => fn(face)).filter(Boolean).join(separator);
-}
 
 function collectUnique(row, fn, separator = ', ') {
     const values = new Set([
@@ -39,13 +24,16 @@ function collectUnique(row, fn, separator = ', ') {
     return [...values].join(separator);
 }
 
-export function buildColumns() {
+function buildDefaultColumns() {
     return [{
+        id: 'name',
         label: L`Name`,
         width: '240px',
         data: row => collect(row, 'name')
     }, {
+        id: 'cost',
         label: L`Cost`,
+        title: L`Mana Cost`,
         width: '75px',
         data: row => collectMap(row, f => {
             if (!f.manaCost?.toString) return '';
@@ -53,7 +41,9 @@ export function buildColumns() {
         }),
         compare: compareRowManaCosts
     }, {
+        id: 'cmc',
         label: L`CMC`,
+        title: L`Mana Value`,
         width: '50px',
         data: row => collectMap(row, f => {
             if (!f.manaCost?.cmc) return '';
@@ -64,7 +54,8 @@ export function buildColumns() {
                  - (parseInt(b.data.cmc) || 0);
         }
     }, {
-        label: L`Type`,
+        id: 'typeLine',
+        label: L`Type Line`,
         width: '280px',
         data: row => collectMap(row, f => {
             if (!f.superType && !f.subType) return '';
@@ -72,8 +63,9 @@ export function buildColumns() {
             return `${f.superType || ''} — ${f.subType}`;
         })
     }, {
-        label: L`P/T`,
         id: 'pt',
+        label: L`P/T`,
+        title: L`Power / Toughness`,
         width: '60px',
         data: row => collectMap(row, f => {
             if (!f.power && !f.toughness) return '';
@@ -81,6 +73,7 @@ export function buildColumns() {
         }),
         compare: compareRowPTs
     }, {
+        id: 'color',
         label: L`Color`,
         width: '150px',
         data: row => collectUnique(row, f => {
@@ -89,6 +82,7 @@ export function buildColumns() {
         }),
         compare: compareRowColors
     }, {
+        id: 'rarity',
         label: L`Rarity`,
         width: '75px',
         data: row => {
@@ -100,6 +94,7 @@ export function buildColumns() {
     }, {
         id: 'collectorNumber',
         label: L`#`,
+        title: L`Collector Number`,
         width: '50px',
         data: row => {
             const number = row.front.collectorNumber
@@ -109,4 +104,8 @@ export function buildColumns() {
         },
         compare: compareRowCNs
     }];
+}
+
+export function buildColumns() {
+    return [...buildDefaultColumns(), ...buildCardColumns(), ...buildEstimateColumns()];
 }

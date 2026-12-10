@@ -1,5 +1,5 @@
 import { reconcileCardTags } from './domain/cardTagInheritance.js';
-import { collectMap } from './ui/listView/columns.js';
+import { collectMap } from './ui/listView/faceValues.js';
 import { getCardFaces, getCardModels } from './domain/cardModels.js';
 import ColorIdentity from './domain/ColorIdentity.js';
 

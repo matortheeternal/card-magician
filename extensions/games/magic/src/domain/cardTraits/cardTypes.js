@@ -7,11 +7,17 @@ const EMBLEM_PATTERN = /\bemblem\b/i;
 const BASIC_LAND_PATTERN = /\bbasic land\b/i;
 const PERMANENT_PATTERN = /\b(artifact|battle|creature|enchantment|land|planeswalker)\b/i;
 const TRIBAL_PATTERN = /\btribal\b/i;
+const WHITESPACE_PATTERN = /\s+/;
 
 export const CARD_TYPES = [
     'Creature', 'Instant', 'Sorcery', 'Artifact', 'Enchantment',
     'Land', 'Planeswalker', 'Battle', 'Kindred', 'Other'
 ];
+const PRIMARY_TYPES = new Map([
+    'Artifact', 'Battle', 'Conspiracy', 'Creature', 'Dungeon', 'Emblem',
+    'Enchantment', 'Instant', 'Kindred', 'Land', 'Phenomenon', 'Plane',
+    'Planeswalker', 'Scheme', 'Sorcery', 'Tribal', 'Vanguard'
+].map(type => [type.toLowerCase(), type]));
 const CARD_TYPE_PATTERNS = new Map(CARD_TYPES.filter(type => type !== 'Other')
     .map(type => [type, new RegExp(`\\b${type}\\b`, 'i')]));
 const BASIC_LAND_COLORS = [
@@ -83,4 +89,11 @@ export function getImplicitLandSymbols(face) {
     if (!isLand(face)) return [];
     return BASIC_LAND_COLORS.filter(({ pattern }) => pattern.test(face.subType ?? ''))
         .map(({ color }) => ({ colors: [color] }));
+}
+
+export function getPrimaryType(face) {
+    return (face.superType ?? '').split(WHITESPACE_PATTERN)
+        .map(word => PRIMARY_TYPES.get(word.toLowerCase()))
+        .filter(Boolean)
+        .join(' ');
 }
