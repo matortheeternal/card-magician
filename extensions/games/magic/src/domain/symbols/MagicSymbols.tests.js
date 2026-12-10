@@ -100,6 +100,20 @@ describe('Magic game symbols', () => {
         expect(paths('{3}')).toEqual([`${root}/single/c.png`]);
     });
 
+    it('includes custom colors in card icons, after the base colors', async () => {
+        managers.colors.collection = [
+            { symbol: 'o', name: 'Orange', enabled: true, color: '#ff8800' }
+        ];
+        await customManaSymbols.refresh();
+        const paths = cost => symbols.cardColorIcons({ front: { manaCost: cost } });
+        const [white, orange] = paths('{O}{W}');
+        expect(white).toBe('/games/magic/assets/symbols/flat/single/w.png');
+        expect(atob(orange.split(',')[1])).toContain('fill="#ff8800"');
+        const [hybrid, ...rest] = paths('{W/O}{W/O}');
+        expect(rest).toEqual([]);
+        expect(atob(hybrid.split(',')[1])).toContain('fill="#ff8800"');
+    });
+
     it('resolves statistics icons without a cardpart dependency', () => {
         for (const color of ['w', 'u', 'b', 'r', 'g', 'c']) {
             expect(symbols.resolveColorSymbolIcon(color)).toBe(

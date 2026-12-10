@@ -2,6 +2,7 @@ import { ActivationCost, ManaCost } from 'mana-scribe';
 import ColorIdentity from '../ColorIdentity.js';
 import { getCardFaces } from '../cardModels.js';
 import { getKey, symbolToHTML } from './symbolToHTML.js';
+import { colorKeys } from '../colors/colorOrder.js';
 
 function colorProfile(face) {
     const manaCost = ManaCost.parse(face.manaCost?.toString() ?? '');
@@ -15,15 +16,14 @@ const HYBRID_PREFIX = {
     colorlessHybridMana: 'c'
 };
 
-function hybridIconKey(profiles, colors) {
+function hybridSymbol(profiles, colors) {
     if (!colors.length) return null;
     const sources = profiles.flatMap(({ identity }) => identity.colors);
     if (!sources.every(({ sources }) => sources.hybrid && !sources.normal)) return null;
     const symbols = profiles.flatMap(({ manaCost }) => manaCost.symbols);
     const key = colors.join('');
-    const match = symbols.find(symbol =>
-        Object.hasOwn(HYBRID_PREFIX, symbol.type) && getKey(symbol) === key);
-    return match ? HYBRID_PREFIX[match.type] + key : null;
+    return symbols.find(symbol =>
+        Object.hasOwn(HYBRID_PREFIX, symbol.type) && getKey(symbol) === key) ?? null;
 }
 
 export default class MagicSymbols {
@@ -58,14 +58,18 @@ export default class MagicSymbols {
         const profiles = faces.map(colorProfile);
         const colors = new Set(profiles.flatMap(({ identity }) =>
             identity.colors.map(color => color.char)));
-        const ordered = [...'wubrg'].filter(color => colors.has(color));
-        const hybrid = hybridIconKey(profiles, ordered);
-        if (hybrid) {
-            const asset = `symbols/flat/hybrid2/${hybrid}.png`;
-            return ['/' + this.game.resolveAsset(asset)];
-        }
+        const ordered = colorKeys().filter(color => colors.has(color));
+        const hybrid = hybridSymbol(profiles, ordered);
+        if (hybrid) return [this.hybridIcon(hybrid)];
         return (ordered.length ? ordered : ['c'])
             .map(color => this.resolveColorSymbolIcon(color));
+    }
+
+    hybridIcon(symbol) {
+        const artwork = this.game.customManaSymbols?.artwork(symbol, 'flat');
+        if (artwork) return artwork.url;
+        const key = HYBRID_PREFIX[symbol.type] + getKey(symbol);
+        return '/' + this.game.resolveAsset(`symbols/flat/hybrid2/${key}.png`);
     }
 
     resolveColorSymbolIcon(colorId) {
