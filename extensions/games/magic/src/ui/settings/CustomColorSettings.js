@@ -87,7 +87,7 @@ export default class CustomColorSettings extends CardMagicianSettings {
     }
 
     async addColor() {
-        const entry = new CustomColorEntry(this.manager.create());
+        const entry = CustomColorEntry.createProjectColor(this.manager);
         this.itemsContainer.appendChild(this.createEditor(entry));
         this.updateNoContentPrompt();
         await this.colorsChanged();

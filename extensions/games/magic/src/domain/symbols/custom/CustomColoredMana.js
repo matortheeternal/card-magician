@@ -1,6 +1,7 @@
 import CustomSymbol from './CustomSymbol.js';
 import { COLORLESS } from '../art/baseSymbolFaces.js';
 import cardskinGlyphUrl from './cardskinGlyphUrl.js';
+import cardskinColorDefinition from './cardskinColorDefinition.js';
 import ReservedSymbolError from './ReservedSymbolError.js';
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
@@ -21,13 +22,17 @@ export default class CustomColoredMana extends CustomSymbol {
         return true;
     }
 
+    get definition() {
+        return cardskinColorDefinition(this.cardskin) ?? {};
+    }
+
     get color() {
-        const { color } = this.item;
+        const color = this.item.color ?? this.definition.color;
         return HEX_COLOR.test(color) ? color : COLORLESS;
     }
 
     get recolorBase() {
-        const { recolorBase } = this.item;
+        const recolorBase = this.item.recolorBase ?? this.definition.recolorBase;
         return RECOLOR_BASES.has(recolorBase) ? recolorBase : DEFAULT_RECOLOR_BASE;
     }
 

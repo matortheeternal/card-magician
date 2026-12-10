@@ -26,11 +26,7 @@ export default class CardskinColor {
     }
 
     get itemDefaults() {
-        return {
-            symbol: this.key.toUpperCase(),
-            color: this.definition.color,
-            cardskin: this.binding
-        };
+        return { symbol: this.key.toUpperCase(), cardskin: this.binding };
     }
 
     isBoundTo(item) {

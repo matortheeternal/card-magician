@@ -37,11 +37,11 @@ describe('Custom color entries', () => {
 
     it('creates a project color from cardskin defaults when first enabled', () => {
         const [entry] = customColorEntries([], [silverSkin]);
-        const manager = { create: name => ({ name, enabled: true, recolorBase: 'w' }) };
+        const manager = { create: name => ({ name, enabled: true, symbol: '' }) };
         entry.setEnabled(true, manager);
         expect(entry.item).toEqual({
-            name: 'Silver', enabled: true, recolorBase: 'w', symbol: 'I',
-            color: '#9c92b3', cardskin: { id: 'voyager', color: 'i' }
+            name: 'Silver', enabled: true, symbol: 'I',
+            cardskin: { id: 'voyager', color: 'i' }
         });
         entry.setEnabled(false, manager);
         expect(entry.item.enabled).toBeFalse();

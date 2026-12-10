@@ -7,9 +7,6 @@ import stampKinds from './stamps/stampKinds.js';
 import { collectionReferences } from './references/referenceRegistry.js';
 import { updateCustomRowTones } from '../ui/listView/cardRowTone.js';
 
-const DEFAULT_CUSTOM_COLOR = '#e07b39';
-const DEFAULT_RECOLOR_BASE = 'w';
-
 export default class MagicProjectCollections {
     #project = null;
 
@@ -40,10 +37,7 @@ export default class MagicProjectCollections {
             matches: (color, name) => color.name === name,
             next: tryCount => `Custom Color`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
-            create: name => ({
-                name, enabled: true, symbol: '',
-                color: DEFAULT_CUSTOM_COLOR, recolorBase: DEFAULT_RECOLOR_BASE
-            })
+            create: name => ({ name, enabled: true, symbol: '' })
         });
     }
 

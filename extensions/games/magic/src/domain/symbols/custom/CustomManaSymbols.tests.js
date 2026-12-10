@@ -152,6 +152,26 @@ describe('Custom mana symbols', () => {
         expect(customSymbols.customColor('k').recolorBase).toBe('w');
     });
 
+    it('reads cardskin colors from the manifest unless set', async () => {
+        const definition = { color: '#9c92b3', recolorBase: 'u' };
+        const skin = { metadata: { colors: { i: definition } }, glyphUrl: () => null };
+        const previousGame = window.activeGame;
+        window.activeGame = { getCardskin: () => skin };
+        try {
+            const cardskin = { id: 'voyager', color: 'i' };
+            const violet = '#8000ff';
+            await register(
+                { symbol: 'I', name: 'Silver', enabled: true, cardskin },
+                { symbol: 'V', name: 'Violet', enabled: true, cardskin, color: violet }
+            );
+            expect(customSymbols.customColor('i').color).toBe('#9c92b3');
+            expect(customSymbols.customColor('i').recolorBase).toBe('u');
+            expect(customSymbols.customColor('v').color).toBe(violet);
+        } finally {
+            window.activeGame = previousGame;
+        }
+    });
+
     it('leaves built-in symbols to the asset renderer', async () => {
         await register({ symbol: 'O', name: 'Orange', enabled: true });
         for (const text of ['{W}', '{W/U}', '{2/W}', '{T}', '{E}'])
