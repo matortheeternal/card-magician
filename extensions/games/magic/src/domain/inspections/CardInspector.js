@@ -13,6 +13,7 @@ import { IN_EDITOR_AND_SCAN, LEGACY_UNDERLINE_KEY } from './inspectionDisplay.js
 
 import pieFindingMessage from './pieFindingMessage.js';
 import withPieDefaults from './pieDefaults.js';
+import { mergePieOverrides } from './customColorPie.js';
 
 const PIE_INSPECTIONS = DEFAULT_PIE_INSPECTIONS.map(withPieDefaults);
 
@@ -29,7 +30,9 @@ export default class CardInspector {
     #overridesKey;
 
     pieInspector(project) {
-        const overrides = project.inspectionOverrides ?? {};
+        const overrides = mergePieOverrides(
+            PIE_INSPECTIONS, project.inspectionOverrides ?? {}
+        );
         const key = JSON.stringify(overrides);
         if (key !== this.#overridesKey) {
             this.#pie = new PieInspector({ inspections: PIE_INSPECTIONS, overrides });

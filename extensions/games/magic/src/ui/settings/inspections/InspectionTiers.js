@@ -1,5 +1,5 @@
 import element from './element.js';
-import { COLORS, colorIcon } from './inspectionColors.js';
+import { colorIcon, inspectionColors } from './inspectionColors.js';
 
 const L = localize('game-magic');
 const TIERS = {
@@ -64,18 +64,19 @@ export default class InspectionTiers extends ReactiveComponent {
     }
 
     render() {
-        this.replaceChildren(...Object.entries(COLORS).map(entry => this.tile(entry)));
+        this.replaceChildren(...inspectionColors().map(entry => this.tile(entry)));
     }
 
-    tile([color, name]) {
+    tile({ id: color, name, isCustom }) {
         const tile = element('section');
         tile.dataset.color = color;
         const watermark = activeGame.symbols.resolveColorSymbolIcon(color.toLowerCase());
         tile.style.setProperty('--watermark', `url("${watermark}")`);
         tile.setAttribute('aria-label', name);
         const heading = element('header');
-        const search = searchButton(L`Search Scryfall for ${name} ${this.cards}`);
-        heading.append(colorIcon(color), element('strong', name), search);
+        heading.append(colorIcon(color), element('strong', name));
+        if (!isCustom)
+            heading.append(searchButton(L`Search Scryfall for ${name} ${this.cards}`));
         const select = element('sl-select');
         select.size = 'small';
         select.hoist = true;

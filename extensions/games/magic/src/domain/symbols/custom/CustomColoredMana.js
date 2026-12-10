@@ -35,6 +35,15 @@ export default class CustomColoredMana extends CustomSymbol {
         return this.item.cardskin ?? null;
     }
 
+    get pie() {
+        if (!this.cardskin) return null;
+        return activeGame.getCardskin(this.cardskin.id)?.pie(this.cardskin.color) ?? null;
+    }
+
+    get checksColorPie() {
+        return Boolean(this.pie || this.item.checkColorPie);
+    }
+
     get face() {
         return { color: this.color, glyph: this.glyph };
     }

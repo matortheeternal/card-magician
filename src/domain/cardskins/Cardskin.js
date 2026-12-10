@@ -1,10 +1,12 @@
 export default class Cardskin {
     #files;
+    #pies;
 
-    constructor(directory, metadata, files) {
+    constructor(directory, metadata, files, pies = {}) {
         this.directory = directory;
         this.metadata = metadata;
         this.#files = files;
+        this.#pies = pies;
     }
 
     get id() {
@@ -30,5 +32,11 @@ export default class Cardskin {
     glyphUrl(colorKey) {
         const glyph = this.metadata.colors?.[colorKey]?.glyph;
         return glyph ? this.url(glyph) : null;
+    }
+
+    pie(colorKey) {
+        if (Object.hasOwn(this.#pies, colorKey)) return this.#pies[colorKey];
+        const inline = this.metadata.colors?.[colorKey]?.pie;
+        return inline && typeof inline === 'object' ? inline : null;
     }
 }

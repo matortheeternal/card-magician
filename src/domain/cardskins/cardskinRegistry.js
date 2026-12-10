@@ -27,11 +27,33 @@ function filesIn(files, folder) {
     return paths;
 }
 
+async function loadColorPie(directory, colorKey, entry) {
+    const { pie } = entry;
+    if (!pie) return null;
+    if (typeof pie !== 'string') return pie;
+    try {
+        return await directory.readJson(pie);
+    } catch (error) {
+        log('plugin').warn('Skipped unreadable cardskin pie', colorKey, pie, error);
+        return null;
+    }
+}
+
+async function loadPies(directory, colors = {}) {
+    const pies = {};
+    for (const [colorKey, entry] of Object.entries(colors)) {
+        const pie = await loadColorPie(directory, colorKey, entry);
+        if (pie) pies[colorKey] = pie;
+    }
+    return pies;
+}
+
 async function loadCardskin(root, files, folder) {
     try {
         const directory = root.child(folder);
         const metadata = await directory.readJson('cardskin.json');
-        const cardskin = new Cardskin(directory, metadata, filesIn(files, folder));
+        const pies = await loadPies(directory, metadata.colors);
+        const cardskin = new Cardskin(directory, metadata, filesIn(files, folder), pies);
         cardskins.set(cardskin.id, cardskin);
     } catch (error) {
         log('plugin').warn('Skipped an unreadable cardskin', folder, error);

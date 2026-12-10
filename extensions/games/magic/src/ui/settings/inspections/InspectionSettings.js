@@ -10,6 +10,7 @@ import InspectionOverrides from '../../../domain/inspections/InspectionOverrides
 import {
     colorSearchUrl, inspectionSearchUrl
 } from '../../../domain/inspections/scryfallSearch.js';
+import { withCustomColorDefaults } from '../../../domain/inspections/customColorPie.js';
 
 const L = localize('game-magic');
 const DISPLAY_FIELD = {
@@ -60,7 +61,9 @@ export default class InspectionSettings extends CardMagicianSettings {
     }
 
     get selectedInspection() {
-        return activeGame.inspections.find(item => item.id === this.tree.selectedId);
+        const { selectedId } = this.tree;
+        const inspection = activeGame.inspections.find(item => item.id === selectedId);
+        return withCustomColorDefaults(inspection);
     }
 
     get tree() {

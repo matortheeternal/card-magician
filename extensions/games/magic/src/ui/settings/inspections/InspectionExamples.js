@@ -1,5 +1,5 @@
 import element from './element.js';
-import { COLORS, colorIcon } from './inspectionColors.js';
+import { colorIcon, colorLabel, inspectionColors } from './inspectionColors.js';
 import { SEVERITIES } from './tierSeverities.js';
 import exampleCard from '../../../domain/inspections/exampleCard.js';
 
@@ -18,16 +18,20 @@ export default class InspectionExamples extends ReactiveComponent {
         this.render();
     }
 
+    get colorIds() {
+        return inspectionColors().map(color => color.id);
+    }
+
     get flaggedColors() {
-        const isFlagged = color => SEVERITIES[this.tiers[color]].isFlagged;
-        return Object.keys(COLORS).filter(isFlagged);
+        const isFlagged = color => SEVERITIES[this.tiers[color]]?.isFlagged;
+        return this.colorIds.filter(isFlagged);
     }
 
     get shownColors() {
         const flagged = this.flaggedColors;
         if (flagged.length) return flagged;
         const isPrimary = color => this.tiers[color] === 'primary';
-        const allowed = Object.keys(COLORS).find(isPrimary);
+        const allowed = this.colorIds.find(isPrimary);
         return allowed ? [allowed] : [];
     }
 
@@ -45,7 +49,7 @@ export default class InspectionExamples extends ReactiveComponent {
         const severity = SEVERITIES[this.tiers[color]];
         const preview = element('cm-card-preview');
         preview.data = exampleCard(this.inspection, color);
-        const caption = element('figcaption', CAPTIONS[severity.id](COLORS[color]));
+        const caption = element('figcaption', CAPTIONS[severity.id](colorLabel(color)));
         caption.prepend(colorIcon(color));
         const figure = element('figure');
         figure.dataset.severity = severity.id;

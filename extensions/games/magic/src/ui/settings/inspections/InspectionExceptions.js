@@ -1,5 +1,5 @@
 import element from './element.js';
-import { COLORS, colorIcon } from './inspectionColors.js';
+import { colorIcon, inspectionColors } from './inspectionColors.js';
 
 const L = localize('game-magic');
 const PARAMETER_LABELS = { subtype: L`Creature type` };
@@ -163,7 +163,7 @@ export default class InspectionExceptions extends ReactiveComponent {
         const colors = element('div');
         colors.setAttribute('role', 'group');
         colors.setAttribute('aria-label', L`Allowed colors`);
-        for (const [color, name] of Object.entries(COLORS))
+        for (const { id: color, name } of inspectionColors())
             colors.append(colorToggle(color, name, exception.colors.includes(color)));
         return colors;
     }

@@ -56,7 +56,8 @@ export default class EditCustomColor extends EditCustomManaSymbol {
                 id: 'recolorBase', type: 'select', label: L`Recolor from`,
                 options: recolorBaseOptions()
             },
-            { id: 'glyph', type: 'image', label: L`Glyph`, disableCrop: true }
+            { id: 'glyph', type: 'image', label: L`Glyph`, disableCrop: true },
+            { id: 'checkColorPie', type: 'checkbox', label: L`Check color pie` }
         ];
     }
 
