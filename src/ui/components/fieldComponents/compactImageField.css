@@ -1,0 +1,39 @@
+cm-compact-image-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-3x-small);
+
+    > label {
+        font-family: var(--sl-font-sans);
+        font-size: var(--sl-input-label-font-size-small);
+        line-height: normal;
+        color: var(--sl-input-label-color);
+    }
+
+    > div {
+        display: flex;
+        align-items: center;
+        gap: var(--sl-spacing-x-small);
+        height: var(--sl-input-height-small);
+    }
+
+    sl-button::part(base) {
+        background-color: var(--sl-input-background-color);
+        border-color: var(--sl-input-border-color);
+        color: var(--sl-input-color);
+        font-size: var(--sl-input-font-size-small);
+        font-weight: var(--sl-input-font-weight);
+    }
+
+    sl-button::part(base):hover {
+        background-color: var(--sl-input-background-color-hover);
+        border-color: var(--sl-input-border-color-hover);
+        color: var(--sl-input-color-hover);
+    }
+
+    sl-button img {
+        width: 1.25rem;
+        height: 1.25rem;
+        object-fit: contain;
+    }
+}
