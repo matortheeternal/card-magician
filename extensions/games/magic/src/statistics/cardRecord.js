@@ -10,15 +10,6 @@ import { getReadingOrderHalves, getSubcardModels } from '../domain/cardModels.js
 
 export { CARD_TYPES };
 
-export const COLORS = [
-    { id: 'w', label: 'White', color: '#e8dca4' },
-    { id: 'u', label: 'Blue', color: '#63b5ed' },
-    { id: 'b', label: 'Black', color: '#b397ce' },
-    { id: 'r', label: 'Red', color: '#ed8179' },
-    { id: 'g', label: 'Green', color: '#75c79b' },
-    { id: 'm', label: 'Multicolor', color: '#d9ad51' },
-    { id: 'c', label: 'Colorless', color: '#aab4c0' }
-];
 export const RARITIES = ['common', 'uncommon', 'rare', 'mythic', 'special'];
 
 function parseManaCost(cost, game) {

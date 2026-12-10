@@ -1,3 +1,4 @@
+import { symbolRegistry } from 'mana-scribe';
 import { useGame } from '../../../../../../src/shared/testing/gameFixture.js';
 import {
     prepareStatisticsRecords
@@ -41,6 +42,16 @@ describe('Magic as-fan classification', () => {
     it('finds every color pair within a color set', () => {
         expect(colorPairsWithin('wub')).toEqual(['wu', 'ub', 'wb']);
         expect(colorPairsWithin('g')).toEqual([]);
+    });
+
+    it('extends color pairs and fixing to custom colors', () => {
+        symbolRegistry.addColor({ id: 'O', name: 'Orange' });
+        try {
+            expect(colorPairsWithin('wuo')).toEqual(['wu', 'wo', 'uo']);
+            expect(fixingColors(['R', 'O'], new Set())).toEqual(['r', 'o']);
+        } finally {
+            symbolRegistry.remove('O');
+        }
     });
 });
 

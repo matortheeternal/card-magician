@@ -1,11 +1,23 @@
 import { colorCombinationSymbols } from '../colorCombinationLabels.js';
+import { colorKeys } from '../../domain/colors/colorOrder.js';
 
-export const COLOR_PAIRS = ['wu', 'ub', 'br', 'rg', 'wg', 'wb', 'ur', 'bg', 'wr', 'ug'];
+const BASE_PAIRS = ['wu', 'ub', 'br', 'rg', 'wg', 'wb', 'ur', 'bg', 'wr', 'ug'];
+
+function pairsStartingWith(first, index, keys) {
+    return keys.slice(index + 1).map(second => first + second);
+}
+
+export function colorPairs() {
+    const keys = colorKeys();
+    const extended = keys.flatMap(pairsStartingWith)
+        .filter(pair => !BASE_PAIRS.includes(pair));
+    return [...BASE_PAIRS, ...extended];
+}
 
 export function colorPairCategories() {
-    return COLOR_PAIRS.map(id => ({ id, label: colorCombinationSymbols(id) }));
+    return colorPairs().map(id => ({ id, label: colorCombinationSymbols(id) }));
 }
 
 export function colorPairsWithin(colors) {
-    return COLOR_PAIRS.filter(pair => [...pair].every(color => colors.includes(color)));
+    return colorPairs().filter(pair => [...pair].every(color => colors.includes(color)));
 }

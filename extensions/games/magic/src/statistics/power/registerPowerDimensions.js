@@ -38,7 +38,7 @@ function registerGroupDimensions(registry) {
     });
     registry.registerDimension('archetype-pair', {
         label: L`Color pair`, values: archetypePairs,
-        categories: archetypePairCategories()
+        categories: archetypePairCategories
     });
     registry.registerDimension('recognition', {
         label: L`Rules text`,

@@ -1,11 +1,10 @@
 import { colorCombinationLabel } from './colorCombinationLabels.js';
-import { COLORS, CARD_TYPES } from './cardRecord.js';
+import { CARD_TYPES } from './cardRecord.js';
+import { colorCategory } from './colorCategories.js';
 import { localizeStatisticsText } from './localization.js';
 
 const L = localize('game-magic-statistics');
-const SINGLE_COLOR_ORDER = new Map(
-    ['c', 'w', 'u', 'b', 'r', 'g'].map((id, index) => [id, index])
-);
+const UNCLASSIFIED = 'unclassified';
 const OVERVIEW_TYPE_GROUPS = new Map([
     ['Planeswalker', 'Other'],
     ['Battle', 'Other'],
@@ -15,27 +14,32 @@ const OVERVIEW_TYPES = CARD_TYPES.filter(id => (
     !['Planeswalker', 'Battle', 'Kindred', 'Land'].includes(id)
 ));
 
-function colorCombinationCategory(id) {
-    if (id === 'unclassified') return { id, label: L`Unclassified` };
-    const color = COLORS.find(color => color.id === id);
-    if (color) return { ...color, label: localizeStatisticsText(color.label) };
+function colorCombinationCategory(id, colors) {
+    if (id === UNCLASSIFIED) return { id, label: L`Unclassified` };
+    const color = colors.get(id);
+    if (color) return colorCategory(color);
     return { id, label: colorCombinationLabel(id) };
 }
 
 function exactColor(record) {
-    return record.colorCombination ?? 'unclassified';
+    return record.colorCombination ?? UNCLASSIFIED;
 }
 
-function compareColorCombinations(a, b) {
-    const aOrder = SINGLE_COLOR_ORDER.get(a) ?? SINGLE_COLOR_ORDER.size;
-    const bOrder = SINGLE_COLOR_ORDER.get(b) ?? SINGLE_COLOR_ORDER.size;
-    return aOrder - bOrder || a.length - b.length || a.localeCompare(b);
+function singleColorRank(id, colors) {
+    if (id === colors.colorless.key) return -1;
+    if (id.length === 1) return colors.index(id);
+    return colors.keys.length;
 }
 
-function colorCombinations(records) {
+function colorCombinationComparer(colors) {
+    return (a, b) => singleColorRank(a, colors) - singleColorRank(b, colors)
+        || a.length - b.length || a.localeCompare(b);
+}
+
+function colorCombinations(records, colors) {
     const ids = [...new Set(records.map(exactColor))];
-    ids.sort(compareColorCombinations);
-    return ids.map(colorCombinationCategory);
+    ids.sort(colorCombinationComparer(colors));
+    return ids.map(id => colorCombinationCategory(id, colors));
 }
 
 function registerNumericDimension(registry, id, label) {
@@ -46,26 +50,36 @@ function registerNumericDimension(registry, id, label) {
 }
 
 function colorCount(record) {
-    return record.colorCount ?? 'unclassified';
+    return record.colorCount ?? UNCLASSIFIED;
+}
+
+function namedColorCounts() {
+    return [
+        L`Colorless`, L`Monocolor`, L`Two-color`, L`Three-color`, L`Four-color`,
+        L`Five-color`
+    ];
+}
+
+function colorCountLabel(count, named) {
+    if (count === UNCLASSIFIED) return L`Unclassified`;
+    return named[count] ?? L`${count}-color`;
+}
+
+function colorCountRank(count) {
+    return count === UNCLASSIFIED ? Infinity : count;
 }
 
 function colorCountCategories(records) {
-    const counts = new Set(records.map(colorCount));
-    return [
-        { id: 0, label: L`Colorless` },
-        { id: 1, label: L`Monocolor` },
-        { id: 2, label: L`Two-color` },
-        { id: 3, label: L`Three-color` },
-        { id: 4, label: L`Four-color` },
-        { id: 5, label: L`Five-color` },
-        { id: 'unclassified', label: L`Unclassified` }
-    ].filter(category => counts.has(category.id));
+    const counts = [...new Set(records.map(colorCount))];
+    counts.sort((a, b) => colorCountRank(a) - colorCountRank(b));
+    const named = namedColorCounts();
+    return counts.map(id => ({ id, label: colorCountLabel(id, named) }));
 }
 
-function registerColorDimensions(registry) {
+function registerColorDimensions(registry, colors) {
     registry.registerDimension('exact-color', {
-        label: L`Exact color`,
-        values: record => [exactColor(record)], categories: colorCombinations
+        label: L`Exact color`, values: record => [exactColor(record)],
+        categories: records => colorCombinations(records, colors)
     });
     registry.registerDimension('color-count', {
         label: L`Color count`, values: record => [colorCount(record)],
@@ -113,8 +127,8 @@ function registerArtCredit(registry) {
     });
 }
 
-export function registerCardDimensions(registry) {
-    registerColorDimensions(registry);
+export function registerCardDimensions(registry, colors) {
+    registerColorDimensions(registry, colors);
     registerCreatureDimensions(registry);
     registerArtCredit(registry);
     registerTypeOverview(registry);

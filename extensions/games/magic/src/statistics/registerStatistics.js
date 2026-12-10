@@ -1,4 +1,5 @@
-import { COLORS, RARITIES, CARD_TYPES, cardRecord } from './cardRecord.js';
+import { RARITIES, CARD_TYPES, cardRecord } from './cardRecord.js';
+import { colorCategories } from './colorCategories.js';
 import './MagicStatistics.js';
 import './asFan/MagicAsFanStatistics.js';
 import './compare/MagicCompareStatistics.js';
@@ -92,11 +93,7 @@ function subtypeCategories(records, property, label = value => value) {
 function registerDimensions(registry, game) {
     registry.registerDimension('color', {
         label: L`Color`, values: record => [record.color],
-        categories: COLORS.map(color => ({
-            ...color,
-            label: localizeStatisticsText(color.label),
-            icon: game.symbols.resolveColorSymbolIcon(color.id)
-        }))
+        categories: () => colorCategories(game.colors)
     });
     registry.registerDimension('rarity', {
         label: L`Rarity`,
@@ -215,7 +212,7 @@ export function registerStatistics(game) {
     registry.projectProperties.push('illustrator', 'customKeywords');
     registry.include = record => RARITIES.includes(record.rarity);
     registerDimensions(registry, game);
-    registerCardDimensions(registry);
+    registerCardDimensions(registry, game.colors);
     registerFields(registry);
     registerMeasures(registry);
     registerFilters(registry);

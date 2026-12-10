@@ -4,8 +4,11 @@ import Registry from '../../../../../src/domain/statistics/StatisticsRegistry.js
 import { queryStatistics } from '../../../../../src/domain/statistics/queryStatistics.js';
 import { cardRecord } from './cardRecord.js';
 import { registerCardDimensions } from './registerCardDimensions.js';
+import MagicColors from '../domain/colors/MagicColors.js';
 
 const game = { ManaScribe, ColorIdentity };
+const { symbolRegistry } = ManaScribe;
+const colors = new MagicColors({ resolveAsset: path => path });
 
 describe('Magic card dimensions', () => {
     let registry;
@@ -13,7 +16,7 @@ describe('Magic card dimensions', () => {
 
     beforeEach(() => {
         registry = new Registry();
-        registerCardDimensions(registry);
+        registerCardDimensions(registry, colors);
         const prepare = (manaCost, power, toughness, superType = 'Creature') => (
             cardRecord({ front: { manaCost, power, toughness, superType } }, game)
         );
@@ -53,6 +56,26 @@ describe('Magic card dimensions', () => {
         expect(exact.rows.find(row => row.id === 'wu').label).toBe('Azorius (WU)');
         expect(exact.getRecords({ row: 'wu' })).toEqual([records[1]]);
         expect(exact.excludedCount).toBe(0);
+    });
+
+    it('orders custom colors after the base colors', () => {
+        symbolRegistry.addColor({ id: 'O', name: 'Orange' });
+        try {
+            const input = ['O', 'G', 'WUBRGO', '1'].map(manaCost => (
+                cardRecord({ front: { manaCost } }, game)
+            ));
+            const data = queryStatistics(input, registry, {
+                rows: 'exact-color', columns: 'art-credit'
+            });
+            expect(data.rows.map(row => row.id)).toEqual(['c', 'g', 'o', 'wubrgo']);
+            const counts = queryStatistics(input, registry, {
+                rows: 'color-count', columns: 'art-credit'
+            });
+            expect(counts.rows.map(row => row.label))
+                .toEqual(['Colorless', 'Monocolor', '6-color']);
+        } finally {
+            symbolRegistry.remove('O');
+        }
     });
 
     it('retains numeric P/T coordinates and makes fields available to measures', () => {

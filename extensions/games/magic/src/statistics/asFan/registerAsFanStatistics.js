@@ -99,7 +99,7 @@ function registerCardTypeDimension(registry) {
 
 function registerColorPairDimensions(registry) {
     registry.registerDimension('color-pair', {
-        label: L`Color pair`, categories: colorPairCategories(),
+        label: L`Color pair`, categories: colorPairCategories,
         values: record => [...goldPairs(record), ...colorPairsWithin(record.fixingColors)]
     });
     registry.registerDimension('pair-role', {

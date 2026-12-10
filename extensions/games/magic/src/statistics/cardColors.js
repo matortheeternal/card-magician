@@ -1,3 +1,5 @@
+import { colorKeys } from '../domain/colors/colorOrder.js';
+
 function colorCategory(override, colors) {
     if (override?.includes('c')) return 'c';
     if (colors.length > 1 || override?.includes('m')) return 'm';
@@ -31,7 +33,7 @@ export function cardColors(cost, override, game) {
 
 export function combineCardColors(parts) {
     const combinations = parts.map(part => part.colorCombination);
-    const colors = [...'wubrg'].filter(color => {
+    const colors = colorKeys().filter(color => {
         return combinations.some(combination => combination?.includes(color));
     });
     const hasUnknown = combinations.includes(null);
