@@ -4,10 +4,19 @@ import { LevelConverter } from './src/LevelConverter.js';
 import { ListConverter } from './src/ListConverter.js';
 import { AbilityWordConverter } from './src/AbilityWordConverter.js';
 import { rulesTextToolbar } from './src/rulesTextToolbar.js';
+import coloredAsset from '../Color/src/coloredAsset.js';
+import imageUrl from '../Color/src/imageUrl.js';
 
 const L = localize('module-M15-text');
 const SENTENCE_PUNCTUATION = /[.;:!?]/;
 const MAX_SHORT_LINES = 2;
+
+const levelArtPaths = {
+    '--colored-level-1-arrow': key => `arrows/level-1/${key}.png`,
+    '--colored-level-2-arrow': key => `arrows/level-2/${key}.png`,
+    '--colored-level-3-arrow': key => `arrows/level-3/${key}.png`,
+    '--colored-station-circle': key => `circles/${key}.png`
+};
 
 export default class TextModule extends CardMagicianModule {
     static get rulesTextToolbar() {
@@ -102,6 +111,7 @@ export default class TextModule extends CardMagicianModule {
             'rulesText', 'name', 'superType', 'symbolOrder'
         ], () => this.renderRulesHTML(card));
         watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
+        watch(card, ['rulesText', 'colorIdentity'], () => this.updateLevelArt(card));
         watch(card, [
             'showPT', 'showFlag', 'maxFontSize',
             'chopTop', 'chopBottom', 'centerText'
@@ -136,11 +146,40 @@ export default class TextModule extends CardMagicianModule {
             && !card.flavorText?.length;
     }
 
+    hasLevelArt(card) {
+        return Boolean(card.getCardColorKey) && (card.hasLevels() || card.isStation());
+    }
+
+    async levelArtDeclaration(name, colorKey) {
+        const pathFor = key => this.resolveAsset(levelArtPaths[name](key));
+        const url = await imageUrl(coloredAsset(this, colorKey, pathFor));
+        return `${name}: url('${url}')`;
+    }
+
+    async resolveLevelArtStyle(card) {
+        if (!this.hasLevelArt(card)) return '';
+        const colorKey = card.getCardColorKey();
+        const names = Object.keys(levelArtPaths);
+        const declarations = await Promise.all(
+            names.map(name => this.levelArtDeclaration(name, colorKey))
+        );
+        return declarations.join('; ');
+    }
+
+    async updateLevelArt(card) {
+        const request = this.levelArtRequest = this.resolveLevelArtStyle(card);
+        const style = await request;
+        if (request !== this.levelArtRequest) return;
+        this.levelArtStyle = style;
+        this.requestRender();
+    }
+
     getTextStyle(card) {
         return [
             card.chopTop ? `--chop-top: ${card.chopTop}px` : '',
             card.chopBottom ? `--chop-bottom: ${card.chopBottom}px` : '',
             this.shouldCenter(card) ? 'text-align: center' : '',
+            this.levelArtStyle,
         ].filter(Boolean).join('; ');
     }
 
@@ -164,31 +203,5 @@ export default class TextModule extends CardMagicianModule {
                 <div class="flavor-text">${this.flavorHTML}</div>
             </auto-fit-text>`
         );
-    }
-
-    get levelArrowStyles() {
-        const colorKeys = ['a', 'b', 'c', 'g', 'm', 'r', 'u', 'w'];
-        return colorKeys.map(colorKey => {
-            const arrowPath = n => `arrows/level-${n}/${colorKey}.png`;
-            return `.color-${colorKey} {
-                --level-1-arrow: url("${this.resolveAsset(arrowPath(1))}");
-                --level-2-arrow: url("${this.resolveAsset(arrowPath(2))}");
-                --level-3-arrow: url("${this.resolveAsset(arrowPath(3))}");
-            }`;
-        }).join('\n\n');
-    }
-
-    get levelCircleStyles() {
-        const colorKeys = ['a', 'b', 'c', 'g', 'm', 'r', 'u', 'w'];
-        return colorKeys.map(colorKey => {
-            const circlePath = this.resolveAsset(`circles/${colorKey}.png`);
-            return `.color-${colorKey} {
-                --station-circle: url("${circlePath}");
-            }`;
-        }).join('\n\n');
-    }
-
-    async styles() {
-        return [this.levelArrowStyles, this.levelCircleStyles];
     }
 }

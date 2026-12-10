@@ -1,5 +1,4 @@
 :host {
-    --station-circle: 'none';
     --pt-bottom: 60px;
     --level-0-bg: 'none';
 }
@@ -65,7 +64,7 @@ module-container[module="Text"]:has(.station-level) {
         justify-content: center;
 
         div {
-            background-image: var(--station-circle);
+            background-image: var(--station-circle, var(--colored-station-circle));
             background-repeat: no-repeat;
             font-family: "Beleren Bold", serif;
             width: 30px;

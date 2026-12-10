@@ -2,9 +2,6 @@
     --level-1-bg: 'none';
     --level-2-bg: 'none';
     --level-3-bg: 'none';
-    --level-1-arrow: 'none';
-    --level-2-arrow: 'none';
-    --level-3-arrow: 'none';
     --level-1-pt: 'none';
     --level-2-pt: 'none';
     --level-3-pt: 'none';
@@ -116,7 +113,7 @@ module-container[module="Text"]:has(.creature-level) {
     background-image: var(--level-1-bg);
 
     .level-arrow {
-        background-image: var(--level-1-arrow);
+        background-image: var(--level-1-arrow, var(--colored-level-1-arrow));
     }
 
     .pt-text {
@@ -128,7 +125,7 @@ module-container[module="Text"]:has(.creature-level) {
     background-image: var(--level-2-bg);
 
     .level-arrow {
-        background-image: var(--level-2-arrow);
+        background-image: var(--level-2-arrow, var(--colored-level-2-arrow));
     }
 
     .pt-text {
@@ -140,7 +137,7 @@ module-container[module="Text"]:has(.creature-level) {
     background-image: var(--level-3-bg);
 
     .level-arrow {
-        background-image: var(--level-3-arrow);
+        background-image: var(--level-3-arrow, var(--colored-level-3-arrow));
     }
 
     .pt-text {
