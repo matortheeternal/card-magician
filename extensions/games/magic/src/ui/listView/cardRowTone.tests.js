@@ -1,4 +1,4 @@
-import { ManaCost } from 'mana-scribe';
+import { ManaCost, symbolRegistry } from 'mana-scribe';
 import cardRowTone from './cardRowTone.js';
 
 function card(front) {
@@ -36,5 +36,15 @@ describe('card row tone', () => {
             .toBe('artifact');
         expect(cardRowTone(card({ manaCost: '{10}', superType: 'Creature' })))
             .toBe('colorless');
+    });
+
+    it('gives a custom color its own tone', () => {
+        symbolRegistry.addColor({ id: 'O', name: 'Orange' });
+        try {
+            expect(cardRowTone(card({ manaCost: '{O}', superType: 'Instant' })))
+                .toBe('custom-o');
+        } finally {
+            symbolRegistry.remove('O');
+        }
     });
 });

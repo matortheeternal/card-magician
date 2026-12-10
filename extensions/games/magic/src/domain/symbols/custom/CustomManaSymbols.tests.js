@@ -125,6 +125,7 @@ describe('Custom mana symbols', () => {
         expect(customSymbols.customColor('o').color).toBe('#ff8800');
         expect(customSymbols.customColor('m')).toBeNull();
         expect(customSymbols.customColor('w')).toBeNull();
+        expect(customSymbols.customColors.map(symbol => symbol.id)).toEqual(['O']);
     });
 
     it('leaves built-in symbols to the asset renderer', async () => {

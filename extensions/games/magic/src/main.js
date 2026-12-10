@@ -1,8 +1,7 @@
 import { initializeCardFace } from './domain/cardTraits/initializeCardFace.js';
 import * as textStructures from './domain/cardTraits/textStructures.js';
 import './ui/editSetSymbol/editSetSymbol.css';
-import cardRowTone from './ui/listView/cardRowTone.js';
-import './ui/listView/cardRowTones.css';
+import cardRowTone, { updateCustomRowTones } from './ui/listView/cardRowTone.js';
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';
 import CardInspector from './domain/inspections/CardInspector.js';
@@ -235,6 +234,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         await this.customManaSymbols.refresh().catch(error => {
             log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
         });
+        updateCustomRowTones(this.customManaSymbols.customColors);
         await this.stamps.refresh();
         this.watermarks.changed();
         this.borderColors.changed();
