@@ -3,9 +3,7 @@ import * as textStructures from './domain/cardTraits/textStructures.js';
 import cardRowTone, { updateCustomRowTones } from './ui/listView/cardRowTone.js';
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';
-import CardInspector from './domain/inspections/CardInspector.js';
-import pieInspections from './domain/inspections/pieInspections.js';
-import { CARD_INSPECTIONS } from './domain/inspections/cardInspections.js';
+import { registerInspections } from './domain/inspections/registerInspections.js';
 import Magic from '@sigil-sifter/magic';
 import CardMagicianMagic from '@sigil-sifter/magic-cm';
 import CardMagicianCard from '@sigil-sifter/magic-cm/card';
@@ -93,7 +91,6 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.symbols = new MagicSymbols(this);
         this.textStructures = textStructures;
         this.oracleAssistance = new OracleAssistance();
-        this.cardInspector = new CardInspector();
         this.tagRelationships = {
             canonicalTag, effectiveTags, equivalentTags, inheritedTagSources, specificTags
         };
@@ -123,8 +120,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.loadWatermarks();
         this.loadBorderColors();
         this.autoNumberCards = autoNumberCards;
-        for (const inspection of [...pieInspections(), ...CARD_INSPECTIONS])
-            this.registerInspection(inspection);
+        registerInspections(this);
         registerSettings(this);
         this.#updateMtgLanguage = this.registerLanguage(
             'mtg', () => mtg([], this.isKeyword), await this.loadFile('hljsMtg.css')
