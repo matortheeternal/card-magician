@@ -1,7 +1,7 @@
 # Extension compatibility
 
 An extension declares which Card Magician versions it supports in its manifest
-(`game.json`, `module.json`, `template.json` or `exporter.json`):
+(`game.json`, `module.json`, `template.json`, `exporter.json` or `cardskin.json`):
 
 ```json
 {

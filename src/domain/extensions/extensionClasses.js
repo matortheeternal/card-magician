@@ -153,4 +153,15 @@ export class TemplateExtension extends Extension {
     static metadataFile = 'template.json';
 }
 
-export default [GameExtension, CardPartExtension, ExporterExtension, TemplateExtension];
+export class CardskinExtension extends Extension {
+    static category = 'cardskins';
+    static metadataFile = 'cardskin.json';
+}
+
+export default [
+    GameExtension,
+    CardPartExtension,
+    ExporterExtension,
+    TemplateExtension,
+    CardskinExtension
+];

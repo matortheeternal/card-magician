@@ -6,7 +6,8 @@ const MAJOR_MINOR_PATTERN = /^\d+\.\d+$/;
 export const maxPackage = 300 * 1024 * 1024;
 export const kinds = {
     game: ['games', 'game.json'], cardpart: ['cardparts', 'module.json'],
-    template: ['templates', 'template.json'], exporter: ['exporters', 'exporter.json']
+    template: ['templates', 'template.json'], exporter: ['exporters', 'exporter.json'],
+    cardskin: ['cardskins', 'cardskin.json']
 };
 export const manifests = new Set(Object.values(kinds).map(([, name]) => name));
 

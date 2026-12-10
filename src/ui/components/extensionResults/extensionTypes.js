@@ -5,6 +5,7 @@ export function extensionTypeLabels() {
         ['game', L`Games`],
         ['template', L`Templates`],
         ['cardpart', L`Cardparts`],
+        ['cardskin', L`Cardskins`],
         ['exporter', L`Exporters`]
     ]);
 }

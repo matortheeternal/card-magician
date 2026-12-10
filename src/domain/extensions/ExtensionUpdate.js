@@ -2,7 +2,8 @@ import semver from 'semver';
 import { normalizeVersion } from './extensionMetadata.js';
 
 const categories = {
-    game: 'games', cardpart: 'cardparts', template: 'templates', exporter: 'exporters'
+    game: 'games', cardpart: 'cardparts', template: 'templates', exporter: 'exporters',
+    cardskin: 'cardskins'
 };
 
 export default class ExtensionUpdate {

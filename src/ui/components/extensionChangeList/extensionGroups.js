@@ -6,6 +6,7 @@ const GROUPS = [
     { category: 'games', label: L`Games` },
     { category: 'cardparts', label: L`Cardparts` },
     { category: 'templates', label: L`Templates` },
+    { category: 'cardskins', label: L`Cardskins` },
     { category: 'exporters', label: L`Exporters` }
 ];
 
