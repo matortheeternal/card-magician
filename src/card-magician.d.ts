@@ -29,6 +29,7 @@ export type { default as Serializer } from './domain/projects/serializers/Serial
 export type { default as SerializerAdapter } from './domain/projects/adapters/SerializerAdapter.js';
 export type { default as MountedDirectory } from './shared/MountedDirectory.js';
 export type { default as ImageOp } from './domain/graphics/ImageOp.js';
+export type { default as Cardskin } from './domain/cardskins/Cardskin.js';
 export type { default as DOMBuilder } from './domain/card/DomBuilder.js';
 export type Column = Record<string, unknown>;
 export type CacheLocation = {

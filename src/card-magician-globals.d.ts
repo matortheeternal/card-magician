@@ -35,6 +35,7 @@ declare global {
     type SerializerAdapter = import('./card-magician.js').SerializerAdapter;
     type MountedDirectory = import('./card-magician.js').MountedDirectory;
     type ImageOp = import('./card-magician.js').ImageOp;
+    type Cardskin = import('./card-magician.js').Cardskin;
     type DOMBuilder = import('./card-magician.js').DOMBuilder;
     type Column = import('./card-magician.js').Column;
     type Inspection = import('./card-magician.js').Inspection;

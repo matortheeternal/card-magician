@@ -7,6 +7,7 @@ import { MSE_GAME } from './domain/import/mse/importMse.js';
 import imageCache from './domain/graphics/ImageCache.js';
 import platform from './shared/platformAdapter.js';
 import { loadExporters } from './domain/export/exporterManager.js';
+import { loadCardskins } from './domain/cardskins/cardskinRegistry.js';
 import { loadScripts } from './domain/scripts/scriptManager.js';
 import { initializeAppearance } from './ui/appearance/appearance.js';
 import { initializeLayout } from './ui/layout/workspaceLayout.js';
@@ -101,6 +102,8 @@ async function loadWorkspaceResources() {
     await loadTemplates();
     startupLog.debug('Loading exporters');
     await loadExporters();
+    startupLog.debug('Loading cardskins');
+    await loadCardskins();
     startupLog.debug('Loading scripts');
     await loadScripts();
     startupLog.debug('Preloading image cache');

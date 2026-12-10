@@ -14,6 +14,7 @@ import hljs from 'highlight.js';
 import * as styleManager from '../../ui/systems/styleManager.js';
 import { manageCollection, manageProjectCollection } from '../../shared/storageUtils.js';
 import StatisticsRegistry from '../statistics/StatisticsRegistry.js';
+import { getCardskin } from '../cardskins/cardskinRegistry.js';
 
 const POKER_PRINT_SIZE = Object.freeze({ width: 63.5, height: 88.9 });
 
@@ -205,6 +206,18 @@ export default class CardMagicianGame {
      */
     manageProjectCollection(options) {
         return manageProjectCollection(options);
+    }
+
+    /**
+     * Returns an installed cardskin. A cardskin's files mirror the assets folders
+     * of the cardparts it restyles: `<cardpart id>/<asset path>`.
+     *
+     * @param {string} id - The cardskin's extension ID.
+     * @returns {Cardskin|undefined} The cardskin, or undefined when no installed
+     * cardskin has the ID.
+     */
+    getCardskin(id) {
+        return getCardskin(id);
     }
 
     /**
