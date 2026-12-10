@@ -9,7 +9,8 @@ const TEST_CARDSKIN = {
     id: 'smoke/silver',
     name: 'Smoke Silver',
     gameId: 'magic',
-    metadata: { colors: { i: { name: 'Silver', color: '#9c92b3' } } }
+    metadata: { colors: { i: { name: 'Silver', color: '#9c92b3' } } },
+    pie: () => null
 };
 
 function typeInto(editor, fieldId, value) {
@@ -77,9 +78,9 @@ describe('Custom colors', () => {
         await eventually(() => parseTypes('{I}')[0] === 'coloredMana');
         const fieldIds = [...enabled.querySelectorAll('form-field')]
             .map(field => field.getAttribute('field-id'));
-        expect(fieldIds).toEqual(['symbol']);
+        expect(fieldIds).toEqual(['symbol', 'checkColorPie']);
         expect(enabled.symbol).toEqual(jasmine.objectContaining({
-            name: 'Silver', symbol: 'I', enabled: true,
+            name: 'Silver', symbol: 'I', enabled: true, checkColorPie: false,
             cardskin: { id: 'smoke/silver', color: 'i' }
         }));
         expect(enabled.symbol.color).toBeUndefined();

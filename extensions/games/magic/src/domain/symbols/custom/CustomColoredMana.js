@@ -46,7 +46,7 @@ export default class CustomColoredMana extends CustomSymbol {
     }
 
     get checksColorPie() {
-        return Boolean(this.pie || this.item.checkColorPie);
+        return this.item.checkColorPie ?? Boolean(this.pie);
     }
 
     get face() {

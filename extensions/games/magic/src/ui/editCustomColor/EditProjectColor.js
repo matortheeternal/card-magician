@@ -27,10 +27,7 @@ export default class EditProjectColor extends EditCustomColor {
                 options: recolorBaseOptions()
             },
             { id: 'glyph', type: 'compactImage', label: L`Glyph` },
-            {
-                id: 'checkColorPie', type: 'switch', size: 'small',
-                label: L`Include in color pie inspections`
-            }
+            this.colorPieField
         ];
     }
 

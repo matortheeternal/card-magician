@@ -1,6 +1,8 @@
 import EditCustomManaSymbol from '../editCustomManaSymbol/EditCustomManaSymbol.js';
 import CustomColoredMana from '../../domain/symbols/custom/CustomColoredMana.js';
 
+const L = localize('edit-custom-color');
+
 export default class EditCustomColor extends EditCustomManaSymbol {
     static kind = CustomColoredMana;
     #entry = null;
@@ -21,6 +23,13 @@ export default class EditCustomColor extends EditCustomManaSymbol {
             enabled: this.enabledSwitch.checked
         }));
         this.on('cm-field-changed', () => this.renderName());
+    }
+
+    get colorPieField() {
+        return {
+            id: 'checkColorPie', type: 'switch', size: 'small',
+            label: L`Include in color pie inspections`
+        };
     }
 
     get enabledSwitch() {

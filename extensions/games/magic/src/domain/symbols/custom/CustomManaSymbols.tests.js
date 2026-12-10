@@ -173,6 +173,26 @@ describe('Custom mana symbols', () => {
         }
     });
 
+    it('checks the pie of a cardskin color with one unless turned off', async () => {
+        const skin = { metadata: { colors: {} }, glyphUrl: () => null, pie: () => ({}) };
+        const previousGame = window.activeGame;
+        window.activeGame = { getCardskin: () => skin };
+        try {
+            const cardskin = { id: 'voyager', color: 'i' };
+            await register(
+                { symbol: 'I', name: 'Silver', enabled: true, cardskin },
+                {
+                    symbol: 'V', name: 'Vapor', enabled: true, cardskin,
+                    checkColorPie: false
+                }
+            );
+            expect(customSymbols.customColor('i').checksColorPie).toBeTrue();
+            expect(customSymbols.customColor('v').checksColorPie).toBeFalse();
+        } finally {
+            window.activeGame = previousGame;
+        }
+    });
+
     it('leaves built-in symbols to the asset renderer', async () => {
         await register({ symbol: 'O', name: 'Orange', enabled: true });
         for (const text of ['{W}', '{W/U}', '{2/W}', '{T}', '{E}'])

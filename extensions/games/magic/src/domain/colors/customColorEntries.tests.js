@@ -1,14 +1,15 @@
 import customColorEntries from './customColorEntries.js';
 
-function cardskin(id, colors) {
-    return { id, name: `${id} skin`, metadata: { colors } };
+function cardskin(id, colors, pies = {}) {
+    const pie = key => pies[key] ?? null;
+    return { id, name: `${id} skin`, metadata: { colors }, pie };
 }
 
 describe('Custom color entries', () => {
     const silverSkin = cardskin('voyager', {
         i: { name: 'Silver', color: '#9c92b3' },
         p: { color: '#c05bd4' }
-    });
+    }, { i: { tiers: {} } });
 
     it('lists cardskin colors before project colors', () => {
         const orange = { name: 'Orange', enabled: true };
@@ -41,9 +42,15 @@ describe('Custom color entries', () => {
         entry.setEnabled(true, manager);
         expect(entry.item).toEqual({
             name: 'Silver', enabled: true, symbol: 'I',
-            cardskin: { id: 'voyager', color: 'i' }
+            cardskin: { id: 'voyager', color: 'i' }, checkColorPie: true
         });
         entry.setEnabled(false, manager);
         expect(entry.item.enabled).toBeFalse();
+    });
+
+    it('leaves color pie inspections off for cardskin colors without a pie', () => {
+        const [, purple] = customColorEntries([], [silverSkin]);
+        purple.setEnabled(true, { create: name => ({ name, enabled: true }) });
+        expect(purple.item.checkColorPie).toBeFalse();
     });
 });
