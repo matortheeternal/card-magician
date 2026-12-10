@@ -413,7 +413,7 @@ describe('Card editing', () => {
         highlighted.dispatchEvent(new PointerEvent('pointerover', {
             bubbles: true, clientX: window.innerWidth - 1, clientY: window.innerHeight - 1
         }));
-        expect(popup.matches(':popover-open')).toBeTrue();
+        await cmTest.eventually(() => popup.matches(':popover-open'));
         expect(getComputedStyle(popup).fontFamily)
             .toBe(getComputedStyle(document.body).fontFamily);
         expect(popup.textContent).toContain('is now written');
@@ -454,8 +454,9 @@ describe('Card editing', () => {
            (await cmTest.eventually(mark)).dispatchEvent(new PointerEvent('pointerover', {
                bubbles: true, clientX: 100, clientY: 100
            }));
-           const ignore = [...popup.querySelectorAll('footer sl-button')].find(button =>
-               button.textContent === 'Ignore this occurrence');
+           const ignore = await cmTest.eventually(() =>
+               [...popup.querySelectorAll('footer sl-button')].find(button =>
+                   button.textContent === 'Ignore this occurrence'));
            await cmTest.click(ignore);
            await cmTest.eventually(() => !mark());
            await flushCard();

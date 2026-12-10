@@ -11,11 +11,26 @@ function targetFor(event) {
     return event.target.closest?.(TARGET);
 }
 
-function openPopup(form, anchor, findings, hover = false) {
-    const target = anchor.closest('cm-input')?.input ?? anchor;
+function shownFindings(findings) {
     const specific = mostSpecificInspection(findings);
-    const shown = specific ? [specific] : findings;
-    form.inspectionPopup.open(anchor, shown, { target, hover });
+    return specific ? [specific] : findings;
+}
+
+function placementTarget(anchor) {
+    return anchor.closest('cm-input')?.input ?? anchor;
+}
+
+function openPopup(form, anchor, findings) {
+    const target = placementTarget(anchor);
+    form.inspectionPopup.open(anchor, shownFindings(findings), { target });
+}
+
+function hoverPopup(form, event) {
+    const target = targetFor(event);
+    if (!target || event.buttons !== 0) return;
+    const findings = shownFindings(findingsAt(target));
+    form.inspectionPopup.hoverAnchor(target, findings,
+                                     { target: placementTarget(target) });
 }
 
 const inspectionActions = {
@@ -35,12 +50,10 @@ function onKey(event, form) {
 }
 
 export default function bindInspectionInteractions(form) {
-    const hover = event => {
-        const target = targetFor(event);
-        if (target) openPopup(form, target, findingsAt(target), true);
-    };
+    const hover = event => hoverPopup(form, event);
     form.on('pointerover', hover);
     form.on('pointermove', hover);
+    form.on('pointerdown', () => form.inspectionPopup.dismissHover());
     form.on('pointerout', event => {
         const target = targetFor(event);
         if (!target || target.contains(event.relatedTarget)) return;

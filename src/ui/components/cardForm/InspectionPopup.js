@@ -5,6 +5,13 @@ import ReactiveComponent from '../ReactiveComponent.js';
 const L = localize('card-form');
 const POINTER_GAP = 5;
 const CLOSE_DELAY = 220;
+const SMOKE_TESTING = appEnvironment.args.includes('--run-smoke-tests');
+const HOVER_DELAY = SMOKE_TESTING ? 30 : 600;
+
+function sameFindings(first, second) {
+    return first.length === second.length
+        && first.every((finding, index) => finding === second[index]);
+}
 
 function action(label, callback) {
     const button = document.createElement('sl-button');
@@ -20,7 +27,10 @@ function action(label, callback) {
 
 export default class InspectionPopup extends ReactiveComponent {
     #timer;
+    #hoverTimer;
+    #hoverAnchor;
     #anchor;
+    #findings = [];
     #placementAnchor;
     #scrollRegion;
     #hover;
@@ -54,6 +64,7 @@ export default class InspectionPopup extends ReactiveComponent {
     disconnectedCallback() {
         super.disconnectedCallback();
         this.keepOpen();
+        this.cancelHover();
         this.#observer.disconnect();
         window.removeEventListener('resize', this.#resize);
         window.removeEventListener('scroll', this.#resize, true);
@@ -66,11 +77,51 @@ export default class InspectionPopup extends ReactiveComponent {
         return this.querySelector('sl-button');
     }
 
+    get hasSelection() {
+        const selection = document.getSelection();
+        return !selection.isCollapsed && this.contains(selection.anchorNode);
+    }
+
+    get isHoverOpen() {
+        return this.#hover && this.matches(':popover-open');
+    }
+
     keepOpen() {
         clearTimeout(this.#timer);
     }
 
+    cancelHover() {
+        clearTimeout(this.#hoverTimer);
+        this.#hoverAnchor = null;
+    }
+
+    hoverAnchor(anchor, findings, options) {
+        if (this.isHoverOpen && sameFindings(findings, this.#findings))
+            return this.adoptAnchor(anchor);
+        if (this.#bridge || anchor === this.#hoverAnchor) return;
+        if (anchor === this.#anchor && this.matches(':popover-open')) return;
+        this.cancelHover();
+        this.#hoverAnchor = anchor;
+        this.#hoverTimer = setTimeout(() => {
+            this.#hoverAnchor = null;
+            this.open(anchor, findings, { ...options, hover: true });
+        }, HOVER_DELAY);
+    }
+
+    adoptAnchor(anchor) {
+        this.cancelHover();
+        this.#bridge = null;
+        this.#anchor = anchor;
+        this.keepOpen();
+    }
+
+    dismissHover() {
+        this.cancelHover();
+        if (this.isHoverOpen) this.close();
+    }
+
     leaveAnchor(anchor, event) {
+        if (anchor === this.#hoverAnchor) this.cancelHover();
         if (anchor !== this.#anchor || !this.#hover || !this.matches(':popover-open'))
             return;
         const point = { x: event.clientX, y: event.clientY };
@@ -109,10 +160,12 @@ export default class InspectionPopup extends ReactiveComponent {
     leave() {
         this.keepOpen();
         if (!this.#hover || this.#pressedPointer !== undefined) return;
+        if (this.hasSelection) return;
         this.#timer = setTimeout(() => this.close(), CLOSE_DELAY);
     }
 
     close(restoreFocus = false) {
+        this.cancelHover();
         this.#bridge = null;
         this.#pressedPointer = undefined;
         this.keepOpen();
@@ -147,10 +200,10 @@ export default class InspectionPopup extends ReactiveComponent {
 
     open(anchor, findings, options = {}) {
         this.keepOpen();
-        const openOnAnchor = anchor === this.#anchor && this.matches(':popover-open');
-        if (options.hover && (openOnAnchor || this.#bridge)) return;
+        this.cancelHover();
         this.#bridge = null;
         this.#anchor = anchor;
+        this.#findings = findings;
         this.#hover = options.hover;
         this.#placementAnchor = options.target ?? anchor;
         this.#scrollRegion = options.scrollRegion;
