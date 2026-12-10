@@ -18,6 +18,7 @@ import {
 import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import CardContextMenu from '../../menus/CardContextMenu.js';
 import { moveCardsToProject } from '../../../domain/projects/cardMover.js';
+import { describeSort } from './sortStatus.js';
 
 const L = localize('card-list');
 const report = createReporter({ unit: 'CardList' });
@@ -240,13 +241,7 @@ export default class CardList extends ReactiveComponent {
             ? `Showing ${visibleCount} / `
             : '';
         const totalCardsStr = `${totalCount} cards`;
-        const sortCols = this.listView.activeColumns
-            .filter(col => Boolean(col.sort))
-            .sort((a, b) => a.sort.priority - b.sort.priority)
-            .map(col => `${col.label} ${col.sort.direction === 'asc' ? '↑' : '↓'}`);
-        const sortStr = sortCols.length
-            ? `, sorted by ${sortCols.join(', ')}`
-            : '';
+        const sortStr = describeSort(this.listView.activeColumns);
         const primaryStatus = [filterStr, totalCardsStr, sortStr].join('');
         const secondaryStatus = this.listView.selection.length
             ? `${this.listView.selection.length} selected`
