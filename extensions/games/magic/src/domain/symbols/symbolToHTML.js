@@ -1,7 +1,9 @@
+import { colorKeys } from '../colors/colorOrder.js';
+
 const rawSymbolTypes = ['typedMana', 'tap', 'untap', 'energy'];
 
 export function getKey(sym) {
-    const order = 'wubrgc';
+    const order = [...colorKeys(), 'c'];
     if (rawSymbolTypes.includes(sym.type))
         return sym.raw.toLowerCase();
     if (sym.colors.length === 0) return 'c';

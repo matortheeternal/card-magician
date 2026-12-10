@@ -1,5 +1,6 @@
 import { isArtifact, isLand, getImplicitLandSymbols } from './cardTraits/cardTypes.js';
 import { ActivationCost, ManaCost, symbolRegistry } from 'mana-scribe';
+import { colorKeys, isColorKey } from './colors/colorOrder.js';
 
 const MANA_SYMBOL_PATTERN = /{[^{}]+}/g;
 const REMINDER_TEXT_PATTERN = /\([^()]*\)/g;
@@ -14,10 +15,6 @@ const colorNames = {
 
 function colorName(char) {
     return colorNames[char] ?? symbolRegistry.colors.get(char.toUpperCase())?.name;
-}
-
-function colorOrder() {
-    return symbolRegistry.colorKeys.map(key => key.toLowerCase());
 }
 
 function addColor(colors, colorCharacter, sourceKey = 'normal') {
@@ -98,7 +95,7 @@ export default class ColorIdentity {
     getColorsFromOverride() {
         const colors = {};
         this.override.split('').forEach(char => {
-            if (!colorNames[char]) return;
+            if (!isColorKey(char)) return;
             addColor(colors, char, 'override');
         });
         return colors;
@@ -108,7 +105,7 @@ export default class ColorIdentity {
         const colors = this.override
             ? this.getColorsFromOverride()
             : this.getColorsFromSources();
-        return colorOrder().reduce((acc, c) => {
+        return colorKeys().reduce((acc, c) => {
             if (colors[c]) acc.push(colors[c]);
             return acc;
         }, []);

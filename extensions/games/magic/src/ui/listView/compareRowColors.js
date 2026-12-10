@@ -1,15 +1,10 @@
 import { getCardFaceColors } from '../../domain/ColorIdentity.js';
 import { getCardModels } from '../../domain/cardModels.js';
-
-const colorIndices = 'WUBRG';
+import { colorIndex } from '../../domain/colors/colorOrder.js';
 
 function extractFaceColors(face) {
     if (!face) return [];
     return getCardFaceColors(face).map(c => c.char.toUpperCase());
-}
-
-export function colorIndex(color) {
-    return (colorIndices.indexOf(color) + 1) || 10;
 }
 
 function extractRowColors(card) {

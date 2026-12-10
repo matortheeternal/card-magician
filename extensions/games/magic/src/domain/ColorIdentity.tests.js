@@ -73,6 +73,15 @@ describe('custom colors', () => {
         expect(ColorIdentity.fromCardFace(face).colorKey(face)).toBe('o');
     });
 
+    it('accepts custom colors in a color override', () => {
+        const face = { manaCost: ManaCost.parse('{2}') };
+        const overridden = ColorIdentity.fromCardFace(face);
+        overridden.setOverride('ol');
+        expect(overridden.colors.map(color => color.char)).toEqual(['o']);
+        expect(overridden.isLand()).toBeTrue();
+        expect(overridden.colorKey(face)).toBe('o');
+    });
+
     it('blends hybrids of base and custom colors', () => {
         const hybrid = identity('{W/O}');
         expect(hybrid.isHybrid()).toBeTrue();

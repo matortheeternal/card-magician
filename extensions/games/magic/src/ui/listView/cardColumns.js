@@ -1,7 +1,8 @@
 import ColorIdentity from '../../domain/ColorIdentity.js';
 import { getCardFaces, getCardModels } from '../../domain/cardModels.js';
 import { getPrimaryType } from '../../domain/cardTraits/cardTypes.js';
-import { colorIndex, compareColorLists } from './compareRowColors.js';
+import { compareColorLists } from './compareRowColors.js';
+import { colorIndex } from '../../domain/colors/colorOrder.js';
 import { collect, collectMap } from './faceValues.js';
 
 const L = localize('game-magic-columns');
