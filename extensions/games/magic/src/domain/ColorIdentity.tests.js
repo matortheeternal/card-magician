@@ -1,5 +1,5 @@
 import ColorIdentity, { getCardFaceColors } from './ColorIdentity.js';
-import { ManaCost } from 'mana-scribe';
+import { ManaCost, symbolRegistry } from 'mana-scribe';
 
 describe('card face colors', () => {
     function colors(face) {
@@ -51,5 +51,31 @@ describe('card face colors', () => {
             superType: 'Creature', manaCost: ManaCost.parse('1W'),
             rulesText: '{T}: Add {G}.'
         })).toEqual(['w']);
+    });
+});
+
+describe('custom colors', () => {
+    function identity(cost) {
+        return ColorIdentity.fromCardFace({ manaCost: ManaCost.parse(cost) });
+    }
+
+    beforeEach(() => symbolRegistry.addColor({ id: 'O', name: 'Orange' }));
+    afterEach(() => symbolRegistry.remove('O'));
+
+    it('includes custom colors after the base colors', () => {
+        const { colors } = identity('{O}{W}');
+        expect(colors.map(color => color.char)).toEqual(['w', 'o']);
+        expect(colors[1].name).toBe('Orange');
+    });
+
+    it('uses a mono custom color as the card color key', () => {
+        const face = { manaCost: ManaCost.parse('{2}{O}') };
+        expect(ColorIdentity.fromCardFace(face).colorKey(face)).toBe('o');
+    });
+
+    it('blends hybrids of base and custom colors', () => {
+        const hybrid = identity('{W/O}');
+        expect(hybrid.isHybrid()).toBeTrue();
+        expect(hybrid.colors.map(color => color.char)).toEqual(['w', 'o']);
     });
 });
