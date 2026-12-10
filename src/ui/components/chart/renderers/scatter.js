@@ -1,7 +1,7 @@
 import { select } from 'd3-selection';
 import { scaleBand, scaleLinear } from 'd3-scale';
 import { line } from 'd3-shape';
-import { bindChartSelection } from '../chartSelection.js';
+import { bindChartAction, bindChartSelection } from '../chartSelection.js';
 import { svgCategoryPaint } from '../categoryPaint.js';
 import { chartTooltipPosition, createLinesTooltip } from '../chartTooltip.js';
 import { leftMargin } from './series.js';
@@ -89,6 +89,27 @@ function drawMedianLine(svg, { x, y, data }) {
             .y(point => y(point.value))(points));
 }
 
+function drawColumnRegion(svg, column, { x, data, activate }) {
+    const gap = x.step() - x.bandwidth();
+    const region = svg.append('rect').attr('class', 'stats-hit-region')
+        .attr('x', x(column) - gap / 2).attr('y', MARGIN.top)
+        .attr('width', x.step()).attr('height', HEIGHT - MARGIN.bottom - MARGIN.top)
+        .attr('fill', 'transparent');
+    const { id, label } = data.columns[column];
+    bindChartSelection(region.node(), { column: id }, activate,
+                       `${data.columnLabel} ${label}`);
+}
+
+function drawColumnRegions(svg, context) {
+    for (const column of context.data.columns.keys())
+        drawColumnRegion(svg, column, context);
+}
+
+function bindPointAction(mark, point, openRecord, label) {
+    if (!openRecord) return;
+    bindChartAction(mark.node(), () => openRecord(point.record), L`Open card: ${label}`);
+}
+
 function pointExplanation(field, point, data) {
     const explanation = field.explain?.(point.record);
     const title = explanation?.title ?? data.rows[point.row].label;
@@ -97,16 +118,15 @@ function pointExplanation(field, point, data) {
 }
 
 function drawPoint(group, point, context) {
-    const { y, data, field, tooltip, activate } = context;
+    const { y, data, field, tooltip, openRecord } = context;
     const { title, lines } = pointExplanation(field, point, data);
     const show = event => tooltip.show(title, lines, ...chartTooltipPosition(event));
     const mark = group.append('circle').attr('class', 'stats-scatter-point')
         .attr('cx', point.x).attr('cy', y(point.value)).attr('r', POINT_RADIUS)
         .on('pointerenter pointermove focus', show)
         .on('pointerleave blur', tooltip.hide);
-    bindChartSelection(mark.node(), {
-        row: data.rows[point.row].id, column: data.columns[point.column].id
-    }, activate, `${title}: ${data.formatValue(point.value)}`);
+    const label = `${title}: ${data.formatValue(point.value)}`;
+    bindPointAction(mark, point, openRecord, label);
 }
 
 function drawPoints(svg, points, context) {
@@ -121,7 +141,8 @@ function drawPoints(svg, points, context) {
     }
 }
 
-function renderScatter(container, data, { width, definition, context, activate }) {
+function renderScatter(container, data, options) {
+    const { width, definition, context, activate, openRecord } = options;
     const field = requireField(definition, context.registry);
     const points = collectPoints(data, field);
     const y = yScale(points, data.columnTotals);
@@ -134,9 +155,10 @@ function renderScatter(container, data, { width, definition, context, activate }
         .attr('viewBox', `0 0 ${width} ${HEIGHT}`)
         .attr('role', 'group').attr('aria-label', definition.title || field.label);
     drawAxes(svg, { x, y, width, left, data, ticks, field });
+    drawColumnRegions(svg, { x, data, activate });
     drawMedianLine(svg, { x, y, data });
     const tooltip = createLinesTooltip(container);
-    drawPoints(svg, points, { y, data, field, tooltip, activate });
+    drawPoints(svg, points, { y, data, field, tooltip, openRecord });
     return tooltip;
 }
 

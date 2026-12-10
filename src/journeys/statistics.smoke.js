@@ -295,6 +295,7 @@ describe('Statistics', () => {
         await addCard({ name, manaCost: '1G', superType: 'Creature' });
         await setCardFields({ power: size, toughness: size });
         await flushCard();
+        return selectedProjectCard;
     }
 
     async function showPowerCurve() {
@@ -309,18 +310,38 @@ describe('Statistics', () => {
         expect(tooltip.hidden).toBeFalse();
         expect(tooltip.textContent).toContain('Giant');
         expect(tooltip.textContent).toContain('Power 5 or more +1');
+        return points;
+    }
+
+    function selectPowerColumn(panel) {
+        const { viewport } = chart('power-curve');
+        const regions = viewport.querySelectorAll('.stats-hit-region');
+        const region = [...regions].find(item => (
+            item.getAttribute('aria-label').endsWith(' 2')
+        ));
+        region.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        expect(panel.source.textContent).toBe('Creature power curve');
+        expect(listedNames(panel)).toEqual(['Bear', 'Cub', 'Giant']);
+    }
+
+    async function openPowerPoint(point, target) {
+        point.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await eventually(() => selectedProjectCard === target);
+        expect(workspaceTabs().activeTab.panel).toBe('cards');
     }
 
     it('scores creatures and their power outliers on the power page', async () => {
-        await addCreature('Bear', '2');
+        const bear = await addCreature('Bear', '2');
         await addCreature('Cub', '2');
         await addCreature('Giant', '6');
-        await openStatistics();
+        const panel = await openStatistics();
         try {
-            await showPowerCurve();
+            const points = await showPowerCurve();
             const outliers = chart('power-outliers');
             await eventually(() => outliers.data?.rows.length === 1);
             expect(outliers.data.rows[0].label).toBe('Giant (mana value 2)');
+            selectPowerColumn(panel);
+            await openPowerPoint(points[0], bear);
         } finally {
             pageButton('project').click();
         }
