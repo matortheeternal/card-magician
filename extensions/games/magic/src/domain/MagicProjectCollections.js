@@ -5,7 +5,7 @@ import CardStamps from './stamps/CardStamps.js';
 import BorderColors from './borders/BorderColors.js';
 import stampKinds from './stamps/stampKinds.js';
 import { collectionReferences } from './references/referenceRegistry.js';
-import { updateCustomRowTones } from '../ui/listView/cardRowTone.js';
+import { updateCustomColorStyles } from '../ui/customColorStyles.js';
 
 export default class MagicProjectCollections {
     #project = null;
@@ -130,7 +130,7 @@ export default class MagicProjectCollections {
         await this.game.customManaSymbols.refresh().catch(error => {
             log('custom-mana-symbols').warn('Failed to load custom mana symbols', error);
         });
-        updateCustomRowTones(this.game.customManaSymbols.customColors);
+        updateCustomColorStyles(this.game.colors.custom);
         await this.game.stamps.refresh();
         this.game.watermarks.changed();
         this.game.borderColors.changed();

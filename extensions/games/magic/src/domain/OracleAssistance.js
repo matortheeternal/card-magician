@@ -129,9 +129,11 @@ export default class OracleAssistance {
 
     keywordTagStyles(project) {
         const keywords = projectDefinitions(project).keywords;
-        const key = JSON.stringify(keywords);
+        const colors = window.activeGame.colors;
+        const key = JSON.stringify([keywords, colors.keys]);
         if (key === this.#keywordStylesKey) return this.#keywordStyles;
-        this.#keywordStyles = projectKeywordTagStyles(keywords);
+        const styleOf = colorId => colors.get(colorId)?.tagStyle;
+        this.#keywordStyles = projectKeywordTagStyles(keywords, styleOf);
         this.#keywordStylesKey = key;
         return this.#keywordStyles;
     }

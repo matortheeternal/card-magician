@@ -1,18 +1,9 @@
 import { getCardFaceColors } from '../../domain/ColorIdentity.js';
 import { getCardModels } from '../../domain/cardModels.js';
 import { isArtifact, isLand } from '../../domain/cardTraits/cardTypes.js';
-import { customColorTone } from './customRowTones.js';
-
-export { updateCustomRowTones } from './customRowTones.js';
-
-const builtInTones = { w: 'white', u: 'blue', b: 'black', r: 'red', g: 'green' };
 
 function cardColorKeys(models) {
     return new Set(models.flatMap(model => getCardFaceColors(model).map(c => c.char)));
-}
-
-function colorTone(colorKey) {
-    return builtInTones[colorKey] ?? customColorTone(colorKey);
 }
 
 function colorlessTone(models) {
@@ -21,10 +12,10 @@ function colorlessTone(models) {
     return 'colorless';
 }
 
-export default function cardRowTone(card) {
+export default function cardRowTone(card, colors) {
     const models = getCardModels(card);
-    const colors = cardColorKeys(models);
-    if (colors.size > 1) return 'multicolor';
-    if (colors.size === 1) return colorTone([...colors][0]);
+    const keys = cardColorKeys(models);
+    if (keys.size > 1) return colors.multicolor.tone;
+    if (keys.size === 1) return colors.get([...keys][0])?.tone;
     return colorlessTone(models);
 }

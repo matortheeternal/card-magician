@@ -27,4 +27,14 @@ describe('project keyword tag styles', () => {
         expect(styles.get('gains-rally-cry')).toBe('ivory');
         expect(styles.has('gains-unused')).toBeFalse();
     });
+
+    it('resolves primary colors through the given style lookup', () => {
+        const styleOf = colorId => (colorId === 'O' ? 'custom-o' : undefined);
+        const styles = projectKeywordTagStyles([
+            { name: 'Blaze', tiers: { O: 'primary' } },
+            { name: 'Unknown', tiers: { X: 'primary' } }
+        ], styleOf);
+        expect(styles.get('gains-blaze')).toBe('custom-o');
+        expect(styles.get('gains-unknown')).toBe('neutral');
+    });
 });

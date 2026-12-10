@@ -3,8 +3,11 @@ import {
     canonicalTag
 } from 'oracle-of-pie';
 import tagAffinity from './oracleTagAffinity.json' with { type: 'json' };
+import { BASE_COLORS } from './colors/baseColors.js';
 
-const colorStyles = { W: 'ivory', U: 'blue', B: 'violet', R: 'red', G: 'green' };
+const NEUTRAL_STYLE = 'neutral';
+const baseTagStyles = new Map(BASE_COLORS.map(color =>
+    [color.key.toUpperCase(), color.tagStyle]));
 
 const styleOverrides = {
     neutral: [
@@ -57,9 +60,14 @@ const overrides = new Map();
 for (const [style, tags] of Object.entries(styleOverrides))
     tags.forEach(tag => overrides.set(tag, style));
 
-export function tierStyle(tiers = {}) {
+function baseTagStyle(colorId) {
+    return baseTagStyles.get(colorId);
+}
+
+export function tierStyle(tiers = {}, styleOf = baseTagStyle) {
     const primary = Object.keys(tiers).filter(color => tiers[color] === 'primary');
-    return primary.length === 1 ? colorStyles[primary[0]] : 'neutral';
+    if (primary.length !== 1) return NEUTRAL_STYLE;
+    return styleOf(primary[0]) ?? NEUTRAL_STYLE;
 }
 
 function keywordStyle(keyword) {
@@ -76,7 +84,7 @@ function addTagFamily(defaults, spec) {
 }
 
 function directStyle(tag) {
-    return overrides.get(tag) ?? colorStyles[tagAffinity[tag]] ?? 'neutral';
+    return overrides.get(tag) ?? baseTagStyle(tagAffinity[tag]) ?? NEUTRAL_STYLE;
 }
 
 const defaults = new Map();
@@ -97,5 +105,5 @@ export function defaultOracleTagStyle(tag) {
 }
 
 function familyStyle(tag) {
-    if (keywordTagFamilies.some(family => family.ownsTag(tag))) return 'neutral';
+    if (keywordTagFamilies.some(family => family.ownsTag(tag))) return NEUTRAL_STYLE;
 }

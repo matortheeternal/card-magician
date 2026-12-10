@@ -117,7 +117,7 @@ export default class MagicTheGathering extends CardMagicianGame {
     }
 
     cardRowTone(card) {
-        return cardRowTone(card);
+        return cardRowTone(card, this.colors);
     }
 
     get statisticsPages() {

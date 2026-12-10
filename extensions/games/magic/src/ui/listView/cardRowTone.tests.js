@@ -1,5 +1,11 @@
 import { ManaCost, symbolRegistry } from 'mana-scribe';
 import cardRowTone from './cardRowTone.js';
+import MagicColors from '../../domain/colors/MagicColors.js';
+
+const orange = { id: 'O', name: 'Orange', color: '#e07b39' };
+const customManaSymbols = { customColor: key => (key === 'o' ? orange : null) };
+const colors = new MagicColors({ resolveAsset: path => path, customManaSymbols });
+const tone = card => cardRowTone(card, colors);
 
 function card(front) {
     return { front: { ...front, manaCost: ManaCost.parse(front.manaCost ?? '') } };
@@ -7,13 +13,13 @@ function card(front) {
 
 describe('card row tone', () => {
     it('names the single color of a card', () => {
-        expect(cardRowTone(card({ manaCost: '{R}', superType: 'Instant' }))).toBe('red');
-        expect(cardRowTone(card({ manaCost: '{1}{U}', superType: 'Instant' })))
+        expect(tone(card({ manaCost: '{R}', superType: 'Instant' }))).toBe('red');
+        expect(tone(card({ manaCost: '{1}{U}', superType: 'Instant' })))
             .toBe('blue');
     });
 
     it('treats several colors as multicolor', () => {
-        expect(cardRowTone(card({ manaCost: '{R}{W}', superType: 'Instant' })))
+        expect(tone(card({ manaCost: '{R}{W}', superType: 'Instant' })))
             .toBe('multicolor');
     });
 
@@ -26,22 +32,22 @@ describe('card row tone', () => {
                     rulesText: '' }
             }
         };
-        expect(cardRowTone(split)).toBe('multicolor');
+        expect(tone(split)).toBe('multicolor');
     });
 
     it('distinguishes colorless lands, artifacts, and other cards', () => {
-        expect(cardRowTone(card({ superType: 'Land', rulesText: '{T}: Add {C}.' })))
+        expect(tone(card({ superType: 'Land', rulesText: '{T}: Add {C}.' })))
             .toBe('land');
-        expect(cardRowTone(card({ manaCost: '{1}', superType: 'Artifact' })))
+        expect(tone(card({ manaCost: '{1}', superType: 'Artifact' })))
             .toBe('artifact');
-        expect(cardRowTone(card({ manaCost: '{10}', superType: 'Creature' })))
+        expect(tone(card({ manaCost: '{10}', superType: 'Creature' })))
             .toBe('colorless');
     });
 
     it('gives a custom color its own tone', () => {
         symbolRegistry.addColor({ id: 'O', name: 'Orange' });
         try {
-            expect(cardRowTone(card({ manaCost: '{O}', superType: 'Instant' })))
+            expect(tone(card({ manaCost: '{O}', superType: 'Instant' })))
                 .toBe('custom-o');
         } finally {
             symbolRegistry.remove('O');
