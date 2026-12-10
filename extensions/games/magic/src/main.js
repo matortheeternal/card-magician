@@ -27,18 +27,9 @@ import baseCardFields from './baseCardFields.js';
 import MagicProject from './MagicProject.js';
 import MagicCard from './MagicCard.js';
 import MagicSymbols from './domain/symbols/MagicSymbols.js';
-import MagicProjectDetails from './ui/settings/MagicProjectDetails.js';
-import InspectionSettings from './ui/settings/inspections/InspectionSettings.js';
+import { registerSettings } from './ui/settings/registerSettings.js';
 import filterPresets from './ui/buildFilterModal/filterPresets.js';
-import MechanicSettings from './ui/settings/MechanicSettings.js';
-import MagicEditorSettings from './ui/settings/MagicEditorSettings.js';
-import SetIconEditorSettings from './ui/settings/SetIconEditorSettings.js';
-import FaceSymbolSettings from './ui/settings/FaceSymbolSettings.js';
-import CustomManaSymbolSettings from './ui/settings/CustomManaSymbolSettings.js';
-import CustomStampSettings from './ui/settings/CustomStampSettings.js';
-import CustomWatermarkSettings from './ui/settings/CustomWatermarkSettings.js';
 import CustomWatermarks from './domain/watermarks/CustomWatermarks.js';
-import CustomBorderColorSettings from './ui/settings/CustomBorderColorSettings.js';
 import CustomManaSymbols from './domain/symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './domain/symbols/art/loadDataUrl.js';
 import CardStamps from './domain/stamps/CardStamps.js';
@@ -132,18 +123,9 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.loadWatermarks();
         this.loadBorderColors();
         this.autoNumberCards = autoNumberCards;
-        this.registerSettings(MagicEditorSettings);
-        this.registerSettings(MechanicSettings);
-        this.registerSettings(FaceSymbolSettings);
-        this.registerSettings(CustomManaSymbolSettings);
-        this.registerSettings(CustomStampSettings);
-        this.registerSettings(CustomWatermarkSettings);
-        this.registerSettings(CustomBorderColorSettings);
-        this.registerExternalEditorSettings();
-        this.registerSettings(MagicProjectDetails);
         for (const inspection of [...pieInspections(), ...CARD_INSPECTIONS])
             this.registerInspection(inspection);
-        this.registerSettings(InspectionSettings);
+        registerSettings(this);
         this.#updateMtgLanguage = this.registerLanguage(
             'mtg', () => mtg([], this.isKeyword), await this.loadFile('hljsMtg.css')
         );
@@ -249,11 +231,6 @@ export default class MagicTheGathering extends CardMagicianGame {
         if (key === this.#mechanicNames) return;
         this.#updateMtgLanguage(() => mtg(names, this.isKeyword));
         this.#mechanicNames = key;
-    }
-
-    registerExternalEditorSettings() {
-        if (!this.platform.canLaunchExternalEditors) return;
-        this.registerSettings(SetIconEditorSettings);
     }
 
     setupSearch() {
