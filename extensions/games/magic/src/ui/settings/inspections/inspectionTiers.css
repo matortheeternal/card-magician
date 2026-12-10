@@ -34,6 +34,7 @@ cm-inspection-tiers {
     header {
         display: flex;
         align-items: center;
+        min-height: calc(var(--sl-font-size-small) + 2 * var(--sl-spacing-x-small));
         gap: var(--sl-spacing-2x-small);
         font-size: var(--sl-font-size-small);
     }
