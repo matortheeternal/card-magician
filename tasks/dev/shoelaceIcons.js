@@ -9,7 +9,7 @@ export const shoelaceIcons = [
     'check-circle', 'chevron-contract', 'chevron-expand',
     'chevron-left', 'chevron-right', 'circle', 'circle-half', 'clipboard',
     'collection', 'discord', 'download', 'exclamation-circle',
-    'exclamation-triangle', 'eye', 'eye-slash',
+    'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
     'folder2-open', 'heart', 'image', 'info-circle', 'list', 'lock', 'pencil',
     'play-fill', 'plus-lg', 'scissors', 'search', 'stop-fill', 'trash', 'trash3',
     'unlock', 'x-lg'

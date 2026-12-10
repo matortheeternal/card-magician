@@ -1,0 +1,20 @@
+cm-settings-workspace .content-container > cm-card-list-settings {
+    width: min(100%, 44rem);
+}
+
+cm-card-list-settings {
+    form {
+        display: grid;
+    }
+
+    sl-radio-group::part(form-control-label) {
+        font-weight: var(--sl-font-weight-semibold);
+        margin-bottom: var(--sl-spacing-x-small);
+    }
+
+    footer {
+        display: flex;
+        gap: var(--sl-spacing-small);
+        margin-top: var(--sl-spacing-small);
+    }
+}

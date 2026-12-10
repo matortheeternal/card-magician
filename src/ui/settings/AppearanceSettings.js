@@ -23,24 +23,13 @@ const fields = [
     { id: 'scheme', label: L`Color scheme` },
     { id: 'theme', label: L`Theme`, renderOption: renderThemeOption },
     {
-        id: 'density',
-        label: L`Card list density`,
-        description: L`Adjust spacing in the card list.`
-    },
-    {
-        id: 'rowColors',
-        label: L`Card list colors`,
-        description: L`Color card list rows by the card's colors.`
-    },
-    {
         id: 'contrast',
         label: L`Contrast`,
         description: L`Strengthen text, field borders, selection, and focus.`
     }
 ].map(field => ({ ...field, type: 'radio', options: appearanceOptions[field.id] }));
 
-const QUICK_EXCLUDED = new Set(['density', 'rowColors']);
-const quickFields = fields.filter(field => !QUICK_EXCLUDED.has(field.id)).map(field => (
+const quickFields = fields.map(field => (
     field.id === 'theme' ? { ...field, type: 'select' } : field
 ));
 
@@ -86,6 +75,10 @@ export default class AppearanceSettings extends CardMagicianSettings {
         this.handleEvents('click', { reset: () => this.reset() });
     }
 
+    get fieldValues() {
+        return Object.fromEntries(this.fields.map(({ id }) => [id, this.model[id]]));
+    }
+
     reset() {
         for (const { id } of this.fields) this.model[id] = appearanceDefaults[id];
         changed(this.model);
@@ -94,7 +87,7 @@ export default class AppearanceSettings extends CardMagicianSettings {
 
     async save() {
         try {
-            await updateAppearance(this.model);
+            await updateAppearance(this.fieldValues);
         } catch (error) {
             toast.error(L`Could not save appearance settings.`);
             report('save', error);
