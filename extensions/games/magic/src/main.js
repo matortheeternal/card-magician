@@ -24,6 +24,7 @@ import MagicSymbols from './domain/symbols/MagicSymbols.js';
 import { registerSettings } from './ui/settings/registerSettings.js';
 import filterPresets from './ui/buildFilterModal/filterPresets.js';
 import MagicProjectCollections from './domain/MagicProjectCollections.js';
+import MagicColors from './domain/colors/MagicColors.js';
 import { registerStatistics, statisticsPages } from './statistics/registerStatistics.js';
 import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
@@ -45,6 +46,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.Card = MagicCard;
         this.filterPresets = filterPresets;
         this.symbols = new MagicSymbols(this);
+        this.colors = new MagicColors(this);
         this.textStructures = textStructures;
         this.oracleAssistance = new OracleAssistance();
         this.tagRelationships = {

@@ -1,6 +1,7 @@
 import { symbolRegistry } from 'mana-scribe';
 import MagicSymbols from './MagicSymbols.js';
 import CustomManaSymbols from './custom/CustomManaSymbols.js';
+import MagicColors from '../colors/MagicColors.js';
 
 const GLYPH = 'data:image/png;base64,iVBORw0KGgo=';
 
@@ -9,10 +10,10 @@ describe('Magic game symbols', () => {
     const customManaSymbols = new CustomManaSymbols(
         symbolRegistry, managers, async () => GLYPH
     );
-    const symbols = new MagicSymbols({
-        resolveAsset: path => `games/magic/assets/${path}`,
-        customManaSymbols
-    });
+    const resolveAsset = path => `games/magic/assets/${path}`;
+    const game = { resolveAsset, customManaSymbols };
+    game.colors = new MagicColors(game);
+    const symbols = new MagicSymbols(game);
 
     afterEach(async () => {
         managers.colors.collection = [];

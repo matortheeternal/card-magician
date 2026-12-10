@@ -2,7 +2,6 @@ import { ActivationCost, ManaCost } from 'mana-scribe';
 import ColorIdentity from '../ColorIdentity.js';
 import { getCardFaces } from '../cardModels.js';
 import { getKey, symbolToHTML } from './symbolToHTML.js';
-import { colorKeys } from '../colors/colorOrder.js';
 
 function colorProfile(face) {
     const manaCost = ManaCost.parse(face.manaCost?.toString() ?? '');
@@ -58,7 +57,7 @@ export default class MagicSymbols {
         const profiles = faces.map(colorProfile);
         const colors = new Set(profiles.flatMap(({ identity }) =>
             identity.colors.map(color => color.char)));
-        const ordered = colorKeys().filter(color => colors.has(color));
+        const ordered = this.game.colors.keys.filter(color => colors.has(color));
         const hybrid = hybridSymbol(profiles, ordered);
         if (hybrid) return [this.hybridIcon(hybrid)];
         return (ordered.length ? ordered : ['c'])
@@ -73,9 +72,6 @@ export default class MagicSymbols {
     }
 
     resolveColorSymbolIcon(colorId) {
-        if (colorId === 'm') return '/' + this.game.resolveAsset('multicolor.svg');
-        const customColor = this.game.customManaSymbols?.customColor(colorId);
-        if (customColor) return customColor.artwork('flat').url;
-        return '/' + this.game.resolveAsset(`symbols/flat/single/${colorId}.png`);
+        return this.game.colors.icon(colorId);
     }
 }
