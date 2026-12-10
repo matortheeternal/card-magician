@@ -117,6 +117,16 @@ describe('Custom mana symbols', () => {
         expect(artwork('{K}')).toEqual({ url: 'k.png', oversized: false });
     });
 
+    it('finds custom colors by card color key', async () => {
+        await register(
+            { symbol: 'O', name: 'Orange', kind: 'color', color: '#ff8800' },
+            { symbol: 'M', name: 'Mechanical', kind: 'manaType' }
+        );
+        expect(customSymbols.customColor('o').color).toBe('#ff8800');
+        expect(customSymbols.customColor('m')).toBeNull();
+        expect(customSymbols.customColor('w')).toBeNull();
+    });
+
     it('leaves built-in symbols to the asset renderer', async () => {
         await register({ symbol: 'O', name: 'Orange', kind: 'color' });
         for (const text of ['{W}', '{W/U}', '{2/W}', '{T}', '{E}'])

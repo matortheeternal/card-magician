@@ -3,9 +3,9 @@ export default class ColoredAsset {
         return false;
     }
 
-    constructor(ctx, key, pathFor) {
+    constructor(ctx, color, pathFor) {
         this.ctx = ctx;
-        this.key = key;
+        this.color = color;
         this.pathFor = pathFor;
     }
 

@@ -15,9 +15,17 @@ export default class CustomColoredMana extends CustomSymbol {
         return `{${id}}{W/${id}}{${id}/H}`;
     }
 
-    get face() {
+    get isColor() {
+        return true;
+    }
+
+    get color() {
         const { color } = this.item;
-        return { color: HEX_COLOR.test(color) ? color : COLORLESS, glyph: this.glyph };
+        return HEX_COLOR.test(color) ? color : COLORLESS;
+    }
+
+    get face() {
+        return { color: this.color, glyph: this.glyph };
     }
 
     register(registry) {

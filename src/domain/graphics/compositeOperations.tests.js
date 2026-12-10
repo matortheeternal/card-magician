@@ -1,4 +1,4 @@
-import { maskBlend, maskImage } from './compositeOperations.js';
+import { colorize, maskBlend, maskImage } from './compositeOperations.js';
 
 function paint(width, height, pixels) {
     const canvas = document.createElement('canvas');
@@ -28,6 +28,21 @@ const RED = [200, 40, 20, 255];
 const BLUE = [10, 60, 220, 255];
 
 describe('compositeOperations', () => {
+    describe('colorize', () => {
+        it('maps average brightness to the target color', () => {
+            const source = paint(1, 1, gray(200));
+            expect(pixelsOf(colorize(source, '#e07b39'))).toEqual([[224, 123, 57, 255]]);
+        });
+
+        it('keeps shading relative to the average and preserves alpha', () => {
+            const hiddenWhite = [255, 255, 255, 0];
+            const source = paint(3, 1, [...gray(0, 128), hiddenWhite]);
+            const [dark, light, hidden] = pixelsOf(colorize(source, '#808080'));
+            expect(dark[0]).toBeLessThan(light[0]);
+            expect(hidden[3]).toBe(0);
+        });
+    });
+
     describe('maskImage', () => {
         it('scales alpha by a same-sized mask', () => {
             const source = paint(2, 1, [RED, RED]);

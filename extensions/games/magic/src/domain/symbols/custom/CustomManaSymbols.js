@@ -85,6 +85,11 @@ export default class CustomManaSymbols {
         return this.#symbols.get(id);
     }
 
+    customColor(colorKey) {
+        const symbol = this.find(colorKey.toUpperCase());
+        return symbol?.isColor ? symbol : null;
+    }
+
     isCustom(id) {
         return this.#symbols.has(id);
     }

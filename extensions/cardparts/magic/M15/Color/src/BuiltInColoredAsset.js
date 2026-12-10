@@ -1,11 +1,11 @@
 import ColoredAsset from './ColoredAsset.js';
 
 export default class BuiltInColoredAsset extends ColoredAsset {
-    static matches() {
-        return true;
+    static matches(color) {
+        return color.builtIn;
     }
 
     resolve() {
-        return this.pathFor(this.key);
+        return this.pathFor(this.color.key);
     }
 }

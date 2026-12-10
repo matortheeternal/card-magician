@@ -118,6 +118,42 @@ export function maskColor(maskImg, hexColor) {
     return canvas;
 }
 
+function luminance(data, i) {
+    return (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+}
+
+function meanLuminance(data) {
+    let total = 0;
+    let weight = 0;
+    for (let i = 0; i < data.length; i += 4) {
+        total += luminance(data, i) * data[i + 3];
+        weight += data[i + 3];
+    }
+    return weight ? total / weight : 0.5;
+}
+
+function tone(channel, shade) {
+    if (shade < 0.5) return channel * 2 * shade;
+    return channel + (255 - channel) * (2 * shade - 1);
+}
+
+export function colorize(sourceImg, hexColor) {
+    const color = Color.fromHex(hexColor);
+    const { canvas, ctx, imageData } = imageToCanvas(sourceImg);
+    const data = imageData.data;
+    const offset = 0.5 - meanLuminance(data);
+
+    for (let i = 0; i < data.length; i += 4) {
+        const shade = Math.min(1, Math.max(0, luminance(data, i) + offset));
+        data[i] = tone(color.r, shade);
+        data[i + 1] = tone(color.g, shade);
+        data[i + 2] = tone(color.b, shade);
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+    return canvas;
+}
+
 export function makeTransparent(image, opacityValue) {
     const { width, height } = image;
     const { canvas, ctx } = newCanvas(width, height);
@@ -132,3 +168,4 @@ export const maskBlendOp = ImageOp.register(maskBlend, 3);
 export const maskImageOp = ImageOp.register(maskImage, 2);
 export const maskColorOp = ImageOp.register(maskColor, 1);
 export const makeTransparentOp = ImageOp.register(makeTransparent, 1);
+export const colorizeOp = ImageOp.register(colorize, 1);

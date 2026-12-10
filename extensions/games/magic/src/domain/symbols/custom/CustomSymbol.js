@@ -43,6 +43,10 @@ export default class CustomSymbol {
         return { id: this.id, name: this.item.name || this.id };
     }
 
+    get isColor() {
+        return false;
+    }
+
     get face() {
         return { color: COLORLESS, glyph: this.glyph };
     }

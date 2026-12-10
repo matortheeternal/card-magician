@@ -1,6 +1,7 @@
 import { getExtensionDirectory } from '../../shared/extensionManager.js';
 import { loadFont } from './dynamicFontLoader.js';
 import {
+    colorizeOp,
     combineBlendOp,
     linearBlendOp,
     makeTransparentOp,
@@ -139,6 +140,19 @@ export default class CardMagicianModule {
      */
     maskColor(source, color) {
         return maskColorOp(source, color);
+    }
+
+    /**
+     * Recolors an image with a single color while keeping its shading. The
+     * image's average brightness maps to the color itself; darker and lighter
+     * pixels map toward black and white. Transparency is preserved.
+     *
+     * @param {ImageOp|string} source - The source image.
+     * @param {HexColor} color - Hex color string (e.g. "#ff00aa").
+     * @returns {ImageOp} A deferred image operation.
+     */
+    colorize(source, color) {
+        return colorizeOp(source, color);
     }
 
     /**
