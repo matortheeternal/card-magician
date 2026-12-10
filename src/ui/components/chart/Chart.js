@@ -128,6 +128,12 @@ export default class Chart extends ReactiveComponent {
         });
     }
 
+    openRecord(record, context = this.context) {
+        this.emit('chart-card-activated', {
+            card: context.registry.cardForRecord(record), project: context.project
+        });
+    }
+
     requestUpdate(invalidateQuery = true) {
         if (invalidateQuery) this.queryCache = null;
         if (!this.isConnected) return;

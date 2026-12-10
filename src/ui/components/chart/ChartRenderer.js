@@ -38,7 +38,8 @@ export default class ChartRenderer {
             definition: model.definition,
             width: Math.max(360, this.chart.viewport.clientWidth),
             context: model.context,
-            activate: this.selectionHandler(model)
+            activate: this.selectionHandler(model),
+            openRecord: this.recordHandler(model)
         };
         const created = this.ensureRenderer(model.renderer, model.type);
         const presentation = JSON.stringify([
@@ -58,6 +59,11 @@ export default class ChartRenderer {
         return selection => this.chart.activateSelection(
             selection, model.data, model.context
         );
+    }
+
+    recordHandler(model) {
+        if (!this.chart.isSelectable) return undefined;
+        return record => this.chart.openRecord(record, model.context);
     }
 
     ensureRenderer(renderer, type) {

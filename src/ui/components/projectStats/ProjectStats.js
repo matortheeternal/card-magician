@@ -98,7 +98,8 @@ export default class ProjectStats extends ReactiveComponent {
         this.on('pack-scale-changed', event => this.changePackScale(event.detail.packs));
         this.on('chart-selection', event => this.showSelection(event));
         this.on('selection-cleared', () => this.closeDrawer());
-        this.on('card-activated', event => this.openCard(event));
+        this.on('card-activated', event => this.openListedCard(event));
+        this.on('chart-card-activated', event => this.openChartCard(event));
         this.scrollRegion.addEventListener('click', event => this.onMainClick(event));
         this.drawerMedia = window.matchMedia(DRAWER_QUERY);
         this.onDrawerMediaChange = () => {
@@ -146,9 +147,17 @@ export default class ProjectStats extends ReactiveComponent {
         this.openDrawer();
     }
 
-    openCard(event) {
+    openListedCard(event) {
         if (event.target !== this.cardsPanel) return;
-        const { card } = event.detail;
+        this.openCard(event.detail.card);
+    }
+
+    openChartCard(event) {
+        if (event.detail.project !== this.project) return;
+        this.openCard(event.detail.card);
+    }
+
+    openCard(card) {
         if (!this.project.cards.includes(card)) {
             this.activePage?.openCard?.(card);
             return;
