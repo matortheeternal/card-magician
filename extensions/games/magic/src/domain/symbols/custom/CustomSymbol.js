@@ -43,8 +43,12 @@ export default class CustomSymbol {
         return this.item.symbol.toUpperCase();
     }
 
+    get name() {
+        return this.item.name || this.id;
+    }
+
     get entry() {
-        return { id: this.id, name: this.item.name || this.id };
+        return { id: this.id, name: this.name };
     }
 
     get isColor() {

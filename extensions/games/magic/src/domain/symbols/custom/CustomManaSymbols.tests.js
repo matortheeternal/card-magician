@@ -139,6 +139,7 @@ describe('Custom mana symbols', () => {
         expect(customSymbols.customColor('m')).toBeNull();
         expect(customSymbols.customColor('w')).toBeNull();
         expect(customSymbols.customColors.map(symbol => symbol.id)).toEqual(['O']);
+        expect(customSymbols.customColor('o').name).toBe('Orange');
     });
 
     it('recolors from white assets unless another base color is chosen', async () => {
