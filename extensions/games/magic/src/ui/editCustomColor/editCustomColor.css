@@ -25,15 +25,10 @@
         }
     }
 
-    header + section {
-        margin-top: var(--sl-spacing-medium);
-    }
-
     .kind-fields {
         display: flex;
         align-items: flex-end;
         gap: var(--sl-spacing-large);
-        margin-top: var(--sl-spacing-small);
 
         > form-field[field-id="recolorBase"] {
             width: 12rem;

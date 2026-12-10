@@ -11,7 +11,7 @@ export default class CustomColorSettings extends CardMagicianSettings {
     static id = 'cm-custom-color-settings';
     static parentId = 'cm-project-settings';
     static label = L`Custom Colors`;
-    static groupWeight = 115;
+    static groupWeight = 155;
 
     static search() {
         return [];
@@ -73,7 +73,7 @@ export default class CustomColorSettings extends CardMagicianSettings {
         this.innerHTML = (
             `<div class="header">
                 <p class="text-muted">
-                    ${L`Add colors for mana costs, or enable colors from cardskins.`}
+                    ${L`Enable colors from cardskins, or create new ones.`}
                 </p>
                 <sl-button data-click-action="addColor" variant="primary">
                     <sl-icon slot="prefix" name="plus-lg"></sl-icon>
