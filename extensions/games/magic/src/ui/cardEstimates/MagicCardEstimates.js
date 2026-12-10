@@ -24,7 +24,6 @@ function buildHtml() {
                     </div>
                     <div class="speed-scale">
                         <small>${L`Slow`}</small>
-                        <small class="speed-subtext"></small>
                         <small>${L`Fast`}</small>
                     </div>
                 </div>
@@ -98,10 +97,6 @@ export default class MagicCardEstimates extends ReactiveComponent {
 
     get speedMarker() {
         return this.querySelector('.speed-marker');
-    }
-
-    get speedSubtext() {
-        return this.querySelector('.speed-subtext');
     }
 
     get metricsSection() {
@@ -194,11 +189,10 @@ export default class MagicCardEstimates extends ReactiveComponent {
         this.speedSection.style.setProperty('--speed-mix', `${speed.mixPercent}%`);
         this.speedBand.textContent = speed.label;
         this.speedBar.setAttribute('aria-valuenow', String(Math.round(-speed.score)));
-        this.speedBar.setAttribute('aria-valuetext', `${speed.label}: ${speed.subtext}`);
+        this.speedBar.setAttribute('aria-valuetext', `${speed.label}`);
         this.speedFill.style.left = `${speed.fillStartPercent}%`;
         this.speedFill.style.width = `${speed.fillWidthPercent}%`;
         this.speedMarker.style.left = `${speed.positionPercent}%`;
-        this.speedSubtext.textContent = speed.subtext;
     }
 
     updateMetric(tooltip, valueElement, estimate) {

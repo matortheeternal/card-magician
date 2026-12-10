@@ -18,7 +18,6 @@ describe('Magic card estimates', () => {
         expect(estimates.speed.positionPercent).toBeGreaterThan(50);
         expect(estimates.speed.fillStartPercent).toBe(50);
         expect(estimates.speed.fillWidthPercent).toBeGreaterThan(0);
-        expect(estimates.speed.subtext).toBe('Strong in aggro decks');
         expect(estimates.winRate.formatted).toMatch(/%$/);
         expect(estimates.powerScore).toBeNull();
     });
@@ -33,7 +32,6 @@ describe('Magic card estimates', () => {
         expect(estimates.speed.positionPercent).toBeLessThan(50);
         expect(estimates.speed.fillStartPercent).toBe(estimates.speed.positionPercent);
         expect(estimates.speed.fillWidthPercent).toBeGreaterThan(0);
-        expect(estimates.speed.subtext).toBe('Strong in control decks');
     });
 
     it('labels midrange cards and includes creature power score with breakdown', () => {
@@ -43,7 +41,6 @@ describe('Magic card estimates', () => {
             rulesText: '', rarity: 'common'
         });
         const estimates = buildCardEstimates(bear, activeGame);
-        expect(estimates.speed.subtext).toBe('Strong in midrange decks');
         expect(estimates.powerScore.value).toBe(4);
         expect(estimates.powerScore.formatted).toBe('4');
         expect(estimates.powerScore.tooltip).toContain('Distraction Makers');

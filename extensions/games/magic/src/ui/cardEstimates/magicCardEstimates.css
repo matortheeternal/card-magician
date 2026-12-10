@@ -98,10 +98,6 @@ cm-magic-card-estimates {
         font-size: var(--sl-font-size-2x-small);
     }
 
-    .speed-subtext {
-        text-align: center;
-    }
-
     .estimates-metrics {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));

@@ -111,7 +111,6 @@ describe('Card display', () => {
         expect(estimates.hidden).toBe(false);
         expect(estimates.powerScoreValue.textContent).toBe('11');
         expect(estimates.winRateValue.textContent).toMatch(/%$/);
-        expect(estimates.speedSubtext.textContent).toBe('Strong in aggro decks');
 
         activeEditorCard.front.power = '6';
         changed(activeEditorCard.front, 'power');

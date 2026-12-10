@@ -8,12 +8,6 @@ const L = localize('game-magic-card-estimates');
 const MAX_SPEED_SCORE = 30;
 const FACTOR_LIMIT = 4;
 
-const SPEED_SUBTEXTS = [
-    { below: -5, text: () => L`Strong in aggro decks` },
-    { below: 5, text: () => L`Strong in midrange decks` },
-    { below: Infinity, text: () => L`Strong in control decks` }
-];
-
 function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
 }
@@ -22,10 +16,6 @@ function speedDirection(offset) {
     if (offset > 0) return 'fast';
     if (offset < 0) return 'slow';
     return 'neutral';
-}
-
-function speedSubtext(score) {
-    return SPEED_SUBTEXTS.find(band => score < band.below).text();
 }
 
 function buildSpeedTooltip(label, formattedScore) {
@@ -52,7 +42,6 @@ function buildSpeedEstimate(power) {
         score,
         formattedScore,
         label,
-        subtext: speedSubtext(score),
         direction: speedDirection(offset),
         positionPercent,
         fillStartPercent,
