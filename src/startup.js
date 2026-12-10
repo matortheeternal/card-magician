@@ -13,6 +13,7 @@ import { initializeLayout } from './ui/layout/workspaceLayout.js';
 import { initializeColumnPreferences } from './ui/cardListColumns/columnPreferences.js';
 import { initializeHotkeyBindings } from './ui/systems/hotkeyBindings.js';
 import { startHotkeyDispatch } from './ui/systems/hotkeySystem.js';
+import { maximizeAndRepaint } from './ui/systems/windowMaximize.js';
 import { applyDeviceLayout } from './ui/systems/deviceLayout.js';
 import { resetNavigationState } from './ui/systems/navigationSystem.js';
 import { tagManager } from './domain/game/tagManager.js';
@@ -118,7 +119,6 @@ async function prepareGameSession(gameId) {
 }
 
 async function startGameSession(gameId, createProject, saveProject) {
-    await platform.maximizeWindow();
     await prepareGameSession(gameId);
     startupLog.debug('Opening project');
     const project = await switchProject(createProject);
@@ -128,6 +128,7 @@ async function startGameSession(gameId, createProject, saveProject) {
     showMainUI();
     showWorkspaceUpdateNotices();
     startHotkeyDispatch();
+    await maximizeAndRepaint();
     if (appEnvironment.args.includes('--test-exit')) {
         const { setupExitFixture } = await import('./shared/testing/exitFixture.js');
         await setupExitFixture();
