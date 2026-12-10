@@ -26,4 +26,9 @@ export default class Cardskin {
     url(path) {
         return this.directory.url(path);
     }
+
+    glyphUrl(colorKey) {
+        const glyph = this.metadata.colors?.[colorKey]?.glyph;
+        return glyph ? this.url(glyph) : null;
+    }
 }

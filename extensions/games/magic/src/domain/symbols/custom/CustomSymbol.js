@@ -16,8 +16,12 @@ export default class CustomSymbol {
         return new this(item, await this.loadGlyph(item));
     }
 
+    static glyphUrl(item) {
+        return item.glyph?.imageUrl;
+    }
+
     static async loadGlyph(item) {
-        const url = item.glyph?.imageUrl;
+        const url = this.glyphUrl(item);
         if (!url) return new LetterGlyph(item.symbol.toUpperCase());
         return new ImageGlyph(await loadDataUrl(url), CUSTOM_GLYPH_SCALE);
     }
