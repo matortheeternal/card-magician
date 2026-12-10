@@ -3,6 +3,8 @@ import { COLORLESS } from '../art/baseSymbolFaces.js';
 
 const L = localize('custom-mana-symbols');
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+const RECOLOR_BASES = new Set(['w', 'u', 'b', 'r', 'g', 'c', 'a', 'm']);
+const DEFAULT_RECOLOR_BASE = 'w';
 
 export default class CustomColoredMana extends CustomSymbol {
     static kind = 'color';
@@ -22,6 +24,11 @@ export default class CustomColoredMana extends CustomSymbol {
     get color() {
         const { color } = this.item;
         return HEX_COLOR.test(color) ? color : COLORLESS;
+    }
+
+    get recolorBase() {
+        const { recolorBase } = this.item;
+        return RECOLOR_BASES.has(recolorBase) ? recolorBase : DEFAULT_RECOLOR_BASE;
     }
 
     get cardskin() {

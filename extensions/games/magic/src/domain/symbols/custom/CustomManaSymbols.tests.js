@@ -128,6 +128,17 @@ describe('Custom mana symbols', () => {
         expect(customSymbols.customColors.map(symbol => symbol.id)).toEqual(['O']);
     });
 
+    it('recolors from white assets unless another base color is chosen', async () => {
+        await register(
+            { symbol: 'O', name: 'Orange', kind: 'color' },
+            { symbol: 'V', name: 'Verdigris', kind: 'color', recolorBase: 'g' },
+            { symbol: 'K', name: 'Khaki', kind: 'color', recolorBase: 'x' }
+        );
+        expect(customSymbols.customColor('o').recolorBase).toBe('w');
+        expect(customSymbols.customColor('v').recolorBase).toBe('g');
+        expect(customSymbols.customColor('k').recolorBase).toBe('w');
+    });
+
     it('leaves built-in symbols to the asset renderer', async () => {
         await register({ symbol: 'O', name: 'Orange', kind: 'color' });
         for (const text of ['{W}', '{W/U}', '{2/W}', '{T}', '{E}'])
