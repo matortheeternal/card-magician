@@ -118,36 +118,75 @@ export function maskColor(maskImg, hexColor) {
     return canvas;
 }
 
+const VARIATION_LEVELS = 256;
+const VARIATION_PERCENTILE = 0.99;
+
 function luminance(data, i) {
-    return (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+    return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
 }
 
-function meanLuminance(data) {
-    let total = 0;
-    let weight = 0;
-    for (let i = 0; i < data.length; i += 4) {
-        total += luminance(data, i) * data[i + 3];
-        weight += data[i + 3];
+function channelDeviation(pixels, i) {
+    let sum = 0;
+    let sumOfSquares = 0;
+    for (const data of pixels) {
+        sum += data[i];
+        sumOfSquares += data[i] * data[i];
     }
-    return weight ? total / weight : 0.5;
+    const mean = sum / pixels.length;
+    return Math.sqrt(Math.max(0, sumOfSquares / pixels.length - mean * mean));
 }
 
-function tone(channel, shade) {
-    if (shade < 0.5) return channel * 2 * shade;
-    return channel + (255 - channel) * (2 * shade - 1);
+function pixelVariation(pixels, i) {
+    const total = channelDeviation(pixels, i)
+        + channelDeviation(pixels, i + 1)
+        + channelDeviation(pixels, i + 2);
+    return Math.min(VARIATION_LEVELS - 1, Math.round(total / 3 * 2));
 }
 
-export function colorize(sourceImg, hexColor) {
+function percentileLevel(levels, percentile) {
+    const counts = new Array(VARIATION_LEVELS).fill(0);
+    for (const level of levels) counts[level]++;
+    let remaining = levels.length * percentile;
+    for (let level = 0; level < VARIATION_LEVELS; level++) {
+        remaining -= counts[level];
+        if (remaining <= 0) return level;
+    }
+    return VARIATION_LEVELS - 1;
+}
+
+export function colorVariationMask(...args) {
+    const minimum = args.pop();
+    const [first] = args;
+    const pixels = args.map(image => alignedPixels(first, image));
+    const levels = new Uint8Array(pixels[0].length / 4);
+    for (let i = 0; i < levels.length; i++) levels[i] = pixelVariation(pixels, i * 4);
+    const peak = percentileLevel(levels, VARIATION_PERCENTILE) || 1;
+
+    const { canvas, ctx } = newCanvas(first.width, first.height);
+    const imageData = ctx.createImageData(first.width, first.height);
+    const data = imageData.data;
+    for (let i = 0; i < levels.length; i++) {
+        const strength = Math.min(1, levels[i] / peak);
+        const value = 255 * (minimum + (1 - minimum) * strength);
+        data.fill(value, i * 4, i * 4 + 3);
+        data[i * 4 + 3] = 255;
+    }
+    ctx.putImageData(imageData, 0, 0);
+    return canvas;
+}
+
+export function colorize(sourceImg, maskImg, hexColor) {
     const color = Color.fromHex(hexColor);
     const { canvas, ctx, imageData } = imageToCanvas(sourceImg);
     const data = imageData.data;
-    const offset = 0.5 - meanLuminance(data);
+    const mask = alignedPixels(sourceImg, maskImg);
 
     for (let i = 0; i < data.length; i += 4) {
-        const shade = Math.min(1, Math.max(0, luminance(data, i) + offset));
-        data[i] = tone(color.r, shade);
-        data[i + 1] = tone(color.g, shade);
-        data[i + 2] = tone(color.b, shade);
+        const strength = mask[i] / 255;
+        const shade = luminance(data, i) / 255;
+        data[i] += (shade * color.r - data[i]) * strength;
+        data[i + 1] += (shade * color.g - data[i + 1]) * strength;
+        data[i + 2] += (shade * color.b - data[i + 2]) * strength;
     }
 
     ctx.putImageData(imageData, 0, 0);
@@ -168,4 +207,5 @@ export const maskBlendOp = ImageOp.register(maskBlend, 3);
 export const maskImageOp = ImageOp.register(maskImage, 2);
 export const maskColorOp = ImageOp.register(maskColor, 1);
 export const makeTransparentOp = ImageOp.register(makeTransparent, 1);
-export const colorizeOp = ImageOp.register(colorize, 1);
+export const colorizeOp = ImageOp.register(colorize, 2);
+export const colorVariationMaskOp = ImageOp.register(colorVariationMask, 5);

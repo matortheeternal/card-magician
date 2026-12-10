@@ -2,6 +2,7 @@ import { getExtensionDirectory } from '../../shared/extensionManager.js';
 import { loadFont } from './dynamicFontLoader.js';
 import {
     colorizeOp,
+    colorVariationMaskOp,
     combineBlendOp,
     linearBlendOp,
     makeTransparentOp,
@@ -143,16 +144,34 @@ export default class CardMagicianModule {
     }
 
     /**
-     * Recolors an image with a single color while keeping its shading. The
-     * image's average brightness maps to the color itself; darker and lighter
-     * pixels map toward black and white. Transparency is preserved.
+     * Recolors an image with a single color while keeping its shading. Each
+     * pixel's brightness is applied to the color, and the mask's red channel
+     * sets how strongly that recolored pixel replaces the original: white
+     * recolors fully, black keeps the original, and greys blend between them.
+     * Transparency is preserved.
      *
      * @param {ImageOp|string} source - The source image.
+     * @param {ImageOp|string} mask - The mask image controlling recolor strength.
      * @param {HexColor} color - Hex color string (e.g. "#ff00aa").
      * @returns {ImageOp} A deferred image operation.
      */
-    colorize(source, color) {
-        return colorizeOp(source, color);
+    colorize(source, mask, color) {
+        return colorizeOp(source, mask, color);
+    }
+
+    /**
+     * Builds a greyscale mask from five variants of the same image, such as the
+     * same frame in five colors. Pixels that differ most between the variants
+     * are white, pixels that are the same in every variant are the minimum grey,
+     * and other pixels are grey in proportion to how much they differ. The
+     * variants are compared at the size of the first one.
+     *
+     * @param {Array<ImageOp|string>} variants - Exactly five image variants.
+     * @param {number} minimum - The darkest mask value, from 0 to 1.
+     * @returns {ImageOp} A deferred image operation.
+     */
+    colorVariationMask(variants, minimum) {
+        return colorVariationMaskOp(...variants, minimum);
     }
 
     /**

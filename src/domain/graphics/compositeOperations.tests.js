@@ -1,4 +1,6 @@
-import { colorize, maskBlend, maskImage } from './compositeOperations.js';
+import {
+    colorize, colorVariationMask, maskBlend, maskImage
+} from './compositeOperations.js';
 
 function paint(width, height, pixels) {
     const canvas = document.createElement('canvas');
@@ -29,17 +31,31 @@ const BLUE = [10, 60, 220, 255];
 
 describe('compositeOperations', () => {
     describe('colorize', () => {
-        it('maps average brightness to the target color', () => {
-            const source = paint(1, 1, gray(200));
-            expect(pixelsOf(colorize(source, '#e07b39'))).toEqual([[224, 123, 57, 255]]);
+        it('recolors where the mask is white and keeps pixels where it is black', () => {
+            const source = paint(2, 1, gray(255, 255));
+            const mask = paint(2, 1, gray(255, 0));
+            const [recolored, kept] = pixelsOf(colorize(source, mask, '#e07b39'));
+            expect(recolored).toEqual([224, 123, 57, 255]);
+            expect(kept).toEqual([255, 255, 255, 255]);
         });
 
-        it('keeps shading relative to the average and preserves alpha', () => {
-            const hiddenWhite = [255, 255, 255, 0];
-            const source = paint(3, 1, [...gray(0, 128), hiddenWhite]);
-            const [dark, light, hidden] = pixelsOf(colorize(source, '#808080'));
-            expect(dark[0]).toBeLessThan(light[0]);
+        it('applies shading and preserves alpha', () => {
+            const source = paint(2, 1, [[128, 128, 128, 255], [255, 255, 255, 0]]);
+            const mask = paint(2, 1, gray(255, 255));
+            const [shaded, hidden] = pixelsOf(colorize(source, mask, '#ff0000'));
+            expect(shaded[0]).toBe(128);
             expect(hidden[3]).toBe(0);
+        });
+    });
+
+    describe('colorVariationMask', () => {
+        it('ranges from the minimum where variants agree to white', () => {
+            const variants = [RED, BLUE, RED, BLUE, RED].map(color => {
+                return paint(2, 1, [color, [90, 90, 90, 255]]);
+            });
+            const [differs, agrees] = pixelsOf(colorVariationMask(...variants, 0.2));
+            expect(differs[0]).toBe(255);
+            expect(agrees[0]).toBe(51);
         });
     });
 
