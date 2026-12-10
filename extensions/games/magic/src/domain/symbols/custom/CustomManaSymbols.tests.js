@@ -71,6 +71,12 @@ describe('Custom mana symbols', () => {
         expect(symbolRegistry.manaTypeKeys).toContain('O');
     });
 
+    it('reserves M for multicolor', async () => {
+        const [magenta] = await register({ symbol: 'm', name: 'Magenta', kind: 'color' });
+        expect(customSymbols.errorFor(magenta)).toContain('reserved for multicolor');
+        expect(symbolRegistry.colorKeys).not.toContain('M');
+    });
+
     it('lists the letters that are still available', async () => {
         expect(customSymbols.availableLetters).toContain('O');
         expect(customSymbols.availableLetters).not.toContain('W');

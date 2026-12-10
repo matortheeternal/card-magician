@@ -1,11 +1,13 @@
 import CustomSymbol from './CustomSymbol.js';
 import { COLORLESS } from '../art/baseSymbolFaces.js';
 import cardskinGlyphUrl from './cardskinGlyphUrl.js';
+import ReservedSymbolError from './ReservedSymbolError.js';
 
 const L = localize('custom-mana-symbols');
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 const RECOLOR_BASES = new Set(['w', 'u', 'b', 'r', 'g', 'c', 'a', 'm']);
 const DEFAULT_RECOLOR_BASE = 'w';
+const MULTICOLOR_SYMBOL = 'M';
 
 export default class CustomColoredMana extends CustomSymbol {
     static kind = 'color';
@@ -45,6 +47,7 @@ export default class CustomColoredMana extends CustomSymbol {
     }
 
     register(registry) {
+        if (this.id === MULTICOLOR_SYMBOL) throw new ReservedSymbolError();
         registry.addColor(this.entry);
     }
 }

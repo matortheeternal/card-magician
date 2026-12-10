@@ -8,7 +8,8 @@ const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const registrationMessages = {
     AlreadyRegisteredError: symbol => L`${symbol} is already in use by another symbol.`,
     SchemaError: symbol => L`${symbol} cannot be used. Use one character that is not `
-        + L`a built-in symbol such as T, X, C or a number.`
+        + L`a built-in symbol such as T, X, C or a number.`,
+    ReservedSymbolError: symbol => L`${symbol} is reserved for multicolor.`
 };
 
 function registrationMessage(item, error) {
