@@ -3,7 +3,7 @@ import { median } from '../textAnalysis.js';
 function groupWinRates(records) {
     const groups = new Map();
     for (const record of records) {
-        const rate = record.power.winRate;
+        const rate = record.cardPower.winRate;
         if (rate === null) continue;
         const group = groups.get(record.rarity) ?? [];
         group.push(rate);
@@ -20,7 +20,7 @@ export default class WinRateCurve {
     }
 
     winRateAboveCurve(record) {
-        const rate = record.power.winRate;
+        const rate = record.cardPower.winRate;
         const typical = this.medians.get(record.rarity);
         if (rate === null || typical === undefined) return null;
         return rate - typical;

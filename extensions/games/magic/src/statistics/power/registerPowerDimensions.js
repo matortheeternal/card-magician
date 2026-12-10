@@ -46,7 +46,7 @@ function registerGroupDimensions(registry) {
             { id: 'recognized', label: L`Fully recognized` },
             { id: 'partial', label: L`Partly recognized` }
         ],
-        values: record => [record.power.isFullyRecognized ? 'recognized' : 'partial']
+        values: record => [record.cardPower.isFullyRecognized ? 'recognized' : 'partial']
     });
 }
 

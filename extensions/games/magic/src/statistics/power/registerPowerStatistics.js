@@ -6,10 +6,10 @@ import { registerPowerFields } from './registerPowerFields.js';
 const L = localize('game-magic-statistics');
 const OUTLIER_GAP = 3;
 
-const isScored = record => Boolean(record.power.creaturePoints);
-const isEstimated = record => Boolean(record.power.parsed);
-const isRated = record => record.power.winRate !== null;
-const isCanonFlagged = record => record.power.canonFlags.length > 0;
+const isScored = record => Boolean(record.cardPower.creaturePoints);
+const isEstimated = record => Boolean(record.cardPower.parsed);
+const isRated = record => record.cardPower.winRate !== null;
+const isCanonFlagged = record => record.cardPower.canonFlags.length > 0;
 const isAboveCurve = record => record.pointsAboveCurve >= OUTLIER_GAP;
 const isBelowCurve = record => record.pointsAboveCurve <= -OUTLIER_GAP;
 

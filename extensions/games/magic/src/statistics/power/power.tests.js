@@ -143,6 +143,15 @@ describe('Magic power statistics', () => {
         expect(describeFactors(factors)).toEqual(['Flying +0.7', 'Stats per mana -0.2']);
     });
 
+    it('keeps creature power numeric alongside the power analysis', () => {
+        const scope = context([bear, angel]);
+        expect(scope.records.map(record => record.power)).toEqual([2, 4]);
+        const data = queryStatistics(scope.records, scope.registry, {
+            rows: 'power', columns: 'toughness'
+        });
+        expect(data.rows.map(row => row.id)).toEqual([2, 4]);
+    });
+
     it('names deck speed scores from aggressive to controlling', () => {
         expect(speedScore(-0.19)).toBeCloseTo(-19);
         expect(formatSpeedScore(-19)).toBe('Very aggressive (-19)');

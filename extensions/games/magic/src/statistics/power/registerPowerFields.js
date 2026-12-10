@@ -11,18 +11,18 @@ const L = localize('game-magic-statistics');
 const FACTOR_LINES = 4;
 
 function explainPoints(record) {
-    return { title: record.name, lines: record.power.creaturePoints?.lines ?? [] };
+    return { title: record.name, lines: record.cardPower.creaturePoints?.lines ?? [] };
 }
 
 function explainWinRate(record) {
-    const lines = record.power.winRateFactors.slice(0, FACTOR_LINES);
+    const lines = record.cardPower.winRateFactors.slice(0, FACTOR_LINES);
     return { title: record.name, lines };
 }
 
 function registerFields(registry) {
     registry.registerField('creature-points', {
         label: L`Creature points`,
-        value: record => record.power.creaturePoints?.total ?? null,
+        value: record => record.cardPower.creaturePoints?.total ?? null,
         explain: explainPoints
     });
     registry.registerField('points-above-curve', {
@@ -32,12 +32,12 @@ function registerFields(registry) {
     });
     registry.registerField('win-rate', {
         label: L`Estimated win rate`,
-        value: record => record.power.winRate,
+        value: record => record.cardPower.winRate,
         explain: explainWinRate
     });
     registry.registerField('speed', {
         label: L`Speed score`,
-        value: record => speedScore(record.power.speed)
+        value: record => speedScore(record.cardPower.speed)
     });
 }
 

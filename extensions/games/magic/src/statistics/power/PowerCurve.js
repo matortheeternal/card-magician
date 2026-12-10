@@ -3,7 +3,7 @@ import { median } from '../textAnalysis.js';
 function groupPoints(records) {
     const groups = new Map();
     for (const record of records) {
-        const points = record.power.creaturePoints?.total;
+        const points = record.cardPower.creaturePoints?.total;
         if (points === undefined || record.manaValue === null) continue;
         const group = groups.get(record.manaValue) ?? [];
         group.push(points);
@@ -20,7 +20,7 @@ export default class PowerCurve {
     }
 
     pointsAboveCurve(record) {
-        const points = record.power.creaturePoints?.total;
+        const points = record.cardPower.creaturePoints?.total;
         const typical = this.medians.get(record.manaValue);
         if (points === undefined || typical === undefined) return null;
         return points - typical;

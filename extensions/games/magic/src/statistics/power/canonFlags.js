@@ -9,7 +9,7 @@ const CANON_FLAG_LABELS = {
 };
 
 export function canonFlagIds(record) {
-    return [...new Set(record.power.canonFlags.map(flag => flag.feature))];
+    return [...new Set(record.cardPower.canonFlags.map(flag => flag.feature))];
 }
 
 export function canonFlagCategories(records) {
