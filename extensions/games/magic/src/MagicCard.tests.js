@@ -168,4 +168,18 @@ describe('MagicCard.resolve', () => {
         expect(land.resolve().producedMana).toEqual(['G']);
         expect(land.resolve().isFrenchVanilla).toBeFalse();
     });
+
+    it('produces custom colored mana and includes it in any color', () => {
+        activeGame.ManaScribe.symbolRegistry.addColor({ id: 'O', name: 'Orange' });
+        try {
+            const land = rulesText => magicCard({
+                front: { template: 'magic/M15/Main', superType: 'Land', rulesText }
+            }).resolve().producedMana;
+            expect(land('{T}: Add {O} or {C}.')).toEqual(['O', 'C']);
+            expect(land('{T}: Add one mana of any color.'))
+                .toEqual([...'WUBRGO']);
+        } finally {
+            activeGame.ManaScribe.symbolRegistry.remove('O');
+        }
+    });
 });
