@@ -4,9 +4,7 @@ import cardRowTone, { updateCustomRowTones } from './ui/listView/cardRowTone.js'
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';
 import { registerInspections } from './domain/inspections/registerInspections.js';
-import Magic from '@sigil-sifter/magic';
-import CardMagicianMagic from '@sigil-sifter/magic-cm';
-import CardMagicianCard from '@sigil-sifter/magic-cm/card';
+import MagicSearch from './domain/search/MagicSearch.js';
 import { editCardTags } from './domain/cardTagInheritance.js';
 import {
     canonicalTag, effectiveTags, equivalentTags, inheritedTagSources, specificTags
@@ -15,10 +13,8 @@ import { buildColumns } from './ui/listView/columns.js';
 import { autoNumberCards } from './domain/autoNumber.js';
 import MakeManaCostAdapter from './domain/ManaCostAdapter.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
-import SigilSifter from 'sigil-sifter';
 import ColorIdentity from './domain/ColorIdentity.js';
 import OracleAssistance from './domain/OracleAssistance.js';
-import { getCardFaces, getCardModels } from './domain/cardModels.js';
 import mtg from './domain/hljsMtg.js';
 import { entriesFor } from './domain/projectMechanics.js';
 import baseCardFields from './baseCardFields.js';
@@ -38,40 +34,7 @@ import { registerStatistics, statisticsPages } from './statistics/registerStatis
 import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
 
-const KEYWORD_INDEX_PENDING = Symbol();
 const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
-
-class MagicSearchCard extends CardMagicianCard {
-    constructor(sifter, card, waitForIndex = false) {
-        super(sifter, card.resolveLazily());
-        this.projectCard = card;
-        this.waitForIndex = waitForIndex;
-    }
-
-    get faces() {
-        return this.cache('faces', () => getCardModels(this.card));
-    }
-
-    get isDFC() {
-        return getCardFaces(this.card).length > 1;
-    }
-
-    get isSplit() {
-        const { front } = this.card;
-        return super.isSplit || Boolean(front.top && front.bottom);
-    }
-
-    get keywords() {
-        if (this.waitForIndex) throw KEYWORD_INDEX_PENDING;
-        this.projectCard.ensureKeywords?.();
-        return this.projectCard.keywords ?? [];
-    }
-
-    get tags() {
-        return equivalentTags(super.tags);
-    }
-}
-
 const ROOM_SUBTYPE = /\broom\b/i;
 
 export default class MagicTheGathering extends CardMagicianGame {
@@ -230,27 +193,16 @@ export default class MagicTheGathering extends CardMagicianGame {
     }
 
     setupSearch() {
-        this.sifter = new SigilSifter();
-        Magic(this.sifter, CardMagicianCard);
-        CardMagicianMagic(this.sifter);
-        this.sifter.setInputAdapter(MagicSearchCard);
+        this.search = new MagicSearch();
+        this.sifter = this.search.sifter;
     }
 
     filter(cards, query) {
-        return this.sifter.filter(cards, query);
+        return this.search.filter(cards, query);
     }
 
     filterForDisplay(cards, query, project) {
-        if (!project.keywordIndexPending) return this.filter(cards, query);
-        const filter = this.sifter.compile(query);
-        try {
-            return cards.filter(card =>
-                filter.test(new MagicSearchCard(this.sifter, card, true))
-            );
-        } catch (error) {
-            if (error === KEYWORD_INDEX_PENDING) return null;
-            throw error;
-        }
+        return this.search.filterForDisplay(cards, query, project);
     }
 
     get columns() {
