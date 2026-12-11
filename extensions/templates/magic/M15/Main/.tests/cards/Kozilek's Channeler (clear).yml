@@ -33,7 +33,7 @@ front:
   language: ""
   legalText: © 1993 Wizards
   showFooterOverrides: false
-  frame: clear
+  frame: auto
   artSize: auto
   crownStyle: auto
   nyxStyle: auto
