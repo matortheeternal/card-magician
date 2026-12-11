@@ -37,6 +37,10 @@ function computeNyxStyle(card) {
     return card.frame === 'planeshifted' ? 'shifted' : 'standard';
 }
 
+function computePathStyle(card) {
+    return card.isPathbound?.() ? 'standard' : 'disabled';
+}
+
 function computeVehicleStyle(card) {
     return card.isVehicle?.() ? 'standard' : 'disabled';
 }
@@ -114,6 +118,15 @@ export default (frameOptions) => ([{
         { id: 'auto',       name: L`Auto`, compute: computeNyxStyle },
         { id: 'standard',   name: L`Standard` },
         { id: 'star',       name: L`Star` },
+        { id: 'disabled',   name: L`Disabled` },
+    ]
+}, {
+    id: 'pathStyle',
+    type: 'select',
+    label: L`Path`,
+    options: [
+        { id: 'auto',       name: L`Auto`, compute: computePathStyle },
+        { id: 'standard',   name: L`Standard` },
         { id: 'disabled',   name: L`Disabled` },
     ]
 }, {

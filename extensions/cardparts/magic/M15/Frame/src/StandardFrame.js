@@ -15,6 +15,7 @@ import Prototype from './mixins/Prototype.js';
 import PT from './mixins/PT.js';
 import LevelPTs from './mixins/LevelPTs.js';
 import NyxTrim from './mixins/NyxTrim.js';
+import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
 
@@ -25,6 +26,7 @@ export default class StandardFrame extends CardFrame.with(
     VehicleTrim,
     SnowTrim,
     NyxTrim,
+    PathTrim,
     DraftTrim,
     Border,
     Scrolls,

@@ -11,6 +11,7 @@ import Crowns from './mixins/Crowns.js';
 import MiracleTrim from './mixins/MiracleTrim.js';
 import PT from './mixins/PT.js';
 import NyxTrim from './mixins/NyxTrim.js';
+import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
 
@@ -20,6 +21,7 @@ export default class InvertedFrame extends CardFrame.with(
     VehicleTrim,
     SnowTrim,
     NyxTrim,
+    PathTrim,
     DraftTrim,
     Border,
     Scrolls,
