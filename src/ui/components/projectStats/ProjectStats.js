@@ -49,6 +49,7 @@ function pageId(event) {
 
 export default class ProjectStats extends ReactiveComponent {
     packs = 1;
+    #dirty = false;
 
     get workspaceTabs() { return document.querySelector('#workspace-tabs'); }
     get scrollRegion() { return this.querySelector('.stats-main'); }
@@ -67,6 +68,10 @@ export default class ProjectStats extends ReactiveComponent {
     get packScales() { return this.querySelectorAll('cm-pack-scale'); }
     get isMobileLayout() { return document.body.classList.contains('layout-mobile'); }
     get isDrawerMode() { return this.isMobileLayout || this.drawerMedia.matches; }
+    get isPanelHidden() {
+        const panel = this.closest('sl-tab-panel');
+        return Boolean(panel && !panel.active);
+    }
 
     connectedCallback() {
         this.render();
@@ -220,7 +225,16 @@ export default class ProjectStats extends ReactiveComponent {
         this.refresh();
     }
 
+    activate() {
+        if (this.#dirty) this.refresh();
+    }
+
     refresh() {
+        if (this.isPanelHidden) {
+            this.#dirty = true;
+            return;
+        }
+        this.#dirty = false;
         this.cardsPanel.clear();
         this.closeDrawer();
         const registry = this.game.statistics;

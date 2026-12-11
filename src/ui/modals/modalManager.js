@@ -30,6 +30,7 @@ export function openModal(modalId, data = {}) {
 
 export function closeModal() {
     modalContainer.style.display = 'none';
+    modalContainer.replaceChildren();
     activeModal = null;
 }
 

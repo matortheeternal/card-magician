@@ -22,6 +22,7 @@ export default class Modal extends ReactiveComponent {
 
     disconnectedCallback() {
         this.unregisterExitSave?.();
+        super.disconnectedCallback();
     }
 
     bind() {

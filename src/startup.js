@@ -86,9 +86,14 @@ function showMainUI() {
         </sl-tab-group>`
     );
     const tabs = document.querySelector('#workspace-tabs');
+    const tabWorkspaces = {
+        settings: 'cm-settings-workspace',
+        statistics: 'cm-project-stats'
+    };
     tabs.addEventListener('sl-tab-show', event => {
-        if (event.target !== tabs || event.detail.name !== 'settings') return;
-        tabs.querySelector('cm-settings-workspace').activate();
+        if (event.target !== tabs) return;
+        const selector = tabWorkspaces[event.detail.name];
+        if (selector) tabs.querySelector(selector)?.activate();
     });
     const mobileActions = document.createElement('cm-mobile-actions');
     document.body.append(mobileActions);

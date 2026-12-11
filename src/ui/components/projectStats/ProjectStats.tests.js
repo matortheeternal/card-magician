@@ -71,4 +71,26 @@ describe('ProjectStats drawer', () => {
         selectCards();
         expect(element.cardsPanel.classList.contains('open')).toBeFalse();
     });
+
+    it('defers refresh while its tab panel is inactive and refreshes on activate', () => {
+        const panel = document.createElement('sl-tab-panel');
+        panel.active = false;
+        const stats = document.createElement('cm-project-stats');
+        panel.append(stats);
+        document.body.append(panel);
+        try {
+            const update = spyOn(stats, 'updateActivePage').and.callThrough();
+            stats.observeProject({ cards: [] });
+            expect(update).not.toHaveBeenCalled();
+
+            panel.active = true;
+            stats.activate();
+            expect(update).toHaveBeenCalledTimes(1);
+
+            stats.activate();
+            expect(update).toHaveBeenCalledTimes(1);
+        } finally {
+            panel.remove();
+        }
+    });
 });
