@@ -27,18 +27,16 @@ async function openSuggestions() {
     expect(modal.isLoading).toBeTrue();
     expect(modal.applyButton.disabled).toBeTrue();
     await cmTest.eventually(() => !modal.isLoading);
-    await customElements.whenDefined('sl-tree-item');
     return modal;
 }
 
 function tagItem(modal, tag) {
     const index = modal.tree.groups.findIndex(group => group.tag === tag);
-    return modal.tree.tagItems[index];
+    return modal.tree.querySelector(`.suggestion-group[data-group="${index}"]`);
 }
 
 async function toggleItem(item) {
-    await item.updateComplete;
-    await cmTest.click(item.shadowRoot.querySelector('[part="checkbox"]'));
+    await cmTest.click(item.querySelector('.suggestion-checkbox'));
 }
 
 describe('Tag suggestions', () => {
@@ -65,7 +63,8 @@ describe('Tag suggestions', () => {
         expect(secondWind.tags).toEqual([]);
 
         await toggleItem(tagItem(modal, skipped));
-        await cmTest.eventually(() => !tagItem(modal, skipped).selected);
+        await cmTest.eventually(() =>
+            tagItem(modal, skipped).getAttribute('aria-selected') === 'false');
         const total = counts.reduce((sum, count) => sum + count, 0);
         expect(modal.applyButton.textContent.trim()).toBe(`Add ${total - 1} tags`);
         await cmTest.click(modal.dismissCheckbox);
