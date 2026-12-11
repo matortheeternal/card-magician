@@ -13,6 +13,12 @@ import PT from './mixins/PT.js';
 import NyxTrim from './mixins/NyxTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
+import ART_SIZES from './artSizes.js';
+
+const CLEAR_ART_SIZES = {
+    ...ART_SIZES,
+    frameless: { ...ART_SIZES.frameless, mask: 'clear.png' },
+};
 
 export default class ClearFrame extends CardFrame.with(
     Frame,
@@ -38,13 +44,11 @@ export default class ClearFrame extends CardFrame.with(
         return `${folder}/x.png`;
     }
 
-    /* --- FRAME --- */
-    get frameMaskUrl() {
-        if (this.card.artSize !== 'frameless')
-            return super.frameMaskUrl;
-        return this.resolveAssetPath('mask/frame/clear.png');
+    get artSizes() {
+        return CLEAR_ART_SIZES;
     }
 
+    /* --- FRAME --- */
     get frameId() {
         return 'clear';
     }

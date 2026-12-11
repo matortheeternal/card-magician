@@ -13,6 +13,12 @@ import PT from './mixins/PT.js';
 import NyxTrim from './mixins/NyxTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
+import ART_SIZES from './artSizes.js';
+
+const DEVOID_ART_SIZES = {
+    ...ART_SIZES,
+    frameless: { ...ART_SIZES.frameless, height: 429, mask: 'clear.png' },
+};
 
 export default class DevoidFrame extends CardFrame.with(
     Frame,
@@ -34,10 +40,8 @@ export default class DevoidFrame extends CardFrame.with(
         return card.frame === 'devoid';
     }
 
-    get artDimensions() {
-        if (this.card.artSize === 'frameless')
-            return { width: 343, height: 429 };
-        return super.artDimensions;
+    get artSizes() {
+        return DEVOID_ART_SIZES;
     }
 
     /* --- FRAME --- */
@@ -51,12 +55,6 @@ export default class DevoidFrame extends CardFrame.with(
 
     get frameFolder() {
         return this.resolveAssetPath('frame/devoid');
-    }
-
-    get frameMaskUrl() {
-        if (this.card.artSize !== 'frameless')
-            return super.frameMaskUrl;
-        return this.resolveAssetPath('mask/frame/clear.png');
     }
 
     get frameId() {

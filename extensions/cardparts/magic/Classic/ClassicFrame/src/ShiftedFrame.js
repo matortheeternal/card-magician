@@ -34,10 +34,6 @@ export default class ShiftedFrame extends ClassicCardFrame.with(
         return 'shifted';
     }
 
-    get frameMaskFilename() {
-        return this.artSizes[this.artSize].mask;
-    }
-
     get frameBlendMaskFolder() {
         return this.resolveAssetPath('mask/shifted');
     }

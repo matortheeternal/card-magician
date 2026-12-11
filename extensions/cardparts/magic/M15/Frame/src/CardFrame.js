@@ -1,5 +1,6 @@
 import subcardCard from './subcardCard.js';
 import coloredAsset from '../../Color/src/coloredAsset.js';
+import ART_SIZES from './artSizes.js';
 
 const defaultColoredOptions = {
     ext: '.jpg',
@@ -44,12 +45,26 @@ export default class CardFrame {
         return new this.constructor(subcardCard(subcard, this.card), this.ctx);
     }
 
+    get artSizes() {
+        return ART_SIZES;
+    }
+
+    get artSize() {
+        if (Object.hasOwn(this.artSizes, this.card.artSize)) return this.card.artSize;
+        return 'standard';
+    }
+
+    get artSizeSettings() {
+        return this.artSizes[this.artSize];
+    }
+
     get artDimensions() {
-        if (this.card.artSize === 'frameless')
-            return { width: 343, height: 471 };
-        if (this.card.artSize === 'borderless')
-            return { width: 375, height: 467 };
-        return{ width: 316, height: 223 };
+        const { width, height } = this.artSizeSettings;
+        return { width, height };
+    }
+
+    get isExpanded() {
+        return Boolean(this.artSizeSettings.expanded);
     }
 
     get isLand() {

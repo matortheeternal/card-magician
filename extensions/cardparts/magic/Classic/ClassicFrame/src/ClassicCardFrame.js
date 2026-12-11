@@ -6,16 +6,6 @@ export default class ClassicCardFrame extends CardFrame {
     }
 
     /* --- ART --- */
-    get artSize() {
-        if (Object.hasOwn(this.artSizes, this.card.artSize)) return this.card.artSize;
-        return 'standard';
-    }
-
-    get artDimensions() {
-        const { width, height } = this.artSizes[this.artSize];
-        return { width, height };
-    }
-
     get isBorderless() {
         return this.artSize === 'borderless';
     }

@@ -14,7 +14,7 @@ const CrownMixin = {
     },
 
     get crownFolder() {
-        if (this.card.artSize === 'borderless' || this.card.artSize === 'frameless')
+        if (this.isExpanded)
             return this.resolveAssetPath('element/crown/borderless');
         let subfolder = this.crownSubfolder;
         if (this.card.frame === 'planeshifted' && !subfolder.startsWith('brawl'))

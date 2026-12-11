@@ -39,12 +39,6 @@ export default class StandardFrame extends CardFrame.with(
     }
 
     /* -- CROWNS -- */
-    get isExpanded() {
-        return this.card.artSize === 'borderless'
-            || this.card.artSize === 'frameless'
-            || this.card.artSize === 'puma';
-    }
-
     get crownMasks() {
         const masks = super.crownMasks;
         if (this.card.artSize === 'borderless' && this.card.isMiracle())

@@ -31,10 +31,6 @@ export default class ClassicFrame extends GradientCardFrame.with(
         return 'classic';
     }
 
-    get frameMaskFilename() {
-        return this.artSizes[this.artSize].mask;
-    }
-
     get frameBlendMaskFolder() {
         return this.resolveAssetPath('mask/classic');
     }

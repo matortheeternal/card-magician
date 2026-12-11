@@ -25,9 +25,7 @@ const FrameMixin = {
         // TODO: make this a separate option and use autodetect?
         if (this.card.isStation?.() && this.card.artSize === 'borderless')
             return 'spacecraft.png';
-        if (this.card.artSize === 'borderless' || this.card.artSize === 'frameless')
-            return 'borderless.png';
-        return 'standard.png';
+        return this.artSizeSettings.mask;
     },
 
     get frameHasLandTemplates() {
@@ -51,9 +49,7 @@ const FrameMixin = {
     },
 
     get frameId() {
-        if (this.card.artSize === 'borderless') return 'borderless';
-        if (this.card.artSize === 'frameless') return 'frameless';
-        return 'standard';
+        return this.artSize;
     },
 
     async resolveFrame(card) {
