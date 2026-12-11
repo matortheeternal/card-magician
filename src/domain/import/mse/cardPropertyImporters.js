@@ -127,6 +127,9 @@ export default {
     rule_text: (value, cmCardFace) => {
         cmCardFace.rulesText = convertRulesText(value);
     },
+    chapter_text: (value, cmCardFace) => {
+        cmCardFace.preText = convertRulesText(value).trim();
+    },
     flavor_text: (value, cmCardFace) => {
         cmCardFace.flavorText = stripTags(convertSymbols(value));
     },

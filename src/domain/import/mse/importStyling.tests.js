@@ -87,4 +87,40 @@ describe('MSE styling import', () => {
         expect(token.multicolorGradient).toBe('trim');
         expect(saga.template).toBe('magic/Classic/Saga');
     });
+
+    it('imports m15-saga class cards into the M15 Class template', async () => {
+        const failures = [];
+        const mseCard = {
+            name: 'Wizard Class',
+            stylesheet: 'm15-saga',
+            has_styling: 'true',
+            styling_data: { other_options: 'class' },
+            super_type: 'Enchantment',
+            sub_type: 'Class',
+            chapter_text: '<i>(Custom class reminder text.)</i>',
+            level_1_text: 'You have no maximum hand size.',
+            level_9_text: '<sym>2U</sym>:',
+            level_2: 'Level 2',
+            level_2_text: 'When this Class becomes level 2, draw two cards.',
+            level_10_text: '',
+            level_3: 'Size 5',
+            level_3_text: 'Whenever you draw a card, draw another.'
+        };
+        const card = await importCard(
+            { stylesheet: 'm15-saga' },
+            mseCard,
+            {},
+            error => failures.push(error.message)
+        );
+        expect(failures).toEqual([]);
+        expect(card.front.template).toBe('magic/M15/Class');
+        expect(card.front.preText).toBe('(Custom class reminder text.)');
+        expect(card.front.rulesText).toBe(
+            'You have no maximum hand size.\n\n'
+            + '{2}{U}: Level 2\n'
+            + 'When this Class becomes level 2, draw two cards.\n\n'
+            + ': Size 5\n'
+            + 'Whenever you draw a card, draw another.'
+        );
+    });
 });
