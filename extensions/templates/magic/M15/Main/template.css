@@ -57,6 +57,26 @@
     }
 }
 
+.art-puma {
+    module-container[module="Art"] {
+        margin-left: 0;
+        margin-right: 0;
+        border: none;
+        overflow: visible;
+
+        crop-image, img {
+            display: block;
+            position: absolute;
+            height: 114.3%;
+            top: 0;
+        }
+    }
+
+    .type-line {
+        color: white;
+    }
+}
+
 .frame-devoid.art-frameless  {
     module-container[module="Art"] {
         crop-image {

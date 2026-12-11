@@ -1,5 +1,6 @@
 import CardFrame from './CardFrame.js';
 import Frame from './mixins/Frame.js';
+import PumaTypeBar from './mixins/PumaTypeBar.js';
 import TrimMasks from './mixins/TrimMasks.js';
 import Crowns from './mixins/Crowns.js';
 import VehicleTrim from './mixins/VehicleTrim.js';
@@ -18,6 +19,7 @@ import StampNotch from './mixins/StampNotch.js';
 
 export default class StandardFrame extends CardFrame.with(
     Frame,
+    PumaTypeBar,
     TrimMasks,
     VehicleTrim,
     SnowTrim,

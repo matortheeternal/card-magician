@@ -87,6 +87,7 @@ export default (frameOptions) => ([{
         { id: 'frameless',        name: L`Frameless` },
         { id: 'borderless',       name: L`Borderless` },
         { id: 'spacecraft',       name: L`Spacecraft` },
+        { id: 'puma',             name: L`PUMA` },
         { id: 'sideBlend',        name: L`Side Blend` },
         { id: 'topBlend',         name: L`Top Blend` },
     ]
