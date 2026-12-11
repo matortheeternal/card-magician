@@ -28,7 +28,7 @@ function computeCrownStyle(card) {
     if (!card.isLegendary?.()) return 'disabled';
     if (card.isCompanion?.()) return 'companion';
     if (card.isBrawl?.()) return 'brawl';
-    if (card.nyxStyle !== 'disabled') return 'nyx';
+    if ((card.nyxStyle ?? 'disabled') !== 'disabled') return 'nyx';
     return 'standard';
 }
 

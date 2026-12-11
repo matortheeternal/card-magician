@@ -28,7 +28,6 @@ front:
   showFooterOverrides: false
   frame: normal
   crownStyle: auto
-  nyxStyle: auto
   vehicleStyle: auto
   snowStyle: auto
   hybridStyle: []
