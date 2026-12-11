@@ -1,5 +1,9 @@
 module-container[module="Text"]:has(.mutate-start) .text {
     padding-top: 63px;
+
+    .rules-text > p:first-of-type {
+        margin-top: 0;
+    }
 }
 
 .mutate-start {
