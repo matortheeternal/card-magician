@@ -1,5 +1,5 @@
 import {
-    matchLevels, matchStation, matchChoices, matchMutate
+    matchLevels, matchStation, matchChoices, matchMutate, matchPrototype
 } from './textStructures.js';
 
 const COMPANION_PATTERN = /^companion\b/i;
@@ -19,6 +19,10 @@ export function isMiracle(face) {
 
 export function isMutate(face) {
     return Boolean(matchMutate(face.rulesText ?? ''));
+}
+
+export function isPrototype(face) {
+    return Boolean(matchPrototype(face.rulesText ?? ''));
 }
 
 export function hasLevels(face) {

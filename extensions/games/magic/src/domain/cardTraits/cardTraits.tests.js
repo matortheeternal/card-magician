@@ -5,7 +5,7 @@ import {
 import Oracle from 'oracle-of-pie';
 import {
     matchChoices, parseList, matchStation, parseStationLevels, matchAbilityWord,
-    matchMutate
+    matchMutate, matchPrototype
 } from './textStructures.js';
 
 describe('Magic card face traits', () => {
@@ -44,7 +44,8 @@ describe('Magic card face traits', () => {
             ['isBasicLand', 'superType', 'Basic Land'],
             ['isCompanion', 'rulesText', 'Companion — A condition.'],
             ['isMiracle', 'rulesText', 'Miracle {W}'],
-            ['isMutate', 'rulesText', 'Mutate {G}']
+            ['isMutate', 'rulesText', 'Mutate {G}'],
+            ['isPrototype', 'rulesText', 'Prototype {1}{B}{B} — 3/3']
         ];
         for (const [method, field, value] of cases) {
             face[field] = '';
@@ -124,6 +125,22 @@ describe('Magic card face traits', () => {
         expect(rulesText).toBe('Reach\nTrample');
         expect(matchMutate('Mutate {G}')[2]).toBeUndefined();
         expect(matchMutate('Flying\nMutate {G}')).toBeNull();
+    });
+
+    it('splits the prototype cost, power and toughness from its rules text', () => {
+        const face = {
+            rulesText: 'Prototype {1}{B}{B} — 3/3 (Reminder.)\nMenace\nWard {2}'
+        };
+        initializeCardFace(face);
+        expect(face.isPrototype()).toBeTrue();
+        expect({ ...matchPrototype(face.rulesText).groups }).toEqual({
+            cost: '{1}{B}{B}',
+            pt: '3/3',
+            reminder: ' (Reminder.)',
+            rules: 'Menace\nWard {2}'
+        });
+        expect(matchPrototype('Prototype {2}{R} - 3/2').groups.rules).toBeUndefined();
+        expect(matchPrototype('Menace\nPrototype {2}{R} — 3/2')).toBeNull();
     });
 
     it('recognizes ability and flavor words that are not keywords', () => {
