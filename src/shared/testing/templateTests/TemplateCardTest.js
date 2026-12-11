@@ -55,8 +55,14 @@ export default class TemplateCardTest {
         return hasBackFace ? `${this.cardName} - ${faceKey}` : this.cardName;
     }
 
+    get hasPinnedCollectorNumber() {
+        return Boolean(this.baseCard.front.collectorNumber);
+    }
+
     async run() {
         if (!this.baseCard) return fail(`${this.cardName} was not loaded`);
+        if (!this.hasPinnedCollectorNumber)
+            return fail(`${this.cardName} needs a pinned collectorNumber`);
         for await (const output of this.renderFaces())
             await this.checkFace(output.card.faceKey, output.cardCanvas);
     }
