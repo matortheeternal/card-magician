@@ -1,6 +1,7 @@
 import { drawImage, drawSvg } from './drawImage.js';
 import { drawText } from './drawText.js';
 import { drawBackground } from './drawBackground.js';
+import { drawBorder } from './drawBorder.js';
 import drawListMarker from './drawListMarker.js';
 
 function isHidden(node, style) {
@@ -28,6 +29,7 @@ async function paintNode(node, style, ctx, rootRect) {
     if (isHidden(node, style)) return;
     if (style.background !== 'none')
         await drawBackground(ctx, node, style, rootRect);
+    drawBorder(ctx, node, style, rootRect);
     if (node instanceof SVGElement)
         await drawSvg(ctx, node, rootRect);
     if (node instanceof Image)
