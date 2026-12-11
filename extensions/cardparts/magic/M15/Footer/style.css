@@ -52,8 +52,8 @@ module-container[module="Footer"][render="renderLegal"] > .footnote {
 }
 
 module-container[module="Footer"][render="renderInfo"] .credit-icon svg {
-    width: 10px;
-    height: 6px;
+    width: 12px;
+    height: 7px;
 }
 
 module-container[module="Footer"][render="renderInfo"] .credit-icon {
