@@ -1,0 +1,64 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: "Uthros Research Craft"
+  manaCost:
+    __type: ManaCost
+    symbols: "{2}{U}"
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: "Artifact"
+  subType: "Spacecraft"
+  rulesText: |-
+    Station (Tap another creature you control: Put charge counters equal to its power on this. Station only as a sorcery.)
+    3+ | Whenever you cast an artifact spell, draw a card.
+    12+ | Flying
+  flavorText: ""
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "0"
+  toughness: "8"
+  showPT: true
+  rarity: common
+  illustrator: Melissa Benson
+  autoCollectorNumber: CR09
+  collectorNumber: ""
+  setCode: ""
+  language: ""
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: auto
+  artSize: auto
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 107
