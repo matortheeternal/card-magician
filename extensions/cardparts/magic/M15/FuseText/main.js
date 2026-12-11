@@ -29,9 +29,9 @@ export default class FuseTextModule extends CardMagicianModule {
     render(card) {
         if (!card.isFused()) return '';
         return (
-            `<auto-fit-text class="text">
+            `<auto-fit-line class="text">
                 <div class="rules-text">${this.fuseHTML}</div>
-            </auto-fit-text>`
+            </auto-fit-line>`
         );
     }
 }
