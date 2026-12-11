@@ -3,7 +3,7 @@ import { getCardModels } from '../../cardModels.js';
 const SUBTYPE_SEPARATOR = /\s+/;
 const COMMONLY_REFERENCED = [
     'Forest', 'Island', 'Swamp', 'Mountain', 'Plains', 'Equipment', 'Aura',
-    'Vehicle', 'Mount', 'Saga', 'Food', 'Treasure', 'Clue'
+    'Vehicle', 'Mount', 'Saga', 'Class', 'Food', 'Treasure', 'Clue'
 ];
 const ENGLISH_WORDS = new Set([
     'time', 'wall', 'plant', 'scout', 'construct', 'shade', 'rogue', 'noble',

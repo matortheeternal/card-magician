@@ -1,0 +1,130 @@
+.text-column {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 5;
+    padding: 4px 13px 3px 0;
+    min-height: 0;
+    margin-bottom: 0.5px;
+    overflow: hidden;
+}
+
+module-container[module="ClassText"] {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    --chop-top: 0px;
+    --chop-bottom: 0px;
+
+    auto-fit-text {
+        display: flex;
+        flex-direction: column;
+        font-size: 16px;
+        padding: 4px 5px;
+        line-height: 1;
+        font-family: "MPlantin", sans-serif;
+        margin-top: var(--chop-top);
+        margin-bottom: var(--chop-bottom);
+        width: 100%;
+    }
+
+    i {
+        font-family: "MPlantin-Italic", serif;
+        font-style: normal;
+        font-weight: 300;
+    }
+
+    abbr.sym {
+        font-size: 97%;
+        line-height: 0.95;
+        height: 0.9em;
+        width: 0.85em;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        background-position: center center;
+        display: inline-block;
+        vertical-align: top;
+        margin-left: 1px;
+    }
+
+    p {
+        padding: 0;
+        margin: 4px 0;
+    }
+
+    .pre-text {
+        flex: 0 0 auto;
+
+        p {
+            margin: 0;
+            padding: 1px 0 2px;
+        }
+    }
+
+    .rules-text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    q {
+        font-family: "MPlantin-Italic", serif;
+        font-style: normal;
+        font-weight: 300;
+    }
+}
+
+.symbol-block {
+    white-space: nowrap;
+}
+
+.class-line {
+    flex: 0 0 auto;
+    height: 10px;
+    margin: 0 -5px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 25px;
+}
+
+.class-level-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 25px;
+    margin: 2px -5px;
+    padding: 3px 6px 0;
+    box-sizing: border-box;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    line-height: 1;
+
+    .class-level-cost {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+
+        p {
+            margin: 0;
+        }
+
+        abbr.sym {
+            vertical-align: -1px;
+        }
+    }
+
+    .class-level-label {
+        font-size: 12px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+}
+
+.class-level-content {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2px 0;
+}

@@ -6,6 +6,7 @@ import unrecognizedRanges from './unrecognizedRanges.js';
 const MANA_SYMBOL_PATTERN = /\{[^}]+\}/;
 const LEVEL_HEADER_PATTERN = /^LEVEL (?:\d+\+|\d+-\d+)\n[^\/\n]+\/[^\/\n]+\n/;
 const NEXT_LEVEL_PATTERN = /(?=^LEVEL)/;
+const CLASS_LEVEL_HEADER_PATTERN = /^(?:[^\n:]+:\s*Level\s+\d+|:\s*[^\n]+)\n/i;
 const STATION_HEADER_PATTERN = /^\d+\+ \| /;
 const ABILITY_WORD_PATTERN = new RegExp(
     `(?<=^(?:[-*\u2022] |\\d+\\+ \\| )?)${abilityWordLabelSource}(?= [—-] )`, 'u'
@@ -85,6 +86,7 @@ export default function mtg(customNames = [], isKeyword = () => false) {
         LEVEL_HEADER_PATTERN,
         NEXT_LEVEL_PATTERN
     );
+    const classBlockRule = blockRule(CLASS_LEVEL_HEADER_PATTERN);
     const stationBlockRule = blockRule(STATION_HEADER_PATTERN);
     const sagaBlockRule = blockRule(
         new RegExp(`^(${CHAPTERS})(?:, (${CHAPTERS}))* [—-] `)
@@ -97,6 +99,7 @@ export default function mtg(customNames = [], isKeyword = () => false) {
         contains: [
             commentRule,
             levelBlockRule,
+            classBlockRule,
             stationBlockRule,
             sagaBlockRule,
             symbolRule,
