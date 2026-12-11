@@ -25,6 +25,8 @@ cm-project-stats {
     .stats-empty { padding: 1rem; border: 1px dashed var(--sl-color-neutral-300); }
     .stats-empty[hidden] { display: none; }
     .stats-main {
+        display: flex;
+        flex-direction: column;
         min-width: 0;
         min-height: 0;
         overflow: auto;

@@ -6,12 +6,18 @@ import '../packScale/PackScale.js';
 import ReactiveComponent from '../ReactiveComponent.js';
 import { onActiveProjectChanged } from '../../../domain/projects/projectManager.js';
 import {
-    prepareStatisticsRecords
+    prepareStatisticsRecordsAsync
 } from '../../../domain/statistics/prepareStatisticsRecords.js';
 
 const L = localize('project-statistics');
 const report = createReporter({ unit: 'ProjectStats' });
 const DRAWER_QUERY = '(max-width: 1080px)';
+
+function nextPaint() {
+    return new Promise(resolve => {
+        requestAnimationFrame(() => setTimeout(resolve, 0));
+    });
+}
 
 function cardCountLabel(count) {
     if (count === 1) return L`${count} card`;
@@ -50,6 +56,7 @@ function pageId(event) {
 export default class ProjectStats extends ReactiveComponent {
     packs = 1;
     #dirty = false;
+    #refreshId = 0;
 
     get workspaceTabs() { return document.querySelector('#workspace-tabs'); }
     get scrollRegion() { return this.querySelector('.stats-main'); }
@@ -63,6 +70,7 @@ export default class ProjectStats extends ReactiveComponent {
     get scope() { return this.querySelector('.stats-scope'); }
     get summary() { return this.querySelector('.stats-summary'); }
     get emptyMessage() { return this.querySelector('.stats-empty'); }
+    get loader() { return this.querySelector('cm-loader'); }
     get cardsPanel() { return this.querySelector('cm-statistics-cards'); }
     get charts() { return this.querySelectorAll('cm-chart'); }
     get packScales() { return this.querySelectorAll('cm-pack-scale'); }
@@ -91,6 +99,7 @@ export default class ProjectStats extends ReactiveComponent {
                 <p class="stats-empty" hidden>
                     ${L`Add cards or open a project to see statistics.`}
                 </p>
+                <cm-loader hidden></cm-loader>
                 <div class="stats-page"></div>
             </section>
             <cm-statistics-cards class="drawer-right"></cm-statistics-cards>`;
@@ -174,6 +183,7 @@ export default class ProjectStats extends ReactiveComponent {
     }
 
     disconnectedCallback() {
+        this.#refreshId++;
         super.disconnectedCallback();
         this.drawerMedia?.removeEventListener('change', this.onDrawerMediaChange);
         document.removeEventListener('keydown', this.onKeyDown);
@@ -226,24 +236,53 @@ export default class ProjectStats extends ReactiveComponent {
     }
 
     activate() {
-        if (this.#dirty) this.refresh();
+        if (this.#dirty) return this.refresh();
     }
 
-    refresh() {
+    setLoading(loading) {
+        this.loader.hidden = !loading;
+        this.pageContainer.hidden = loading;
+        if (!loading) return;
+        this.emptyMessage.hidden = true;
+        this.scope.hidden = true;
+        this.summary.textContent = '';
+    }
+
+    async refresh() {
         if (this.isPanelHidden) {
             this.#dirty = true;
+            this.#refreshId++;
             return;
         }
+        const id = ++this.#refreshId;
+        const isCurrent = () =>
+            id === this.#refreshId && this.isConnected && !this.isPanelHidden;
         this.#dirty = false;
         this.cardsPanel.clear();
         this.closeDrawer();
+        this.setLoading(true);
+        await nextPaint();
+        if (!isCurrent()) {
+            if (this.isPanelHidden) this.#dirty = true;
+            return;
+        }
         const registry = this.game.statistics;
         const filter = (cards, expression) => this.game.filter(cards, expression);
-        const prepared = prepareStatisticsRecords(registry, this.project, filter,
-                                                  this.packs);
+        const prepared = await prepareStatisticsRecordsAsync(
+            registry, this.project, filter, this.packs, isCurrent
+        );
+        if (!prepared || !isCurrent()) {
+            if (this.isPanelHidden) this.#dirty = true;
+            return;
+        }
+        this.applyPrepared(registry, prepared);
+    }
+
+    applyPrepared(registry, prepared) {
         this.context = { registry, project: this.project, ...prepared };
         this.summary.textContent = cardCountLabel(prepared.records.length);
         this.emptyMessage.hidden = prepared.records.length > 0;
+        this.setLoading(false);
         this.updateActivePage();
         for (const chart of this.charts) chart.requestUpdate();
     }
