@@ -1,0 +1,38 @@
+.class-columns {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+}
+
+:host {
+    module-container[module="Art"] {
+        margin: 1px -1px 2px 14px;
+    }
+
+    .type-line {
+        margin-bottom: 17px;
+    }
+
+    module-container[module="PT"][render="renderNotchPT"] {
+        bottom: 82px;
+        right: 29px;
+        left: unset;
+    }
+}
+
+module-container[module="Stamp"] {
+    left: 165px;
+    top: 473px;
+    width: 46px;
+    height: 43px;
+
+    &:has(.triangle) {
+        top: 475px;
+    }
+
+    .stamp {
+        left: 1px;
+        top: 0;
+    }
+}

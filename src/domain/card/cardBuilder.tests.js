@@ -49,10 +49,14 @@ describe('Card faces', () => {
 
     it('matches Auto within the project family and falls back to its default', () => {
         const saga = { template: 'auto', superType: 'Enchantment', subType: 'Saga' };
+        const classCard = {
+            template: 'auto', superType: 'Enchantment', subType: 'Class'
+        };
         const classic = { preferredTemplateFamily: 'Classic' };
         const resolve = (face, project) =>
             resolveFaceTemplate(face, activeGame, project).id;
         expect(resolve(saga, {})).toBe('magic/M15/Saga');
+        expect(resolve(classCard, {})).toBe('magic/M15/Class');
         expect(resolve(saga, classic)).toBe('magic/Classic/Saga');
         expect(resolve({ template: 'auto', superType: 'Creature' }, classic))
             .toBe('magic/Classic/Main');
@@ -88,6 +92,31 @@ describe('Card faces', () => {
             expect(text.render(face)).toContain('text-align: center');
             face.flavorText = 'Some flavor text.';
             expect(text.renderPreText(face)).not.toContain('text-align: center');
+        } finally {
+            face.dispose();
+        }
+    });
+
+    it('renders costless Class level bars without matching abilities', async () => {
+        const face = await buildCardFace({ front: {
+            template: 'magic/M15/Class',
+            rulesText: 'This land enters tapped.\n{T}: Add {W} or {U}.\n\n'
+                + ': Size 3\n{T}: Add {B} or {G}.\n\n'
+                + ': Size 5\nCreatures you control have flying.',
+        } }, 'front');
+        try {
+            const text = face.modules.find(module => module.name === 'ClassText');
+            await text.renderRulesHTML(face);
+            expect(face.rulesHTML).toContain(
+                '<div class="class-level-cost"></div>'
+            );
+            expect(face.rulesHTML).toContain(
+                '<div class="class-level-label">Size 3</div>'
+            );
+            expect(face.rulesHTML).toContain(
+                '<div class="class-level-label">Size 5</div>'
+            );
+            expect(face.rulesHTML).not.toContain('Add {W} or {U}.</div>');
         } finally {
             face.dispose();
         }

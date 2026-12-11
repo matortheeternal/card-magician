@@ -1,0 +1,62 @@
+front:
+  template: magic/M15/Class
+  colors: []
+  colorOverride: []
+  faceSymbol: null
+  name: Growing Settlement
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: Settlement
+  preText: "(This land gains abilities as its size increases.)"
+  rulesText: >-
+    This land enters tapped.
+
+    {T}: Add {W} or {U}.
+
+    : Size 3
+
+    {T}: Add {B} or {G}.
+
+    : Size 5
+
+    Creatures you control have flying.
+  flavorText: null
+  power: ""
+  toughness: ""
+  showPT: ""
+  rarity: rare
+  illustrator: Test Artist
+  autoCollectorNumber: RL01
+  collectorNumber: "RL01"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  artSize: normal
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 2

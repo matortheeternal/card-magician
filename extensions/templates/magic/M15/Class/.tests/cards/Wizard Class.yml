@@ -1,0 +1,65 @@
+front:
+  template: magic/M15/Class
+  colors:
+    - char: u
+      name: blue
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: null
+  name: Wizard Class
+  manaCost:
+    __type: ManaCost
+    symbols: U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Class
+  preText: ""
+  rulesText: >-
+    You have no maximum hand size.
+
+    {2}{U}: Level 2
+
+    When this Class becomes level 2, draw two cards.
+
+    {4}{U}: Level 3
+
+    Whenever you draw a card, put a +1/+1 counter on target creature you
+    control.
+  flavorText: null
+  power: ""
+  toughness: ""
+  showPT: ""
+  rarity: uncommon
+  illustrator: Craig J Spearing
+  autoCollectorNumber: UU01
+  collectorNumber: "UU01"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  artSize: normal
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 1
