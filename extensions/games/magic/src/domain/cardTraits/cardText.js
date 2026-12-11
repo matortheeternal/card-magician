@@ -1,8 +1,9 @@
-import { matchLevels, matchStation, matchChoices } from './textStructures.js';
+import {
+    matchLevels, matchStation, matchChoices, matchMutate
+} from './textStructures.js';
 
 const COMPANION_PATTERN = /^companion\b/i;
 const MIRACLE_PATTERN = /\bmiracle\b/i;
-const MUTATE_PATTERN = /^mutate\b/i;
 const TRANSFORM_PATTERN = /\bTransform(ed)?\b/i;
 const DAYBOUND_PATTERN = /\bDaybound\b/i;
 const DISTURB_PATTERN = /\bDisturb\b/i;
@@ -17,7 +18,7 @@ export function isMiracle(face) {
 }
 
 export function isMutate(face) {
-    return MUTATE_PATTERN.test(face.rulesText ?? '');
+    return Boolean(matchMutate(face.rulesText ?? ''));
 }
 
 export function hasLevels(face) {

@@ -1,0 +1,16 @@
+module-container[module="Text"]:has(.mutate-start) .text {
+    padding-top: 63px;
+}
+
+.mutate-start {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    right: 0;
+    height: 63px;
+    padding: 0 4px 0 6px;
+    border-bottom: 2px solid #87887f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

@@ -41,6 +41,12 @@ export function matchStation(text = '') {
     return text.match(stationCardExpr);
 }
 
+const mutateCardExpr = /^(mutate\b.*)(?:\n+([\s\S]*))?$/i;
+
+export function matchMutate(text = '') {
+    return text.match(mutateCardExpr);
+}
+
 export const listExpr = /^([-*\u2022] .+\n)*([-*] .+)/;
 const listItemExpr = /^[-*\u2022] (.+)/gm;
 

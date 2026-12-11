@@ -25,7 +25,7 @@ describe('Module registry', () => {
 
     it('loads style.css unless module.json lists stylesheets', () => {
         expect(getModuleClass('magic/M15/Footer').ownStylesheets.length).toBe(1);
-        expect(getModuleClass('magic/M15/Text').ownStylesheets.length).toBe(3);
+        expect(getModuleClass('magic/M15/Text').ownStylesheets.length).toBe(4);
         expect(getModuleClass('magic/M15/AutoNumber').ownStylesheets).toEqual([]);
     });
 

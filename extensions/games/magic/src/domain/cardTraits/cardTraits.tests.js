@@ -4,7 +4,8 @@ import {
 } from './cardTypes.js';
 import Oracle from 'oracle-of-pie';
 import {
-    matchChoices, parseList, matchStation, parseStationLevels, matchAbilityWord
+    matchChoices, parseList, matchStation, parseStationLevels, matchAbilityWord,
+    matchMutate
 } from './textStructures.js';
 
 describe('Magic card face traits', () => {
@@ -112,6 +113,17 @@ describe('Magic card face traits', () => {
             { range: '2+', content: 'Flying\n' },
             { range: '5+', content: 'Vigilance' }
         ]);
+    });
+
+    it('splits the mutate ability from the remaining rules text', () => {
+        const face = { rulesText: 'Mutate {1}{G}{G} (Reminder.)\nReach\nTrample' };
+        initializeCardFace(face);
+        expect(face.isMutate()).toBeTrue();
+        const [, mutateText, rulesText] = matchMutate(face.rulesText);
+        expect(mutateText).toBe('Mutate {1}{G}{G} (Reminder.)');
+        expect(rulesText).toBe('Reach\nTrample');
+        expect(matchMutate('Mutate {G}')[2]).toBeUndefined();
+        expect(matchMutate('Flying\nMutate {G}')).toBeNull();
     });
 
     it('recognizes ability and flavor words that are not keywords', () => {
