@@ -14,6 +14,7 @@ import Binding from './mixins/Binding.js';
 import LeftPage from './mixins/LeftPage.js';
 import RightPage from './mixins/RightPage.js';
 import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
+import PathTrim from '../../Frame/src/mixins/PathTrim.js';
 import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 
 export default class AdventureFrame extends CardFrame.with(
@@ -22,6 +23,7 @@ export default class AdventureFrame extends CardFrame.with(
     VehicleTrim,
     SnowTrim,
     NyxTrim,
+    PathTrim,
     DraftTrim,
     Border,
     Scrolls,

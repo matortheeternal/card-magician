@@ -12,7 +12,7 @@ export default class TokenFrameModule extends FrameModule {
 
     static createOptions() {
         const allowedOptions = [
-            'frame', 'crownStyle', 'nyxStyle',
+            'frame', 'crownStyle', 'nyxStyle', 'pathStyle',
             'vehicleStyle', 'snowStyle',
             'hybridStyle', 'hybridBlendStyle', 'borderColor'
         ];

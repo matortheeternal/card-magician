@@ -7,7 +7,7 @@ const L = localize('module-M15-saga-frame');
 export default class SagaFrameModule extends FrameModule {
     static createOptions() {
         const parentOptionIds = [
-            'crownStyle', 'nyxStyle', 'snowStyle', 'vehicleStyle',
+            'crownStyle', 'nyxStyle', 'pathStyle', 'snowStyle', 'vehicleStyle',
             'ubStyle', 'hybridStyle', 'hybridBlendStyle'
         ];
         return [
