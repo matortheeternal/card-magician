@@ -1,7 +1,3 @@
-:host > div {
-    padding: 8px !important;
-}
-
 .split-top, .split-bottom {
     position: absolute;
     left: 15px;

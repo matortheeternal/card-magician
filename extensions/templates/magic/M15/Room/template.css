@@ -1,7 +1,3 @@
-:host > div {
-    padding: 8px !important;
-}
-
 .room-door, .room-shared, .room-art {
     position: absolute;
     top: 10px;
