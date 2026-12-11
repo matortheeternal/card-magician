@@ -1,3 +1,4 @@
+import platform from '../../../shared/platformAdapter.js';
 import { createImporter } from './cardImporterRegistry.js';
 import M15SplitImporter from './cardImporters/M15SplitImporter.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
@@ -142,6 +143,13 @@ function makeFailureReporter(filename, failures) {
     };
 }
 
+async function fallbackSetTitle(file) {
+    const fileName = typeof file === 'string' ? file : file?.name;
+    if (!fileName) return '';
+    const { stem } = await platform.getPathParts(fileName);
+    return stem ?? '';
+}
+
 export async function importMseFile(file, project = new activeGame.Project()) {
     const failures = [];
     progress.setStatus(L`Loading MSE set file`);
@@ -149,10 +157,14 @@ export async function importMseFile(file, project = new activeGame.Project()) {
     const mseSet = await adapter.setInfo();
     if (!await verifySet(mseSet))
         throw new Error('User cancelled import.');
-    progress.setMax(mseSet.card.length);
+    progress.setMax(mseSet.card.length * 2);
     progress.setStatus(L`Loading set info`);
     const setInfo = {};
     await importSetInfo(mseSet.set_info, setInfo, adapter);
+    if (!setInfo.title?.trim()) {
+        const title = await fallbackSetTitle(file);
+        if (title) setInfo.title = title;
+    }
     Object.assign(project, setInfo);
     progress.setStatus(L`Importing cards`);
     const reportFailure = makeFailureReporter(file.name ?? file, failures);

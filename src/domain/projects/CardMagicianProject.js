@@ -341,7 +341,7 @@ export default class CardMagicianProject {
     async saveAll(filePath) {
         progress.setStatus('Preparing cards');
         progress.setStatus('Saving cards');
-        progress.setMax(this.cards.length + 2);
+        progress.setRemaining(this.cards.length + 1);
         await this.saveCards(true);
         progress.setStatus('Saving set symbol');
         await this.saveSymbol();

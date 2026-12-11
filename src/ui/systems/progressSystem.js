@@ -1,3 +1,5 @@
+import { openModal } from '../modals/modalManager.js';
+
 const progressEndpoints = [];
 
 export function registerProgressEndpoint(progressEndpoint) {
@@ -20,6 +22,12 @@ export function setOperation(operation) {
 export function setMax(max) {
     progressEndpoints.forEach(endpoint => {
         endpoint.setMax(max);
+    });
+}
+
+export function setRemaining(remaining) {
+    progressEndpoints.forEach(endpoint => {
+        endpoint.setRemaining?.(remaining);
     });
 }
 
@@ -52,3 +60,41 @@ export function cancelled(title) {
         endpoint.cancelled?.(title);
     });
 }
+
+function nextPaint() {
+    return new Promise(resolve => {
+        requestAnimationFrame(() => setTimeout(resolve, 0));
+    });
+}
+
+export async function run(options, work) {
+    openModal('cm-progress-modal', {
+        autoclose: true,
+        capturesHotkeys: true,
+        ...options
+    });
+    await nextPaint();
+    try {
+        const result = await work(progressApi);
+        complete();
+        return result;
+    } catch (error) {
+        onError(error);
+        throw error;
+    }
+}
+
+const progressApi = {
+    run,
+    setStatus,
+    setOperation,
+    setMax,
+    setRemaining,
+    increment,
+    setTitle,
+    complete,
+    onError,
+    cancelled
+};
+
+window.progress = progressApi;

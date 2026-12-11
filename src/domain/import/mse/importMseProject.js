@@ -70,7 +70,7 @@ async function importIntoProject(file, project) {
     const [imported, failures, setInfo] = await importMseFile(file);
     const wasEmpty = project.cards.length === 0;
     progress.setStatus(L`Saving cards`);
-    progress.setMax(imported.cards.length);
+    progress.setRemaining(imported.cards.length);
     try {
         for (const card of imported.cards) {
             await card.save(true);

@@ -24,6 +24,7 @@ export default class ProgressModal extends Modal {
             setStatus: value => this.statusMessage = value,
             setOperation: value => this.operationMessage = value,
             setMax: value => this.maxProgress = value,
+            setRemaining: value => this.maxProgress = this.#progress + value,
             incrementProgress: (value = 1) => this.progress += value,
             setTitle: value => this.setTitle(value),
             complete: () => this.done(),
@@ -77,7 +78,8 @@ export default class ProgressModal extends Modal {
     }
 
     set maxProgress(maxProgress) {
-        this.#maxProgress = maxProgress;
+        this.#maxProgress = Math.max(1, maxProgress);
+        if (this.#progress > 0) this.updateBar();
     }
 
     get progress() {
@@ -92,10 +94,16 @@ export default class ProgressModal extends Modal {
         return this.progressPercent.toFixed(1) + '%';
     }
 
+    updateBar() {
+        const bar = this.querySelector('sl-progress-bar');
+        if (!bar) return;
+        bar.value = this.progressPercent.toFixed(0);
+        bar.textContent = this.progressBarLabel;
+    }
+
     set progress(progress) {
         this.#progress = progress;
-        this.querySelector('sl-progress-bar').value = this.progressPercent.toFixed(0);
-        this.querySelector('sl-progress-bar').textContent = this.progressBarLabel;
+        this.updateBar();
     }
 
     get timeElapsed() {
