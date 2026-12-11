@@ -22,9 +22,6 @@ const FrameMixin = {
     },
 
     get frameMaskFilename() {
-        // TODO: make this a separate option and use autodetect?
-        if (this.card.isStation?.() && this.card.artSize === 'borderless')
-            return 'spacecraft.png';
         return this.artSizeSettings.mask;
     },
 

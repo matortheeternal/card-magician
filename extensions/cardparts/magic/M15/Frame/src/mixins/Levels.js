@@ -16,8 +16,7 @@ const LevelsMixin = {
     },
 
     get transparentLevels() {
-        if (!this.card.isStation?.() || !this.card.artSize === 'borderless')
-            return null;
+        if (this.artSize !== 'spacecraft') return null;
         return [1, 0.15, 0.5, 0.85];
     },
 

@@ -17,7 +17,7 @@ function computeFrame(card) {
 }
 
 function computeArtSize(card) {
-    if (card.isStation?.()) return 'borderless';
+    if (card.isStation?.()) return 'spacecraft';
     if (card.frame === 'devoid' || card.frame === 'clear')
         return 'frameless';
     return 'standard';
@@ -86,6 +86,7 @@ export default (frameOptions) => ([{
         { id: 'standard',         name: L`Standard` },
         { id: 'frameless',        name: L`Frameless` },
         { id: 'borderless',       name: L`Borderless` },
+        { id: 'spacecraft',       name: L`Spacecraft` },
         { id: 'sideBlend',        name: L`Side Blend` },
         { id: 'topBlend',         name: L`Top Blend` },
     ]
