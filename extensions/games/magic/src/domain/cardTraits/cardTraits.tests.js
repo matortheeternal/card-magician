@@ -45,6 +45,7 @@ describe('Magic card face traits', () => {
             ['isCompanion', 'rulesText', 'Companion — A condition.'],
             ['isMiracle', 'rulesText', 'Miracle {W}'],
             ['isMutate', 'rulesText', 'Mutate {G}'],
+            ['isPathbound', 'rulesText', 'Pathbound — {1}, Exile a card.'],
             ['isPrototype', 'rulesText', 'Prototype {1}{B}{B} — 3/3']
         ];
         for (const [method, field, value] of cases) {
@@ -125,6 +126,14 @@ describe('Magic card face traits', () => {
         expect(rulesText).toBe('Reach\nTrample');
         expect(matchMutate('Mutate {G}')[2]).toBeUndefined();
         expect(matchMutate('Flying\nMutate {G}')).toBeNull();
+    });
+
+    it('recognizes pathbound only in the first paragraph', () => {
+        const face = { rulesText: 'Flying\nPathbound — {1}' };
+        initializeCardFace(face);
+        expect(face.isPathbound()).toBeFalse();
+        face.rulesText = 'Pathbound — {1}\nFlying';
+        expect(face.isPathbound()).toBeTrue();
     });
 
     it('splits the prototype cost, power and toughness from its rules text', () => {
