@@ -14,7 +14,8 @@ const SENTENCE_PUNCTUATION = /[.;:!?]/;
 const MAX_SHORT_LINES = 2;
 
 function computeMutateStyle(card) {
-    return card.isMutate?.() ? 'standard' : 'disabled';
+    const usesMutateLayout = card.isMutate?.() || card.isPathbound?.();
+    return usesMutateLayout ? 'standard' : 'disabled';
 }
 
 const levelArtPaths = {

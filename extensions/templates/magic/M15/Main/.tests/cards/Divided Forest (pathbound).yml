@@ -1,0 +1,66 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: "Divided Forest"
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ""
+  rulesText: |-
+    Pathbound — {1}, Exile a green card from your graveyard. ({1}, Exile a green card from your graveyard, reveal this card from your sanctum as a sorcery: Put this card on top of your library.)
+    This land enters tapped unless you control two or more basic lands.
+    {T}: Add {G}.
+  flavorText: ""
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: ""
+  toughness: ""
+  showPT: false
+  rarity: mythic
+  illustrator: Alena Aenami
+  autoCollectorNumber: CR09
+  collectorNumber: "L02"
+  setCode: ""
+  language: ""
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: auto
+  artSize: auto
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  mutateStyle: auto
+  pathStyle: auto
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 119
