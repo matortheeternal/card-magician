@@ -56,14 +56,43 @@ function inferEntry(entry, counts) {
     return { ...entry, definition: { ...entry.definition, tiers } };
 }
 
-export function inferMechanicAffinities(entries, cards) {
+const SLICE_MS = 12;
+
+function nextTask() {
+    return new Promise(resolve => { setTimeout(resolve, 0); });
+}
+
+function pendingAffinityCounts(entries) {
     const counts = new Map();
     for (const { kind, definition } of entries) {
         if (definition.disabled || Object.hasOwn(definition, 'tiers')) continue;
         counts.set(mechanicKey(kind, definition.name), {});
     }
+    return counts;
+}
+
+export function inferMechanicAffinities(entries, cards) {
+    const counts = pendingAffinityCounts(entries);
     if (!counts.size) return entries;
     const oracle = new Oracle({ definitions: oracleDefinitions(entries) });
     for (const card of cards) countCard(counts, cardEvidence(card, oracle));
+    return entries.map(entry => inferEntry(entry, counts));
+}
+
+export async function inferMechanicAffinitiesAsync(entries, cards, { onCard } = {}) {
+    const counts = pendingAffinityCounts(entries);
+    if (!counts.size) {
+        for (const card of cards) onCard?.(card);
+        return entries;
+    }
+    const oracle = new Oracle({ definitions: oracleDefinitions(entries) });
+    let deadline = performance.now() + SLICE_MS;
+    for (const card of cards) {
+        countCard(counts, cardEvidence(card, oracle));
+        onCard?.(card);
+        if (performance.now() < deadline) continue;
+        await nextTask();
+        deadline = performance.now() + SLICE_MS;
+    }
     return entries.map(entry => inferEntry(entry, counts));
 }

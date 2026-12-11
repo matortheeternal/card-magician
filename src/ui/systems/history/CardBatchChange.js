@@ -1,6 +1,7 @@
 import HistoryEntry from './HistoryEntry.js';
 import { flushPendingCardEdits } from '../cardEditingSystem.js';
 import { setActiveEditorCard } from '../../../domain/projects/projectManager.js';
+import * as progress from '../progressSystem.js';
 
 function resolveModel(change) {
     if (!change.modelPath) return change.model;
@@ -68,6 +69,7 @@ export default class CardBatchChange extends HistoryEntry {
             for (const card of this.cards) {
                 attempted.push(card);
                 await card.save();
+                progress.increment();
             }
         } catch (error) {
             await this.restoreCards(attempted, previousKey, error);

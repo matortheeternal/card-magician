@@ -1,4 +1,7 @@
-import { autodetectMechanics } from './projectMechanics.js';
+import {
+    autodetectMechanics,
+    autodetectMechanicsAsync
+} from './projectMechanics.js';
 
 const STATIC = 'Whenever this creature becomes blocked, draw a card.';
 const GRANTED = 'Whenever it becomes blocked, draw a card.';
@@ -93,4 +96,22 @@ describe('mechanic autodetection reminder types', () => {
            );
            expect(entry.definition.reminders).toBeUndefined();
        });
+
+    it('reports determinate progress during async autodetection', async () => {
+        const events = [];
+        const reporter = {
+            setMax: max => events.push(['max', max]),
+            setStatus: status => events.push(['status', status]),
+            setOperation: op => events.push(['op', op]),
+            increment: (amount = 1) => events.push(['inc', amount])
+        };
+        const entries = await autodetectMechanicsAsync(project([]), null, [], reporter);
+        expect(entries.length).toBe(1);
+        expect(entries[0].definition.name).toBe('Retreat');
+        const max = events.find(([type]) => type === 'max')[1];
+        const totalInc = events
+            .filter(([type]) => type === 'inc')
+            .reduce((sum, [, amount]) => sum + amount, 0);
+        expect(totalInc).toBe(max);
+    });
 });

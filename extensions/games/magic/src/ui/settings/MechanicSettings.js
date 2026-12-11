@@ -1,8 +1,11 @@
 import {
-    autodetectMechanics, entriesFor, isHelperCard, mechanicFields, mechanicReminders,
-    withMechanicReminders
+    autodetectMechanicsAsync, entriesFor, isHelperCard, mechanicFields,
+    mechanicReminders
 } from '../../domain/projectMechanics.js';
 import { countMechanicReminders } from '../../domain/reminderCounts.js';
+import {
+    buildDraftEntry, displayKind, supportsLinkedCard, supportsReminders
+} from './mechanicDraft.js';
 import html from './mechanicSettings.html.js';
 
 const L = localize('game-magic');
@@ -16,22 +19,10 @@ const kinds = {
 };
 const arrowDirections = { ArrowDown: 1, ArrowUp: -1 };
 
-function displayKind(entry) {
-    if (!entry) return 'keywords';
-    if (entry.kind === 'actions' && entry.definition.special) return 'specialActions';
-    return entry.kind;
-}
-
-function storageKind(kind) {
-    return kind === 'specialActions' ? 'actions' : kind;
-}
-
-function supportsLinkedCard(kind) {
-    return kind === 'tokens' || kind === 'specialActions';
-}
-
-function supportsReminders(kind) {
-    return kind !== 'specialActions' && kind !== 'abilityWords';
+function nextPaint() {
+    return new Promise(resolve => {
+        requestAnimationFrame(() => setTimeout(resolve, 0));
+    });
 }
 
 export default class MechanicSettings extends CardMagicianSettings {
@@ -134,10 +125,21 @@ export default class MechanicSettings extends CardMagicianSettings {
         input.focus();
     }
 
-    scan() {
-        const entries = entriesFor(this.project);
+    async scan() {
+        const project = this.project;
+        const entries = entriesFor(project);
         const editor = window.activeEditorCard;
-        const merged = autodetectMechanics(this.project, editor, entries);
+        let merged;
+        try {
+            merged = await progress.run(
+                { title: L`Autodetecting mechanics` },
+                reporter => autodetectMechanicsAsync(project, editor, entries, reporter)
+            );
+        } catch (error) {
+            log('user').error('Error autodetecting mechanics', error);
+            return;
+        }
+        if (project !== this.project || !this.isConnected) return;
         const updated = merged.filter(entry => !entries.includes(entry));
         if (!updated.length) {
             toast.info(L`No new mechanics, reminders, or affinity found.`);
@@ -203,7 +205,7 @@ export default class MechanicSettings extends CardMagicianSettings {
         if (!name && !old) return;
         if (this.isDuplicateName(name)) return this.reportDuplicateName();
         this.nameInput.setCustomValidity('');
-        const entry = this.draftEntry(name, old);
+        const entry = buildDraftEntry(this.model.draft, name, old);
         this.persist(this.entriesWithSaved(old, entry));
         this.updateSavedEntry(old, entry);
         this.reminderField?.setCounts(
@@ -226,42 +228,6 @@ export default class MechanicSettings extends CardMagicianSettings {
         this.nameInput.reportValidity();
     }
 
-    draftEntry(name, old) {
-        const { kind, reminders, tiers, linkedCard } = this.model.draft;
-        const storedKind = storageKind(kind);
-        const metadata = old?.kind === storedKind ? old.definition : {};
-        const activeReminders = supportsReminders(kind) ? reminders : [];
-        const texts = [...new Set(activeReminders.map(reminder => reminder.text))];
-        const definition = withMechanicReminders({ ...metadata, name }, texts);
-        this.applyKindMetadata(definition, kind, linkedCard);
-        this.applyReminderTypes(definition, activeReminders);
-        this.applyReminderForms(definition, activeReminders);
-        if (tiers !== undefined) definition.tiers = tiers;
-        return { kind: storedKind, definition };
-    }
-
-    applyKindMetadata(definition, kind, linkedCard) {
-        delete definition.special;
-        delete definition.linkedCard;
-        if (kind === 'specialActions') definition.special = true;
-        if (supportsLinkedCard(kind) && linkedCard) definition.linkedCard = linkedCard;
-    }
-
-    applyReminderTypes(definition, reminders) {
-        const typed = reminders.filter(reminder => reminder.type !== 'other');
-        definition.reminderTypes = Object.fromEntries(typed.map(({ text, type }) =>
-            [text, type]));
-        if (!typed.length) delete definition.reminderTypes;
-    }
-
-    applyReminderForms(definition, reminders) {
-        const marked = reminders.filter(reminder =>
-            reminder.form && reminder.form !== 'general');
-        definition.reminderForms = Object.fromEntries(marked.map(({ text, form }) =>
-            [text, form]));
-        if (!marked.length) delete definition.reminderForms;
-    }
-
     entriesWithSaved(old, entry) {
         const entries = entriesFor(this.project);
         if (!old) return [...entries, entry];
@@ -281,16 +247,27 @@ export default class MechanicSettings extends CardMagicianSettings {
     async remove() {
         const selected = this.#selected;
         const project = this.project;
-        if (!selected) return;
+        if (!selected || this.removeButton.loading) return;
         const { name } = selected.definition;
         const prompt = name
             ? L`Remove mechanic ${name}?` : L`Remove unnamed mechanic?`;
         if (!await dialog.confirm(prompt)) return;
-        if (project !== this.project) return;
-        const entries = entriesFor(project)
-            .filter(entry => entry.definition !== selected.definition);
-        this.persist(entries);
-        this.refreshList();
+        await this.removeEntry(project, selected);
+    }
+
+    async removeEntry(project, selected) {
+        if (project !== this.project || !this.isConnected) return;
+        this.removeButton.loading = true;
+        try {
+            await nextPaint();
+            if (project !== this.project || !this.isConnected) return;
+            const entries = entriesFor(project)
+                .filter(entry => entry.definition !== selected.definition);
+            this.persist(entries);
+            this.refreshList();
+        } finally {
+            this.removeButton.loading = false;
+        }
     }
 
     persist(entries) {

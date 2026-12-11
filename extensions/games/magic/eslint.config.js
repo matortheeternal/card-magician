@@ -37,6 +37,7 @@ export default [
                 Modal: 'readonly',
                 dialog: 'readonly',
                 toast: 'readonly',
+                progress: 'readonly',
             }
         }
     },

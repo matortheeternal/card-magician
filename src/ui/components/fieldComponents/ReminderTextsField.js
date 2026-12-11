@@ -6,6 +6,7 @@ import { beforeExit } from '../../../lifecycle.js';
 import {
     rewriteMechanicReminders
 } from '../../../domain/projects/rewriteMechanicReminders.js';
+import * as progress from '../../systems/progressSystem.js';
 import {
     buildHighlightFragment,
     buildReplaceDiffFragment,
@@ -321,12 +322,14 @@ export default class ReminderTextsField extends FieldComponent {
     }
 
     async rewriteAndRemove(row, text, choice, replacement) {
-        const complete = choice === 'keep' || await rewriteMechanicReminders(
-            window.activeProject, this.model.name.trim(), text, replacement
-        );
+        if (choice !== 'keep') await this.dialog.hide();
+        const title = replacement ? L`Replacing reminder` : L`Removing reminder`;
+        const complete = choice === 'keep' || await progress.run({ title }, reporter =>
+            rewriteMechanicReminders(window.activeProject, this.model.name.trim(), text,
+                                     replacement, reporter));
         if (!complete || !this.isConnected) return;
         this.finishRemoval(row);
-        await this.dialog.hide();
+        if (choice === 'keep') await this.dialog.hide();
     }
 }
 

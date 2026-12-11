@@ -1,7 +1,12 @@
 import Oracle, { inferMechanics, renderReminderTemplate } from 'oracle-of-pie';
-import { inferMechanicAffinities } from './mechanicAffinities.js';
+import {
+    inferMechanicAffinities,
+    inferMechanicAffinitiesAsync
+} from './mechanicAffinities.js';
 import { getCardModels } from './cardModels.js';
 import { isOracleCard } from './oracleCardEligibility.js';
+
+const L = localize('game-magic');
 
 const SELF_TYPES = [
     'creature', 'planeswalker', 'battle', 'land', 'artifact', 'enchantment'
@@ -177,4 +182,20 @@ export function autodetectMechanics(project, editorCard, entries) {
     const cards = collectCards(project, editorCard);
     const merged = mergeDiscoveries(entries, discoverMechanics(cards));
     return inferMechanicAffinities(merged, cards);
+}
+
+export async function autodetectMechanicsAsync(project, editorCard, entries, reporter) {
+    const cards = collectCards(project, editorCard);
+    const discoverWeight = Math.max(1, Math.round(cards.length * 0.2));
+    reporter?.setMax(discoverWeight + cards.length);
+    reporter?.setStatus(L`Scanning cards for mechanics…`);
+    const merged = mergeDiscoveries(entries, discoverMechanics(cards));
+    reporter?.increment(discoverWeight);
+    reporter?.setStatus(L`Analyzing color affinity…`);
+    return await inferMechanicAffinitiesAsync(merged, cards, {
+        onCard: card => {
+            reporter?.setOperation(card.name ?? '');
+            reporter?.increment();
+        }
+    });
 }

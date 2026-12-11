@@ -658,7 +658,8 @@ describe('Card editing', () => {
            expect(settings.querySelector('[type="submit"]')).toBeNull();
            expect(scan.textContent).toBe('Autodetect');
            await cmTest.click(scan);
-           expect(settings.list.activeRow.data.name).toBe('Mistsong');
+           await cmTest.eventually(() =>
+               settings.list.activeRow?.data.name === 'Mistsong');
            expect(settings.list.activeRow.data.type).toBe('Ability');
            const kind = settings.querySelector('form-field[field-id="kind"] sl-select');
            await expectTypeMenuAligned(kind);
@@ -705,6 +706,7 @@ describe('Card editing', () => {
            type.value = 'granted';
            type.dispatchEvent(new Event('sl-change', { bubbles: true }));
            await cmTest.click(scan);
+           await cmTest.eventually(() => !document.querySelector('cm-progress-modal'));
            expect(settings.list.rows.length).toBe(1);
 
            const variantRow = reminders.list.children[1];
