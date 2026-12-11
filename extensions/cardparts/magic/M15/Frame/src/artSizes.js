@@ -5,5 +5,10 @@ export default {
     puma: {
         width: 375, height: 264, mask: 'puma.png', expanded: true, pumaTypeBar: true
     },
+    mutate: { width: 316, height: 334, mask: 'mutate.png' },
+    pumaMutate: {
+        width: 375, height: 334, mask: 'puma_mutate.png',
+        expanded: true, pumaTypeBar: true
+    },
     spacecraft: { width: 375, height: 467, mask: 'spacecraft.png', expanded: true },
 };

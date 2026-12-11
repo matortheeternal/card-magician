@@ -20,6 +20,7 @@ function computeArtSize(card) {
     if (card.isStation?.()) return 'spacecraft';
     if (card.frame === 'devoid' || card.frame === 'clear')
         return 'frameless';
+    if (card.isMutate?.()) return 'mutate';
     return 'standard';
 }
 
@@ -88,6 +89,8 @@ export default (frameOptions) => ([{
         { id: 'borderless',       name: L`Borderless` },
         { id: 'spacecraft',       name: L`Spacecraft` },
         { id: 'puma',             name: L`PUMA` },
+        { id: 'mutate',           name: L`Mutate` },
+        { id: 'pumaMutate',       name: L`PUMA Mutate` },
         { id: 'sideBlend',        name: L`Side Blend` },
         { id: 'topBlend',         name: L`Top Blend` },
     ]
