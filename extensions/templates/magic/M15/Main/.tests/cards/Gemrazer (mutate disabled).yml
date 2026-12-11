@@ -1,0 +1,65 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: "Gemrazer"
+  manaCost:
+    __type: ManaCost
+    symbols: "{3}{G}"
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: "Beast"
+  rulesText: |-
+    Mutate {1}{G}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)
+    Reach, trample
+    Whenever this creature mutates, destroy target artifact or enchantment an opponent controls.
+  flavorText: ""
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "4"
+  toughness: "4"
+  showPT: true
+  rarity: common
+  illustrator: Melissa Benson
+  autoCollectorNumber: CR09
+  collectorNumber: "CG04"
+  setCode: ""
+  language: ""
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: auto
+  artSize: auto
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  mutateStyle: disabled
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 118

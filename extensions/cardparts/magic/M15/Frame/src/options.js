@@ -20,7 +20,7 @@ function computeArtSize(card) {
     if (card.isStation?.()) return 'spacecraft';
     if (card.frame === 'devoid' || card.frame === 'clear')
         return 'frameless';
-    if (card.isMutate?.()) return 'mutate';
+    if (card.mutateStyle === 'standard') return 'mutate';
     return 'standard';
 }
 

@@ -1,5 +1,10 @@
+function hasMutateLayout(card) {
+    return card?.resolved.mutateStyle === 'standard';
+}
+
 export const MutateConverter = {
-    match(str) {
+    match(str, result, { card } = {}) {
+        if (!hasMutateLayout(card)) return null;
         return activeGame.textStructures.matchMutate(str);
     },
     convert(match, { convertParagraphs }) {

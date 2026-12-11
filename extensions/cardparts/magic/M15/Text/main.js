@@ -13,6 +13,10 @@ const L = localize('module-M15-text');
 const SENTENCE_PUNCTUATION = /[.;:!?]/;
 const MAX_SHORT_LINES = 2;
 
+function computeMutateStyle(card) {
+    return card.isMutate?.() ? 'standard' : 'disabled';
+}
+
 const levelArtPaths = {
     '--colored-level-1-arrow': key => `arrows/level-1/${key}.png`,
     '--colored-level-2-arrow': key => `arrows/level-2/${key}.png`,
@@ -60,6 +64,16 @@ export default class TextModule extends CardMagicianModule {
                 options: [
                     { id: 'italic', name: L`Italic` },
                     { id: 'normal', name: L`Normal` },
+                ]
+            },
+            {
+                id: 'mutateStyle',
+                label: L`Mutate`,
+                type: 'select',
+                options: [
+                    { id: 'auto', name: L`Auto`, compute: computeMutateStyle },
+                    { id: 'standard', name: L`Standard` },
+                    { id: 'disabled', name: L`Disabled` },
                 ]
             }
         ];
@@ -113,7 +127,7 @@ export default class TextModule extends CardMagicianModule {
 
     bind(card, watch) {
         watch(card, [
-            'rulesText', 'name', 'superType', 'symbolOrder'
+            'rulesText', 'name', 'superType', 'symbolOrder', 'mutateStyle'
         ], () => this.renderRulesHTML(card));
         watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
         watch(card, ['rulesText', 'colorIdentity'], () => this.updateLevelArt(card));
