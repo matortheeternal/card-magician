@@ -44,6 +44,7 @@ export default class TitleBarMenu extends ReactiveComponent {
     render() {
         this.innerHTML = '';
         const dropdown = document.createElement('sl-dropdown');
+        dropdown.hoist = true;
         this.createTrigger(dropdown, this.menu.title);
         this.renderMenu(dropdown);
         dropdown.addEventListener('sl-show', event => {
