@@ -10,6 +10,7 @@
     "style.css",
     "levelStyle.css",
     "stationStyle.css",
-    "mutateStyle.css"
+    "mutateStyle.css",
+    "prototypeStyle.css"
   ]
 }

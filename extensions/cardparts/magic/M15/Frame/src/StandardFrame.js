@@ -11,6 +11,7 @@ import Scrolls from './mixins/Scrolls.js';
 import MiracleTrim from './mixins/MiracleTrim.js';
 import Node from './mixins/Node.js';
 import Levels from './mixins/Levels.js';
+import Prototype from './mixins/Prototype.js';
 import PT from './mixins/PT.js';
 import LevelPTs from './mixins/LevelPTs.js';
 import NyxTrim from './mixins/NyxTrim.js';
@@ -31,6 +32,7 @@ export default class StandardFrame extends CardFrame.with(
     Crowns,
     MiracleTrim,
     Levels,
+    Prototype,
     Alias,
     PT,
     LevelPTs,
