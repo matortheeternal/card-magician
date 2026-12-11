@@ -8,10 +8,17 @@ export const PrototypeConverter = {
         outputSymbols.push(...symbols);
         return (
             `<div class="prototype">
+                <div class="prototype-box"><span></span><span></span><span></span></div>
                 <auto-fit-text class="prototype-text" max="16">
                     ${convertParagraphs(`Prototype${reminder}`)}
                 </auto-fit-text>
-                <div class="prototype-cost">${card.symbolsToHTML(symbols, true)}</div>
+                <div class="prototype-cost">
+                    <span></span>
+                    <div class="prototype-cost-symbols">
+                        ${card.symbolsToHTML(symbols, true)}
+                    </div>
+                    <span></span>
+                </div>
                 <div class="prototype-pt">${pt}</div>
             </div>
             ${convertParagraphs(rules)}`
