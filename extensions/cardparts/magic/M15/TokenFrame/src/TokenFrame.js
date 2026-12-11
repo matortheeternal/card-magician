@@ -4,6 +4,7 @@ import TrimMasks from '../../Frame/src/mixins/TrimMasks.js';
 import VehicleTrim from '../../Frame/src/mixins/VehicleTrim.js';
 import SnowTrim from '../../Frame/src/mixins/SnowTrim.js';
 import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
+import PathTrim from '../../Frame/src/mixins/PathTrim.js';
 import Border from '../../Frame/src/mixins/Border.js';
 import Crowns from '../../Frame/src/mixins/Crowns.js';
 import PT from '../../Frame/src/mixins/PT.js';
@@ -17,6 +18,7 @@ export default class TokenFrame extends CardFrame.with(
     VehicleTrim,
     SnowTrim,
     NyxTrim,
+    PathTrim,
     Border,
     Crowns,
     PT,
@@ -71,6 +73,11 @@ export default class TokenFrame extends CardFrame.with(
     // --- TRIM MASKS ---
     get trimMaskFilename() {
         return `${this.frameHeight}.png`;
+    }
+
+    get trimMaskUrl() {
+        const trimMaskPath = `mask/${this.trimMaskFolder}/${this.trimMaskFilename}`;
+        return this.resolveTokenAssetPath(trimMaskPath);
     }
 
     // --- CROWNS ---
