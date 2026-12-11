@@ -46,12 +46,16 @@ export default class CardFileDefinition {
         throw new Error('Not implemented');
     }
 
-    getFilename(card) {
-        return this.formatFilename(card.baseName);
+    getFilename(card, extension) {
+        return this.formatFilename(card.baseName, extension);
     }
 
-    formatFilename(baseName) {
-        return baseName + this.suffix + this.extension;
+    formatFilename(baseName, extension = this.extension) {
+        return baseName + this.suffix + extension;
+    }
+
+    findFile(card, filesByName) {
+        return filesByName.get(this.getFilename(card).toLowerCase());
     }
 }
 

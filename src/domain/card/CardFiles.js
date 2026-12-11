@@ -47,16 +47,17 @@ export default class CardFiles {
         return window.activeProject.cardsFolderPath;
     }
 
-    async getCanonicalPath(key) {
+    async getCanonicalPath(key, extension) {
         const def = this.resolveDefinition(key);
-        const filename = def.getFilename(this.card);
+        const filename = def.getFilename(this.card, extension);
         return await platform.getJoinedPath(this.cardsFolderPath, filename);
     }
 
     async moveToCanonicalPath(key) {
         const oldFilePath = this.get(key);
         if (!oldFilePath) return;
-        const newFilePath = await this.getCanonicalPath(key);
+        const { extension } = await platform.getPathParts(oldFilePath);
+        const newFilePath = await this.getCanonicalPath(key, extension || undefined);
         if (newFilePath === oldFilePath) return;
         if (newFilePath === await platform.getJoinedPath(oldFilePath)) return;
         await platform.moveFile(oldFilePath, newFilePath);
@@ -65,8 +66,7 @@ export default class CardFiles {
 
     async load(filesByName) {
         for (const def of this.definitions) {
-            const filename = def.getFilename(this.card);
-            const filePath = filesByName.get(filename.toLowerCase());
+            const filePath = def.findFile(this.card, filesByName);
             if (!filePath) continue;
             this.paths.set(def.key, filePath);
             await def.setFieldValue(this.card, filePath);

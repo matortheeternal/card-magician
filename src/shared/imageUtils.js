@@ -45,10 +45,26 @@ export function getImageSize(url) {
 
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+const RIFF_SIGNATURE = [0x52, 0x49, 0x46, 0x46];
+const WEBP_SIGNATURE = [0x57, 0x45, 0x42, 0x50];
+const GIF_SIGNATURE = [0x47, 0x49, 0x46, 0x38];
+
+const IMAGE_FORMATS = [
+    { match: hasPngMagic, mimeType: 'image/png', extension: '.png' },
+    { match: hasJpegMagic, mimeType: 'image/jpeg', extension: '.jpg' },
+    { match: hasWebpMagic, mimeType: 'image/webp', extension: '.webp' },
+    { match: hasGifMagic, mimeType: 'image/gif', extension: '.gif' }
+];
+
+export const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+
+function matchesAt(bytes, signature, offset = 0) {
+    return bytes.length >= offset + signature.length
+        && signature.every((value, index) => bytes[offset + index] === value);
+}
 
 function hasPngMagic(bytes) {
-    return bytes.length >= PNG_SIGNATURE.length
-        && PNG_SIGNATURE.every((value, index) => bytes[index] === value);
+    return matchesAt(bytes, PNG_SIGNATURE);
 }
 
 function hasJpegMagic(bytes) {
@@ -58,15 +74,32 @@ function hasJpegMagic(bytes) {
         && bytes[2] === 0xFF;
 }
 
+function hasWebpMagic(bytes) {
+    return matchesAt(bytes, RIFF_SIGNATURE, 0) && matchesAt(bytes, WEBP_SIGNATURE, 8);
+}
+
+function hasGifMagic(bytes) {
+    return matchesAt(bytes, GIF_SIGNATURE);
+}
+
+function detectImageFormat(data) {
+    const bytes = new Uint8Array(data);
+    return IMAGE_FORMATS.find(({ match }) => match(bytes)) ?? null;
+}
+
 /**
  * Returns the image mime type for a given buffer of data.
  *
  * @param {ArrayBuffer} data - image bytes loaded from disk.
- * @returns {'image/jpeg'|'image/png'}
+ * @returns {'image/jpeg'|'image/png'|'image/webp'|'image/gif'}
  */
 export function determineImageType(data) {
-    const bytes = new Uint8Array(data);
-    if (hasPngMagic(bytes)) return 'image/png';
-    if (hasJpegMagic(bytes)) return 'image/jpeg';
+    const format = detectImageFormat(data);
+    if (format) return format.mimeType;
     throw new Error('Unknown image type');
+}
+
+export function imageExtensionForData(data, fallback = '.jpg') {
+    if (!data) return fallback;
+    return detectImageFormat(data)?.extension ?? fallback;
 }

@@ -49,9 +49,12 @@ export default class CardMoveTarget {
         return { filePath: this.filePath, title: this.title };
     }
 
-    async getTargetPath(card, key, baseName) {
+    async getTargetPath(card, key, baseName, sourcePath) {
         const definition = card.files.resolveDefinition(key);
-        const filename = definition.formatFilename(baseName);
+        const extension = sourcePath
+            ? (await platform.getPathParts(sourcePath)).extension || undefined
+            : undefined;
+        const filename = definition.formatFilename(baseName, extension);
         return platform.getJoinedPath(this.cardsFolderPath, filename);
     }
 
@@ -64,7 +67,7 @@ export default class CardMoveTarget {
     async copyFiles(card, baseName, writtenPaths) {
         for (const [key, sourcePath] of card.files.entries) {
             if (key === 'data') continue;
-            const targetPath = await this.getTargetPath(card, key, baseName);
+            const targetPath = await this.getTargetPath(card, key, baseName, sourcePath);
             writtenPaths.push(targetPath);
             await platform.copyFile(sourcePath, targetPath);
         }

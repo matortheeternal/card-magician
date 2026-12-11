@@ -109,15 +109,23 @@ export default class CardMagicianCard {
         }
     }
 
+    async saveImage(key, image) {
+        const data = await image.loadImageData();
+        const def = this.files.resolveDefinition(key);
+        const extension = def.extensionForData?.(data);
+        const filePath = await this.files.getCanonicalPath(key, extension);
+        const oldPath = this.files.get(key);
+        await platform.writeBinaryFile(filePath, data);
+        if (oldPath && oldPath !== filePath) await platform.rmrf(oldPath);
+        await this.files.set(key, filePath);
+        delete image.dirty;
+    }
+
     async saveImages(saveAll = false) {
         for (const [key, image] of this.files.fields) {
             if (image.constructor !== ImageFieldValue) continue;
             if (!image?.imageUrl || !image.dirty && !saveAll) continue;
-            const filePath = await this.files.getCanonicalPath(key);
-            const data = await image.loadImageData();
-            await platform.writeBinaryFile(filePath, data);
-            await this.files.set(key, filePath);
-            delete image.dirty;
+            await this.saveImage(key, image);
         }
     }
 

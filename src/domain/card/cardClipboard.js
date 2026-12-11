@@ -15,11 +15,13 @@ let previousSnapshotPath;
 async function saveSnapshotImages(card, snapshotPath) {
     for (const [key, image] of card.files.fields) {
         if (!(image instanceof ImageFieldValue) || !image.imageUrl) continue;
+        const data = await image.loadImageData();
         const definition = card.files.resolveDefinition(key);
+        const extension = definition.extensionForData?.(data);
         const imagePath = await platform.getJoinedPath(
-            snapshotPath, definition.getFilename(card)
+            snapshotPath, definition.getFilename(card, extension)
         );
-        await platform.writeBinaryFile(imagePath, await image.loadImageData());
+        await platform.writeBinaryFile(imagePath, data);
     }
 }
 

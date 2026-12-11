@@ -1,10 +1,28 @@
 import CardFileDefinition from './CardFileDefinition.js';
+import { IMAGE_EXTENSIONS, imageExtensionForData } from '../../shared/imageUtils.js';
 
 export default class CardImageFileDefinition extends CardFileDefinition {
     constructor(key, options = {}) {
         super(key, options);
         this.fieldPath ||= key.split('.');
         this.extension ||= '.jpg';
+    }
+
+    get extensions() {
+        const others = IMAGE_EXTENSIONS.filter(ext => ext !== this.extension);
+        return [this.extension, ...others];
+    }
+
+    findFile(card, filesByName) {
+        for (const extension of this.extensions) {
+            const filename = this.getFilename(card, extension).toLowerCase();
+            const match = filesByName.get(filename);
+            if (match) return match;
+        }
+    }
+
+    extensionForData(data) {
+        return imageExtensionForData(data, this.extension);
     }
 
     async setFieldValue(card, value) {

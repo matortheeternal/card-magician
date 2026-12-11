@@ -54,7 +54,10 @@ export default class CardFileSnapshot {
 
     async restoreAdditionalFile(file) {
         if (file.key === 'data' || this.card.files.has(file.key)) return;
-        const path = await this.card.files.getCanonicalPath(file.key);
+        const { extension } = await platform.getPathParts(file.path);
+        const path = await this.card.files.getCanonicalPath(
+            file.key, extension || undefined
+        );
         await this.restoreFile(file, path);
     }
 

@@ -2,6 +2,8 @@ import {
     importCard, importCards, addCardsToProject, importMseFile
 } from './importMse.js';
 import MseFileAdapter from './MseFileAdapter.js';
+import CardImageFileDefinition from '../../card/CardImageFileDefinition.js';
+import { imageExtensionForData } from '../../../shared/imageUtils.js';
 import { registerProgressEndpoint } from '../../../ui/systems/progressSystem.js';
 import { useGame } from '../../../shared/testing/gameFixture.js';
 
@@ -280,5 +282,41 @@ describe('MSE security stamp import', () => {
             default_stamp: 'none', stamp_behavior: 'All holostamped'
         }, [{ name: 'Card' }]);
         expect(project.stampBehavior).toBe('none');
+    });
+
+    it('falls back to the MSE filename stem when set title is missing', async () => {
+        spyOn(MseFileAdapter, 'load').and.resolveTo({
+            setInfo: async () => ({
+                card: [{ name: 'Card' }], mse_version: '2.6.0', game: 'magic',
+                game_version: '2026-09-06', stylesheet: 'm15-altered',
+                stylesheet_version: '2026-09-06', set_info: {}
+            })
+        });
+        const [project, , setInfo] = await importMseFile({
+            name: 'The Founding of Ravnica.mse-set'
+        });
+        expect(project.title).toBe('The Founding of Ravnica');
+        expect(setInfo.title).toBe('The Founding of Ravnica');
+    });
+
+    it('keeps an explicit MSE set title over the filename', async () => {
+        const project = await importSet({ title: 'Custom Title' }, [{ name: 'Card' }]);
+        expect(project.title).toBe('Custom Title');
+    });
+});
+
+describe('image format extensions', () => {
+    it('detects PNG and JPEG extensions from magic bytes', () => {
+        const png = new Uint8Array([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+        const jpeg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0]);
+        expect(imageExtensionForData(png.buffer)).toBe('.png');
+        expect(imageExtensionForData(jpeg.buffer)).toBe('.jpg');
+        expect(imageExtensionForData(new Uint8Array([1, 2, 3]).buffer)).toBe('.jpg');
+    });
+
+    it('finds card image files across supported image extensions', () => {
+        const def = new CardImageFileDefinition('front.artImage');
+        const filesByName = new Map([['bolt.png', '/cards/Bolt.png']]);
+        expect(def.findFile({ baseName: 'Bolt' }, filesByName)).toBe('/cards/Bolt.png');
     });
 });
