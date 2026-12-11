@@ -1,4 +1,5 @@
 front:
+  collectorNumber: "RC01"
   template: magic/M15/Room
   rarity: rare
   illustrator: ""
