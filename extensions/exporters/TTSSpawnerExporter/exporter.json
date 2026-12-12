@@ -4,6 +4,6 @@
   "folder": "tts",
   "description": "Exports a tabletop simulator pack spawner object for the set.",
   "author": "Mator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": { "cardMagician": ">=1.3.0" }
 }

@@ -3,6 +3,6 @@
   "gameId": "magic",
   "description": "Defines the card alias field and its corresponding display for M15 Magic: The Gathering Card templates.",
   "author": "Mator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": { "cardMagician": ">=1.3.0" }
 }

@@ -6,7 +6,7 @@
     "@sigil-sifter/magic": "^3.0.0",
     "@sigil-sifter/magic-cm": "^3.0.0",
     "mana-scribe": "^6.0.0",
-    "oracle-of-pie": "^0.4.0",
+    "oracle-of-pie": "^0.4.1",
     "sigil-sifter": "^1.0.0"
   },
   "devDependencies": {

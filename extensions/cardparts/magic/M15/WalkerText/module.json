@@ -4,7 +4,7 @@
   "gameVersion": "^1.0",
   "description": "Defines structured card rules text used by Walkers.",
   "author": "Mator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": { "cardMagician": ">=1.3.0" },
   "dependencies": {
     "magic/M15/Text": "^1.0"
