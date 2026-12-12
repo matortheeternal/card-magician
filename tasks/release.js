@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { build as bundle } from 'esbuild';
 import { build } from './build.js';
+import { buildWeb } from './buildWeb.js';
 
 const EXCLUDED_DIRECTORY_PATTERN = /(?:^|\/)(?:node_modules|tests|unused)(?:\/|$)/;
 const EXCLUDED_EXTENSION_PATTERN = /\.(?:map|test\.js|tests\.js|smoke\.js)$/;
@@ -26,12 +27,16 @@ function includeFile(sourcePath) {
 async function stageApplication() {
     await fs.rm(stagePath, { recursive: true, force: true });
     await fs.mkdir(stagePath, { recursive: true });
-    for (const folder of ['electron', 'host', 'resources']) {
+    for (const folder of ['electron', 'host', 'resources', 'server']) {
         await fs.cp(folder, path.join(stagePath, folder), {
             recursive: true,
             filter: includeFile
         });
     }
+    await fs.cp('dist/web', path.join(stagePath, 'web'), {
+        recursive: true,
+        filter: includeFile
+    });
     await fs.copyFile('LICENSE', path.join(stagePath, 'LICENSE'));
     await writePackageMetadata();
 }
@@ -156,6 +161,7 @@ async function acquireLock() {
 const platforms = getReleasePlatforms(process.argv.slice(2));
 await acquireLock();
 await build({ minify: true, tests: false });
+await buildWeb({ minify: true });
 await createExtensionBundle();
 await stageApplication();
 await bundleExtensionRegistry();

@@ -54,6 +54,12 @@ function sanitizeChanges(changes) {
     return patch;
 }
 
+function defaultWebPath(environment) {
+    if (environment.resourceMode === 'bundle')
+        return path.join(repositoryRoot, 'web');
+    return path.join(repositoryRoot, 'dist', 'web');
+}
+
 async function ensureWebBuild(webPath) {
     const entry = path.join(webPath, 'index.html');
     try {
@@ -85,7 +91,7 @@ export default class RemoteServer {
         this.environment = environment;
         this.dataPath = options.dataPath
             ?? path.join(environment.paths.data, 'remote-server');
-        this.webPath = options.webPath ?? path.join(repositoryRoot, 'dist', 'web');
+        this.webPath = options.webPath ?? defaultWebPath(environment);
         this.tailscale = options.tailscale ?? defaultTailscale;
         this.configFile = new ServerConfig(getServerFiles(this.dataPath).config);
     }
