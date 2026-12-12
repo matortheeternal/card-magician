@@ -68,8 +68,7 @@ async function start() {
     await mainWindow.loadURL(`${origin}${getArgument('--url', '/')}`);
     if (process.argv.includes('--devtools'))
         mainWindow.webContents.openDevTools();
-    if (process.platform !== 'darwin')
-        fileOpener.openFileArgs();
+    fileOpener.openFileArgs();
 }
 
 app.on('open-file', (event, filePath) => {
