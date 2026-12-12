@@ -27,7 +27,8 @@
     }
 
     .type-line {
-        padding: 0 14px 4px;
+        --type-line-right: 14px;
+        margin: 0 3px 3px;
     }
 }
 
@@ -53,7 +54,8 @@
     }
 
     .type-line {
-        padding: 0 14px 4px;
+        --type-line-right: 14px;
+        margin: 0 3px 3px;
     }
 }
 
@@ -121,7 +123,8 @@
 
 .frame-devoid, .frame-clear {
     .type-line {
-        padding: 0 14px 4px;
+        --type-line-right: 14px;
+        margin: 0 3px 3px;
     }
 }
 

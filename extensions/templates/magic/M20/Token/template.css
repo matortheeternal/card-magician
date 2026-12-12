@@ -35,9 +35,10 @@
 }
 
 .frame-token .type-line {
+    --type-line-height: 30px;
+    --type-line-left: 12px;
+    --type-line-right: 12px;
     font-size: 18px;
-    padding: 4px 12px;
-    height: 30px;
 }
 
 .frame-token module-container[module="Text"] {

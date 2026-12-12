@@ -56,18 +56,16 @@
 }
 
 .room-shared .type-line {
+    --type-line-height: 21px;
+    --type-line-left: 8px;
+    --type-line-right: 8px;
+    --rarity-size: 14px;
     position: absolute;
     top: 188px;
     left: 15px;
     width: 452px;
-    height: 21px;
-    padding: 0 8px;
     margin: 0;
     color: white;
-
-    module-container[module="Rarity"] {
-        margin-top: 0;
-    }
 }
 
 .footer {
@@ -96,11 +94,6 @@
 
     module-container[module="Type"] {
         font-size: 14px;
-    }
-
-    module-container[module="Rarity"] {
-        max-height: 14px;
-        min-width: 14px;
     }
 
     module-container[module="Text"] {

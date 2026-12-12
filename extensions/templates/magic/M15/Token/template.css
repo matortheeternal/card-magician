@@ -8,7 +8,7 @@
 }
 
 .frame-token .type-line {
-    height: 25px;
+    --type-line-height: 25px;
 }
 
 .hide-rarity module-container[module="Rarity"] {

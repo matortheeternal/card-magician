@@ -62,12 +62,12 @@ auto-fit-line {
 
 .type-line {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
     position: relative;
     z-index: 2;
-    padding: 4px 10px 4px 14px;
-    height: 28px;
-    align-items: center;
+    height: var(--type-line-height, 28px);
+    padding: 0 var(--type-line-right, 10px) 0 var(--type-line-left, 14px);
     margin: 1.5px 3px;
 }
 
