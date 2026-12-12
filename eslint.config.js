@@ -15,7 +15,7 @@ export default [
         languageOptions: { globals: globals.node }
     },
     {
-        files: ['server/http/pages/**/*.js'],
+        files: ['server/http/pages/**/*.js', 'tasks/templateReview/client/**/*.js'],
         languageOptions: { globals: globals.browser }
     },
     {

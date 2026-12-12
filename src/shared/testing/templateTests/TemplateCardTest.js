@@ -85,8 +85,13 @@ export default class TemplateCardTest {
         if (this.record)
             return writeBlob(this.project.expectedImagePath(name), actual);
         const expected = await readBlob(this.project.expectedImagePath(name));
-        if (!expected)
-            return fail(`${name} has no expected image; run with --record to create it`);
+        if (!expected) {
+            await writeBlob(this.project.imagePath('output', name, 'webp'), actual);
+            return fail(
+                `${name} has no expected image; run test:templates:review `
+                + 'or --record to create it'
+            );
+        }
         const comparison = await compareImages(actual, expected);
         if (comparison.matches) return;
         await this.writeFailure(name, actual, comparison);

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Test Review — Card Magician</title>
+    <link rel="stylesheet" href="/review.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-title">
+            <h1>Template Test Review</h1>
+            <span id="summary" class="summary"></span>
+        </div>
+        <div class="topbar-controls">
+            <label>
+                <span>Template</span>
+                <select id="template-filter"></select>
+            </label>
+            <label>
+                <span>Status</span>
+                <select id="status-filter">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="flagged">Flagged</option>
+                </select>
+            </label>
+            <button id="rescan-btn" type="button" class="btn">Rescan</button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside id="queue" class="queue" aria-label="Review queue"></aside>
+
+        <main class="stage">
+            <div id="empty-state" class="empty-state" hidden></div>
+
+            <div id="review-pane" class="review-pane" hidden>
+                <div class="item-header">
+                    <div class="item-meta">
+                        <span id="item-template" class="item-template"></span>
+                        <h2 id="item-name" class="item-name"></h2>
+                        <span id="item-badge" class="badge"></span>
+                        <span id="item-dimensions" class="dimensions"></span>
+                    </div>
+                    <div class="view-controls">
+                        <div class="segmented" id="mode-controls" role="group"
+                            aria-label="Comparison mode">
+                            <button type="button" data-mode="side-by-side">Side by Side</button>
+                            <button type="button" data-mode="swipe">Swipe</button>
+                            <button type="button" data-mode="blink">Blink</button>
+                            <button type="button" data-mode="diff">Diff</button>
+                        </div>
+                        <div class="segmented" id="zoom-controls" role="group"
+                            aria-label="Zoom">
+                            <button type="button" data-zoom="fit">Fit</button>
+                            <button type="button" data-zoom="100">100%</button>
+                            <button type="button" data-zoom="200">200%</button>
+                        </div>
+                        <div class="segmented" id="backdrop-controls" role="group"
+                            aria-label="Backdrop">
+                            <button type="button" data-backdrop="dark">Dark</button>
+                            <button type="button" data-backdrop="light">Light</button>
+                            <button type="button" data-backdrop="checker">Checker</button>
+                        </div>
+                    </div>
+                </div>
+
+                <section id="viewer" class="viewer"></section>
+
+                <footer class="action-bar">
+                    <div class="nav-actions">
+                        <button id="prev-btn" type="button" class="btn">← Prev</button>
+                        <button id="next-btn" type="button" class="btn">Next →</button>
+                    </div>
+                    <div class="decision-actions">
+                        <button id="undo-btn" type="button" class="btn" hidden>
+                            Undo (Z)
+                        </button>
+                        <button id="flag-btn" type="button" class="btn btn-danger">
+                            Flag Regression (F)
+                        </button>
+                        <button id="approve-btn" type="button" class="btn btn-success">
+                            Approve (A)
+                        </button>
+                    </div>
+                </footer>
+                <div class="shortcuts-hint">
+                    Shortcuts: <kbd>A</kbd>/<kbd>Enter</kbd> Approve ·
+                    <kbd>F</kbd> Flag · <kbd>Z</kbd> Undo ·
+                    <kbd>←</kbd>/<kbd>→</kbd> Navigate ·
+                    <kbd>1</kbd>–<kbd>4</kbd> View mode ·
+                    <kbd>B</kbd>/<kbd>Space</kbd> Toggle Blink
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
