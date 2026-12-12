@@ -12,11 +12,6 @@
         right: 20px;
         color: white;
     }
-
-    module-container[module="Rarity"] {
-        margin-bottom: 0;
-        margin-top: 1px;
-    }
 }
 
 module-container[module="Text"]:has(.station-level) {

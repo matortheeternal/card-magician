@@ -52,6 +52,11 @@ module-container[module="Footer"][render="renderLegal"] > .footnote {
 }
 
 module-container[module="Footer"][render="renderInfo"] .credit-icon svg {
+    width: 10px;
+    height: 6px;
+}
+
+module-container[module="Footer"][render="renderInfo"] .credit-designer .credit-icon svg {
     width: 12px;
     height: 7px;
 }

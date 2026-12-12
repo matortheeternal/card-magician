@@ -64,10 +64,10 @@ export default class FooterModule extends CardMagicianModule {
         return `<div>${setCode} &bullet; ${language}</div>`;
     }
 
-    renderCredit(name, icon) {
+    renderCredit(name, icon, kind) {
         if (!name) return '';
         return (
-            `<div class="credit">
+            `<div class="credit credit-${kind}">
                 <div class="credit-icon">${icon}</div>
                 <div class="credit-name">${this.escapeHTML(name)}</div>
             </div>`
@@ -79,8 +79,8 @@ export default class FooterModule extends CardMagicianModule {
         const designer = card.designer || activeProject.designer || '';
         return (
             `<div class="credits">
-                ${this.renderCredit(illustrator, this.brushSvg)}
-                ${this.renderCredit(designer, this.wrenchSvg)}
+                ${this.renderCredit(illustrator, this.brushSvg, 'illustrator')}
+                ${this.renderCredit(designer, this.wrenchSvg, 'designer')}
             </div>`
         );
     }
