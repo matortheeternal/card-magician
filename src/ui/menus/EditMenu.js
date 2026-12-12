@@ -83,7 +83,7 @@ export default class EditMenu extends ReactiveMenu {
             this.showInContext(this.hotkeyItem(copy)),
             this.showInContext(this.hotkeyItem(paste)),
             this.showInContext(this.DIVIDER),
-            this.hotkeyItem(addCard),
+            this.showInContext(this.hotkeyItem(addCard)),
             this.showInContext(this.hotkeyItem(deleteCards)),
             this.showInContext(this.hotkeyItem(duplicateCards)),
             this.showInContext(this.desktopOnly(
