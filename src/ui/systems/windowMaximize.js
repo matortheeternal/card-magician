@@ -4,6 +4,11 @@ const RESIZE_TIMEOUT_MS = 500;
 const IDLE_TIMEOUT_MS = 500;
 
 function nextIdle() {
+    if (typeof requestIdleCallback !== 'function') {
+        return new Promise(resolve => {
+            setTimeout(resolve, 0);
+        });
+    }
     return new Promise(resolve => {
         requestIdleCallback(() => resolve(), { timeout: IDLE_TIMEOUT_MS });
     });
