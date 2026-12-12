@@ -10,14 +10,15 @@ export default class TokenFrameModule extends FrameModule {
         { id: 'clear', name: L`Clear` },
     ];
 
+    static allowedOptions = [
+        'frame', 'crownStyle',
+        'vehicleStyle', 'snowStyle',
+        'hybridStyle', 'hybridBlendStyle', 'borderColor'
+    ];
+
     static createOptions() {
-        const allowedOptions = [
-            'frame', 'crownStyle',
-            'vehicleStyle', 'snowStyle',
-            'hybridStyle', 'hybridBlendStyle', 'borderColor'
-        ];
         return super.createOptions().filter(opt => {
-            return allowedOptions.includes(opt.id);
+            return this.allowedOptions.includes(opt.id);
         }).concat([{
             id: 'otherFrameOptions',
             type: 'checkboxlist',

@@ -1,6 +1,6 @@
 const NyxTrimMixin = {
     get showNyxTrim() {
-        return this.card.nyxStyle !== 'disabled';
+        return Boolean(this.card.nyxStyle) && this.card.nyxStyle !== 'disabled';
     },
 
     get nyxSubfolder() {
