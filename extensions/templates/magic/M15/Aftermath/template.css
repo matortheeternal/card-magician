@@ -86,9 +86,10 @@ module-container[render="renderPT"] {
     }
 
     .type-line {
-        height: 26px;
+        --type-line-height: 26px;
+        --type-line-left: 8px;
+        --type-line-right: 8px;
         margin: 5px 3px 0;
-        padding: 2px 8px;
     }
 
     module-container[module="Text"] {

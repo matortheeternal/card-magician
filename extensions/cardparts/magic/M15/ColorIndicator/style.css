@@ -1,6 +1,15 @@
+module-container[module="ColorIndicator"] {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+module-container[module="ColorIndicator"]:empty {
+    display: none;
+}
+
 module-container[module="ColorIndicator"] img {
+    display: block;
     width: 15px;
     height: 15px;
-    margin-right: 4px;
-    margin-top: 2px;
 }
