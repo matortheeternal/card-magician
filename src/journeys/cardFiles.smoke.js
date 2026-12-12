@@ -39,7 +39,7 @@ describe('Card files', () => {
         }
         await flushCard();
         for (const [index, card] of cards.entries()) {
-            const expected = new RegExp(`cards/${names[index]}.yml$`);
+            const expected = new RegExp(`cards[/\\\\]${names[index]}.yml$`);
             expect(card.files.get('data')).toMatch(expected);
         }
         await expectFilesExist(cards.map(card => card.files.get('data')));
@@ -103,9 +103,11 @@ describe('Card files', () => {
     }
 
     async function reopenInCreationOrder() {
-        const order = activeProject.cards.map(card => card.files.get('data'));
+        const normalize = filePath => filePath.replaceAll('\\', '/');
+        const order = activeProject.cards.map(card => normalize(card.files.get('data')));
         const project = await reopenProject();
-        expect(project.cards.map(card => card.files.get('data'))).toEqual(order);
+        expect(project.cards.map(card => normalize(card.files.get('data'))))
+            .toEqual(order);
         return project;
     }
 

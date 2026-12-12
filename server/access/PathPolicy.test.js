@@ -41,7 +41,7 @@ test('rejects paths outside shared folders, including traversal', async () => {
 test('rejects symlinks that escape a shared folder', async () => {
     const { projects, outside, policy } = await setup();
     await fs.writeFile(path.join(outside, 'secret.txt'), 'secret');
-    await fs.symlink(outside, path.join(projects, 'link'));
+    await fs.symlink(outside, path.join(projects, 'link'), 'junction');
     const linked = path.join(projects, 'link/secret.txt');
     await assert.rejects(policy.authorize(linked), denied);
     await assert.rejects(

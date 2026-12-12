@@ -165,7 +165,7 @@ export async function runShutdownTests(temp) {
             ]
         });
         try {
-            const projectPath = path.join(folder, 'project', 'test.cmproj');
+            const projectPath = path.join(temp, `exit-project-${index}`, 'test.cmproj');
             await waitFor(() => fixture.driver.evaluate(`(() => {
                 if (!document.querySelector('cm-project-select')) return false;
                 const start = window.actions.get('start-new-project');

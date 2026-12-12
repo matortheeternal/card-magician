@@ -51,7 +51,7 @@ describe('Card editing', () => {
         await setCardFields({ name: 'Test' });
         await setCardFields({ name: '' });
         await flushCard();
-        expect(card.files.get('data')).toMatch(/cards\/blank.yml$/);
+        expect(card.files.get('data')).toMatch(/cards[/\\]blank.yml$/);
         const saved = await platform.readFile(card.files.get('data'));
         const yaml = new YAMLSerializer();
         expect(await yaml.decode(saved)).toEqual(await yaml.decode(blankCardData));

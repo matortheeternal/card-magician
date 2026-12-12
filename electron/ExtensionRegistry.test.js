@@ -138,7 +138,8 @@ test('rejects symlink targets and non-registry URLs', async t => {
     const outside = path.join(environment.paths.extensions, '..', 'outside');
     await fs.mkdir(outside, { recursive: true });
     await fs.symlink(outside,
-                     path.join(environment.paths.extensions, 'cardparts/magic'));
+                     path.join(environment.paths.extensions, 'cardparts/magic'),
+                     'junction');
     await assert.rejects(() => registry.install('magic/Frame', 'cardpart', '0.1.0'),
                          /regular directory/);
     await assert.rejects(() => registry.request('https://example.com/v1/extensions'),
