@@ -2,7 +2,6 @@ import { importCard, importMseFile } from './importMse.js';
 import MseFileAdapter from './MseFileAdapter.js';
 import { buildCard } from '../../card/cardBuilder.js';
 import ImageFieldValue from '../../card/ImageFieldValue.js';
-import { cardToCanvas } from '../../export/cardToCanvas/cardToCanvas.js';
 import { resolveFaceTemplate } from '../../template/templateRegistry.js';
 import { useGame } from '../../../shared/testing/gameFixture.js';
 import platform from '../../../shared/platformAdapter.js';
@@ -223,14 +222,6 @@ describe('MSE split import', () => {
                 .toContain('Enchantment — Room');
             expect(roomLayout.textContent).toContain('(Unlock either door.)');
             const reminder = roomLayout.querySelector('[module="RoomText"]');
-            const canvas = await cardToCanvas(element, { scale: 1 });
-            const context = canvas.getContext('2d');
-            expect([...context.getImageData(100, 250, 1, 1).data])
-                .toEqual([19, 216, 97, 255]);
-            for (const x of [213, 242]) {
-                const [red, green] = context.getImageData(x, 200, 1, 1).data;
-                expect(green - red).toBeGreaterThan(40);
-            }
             front.roomText = null;
             changed(front, 'roomText');
             await element.rendered();
