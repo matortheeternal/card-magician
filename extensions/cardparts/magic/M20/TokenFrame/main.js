@@ -3,6 +3,11 @@ import ClearM20TokenFrame from './src/ClearM20TokenFrame.js';
 import TokenFrameModule from '../../M15/TokenFrame/main.js';
 
 export default class M20TokenFrameModule extends TokenFrameModule {
+    static allowedOptions = [
+        ...TokenFrameModule.allowedOptions,
+        'nyxStyle'
+    ];
+
     async init(card) {
         await super.init(card, false);
         card.frames = [ClearM20TokenFrame, M20TokenFrame];
