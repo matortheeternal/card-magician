@@ -1,7 +1,7 @@
 {
   "id": "magic/M20/Emblem",
   "gameId": "magic",
-  "gameVersion": "^1.0",
+  "gameVersion": "^1.3",
   "label": "M20 Emblem",
   "description": "This template is for the M20 Emblem Frame.",
   "author": "Mator",

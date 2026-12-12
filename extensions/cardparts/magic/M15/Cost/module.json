@@ -1,7 +1,7 @@
 {
   "id": "magic/M15/Cost",
   "gameId": "magic",
-  "gameVersion": "^1.0",
+  "gameVersion": "^1.3",
   "description": "Defines the card cost field and its corresponding display for Magic 2015 templates.",
   "author": "Mator",
   "version": "1.0.1",

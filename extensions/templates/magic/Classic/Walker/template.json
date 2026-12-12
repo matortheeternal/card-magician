@@ -1,7 +1,7 @@
 {
   "id": "magic/Classic/Walker",
   "gameId": "magic",
-  "gameVersion": "^1.0",
+  "gameVersion": "^1.3",
   "label": "Classic Walker",
   "description": "Template for planeswalkers in the classic frame.",
   "author": "Mator",

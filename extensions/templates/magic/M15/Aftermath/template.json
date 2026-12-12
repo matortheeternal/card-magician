@@ -1,7 +1,7 @@
 {
   "id": "magic/M15/Aftermath",
   "gameId": "magic",
-  "gameVersion": "^1.0",
+  "gameVersion": "^1.3",
   "label": "M15 Aftermath",
   "description": "Template for representing Magic 2015 aftermath cards.",
   "author": "Mator",

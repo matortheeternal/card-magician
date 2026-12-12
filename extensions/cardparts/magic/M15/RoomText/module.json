@@ -1,7 +1,7 @@
 {
   "id": "magic/M15/RoomText",
   "gameId": "magic",
-  "gameVersion": "^1.0",
+  "gameVersion": "^1.3",
   "description": "Defines and renders the shared reminder text on Room cards.",
   "author": "Mator",
   "version": "1.0.1",

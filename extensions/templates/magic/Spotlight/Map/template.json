@@ -2,7 +2,7 @@
   "id": "magic/Spotlight/Map",
   "previously": ["magic/M15/Map", "M15Map"],
   "gameId": "magic",
-  "gameVersion": "^1.0",
+  "gameVersion": "^1.3",
   "label": "Ixalan Map",
   "description": "This template is for the Ixalan Map Frame.",
   "author": "Mator",
