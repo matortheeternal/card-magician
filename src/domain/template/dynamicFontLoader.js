@@ -1,6 +1,12 @@
 const fontCache = new Map();
 let fontStyleTag = null;
 
+const METRIC_DESCRIPTORS = [
+    ['ascentOverride', 'ascent-override'],
+    ['descentOverride', 'descent-override'],
+    ['lineGapOverride', 'line-gap-override']
+];
+
 function getFontStyleTag() {
     if (fontStyleTag) return fontStyleTag;
     fontStyleTag = document.createElement('style');
@@ -8,15 +14,23 @@ function getFontStyleTag() {
     return fontStyleTag;
 }
 
+function buildFontFaceRule(font) {
+    const lines = [
+        `font-family: "${font.name}";`,
+        `src: url("${font.path}") format("${font.format}");`,
+        'font-display: swap;'
+    ];
+    for (const [key, property] of METRIC_DESCRIPTORS) {
+        const value = font.descriptors[key];
+        if (value === undefined) continue;
+        lines.push(`${property}: ${value};`);
+    }
+    return `@font-face {\n    ${lines.join('\n    ')}\n}`;
+}
+
 function updateFontStyle() {
     const style = getFontStyleTag();
-    style.textContent = [...fontCache.values()].map(font => {
-        return `@font-face {
-            font-family: "${font.name}";
-            src: url("${font.path}") format("${font.format}");
-            font-display: swap;
-        }`;
-    }).join('\n');
+    style.textContent = [...fontCache.values()].map(buildFontFaceRule).join('\n');
 }
 
 function getFontFormat(fontPath) {
@@ -25,13 +39,14 @@ function getFontFormat(fontPath) {
     return 'truetype';
 }
 
-export function loadFont(fontName, fontPath) {
+export function loadFont(fontName, fontPath, descriptors = {}) {
     if (fontCache.has(fontName)) return;
     const fontFormat = getFontFormat(fontPath);
     fontCache.set(fontName, {
         name: fontName,
         path: fontPath,
-        format: fontFormat
+        format: fontFormat,
+        descriptors
     });
     updateFontStyle();
 }

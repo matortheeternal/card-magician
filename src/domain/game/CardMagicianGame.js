@@ -83,10 +83,12 @@ export default class CardMagicianGame {
      * @async
      * @param {string} fontName - Name to register the loaded font under.
      * @param {string} localPath - Path inside the module's /assets folder.
+     * @param {object} [descriptors] - Optional @font-face metric overrides
+     *   (ascentOverride, descentOverride, lineGapOverride).
      * @returns {Promise<void>}
      */
-    async loadFont(fontName, localPath) {
-        await loadFont(fontName, this.resolveAsset(localPath));
+    async loadFont(fontName, localPath, descriptors) {
+        await loadFont(fontName, this.resolveAsset(localPath), descriptors);
     }
 
     /**
