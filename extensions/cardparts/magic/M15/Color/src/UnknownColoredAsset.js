@@ -1,8 +1,8 @@
-import ColoredAsset from './ColoredAsset.js';
+import ColoredAssetStrategy from './ColoredAssetStrategy.js';
 
 const COLORLESS_KEY = 'c';
 
-export default class UnknownColoredAsset extends ColoredAsset {
+export default class UnknownColoredAsset extends ColoredAssetStrategy {
     static matches() {
         return true;
     }

@@ -1,6 +1,6 @@
-import ColoredAsset from './ColoredAsset.js';
+import ColoredAssetStrategy from './ColoredAssetStrategy.js';
 
-export default class BuiltInColoredAsset extends ColoredAsset {
+export default class BuiltInColoredAsset extends ColoredAssetStrategy {
     static matches(color) {
         return color.builtIn;
     }

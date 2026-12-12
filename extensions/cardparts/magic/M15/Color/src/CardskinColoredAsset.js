@@ -1,6 +1,6 @@
-import ColoredAsset from './ColoredAsset.js';
+import ColoredAssetStrategy from './ColoredAssetStrategy.js';
 
-export default class CardskinColoredAsset extends ColoredAsset {
+export default class CardskinColoredAsset extends ColoredAssetStrategy {
     static matches(color) {
         return Boolean(color.cardskinUrl);
     }

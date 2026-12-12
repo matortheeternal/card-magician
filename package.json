@@ -40,7 +40,7 @@
     "test:templates": "npm run build && node tasks/templateTests.js",
     "test:templates:review": "node tasks/reviewTemplateTests.js",
     "release": "node tasks/release.js",
-    "lint": "eslint src extensions/games/magic/src extensions/cardparts extensions/exporters electron host server tasks eslint.config.js --max-warnings 0",
+    "lint": "eslint src extensions/games/magic/src extensions/cardparts extensions/exporters electron host server tasks eslint.config.js --max-warnings 0 && node tasks/lint/checkPaths.js",
     "build:web": "node tasks/buildWeb.js",
     "server": "node server/main.js"
   },

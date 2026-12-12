@@ -1,4 +1,4 @@
-export default class ColoredAsset {
+export default class ColoredAssetStrategy {
     static matches() {
         return false;
     }

@@ -1,9 +1,9 @@
-import ColoredAsset from './ColoredAsset.js';
+import ColoredAssetStrategy from './ColoredAssetStrategy.js';
 
 const VARIANT_KEYS = ['w', 'u', 'b', 'r', 'g'];
 const MINIMUM_TINT = 0.1;
 
-export default class RecoloredAsset extends ColoredAsset {
+export default class RecoloredAsset extends ColoredAssetStrategy {
     static matches(color) {
         return Boolean(color.custom);
     }
