@@ -68,7 +68,7 @@ auto-fit-line {
     z-index: 2;
     height: var(--type-line-height, 28px);
     padding: 0 var(--type-line-right, 10px) 0 var(--type-line-left, 14px);
-    margin: 1.5px 3px;
+    margin: 1px 3px 2px;
 }
 
 div.footer {
