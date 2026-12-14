@@ -3,6 +3,7 @@ import { formatPoints, formatWinRate } from '../../statistics/power/powerFormat.
 import {
     formatSpeedNumber, speedLabel, speedScore
 } from '../../statistics/power/speedScore.js';
+import { getCardEstimateVisibility } from './cardEstimateSettings.js';
 
 const L = localize('game-magic-card-estimates');
 const MAX_SPEED_SCORE = 30;
@@ -81,17 +82,28 @@ function buildPowerScoreEstimate(power) {
     };
 }
 
-export function buildCardEstimates(card, game, project) {
-    if (!card?.front || !game?.oracleAssistance) return null;
-    const power = new CardPower(card, game, project);
-    const speed = buildSpeedEstimate(power);
-    const winRate = buildWinRateEstimate(power);
-    const powerScore = buildPowerScoreEstimate(power);
-    if (!speed && !winRate && !powerScore) return null;
+function hasVisibleEstimate(estimates) {
+    return Boolean(estimates.speed || estimates.winRate || estimates.powerScore);
+}
+
+function buildVisibleEstimates(power, visibility) {
     return {
-        speed,
-        winRate,
-        powerScore,
+        speed: visibility.speed ? buildSpeedEstimate(power) : null,
+        winRate: visibility.winRate ? buildWinRateEstimate(power) : null,
+        powerScore: visibility.powerScore ? buildPowerScoreEstimate(power) : null
+    };
+}
+
+export function buildCardEstimates(
+    card, game, project, visibility = getCardEstimateVisibility(game?.config)
+) {
+    if (!card?.front || !game?.oracleAssistance || !hasVisibleEstimate(visibility))
+        return null;
+    const power = new CardPower(card, game, project);
+    const estimates = buildVisibleEstimates(power, visibility);
+    if (!hasVisibleEstimate(estimates)) return null;
+    return {
+        ...estimates,
         isFullyRecognized: power.isFullyRecognized
     };
 }

@@ -1,5 +1,6 @@
 import { getCardModels } from '../../domain/cardModels.js';
 import { buildCardEstimates } from './cardEstimatesData.js';
+import { CARD_ESTIMATE_SETTING_KEYS } from './cardEstimateSettings.js';
 
 const L = localize('game-magic-card-estimates');
 const SMOKE_TESTING = appEnvironment.args.includes('--run-smoke-tests');
@@ -53,6 +54,7 @@ export default class MagicCardEstimates extends ReactiveComponent {
     connectedCallback() {
         this.hidden = true;
         this.render();
+        this.bindConfig();
         this.bindCard();
         this.refresh();
     }
@@ -125,6 +127,13 @@ export default class MagicCardEstimates extends ReactiveComponent {
     clearCardWatchers() {
         for (const watcher of this.#cardWatchers) watcher.remove();
         this.#cardWatchers = [];
+    }
+
+    bindConfig() {
+        const config = window.activeGame?.config;
+        if (!config) return;
+        this.watch('estimates-config', config, CARD_ESTIMATE_SETTING_KEYS,
+                   () => this.refresh());
     }
 
     bindCard() {
