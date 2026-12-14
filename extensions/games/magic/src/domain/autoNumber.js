@@ -82,7 +82,7 @@ function sortAndNumber(project, cards) {
         setAutoNumber(project, card, i + 1);
 }
 
-function cardCodeSort(a, b) {
+export function cardCodeSort(a, b) {
     const aCreature = isCreature(a);
     const bCreature = isCreature(b);
     if (aCreature && !bCreature) return -1;
@@ -92,7 +92,7 @@ function cardCodeSort(a, b) {
     return acmc - bcmc;
 }
 
-function getCardCodeCategory(card) {
+export function getCardCodeCategory(card) {
     if (isLand(card)) return 'L';
     if (isArtifact(card) && !frontColors(card).length) return 'A';
     if (isColorless(card)) return 'C';
@@ -100,12 +100,23 @@ function getCardCodeCategory(card) {
     return frontColors(card)[0]?.char.toUpperCase() ?? '?';
 }
 
-function getCardCodeGroup(card) {
+export function getCardCodeGroup(card) {
     const rarity = card?.front?.rarity || 'common';
     const prefix = rarity.slice(0, 1).toUpperCase();
     if (!mainRarities.includes(rarity)) return prefix;
     if (isBasicLand(card)) return 'L';
     return prefix + getCardCodeCategory(card);
+}
+
+export function computeCardCodes(cards) {
+    const codes = new Map();
+    const groups = Object.groupBy(cards, getCardCodeGroup);
+    for (const [key, value] of Object.entries(groups)) {
+        const sorted = [...value].sort(cardCodeSort);
+        for (let i = 0; i < sorted.length; i++)
+            codes.set(sorted[i], key + (i + 1).toString().padStart(2, '0'));
+    }
+    return codes;
 }
 
 function assignCardCode(key, card, index) {
