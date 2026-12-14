@@ -6,10 +6,11 @@ import CardListChange from './history/CardListChange.js';
 import CardBatchChange from './history/CardBatchChange.js';
 import CardFaceAddition from './history/CardFaceAddition.js';
 import CardFaceRemoval from './history/CardFaceRemoval.js';
+import SkeletonListChange from './history/SkeletonListChange.js';
 
 const historyEntryClasses = [
     CardTemplateChange, CardTypeLineChange, CardAutoTemplateTypeChange, CardFieldChange,
-    CardListChange, CardBatchChange, CardFaceAddition, CardFaceRemoval
+    CardListChange, CardBatchChange, CardFaceAddition, CardFaceRemoval, SkeletonListChange
 ];
 
 let lock = Promise.resolve();

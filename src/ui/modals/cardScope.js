@@ -12,5 +12,5 @@ export default function targetCards(project, scope) {
     if (scope === 'all') return [...project.cards];
     const list = document.querySelector('cm-card-list')?.listView;
     const rows = scope === 'shown' ? list?.activeRows : list?.selection;
-    return rows?.map(row => row.original) ?? [];
+    return rows?.map(row => row.original).filter(card => !card.isSkeletonSlot) ?? [];
 }

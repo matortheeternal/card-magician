@@ -17,6 +17,9 @@ import { registerHotkey } from '../../systems/hotkeyBindings.js';
 import { flushPendingCardSaves } from '../../systems/cardEditingSystem.js';
 import * as historySystem from '../../systems/historySystem.js';
 import { isAutoTemplateField } from '../../../domain/template/autoTemplate.js';
+import {
+    copySlotToRealCard
+} from '../../../domain/projects/skeleton/promoteSkeletonSlot.js';
 
 const L = localize('card-form');
 const report = createReporter({
@@ -42,6 +45,11 @@ class CardForm extends ReactiveComponent {
         this.render();
         this.addEventListener('cm-field-changed', event => {
             this.#editVersion++;
+            if (this.shouldPromoteSkeletonSlot()) {
+                this.promoteSkeletonSlot(event.detail);
+                this.flushTemplateChange(event.detail);
+                return;
+            }
             historySystem.push(this.projectCard, event)?.catch(error => {
                 report('history', error, [this.projectCard, event.detail]);
                 executeAction('set-status', 'failed');
@@ -53,6 +61,33 @@ class CardForm extends ReactiveComponent {
 
         onActiveCardChanged(editorCard => this.updateEditor(editorCard));
         this.bind();
+    }
+
+    shouldPromoteSkeletonSlot() {
+        return Boolean(this.projectCard?.isSkeletonSlot)
+            && executeAction('get-card-list-mode') === 'combined';
+    }
+
+    promoteSkeletonSlot(detail) {
+        const realCard = copySlotToRealCard(this.projectCard, this.editorCard);
+        if (detail?.faceId && detail?.fieldId) {
+            const face = realCard[detail.faceId] ||= {};
+            const target = detail.modelKey ? (face[detail.modelKey] ||= {}) : face;
+            target[detail.fieldId] = detail.newValue;
+        }
+        this.editorCard.baseCard = realCard;
+        this.projectCard = realCard;
+        window.selectedProjectCard = realCard;
+        executeAction('set-status', 'changes');
+        const created = new CustomEvent('cm-cards-created', {
+            detail: { cards: [realCard] }
+        });
+        historySystem.execute(activeProject, created)?.then(() => {
+            executeAction('set-status', 'saved');
+        }).catch(error => {
+            report('promoteSkeletonSlot', error, [realCard]);
+            executeAction('set-status', 'failed');
+        });
     }
 
     flushTemplateChange({ faceId, fieldId, modelKey }) {

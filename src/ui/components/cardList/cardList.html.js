@@ -1,3 +1,5 @@
+import { MODE_ICONS } from './cardListIcons.js';
+
 const L = localize('card-list');
 
 export default
@@ -11,7 +13,37 @@ export default
         clearable
     ></ltc-input>
     <ltc-button data-click-action="buildFilter">${L`Build`}</ltc-button>
+    <div class="mode-group" role="group" aria-label="${L`View mode`}">
+        <ltc-tooltip content="${L`Cards`}">
+            <ltc-button variant="icon"
+                class="mode-button"
+                data-mode="cards"
+                data-click-action="setMode"
+                aria-label="${L`Cards`}"
+                aria-pressed="true"
+            >${MODE_ICONS.cards}</ltc-button>
+        </ltc-tooltip>
+        <ltc-tooltip content="${L`Combined`}">
+            <ltc-button variant="icon"
+                class="mode-button"
+                data-mode="combined"
+                data-click-action="setMode"
+                aria-label="${L`Combined`}"
+                aria-pressed="false"
+            >${MODE_ICONS.combined}</ltc-button>
+        </ltc-tooltip>
+        <ltc-tooltip content="${L`Skeleton`}">
+            <ltc-button variant="icon"
+                class="mode-button"
+                data-mode="skeleton"
+                data-click-action="setMode"
+                aria-label="${L`Skeleton`}"
+                aria-pressed="false"
+            >${MODE_ICONS.skeleton}</ltc-button>
+        </ltc-tooltip>
+    </div>
 </div>
+<div class="mode-banner" hidden></div>
 <cm-list-view
     add-row-label="${L`Click to add a card or press Ctrl+Enter`}"
 ></cm-list-view>

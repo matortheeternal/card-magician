@@ -1,5 +1,9 @@
 import { registerPendingSave } from '../../../lifecycle.js';
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
+import * as historySystem from '../../systems/historySystem.js';
+import {
+    copySlotToRealCard
+} from '../../../domain/projects/skeleton/promoteSkeletonSlot.js';
 
 const SMOKE_TESTING = appEnvironment.args.includes('--run-smoke-tests');
 const DEBOUNCE_TIME = SMOKE_TESTING ? 30 : 500;
@@ -35,12 +39,39 @@ class CardProperties extends HTMLElement {
 
     bind() {
         this.addEventListener('cm-field-changed', event => {
+            if (this.shouldPromoteSkeletonSlot()) {
+                this.promoteSkeletonSlot();
+                return;
+            }
             executeAction('set-status', 'changes');
             this.save(this.#card).catch(() => {});
             if (IMMEDIATE_FIELDS.has(event.detail.fieldId))
                 this.save.flush().catch(() => {});
         });
         registerAction('cancel-card-properties-save', () => this.save.cancel());
+    }
+
+    shouldPromoteSkeletonSlot() {
+        return Boolean(this.#card?.baseCard?.isSkeletonSlot)
+            && executeAction('get-card-list-mode') === 'combined';
+    }
+
+    promoteSkeletonSlot() {
+        const realCard = copySlotToRealCard(this.#card.baseCard, this.#card);
+        this.#card.baseCard = realCard;
+        window.selectedProjectCard = realCard;
+        const cardForm = document.querySelector('cm-card-form');
+        if (cardForm?.editorCard === this.#card) cardForm.projectCard = realCard;
+        executeAction('set-status', 'changes');
+        const created = new CustomEvent('cm-cards-created', {
+            detail: { cards: [realCard] }
+        });
+        historySystem.execute(activeProject, created)?.then(() => {
+            executeAction('set-status', 'saved');
+        }).catch(error => {
+            report('promoteSkeletonSlot', error, [realCard]);
+            executeAction('set-status', 'failed');
+        });
     }
 
     async setCard(card) {
@@ -78,6 +109,11 @@ class CardProperties extends HTMLElement {
         projectCard.tags = card.tags;
         for (const key of ['dismissedTags', 'inheritedTags', 'excludedInheritedTags'])
             if (Object.hasOwn(card, key)) projectCard[key] = card[key];
+        if (projectCard.isSkeletonSlot) {
+            await activeProject.saveSkeleton();
+            changed(activeProject, 'skeleton');
+            return;
+        }
         await projectCard.save();
     }
 }

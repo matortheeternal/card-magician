@@ -96,6 +96,7 @@ export default class ListView extends ReactiveComponent {
             return {
                 data,
                 tone: this.rowTone?.(row) ?? null,
+                isSkeletonSlot: Boolean(row?.isSkeletonSlot),
                 selected: oldRow?.selected || false,
                 lastSelected: oldRow?.lastSelected || false,
                 original: row

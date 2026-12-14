@@ -39,6 +39,15 @@ body.column-resizing * {
     background-color: var(--cm-selection);
 }
 
+.list-view-table tr.skeleton-slot {
+    opacity: 0.55;
+}
+
+.list-view-table tr.skeleton-slot:hover,
+.list-view-table tr.skeleton-slot.selected {
+    opacity: 0.78;
+}
+
 .list-view-table tr.selected td:first-of-type {
     box-shadow: inset 3px 0 var(--cm-selection-edge);
 }
