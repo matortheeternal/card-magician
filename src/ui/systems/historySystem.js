@@ -4,10 +4,11 @@ import CardAutoTemplateTypeChange from './history/CardAutoTemplateTypeChange.js'
 import CardFieldChange from './history/CardFieldChange.js';
 import CardListChange from './history/CardListChange.js';
 import CardBatchChange from './history/CardBatchChange.js';
+import SkeletonListChange from './history/SkeletonListChange.js';
 
 const historyEntryClasses = [
     CardTemplateChange, CardTypeLineChange, CardAutoTemplateTypeChange, CardFieldChange,
-    CardListChange, CardBatchChange
+    CardListChange, CardBatchChange, SkeletonListChange
 ];
 
 let lock = Promise.resolve();

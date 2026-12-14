@@ -7,9 +7,6 @@ import {
     selectCard,
 } from '../../../domain/projects/projectManager.js';
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
-import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
-import { AUTO_TEMPLATE } from '../../../domain/template/autoTemplate.js';
-import { canCreateArtCards, createArtCard } from '../../../domain/card/artCards.js';
 import { openModal } from '../../modals/modalManager.js';
 import * as history from '../../systems/historySystem.js';
 import {
@@ -22,6 +19,17 @@ import { moveCardsToProject } from '../../../domain/projects/cardMover.js';
 import { getVisibleCardListColumns } from '../../cardListColumns/cardListColumns.js';
 import { columnLayouts } from '../../cardListColumns/columnPreferences.js';
 import { describeSort } from './sortStatus.js';
+import { handleImageDragOver, readDroppedImageCards } from './cardListDrop.js';
+import {
+    applyModeChrome,
+    buildCreateEvent,
+    buildDeleteEvent,
+    createNewItemForMode,
+    formatListStatus,
+    getRowsForMode,
+    initialModeForProject,
+    nextCardListMode
+} from './cardListModes.js';
 
 const L = localize('card-list');
 const report = createReporter({ unit: 'CardList' });
@@ -32,6 +40,8 @@ export default class CardList extends ReactiveComponent {
     #selectionRequest;
     #problemsPosition = 70;
     #filterWaiting = false;
+    #mode = 'cards';
+    #counts = { totalCards: 0, remainingSlots: 0, totalSlots: 0 };
 
     connectedCallback() {
         this.render();
@@ -57,10 +67,11 @@ export default class CardList extends ReactiveComponent {
         this.addEventListener('row-selected', event => this.onRowSelected(event));
         this.addEventListener('row-context-menu', event => this.onRowContextMenu(event));
         onActiveProjectChanged(project => {
+            this.#mode = initialModeForProject(project);
+            applyModeChrome(this, this.#mode);
             this.updateCards(project);
-            this.watch('cards', project, 'cards', () => {
-                this.updateCards(project);
-            });
+            this.watch('cards', project, 'cards', () => this.updateCards(project));
+            this.watch('skeleton', project, 'skeleton', () => this.updateCards(project));
             this.watch('keywordIndex', project, 'keywordIndexPending', () => {
                 this.updateCards(project);
             });
@@ -69,6 +80,10 @@ export default class CardList extends ReactiveComponent {
 
         this.handleEvents('click', {
             buildFilter: () => openModal('cm-build-filter-modal'),
+            setMode: event => {
+                const mode = event.target.closest?.('[data-mode]')?.dataset.mode;
+                if (mode) this.setMode(mode);
+            },
             addCard: () => this.addCard(),
             openProject: () => openProject(),
             toggleProblems: () => this.setProblemsOpen(this.problems.hidden)
@@ -79,7 +94,7 @@ export default class CardList extends ReactiveComponent {
         this.addEventListener('sl-input', this.updateFilter.debounce(200));
         this.addEventListener('add-row-click', event => this.addCard(event));
         this.addEventListener('sort-updated', () => this.updateStatus());
-        this.addEventListener('dragover', event => this.onDragOver(event));
+        this.addEventListener('dragover', handleImageDragOver);
         this.addEventListener('drop', event => this.onDrop(event));
 
         registerAction('filter', query => {
@@ -94,36 +109,30 @@ export default class CardList extends ReactiveComponent {
         registerAction('create-cards', cards => this.createCards(cards));
         registerAction('delete-selected-cards', () => this.deleteSelectedCards());
         registerAction('move-selected-cards', path => this.moveSelectedCards(path));
-        registerAction('get-shown-cards', () => this.listView.rows);
+        registerAction('get-shown-cards', () => this.listView.rows.filter(
+            row => !row.isSkeletonSlot
+        ));
+        registerAction('get-card-list-mode', () => this.#mode);
+        registerAction('set-card-list-mode', mode => this.setMode(mode));
     }
+
+    get mode() { return this.#mode; }
 
     get filterBar() { return this.querySelector('.filter-bar'); }
 
     get filterInput() { return this.filterBar.querySelector('sl-input'); }
 
-    get listView() {
-        return this.querySelector('cm-list-view');
-    }
+    get modeButtons() { return this.filterBar.querySelectorAll('.mode-button'); }
 
-    get contextMenu() {
-        return this.querySelector('cm-context-menu');
-    }
+    get modeBanner() { return this.querySelector('.mode-banner'); }
 
-    get statusBar() {
-        return this.querySelector('.status-bar');
-    }
-
-    get problemsSplit() {
-        return this.querySelector('.problems-split');
-    }
-
-    get problems() {
-        return this.querySelector('cm-project-inspections');
-    }
-
-    get problemsToggle() {
-        return this.statusBar.querySelector('sl-icon-button');
-    }
+    get listView() { return this.querySelector('cm-list-view'); }
+    get contextMenu() { return this.querySelector('cm-context-menu'); }
+    get statusBar() { return this.querySelector('.status-bar'); }
+    get problemsSplit() { return this.querySelector('.problems-split'); }
+    get problems() { return this.querySelector('cm-project-inspections'); }
+    get problemsToggle() { return this.statusBar.querySelector('sl-icon-button'); }
+    get noContentPrompt() { return this.querySelector('.no-content-prompt'); }
 
     setProblemsOpen(open) {
         const split = this.problemsSplit;
@@ -140,14 +149,22 @@ export default class CardList extends ReactiveComponent {
         if (restoreFocus) this.problemsToggle.focus();
     }
 
-    get noContentPrompt() {
-        return this.querySelector('.no-content-prompt');
-    }
-
     render() {
         this.innerHTML = html;
         this.listView.rowTone = card => activeGame.cardRowTone?.(card);
         this.listView.columns = getVisibleCardListColumns(activeGame);
+        applyModeChrome(this, this.#mode);
+    }
+
+    cycleMode() {
+        this.setMode(nextCardListMode(this.#mode));
+    }
+
+    setMode(mode) {
+        if (this.#mode === mode) return;
+        this.#mode = mode;
+        applyModeChrome(this, this.#mode);
+        this.updateCards(activeProject);
     }
 
     updateColumns() {
@@ -173,13 +190,17 @@ export default class CardList extends ReactiveComponent {
     }
 
     updateCards(project) {
-        this.listView.rows = this.getVisibleCards(project.cards || [], project);
-        const hasCards = Boolean(project.cards?.length);
-        this.listView.hidden = !hasCards;
-        this.statusBar.hidden = !hasCards;
-        this.filterBar.hidden = !hasCards;
-        this.noContentPrompt.hidden = hasCards;
-        const canShowProblems = Boolean(hasCards && window.activeGame?.cardInspector);
+        const { rows, totalCards, remainingSlots, totalSlots } = getRowsForMode(
+            this.#mode, project
+        );
+        this.#counts = { totalCards, remainingSlots, totalSlots };
+        this.listView.rows = this.getVisibleCards(rows, project);
+        const showEmptyPrompt = this.#mode !== 'skeleton' && !rows.length;
+        this.listView.hidden = showEmptyPrompt;
+        this.statusBar.hidden = showEmptyPrompt;
+        this.filterBar.hidden = false;
+        this.noContentPrompt.hidden = !showEmptyPrompt;
+        const canShowProblems = Boolean(totalCards && window.activeGame?.cardInspector);
         this.problemsToggle.parentElement.hidden = !canShowProblems;
         if (!canShowProblems) this.setProblemsOpen(false);
         this.updateStatus();
@@ -199,15 +220,18 @@ export default class CardList extends ReactiveComponent {
 
     async deleteSelectedCards() {
         log('user').info('delete selected cards');
-        const cards = this.listView.selection.map(row => row.original);
-        if (!cards.length) return;
-        const event = new CustomEvent('cm-cards-deleted', { detail: { cards } });
+        const selected = this.listView.selection.map(row => row.original);
+        const event = buildDeleteEvent(this.#mode, selected);
+        if (!event) return;
         return history.execute(activeProject, event);
     }
 
     async moveSelectedCards(filePath) {
         log('user').info('move selected cards to', filePath);
-        const cards = this.listView.selection.map(row => row.original);
+        if (this.#mode === 'skeleton') return;
+        const cards = this.listView.selection
+            .map(row => row.original)
+            .filter(card => !card.isSkeletonSlot);
         if (!cards.length) return;
         await flushPendingCardEdits();
         const movedCards = await moveCardsToProject(cards, filePath);
@@ -218,17 +242,14 @@ export default class CardList extends ReactiveComponent {
     }
 
     createCards(cards) {
-        if (!cards.length) return;
-        const event = new CustomEvent('cm-cards-created', { detail: { cards } });
+        const event = buildCreateEvent(this.#mode, cards);
+        if (!event) return;
         return history.execute(activeProject, event);
     }
 
     async addCard() {
         log('user').info('Add card');
-        const card = new activeGame.Card();
-        card.front ??= {};
-        card.front.template ??= AUTO_TEMPLATE;
-        await this.createCards([card]);
+        await this.createCards([createNewItemForMode(this.#mode)]);
     }
 
     focusFilter() {
@@ -243,26 +264,19 @@ export default class CardList extends ReactiveComponent {
 
     updateStatus() {
         log('render').debug('update project status');
-        const totalCount = activeProject.cards.length;
-        const visibleCount = this.listView.rows.length;
-        const filterStr = this.filterValue
-            ? `Showing ${visibleCount} / `
-            : '';
-        const totalCardsStr = `${totalCount} cards`;
-        const sortStr = describeSort(this.listView.activeColumns);
-        const primaryStatus = [filterStr, totalCardsStr, sortStr].join('');
-        const secondaryStatus = this.listView.selection.length
-            ? `${this.listView.selection.length} selected`
-            : '';
         const status = this.statusBar.querySelector('.card-list-status');
-        const indexStatus = this.#filterWaiting
-            ? L`Waiting for keyword indexing…`
-            : L`Indexing card keywords…`;
-        status.textContent = activeProject.keywordIndexPending
-            ? `${this.#filterWaiting ? totalCardsStr : primaryStatus} · ${indexStatus}`
-            : primaryStatus;
+        status.textContent = formatListStatus({
+            mode: this.#mode,
+            counts: this.#counts,
+            visibleCount: this.listView.rows.length,
+            filterValue: this.filterValue,
+            sortStr: describeSort(this.listView.activeColumns),
+            pending: activeProject.keywordIndexPending,
+            filterWaiting: this.#filterWaiting
+        });
+        const count = this.listView.selection.length;
         const selection = this.statusBar.querySelector('.card-list-selection');
-        selection.textContent = secondaryStatus;
+        selection.textContent = count ? `${count} selected` : '';
     }
 
     filterInputKeyDown(event) {
@@ -307,27 +321,8 @@ export default class CardList extends ReactiveComponent {
         this.updateStatus();
     }
 
-    canDrop(event) {
-        return canCreateArtCards(activeGame) && Array.from(event.dataTransfer.items)
-            .some(item => item.kind === 'file' && item.type.startsWith('image'));
-    }
-
-    onDragOver(event) {
-        event.dataTransfer.dropEffect = this.canDrop(event) ? 'move' : 'none';
-        event.preventDefault();
-        event.stopPropagation();
-    }
-
     async onDrop(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        if (!canCreateArtCards(activeGame)) return;
-        const files = Array.from(event.dataTransfer.items).filter(item => {
-            return item.kind === 'file' && item.type.startsWith('image');
-        }).map(item => item.getAsFile());
-        const cards = [];
-        for (const file of files)
-            cards.push(createArtCard(activeGame, await ImageFieldValue.fromFile(file)));
+        const cards = await readDroppedImageCards(event);
         await this.createCards(cards);
     }
 }

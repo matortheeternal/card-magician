@@ -17,7 +17,10 @@ const report = createReporter({
 
 export async function copyCard(listView) {
     try {
-        const cards = listView.selection.map(row => row.original);
+        const mode = executeAction('get-card-list-mode');
+        const cards = listView.selection
+            .map(row => row.original)
+            .filter(card => mode === 'skeleton' || !card.isSkeletonSlot);
         if (!cards.length) return;
         const ready = flushPendingCardEdits().then(() => {
             for (const card of cards)
@@ -66,7 +69,10 @@ async function duplicateCard(sourceCard) {
 export async function duplicateCards(listView) {
     try {
         await flushPendingCardEdits();
-        const sourceCards = listView.selection.map(row => row.original);
+        const mode = executeAction('get-card-list-mode');
+        const sourceCards = listView.selection
+            .map(row => row.original)
+            .filter(card => mode === 'skeleton' || !card.isSkeletonSlot);
         const cards = [];
 
         for (const sourceCard of sourceCards) {

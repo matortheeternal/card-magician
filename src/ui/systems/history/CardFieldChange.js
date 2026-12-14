@@ -100,7 +100,11 @@ export default class CardFieldChange extends HistoryEntry {
         this.updateCard(this.card, value);
         try {
             executeAction('set-status', 'saving');
-            await this.card.save();
+            if (this.card.isSkeletonSlot) {
+                await window.activeProject.saveSkeleton();
+                changed(window.activeProject, 'skeleton');
+            }
+            if (!this.card.isSkeletonSlot) await this.card.save();
             executeAction('set-status', 'saved');
             return true;
         } catch (error) {

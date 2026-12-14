@@ -1,3 +1,5 @@
+import { MODE_ICONS } from './cardListIcons.js';
+
 const L = localize('card-list');
 
 export default
@@ -11,7 +13,37 @@ export default
         clearable
     ></sl-input>
     <sl-button data-click-action="buildFilter">${L`Build`}</sl-button>
+    <div class="mode-group" role="group" aria-label="${L`View mode`}">
+        <sl-tooltip content="${L`Cards`}" hoist>
+            <sl-button
+                class="mode-button"
+                data-mode="cards"
+                data-click-action="setMode"
+                aria-label="${L`Cards`}"
+                aria-pressed="true"
+            >${MODE_ICONS.cards}</sl-button>
+        </sl-tooltip>
+        <sl-tooltip content="${L`Combined`}" hoist>
+            <sl-button
+                class="mode-button"
+                data-mode="combined"
+                data-click-action="setMode"
+                aria-label="${L`Combined`}"
+                aria-pressed="false"
+            >${MODE_ICONS.combined}</sl-button>
+        </sl-tooltip>
+        <sl-tooltip content="${L`Skeleton`}" hoist>
+            <sl-button
+                class="mode-button"
+                data-mode="skeleton"
+                data-click-action="setMode"
+                aria-label="${L`Skeleton`}"
+                aria-pressed="false"
+            >${MODE_ICONS.skeleton}</sl-button>
+        </sl-tooltip>
+    </div>
 </div>
+<div class="mode-banner" hidden></div>
 <cm-list-view
     add-row-label="${L`Click to add a card or press Ctrl+Enter`}"
 ></cm-list-view>

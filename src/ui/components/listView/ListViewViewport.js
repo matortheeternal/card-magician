@@ -80,6 +80,7 @@ export default class ListViewViewport {
         row.dataset.rowIndex = index;
         row.setAttribute('aria-rowindex', index + 2);
         if (model.tone) row.dataset.tone = model.tone;
+        if (model.isSkeletonSlot) row.classList.add('skeleton-slot');
         row.addEventListener('click', event => this.onRowClick(event, model));
         for (const column of this.list.activeColumns) {
             const content = document.createElement('div');
