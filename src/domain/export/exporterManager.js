@@ -1,5 +1,6 @@
 import { readExtensionDirectories } from '../../shared/extensionManager.js';
 import { feedTheDag, walkTheDag } from './exporterDag.js';
+import { resolveExporterConfig } from './resolveExporterConfig.js';
 import { registerAction } from '../../ui/systems/actionSystem.js';
 import { openModal } from '../../ui/modals/modalManager.js';
 import * as progress from '../../ui/systems/progressSystem.js';
@@ -83,7 +84,12 @@ export function getLoadedExporters() {
 export async function createExporter(params) {
     const exporterMetadata = getExporter(params.id);
     const ExporterModule = await loadExporter(exporterMetadata);
-    return new ExporterModule(params.config, exporterMetadata);
+    const resolvedConfig = resolveExporterConfig(
+        ExporterModule,
+        params.config,
+        window.activeProject
+    );
+    return new ExporterModule(resolvedConfig, exporterMetadata);
 }
 
 /**

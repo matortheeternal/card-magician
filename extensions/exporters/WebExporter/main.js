@@ -8,7 +8,8 @@ export default class WebExporter extends CardMagicianExporter {
     static get options() {
         return [{
             id: 'baseUrl',
-            label: L`Base URL`
+            label: L`Base URL`,
+            urlRole: 'dist'
         }];
     }
 

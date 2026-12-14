@@ -9,6 +9,7 @@ export default class DraftmancerExporter extends CardMagicianExporter {
         return [{
             id: 'baseUrl',
             label: L`Base URL Path`,
+            urlRole: 'dist',
             default: 'https://raw.githubusercontent.com/[username]/[repo]/'
                 + 'refs/heads/main/dist',
             hint: L`The base URL where the project's dist folder will be hosted.`

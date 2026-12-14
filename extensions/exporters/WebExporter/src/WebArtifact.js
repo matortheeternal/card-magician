@@ -18,6 +18,7 @@ export default class WebArtifact extends ExportArtifact {
     constructor(config, project = window.activeProject) {
         super();
         this.baseUrl = config.baseUrl;
+        this.imageBaseUrl = config.imageBaseUrl;
         this.project = project;
     }
 
@@ -60,11 +61,13 @@ export default class WebArtifact extends ExportArtifact {
     }
 
     get set() {
-        return {
+        const result = {
             ...this.exportSetMetadata(),
             cards: this.cards,
             baseUrl: this.baseUrl
         };
+        if (this.imageBaseUrl) result.imageBaseUrl = this.imageBaseUrl;
+        return result;
     }
 
     async toBuffer() {
