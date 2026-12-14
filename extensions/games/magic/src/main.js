@@ -34,6 +34,8 @@ import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
 import MagicCardImageImporter from './import/images/MagicCardImageImporter.js';
 import { artSearchQuery } from './domain/artCards/artSearchQuery.js';
 import { faceFromArtTags } from './domain/artCards/faceFromArtTags.js';
+import { matchMagicSkeletonSlots } from './domain/skeleton/matchMagicSkeletonSlots.js';
+import { magicSkeletonGenerator } from './domain/skeleton/generateMagicSkeleton.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
 
 const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
@@ -130,6 +132,14 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     cardRowTone(card) {
         return cardRowTone(card, this.colors);
+    }
+
+    matchSkeletonSlots(cards, slots) {
+        return matchMagicSkeletonSlots(cards, slots);
+    }
+
+    get skeletonGenerator() {
+        return magicSkeletonGenerator;
     }
 
     get statisticsPages() {
