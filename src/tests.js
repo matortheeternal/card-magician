@@ -9,12 +9,19 @@ const OUTPUT_PREFIX = '@TEST_OUTPUT:';
 const env = jasmine.getEnv();
 const urls = new jasmine.HtmlReporterV2Urls();
 
-async function loadModuleTests() {
-    await mountExtensions();
-    const directory = getExtensionDirectory().child('cardparts');
+const EXTENSION_TEST_GROUPS = ['cardparts', 'exporters'];
+
+async function loadExtensionTests(group) {
+    const directory = getExtensionDirectory().child(group);
     const testFiles = await findTestFiles(directory.filePath);
     for (const file of testFiles)
         await import(directory.url(file.slice(directory.filePath.length + 1)));
+}
+
+async function loadModuleTests() {
+    await mountExtensions();
+    for (const group of EXTENSION_TEST_GROUPS)
+        await loadExtensionTests(group);
 }
 
 function verifyTestEnvironment() {
