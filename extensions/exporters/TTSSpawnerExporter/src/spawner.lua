@@ -86,13 +86,52 @@ function nextWeightedCard(collator)
     return nextCard(selectedChild.collator)
 end
 
+-- Shuffles the next pass in two pieces. The leading piece holds `window`
+-- cards drawn only from cards not among the last `window` dealt; the
+-- trailing piece is everything else, shuffled. Every order that keeps the
+-- recently dealt cards out of the leading piece is equally likely.
+function reshuffle(collator)
+    local window = collator.window
+    if window == 0 then
+        return shuffledCopy(collator.source)
+    end
+
+    local recent = {}
+    for index = #collator.order - window + 1, #collator.order do
+        recent[collator.order[index]] = true
+    end
+
+    local fresh = {}
+    local trailing = {}
+    for _, cardId in ipairs(collator.source) do
+        if recent[cardId] then
+            table.insert(trailing, cardId)
+        else
+            table.insert(fresh, cardId)
+        end
+    end
+    shuffle(fresh)
+
+    local order = {}
+    for index, cardId in ipairs(fresh) do
+        if index <= window then
+            table.insert(order, cardId)
+        else
+            table.insert(trailing, cardId)
+        end
+    end
+    shuffle(trailing)
+    appendValues(order, trailing)
+    return order
+end
+
 function nextLeafCard(collator)
     if #collator.source == 0 then
         return nil
     end
 
     if collator.cursor > #collator.order then
-        collator.order = shuffledCopy(collator.source)
+        collator.order = reshuffle(collator)
         collator.cursor = 1
     end
 
@@ -108,10 +147,14 @@ function nextCard(collator)
     return nextWeightedCard(collator)
 end
 
-function createLeafCollator(source)
+-- `window` is how many cards a reshuffle keeps away from the cards just
+-- dealt: one less than the most times this leaf can be drawn in a single
+-- pack, so a pass boundary can't put the same card in a pack twice.
+function createLeafCollator(source, window)
     return {
         kind = 'leaf',
         source = source,
+        window = math.max(0, math.min(window or 0, math.floor(#source / 2))),
         order = shuffledCopy(source),
         cursor = 1
     }
@@ -132,7 +175,13 @@ function createWeightedCollator(children)
     }
 end
 
-function createRunPoolCollator(pool)
+-- Window for a run leaf: a leaf with share s of the slot is drawn at most
+-- ceil(count * s) + 1 times per pack, so keep ceil(count * s) cards apart.
+function runLeafWindow(count, share)
+    return math.min(count - 1, math.ceil(count * share))
+end
+
+function createRunPoolCollator(pool, slot, totalWeight)
     local colorCountChildren = {}
 
     for _, colorCountBucket in ipairs(pool.runBuckets) do
@@ -141,7 +190,13 @@ function createRunPoolCollator(pool)
         for _, identityBucket in ipairs(colorCountBucket.identities) do
             table.insert(identityChildren, {
                 weight = identityBucket.size,
-                collator = createLeafCollator(identityBucket.cardIds)
+                collator = createLeafCollator(
+                    identityBucket.cardIds,
+                    runLeafWindow(
+                        slot.count,
+                        pool.weight * identityBucket.size / totalWeight
+                    )
+                )
             })
         end
 
@@ -155,12 +210,17 @@ function createRunPoolCollator(pool)
 end
 
 function createRunsCollator(slot)
+    local totalWeight = 0
+    for _, pool in ipairs(slot.pools) do
+        totalWeight = totalWeight + pool.weight * pool.size
+    end
+
     local poolChildren = {}
 
     for _, pool in ipairs(slot.pools) do
         table.insert(poolChildren, {
             weight = pool.weight * pool.size,
-            collator = createRunPoolCollator(pool)
+            collator = createRunPoolCollator(pool, slot, totalWeight)
         })
     end
 
@@ -176,7 +236,7 @@ function createSheetCollator(slot)
         end
     end
 
-    return createLeafCollator(sheet)
+    return createLeafCollator(sheet, slot.count - 1)
 end
 
 function createSlotCollator(slot)
