@@ -20,7 +20,7 @@ export default class TitleBarMenu extends ReactiveComponent {
         return this.#menu;
     }
 
-    createTrigger(dropdown, title) {
+    createTrigger(dropdown, title, badge = null) {
         const trigger = document.createElement('sl-button');
         trigger.addEventListener('mouseenter', () => {
             emit(this, 'trigger-enter', trigger);
@@ -28,6 +28,14 @@ export default class TitleBarMenu extends ReactiveComponent {
         trigger.size = 'small';
         trigger.slot = 'trigger';
         trigger.textContent = title;
+        if (badge?.text) {
+            const badgeEl = document.createElement('sl-badge');
+            badgeEl.pill = true;
+            badgeEl.variant = badge.variant || 'primary';
+            badgeEl.textContent = String(badge.text);
+            badgeEl.style.marginInlineStart = '0.35rem';
+            trigger.appendChild(badgeEl);
+        }
         dropdown.appendChild(trigger);
     }
 
@@ -45,7 +53,7 @@ export default class TitleBarMenu extends ReactiveComponent {
         this.innerHTML = '';
         const dropdown = document.createElement('sl-dropdown');
         dropdown.hoist = true;
-        this.createTrigger(dropdown, this.menu.title);
+        this.createTrigger(dropdown, this.menu.title, this.menu.badge);
         this.renderMenu(dropdown);
         dropdown.addEventListener('sl-show', event => {
             if (event.target === dropdown) this.renderMenu(dropdown);

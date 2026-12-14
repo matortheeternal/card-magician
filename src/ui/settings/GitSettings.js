@@ -9,8 +9,12 @@ export default class GitSettings extends CardMagicianSettings {
     static label = L`Git`;
     static groupWeight = 0;
 
+    static hide() {
+        return true;
+    }
+
     render() {
-        this.innerHTML = 'Coming soon.';
+        this.innerHTML = '';
     }
 }
 
