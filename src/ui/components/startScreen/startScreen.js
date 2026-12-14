@@ -45,10 +45,10 @@ export default class StartScreen extends ReactiveComponent {
         this.content.replaceChildren(document.createElement(tagName));
     }
 
-    async createProject({ gameId, name, folder }) {
+    async createProject({ gameId, name, folder, skeletonPath }) {
         const filePath = await reserveNewProjectLocation({ name, folder });
         if (!filePath) return;
-        await executeAction('start-new-project', gameId, filePath);
+        await executeAction('start-new-project', gameId, filePath, { skeletonPath });
     }
 
     async openProject() {

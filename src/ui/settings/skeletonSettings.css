@@ -1,0 +1,38 @@
+cm-skeleton-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-large);
+    max-width: 44rem;
+
+    section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-small);
+    }
+
+    h3 {
+        margin: 0;
+        font-size: var(--sl-font-size-medium);
+    }
+
+    header p {
+        margin: var(--sl-spacing-2x-small) 0 0;
+    }
+
+    .skeleton-summary {
+        margin: 0;
+    }
+
+    .action-row,
+    .picker-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sl-spacing-x-small);
+    }
+
+    .picker-row sl-select {
+        flex: 1;
+        min-width: 14rem;
+    }
+}
