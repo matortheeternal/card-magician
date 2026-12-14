@@ -1,9 +1,24 @@
 import { getPropertyWriter } from './propertyWriters.js';
 
+const WEB_SET_PROPERTIES = [
+    'game',
+    'title',
+    'author',
+    'description',
+    'setCode',
+    'language',
+    'legalText',
+    'illustrator',
+    'designer',
+    'footnote',
+    'symbol',
+];
+
 export default class WebArtifact extends ExportArtifact {
-    constructor(config) {
+    constructor(config, project = window.activeProject) {
         super();
         this.baseUrl = config.baseUrl;
+        this.project = project;
     }
 
     exportCardFace(card, faceKey) {
@@ -16,15 +31,24 @@ export default class WebArtifact extends ExportArtifact {
     }
 
     exportImageUrls(card) {
-        const imageExports = activeProject.exportInfo[card.baseName]?.imageExports;
+        const imageExports = this.project.exportInfo[card.baseName]?.imageExports;
         const imageUrls = {};
         for (const [key, { filePath, hash }] of Object.entries(imageExports ?? {}))
             imageUrls[key] = `${filePath}?h=${hash.slice(0, 8)}`;
         return imageUrls;
     }
 
+    exportSetMetadata() {
+        const metadata = {};
+        for (const key of WEB_SET_PROPERTIES) {
+            if (this.project[key] !== undefined)
+                metadata[key] = this.project[key];
+        }
+        return metadata;
+    }
+
     get cards() {
-        return window.activeProject.cards.map(card => {
+        return this.project.cards.map(card => {
             const resolved = card.resolve();
             const exportedCard = { ...resolved };
             exportedCard.front = this.exportCardFace(resolved, 'front');
@@ -37,7 +61,7 @@ export default class WebArtifact extends ExportArtifact {
 
     get set() {
         return {
-            ...window.activeProject,
+            ...this.exportSetMetadata(),
             cards: this.cards,
             baseUrl: this.baseUrl
         };
