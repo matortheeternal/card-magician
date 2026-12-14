@@ -4,6 +4,7 @@ import { onActiveProjectChanged } from '../../domain/projects/projectManager.js'
 import { getExporter, hasExporter } from '../../domain/export/exporterManager.js';
 import { watch } from '../../shared/reactivity.js';
 import { executeAction } from '../systems/actionSystem.js';
+import platform from '../../shared/platformAdapter.js';
 
 const L = localize('title-bar');
 
@@ -14,6 +15,10 @@ const exportAll = registerHotkey(
 const configure = registerHotkey(
     'export', 'configure-exporters', () => L`Configure Exporters`, 'Ctrl+Shift+E',
     () => executeAction('open-settings', 'cm-configure-exporters')
+);
+const publishProject = registerHotkey(
+    'export', 'publish-project', () => L`Publish`, 'Ctrl+Shift+P',
+    () => executeAction('publish-project')
 );
 
 export default class ExportMenu extends ReactiveMenu {
@@ -44,12 +49,32 @@ export default class ExportMenu extends ReactiveMenu {
             });
     }
 
+    get publishItems() {
+        if (!platform.canPublish) return [];
+        return [
+            this.hotkeyItem(publishProject),
+            this.DIVIDER
+        ];
+    }
+
+    get publishSettingsItems() {
+        if (!platform.canPublish) return [];
+        return [
+            this.menuItem(
+                L`Configure Publishing`,
+                () => executeAction('open-settings', 'cm-project-publishing')
+            )
+        ];
+    }
+
     get items() {
         return [
+            ...this.publishItems,
             this.hotkeyItem(exportAll),
             ...this.exporterMenuItems,
             this.DIVIDER,
             this.hotkeyItem(configure),
+            ...this.publishSettingsItems
         ];
     }
 }
