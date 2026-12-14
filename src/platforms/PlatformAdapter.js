@@ -515,6 +515,24 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Whether this host supports desktop Git version control operations.
+     *
+     * @returns {boolean} True when version control is supported.
+     */
+    get canUseVersionControl() {
+        return false;
+    }
+
+    /**
+     * Whether this host supports desktop publishing integrations.
+     *
+     * @returns {boolean} True when publishing is supported.
+     */
+    get canPublish() {
+        return false;
+    }
+
+    /**
      * Returns the current status and configuration of the remote design server.
      *
      * @abstract

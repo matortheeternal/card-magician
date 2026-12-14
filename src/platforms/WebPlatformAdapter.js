@@ -157,6 +157,13 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return unsupported('Render workers');
     }
 
+    get canUseVersionControl() {
+        return false;
+    }
+
+    get canPublish() {
+        return false;
+    }
     getRemoteServerStatus() {
         return unsupported('Hosting a remote server');
     }

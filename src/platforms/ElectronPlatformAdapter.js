@@ -1,4 +1,5 @@
 import PlatformAdapter from './PlatformAdapter.js';
+import { createDesktopOperations } from './electronDesktopOperations.js';
 import safeStringify from '../shared/thePrinter.js';
 
 const native = window.cardMagicianNative;
@@ -76,6 +77,14 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     get canUseRenderWorkers() {
         return typeof native.onRenderJob === 'function';
+    }
+
+    get canUseVersionControl() {
+        return true;
+    }
+
+    get canPublish() {
+        return true;
     }
 
     getRemoteServerStatus() {
@@ -445,3 +454,5 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         await call('renderWorkerReady');
     }
 }
+
+Object.assign(ElectronPlatformAdapter.prototype, createDesktopOperations(call));
