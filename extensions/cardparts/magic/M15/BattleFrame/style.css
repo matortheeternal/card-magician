@@ -1,0 +1,19 @@
+module-container[module="Frame"][render="renderUnderlay"] {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+module-container[module="Frame"]:not([render]) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+module-container[module="Frame"] .bg:not(.frame-nyx-trim):not(.frame-snow-trim) {
+    width: 523px;
+    height: 375px;
+    left: -74px;
+    top: 74px;
+    transform: rotate(-90deg);
+}
