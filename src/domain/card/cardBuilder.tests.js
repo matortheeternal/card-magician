@@ -52,11 +52,15 @@ describe('Card faces', () => {
         const classCard = {
             template: 'auto', superType: 'Enchantment', subType: 'Class'
         };
+        const battleCard = {
+            template: 'auto', superType: 'Battle', subType: 'Siege'
+        };
         const classic = { preferredTemplateFamily: 'Classic' };
         const resolve = (face, project) =>
             resolveFaceTemplate(face, activeGame, project).id;
         expect(resolve(saga, {})).toBe('magic/M15/Saga');
         expect(resolve(classCard, {})).toBe('magic/M15/Class');
+        expect(resolve(battleCard, {})).toBe('magic/M15/Battle');
         expect(resolve(saga, classic)).toBe('magic/Classic/Saga');
         expect(resolve({ template: 'auto', superType: 'Creature' }, classic))
             .toBe('magic/Classic/Main');

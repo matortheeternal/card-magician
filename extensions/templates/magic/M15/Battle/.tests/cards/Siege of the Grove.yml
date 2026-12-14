@@ -1,0 +1,60 @@
+front:
+  template: magic/M15/Battle
+  colors:
+    - char: w
+      name: white
+      sources:
+        normal: true
+    - char: g
+      name: green
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: null
+  name: Siege of the Grove
+  manaCost:
+    __type: ManaCost
+    symbols: 2WG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Battle
+  subType: Siege
+  rulesText: >-
+    When Siege of the Grove enters, create two 1/1 green Saproling creature
+    tokens.
+  flavorText: "\"The canopy remembers every blade.\""
+  defense: "4"
+  power: ""
+  toughness: ""
+  showPT: ""
+  rarity: uncommon
+  illustrator: Example Artist
+  autoCollectorNumber: UM01
+  collectorNumber: "UM01"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  artSize: boxed
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: short
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 2

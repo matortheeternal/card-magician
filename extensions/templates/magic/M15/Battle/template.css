@@ -1,0 +1,139 @@
+.battle-art, .battle-content {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+}
+
+.battle-art {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.battle-content {
+    z-index: 3;
+}
+
+.inner-card {
+    width: 100cqh;
+    height: 100cqw;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.battle-art module-container[module="Art"] {
+    position: absolute;
+    left: 41px;
+    top: 15px;
+    width: 467px;
+    height: 345px;
+    margin: 0;
+    border: 0;
+}
+
+.art-borderless .battle-art module-container[module="Art"] {
+    left: 41px;
+    top: 0;
+    width: 482px;
+    height: 375px;
+}
+
+.art-boxed .battle-art module-container[module="Art"] {
+    left: 62px;
+    top: 50px;
+    width: 424px;
+    height: 164px;
+    border: 1px solid #000;
+}
+
+.art-spillover .battle-art module-container[module="Art"] {
+    left: 41px;
+    top: 30px;
+    width: 467px;
+    height: 210px;
+}
+
+.battle-content .header {
+    position: absolute;
+    left: 57px;
+    top: 17px;
+    width: 435px;
+    height: 31px;
+    padding: 3px 10px;
+    align-items: center;
+}
+
+.has-face-symbol .battle-content .header {
+    padding-left: 38px;
+}
+
+.battle-content module-container[module="FaceSymbol"] {
+    top: -1px;
+    left: -1px;
+    width: 34px;
+    height: 34px;
+}
+
+.battle-content .type-line {
+    position: absolute;
+    left: 57px;
+    top: 217px;
+    width: 435px;
+    --type-line-height: 28px;
+    --type-line-left: 10px;
+    --type-line-right: 10px;
+    --rarity-size: 20px;
+    margin: 0;
+}
+
+.battle-content module-container[module="Text"] {
+    position: absolute;
+    left: 63px;
+    top: 250px;
+    width: 410px;
+    height: 106px;
+    padding: 2px 6px;
+}
+
+.has-notch .battle-content module-container[module="Text"] {
+    width: 400px;
+}
+
+.battle-content module-container[module="Watermark"] {
+    position: absolute;
+    left: 63px;
+    top: 250px;
+    width: 410px;
+    height: 106px;
+    z-index: 1;
+}
+
+.battle-content module-container[module="PT"][render="renderNotchPT"] {
+    bottom: 54px;
+    right: 36px;
+    left: unset;
+}
+
+.battle-content module-container[module="PT"][render="renderPT"] {
+    bottom: 8px;
+    right: 9px;
+}
+
+module-container[module="Stamp"] {
+    left: 165px;
+    top: 477px;
+    width: 46px;
+    height: 44px;
+    z-index: 4;
+
+    .stamp {
+        left: 1px;
+        top: 1px;
+    }
+}
+
+.footer {
+    margin-top: auto;
+    z-index: 4;
+}

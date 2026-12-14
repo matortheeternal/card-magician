@@ -1,0 +1,102 @@
+front:
+  template: magic/M15/Battle
+  colors:
+    - char: r
+      name: red
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: battle
+  name: Invasion of Tarkir
+  manaCost:
+    __type: ManaCost
+    symbols: 1R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Battle
+  subType: Siege
+  rulesText: >-
+    (As a Siege enters, choose an opponent to protect it. You and others can
+    attack it. When it's defeated, exile it, then cast it transformed.)
+
+    When Invasion of Tarkir enters, reveal any number of Dragon cards from your
+    hand. When you do, Invasion of Tarkir deals X plus 2 damage to any other
+    target, where X is the number of cards revealed this way.
+  flavorText: null
+  defense: "5"
+  power: ""
+  toughness: ""
+  showPT: ""
+  rarity: mythic
+  cardStamp: standard
+  illustrator: Tyler Jacobson
+  autoCollectorNumber: MR01
+  collectorNumber: "MR01"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  artSize: fullart
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+back:
+  template: magic/M15/Main
+  colors:
+    - char: r
+      name: red
+      sources:
+        normal: true
+  colorOverride:
+    - R
+  faceSymbol: back_triangle
+  name: Defiant Thundermaw
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Dragon
+  rulesText: >-
+    Flying, trample
+
+    Whenever a Dragon you control attacks, it deals 2 damage to any target.
+  flavorText: null
+  power: "4"
+  toughness: "4"
+  showPT: true
+  rarity: mythic
+  cardStamp: standard
+  illustrator: Tyler Jacobson
+  autoCollectorNumber: MR01
+  collectorNumber: "MR01"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+notes: ""
+tags: []
+sequence: 1

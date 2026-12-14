@@ -1,0 +1,3 @@
+.form-group[data-group-id="pt"] {
+    grid-template-columns: 1fr 1fr;
+}
