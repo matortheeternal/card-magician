@@ -1,5 +1,6 @@
 import { selectCard } from '../../../domain/projects/projectManager.js';
 import { executeAction } from '../../systems/actionSystem.js';
+import { selectSettingsTab } from '../../../shared/testing/steps/settings.js';
 import {
     createCard, createTestProject, deleteTestProject, eventually, flushCard
 } from '../../../shared/testing/testUtils.js';
@@ -115,5 +116,64 @@ describe('Card display', () => {
         activeEditorCard.front.power = '6';
         changed(activeEditorCard.front, 'power');
         await eventually(() => estimates.powerScoreValue.textContent === '14');
+    });
+
+    it('toggles card estimate controls from Card Display settings', async () => {
+        await createCard();
+        const card = selectedProjectCard;
+        card.front.name = 'Serra Angel';
+        card.front.superType = 'Creature';
+        card.front.subType = 'Angel';
+        card.front.manaCost = '{3}{W}{W}';
+        card.front.power = '4';
+        card.front.toughness = '4';
+        card.front.rulesText = 'Flying, vigilance';
+        card.front.rarity = 'uncommon';
+        await selectCard(card);
+        await flushCard();
+
+        const preview = document.querySelector('cm-display-card');
+        const estimates = preview.querySelector('cm-magic-card-estimates');
+        const keys = ['showEstimatedSpeed', 'showEstimatedWinRate', 'showPowerScore'];
+        const originalValues = Object.fromEntries(
+            keys.map(key => [key, activeGame.config.get(key, true)])
+        );
+
+        try {
+            const workspace = await cmTest.openSettings();
+            const navItem = workspace.querySelector(
+                '[data-tab-id="cm-magic-editor-settings"]'
+            );
+            expect(navItem?.textContent.trim()).toBe('Card Display');
+
+            const settings = await selectSettingsTab(
+                workspace, 'cm-magic-editor-settings'
+            );
+            const toggle = key => settings.querySelector(`[data-setting="${key}"]`);
+            for (const key of keys) expect(toggle(key).checked).toBeTrue();
+
+            await cmTest.click(toggle('showEstimatedSpeed'));
+            await eventually(() => estimates.speedTooltip.hidden);
+            expect(estimates.winRateTooltip.hidden).toBeFalse();
+            expect(estimates.powerScoreTooltip.hidden).toBeFalse();
+            expect(estimates.hidden).toBeFalse();
+
+            await cmTest.click(toggle('showEstimatedWinRate'));
+            await eventually(() => estimates.winRateTooltip.hidden);
+            expect(estimates.powerScoreTooltip.hidden).toBeFalse();
+            expect(estimates.metricsSection.hidden).toBeFalse();
+
+            await cmTest.click(toggle('showPowerScore'));
+            await eventually(() => estimates.hidden);
+
+            await cmTest.click(toggle('showEstimatedSpeed'));
+            await eventually(() => !estimates.hidden && !estimates.speedTooltip.hidden);
+            expect(estimates.winRateTooltip.hidden).toBeTrue();
+            expect(estimates.powerScoreTooltip.hidden).toBeTrue();
+            expect(estimates.metricsSection.hidden).toBeTrue();
+            await cmTest.closeSettings();
+        } finally {
+            for (const key of keys) await activeGame.config.set(key, originalValues[key]);
+        }
     });
 });

@@ -1,5 +1,6 @@
 import { useGame } from '../../../../../../src/shared/testing/gameFixture.js';
 import { buildCardEstimates } from './cardEstimatesData.js';
+import { ESTIMATE_SETTING_IDS } from './cardEstimateSettings.js';
 
 describe('Magic card estimates', () => {
     useGame('magic');
@@ -53,5 +54,50 @@ describe('Magic card estimates', () => {
             manaCost: '', rulesText: '', rarity: 'common'
         });
         expect(buildCardEstimates(forest, activeGame)).toBeNull();
+    });
+
+    it('omits disabled estimate controls based on visibility settings', () => {
+        const bear = makeCard({
+            name: 'Bear', superType: 'Creature', subType: 'Bear',
+            manaCost: '{1}{G}', power: '2', toughness: '2',
+            rulesText: '', rarity: 'common'
+        });
+        const noSpeed = buildCardEstimates(bear, activeGame, undefined, {
+            speed: false, winRate: true, powerScore: true
+        });
+        expect(noSpeed.speed).toBeNull();
+        expect(noSpeed.winRate).not.toBeNull();
+        expect(noSpeed.powerScore).not.toBeNull();
+
+        const onlyPower = buildCardEstimates(bear, activeGame, undefined, {
+            speed: false, winRate: false, powerScore: true
+        });
+        expect(onlyPower.speed).toBeNull();
+        expect(onlyPower.winRate).toBeNull();
+        expect(onlyPower.powerScore.value).toBe(4);
+
+        const none = buildCardEstimates(bear, activeGame, undefined, {
+            speed: false, winRate: false, powerScore: false
+        });
+        expect(none).toBeNull();
+    });
+
+    it('reads estimate visibility from game config with true defaults', () => {
+        const bear = makeCard({
+            name: 'Bear', superType: 'Creature', subType: 'Bear',
+            manaCost: '{1}{G}', power: '2', toughness: '2',
+            rulesText: '', rarity: 'common'
+        });
+        const overrides = { [ESTIMATE_SETTING_IDS.winRate]: false };
+        const fakeGame = {
+            oracleAssistance: activeGame.oracleAssistance,
+            config: {
+                get: (key, fallback) => (key in overrides ? overrides[key] : fallback)
+            }
+        };
+        const estimates = buildCardEstimates(bear, fakeGame);
+        expect(estimates.speed).not.toBeNull();
+        expect(estimates.winRate).toBeNull();
+        expect(estimates.powerScore).not.toBeNull();
     });
 });
