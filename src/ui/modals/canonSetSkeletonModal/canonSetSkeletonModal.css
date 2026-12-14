@@ -1,0 +1,49 @@
+cm-canon-set-skeleton-modal .modal {
+    width: min(62rem, 92vw);
+    height: min(38rem, 82vh);
+    display: flex;
+    flex-direction: column;
+}
+
+cm-canon-set-skeleton-modal .modal-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-small);
+}
+
+cm-canon-set-skeleton-modal .table-region {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--sl-input-border-color);
+    border-radius: var(--sl-border-radius-small);
+    overflow: hidden;
+}
+
+cm-canon-set-skeleton-modal cm-list-view {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--cm-card-list-surface);
+}
+
+cm-canon-set-skeleton-modal .add-row {
+    display: none;
+}
+
+cm-canon-set-skeleton-modal .empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sl-spacing-large);
+    font-family: var(--sl-font-sans);
+}
+
+cm-canon-set-skeleton-modal .status-bar {
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-small);
+}

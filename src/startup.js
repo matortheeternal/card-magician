@@ -237,8 +237,8 @@ registerAction('start-card-images-import', async () => {
     });
 });
 
-registerAction('start-new-project', (gameId, filePath) => startSession(() => {
-    return startGameSession(gameId, () => createProjectAt(filePath));
+registerAction('start-new-project', (gameId, filePath, options) => startSession(() => {
+    return startGameSession(gameId, () => createProjectAt(filePath, options));
 }));
 
 window.addEventListener('resize', applyDeviceLayout.debounce(200));

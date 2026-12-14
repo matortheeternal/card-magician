@@ -9,9 +9,7 @@ import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 import { encodeCanvas } from '../../shared/canvasEncoding.js';
 import {
-    ensureProjectSkeleton,
-    loadProjectSkeleton,
-    saveProjectSkeleton
+    ensureProjectSkeleton, loadProjectSkeleton, saveProjectSkeleton
 } from './skeleton/projectSkeleton.js';
 
 const YAML_EXTENSION_PATTERN = /\.yml$/i;
