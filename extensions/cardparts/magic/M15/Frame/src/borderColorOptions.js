@@ -5,5 +5,6 @@ function computeBorderColor(card) {
 }
 
 export default function borderColorOptions() {
-    return [autoOption(computeBorderColor), ...activeGame.borderColors.options];
+    const auto = { ...autoOption(computeBorderColor), projectDefault: true };
+    return [auto, ...activeGame.borderColors.options];
 }

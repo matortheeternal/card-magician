@@ -210,4 +210,66 @@ describe('Clipboard', () => {
         expect([grid.width, grid.height]).toEqual([single.width * 2, single.height * 2]);
         for (const image of [single, faces, grid]) image.close();
     });
+
+    it('snapshots project defaults only when pasting into another project', async () => {
+        Object.assign(activeProject, {
+            illustrator: 'Source Artist',
+            designer: 'Source Designer',
+            setCode: 'SRC',
+            language: 'FR',
+            footnote: 'Source Note',
+            legalText: 'Source Legal',
+            defaultBorderColor: 'white',
+            defaultStamp: 'acorn',
+            stampBehavior: 'allHolo'
+        });
+
+        await createCard();
+        await setCardFields({
+            name: 'Snapshotted',
+            designer: 'Card Designer'
+        });
+        await flushCard();
+        await copy();
+
+        await paste();
+        const sameProjectCopy = selectedProjectCard;
+        expect(sameProjectCopy.front.illustrator).toBe('');
+        expect(sameProjectCopy.front.setCode).toBe('');
+        expect(sameProjectCopy.front.borderColor).toBe('auto');
+        expect(sameProjectCopy.front.cardStamp).toBe('autodetect');
+        expect(sameProjectCopy.front.template).toBe('auto');
+
+        await flushCard();
+        await deleteTestProject();
+
+        await createTestProject();
+        Object.assign(activeProject, {
+            illustrator: 'Target Artist',
+            designer: 'Target Designer',
+            setCode: 'TGT',
+            language: 'EN',
+            footnote: 'Target Note',
+            legalText: 'Target Legal',
+            defaultBorderColor: 'black',
+            defaultStamp: 'standard',
+            stampBehavior: 'none',
+            preferredTemplateFamily: 'Classic',
+            cardOptionDefaults: { symbolOrder: 'custom' }
+        });
+
+        await paste();
+        const crossProjectCopy = selectedProjectCard;
+        expect(crossProjectCopy.front.name).toBe('Snapshotted');
+        expect(crossProjectCopy.front.illustrator).toBe('Source Artist');
+        expect(crossProjectCopy.front.designer).toBe('Card Designer');
+        expect(crossProjectCopy.front.setCode).toBe('SRC');
+        expect(crossProjectCopy.front.language).toBe('FR');
+        expect(crossProjectCopy.front.footnote).toBe('Source Note');
+        expect(crossProjectCopy.front.legalText).toBe('Source Legal');
+        expect(crossProjectCopy.front.borderColor).toBe('white');
+        expect(crossProjectCopy.front.cardStamp).toBe('acorn');
+        expect(crossProjectCopy.front.template).toBe('magic/M15/Main');
+        expect(crossProjectCopy.front.symbolOrder).toBe('standard');
+    });
 });

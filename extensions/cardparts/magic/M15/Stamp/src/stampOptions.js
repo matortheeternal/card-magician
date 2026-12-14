@@ -38,7 +38,9 @@ function customGroup(kinds) {
 const autodetectOption = {
     id: 'autodetect',
     name: L`Auto`,
-    compute: card => activeGame.stamps.defaultStampId(activeProject, card.rarity)
+    projectDefault: true,
+    compute: card =>
+        activeGame.stamps.defaultStampId(activeProject, card.rarity) ?? 'none'
 };
 
 export default () => {
