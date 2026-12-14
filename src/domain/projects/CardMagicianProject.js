@@ -8,10 +8,16 @@ import ImageFieldValue from '../card/ImageFieldValue.js';
 import { compareCardOrder, hasSequence, highestSequence } from './cardOrder.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 import { encodeCanvas } from '../../shared/canvasEncoding.js';
+import {
+    ensureProjectSkeleton,
+    loadProjectSkeleton,
+    saveProjectSkeleton
+} from './skeleton/projectSkeleton.js';
 
 const YAML_EXTENSION_PATTERN = /\.yml$/i;
 const CARD_LOAD_BATCH_SIZE = 64;
 const BACK_IMAGE_FILENAME = 'back.png';
+const SKELETON_FILENAME = 'skeleton.cmsk';
 
 async function imageToPngBytes(url) {
     const blob = await (await fetch(url)).blob();
@@ -36,6 +42,7 @@ export default class CardMagicianProject {
     #symbolPath = '';
     #backImagePath = '';
     #exportInfoPath = '';
+    #skeletonPath = '';
     #nextSequence = 1;
 
     constructor(data = {}) {
@@ -43,6 +50,7 @@ export default class CardMagicianProject {
             ...data,
             cards: [],
             exportInfo: {},
+            skeleton: null,
         });
         delete this.defaultBackImage;
         if (!(this.backImage instanceof ImageFieldValue))
@@ -67,6 +75,7 @@ export default class CardMagicianProject {
         await project.loadSymbol();
         await project.loadBackImage();
         await project.loadExportInfo();
+        await project.loadSkeleton();
         await project.afterLoad();
         return project;
     }
@@ -119,6 +128,13 @@ export default class CardMagicianProject {
     /**
      * @returns {string}
      */
+    get skeletonPath() {
+        return this.#skeletonPath;
+    }
+
+    /**
+     * @returns {string}
+     */
     get cardsFolderPath() {
         return this.#cardsFolderPath;
     }
@@ -163,6 +179,9 @@ export default class CardMagicianProject {
         );
         this.#exportInfoPath = await platform.getJoinedPath(
             this.folderPath, 'dist', 'exports.json'
+        );
+        this.#skeletonPath = await platform.getJoinedPath(
+            this.folderPath, SKELETON_FILENAME
         );
         await platform.createDirectory(this.#folderPath);
         await platform.unmount('/project');
@@ -268,6 +287,24 @@ export default class CardMagicianProject {
         );
     }
 
+    async loadSkeleton() {
+        this.skeleton = await loadProjectSkeleton(this.skeletonPath, activeGame.Card);
+    }
+
+    async saveSkeleton() {
+        await saveProjectSkeleton(this.skeletonPath, this.skeleton);
+    }
+
+    async setSkeleton(skeleton) {
+        this.skeleton = skeleton;
+        await this.saveSkeleton();
+        changed(this, 'skeleton');
+    }
+
+    ensureSkeleton() {
+        return ensureProjectSkeleton(this);
+    }
+
     updateSymbol(source) {
         if (source === this.symbol) return;
         const document = new DOMParser().parseFromString(source, 'image/svg+xml');
@@ -343,6 +380,7 @@ export default class CardMagicianProject {
         delete data.symbol;
         delete data.backImage;
         delete data.exportInfo;
+        delete data.skeleton;
         await YAMLSerializer.save(this.filePath, data);
     }
 
@@ -354,6 +392,7 @@ export default class CardMagicianProject {
         progress.setStatus('Saving set symbol');
         await this.saveSymbol();
         await this.saveBackImage(true);
+        await this.saveSkeleton();
         progress.setStatus('Saving project file');
         await this.save();
         progress.increment();

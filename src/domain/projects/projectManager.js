@@ -15,6 +15,7 @@ import { openModal } from '../../ui/modals/modalManager.js';
 import { watch } from '../../shared/reactivity.js';
 import { AUTO_TEMPLATE } from '../template/autoTemplate.js';
 import { resolveFaceTemplate } from '../template/templateRegistry.js';
+import SetSkeleton from './skeleton/SetSkeleton.js';
 
 const L = localize('project-manager');
 const report = createReporter({ unit: 'ProjectManager' });
@@ -65,17 +66,21 @@ export async function switchProject(createProject, activate = setActiveProject) 
     }
 }
 
-export async function createProjectAt(filePath) {
+export async function createProjectAt(filePath, { skeletonPath } = {}) {
     const project = new activeGame.Project();
     await project.setFilePath(filePath);
     await project.prepareForCards();
+    if (skeletonPath) {
+        const skeleton = await SetSkeleton.load(skeletonPath, activeGame.Card);
+        await project.setSkeleton(skeleton);
+    }
     await project.save();
     return project;
 }
 
-export async function createProject(filePath) {
+export async function createProject(filePath, options) {
     log('state').info('Creating project:', filePath);
-    await switchProject(() => createProjectAt(filePath));
+    await switchProject(() => createProjectAt(filePath, options));
     await activeGame.config.addRecentProject();
     await setActiveEditorCard(null);
 }
@@ -117,6 +122,11 @@ export async function saveCard(editorCard, projectCard) {
     const ignored = editorCard.ignoredInspections;
     if (ignored?.length) projectCard.ignoredInspections = ignored;
     if (ignored?.length === 0) delete projectCard.ignoredInspections;
+    if (projectCard.isSkeletonSlot) {
+        await window.activeProject.saveSkeleton();
+        changed(window.activeProject, 'skeleton');
+        return;
+    }
     await projectCard.save();
     changed(window.activeProject, 'cards');
 }
@@ -192,6 +202,10 @@ async function applyFaceDefaults(card, faceKeys, isCurrent) {
     const changedFaces = faceKeys.filter(key => updated[key] !== card[key]);
     if (!changedFaces.length) return;
     for (const key of changedFaces) card[key] = updated[key];
+    if (card.isSkeletonSlot) {
+        await project.saveSkeleton();
+        return;
+    }
     await card.save();
 }
 
