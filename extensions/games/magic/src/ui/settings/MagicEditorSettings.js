@@ -1,17 +1,34 @@
+import { ESTIMATE_SETTING_IDS } from '../cardEstimates/cardEstimateSettings.js';
+
 const L = localize('game-magic');
 
-const editorSettings = [
-    { id: 'suggestOracleTags', label: L`Suggest card tags` }
+const cardDisplaySettings = [
+    { id: 'suggestOracleTags', label: L`Suggest card tags`, defaultValue: false },
+    {
+        id: ESTIMATE_SETTING_IDS.speed,
+        label: L`Show estimated speed`,
+        defaultValue: true
+    },
+    {
+        id: ESTIMATE_SETTING_IDS.winRate,
+        label: L`Show estimated WR%`,
+        defaultValue: true
+    },
+    {
+        id: ESTIMATE_SETTING_IDS.powerScore,
+        label: L`Show power score`,
+        defaultValue: true
+    }
 ];
 
 export default class MagicEditorSettings extends CardMagicianSettings {
     static id = 'cm-magic-editor-settings';
     static parentId = 'cm-application-settings';
-    static label = L`Editor`;
+    static label = L`Card Display`;
     static groupWeight = 190;
 
     static search(query) {
-        return editorSettings.filter(field => this.fieldMatches(field, query));
+        return cardDisplaySettings.filter(field => this.fieldMatches(field, query));
     }
 
     get model() {
@@ -23,18 +40,21 @@ export default class MagicEditorSettings extends CardMagicianSettings {
     }
 
     changeSetting(control) {
-        const setting = editorSettings.find(({ id }) => id === control.dataset.setting);
+        const setting = cardDisplaySettings.find(
+            ({ id }) => id === control.dataset.setting
+        );
         if (!setting) return;
         return this.model.set(setting.id, control.checked);
     }
 
-    renderSetting({ id, label }) {
-        const checked = this.model.get(id) ? 'checked' : '';
+    renderSetting({ id, label, defaultValue }) {
+        const enabled = this.model.get(id, defaultValue) ?? defaultValue;
+        const checked = enabled ? 'checked' : '';
         return `<sl-switch data-setting="${id}" ${checked}>${label}</sl-switch>`;
     }
 
     render() {
-        const controls = editorSettings
+        const controls = cardDisplaySettings
             .map(setting => this.renderSetting(setting)).join('');
         this.innerHTML = `
             <p class="text-muted">${L`These preferences apply across Magic projects.`}</p>
