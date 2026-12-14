@@ -3,14 +3,14 @@ const L = localize('module-M15-footer');
 export default class FooterModule extends CardMagicianModule {
     static createFields() {
         return [
-            { id: 'illustrator', label: L`Illustrator` },
-            { id: 'designer', label: L`Designer` },
+            { id: 'illustrator', label: L`Illustrator`, projectDefault: 'illustrator' },
+            { id: 'designer', label: L`Designer`, projectDefault: 'designer' },
             { id: 'autoCollectorNumber', label: L`Auto Collector Number` },
             { id: 'collectorNumber', label: L`Collector Number` },
-            { id: 'setCode', label: L`Set Code` },
-            { id: 'language', label: L`Language` },
-            { id: 'footnote', label: L`Footnote` },
-            { id: 'legalText', label: L`Legal Text` },
+            { id: 'setCode', label: L`Set Code`, projectDefault: 'setCode' },
+            { id: 'language', label: L`Language`, projectDefault: 'language' },
+            { id: 'footnote', label: L`Footnote`, projectDefault: 'footnote' },
+            { id: 'legalText', label: L`Legal Text`, projectDefault: 'legalText' },
             { id: 'showFooterOverrides', default: false }
         ];
     }

@@ -1,4 +1,7 @@
 import ImageFieldValue from './ImageFieldValue.js';
+import {
+    applyCardDefaultSnapshot, snapshotCardDefaults
+} from './cardDefaultSnapshot.js';
 import YAMLSerializer from '../projects/serializers/YAMLSerializer.js';
 import platform from '../../shared/platformAdapter.js';
 import { readFileEntries, loadImageFile } from '../../shared/fsUtils.js';
@@ -10,6 +13,7 @@ const YAML_EXTENSION_PATTERN = /\.yml$/i;
 export const CARD_CLIPBOARD_TYPE = 'web application/x-card-magician-cards';
 
 const SNAPSHOT_VERSION = 1;
+const DEFAULTS_FILENAME = 'defaults.json';
 let previousSnapshotPath;
 
 async function saveSnapshotImages(card, snapshotPath) {
@@ -38,6 +42,37 @@ function clipboardRootPath() {
     return platform.getJoinedPath(appEnvironment.paths.data, 'card-clipboard');
 }
 
+async function saveDefaultsSnapshot(defaults, snapshotPath) {
+    if (!Object.keys(defaults).length) return;
+    const filePath = await platform.getJoinedPath(snapshotPath, DEFAULTS_FILENAME);
+    await platform.writeFile(filePath, JSON.stringify(defaults));
+}
+
+async function loadDefaultsSnapshot(snapshotPath) {
+    const filePath = await platform.getJoinedPath(snapshotPath, DEFAULTS_FILENAME);
+    if (!await platform.checkFileExists(filePath)) return null;
+    return JSON.parse(await platform.readFile(filePath));
+}
+
+function isSameProject(payload, project) {
+    if (payload.sourceProjectId && payload.sourceProjectId === project.id) return true;
+    if (payload.sourceProjectPath && payload.sourceProjectPath === project.filePath)
+        return true;
+    return false;
+}
+
+async function saveCardSnapshot(card, snapshotPath, cardFiles, defaults) {
+    const filename = `${card.baseName}.yml`;
+    const filePath = await platform.getJoinedPath(snapshotPath, filename);
+    await YAMLSerializer.save(filePath, card);
+    cardFiles.push(filename);
+
+    const cardDefaults = snapshotCardDefaults(card, activeProject);
+    if (Object.keys(cardDefaults).length) defaults[filename] = cardDefaults;
+
+    await saveSnapshotImages(card, snapshotPath);
+}
+
 async function createSnapshot(cards) {
     const rootPath = await clipboardRootPath();
     const snapshotPath = await platform.getJoinedPath(rootPath, crypto.randomUUID());
@@ -46,20 +81,18 @@ async function createSnapshot(cards) {
 
     try {
         const cardFiles = [];
-        for (const card of cards) {
-            const filename = `${card.baseName}.yml`;
-            const filePath = await platform.getJoinedPath(snapshotPath, filename);
-            await YAMLSerializer.save(filePath, card);
-            cardFiles.push(filename);
-
-            await saveSnapshotImages(card, snapshotPath);
-        }
+        const defaults = {};
+        for (const card of cards)
+            await saveCardSnapshot(card, snapshotPath, cardFiles, defaults);
+        await saveDefaultsSnapshot(defaults, snapshotPath);
 
         return {
             snapshotPath,
             payload: {
                 version: SNAPSHOT_VERSION,
                 game: activeProject.game,
+                sourceProjectId: activeProject.id,
+                sourceProjectPath: activeProject.filePath || undefined,
                 snapshotPath,
                 cardFiles,
             }
@@ -142,11 +175,16 @@ export async function readCardsFromClipboard() {
         return [entry.toLowerCase(), path];
     }));
 
+    const defaults = isSameProject(payload, activeProject)
+        ? null
+        : await loadDefaultsSnapshot(payload.snapshotPath);
+
     const cards = [];
     for (const filename of payload.cardFiles) {
         const filePath = filesByName.get(filename.toLowerCase());
         if (!filePath) continue;
         const card = await activeProject.loadCard(filePath);
+        applyCardDefaultSnapshot(card, defaults?.[filename]);
         await card.loadFiles(filesByName);
 
         await restoreSnapshotImages(card);

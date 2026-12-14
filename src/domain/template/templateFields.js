@@ -2,16 +2,24 @@ import { getModuleClass } from './moduleRegistry.js';
 
 const report = createReporter({ unit: 'templateFields' });
 const cachedFields = new Map();
+const cachedOptions = new Map();
 
-function moduleFields(path) {
+function modulePartFields(path, method) {
     const Module = getModuleClass(path);
     if (!Module) return [];
     try {
-        return [...Module.createFields(), ...Module.createOptions()];
+        return Module[method]();
     } catch (error) {
-        report('moduleFields', error, [path]);
+        report(method, error, [path]);
         return [];
     }
+}
+
+function moduleFields(path) {
+    return [
+        ...modulePartFields(path, 'createFields'),
+        ...modulePartFields(path, 'createOptions')
+    ];
 }
 
 function modulePaths(template, subcardKey) {
@@ -23,4 +31,15 @@ export function templateFields(template, subcardKey = null) {
     if (!cachedFields.has(key))
         cachedFields.set(key, modulePaths(template, subcardKey).flatMap(moduleFields));
     return cachedFields.get(key);
+}
+
+export function templateOptions(template, subcardKey = null) {
+    const key = `${template.id}:${subcardKey ?? ''}`;
+    if (!cachedOptions.has(key)) {
+        const paths = modulePaths(template, subcardKey);
+        cachedOptions.set(key, paths.flatMap(path =>
+            modulePartFields(path, 'createOptions')
+        ));
+    }
+    return cachedOptions.get(key);
 }

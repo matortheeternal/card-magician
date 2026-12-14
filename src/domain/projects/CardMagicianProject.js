@@ -28,6 +28,7 @@ async function imageToPngBytes(url) {
 const report = createReporter({ unit: 'CardMagicianProject', label: 'Project' });
 
 export default class CardMagicianProject {
+    #id = crypto.randomUUID();
     #filePath = '';
     #folderPath = '';
     #cardsFolderPath = '';
@@ -127,6 +128,13 @@ export default class CardMagicianProject {
      */
     get folderPath() {
         return this.#folderPath;
+    }
+
+    /**
+     * @returns {string}
+     */
+    get id() {
+        return this.#id;
     }
 
     /**
