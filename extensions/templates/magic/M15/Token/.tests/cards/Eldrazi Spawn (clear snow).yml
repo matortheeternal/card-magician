@@ -1,0 +1,45 @@
+front:
+  template: magic/M15/Token
+  colors: []
+  colorOverride: []
+  name: Eldrazi Spawn
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Eldrazi Spawn
+  rulesText: "Sacrifice this creature: Add {C}."
+  flavorText: null
+  power: "0"
+  toughness: "1"
+  showPT: true
+  rarity: common
+  illustrator: Pete Venters
+  autoCollectorNumber: CC02
+  collectorNumber: "CC02"
+  setCode: ""
+  language: ""
+  legalText: © 1998 Wizards
+  showFooterOverrides: false
+  frame: clear
+  crownStyle: auto
+  vehicleStyle: auto
+  snowStyle: standard
+  hybridStyle: []
+  hybridBlendStyle: grey
+  otherFrameOptions:
+    tall: false
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 22

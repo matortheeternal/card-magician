@@ -1,0 +1,46 @@
+front:
+  template: magic/M20/Token
+  colors: []
+  colorOverride: []
+  name: Eldrazi Scion
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Token Creature
+  subType: Eldrazi Scion
+  rulesText: "Sacrifice this creature: Add {C}."
+  flavorText: null
+  power: "1"
+  toughness: "1"
+  showPT: true
+  rarity: common
+  illustrator: ""
+  autoCollectorNumber: CC02
+  collectorNumber: "CC02"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  frame: clear
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  otherFrameOptions:
+    tall: false
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 28
