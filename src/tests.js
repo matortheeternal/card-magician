@@ -11,10 +11,12 @@ const urls = new jasmine.HtmlReporterV2Urls();
 
 async function loadModuleTests() {
     await mountExtensions();
-    const directory = getExtensionDirectory().child('cardparts');
-    const testFiles = await findTestFiles(directory.filePath);
-    for (const file of testFiles)
-        await import(directory.url(file.slice(directory.filePath.length + 1)));
+    for (const group of ['cardparts', 'exporters']) {
+        const directory = getExtensionDirectory().child(group);
+        const testFiles = await findTestFiles(directory.filePath);
+        for (const file of testFiles)
+            await import(directory.url(file.slice(directory.filePath.length + 1)));
+    }
 }
 
 function verifyTestEnvironment() {
