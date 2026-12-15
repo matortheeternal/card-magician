@@ -4,21 +4,16 @@ const contentExpr = /([\s\S]*?)/;
 const greedyContentExpr = /([\s\S]*)/;
 
 const getLevelExpr = (greedy = false) => {
-    const levelParts = [
-        rangeExpr,
-        ptExpr,
-        greedy ? greedyContentExpr : contentExpr
-    ];
-    const combinedSources = levelParts.map(p => p.source).join('\\s+');
-    return `LEVEL ${combinedSources}`;
+    const content = greedy ? greedyContentExpr : contentExpr;
+    return `LEVEL ${rangeExpr.source}\\s+${ptExpr.source}(?:\\s+${content.source})?`;
 };
 
-export const levelCardExpr = new RegExp(`^([\\s\\S]+?)(${getLevelExpr(true)})`);
+export const levelCardExpr = new RegExp(`^([\\s\\S]+?)(${getLevelExpr(true)})$`);
 const levelExpr = new RegExp(`${getLevelExpr()}(?:(?=LEVEL)|$)`, 'g');
 
 export function parseLevels(str) {
     const levels = [];
-    for (const [,range, pt, content] of str.matchAll(levelExpr))
+    for (const [, range, pt, content = ''] of str.matchAll(levelExpr))
         levels.push({ range, content, pt });
     return levels;
 }

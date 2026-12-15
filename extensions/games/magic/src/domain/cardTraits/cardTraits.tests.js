@@ -4,8 +4,8 @@ import {
 } from './cardTypes.js';
 import Oracle from 'oracle-of-pie';
 import {
-    matchChoices, parseList, matchStation, parseStationLevels, matchAbilityWord,
-    matchMutate, matchPrototype
+    matchChoices, parseList, matchLevels, parseLevels, matchStation,
+    parseStationLevels, matchAbilityWord, matchMutate, matchPrototype
 } from './textStructures.js';
 
 describe('Magic card face traits', () => {
@@ -106,6 +106,53 @@ describe('Magic card face traits', () => {
         }
         face.rulesText = 'Ordinary rules text.';
         expect(face.hasChoices()).toBeFalse();
+    });
+
+    it('parses level-up bands with and without abilities', () => {
+        const finalEmpty = [
+            'Lifelink',
+            'Level up {W}',
+            'LEVEL 2-3',
+            '3/3',
+            'LEVEL 4+',
+            '4/4'
+        ].join('\n');
+        const face = { rulesText: finalEmpty };
+        initializeCardFace(face);
+        expect(face.hasLevels()).toBeTrue();
+        const finalEmptyMatch = matchLevels(finalEmpty);
+        expect(finalEmptyMatch[1]).toBe('Lifelink\nLevel up {W}\n');
+        expect(parseLevels(finalEmptyMatch[2])).toEqual([
+            { range: '2-3', pt: '3/3', content: '' },
+            { range: '4+', pt: '4/4', content: '' }
+        ]);
+
+        const middleEmpty = [
+            'Level up {2}{G}',
+            'LEVEL 1-3',
+            '4/4',
+            'LEVEL 4+',
+            '6/6',
+            'Trample'
+        ].join('\n');
+        expect(parseLevels(matchLevels(middleEmpty)[2])).toEqual([
+            { range: '1-3', pt: '4/4', content: '' },
+            { range: '4+', pt: '6/6', content: 'Trample' }
+        ]);
+
+        const singleEmpty = 'Level up {W}\nLEVEL 4+\n10/10';
+        const singleMatch = matchLevels(singleEmpty);
+        expect(singleMatch[1]).toBe('Level up {W}\n');
+        expect(singleMatch[2]).toBe('LEVEL 4+\n10/10');
+        expect(parseLevels(singleMatch[2])).toEqual([
+            { range: '4+', pt: '10/10', content: '' }
+        ]);
+
+        const trailingWhitespace = 'Level up {W}\nLEVEL 2-3\n3/3   \nLEVEL 4+\n4/4  \n ';
+        expect(parseLevels(matchLevels(trailingWhitespace)[2])).toEqual([
+            { range: '2-3', pt: '3/3', content: '' },
+            { range: '4+', pt: '4/4', content: '' }
+        ]);
     });
 
     it('shares station recognition and parsing with rendering', () => {
