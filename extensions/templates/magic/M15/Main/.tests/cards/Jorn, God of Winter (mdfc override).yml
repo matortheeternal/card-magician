@@ -1,0 +1,33 @@
+front:
+  template: magic/M15/Main
+  name: Jorn, God of Winter
+  manaCost:
+    __type: ManaCost
+    symbols: 2G
+  superType: Legendary Snow Creature
+  subType: God
+  rulesText: >-
+    Whenever Jorn, God of Winter attacks, untap each snow permanent you control.
+  power: "3"
+  toughness: "3"
+  showPT: true
+  rarity: rare
+  faceSymbol: modal_front/autodetect
+  flagLeft: Relic
+  collectorNumber: "JG01"
+back:
+  template: magic/M15/Main
+  name: Kaldring, the Rimestaff
+  manaCost:
+    __type: ManaCost
+    symbols: 1UB
+  superType: Legendary Snow Artifact
+  rulesText: >-
+    {T}: You may play target snow permanent card from your graveyard this turn.
+    If you do, it enters the battlefield tapped.
+  rarity: rare
+  faceSymbol: modal_back/autodetect
+  flagRight: "{G}{G}"
+  collectorNumber: "JG01"
+notes: ""
+tags: []

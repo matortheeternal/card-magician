@@ -1,0 +1,29 @@
+front:
+  template: magic/M15/Main
+  name: Kazandu Mammoth
+  manaCost:
+    __type: ManaCost
+    symbols: 1GG
+  superType: Creature
+  subType: Elephant
+  rulesText: >-
+    Landfall — Whenever a land enters the battlefield under your control,
+    Kazandu Mammoth gets +2/+2 until end of turn.
+  power: "3"
+  toughness: "3"
+  showPT: true
+  rarity: rare
+  faceSymbol: modal_front/autodetect
+  collectorNumber: "KM01"
+back:
+  template: magic/M15/Main
+  name: Kazandu Valley
+  superType: Land
+  rulesText: |-
+    Kazandu Valley enters the battlefield tapped.
+    {T}: Add {G}.
+  rarity: rare
+  faceSymbol: modal_back/autodetect
+  collectorNumber: "KM01"
+notes: ""
+tags: []

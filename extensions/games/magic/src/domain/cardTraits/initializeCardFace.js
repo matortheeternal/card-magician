@@ -14,6 +14,7 @@ const methods = {
     isToken: types.isToken,
     isEmblem: types.isEmblem,
     getImplicitLandSymbols: types.getImplicitLandSymbols,
+    getPrimaryType: types.getPrimaryType,
     ...text
 };
 

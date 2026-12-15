@@ -1,7 +1,13 @@
 import coloredAsset from '../Color/src/coloredAsset.js';
 import imageUrl from '../Color/src/imageUrl.js';
+import {
+    getOtherFace, resolveFlagLeft, resolveFlagRight
+} from './src/computeFlag.js';
 
 const L = localize('module-M15-flag');
+const OTHER_FACE_FIELDS = [
+    'superType', 'subType', 'manaCost', 'symbolOrder', 'rulesText'
+];
 
 export default class FlagModule extends CardMagicianModule {
     static createFields() {
@@ -25,23 +31,43 @@ export default class FlagModule extends CardMagicianModule {
         changed(card, 'showFlag');
     }
 
-    async updateFlagRightHTML(card) {
-        this.flagRightHTML = card.textToHTML(card.flagRight);
+    updateFlagContent(card) {
+        this.flagLeftText = resolveFlagLeft(card);
+        this.flagRightHTML = card.textToHTML?.(resolveFlagRight(card)) ?? '';
         this.requestRender();
     }
 
+    syncOtherFaceWatch(card, watch) {
+        const otherFace = getOtherFace(card);
+        if (otherFace === this.watchedOtherFace) return;
+        this.otherFaceWatcher?.remove();
+        this.otherFaceWatcher = null;
+        this.watchedOtherFace = otherFace;
+        if (!otherFace) return;
+        this.otherFaceWatcher = watch(otherFace, OTHER_FACE_FIELDS, () => {
+            this.updateShowFlag(card);
+            this.updateFlagContent(card);
+        });
+    }
+
     bind(card, watch) {
-        watch(card, 'flagRight', () => this.updateFlagRightHTML(card));
+        this.syncOtherFaceWatch(card, watch);
+        watch(card, ['flagLeft', 'flagRight'], () => this.updateFlagContent(card));
         watch(card, ['colorIdentity', 'superType'], () => this.updateFlagStyle(card));
-        watch(card, ['rulesText', 'parent'], () => this.updateShowFlag(card));
-        watch(card, ['showFlag', 'flagLeft'], () => this.requestRender());
+        watch(card, 'parent', () => {
+            this.syncOtherFaceWatch(card, watch);
+            this.updateShowFlag(card);
+            this.updateFlagContent(card);
+        });
+        watch(card, 'rulesText', () => this.updateShowFlag(card));
+        watch(card, 'showFlag', () => this.requestRender());
     }
 
     render(card) {
         if (!card.showFlag) return;
         return (
             `<div class="flag" style="${this.flagStyle}">
-                <div class="flag-left">${this.escapeHTML(card.flagLeft)}</div>
+                <div class="flag-left">${this.escapeHTML(this.flagLeftText)}</div>
                 <div class="flag-right">${this.flagRightHTML}</div>
             </div>`
         );

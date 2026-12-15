@@ -1,0 +1,32 @@
+front:
+  template: magic/M15/Main
+  name: Extus, Oriq Overlord
+  manaCost:
+    __type: ManaCost
+    symbols: 1WBB
+  superType: Legendary Creature
+  subType: Human Warlock
+  rulesText: |-
+    Double strike
+    Magecraft — Whenever you cast or copy an instant or sorcery spell, return target nonlegendary creature card from your graveyard to your hand.
+  power: "2"
+  toughness: "4"
+  showPT: true
+  rarity: mythic
+  faceSymbol: modal_front/autodetect
+  collectorNumber: "EX01"
+back:
+  template: magic/M15/Main
+  name: Awaken the Blood Avatar
+  manaCost:
+    __type: ManaCost
+    symbols: 6BR
+  superType: Sorcery
+  rulesText: |-
+    As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.
+    Each opponent sacrifices a creature. Create a 3/6 black and red Avatar creature token with haste and "Whenever this creature attacks, it deals 3 damage to each opponent."
+  rarity: mythic
+  faceSymbol: modal_back/autodetect
+  collectorNumber: "EX01"
+notes: ""
+tags: []

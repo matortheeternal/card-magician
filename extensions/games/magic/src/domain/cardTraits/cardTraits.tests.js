@@ -21,6 +21,7 @@ describe('Magic card face traits', () => {
         expect(face.isLand()).toBeTrue();
         expect(face.isLegendary()).toBeTrue();
         expect(face.isSnow()).toBeTrue();
+        expect(face.getPrimaryType()).toBe('Land');
         expect(face.isTransform()).toBeTrue();
         expect(face.getImplicitLandSymbols()).toEqual([
             { colors: ['w'] }, { colors: ['u'] }
