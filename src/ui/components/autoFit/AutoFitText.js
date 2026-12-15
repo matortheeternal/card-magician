@@ -24,6 +24,13 @@ function rectsIntersect(rect1, rect2) {
           || rect1.top > rect2.bottom);
 }
 
+function isInFlow(el) {
+    const { position, display } = getComputedStyle(el);
+    return display !== 'none' && position !== 'absolute' && position !== 'fixed';
+}
+
+const CONTENT_FIT_EPSILON = 0.5;
+
 class AutoFitText extends AutoFit {
     static get observedAttributes() {
         return ['min', 'max', 'avoid'];
@@ -78,8 +85,38 @@ class AutoFitText extends AutoFit {
         return textRects.some(textRect => this.intersectsForbidden(textRect));
     }
 
+    getContentBounds() {
+        const rect = this.getBoundingClientRect();
+        const style = getComputedStyle(this);
+        const scale = this.offsetHeight ? rect.height / this.offsetHeight : 1;
+        const insetTop = (
+            parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop)
+        ) * scale;
+        const insetBottom = (
+            parseFloat(style.borderBottomWidth) + parseFloat(style.paddingBottom)
+        ) * scale;
+        return {
+            top: rect.top + insetTop,
+            bottom: rect.bottom - insetBottom
+        };
+    }
+
+    fitsContentHeight() {
+        const { top, bottom } = this.contentBounds;
+        for (const child of this.children) {
+            if (!isInFlow(child)) continue;
+            const rect = child.getBoundingClientRect();
+            if (rect.height === 0) continue;
+            if (rect.top < top - CONTENT_FIT_EPSILON
+                || rect.bottom > bottom + CONTENT_FIT_EPSILON)
+                return false;
+        }
+        return true;
+    }
+
     fit() {
         this.forbiddenRects = this.avoidedRects;
+        this.contentBounds = this.getContentBounds();
         super.fit();
     }
 
@@ -100,7 +137,8 @@ class AutoFitText extends AutoFit {
     fitsAligned(raised) {
         this.toggleAttribute('raised', raised);
         const fitsWidth = this.scrollWidth <= this.clientWidth;
-        const fitsHeight = this.scrollHeight <= this.clientHeight;
+        const fitsHeight = this.scrollHeight <= this.clientHeight
+            && this.fitsContentHeight();
         return fitsWidth && fitsHeight && !this.textIntersects();
     }
 }

@@ -133,7 +133,7 @@ export default class TextModule extends CardMagicianModule {
         watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
         watch(card, ['rulesText', 'colorIdentity'], () => this.updateLevelArt(card));
         watch(card, [
-            'showPT', 'showFlag', 'maxFontSize',
+            'showPT', 'showNotchPT', 'showFlag', 'maxFontSize',
             'chopTop', 'chopBottom', 'centerText'
         ], () => this.requestRender());
     }

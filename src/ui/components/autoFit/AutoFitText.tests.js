@@ -57,3 +57,54 @@ describe('AutoFitText avoided regions', () => {
         expect(text.hasAttribute('raised')).toBeTrue();
     });
 });
+
+describe('AutoFitText content box padding', () => {
+    let host, text;
+
+    async function mount({
+        paddingBottom = 20, scale = 1, extra = '', lineCount = 5
+    } = {}) {
+        host = document.createElement('div');
+        host.className = 'fit-host';
+        if (scale !== 1) host.style.transform = `scale(${scale})`;
+        const lines = Array.from(
+            { length: lineCount }, (_, i) => `<div>Line ${i + 1}</div>`
+        ).join('');
+        const boxStyle = `box-sizing: border-box; padding-bottom: ${paddingBottom}px`;
+        host.innerHTML = STYLE
+            + `<auto-fit-text style="${boxStyle}">`
+            + `${extra}<div>${lines}</div></auto-fit-text>`;
+        document.body.appendChild(host);
+        text = host.querySelector('auto-fit-text');
+        await settle();
+    }
+
+    afterEach(() => host.remove());
+
+    it('shrinks centered text to fit inside padding-bottom', async () => {
+        await mount({ paddingBottom: 20 });
+        const box = text.getBoundingClientRect();
+        const content = text.firstElementChild.getBoundingClientRect();
+        expect(parseFloat(text.style.fontSize)).toBeLessThan(20);
+        expect(content.top).toBeGreaterThanOrEqual(box.top - 0.5);
+        expect(content.bottom).toBeLessThanOrEqual(box.bottom - 20 + 0.5);
+    });
+
+    it('accounts for ancestor CSS scale when checking padding-bottom', async () => {
+        await mount({ paddingBottom: 20, scale: 0.5 });
+        const box = text.getBoundingClientRect();
+        const content = text.firstElementChild.getBoundingClientRect();
+        expect(parseFloat(text.style.fontSize)).toBeLessThan(20);
+        expect(content.top).toBeGreaterThanOrEqual(box.top - 0.5);
+        expect(content.bottom).toBeLessThanOrEqual(box.bottom - 10 + 0.5);
+    });
+
+    it('ignores position: absolute children when checking content height', async () => {
+        await mount({
+            paddingBottom: 0,
+            lineCount: 4,
+            extra: '<div style="position: absolute; top: -10px; height: 10px">Abs</div>'
+        });
+        expect(parseFloat(text.style.fontSize)).toBe(20);
+    });
+});

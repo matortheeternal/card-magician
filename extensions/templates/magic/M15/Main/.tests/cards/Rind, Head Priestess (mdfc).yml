@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  name: Rind, Head Priestess
+  manaCost:
+    __type: ManaCost
+    symbols: UB
+  superType: Legendary Creature
+  subType: Elf Warlock
+  rulesText: >-
+    At the beginning of combat on your turn, each opponent mills cards equal to
+    the greatest power among Horror creatures you control. Then if a graveyard
+    has thirteen or more cards in it, Rind, Head Priestess invokes. (Cast a copy
+    of this creature's Skill without paying its mana cost.)
+  power: "2"
+  toughness: "3"
+  showPT: true
+  rarity: rare
+  faceSymbol: modal_front/autodetect
+  flagLeft: Sorcery
+  flagRight: "{2}{U}{B}"
+  collectorNumber: "RM01"
+back:
+  template: magic/M15/Main
+  name: Rind's Invocation
+  manaCost:
+    __type: ManaCost
+    symbols: 2UB
+  superType: Sorcery
+  rulesText: >-
+    Return target creature card from a graveyard to the battlefield under your
+    control. It's a Horror in addition to its other types.
+  rarity: rare
+  faceSymbol: modal_back/autodetect
+  flagLeft: Creature
+  flagRight: "{U}{B}"
+  collectorNumber: "RM01"
+notes: ""
+tags: []
