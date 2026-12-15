@@ -1,0 +1,33 @@
+front:
+  template: magic/M15/Main
+  name: Glimmering Manse
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Land
+  rulesText: |-
+    Glimmering Manse enters tapped.
+    {T}: Add {C} or one mana of any color among permanents you control.
+    {W}{U}{B}{R}{G}, {T}: Draw a card from Imago.
+  rarity: uncommon
+  faceSymbol: modal_front/autodetect
+  collectorNumber: "GM01"
+back:
+  template: magic/M15/Main
+  name: All-That-Glitters-Is-Lost
+  manaCost:
+    __type: ManaCost
+    symbols: "10"
+  superType: Immanent Creature
+  subType: Archon Noble
+  rulesText: >-
+    At end of combat on your turn, untap each land you control and each other
+    immanent creature you control.
+  power: "10"
+  toughness: "10"
+  showPT: true
+  rarity: uncommon
+  faceSymbol: modal_back/autodetect
+  collectorNumber: "GM01"
+notes: ""
+tags: []

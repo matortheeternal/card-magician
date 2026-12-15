@@ -1,12 +1,12 @@
 import coloredAsset from '../Color/src/coloredAsset.js';
 import imageUrl from '../Color/src/imageUrl.js';
 import {
-    getOtherFace, resolveFlagLeft, resolveFlagRight
+    getOtherFace, resolveFlagLeft, resolveFlagRight, shouldShowFlag
 } from './src/computeFlag.js';
 
 const L = localize('module-M15-flag');
 const OTHER_FACE_FIELDS = [
-    'superType', 'subType', 'manaCost', 'symbolOrder', 'rulesText'
+    'superType', 'subType', 'manaCost', 'symbolOrder', 'rulesText', 'faceSymbol'
 ];
 
 export default class FlagModule extends CardMagicianModule {
@@ -26,8 +26,7 @@ export default class FlagModule extends CardMagicianModule {
     }
 
     updateShowFlag(card) {
-        card.showFlag = (card.isFrontDFC?.() && !card.isTransform?.())
-            || (card.isBackDFC?.() && !card.parent().front.isTransform?.());
+        card.showFlag = shouldShowFlag(card);
         changed(card, 'showFlag');
     }
 
@@ -59,16 +58,18 @@ export default class FlagModule extends CardMagicianModule {
             this.updateShowFlag(card);
             this.updateFlagContent(card);
         });
-        watch(card, 'rulesText', () => this.updateShowFlag(card));
+        watch(card, ['rulesText', 'faceSymbol'], () => this.updateShowFlag(card));
         watch(card, 'showFlag', () => this.requestRender());
     }
 
     render(card) {
         if (!card.showFlag) return;
+        const left = this.escapeHTML(this.flagLeftText);
+        const right = this.flagRightHTML;
         return (
             `<div class="flag" style="${this.flagStyle}">
-                <div class="flag-left">${this.escapeHTML(this.flagLeftText)}</div>
-                <div class="flag-right">${this.flagRightHTML}</div>
+                <auto-fit-line class="flag-left" min="2">${left}</auto-fit-line>
+                <auto-fit-line class="flag-right" min="2">${right}</auto-fit-line>
             </div>`
         );
     }

@@ -49,6 +49,7 @@ export default class WalkerText extends TextModule {
     bind(card, watch) {
         super.bind(card, watch);
         card.dom.root.addEventListener('text-resized', event => {
+            if (!event.detail?.classList?.contains('text')) return;
             this.onTextResize(event);
         });
     }

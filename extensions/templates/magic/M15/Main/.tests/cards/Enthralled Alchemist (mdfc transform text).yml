@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Main
+  name: Enthralled Alchemist
+  manaCost:
+    __type: ManaCost
+    symbols: U
+  superType: Creature
+  subType: Human Wizard
+  rulesText: >-
+    {1}{U}, Discard an instant or sorcery card: Draw a card, then transform this
+    creature. Activate only as a sorcery.
+  power: "1"
+  toughness: "2"
+  showPT: true
+  rarity: common
+  faceSymbol: modal_front/autodetect
+  collectorNumber: "EA01"
+back:
+  template: magic/M15/Main
+  name: Chrysalis Emergent
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Creature
+  subType: Human Insect
+  rulesText: Flying, trample
+  colorOverride: [g]
+  power: "3"
+  toughness: "2"
+  showPT: true
+  rarity: common
+  faceSymbol: modal_back/autodetect
+  collectorNumber: "EA01"
+notes: ""
+tags: []

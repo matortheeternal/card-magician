@@ -14,12 +14,24 @@ module-container[module="Flag"] {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 4px;
+    overflow: hidden;
 }
 
 .flag .flag-left {
     font-family: "Beleren Bold", serif;
     font-size: 12px;
     font-kerning: none;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.flag:has(.flag-right:not(:empty)) .flag-left {
+    max-width: 55%;
+}
+
+.flag .flag-left:empty {
+    display: none;
 }
 
 :host(.front) module-container[module="Flag"] {
@@ -30,14 +42,21 @@ module-container[module="Flag"] {
     font-size: 13px;
     font-family: 'MPlantin', serif;
     margin-bottom: 1px;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: right;
+}
+
+.flag .flag-right:empty {
+    display: none;
 }
 
 .flag abbr.sym {
     font-size: 100%;
-    width: 11px;
-    height: 11px;
+    width: calc(11 / 13 * 1em);
+    height: calc(11 / 13 * 1em);
     display: inline-block;
     vertical-align: top;
-    margin-top: 2px;
-    margin-right: 2px;
+    margin-top: calc(2 / 13 * 1em);
+    margin-right: calc(2 / 13 * 1em);
 }

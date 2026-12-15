@@ -1,0 +1,32 @@
+front:
+  template: magic/M15/Main
+  name: Graide, Voice of Autumn
+  manaCost:
+    __type: ManaCost
+    symbols: XRGW
+  superType: Legendary Creature
+  subType: Human Druid
+  rulesText: |-
+    When Graide, Voice of Autumn enters, create X 1/1 green Squirrel creature tokens.
+    Squirrels you control get +1/+0 and have haste.
+  power: "2"
+  toughness: "3"
+  showPT: true
+  rarity: rare
+  faceSymbol: day
+  collectorNumber: "GV01"
+back:
+  template: magic/M15/Main
+  name: Ashela, the Russet Grove
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Legendary Land
+  rulesText: |-
+    Ashela, the Russet Grove enters the battlefield tapped.
+    {T}: Add {C}.
+  rarity: rare
+  faceSymbol: night
+  collectorNumber: "GV01"
+notes: ""
+tags: []

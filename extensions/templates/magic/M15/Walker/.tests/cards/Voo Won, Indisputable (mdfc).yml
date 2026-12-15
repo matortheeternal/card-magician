@@ -1,0 +1,30 @@
+front:
+  template: magic/M15/Walker
+  name: Voo Won, Indisputable
+  manaCost:
+    __type: ManaCost
+    symbols: 2WW
+  superType: Legendary Planeswalker
+  subType: Voo
+  rulesText: |-
+    Artifacts and creatures entering the battlefield or dying don't cause abilities to trigger.
+    −2: Destroy target tapped creature.
+  loyalty: "5"
+  rarity: uncommon
+  faceSymbol: modal_front/autodetect
+  collectorNumber: "VW01"
+back:
+  template: magic/M15/Main
+  name: Never Truly Alone
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  superType: Legendary Sorcery
+  rulesText: >-
+    If an opponent controls more creatures than you, create three 1/1 white
+    Performer creature tokens.
+  rarity: uncommon
+  faceSymbol: modal_back/autodetect
+  collectorNumber: "VW01"
+notes: ""
+tags: []
