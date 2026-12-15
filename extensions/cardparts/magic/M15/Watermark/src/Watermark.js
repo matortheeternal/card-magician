@@ -8,8 +8,7 @@ export default class Watermark {
 
     resolveWatermarkColors() {
         const colors = this.card.colorIdentity?.colors || [];
-        if (colors.length === 1) return [colors[0].char];
-        if (colors.length !== 2) return null;
+        if (colors.length !== 2) return [this.card.getCardColorKey?.() || 'c'];
 
         const firstColor = colors[0].char;
         const secondColor = colors[1].char;
@@ -20,7 +19,8 @@ export default class Watermark {
     }
 
     resolveSpotlightImage(color) {
-        const landSuffix = this.card.isLand?.() ? 'l' : '';
+        const isLand = this.card.isLand?.() || this.card.colorIdentity?.isLand?.();
+        const landSuffix = isLand ? 'l' : '';
         const pathFor = key => this.ctx.resolveAsset(`spotlight/${key}${landSuffix}.png`);
         return coloredAsset(this.ctx, color, pathFor);
     }
@@ -33,7 +33,6 @@ export default class Watermark {
     buildWatermarkImage(watermark) {
         const watermarkImageUrl = watermark.imageUrl;
         const colors = this.resolveWatermarkColors();
-        if (!colors) return watermarkImageUrl;
 
         const imgA = this.buildMaskedWatermark(watermarkImageUrl, colors[0]);
         if (colors.length !== 2) return imgA;
