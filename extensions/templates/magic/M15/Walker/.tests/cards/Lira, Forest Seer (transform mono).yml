@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  name: Lira, Forest Seer
+  manaCost:
+    __type: ManaCost
+    symbols: 2G
+  superType: Legendary Creature
+  subType: Elf Scout
+  rulesText: >-
+    When Lira, Forest Seer enters, search your library for a basic Forest card,
+    reveal it, put it into your hand, then shuffle. Whenever a land you control
+    enters, if you control seven or more lands, exile Lira, then return her to
+    the battlefield transformed under her owner's control.
+  power: "2"
+  toughness: "2"
+  showPT: true
+  rarity: mythic
+  faceSymbol: day
+  collectorNumber: "LF01"
+back:
+  template: magic/M15/Walker
+  name: Lira, Sage of the Canopy
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Legendary Planeswalker
+  subType: Lira
+  rulesText: |-
+    +1: Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand.
+    −2: Create a 4/4 green Elemental creature token.
+    −7: Untap up to six target lands. They become 6/6 Elemental creatures. They're still lands.
+  colorOverride: [g]
+  loyalty: "3"
+  rarity: mythic
+  faceSymbol: night
+  collectorNumber: "LF01"
+notes: ""
+tags: []

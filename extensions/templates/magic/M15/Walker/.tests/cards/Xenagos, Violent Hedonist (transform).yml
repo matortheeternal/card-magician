@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  name: Xenagos, Violent Hedonist
+  manaCost:
+    __type: ManaCost
+    symbols: 1R
+  superType: Legendary Creature
+  subType: Satyr
+  rulesText: >-
+    Whenever Xenagos or another creature you control enters, Xenagos deals 1
+    damage to each opponent. Then if three or more creatures entered under your
+    control this turn, you may exile Xenagos, then return him to the battlefield
+    transformed under his owner's control.
+  power: "2"
+  toughness: "1"
+  showPT: true
+  rarity: mythic
+  faceSymbol: day
+  collectorNumber: "XH01"
+back:
+  template: magic/M15/Walker
+  name: Xenagos, King Stranger
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Legendary Planeswalker
+  subType: Xenagos
+  rulesText: |-
+    Whenever a creature you control enters, put a loyalty counter on Xenagos, King Stranger.
+    0: Create a 2/2 red and green Satyr creature token with haste.
+    −3: Draw a card for each creature you control.
+  colorOverride: [r, g]
+  loyalty: "3"
+  rarity: mythic
+  faceSymbol: night
+  collectorNumber: "XH01"
+notes: ""
+tags: []

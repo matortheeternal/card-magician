@@ -51,7 +51,10 @@ export default class WalkerFrame extends CardFrame.with(
     }
 
     get frameFolder() {
-        return this.resolveWalkerAssetPath(`frame/${this.frameHeight}`);
+        const subfolder = this.card.isBackDFC?.()
+            ? `back/${this.frameHeight}`
+            : this.frameHeight;
+        return this.resolveWalkerAssetPath(`frame/${subfolder}`);
     }
 
     get stampNotchSubfolder() {
