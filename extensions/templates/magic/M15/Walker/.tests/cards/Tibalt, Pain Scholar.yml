@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Walker
+  name: Tibalt, Pain Scholar
+  manaCost:
+    __type: ManaCost
+    symbols: 1UR
+  superType: Legendary Planeswalker
+  subType: Tibalt
+  rulesText: |-
+    +1: Draw a card, then discard a card at random.
+    −2: Tibalt deals 2 damage to any target.
+  loyalty: "3"
+  rarity: mythic
+  faceSymbol: day
+  collectorNumber: "MR01"
+back:
+  template: magic/M15/Walker
+  name: Tibalt, Chaos Initiator
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Legendary Planeswalker
+  subType: Tibalt
+  rulesText: |-
+    +2: Any number of target players each mill four cards.
+    0: Choose an instant or sorcery card in your graveyard at random.
+    −8: You get an emblem with "Nonland cards in your hand have cycling {0}."
+  colorOverride: [u, r]
+  loyalty: "3"
+  rarity: mythic
+  faceSymbol: night
+  collectorNumber: "MR01"
+notes: ""
+tags: []
+sequence: 21

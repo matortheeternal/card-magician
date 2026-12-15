@@ -3,9 +3,17 @@
 }
 
 .frame-standard .header {
-    padding: 3px 12px;
+    padding-top: 3px;
     padding-bottom: 4px;
     height: 34px;
+}
+
+.bg.frame-node {
+    top: -8px;
+}
+
+module-container[module="FaceSymbol"] {
+    top: 2px;
 }
 
 .frame-standard module-container[module="Art"] {
