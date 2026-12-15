@@ -1,0 +1,9 @@
+{
+  "id": "TCGArenaExporter",
+  "label": "TCG Arena",
+  "folder": "tcg-arena",
+  "description": "Exports the set as TCG Arena cards.json and gamefile.json files.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" }
+}
