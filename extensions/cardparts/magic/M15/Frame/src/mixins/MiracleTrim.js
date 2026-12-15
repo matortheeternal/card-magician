@@ -19,7 +19,8 @@ const MiracleTrimMixin = {
         if (!this.showMiracleTrim) return null;
         const image = this.coloredBlend(this.miracleFolder, card, {
             ext: '.png',
-            blendMaskFolder: this.miracleBlendMaskFolder
+            blendMaskFolder: this.miracleBlendMaskFolder,
+            hasClearVariant: true
         });
         return this.background('miracle-trim', image);
     },

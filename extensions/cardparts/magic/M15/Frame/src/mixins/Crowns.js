@@ -45,7 +45,8 @@ const CrownMixin = {
         if (!this.showCrown) return null;
         const image = this.coloredBlend(this.crownFolder, card, {
             ext: '.png',
-            blendMaskFolder: this.crownBlendMaskFolder
+            blendMaskFolder: this.crownBlendMaskFolder,
+            hasClearVariant: true
         });
         const maskedImg = this.applyMasks(image, this.crownMasks);
         return this.background('crown', maskedImg);

@@ -5,8 +5,9 @@ export default class ClearM20TokenFrame extends M20TokenFrame {
         return card.frame === 'clear';
     }
 
-    coloredBlend(folder) {
-        return `${folder}/x.png`;
+    coloredBlend(folder, card, options = {}) {
+        if (options.hasClearVariant) return `${folder}/x.png`;
+        return super.coloredBlend(folder, card, options);
     }
 
     get artDimensions() {

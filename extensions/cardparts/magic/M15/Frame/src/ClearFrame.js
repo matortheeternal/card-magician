@@ -42,8 +42,9 @@ export default class ClearFrame extends CardFrame.with(
         return card.frame === 'clear';
     }
 
-    coloredBlend(folder) {
-        return `${folder}/x.png`;
+    coloredBlend(folder, card, options = {}) {
+        if (options.hasClearVariant) return `${folder}/x.png`;
+        return super.coloredBlend(folder, card, options);
     }
 
     get artSizes() {
@@ -51,11 +52,21 @@ export default class ClearFrame extends CardFrame.with(
     }
 
     /* --- FRAME --- */
+    get frameSubfolder() {
+        if (this.card.isFrontDFC?.() && this.card.isTransform?.())
+            return 'notched';
+        return 'standard';
+    }
+
     get frameId() {
         return 'clear';
     }
 
     /* --- CROWN --- */
+    get crownFolder() {
+        return this.resolveAssetPath(`element/crown/${this.crownSubfolder}`);
+    }
+
     get crownMasks() {
         const masks = super.crownMasks;
         if (this.card.hasAlias?.())
@@ -64,9 +75,7 @@ export default class ClearFrame extends CardFrame.with(
     }
 
     /* --- MIRACLE --- */
-    async resolveMiracleTrim(card) {
-        if (!card.isMiracle?.()) return null;
-        const imageUrl = `${this.miracleFolder}/x.png`;
-        return this.background('miracle-trim', imageUrl);
+    get miracleSubfolder() {
+        return 'standard';
     }
 }

@@ -20,7 +20,8 @@ const NodeMixin = {
         if (!this.showNode) return null;
         const image = this.coloredBlend(this.nodeFolder, card, {
             ext: '.png',
-            blendMaskFolder: this.nodeBlendMaskFolder
+            blendMaskFolder: this.nodeBlendMaskFolder,
+            hasClearVariant: true
         });
         return this.background('node', image);
     },

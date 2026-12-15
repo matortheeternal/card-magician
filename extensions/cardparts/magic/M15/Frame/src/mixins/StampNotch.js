@@ -35,7 +35,8 @@ const StampNotchMixin = {
         const pinline = this.coloredBlend(this.stampNotchFolder, card, {
             ext: '.png',
             blendMaskFolder: this.frameBlendMaskFolder,
-            hasLandTemplates: this.frameHasLandTemplates
+            hasLandTemplates: this.frameHasLandTemplates,
+            hasClearVariant: true
         });
         return [
             await this.background('stamp-notch-fill', this.stampNotchFill),

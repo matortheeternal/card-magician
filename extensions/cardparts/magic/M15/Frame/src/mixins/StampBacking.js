@@ -15,7 +15,8 @@ const StampBackingMixin = {
         const image = this.coloredBlend(this.stampBackingFolder, card, {
             ext: '.png',
             hasLandTemplates: true,
-            blendCoords: HYBRID_BLEND_COORDS
+            blendCoords: HYBRID_BLEND_COORDS,
+            hasClearVariant: true
         });
         const imageUrl = typeof image === 'string' ? image : await image.publish();
         const style = { '--stamp-backing': `url("${imageUrl}")` };

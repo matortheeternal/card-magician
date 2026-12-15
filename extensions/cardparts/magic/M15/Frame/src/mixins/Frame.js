@@ -53,7 +53,8 @@ const FrameMixin = {
         const image = this.coloredBlend(this.frameFolder, card, {
             ext: this.frameExt,
             blendMaskFolder: this.frameBlendMaskFolder,
-            hasLandTemplates: this.frameHasLandTemplates
+            hasLandTemplates: this.frameHasLandTemplates,
+            hasClearVariant: true
         });
         const maskedImg = this.applyMasks(this.maskFrame(image), this.frameCutMasks);
         return this.background(this.frameId, maskedImg);

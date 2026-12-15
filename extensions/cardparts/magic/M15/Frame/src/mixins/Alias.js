@@ -17,7 +17,8 @@ const AliasMixin = {
         if (!card.alias) return;
         const image = this.coloredBlend(this.aliasFolder, card, {
             ext: '.png',
-            blendMaskFolder: this.aliasBlendMaskFolder
+            blendMaskFolder: this.aliasBlendMaskFolder,
+            hasClearVariant: true
         });
         return this.background('alias', image);
     },
