@@ -13,7 +13,7 @@ module-container[module="Text"] {
     flex-shrink: 0;
     height: 153.5px;
     margin-bottom: 10px;
-    padding: 0 13px 7px 0;
+    padding: 0 13px 0 0;
     background-color: rgba(255, 255, 255, 0.45);
 }
 
@@ -21,11 +21,13 @@ module-container[module="Text"] {
     margin: 0;
     padding: 0;
     line-height: 0.95;
+    --text-bottom-inset: 7px;
     --loyalty-cutout-width: 54px;
     --loyalty-cutout-height: 14px;
 
     &.flag-padding {
-        padding-bottom: 11px;
+        padding-bottom: 0;
+        --text-bottom-inset: 18px;
         --loyalty-cutout-height: 0px;
     }
 
@@ -33,9 +35,8 @@ module-container[module="Text"] {
         margin: 0.4em 0;
     }
 
-    &.flag-padding .rules-text {
-        height: auto;
-        flex: 1 0 auto;
+    &:not(.flag-padding)[raised] .rules-text > .walker-static-ability:last-of-type {
+        --loyalty-cutout-height: 21px;
     }
 
     &[raised] .rules-text {
@@ -102,7 +103,7 @@ module-container[module="Text"] {
         }
 
         &:first-of-type {
-            padding-top: 8px;
+            padding-top: calc(8px + var(--chop-top));
             background-image:
                 var(--walker-ability-bottom-bg),
                 var(--walker-ability-base-bg);
@@ -144,7 +145,7 @@ module-container[module="Text"] {
                 31px 11px;
             background-size:
                 300px 18px,
-                300px calc(100% - 13px);
+                300px calc(100% - 11px);
         }
 
         &:first-of-type:last-of-type {
@@ -208,22 +209,26 @@ module-container[module="Text"] {
         display: none;
     }
 
-    > .walker-ability:first-of-type > .walker-ability-cost,
-    > .walker-ability:first-of-type > .walker-ability-content {
-        margin-top: var(--chop-top);
-    }
-
     > .walker-ability:last-of-type > .walker-ability-cost,
     > .walker-ability:last-of-type > .walker-ability-content {
-        margin-bottom: var(--chop-bottom);
+        margin-bottom: calc(var(--text-bottom-inset) + var(--chop-bottom));
     }
 
     > .walker-static-ability:first-of-type > p:first-of-type {
-        margin-top: var(--chop-top);
+        margin-top: 0;
     }
 
-    > .walker-static-ability:last-of-type > p:last-of-type {
-        margin-bottom: var(--chop-bottom);
+    > .walker-static-ability:last-of-type {
+        > p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        &::after {
+            content: "";
+            display: block;
+            flex-shrink: 0;
+            height: calc(var(--text-bottom-inset) + var(--chop-bottom));
+        }
     }
 }
 
