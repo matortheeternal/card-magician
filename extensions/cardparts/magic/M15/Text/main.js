@@ -207,6 +207,7 @@ export default class TextModule extends CardMagicianModule {
         return [
             'text',
             card.showFlag ? 'flag-padding' : '',
+            card.showNotchPT ? 'notch-pt' : '',
         ].filter(Boolean).join(' ');
     }
 

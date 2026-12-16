@@ -41,6 +41,30 @@ module-container[module="Text"] {
         justify-content: flex-start;
     }
 
+    &.notch-pt[raised]:not(:has(.creature-level, .station-level, .mutate-start, .prototype-box)) {
+        --notch-pt-cutout-width: 32px;
+        --notch-pt-cutout-height: 24px;
+        --notch-pt-cutout-bottom: max(0px, calc(20px - var(--chop-bottom)));
+        display: flow-root;
+
+        &::before {
+            content: "";
+            float: right;
+            width: var(--notch-pt-cutout-width);
+            height: 100%;
+            shape-outside: inset(
+                calc(100% - var(--notch-pt-cutout-bottom) - var(--notch-pt-cutout-height))
+                0
+                var(--notch-pt-cutout-bottom)
+                0
+            );
+        }
+
+        .flavor-bar {
+            margin-left: auto;
+        }
+    }
+
     &.flag-padding {
         padding-bottom: 20px;
     }
