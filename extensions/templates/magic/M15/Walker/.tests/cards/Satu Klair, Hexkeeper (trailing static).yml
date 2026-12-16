@@ -1,0 +1,23 @@
+front:
+  template: magic/M15/Walker
+  name: Satu Klair, Hexkeeper
+  manaCost:
+    __type: ManaCost
+    symbols: 4WU
+  superType: Legendary Planeswalker
+  subType: Satu
+  rulesText: |-
+    Flash
+    When Satu Klair enters, exile target nonland permanent an opponent controls.
+    +2: Draw two cards, then exile a card from your hand or a nonland permanent you control.
+    −X: Until your next turn, you may cast nonland cards exiled with Satu Klair that have mana value X or less without paying their mana costs.
+    Until your next turn, you may cast up to one card exiled with Satu Klair, Hexkeeper that has converted mana cost X or less without paying its mana cost.
+  flavorText: null
+  loyalty: "5"
+  otherFrameOptions:
+    tall: false
+  rarity: mythic
+  illustrator: Li Ling
+  collectorNumber: "MU01"
+notes: ""
+tags: []

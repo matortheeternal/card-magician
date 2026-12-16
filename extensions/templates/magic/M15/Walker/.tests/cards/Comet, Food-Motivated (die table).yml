@@ -1,0 +1,23 @@
+front:
+  template: magic/M15/Walker
+  name: Comet, Food-Motivated
+  manaCost:
+    __type: ManaCost
+    symbols: 1RW
+  superType: Legendary Planeswalker
+  subType: Comet
+  rulesText: |-
+    0: Roll a d20.
+    1-6 — [+2], then you become the monarch.
+    7-12 — [-1], then create a Food token, a Treasure token, and a Clue token.
+    13-19 — [-2], then create two Food tokens. Comet deals damage equal to the number of Food you control to any target.
+    20 — [+1], and you may activate Comet, Stellar Pup's loyalty ability two more times this turn.
+  flavorText: null
+  loyalty: "4"
+  otherFrameOptions:
+    tall: true
+  rarity: mythic
+  illustrator: Jenna Barton
+  collectorNumber: "MR01"
+notes: ""
+tags: []

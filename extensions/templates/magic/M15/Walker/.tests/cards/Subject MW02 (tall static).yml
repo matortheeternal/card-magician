@@ -1,0 +1,24 @@
+front:
+  template: magic/M15/Walker
+  name: Subject MW02
+  manaCost:
+    __type: ManaCost
+    symbols: 1WW
+  superType: Legendary Planeswalker
+  subType: Gemma
+  rulesText: |-
+    You may remove loyalty counters from Subject MW02 to pay part or all of the costs of loyalty abilities of other permanents you control.
+    Creatures you control get +1/+1.
+    When Subject MW02 dies, return her to the battlefield transformed.
+    (You may activate a loyalty ability of this permanent once during your turn as a sorcery.)
+    Flying
+    Target creature gets +1/+1 until end of turn for each loyalty counter on Gemma Unbound.
+  flavorText: null
+  loyalty: "5"
+  otherFrameOptions:
+    tall: true
+  rarity: mythic
+  faceSymbol: day
+  collectorNumber: "MW02"
+notes: ""
+tags: []

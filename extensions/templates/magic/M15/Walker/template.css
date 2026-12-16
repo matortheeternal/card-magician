@@ -18,6 +18,7 @@ module-container[module="FaceSymbol"] {
 
 .frame-standard module-container[module="Art"] {
     overflow: visible;
+    min-height: 0;
     margin: 1px 9px;
 
     crop-image {
@@ -30,7 +31,7 @@ module-container[module="FaceSymbol"] {
 }
 
 .walker-tall module-container[module="Text"] {
-    height: 197px;
+    height: 187.5px;
 }
 
 .walker-tall module-container[module="Art"] crop-image {

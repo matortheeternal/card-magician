@@ -1,0 +1,26 @@
+front:
+  template: magic/M15/Walker
+  name: ZT01 The Iron God
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  superType: Legendary Planeswalker
+  subType: Unity
+  colorOverride:
+    - w
+    - b
+  rulesText: |-
+    You may activate the loyalty abilities of ZT01 The Iron God twice each turn rather than only once.
+    +2: Until your next turn, you may pay {E} equal to the mana value of the first spell you cast each turn rather than it's mana cost.
+    +1: Draw two cards, then discard a card. Then you get an amount of {E} equal to the discarded card's mana value.
+    −1: Create a 4/4 white Angel creature token with flying and vigilance.
+    −4: Gain control of target nonland permanent.
+    −10: Gain an emblem with “Creatures you control have Annihilator 1”
+  flavorText: null
+  loyalty: "7"
+  otherFrameOptions:
+    tall: true
+  rarity: special
+  collectorNumber: "MZ01"
+notes: ""
+tags: []

@@ -29,6 +29,11 @@ function abiltiyBackgroundParts(index) {
     );
 }
 
+function paragraphStyle(str) {
+    const count = str.trim().split(/\n+/).length;
+    return count > 1 ? ` style="--paragraphs: ${count}"` : '';
+}
+
 const abilityConverters = [{
     match: str => str.match(abilityExpr),
     convert: (match, convertParagraphs, index) => {
@@ -49,7 +54,7 @@ const abilityConverters = [{
 }, {
     match: str => str.match(ABILITY_TEXT_PATTERN),
     convert: (match, convertParagraphs, index) => (
-        `<div class="walker-static-ability">
+        `<div class="walker-static-ability"${paragraphStyle(match[1])}>
             ${abiltiyBackgroundParts(index)}
             ${convertParagraphs(match[1])}
         </div>`
@@ -57,7 +62,7 @@ const abilityConverters = [{
 }, {
     match: str => str.match(REMAINING_TEXT_PATTERN),
     convert: (match, convertParagraphs, index) => (
-        `<div class="walker-static-ability">
+        `<div class="walker-static-ability"${paragraphStyle(match[1])}>
             ${abiltiyBackgroundParts(index)}
             ${convertParagraphs(match[1])}
         </div>`

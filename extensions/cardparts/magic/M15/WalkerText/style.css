@@ -10,6 +10,9 @@
 
 module-container[module="Text"] {
     z-index: auto;
+    flex-shrink: 0;
+    height: 153.5px;
+    margin-bottom: 10px;
     padding: 0 13px 7px 0;
     background-color: rgba(255, 255, 255, 0.45);
 }
@@ -19,9 +22,10 @@ module-container[module="Text"] {
     padding: 0;
     line-height: 0.95;
     --loyalty-cutout-width: 54px;
-    --loyalty-cutout-height: 22px;
+    --loyalty-cutout-height: 14px;
 
     &.flag-padding {
+        padding-bottom: 11px;
         --loyalty-cutout-height: 0px;
     }
 
@@ -35,12 +39,13 @@ module-container[module="Text"] {
     }
 
     &[raised] .rules-text {
+        > .walker-ability:last-of-type > .walker-ability-content {
+            flex: 1;
+        }
+
         > .walker-ability:last-of-type > .walker-ability-content,
         > .walker-static-ability:last-of-type {
             display: flow-root;
-            align-content: center;
-            align-self: stretch;
-            flex: 1;
 
             &::before {
                 content: "";
@@ -59,7 +64,7 @@ module-container[module="Text"] {
     flex-direction: column;
 
     > div {
-        flex: 1 0 auto;
+        flex: var(--paragraphs, 1) 0 auto;
         margin: 0;
         padding-top: 0;
         padding-bottom: 0;
@@ -142,7 +147,7 @@ module-container[module="Text"] {
                 300px calc(100% - 13px);
         }
 
-        &:only-of-type {
+        &:first-of-type:last-of-type {
             background-image: var(--walker-ability-base-bg);
             background-position: 31px 0;
             background-size: 300px 100%;
@@ -214,11 +219,11 @@ module-container[module="Text"] {
     }
 
     > .walker-static-ability:first-of-type > p:first-of-type {
-        margin-top: calc(0.4em + var(--chop-top));
+        margin-top: var(--chop-top);
     }
 
     > .walker-static-ability:last-of-type > p:last-of-type {
-        margin-bottom: calc(0.4em + var(--chop-bottom));
+        margin-bottom: var(--chop-bottom);
     }
 }
 
