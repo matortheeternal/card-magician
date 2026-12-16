@@ -4,7 +4,7 @@ describe('Extension test API', () => {
     it('is available before specs load and exposes only supported helpers', () => {
         expect(api).toBe(window.cmTest);
         expect(Object.keys(api).sort()).toEqual([
-            'click', 'closeSettings', 'eventually', 'openSettings'
+            'click', 'closeSettings', 'eventually', 'openSettings', 'useGame'
         ]);
     });
 

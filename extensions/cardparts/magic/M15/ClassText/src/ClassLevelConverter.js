@@ -21,7 +21,7 @@ function renderLevel(cost, label, content, convertParagraphs) {
     return (
         `<div class="class-level-bar">
             <div class="class-level-cost">${costHtml}</div>
-            <div class="class-level-label">${label}</div>
+            <div class="class-level-label">${activeGame.typographicQuotes(label)}</div>
         </div>
         ${renderLevelContent(content, convertParagraphs)}`
     );

@@ -2,6 +2,7 @@ const WHITESPACE_PATTERN = /^\s+/;
 const SYMBOL_RUN_PATTERN = /^([^ {_*]+)?((?:{[^{}]+})+)([^ {)_*]+)?/;
 const LEGEND_NAME_PATTERN = /^(LEGENDNAME|@)/;
 const CARD_NAME_PATTERN = /^(CARDNAME|~)/;
+const HTML_TAG_PATTERN = /^<\/?[a-z][^>]*>/i;
 const TEXT_RUN_PATTERN = /^[^\s{)*_”<]+/;
 
 function escapeHTML(str) {
@@ -17,7 +18,8 @@ export const WhitespaceConverter = {
     match(str) {
         return str.match(WHITESPACE_PATTERN);
     },
-    convert(match) {
+    convert(match, { state } = {}) {
+        if (state) state.prevChar = match[0].slice(-1);
         return match[0];
     }
 };
@@ -54,9 +56,19 @@ export const ParenthesisConverter = {
     },
     convert(match, { state }) {
         state.inItalics = !state.inItalics;
+        state.prevChar = match[0];
         return state.inItalics
             ? '<i>' + match[0]
             : match[0] + '</i>';
+    }
+};
+
+export const HtmlTagConverter = {
+    match(str) {
+        return str.match(HTML_TAG_PATTERN);
+    },
+    convert(match) {
+        return match[0];
     }
 };
 
@@ -64,13 +76,18 @@ export const SymbolConverter = {
     match(str) {
         return str.match(SYMBOL_RUN_PATTERN);
     },
-    convert(match, { card, outputSymbols }) {
+    convert(match, { state, card, outputSymbols }) {
         const ordered = card.symbolOrder !== 'custom';
         const symbols = card.parseSymbols(match[2], ordered);
         outputSymbols.push(...symbols);
-        const content = (match[1] || '')
+        const prefix = match[1]
+            ? activeGame.convertQuotesWithState(match[1], state?.prevChar).text
+            : '';
+        const suffix = activeGame.convertQuotesWithState(match[3] || '', '#');
+        if (state) state.prevChar = suffix.prevChar;
+        const content = prefix
             + card.symbolsToHTML(symbols)
-            + (match[3] || '');
+            + suffix.text;
         return `<span class="symbol-block">${content}</span>`;
     }
 };
@@ -79,8 +96,10 @@ export const LegendNameConverter = {
     match(str) {
         return str.match(LEGEND_NAME_PATTERN);
     },
-    convert(match, { card }) {
-        return escapeHTML(card.getLegendName());
+    convert(match, { state, card }) {
+        const name = activeGame.typographicQuotes(card.getLegendName());
+        if (state && name) state.prevChar = name.slice(-1);
+        return escapeHTML(name);
     }
 };
 
@@ -88,8 +107,10 @@ export const CardNameConverter = {
     match(str) {
         return str.match(CARD_NAME_PATTERN);
     },
-    convert(match, { card }) {
-        return escapeHTML(card.name);
+    convert(match, { state, card }) {
+        const name = activeGame.typographicQuotes(card.name);
+        if (state && name) state.prevChar = name.slice(-1);
+        return escapeHTML(name);
     }
 };
 
@@ -98,8 +119,12 @@ export const FallbackConverter = {
         return str.match(TEXT_RUN_PATTERN)
             || str.match(/^./);
     },
-    convert(match) {
-        return match[0];
+    convert(match, { state } = {}) {
+        const { text, prevChar } = activeGame.convertQuotesWithState(
+            match[0], state?.prevChar
+        );
+        if (state) state.prevChar = prevChar;
+        return text;
     }
 };
 
@@ -108,6 +133,7 @@ export default [
     UnderscoreConverter,
     AsteriskConverter,
     ParenthesisConverter,
+    HtmlTagConverter,
     SymbolConverter,
     LegendNameConverter,
     CardNameConverter,

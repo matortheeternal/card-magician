@@ -19,8 +19,7 @@ export default class NameModule extends CardMagicianModule {
     }
 
     render(card) {
-        return (
-            `<auto-fit-line>${this.escapeHTML(card.name)}</auto-fit-line>`
-        );
+        const name = this.escapeHTML(activeGame.typographicQuotes(card.name));
+        return `<auto-fit-line>${name}</auto-fit-line>`;
     }
 }

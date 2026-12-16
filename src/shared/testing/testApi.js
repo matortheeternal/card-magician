@@ -1,4 +1,5 @@
 import { eventually } from './testUtils.js';
+import { useGame } from './gameFixture.js';
 
 /**
  * Include the mouse events Shoelace uses to distinguish clicks from drags.
@@ -42,4 +43,6 @@ async function closeSettings() {
     await eventually(() => !panel.active);
 }
 
-window.cmTest = Object.freeze({ eventually, click, openSettings, closeSettings });
+window.cmTest = Object.freeze({
+    eventually, click, openSettings, closeSettings, useGame
+});

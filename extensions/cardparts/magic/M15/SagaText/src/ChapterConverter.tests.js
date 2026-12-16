@@ -6,6 +6,8 @@ function convertSaga(rulesText) {
 }
 
 describe('Saga ChapterConverter', () => {
+    cmTest.useGame('magic');
+
     it('groups continuation paragraphs into the preceding chapter', () => {
         const html = convertSaga([
             'I, II — First chapter.',

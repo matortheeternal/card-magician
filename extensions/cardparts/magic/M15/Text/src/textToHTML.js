@@ -26,6 +26,7 @@ const ParagraphConverter = {
     },
     convert(match, options) {
         const line = rewriteLine(match[1], options.lineConverters);
+        if (options.state) options.state.prevChar = '';
         const content = convertText(line, tokenConverters, options);
         const useQuoteTag = content.match(QUOTED_TEXT_PATTERN);
         const useCiteTag = content.match(CITATION_PATTERN);

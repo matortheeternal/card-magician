@@ -1,0 +1,18 @@
+front:
+  template: magic/M15/Main
+  manaCost:
+    __type: ManaCost
+    symbols: 1U
+  name: Urza's Folly
+  superType: Instant
+  subType: ""
+  rulesText: |-
+    Target player draws a card. It's that player's choice.
+    Create a token with "This creature can't block."
+  flavorText: |-
+    "They called it 'progress.'"
+    —Jhoira
+  rarity: common
+  collectorNumber: "CU01"
+notes: ""
+tags: []

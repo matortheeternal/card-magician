@@ -21,10 +21,10 @@ export default class TypeModule extends CardMagicianModule {
     }
 
     render(card) {
-        return card.subType ? (
-            `<auto-fit-line>${card.superType} — ${card.subType}</auto-fit-line>`
-        ) : (
-            `<auto-fit-line>${card.superType}</auto-fit-line>`
-        );
+        const typeLine = card.subType
+            ? `${card.superType} — ${card.subType}`
+            : (card.superType ?? '');
+        const text = this.escapeHTML(activeGame.typographicQuotes(typeLine));
+        return `<auto-fit-line>${text}</auto-fit-line>`;
     }
 }

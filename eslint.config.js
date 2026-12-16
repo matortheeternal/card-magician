@@ -4,7 +4,11 @@ import agentConfig from './tasks/lint/config.js';
 
 export default [
     {
-        files: ['src/**/*.tests.js', 'src/**/*.smoke.js'],
+        files: [
+            'src/**/*.tests.js',
+            'src/**/*.smoke.js',
+            'extensions/cardparts/**/*.tests.js'
+        ],
         languageOptions: { globals: { cmTest: 'readonly' } }
     },
     {

@@ -1,5 +1,8 @@
 import { initializeCardFace } from './domain/cardTraits/initializeCardFace.js';
 import * as textStructures from './domain/cardTraits/textStructures.js';
+import {
+    convertQuotesWithState, typographicQuotes
+} from './domain/typographicQuotes.js';
 import cardRowTone from './ui/listView/cardRowTone.js';
 import { renderSetSymbol } from './domain/setSymbol/renderSetSymbol.js';
 import * as ManaScribe from 'mana-scribe';
@@ -48,6 +51,8 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.symbols = new MagicSymbols(this);
         this.colors = new MagicColors(this);
         this.textStructures = textStructures;
+        this.typographicQuotes = typographicQuotes;
+        this.convertQuotesWithState = convertQuotesWithState;
         this.oracleAssistance = new OracleAssistance();
         this.tagRelationships = {
             canonicalTag, effectiveTags, equivalentTags, inheritedTagSources, specificTags

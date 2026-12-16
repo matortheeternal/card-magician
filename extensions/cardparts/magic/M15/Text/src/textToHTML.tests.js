@@ -1,6 +1,8 @@
 import textToHTML from './textToHTML.js';
 
 describe('textToHTML', () => {
+    cmTest.useGame('magic');
+
     const card = {
         name: 'Test Card',
         symbolOrder: 'standard',
@@ -40,8 +42,8 @@ describe('textToHTML', () => {
             const straight = 'Whenever an opponent says "_Gotcha!_" '
                 + 'you may say "_Gotcha!_".';
             expect(render(straight)).toBe(
-                '<p>Whenever an opponent says "<em>Gotcha!</em>" '
-                + 'you may say "<em>Gotcha!</em>".</p>'
+                '<p>Whenever an opponent says “<em>Gotcha!</em>” '
+                + 'you may say “<em>Gotcha!</em>”.</p>'
             );
 
             const curly = 'Whenever an opponent says “_Gotcha!_” '
@@ -84,8 +86,8 @@ describe('textToHTML', () => {
             const straight = 'Whenever an opponent says "*Gotcha!*" '
                 + 'you may say "*Gotcha!*".';
             expect(render(straight)).toBe(
-                '<p>Whenever an opponent says "<strong>Gotcha!</strong>" '
-                + 'you may say "<strong>Gotcha!</strong>".</p>'
+                '<p>Whenever an opponent says “<strong>Gotcha!</strong>” '
+                + 'you may say “<strong>Gotcha!</strong>”.</p>'
             );
 
             const curly = 'Whenever an opponent says “*Gotcha!*” '
@@ -105,8 +107,8 @@ describe('textToHTML', () => {
             expect(render('*{T}* and "*{2}*"')).toBe(
                 '<p><strong><span class="symbol-block">'
                 + '<i class="ms">{T}</i></span></strong> '
-                + 'and "<strong><span class="symbol-block">'
-                + '<i class="ms">{2}</i></span></strong>"</p>'
+                + 'and “<strong><span class="symbol-block">'
+                + '<i class="ms">{2}</i></span></strong>”</p>'
             );
         });
     });
@@ -118,6 +120,100 @@ describe('textToHTML', () => {
             );
             expect(render('(_Reminder_ with *bold*)')).toBe(
                 '<p><i>(<em>Reminder</em> with <strong>bold</strong>)</i></p>'
+            );
+        });
+    });
+
+    describe('typographic quotes', () => {
+        it('converts apostrophes and possessives to right single quotes', () => {
+            expect(render('It\'s that player\'s choice. It doesn\'t untap.')).toBe(
+                '<p>It’s that player’s choice. It doesn’t untap.</p>'
+            );
+            expect(render('Urza\'s Saga and players\' hands.')).toBe(
+                '<p>Urza’s Saga and players’ hands.</p>'
+            );
+        });
+
+        it('converts double quotes and nested quotes in rules and flavor text', () => {
+            expect(render('Create a token with "This creature can\'t block."')).toBe(
+                '<p>Create a token with “This creature can’t block.”</p>'
+            );
+            expect(render('"They called it \'progress.\'"\n—Jhoira')).toBe(
+                '<q>“They called it ‘progress.’”</q>'
+                + '<cite class="italic">—Jhoira</cite>'
+            );
+            expect(render('"\'progress.\'"')).toBe('<q>“‘progress.’”</q>');
+        });
+
+        it('opens quotes after start, whitespace, brackets, dashes, and “', () => {
+            expect(render('\'Start\' and "double"')).toBe(
+                '<p>‘Start’ and “double”</p>'
+            );
+            expect(render('("paren") and [\'bracket\']')).toBe(
+                '<p><i>(“paren”)</i> and [‘bracket’]</p>'
+            );
+            expect(render('—\'em\' and –"en"')).toBe(
+                '<cite class="italic">—‘em’ and –“en”</cite>'
+            );
+            expect(render('He said —"now" and –\'then\'')).toBe(
+                '<p>He said —“now” and –‘then’</p>'
+            );
+            expect(render('“\'inside curly\'”')).toBe(
+                '<q>“‘inside curly’”</q>'
+            );
+        });
+
+        it('preserves already-curly quotes unchanged', () => {
+            expect(render('“Already ‘curly’—and ’tis.”')).toBe(
+                '<q>“Already ‘curly’—and ’tis.”</q>'
+            );
+        });
+
+        it('handles quotes adjacent to emphasis, strong, and symbols', () => {
+            expect(render('_"Gotcha!"_')).toBe('<p><em>“Gotcha!”</em></p>');
+            expect(render('He said _"hello"_.')).toBe(
+                '<p>He said <em>“hello”</em>.</p>'
+            );
+            expect(render('"{T}: Draw a card."')).toBe(
+                '<p><span class="symbol-block">'
+                + '“<i class="ms">{T}</i>:</span> Draw a card.”</p>'
+            );
+            expect(render('Gain "{T}" now.')).toBe(
+                '<p>Gain <span class="symbol-block">'
+                + '“<i class="ms">{T}</i>”</span> now.</p>'
+            );
+        });
+
+        it('converts quotes in expanded card and legend names', () => {
+            const urzaCard = {
+                ...card,
+                name: 'Urza\'s Folly',
+                getLegendName: () => 'Urza\'s'
+            };
+            expect(textToHTML('~ deals damage. @\'s power.', urzaCard)).toBe(
+                '<p>Urza’s Folly deals damage. Urza’s’s power.</p>'
+            );
+        });
+
+        it('resets opening quote state on each paragraph', () => {
+            const text = 'It\'s a choice.\n"Draw a card."';
+            expect(render(text)).toBe(
+                '<p>It’s a choice.</p><q>“Draw a card.”</q>'
+            );
+        });
+
+        it('preserves HTML markup and attributes from line converters', () => {
+            const lineConverters = [{
+                match: line => line.match(/^([^—]+) — (.+)$/),
+                convert: match => `<i class="aw">${match[1]}</i> — ${match[2]}`
+            }];
+            const html = textToHTML(
+                'Urza\'s Sight — "Draw a card."',
+                card,
+                { lineConverters }
+            );
+            expect(html).toBe(
+                '<p><i class="aw">Urza’s Sight</i> — “Draw a card.”</p>'
             );
         });
     });
