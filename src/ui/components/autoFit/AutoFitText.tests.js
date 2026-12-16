@@ -56,6 +56,32 @@ describe('AutoFitText avoided regions', () => {
         await settle();
         expect(text.hasAttribute('raised')).toBeTrue();
     });
+
+    it('detects empty inline-block symbols intersecting an avoided region', async () => {
+        host = document.createElement('div');
+        host.className = 'fit-host';
+        host.innerHTML = STYLE
+            + '<div class="region" style="top: 40px; right: 0; left: auto;'
+            + ' width: 30px; height: 20px;"></div>'
+            + '<auto-fit-text avoid=".region">'
+            + '<div style="text-align: right">A '
+            + '<abbr class="sym" style="display: inline-block;'
+            + ' width: 20px; height: 20px;"></abbr>'
+            + '</div></auto-fit-text>';
+        document.body.appendChild(host);
+        text = host.querySelector('auto-fit-text');
+        region = host.querySelector('.region');
+        await settle();
+
+        const symRect = text.querySelector('abbr.sym').getBoundingClientRect();
+        const regionRect = region.getBoundingClientRect();
+        const overlaps = !(symRect.right < regionRect.left
+            || symRect.left > regionRect.right
+            || symRect.bottom < regionRect.top
+            || symRect.top > regionRect.bottom);
+        expect(text.hasAttribute('raised')).toBeTrue();
+        expect(overlaps).toBeFalse();
+    });
 });
 
 describe('AutoFitText content box padding', () => {

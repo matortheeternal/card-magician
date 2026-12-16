@@ -1,0 +1,55 @@
+front:
+  template: magic/M15/Main
+  manaCost:
+    __type: ManaCost
+    symbols: 1G
+  name: The Life Blade
+  superType: Legendary Artifact
+  subType: Equipment
+  rulesText: >-
+    Equipped creature gets +1/+0, has trample, and has “Whenever this creature
+    attacks, put a charge counter on The Life Blade, then reveal cards from the
+    top of your library until you reveal a land card. Put that card onto the
+    battlefield tapped and the rest on the bottom of your library in a random
+    order.”
+
+    Equip {2}
+
+    {6}{G}{G}: Transform this artifact. This ability costs {1} less for each
+    charge counter on this artifact. Only activate as a sorcery.
+  flavorText: null
+  illustrator: bing.com
+  power: ""
+  toughness: ""
+  rarity: mythic
+  setCode: LOT
+  faceSymbol: day
+  collectorNumber: "MG01"
+back:
+  template: magic/M15/Main
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  name: The Life Spirit
+  superType: Legendary Creature
+  subType: Elder Elemental
+  rulesText: >-
+    Trample, reach
+
+    Permanents you control have “{T}: Add two mana of any one color”
+
+    Whenever you cast a spell with mana value 4 or greater, you gain 3 life and
+    draw a card.
+  flavorText: null
+  illustrator: rwby rose
+  colorOverride:
+    - g
+  power: "6"
+  toughness: "6"
+  showPT: true
+  rarity: mythic
+  setCode: LOT
+  faceSymbol: night
+  collectorNumber: "MG01"
+notes: ""
+tags: []

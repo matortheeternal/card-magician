@@ -4,13 +4,14 @@ export const chapters = [
 ];
 
 const chGroup = `(?:${chapters.join('|')})`;
+const chapterPrefix = `${chGroup}(?:, ${chGroup})* [—-] `;
 
 const chapterExpr = new RegExp(
-    `^(${chGroup}(?:, ${chGroup})* [—-] )(.+)`,
+    `^(${chapterPrefix})([\\s\\S]+?)(?=(?:\\r?\\n)+${chapterPrefix}|$)`,
     'i'
 );
 
-const allChaptersExpr = new RegExp(chapterExpr.source, 'mgi');
+const allChaptersExpr = new RegExp(`^(${chapterPrefix}).+`, 'mgi');
 
 export function parseChapters(rulesText) {
     const chapters = [];

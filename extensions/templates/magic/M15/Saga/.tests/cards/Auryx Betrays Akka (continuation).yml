@@ -1,0 +1,24 @@
+front:
+  template: magic/M15/Saga
+  manaCost:
+    __type: ManaCost
+    symbols: 3BB
+  name: Auryx Betrays Akka
+  superType: Enchantment
+  subType: Saga
+  rulesText: >-
+    I, II — Sacrifice up to two creatures. You gain X life and put X +1/+1
+    counters on target creature you control, where X is the total power of the
+    sacrificed creatures.
+
+    III — Destroy target creature you don't control.
+
+    Return up to two target creature cards from your graveyard to the
+    battlefield.
+  flavorText: null
+  illustrator: Piotr Jablonski
+  rarity: rare
+  setCode: DES
+  collectorNumber: "RB02"
+notes: ""
+tags: []

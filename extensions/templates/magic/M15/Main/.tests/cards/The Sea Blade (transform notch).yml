@@ -1,0 +1,53 @@
+front:
+  template: magic/M15/Main
+  manaCost:
+    __type: ManaCost
+    symbols: 1U
+  name: The Sea Blade
+  superType: Legendary Artifact
+  subType: Equipment
+  rulesText: >-
+    Equipped creature gets +1/+1, and has “Whenever this creature attacks, put a
+    charge counter on The Sea Blade, then surveil 2, then target instant or
+    sorcery spell in your graveyard gains flashback until end of turn. Its
+    flashback cost is equal to it's mana cost.”
+
+    Equip {2}
+
+    {4}{U}{U}: Transform this artifact. This ability costs {1} less for each
+    charge counter on this artifact. Only activate as a sorcery.
+  flavorText: null
+  illustrator: bing.com
+  power: ""
+  toughness: ""
+  rarity: mythic
+  setCode: LOT
+  faceSymbol: day
+  collectorNumber: "MU01"
+back:
+  template: magic/M15/Main
+  manaCost:
+    __type: ManaCost
+    symbols: ""
+  name: The Sea Spirit
+  superType: Legendary Creature
+  subType: Elder Elemental
+  rulesText: >-
+    During your turn, each instant and sorcery spells in your graveyard have
+    flashback. The flashback cost is equal to it's mana cost.
+
+    Whenever you cast an instant or sorcery spell, target player mills five
+    cards.
+  flavorText: null
+  illustrator: j.s.linares
+  colorOverride:
+    - u
+  power: "6"
+  toughness: "6"
+  showPT: true
+  rarity: mythic
+  setCode: LOT
+  faceSymbol: night
+  collectorNumber: "MU01"
+notes: ""
+tags: []

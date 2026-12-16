@@ -4,12 +4,27 @@ function hasText(node) {
     return node.textContent.trim().length > 0;
 }
 
+function isInlineVisualLeaf(node) {
+    if (node.nodeType !== Node.ELEMENT_NODE || node.childNodes.length > 0)
+        return false;
+    const { display, position } = getComputedStyle(node);
+    if (position === 'absolute' || position === 'fixed') return false;
+    return display === 'inline' || display === 'inline-block'
+        || display === 'inline-flex' || display === 'inline-grid';
+}
+
 function getTextRects(node, rects) {
     if (node.nodeType === Node.TEXT_NODE && hasText(node)) {
         const range = new Range();
         range.setStart(node, 0);
         range.setEnd(node, node.textContent.length);
         rects.push(...range.getClientRects());
+        return rects;
+    }
+    if (isInlineVisualLeaf(node)) {
+        const leafRects = [...node.getClientRects()]
+            .filter(r => r.width > 0 && r.height > 0);
+        rects.push(...leafRects);
         return rects;
     }
     for (const child of node.childNodes)

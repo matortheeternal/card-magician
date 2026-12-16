@@ -1,0 +1,30 @@
+front:
+  template: magic/M15/Saga
+  manaCost:
+    __type: ManaCost
+    symbols: 2B
+  name: Scorpion's Torment
+  superType: Enchantment
+  subType: God-Pharaoh Saga
+  rulesText: >-
+    I — Each opponent sacrifices a creature.
+
+    II — Surveil 2.
+
+    III — You may exile three differently named God-Pharaoh Sagas from among
+    permanents you own and control and cards in your graveyard. If you do, meld
+    them into Illusion of the God-Pharaoh.
+
+    Draw two cards, then discard a card.
+
+    Exile a creature card from your graveyard, then create a token that's a copy
+    of that card, except it's a 4/4 black Zombie. It gains haste until end of
+    turn.
+  flavorText: null
+  illustrator: Twilight Sparkle
+  rarity: rare
+  setCode: POM
+  faceSymbol: day
+  collectorNumber: "RB01"
+notes: ""
+tags: []
