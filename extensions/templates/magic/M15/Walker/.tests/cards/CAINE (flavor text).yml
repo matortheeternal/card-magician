@@ -1,0 +1,20 @@
+front:
+  template: magic/M15/Walker
+  name: CAINE
+  manaCost:
+    __type: ManaCost
+    symbols: 4UU
+  superType: Legendary Planeswalker
+  subType: Caine
+  rulesText: |-
+    Whenever you cast a noncreature spell, put a loyalty counter on CAINE.
+    +1: Surveil 2, then draw a card.
+    −3: Return another target nonland permanent to its owner's hand. If you controlled that permanent, untap up to five lands.
+    −10: Target opponent takes two extra turns after this one. You control them during those turns.
+  flavorText: Surveil 2, then draw a card.
+  loyalty: "5"
+  rarity: mythic
+  illustrator: Gabeirg
+  collectorNumber: "MU01"
+notes: ""
+tags: []

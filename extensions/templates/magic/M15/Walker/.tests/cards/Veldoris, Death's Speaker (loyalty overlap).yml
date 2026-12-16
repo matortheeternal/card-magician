@@ -1,0 +1,20 @@
+front:
+  template: magic/M15/Walker
+  name: Veldoris, Death's Speaker
+  manaCost:
+    __type: ManaCost
+    symbols: 1BB
+  superType: Legendary Planeswalker
+  subType: Veldoris
+  rulesText: |-
+    When Veldoris enters, for each opponent, create a 1/1 black Shade Spirit creature token.
+    +1: Until your next turn, whenever a creature you control dies, draw a card.
+    −2: Draw a card. You may sacrifice a creature. If you do, destroy target creature.
+    −5: Exile target creature card from a graveyard. Create a token that's a copy of that card, except it's a 1/1 Shade Spirit that's black in addition to its other colors.
+  flavorText: null
+  loyalty: "3"
+  rarity: mythic
+  illustrator: Jakub Bazyluk
+  collectorNumber: "MB01"
+notes: ""
+tags: []

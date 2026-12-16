@@ -18,9 +18,38 @@ module-container[module="Text"] {
     margin: 0;
     padding: 0;
     line-height: 0.95;
+    --loyalty-cutout-width: 54px;
+    --loyalty-cutout-height: 22px;
+
+    &.flag-padding {
+        --loyalty-cutout-height: 0px;
+    }
 
     p, p:first-child, p:last-child {
         margin: 0.4em 0;
+    }
+
+    &.flag-padding .rules-text {
+        height: auto;
+        flex: 1 0 auto;
+    }
+
+    &[raised] .rules-text {
+        > .walker-ability:last-of-type > .walker-ability-content,
+        > .walker-static-ability:last-of-type {
+            display: flow-root;
+            align-content: center;
+            align-self: stretch;
+            flex: 1;
+
+            &::before {
+                content: "";
+                float: right;
+                width: var(--loyalty-cutout-width);
+                height: 100%;
+                shape-outside: inset(calc(100% - var(--loyalty-cutout-height)) 0 0 0);
+            }
+        }
     }
 }
 
@@ -42,13 +71,13 @@ module-container[module="Text"] {
                 var(--walker-ability-base-bg);
             background-position:
                 31px -7px,
-                31px calc(100% + 16px),
-                31px 6px;
+                31px calc(100% + 8px),
+                31px 11px;
             background-repeat: no-repeat;
             background-size:
-                300px 13px,
+                300px 18px,
                 300px 20px,
-                300px calc(100% - 10px);
+                300px calc(100% - 23px);
         }
 
         &:nth-of-type(even) {

@@ -1,0 +1,19 @@
+front:
+  template: magic/M15/Walker
+  name: Garruk, Mythos Hunter
+  manaCost:
+    __type: ManaCost
+    symbols: 3GG
+  superType: Legendary Planeswalker
+  subType: Garruk
+  rulesText: |-
+    +1: Surveil 1, then you may reveal the top card of your library. If it's a creature card, you may put it into your hand.
+    −2: Target creature you control fights up to one target creature you don't control.
+    −6: Create a 3/3 green Beast creature token for each creature card in your graveyard and each creature card you own in exile.
+  flavorText: null
+  loyalty: "4"
+  rarity: mythic
+  illustrator: Stu Harrington
+  collectorNumber: "MG01"
+notes: ""
+tags: []

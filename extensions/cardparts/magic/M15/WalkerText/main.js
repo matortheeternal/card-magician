@@ -21,6 +21,10 @@ export default class WalkerText extends TextModule {
         return { ...super.rulesTextToolbar, structures };
     }
 
+    static createFields() {
+        return super.createFields().filter(field => field.id !== 'flavorText');
+    }
+
     async init(card) {
         await super.init(card);
         this.onTextResize = this.onTextResize.debounce(100);
@@ -29,6 +33,15 @@ export default class WalkerText extends TextModule {
     get structureConverters() {
         return [AbilityConverter];
     }
+
+    getAvoidSelectors(card) {
+        return [
+            ...super.getAvoidSelectors(card),
+            `module-container[module='Loyalty']`
+        ];
+    }
+
+    async renderFlavorHTML() {}
 
     getAbilityRects(textElement) {
         const abilities = textElement.querySelectorAll(ABILITY_SELECTOR);
@@ -52,6 +65,19 @@ export default class WalkerText extends TextModule {
             if (!event.detail?.classList?.contains('text')) return;
             this.onTextResize(event);
         });
+    }
+
+    render(card) {
+        return (
+            `<auto-fit-text
+               ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}
+               class="${this.getTextClassName(card)}"
+               avoid="${this.getAvoidSelectors(card).join('; ')}"
+               style="${this.getTextStyle(card)}"
+              >
+                <div class="rules-text">${card.rulesHTML}</div>
+            </auto-fit-text>`
+        );
     }
 
     async styles() {
