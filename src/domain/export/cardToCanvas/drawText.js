@@ -82,12 +82,46 @@ function getTextUnits(textNode) {
     return textUnits;
 }
 
-function getMinimumOffset(rects) {
-    return rects.reduce((min, rect) => {
-        min.x = Math.min(rect.left, min.x);
-        min.y = Math.min(rect.top, min.y);
-        return min;
-    }, { x: Number.MAX_VALUE, y: Number.MAX_VALUE });
+const OVERFLOW_EPSILON = 0.5;
+const ELLIPSIS = '…';
+
+function getBounds(rects) {
+    return rects.reduce((bounds, rect) => {
+        bounds.x = Math.min(rect.left, bounds.x);
+        bounds.y = Math.min(rect.top, bounds.y);
+        bounds.right = Math.max(rect.right, bounds.right);
+        return bounds;
+    }, { x: Number.MAX_VALUE, y: Number.MAX_VALUE, right: -Number.MAX_VALUE });
+}
+
+function isOverflowClipped(value) {
+    return value === 'hidden' || value === 'clip';
+}
+
+function findEllipsisBox(textNode, style) {
+    let el = textNode.parentElement;
+    let elStyle = style;
+    while (el) {
+        if (isOverflowClipped(elStyle.overflowX))
+            return elStyle.textOverflow === 'ellipsis' ? { el, style: elStyle } : null;
+        if (elStyle.display !== 'inline') return null;
+        el = el.parentElement;
+        if (el) elStyle = getComputedStyle(el);
+    }
+    return null;
+}
+
+function getContentRight(el, style) {
+    const rect = el.getBoundingClientRect();
+    const borderRight = parseFloat(style.borderRightWidth) || 0;
+    const paddingRight = parseFloat(style.paddingRight) || 0;
+    return rect.right - borderRight - paddingRight;
+}
+
+function transformText(text, style) {
+    if (style.textTransform === 'uppercase') return text.toUpperCase();
+    if (style.textTransform === 'lowercase') return text.toLowerCase();
+    return text;
 }
 
 const baselines = new Map();
@@ -99,20 +133,43 @@ function computeBaseline(ctx) {
     return baseline;
 }
 
+function getEllipsisLimit(ctx, textNode, style, segments) {
+    const ellipsisBox = findEllipsisBox(textNode, style);
+    if (!ellipsisBox) return null;
+    const contentRight = getContentRight(ellipsisBox.el, ellipsisBox.style);
+    const maxRight = segments.reduce(
+        (max, { rects }) => Math.max(max, getBounds(rects).right),
+        -Infinity
+    );
+    if (maxRight <= contentRight + OVERFLOW_EPSILON) return null;
+    return { contentRight, cutoffX: contentRight - ctx.measureText(ELLIPSIS).width };
+}
+
+function drawEllipsis(ctx, limit, x, lastRight, y, baseline, rootRect) {
+    if (x >= limit.contentRight) return;
+    const ellipsisX = lastRight ?? x;
+    ctx.fillText(ELLIPSIS, ellipsisX - rootRect.left, y - rootRect.top + baseline);
+}
+
 export function drawText(ctx, textNode, style, rootRect) {
     if (!hasText(textNode)) return;
     applyFontStyle(ctx, style);
     const baseline = computeBaseline(ctx);
     ctx.textBaseline = 'alphabetic';
 
-    const segments = getTextUnits(textNode);
+    const segments = getTextUnits(textNode).filter(({ rects }) => rects.length > 0);
+    if (!segments.length) return;
+
+    const limit = getEllipsisLimit(ctx, textNode, style, segments);
+    let lastRight = null;
     for (const { rects, start, end } of segments) {
-        let text = textNode.nodeValue.substring(start, end);
-        if (style.textTransform === 'uppercase')
-            text = text.toUpperCase();
-        if (style.textTransform === 'lowercase')
-            text = text.toLowerCase();
-        const { x, y } = getMinimumOffset(rects);
+        const { x, y, right } = getBounds(rects);
+        if (limit && right > limit.cutoffX + OVERFLOW_EPSILON) {
+            drawEllipsis(ctx, limit, x, lastRight, y, baseline, rootRect);
+            break;
+        }
+        const text = transformText(textNode.nodeValue.substring(start, end), style);
         ctx.fillText(text, x - rootRect.left, y - rootRect.top + baseline);
+        lastRight = right;
     }
 }

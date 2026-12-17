@@ -1,0 +1,131 @@
+import { cardToCanvas } from './cardToCanvas.js';
+
+function createCardFace(html, css = '') {
+    const face = document.createElement('cm-card-face');
+    face.style.display = 'block';
+    face.style.width = '200px';
+    face.style.height = '60px';
+    const shadow = face.shadowRoot || face.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `<style>${css}</style>${html}`;
+    document.body.appendChild(face);
+    return face;
+}
+
+function countDifferingPixels(canvasA, canvasB, width, height, threshold = 20) {
+    const dataA = canvasA.getContext('2d').getImageData(0, 0, width, height).data;
+    const dataB = canvasB.getContext('2d').getImageData(0, 0, width, height).data;
+    let diff = 0;
+    for (let i = 0; i < dataA.length; i += 4)
+        if (Math.abs(dataA[i] - dataB[i]) > threshold) diff++;
+    return diff;
+}
+
+function hasNonBlackPixels(canvas, x, y, width, height) {
+    const ctx = canvas.getContext('2d');
+    const { data } = ctx.getImageData(x, y, width, height);
+    for (let i = 0; i < data.length; i += 4)
+        if (data[i] > 20 || data[i + 1] > 20 || data[i + 2] > 20) return true;
+    return false;
+}
+
+describe('cardToCanvas overflow and ellipsis', () => {
+    let face;
+
+    afterEach(() => {
+        face?.remove();
+        face = null;
+    });
+
+    it('clips child elements outside an overflow: hidden container', async () => {
+        face = createCardFace(
+            '<div class="clip"><div class="wide"></div></div>',
+            `
+            .clip { width: 80px; height: 40px; overflow: hidden; }
+            .wide { width: 180px; height: 40px; background: #ffffff; }
+            `
+        );
+
+        const canvas = await cardToCanvas(face, { scale: 1 });
+        expect(hasNonBlackPixels(canvas, 10, 10, 60, 20)).toBeTrue();
+        expect(hasNonBlackPixels(canvas, 90, 10, 80, 20)).toBeFalse();
+    });
+
+    it('truncates overflowing text with ellipsis when text-overflow: ellipsis is set',
+       async () => {
+           face = createCardFace(
+               '<div class="box">ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</div>',
+               `
+               .box {
+                   width: 70px;
+                   font: 14px sans-serif;
+                   color: #ffffff;
+                   white-space: nowrap;
+                   overflow: hidden;
+                   text-overflow: ellipsis;
+               }
+               `
+           );
+
+           const canvas = await cardToCanvas(face, { scale: 1 });
+           expect(hasNonBlackPixels(canvas, 0, 0, 70, 30)).toBeTrue();
+           expect(hasNonBlackPixels(canvas, 74, 0, 120, 30)).toBeFalse();
+
+           const clippedFace = createCardFace(
+               '<div class="box">ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</div>',
+               `
+               .box {
+                   width: 70px;
+                   font: 14px sans-serif;
+                   color: #ffffff;
+                   white-space: nowrap;
+                   overflow: hidden;
+                   text-overflow: clip;
+               }
+               `
+           );
+           try {
+               const clippedCanvas = await cardToCanvas(clippedFace, { scale: 1 });
+               expect(countDifferingPixels(canvas, clippedCanvas, 70, 30, 20))
+                   .toBeGreaterThan(0);
+           } finally {
+               clippedFace.remove();
+           }
+       }
+    );
+
+    it('does not add ellipsis when text fits inside the container', async () => {
+        face = createCardFace(
+            '<div class="box">Hi</div>',
+            `
+            .box {
+                width: 120px;
+                font: 14px sans-serif;
+                color: #ffffff;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            `
+        );
+        const plainFace = createCardFace(
+            '<div class="box">Hi</div>',
+            `
+            .box {
+                width: 120px;
+                font: 14px sans-serif;
+                color: #ffffff;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: clip;
+            }
+            `
+        );
+        try {
+            const canvasA = await cardToCanvas(face, { scale: 1 });
+            const canvasB = await cardToCanvas(plainFace, { scale: 1 });
+            expect(countDifferingPixels(canvasA, canvasB, 120, 30, 5)).toBe(0);
+        } finally {
+            plainFace.remove();
+        }
+    });
+});

@@ -25,11 +25,46 @@ function getZIndex(style) {
     return style.position !== 'static' ? 0.5 : 0;
 }
 
-async function paintNode(node, style, ctx, rootRect) {
-    if (isHidden(node, style)) return;
-    if (style.background !== 'none')
-        await drawBackground(ctx, node, style, rootRect);
-    drawBorder(ctx, node, style, rootRect);
+const UNBOUNDED_CLIP = 1e6;
+
+function isOverflowClipped(value) {
+    return value === 'hidden' || value === 'clip';
+}
+
+function clipsOverflow(style) {
+    return isOverflowClipped(style.overflowX) || isOverflowClipped(style.overflowY);
+}
+
+function clipAxis(clipped, start, size, startBorder, endBorder) {
+    if (!clipped) return { start: -UNBOUNDED_CLIP, size: UNBOUNDED_CLIP * 2 };
+    return {
+        start: start + startBorder,
+        size: Math.max(0, size - startBorder - endBorder)
+    };
+}
+
+function applyOverflowClip(ctx, node, style, rootRect) {
+    const rect = node.getBoundingClientRect();
+    const x = clipAxis(
+        isOverflowClipped(style.overflowX),
+        rect.left - rootRect.left,
+        rect.width,
+        parseFloat(style.borderLeftWidth) || 0,
+        parseFloat(style.borderRightWidth) || 0
+    );
+    const y = clipAxis(
+        isOverflowClipped(style.overflowY),
+        rect.top - rootRect.top,
+        rect.height,
+        parseFloat(style.borderTopWidth) || 0,
+        parseFloat(style.borderBottomWidth) || 0
+    );
+    ctx.beginPath();
+    ctx.rect(x.start, y.start, x.size, y.size);
+    ctx.clip();
+}
+
+async function paintNodeContent(node, style, ctx, rootRect) {
     if (node instanceof SVGElement)
         await drawSvg(ctx, node, rootRect);
     if (node instanceof Image)
@@ -52,31 +87,65 @@ function resolveChildNodes(parent) {
     return childNodes;
 }
 
+function applyNodeState(ctx, transforms, node, style) {
+    const opacity = parseFloat(style.opacity);
+    if (!isNaN(opacity) && opacity < 1)
+        ctx.globalAlpha *= opacity;
+
+    const transform = transforms.get(node)?.transform || 'none';
+    if (transform !== 'none') {
+        const mtx = transforms.get(node).resolvedTransform;
+        ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.e, mtx.f);
+    }
+}
+
+function getContainingBlock(el, style) {
+    if (style.position === 'fixed') return null;
+    if (style.position !== 'absolute') return el.parentElement;
+    let cur = el.parentElement;
+    while (cur && getComputedStyle(cur).position === 'static')
+        cur = cur.parentElement;
+    return cur;
+}
+
+function applyAncestorClips(ctx, transforms, node, style, rootRect) {
+    let cur = getContainingBlock(node, style);
+    while (cur) {
+        const curStyle = getComputedStyle(cur);
+        if (createsStackingContext(transforms, cur, curStyle)) break;
+        if (clipsOverflow(curStyle))
+            applyOverflowClip(ctx, cur, curStyle, rootRect);
+        cur = getContainingBlock(cur, curStyle);
+    }
+}
+
+async function paintElement(transforms, { node, style }, ctx, rootRect) {
+    if (isHidden(node, style)) return;
+    ctx.save();
+    applyAncestorClips(ctx, transforms, node, style, rootRect);
+    applyNodeState(ctx, transforms, node, style);
+
+    if (style.background !== 'none')
+        await drawBackground(ctx, node, style, rootRect);
+    drawBorder(ctx, node, style, rootRect);
+    if (clipsOverflow(style))
+        applyOverflowClip(ctx, node, style, rootRect);
+
+    await paintNodeContent(node, style, ctx, rootRect);
+    if (node.children.length && createsStackingContext(transforms, node, style))
+        await paintChildren(transforms, node, ctx, rootRect);
+
+    ctx.restore();
+}
+
 async function paintElements(transforms, groupedNodes, ctx, rootRect) {
     const nodes = Array.from(groupedNodes.keys())
         .sort((a, b) => a - b)
         .map(key => groupedNodes.get(key))
         .flat();
 
-    for (const { node, style } of nodes) {
-        ctx.save();
-
-        const opacity = parseFloat(style.opacity);
-        if (!isNaN(opacity) && opacity < 1)
-            ctx.globalAlpha *= opacity;
-
-        const transform = transforms.get(node)?.transform || 'none';
-        if (transform !== 'none') {
-            const mtx = transforms.get(node).resolvedTransform;
-            ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.e, mtx.f);
-        }
-
-        await paintNode(node, style, ctx, rootRect);
-        if (node.children.length && createsStackingContext(transforms, node, style))
-            await paintChildren(transforms, node, ctx, rootRect);
-
-        ctx.restore();
-    }
+    for (const element of nodes)
+        await paintElement(transforms, element, ctx, rootRect);
 }
 
 function createsStackingContext(transforms, node, style) {
