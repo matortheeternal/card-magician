@@ -82,7 +82,7 @@ describe('Project loading', () => {
 
         expect(project.defaultBackImage).toBeUndefined();
         expect(project.backImage.imageUrl).toBeNull();
-        expect(project.backImageUrl).toBe('/extensions/games/magic/assets/back.png');
+        expect(project.backImageUrl).toBe('/extensions/games/magic/assets/back.webp');
 
         await project.save();
         const saved = await YAMLSerializer.load(project.filePath);
@@ -103,6 +103,6 @@ describe('Project loading', () => {
         loaded.backImage = new ImageFieldValue();
         await loaded.save();
         expect(await platform.checkFileExists(loaded.backImagePath)).toBe(false);
-        expect(loaded.backImageUrl).toBe('/extensions/games/magic/assets/back.png');
+        expect(loaded.backImageUrl).toBe('/extensions/games/magic/assets/back.webp');
     });
 });

@@ -17,7 +17,7 @@ export default class BaseSymbolFaces {
     static async load(loadAsset) {
         const faces = new this();
         const glyph = async name =>
-            new ImageGlyph(await loadAsset(`symbols/glyphs/${name}.png`));
+            new ImageGlyph(await loadAsset(`symbols/glyphs/${name}.webp`));
         for (const [id, color] of Object.entries(baseColors))
             faces.#colors.set(id, { color, glyph: await glyph(id.toLowerCase()) });
         faces.generic = { color: COLORLESS, glyph: await glyph('2') };

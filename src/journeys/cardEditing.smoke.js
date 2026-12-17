@@ -167,7 +167,7 @@ describe('Card editing', () => {
            for (const color of 'WUBRG') {
                const glyph = button(`Insert symbol {H/${color}}`).querySelector('.sym');
                expect(glyph.style.backgroundImage)
-                   .toContain(`/symbols/flat/phyrexian/${color.toLowerCase()}.png`);
+                   .toContain(`/symbols/flat/phyrexian/${color.toLowerCase()}.webp`);
            }
            await cmTest.click(button('Insert symbol {H/W}'));
            expect(rules.value).toBe('{W}{W/U}{H/W} a card.');

@@ -4,7 +4,7 @@ import NoMask from './NoMask.js';
 const L = localize('game-magic-stamps');
 
 const shape = (id, name, backing) => new ShapeMask({
-    id, name, backing, shapePath: `stamps/masks/${id}.png`
+    id, name, backing, shapePath: `stamps/masks/${id}.webp`
 });
 
 export default [

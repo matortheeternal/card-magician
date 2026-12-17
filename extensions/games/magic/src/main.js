@@ -142,7 +142,7 @@ export default class MagicTheGathering extends CardMagicianGame {
     }
 
     get defaultBackImage() {
-        return '/' + this.resolveAsset('back.png');
+        return '/' + this.resolveAsset('back.webp');
     }
 
     get printSize() {

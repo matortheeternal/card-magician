@@ -118,9 +118,9 @@ describe('Custom mana symbols', () => {
             expect(result.oversized).withContext(text).toBeTrue();
             expect(decodeSvg(result)).withContext(text).toContain('fill="#ff8800"');
         }
-        expect(decodeSvg(artwork('{W/O}'))).toContain('symbols/glyphs/w.png');
-        expect(decodeSvg(artwork('{2/O}'))).toContain('symbols/glyphs/2.png');
-        expect(decodeSvg(artwork('{O/H}'))).toContain('symbols/glyphs/h.png');
+        expect(decodeSvg(artwork('{W/O}'))).toContain('symbols/glyphs/w.webp');
+        expect(decodeSvg(artwork('{2/O}'))).toContain('symbols/glyphs/2.webp');
+        expect(decodeSvg(artwork('{O/H}'))).toContain('symbols/glyphs/h.webp');
     });
 
     it('uses a non-mana symbol image as is', async () => {

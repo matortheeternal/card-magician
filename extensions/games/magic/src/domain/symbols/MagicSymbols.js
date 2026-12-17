@@ -68,7 +68,7 @@ export default class MagicSymbols {
         const artwork = this.game.customManaSymbols?.artwork(symbol, 'flat');
         if (artwork) return artwork.url;
         const key = HYBRID_PREFIX[symbol.type] + getKey(symbol);
-        return '/' + this.game.resolveAsset(`symbols/flat/hybrid2/${key}.png`);
+        return '/' + this.game.resolveAsset(`symbols/flat/hybrid2/${key}.webp`);
     }
 
     resolveColorSymbolIcon(colorId) {

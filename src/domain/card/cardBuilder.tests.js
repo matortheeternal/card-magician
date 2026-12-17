@@ -15,9 +15,9 @@ describe('Card faces', () => {
             expect(face.hasNoText()).toBeTrue();
             const symbols = face.parseSymbols('{W}');
             expect(face.symbolsToHTML(symbols))
-                .toContain('/assets/symbols/flat/single/w.png');
+                .toContain('/assets/symbols/flat/single/w.webp');
             expect(face.resolveColorSymbolIcon('w'))
-                .toContain('/assets/symbols/flat/single/w.png');
+                .toContain('/assets/symbols/flat/single/w.webp');
             expect(Object.keys(face)).not.toContain('parseSymbols');
             initialized.push(face);
         });

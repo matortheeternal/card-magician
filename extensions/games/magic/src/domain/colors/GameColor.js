@@ -19,6 +19,6 @@ export default class GameColor {
     }
 
     get icon() {
-        return '/' + this.game.resolveAsset(`symbols/flat/single/${this.key}.png`);
+        return '/' + this.game.resolveAsset(`symbols/flat/single/${this.key}.webp`);
     }
 }

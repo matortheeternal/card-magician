@@ -18,30 +18,30 @@ const imagePathAdapters = [{
         return sym.type === 'colorlessPhyrexianMana'
             || sym.type === 'coloredPhyrexianMana';
     },
-    resolve: (sym, size) => `${size}/phyrexian/${getKey(sym)}.png`
+    resolve: (sym, size) => `${size}/phyrexian/${getKey(sym)}.webp`
 }, {
     match: sym => sym.type === 'colorlessHybridMana',
-    resolve: (sym, size) => `${size}/hybrid2/c${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/hybrid2/c${getKey(sym)}.webp`,
     oversized: true,
 }, {
     match: sym => sym.type === 'genericHybridMana',
-    resolve: (sym, size) => `${size}/hybrid2/2${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/hybrid2/2${getKey(sym)}.webp`,
     oversized: true,
 }, {
     match: sym => sym.type === 'fiveColorHybridMana',
-    resolve: (sym, size) => `${size}/hybrid5/wubrg.png`,
+    resolve: (sym, size) => `${size}/hybrid5/wubrg.webp`,
     oversized: true,
 }, {
     match: sym => sym.type === 'threeColorHybridMana',
-    resolve: (sym, size) => `${size}/hybrid3/${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/hybrid3/${getKey(sym)}.webp`,
     oversized: true,
 }, {
     match: sym => sym.type === 'twoColorHybridMana',
-    resolve: (sym, size) => `${size}/hybrid2/${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/hybrid2/${getKey(sym)}.webp`,
     oversized: true,
 }, {
     match: sym => sym.type === 'halfMana',
-    resolve: (sym, size) => `${size}/half/${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/half/${getKey(sym)}.webp`,
 }, {
     match: sym => {
         if (sym.type === 'variableMana') return true;
@@ -49,20 +49,20 @@ const imagePathAdapters = [{
         const num = parseInt(sym.raw);
         return (num >= 0) && (num <= 20);
     },
-    resolve: (sym, size) => `${size}/num/${sym.raw.toLowerCase()}.png`,
+    resolve: (sym, size) => `${size}/num/${sym.raw.toLowerCase()}.webp`,
 }, {
     match: sym => {
         return (sym.type === 'typedMana' && sym.raw.toLowerCase() === 's')
             || (sym.type === 'colorlessMana')
             || (sym.type === 'coloredMana');
     },
-    resolve: (sym, size) => `${size}/single/${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/single/${getKey(sym)}.webp`,
 }, {
     match: sym => sym.type === 'energy',
-    resolve: () => `flat/single/e.png`
+    resolve: () => `flat/single/e.webp`
 }, {
     match: sym => sym.type === 'tap' || sym.type === 'untap',
-    resolve: (sym, size) => `${size}/tap/${getKey(sym)}.png`,
+    resolve: (sym, size) => `${size}/tap/${getKey(sym)}.webp`,
 }];
 
 const symbolAbbr = (imageUrl, text = '', oversized = false) => {
@@ -83,7 +83,7 @@ function noSymbol(sym) {
 }
 
 function circleWithText(ctx, sym, size) {
-    const circleUrl = ctx.resolveAsset(`symbols/${size}/circle.png`);
+    const circleUrl = ctx.resolveAsset(`symbols/${size}/circle.webp`);
     return symbolAbbr(circleUrl, sym.raw.toUpperCase());
 }
 

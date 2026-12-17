@@ -27,9 +27,9 @@ describe('Magic game symbols', () => {
         const parsed = face.parseSymbols('{W}{2}', false);
         expect(parsed.map(symbol => symbol.raw)).toEqual(['W', '2']);
         expect(face.symbolsToHTML(parsed, true))
-            .toContain('games/magic/assets/symbols/tall/single/w.png');
+            .toContain('games/magic/assets/symbols/tall/single/w.webp');
         expect(face.resolveColorSymbolIcon('w'))
-            .toBe('/games/magic/assets/symbols/flat/single/w.png');
+            .toBe('/games/magic/assets/symbols/flat/single/w.webp');
         expect({ ...face }).toEqual({});
         symbols.initializeCardFace(face);
         expect(face.parseSymbols('{T}')[0].type).toBe('tap');
@@ -48,7 +48,7 @@ describe('Magic game symbols', () => {
         for (const [useTall, size] of [[false, 'flat'], [true, 'tall']]) {
             const html = symbols.symbolsToHTML(parsed, useTall);
             for (const path of ['num/2', 'hybrid2/wu', 'tap/t', 'tap/q'])
-                expect(html).toContain(`games/magic/assets/symbols/${size}/${path}.png`);
+                expect(html).toContain(`games/magic/assets/symbols/${size}/${path}.webp`);
             expect(html).toContain('class="sym oversized"');
         }
     });
@@ -57,7 +57,7 @@ describe('Magic game symbols', () => {
         const html = symbols.symbolsToHTML([
             { type: 'custom', raw: 'a', colors: [] }
         ]);
-        expect(html).toContain('games/magic/assets/symbols/flat/circle.png');
+        expect(html).toContain('games/magic/assets/symbols/flat/circle.webp');
         expect(html).toContain('>A</abbr>');
     });
 
@@ -75,7 +75,7 @@ describe('Magic game symbols', () => {
         );
         expect(html).toContain('class="sym oversized"');
         expect(html).toContain(`url('k.png')`);
-        expect(html).not.toContain('single/o.png');
+        expect(html).not.toContain('single/o.webp');
         expect(html).not.toContain('hybrid2');
     });
 
@@ -92,13 +92,13 @@ describe('Magic game symbols', () => {
     it('uses individual icons for multicolor cards and one for hybrid mana', () => {
         const paths = cost => symbols.cardColorIcons({ front: { manaCost: cost } });
         const root = '/games/magic/assets/symbols/flat';
-        const whiteBlue = [`${root}/single/w.png`, `${root}/single/u.png`];
+        const whiteBlue = [`${root}/single/w.webp`, `${root}/single/u.webp`];
         expect(paths('{U}{W}')).toEqual(whiteBlue);
-        expect(paths('{W/U}{W/U}')).toEqual([`${root}/hybrid2/wu.png`]);
+        expect(paths('{W/U}{W/U}')).toEqual([`${root}/hybrid2/wu.webp`]);
         expect(paths('{W/U}{W}')).toEqual(whiteBlue);
-        expect(paths('{2/W}')).toEqual([`${root}/hybrid2/2w.png`]);
-        expect(paths('{C/W}')).toEqual([`${root}/hybrid2/cw.png`]);
-        expect(paths('{3}')).toEqual([`${root}/single/c.png`]);
+        expect(paths('{2/W}')).toEqual([`${root}/hybrid2/2w.webp`]);
+        expect(paths('{C/W}')).toEqual([`${root}/hybrid2/cw.webp`]);
+        expect(paths('{3}')).toEqual([`${root}/single/c.webp`]);
     });
 
     it('includes custom colors in card icons, after the base colors', async () => {
@@ -108,7 +108,7 @@ describe('Magic game symbols', () => {
         await customManaSymbols.refresh();
         const paths = cost => symbols.cardColorIcons({ front: { manaCost: cost } });
         const [white, orange] = paths('{O}{W}');
-        expect(white).toBe('/games/magic/assets/symbols/flat/single/w.png');
+        expect(white).toBe('/games/magic/assets/symbols/flat/single/w.webp');
         expect(atob(orange.split(',')[1])).toContain('fill="#ff8800"');
         const [hybrid, ...rest] = paths('{W/O}{W/O}');
         expect(rest).toEqual([]);
@@ -118,7 +118,7 @@ describe('Magic game symbols', () => {
     it('resolves statistics icons without a cardpart dependency', () => {
         for (const color of ['w', 'u', 'b', 'r', 'g', 'c']) {
             expect(symbols.resolveColorSymbolIcon(color)).toBe(
-                `/games/magic/assets/symbols/flat/single/${color}.png`
+                `/games/magic/assets/symbols/flat/single/${color}.webp`
             );
         }
         expect(symbols.resolveColorSymbolIcon('m'))

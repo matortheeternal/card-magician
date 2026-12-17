@@ -43,7 +43,7 @@ describe('Magic colors', () => {
         expect(colors.get('W')).toEqual(jasmine.objectContaining({
             id: 'W', tone: 'white', tagStyle: 'ivory', chartColor: '#e8dca4'
         }));
-        expect(colors.icon('w')).toBe('/assets/symbols/flat/single/w.png');
+        expect(colors.icon('w')).toBe('/assets/symbols/flat/single/w.webp');
         expect(colors.icon('m')).toBe('/assets/multicolor.svg');
         expect(colors.name('c')).toBe('Colorless');
         expect(colors.multicolor.tagStyle).toBe('neutral');
@@ -53,6 +53,6 @@ describe('Magic colors', () => {
     it('falls back for keys it does not know', () => {
         expect(colors.get('z')).toBeNull();
         expect(colors.name('z')).toBe('Z');
-        expect(colors.icon('z')).toBe('/assets/symbols/flat/single/z.png');
+        expect(colors.icon('z')).toBe('/assets/symbols/flat/single/z.webp');
     });
 });
