@@ -7,10 +7,10 @@ import FooterColor from './mixins/FooterColor.js';
 import LevelArrows from './mixins/LevelArrows.js';
 
 const ART_SIZES = {
-    standard: { width: 311, height: 228, mask: 'shifted_standard.png' },
-    extended: { width: 311, height: 408, mask: 'shifted_extended.png' },
-    frameless: { width: 340, height: 488, mask: 'shifted_fullart.png' },
-    borderless: { width: 375, height: 523, mask: 'shifted_fullart.png' },
+    standard: { width: 311, height: 228, mask: 'shifted_standard.webp' },
+    extended: { width: 311, height: 408, mask: 'shifted_extended.webp' },
+    frameless: { width: 340, height: 488, mask: 'shifted_fullart.webp' },
+    borderless: { width: 375, height: 523, mask: 'shifted_fullart.webp' },
 };
 
 export default class ShiftedFrame extends ClassicCardFrame.with(
@@ -48,7 +48,7 @@ export default class ShiftedFrame extends ClassicCardFrame.with(
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'shifted.png';
+        return 'shifted.webp';
     }
 
     resolveBorder(card) {
@@ -70,7 +70,7 @@ export default class ShiftedFrame extends ClassicCardFrame.with(
 
     /* --- LEVELS --- */
     getPtMult(level) {
-        return this.resolveAssetPath(`mask/shifted/ptmult_${level}.png`);
+        return this.resolveAssetPath(`mask/shifted/ptmult_${level}.webp`);
     }
 
     /* --- TYPOGRAPHY --- */

@@ -184,7 +184,7 @@ export default class CardFrame {
     }
 
     get multicolorBlendMaskUrl() {
-        return `${this.blendMaskFolder}/blend_multicolor.png`;
+        return `${this.blendMaskFolder}/blend_multicolor.webp`;
     }
 
     get useHybridBlend() {
@@ -194,7 +194,7 @@ export default class CardFrame {
     }
 
     get hybridBlendMaskUrl() {
-        return `${this.blendMaskFolder}/blend_hybrid.png`;
+        return `${this.blendMaskFolder}/blend_hybrid.webp`;
     }
 
     get useArtifactBlend() {
@@ -202,7 +202,7 @@ export default class CardFrame {
     }
 
     get artifactBlendMaskUrl() {
-        return `${this.blendMaskFolder}/blend_artifact.png`;
+        return `${this.blendMaskFolder}/blend_artifact.webp`;
     }
 
     coloredBlend(folder, card, options = {}) {

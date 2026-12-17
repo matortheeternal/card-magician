@@ -15,7 +15,7 @@ export default class WalkerFrame extends CardFrame.with(
     StampNotch,
 ) {
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     static matches() {
@@ -42,8 +42,8 @@ export default class WalkerFrame extends CardFrame.with(
     get frameMaskFilename() {
         // tall walkers don't support fullart
         if (this.frameHeight === 'tall')
-            return 'base.png';
-        return this.card.artSize === 'borderless' ? 'full.png' : 'base.png';
+            return 'base.webp';
+        return this.card.artSize === 'borderless' ? 'full.webp' : 'base.webp';
     }
 
     get frameBlendMaskFolder() {

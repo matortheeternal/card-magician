@@ -53,7 +53,7 @@ export default class M20TokenFrame extends CardFrame.with(
 
     // --- FRAME RESOLUTION ---
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameFolder() {
@@ -61,7 +61,7 @@ export default class M20TokenFrame extends CardFrame.with(
     }
 
     get frameMaskFilename() {
-        return `${this.frameHeight}.png`;
+        return `${this.frameHeight}.webp`;
     }
 
     get frameHasLandTemplates() {
@@ -78,7 +78,7 @@ export default class M20TokenFrame extends CardFrame.with(
 
     // --- TRIM MASKS ---
     get trimMaskFilename() {
-        return `${this.frameHeight}.png`;
+        return `${this.frameHeight}.webp`;
     }
 
     get frameMaskFolder() {

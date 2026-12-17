@@ -10,7 +10,7 @@ export default class RoomFrame extends CardFrame.with(Frame, Border) {
     }
 
     get borderMaskFilename() {
-        return 'room.png';
+        return 'room.webp';
     }
 
     resolveAssetPath(path) {
@@ -29,7 +29,7 @@ export default class RoomFrame extends CardFrame.with(Frame, Border) {
 
     roomImage(subcard, blendCoords) {
         return this.forSubcard(subcard).resolveColored(this.frameFolder, subcard, {
-            ext: '.png', blendCoords
+            ext: '.webp', blendCoords
         });
     }
 

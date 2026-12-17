@@ -26,7 +26,7 @@ export default class LandFrame extends CardFrame.with(
     }
 
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameSubFolder() {

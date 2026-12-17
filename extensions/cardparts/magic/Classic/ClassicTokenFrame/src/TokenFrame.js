@@ -32,7 +32,7 @@ export default class TokenFrame extends GradientCardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'token.png';
+        return 'token.webp';
     }
 
     get frameHasLandTemplates() {
@@ -49,7 +49,7 @@ export default class TokenFrame extends GradientCardFrame.with(
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'token.png';
+        return 'token.webp';
     }
 
     /* --- TYPOGRAPHY --- */

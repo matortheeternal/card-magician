@@ -30,7 +30,7 @@ export default class AdventureSpotlightFrame extends CardFrame.with(
     }
 
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameFolder() {
@@ -47,7 +47,7 @@ export default class AdventureSpotlightFrame extends CardFrame.with(
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'base.png';
+        return 'base.webp';
     }
 
     /* --- PT --- */

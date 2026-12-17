@@ -1,6 +1,6 @@
 const FrameMixin = {
     get frameExt() {
-        return '.jpg';
+        return '.webp';
     },
 
     get frameMaskFolder() {

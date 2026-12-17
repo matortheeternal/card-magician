@@ -4,7 +4,7 @@ const TrimMasksMixin = {
     },
 
     get trimMaskFilename() {
-        return 'standard.png';
+        return 'standard.webp';
     },
 
     get trimMaskFolder() {

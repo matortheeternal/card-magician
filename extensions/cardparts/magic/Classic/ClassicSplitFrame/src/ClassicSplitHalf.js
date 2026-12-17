@@ -14,7 +14,7 @@ export default class ClassicSplitHalf extends GradientCardFrame.with(
 
     /* --- LANDS --- */
     get landTrimMaskUrl() {
-        return `${this.frameBlendMaskFolder}/blend_land.png`;
+        return `${this.frameBlendMaskFolder}/blend_land.webp`;
     }
 
     coloredBlend(folder, card, options) {

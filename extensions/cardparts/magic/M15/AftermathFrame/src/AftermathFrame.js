@@ -28,14 +28,14 @@ export default class AftermathFrame extends CardFrame.with(
     }
 
     get borderMaskUrl() {
-        return this.resolveAftermathAssetPath('mask/border/base.png');
+        return this.resolveAftermathAssetPath('mask/border/base.webp');
     }
 
     resolveHalfFrame(side, half) {
         const frameFolder = this.resolveAftermathAssetPath(`frame/${side}`);
         const halfFrame = this.forSubcard(half);
         const image = halfFrame.coloredBlend(frameFolder, halfFrame.card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.resolveAftermathAssetPath(`mask/${side}`),
             hasLandTemplates: true
         });

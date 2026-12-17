@@ -13,6 +13,6 @@ export default class SplitCardFrame extends ClassicCardFrame.with(Border) {
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'split.png';
+        return 'split.webp';
     }
 }

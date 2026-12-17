@@ -120,9 +120,9 @@ describe('ColorIndicatorModule.getIndicatorImage', () => {
         expect(blends.length).toBe(2);
         expect(blends[0].base).toBe('/assets/indicator/r.png');
         expect(blends[0].overlay).toBe('/assets/indicator/w.png');
-        expect(blends[0].mask).toBe('/assets/masks/3_1.png');
+        expect(blends[0].mask).toBe('/assets/masks/3_1.webp');
         expect(blends[1].overlay).toBe('/assets/indicator/b.png');
-        expect(blends[1].mask).toBe('/assets/masks/3_2.png');
+        expect(blends[1].mask).toBe('/assets/masks/3_2.webp');
     });
 
     it('composes 4-color indicators in canonical order with 4_* masks', async () => {
@@ -133,11 +133,11 @@ describe('ColorIndicatorModule.getIndicatorImage', () => {
         expect(blends.length).toBe(3);
         expect(blends[0].base).toBe('/assets/indicator/g.png');
         expect(blends[0].overlay).toBe('/assets/indicator/w.png');
-        expect(blends[0].mask).toBe('/assets/masks/4_1.png');
+        expect(blends[0].mask).toBe('/assets/masks/4_1.webp');
         expect(blends[1].overlay).toBe('/assets/indicator/u.png');
-        expect(blends[1].mask).toBe('/assets/masks/4_2.png');
+        expect(blends[1].mask).toBe('/assets/masks/4_2.webp');
         expect(blends[2].overlay).toBe('/assets/indicator/b.png');
-        expect(blends[2].mask).toBe('/assets/masks/4_3.png');
+        expect(blends[2].mask).toBe('/assets/masks/4_3.webp');
     });
 
     it('composes 5-color WUBRG indicators with 5_* masks', async () => {
@@ -154,10 +154,10 @@ describe('ColorIndicatorModule.getIndicatorImage', () => {
             '/assets/indicator/g.png',
         ]);
         expect(blends.map(b => b.mask)).toEqual([
-            '/assets/masks/5_1.png',
-            '/assets/masks/5_2.png',
-            '/assets/masks/5_3.png',
-            '/assets/masks/5_4.png',
+            '/assets/masks/5_1.webp',
+            '/assets/masks/5_2.webp',
+            '/assets/masks/5_3.webp',
+            '/assets/masks/5_4.webp',
         ]);
     });
 

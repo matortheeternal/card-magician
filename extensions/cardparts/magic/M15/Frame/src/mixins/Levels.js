@@ -21,7 +21,7 @@ const LevelsMixin = {
     },
 
     async resolveLevel(card, level) {
-        const pathFor = key => `${this.levelsFolder}/${level}/${key}.png`;
+        const pathFor = key => `${this.levelsFolder}/${level}/${key}.webp`;
         const image = coloredAsset(this.ctx, this.getLevelKey(card), pathFor);
         if (!this.transparentLevels) return imageUrl(image);
         const opacityValue = this.transparentLevels[level];

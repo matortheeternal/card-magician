@@ -34,7 +34,7 @@ export default class SagaFrame extends ClassicCardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'saga.png';
+        return 'saga.webp';
     }
 
     get frameHasLandTemplates() {
@@ -62,6 +62,6 @@ export default class SagaFrame extends ClassicCardFrame.with(
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'saga.png';
+        return 'saga.webp';
     }
 }

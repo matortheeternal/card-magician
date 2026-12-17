@@ -14,7 +14,7 @@ export default class M20MechanicFrame extends CardFrame.with(
 
     // --- FRAME ---
     async resolveFrame() {
-        const image = this.resolveMechanicAssetPath('frame.png');
+        const image = this.resolveMechanicAssetPath('frame.webp');
         return this.background('mechanic', image);
     }
 }

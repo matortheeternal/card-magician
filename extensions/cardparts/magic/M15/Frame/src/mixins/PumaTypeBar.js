@@ -10,7 +10,7 @@ const PumaTypeBarMixin = {
     async resolvePumaTypeBar(card) {
         if (!this.showPumaTypeBar) return null;
         const image = this.coloredBlend(this.pumaTypeBarFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             hasLandTemplates: true
         });
         return this.background('puma-type-bar', image);

@@ -87,7 +87,7 @@ async function resolveFrameAssets(FrameClass, cardOverrides) {
 }
 
 function hasAsset(urls, suffix) {
-    return urls.some(url => url.endsWith(suffix));
+    return urls.some(url => url.replace(/\.[^./]+$/, '').endsWith(suffix));
 }
 
 describe('ClearFrame asset resolution', () => {
@@ -121,9 +121,9 @@ describe('ClearFrame asset resolution', () => {
             isTransform: () => true,
         });
 
-        expect(hasAsset(frontUrls, '/frame/standard/x.png')).toBeTrue();
-        expect(hasAsset(backUrls, '/frame/standard/x.png')).toBeTrue();
-        expect(hasAsset(notchedUrls, '/frame/notched/x.png')).toBeTrue();
+        expect(hasAsset(frontUrls, '/frame/standard/x')).toBeTrue();
+        expect(hasAsset(backUrls, '/frame/standard/x')).toBeTrue();
+        expect(hasAsset(notchedUrls, '/frame/notched/x')).toBeTrue();
     });
 
     it('reuses standard clear crown and miracle assets', async () => {
@@ -136,11 +136,11 @@ describe('ClearFrame asset resolution', () => {
             alias: 'Nickname',
         });
 
-        expect(hasAsset(urls, '/element/crown/standard/x.png')).toBeTrue();
-        expect(hasAsset(urls, '/element/crown/borderless/x.png')).toBeFalse();
-        expect(hasAsset(urls, '/element/miracle/standard/x.png')).toBeTrue();
-        expect(hasAsset(urls, '/element/miracle/snow/x.png')).toBeFalse();
-        expect(hasAsset(urls, '/element/alias/standard/x.png')).toBeTrue();
+        expect(hasAsset(urls, '/element/crown/standard/x')).toBeTrue();
+        expect(hasAsset(urls, '/element/crown/borderless/x')).toBeFalse();
+        expect(hasAsset(urls, '/element/miracle/standard/x')).toBeTrue();
+        expect(hasAsset(urls, '/element/miracle/snow/x')).toBeFalse();
+        expect(hasAsset(urls, '/element/alias/standard/x')).toBeTrue();
     });
 
     it('falls back to colored assets for trims without clear variants', async () => {
@@ -161,13 +161,13 @@ describe('ClearFrame asset resolution', () => {
             nyxStyle: 'standard',
         });
 
-        expect(hasAsset(mainUrls, '/element/snow/c.png')).toBeTrue();
-        expect(hasAsset(mainUrls, '/element/nyx/standard/c.png')).toBeTrue();
-        expect(hasAsset(mainUrls, '/element/path/c.png')).toBeTrue();
-        expect(hasAsset(mainUrls, '/element/draft/c.png')).toBeTrue();
-        expect(hasAsset(starUrls, '/element/nyx/star/c.png')).toBeTrue();
-        expect(hasAsset(tokenUrls, '/element/snow/c.png')).toBeTrue();
-        expect(hasAsset(m20TokenUrls, '/element/snow/c.png')).toBeTrue();
-        expect(hasAsset(m20TokenUrls, '/element/nyx/standard/c.png')).toBeTrue();
+        expect(hasAsset(mainUrls, '/element/snow/c')).toBeTrue();
+        expect(hasAsset(mainUrls, '/element/nyx/standard/c')).toBeTrue();
+        expect(hasAsset(mainUrls, '/element/path/c')).toBeTrue();
+        expect(hasAsset(mainUrls, '/element/draft/c')).toBeTrue();
+        expect(hasAsset(starUrls, '/element/nyx/star/c')).toBeTrue();
+        expect(hasAsset(tokenUrls, '/element/snow/c')).toBeTrue();
+        expect(hasAsset(m20TokenUrls, '/element/snow/c')).toBeTrue();
+        expect(hasAsset(m20TokenUrls, '/element/nyx/standard/c')).toBeTrue();
     });
 });

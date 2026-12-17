@@ -38,7 +38,7 @@ export default class InvertedFrame extends CardFrame.with(
 
     /* --- FRAME --- */
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameFolder() {

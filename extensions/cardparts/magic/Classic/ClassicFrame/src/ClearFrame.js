@@ -59,7 +59,7 @@ export default class ClearFrame extends ClassicCardFrame.with(
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'classic.png';
+        return 'classic.webp';
     }
 
     resolveBorder(card) {

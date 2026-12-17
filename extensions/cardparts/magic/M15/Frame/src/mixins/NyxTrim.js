@@ -23,7 +23,7 @@ const NyxTrimMixin = {
     async resolveNyxTrim(card) {
         if (!this.showNyxTrim) return null;
         const image = this.coloredBlend(this.nyxFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.nyxBlendMaskFolder
         });
         const maskedImg = this.maskTrim(image);

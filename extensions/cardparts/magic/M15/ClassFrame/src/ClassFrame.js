@@ -51,7 +51,7 @@ export default class ClassFrame extends CardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'class.png';
+        return 'class.webp';
     }
 
     get frameBlendMaskSubfolder() {
@@ -67,7 +67,7 @@ export default class ClassFrame extends CardFrame.with(
     }
 
     get trimMaskFilename() {
-        return this.card.isCreature?.() ? 'creature.png' : 'saga.png';
+        return this.card.isCreature?.() ? 'creature.webp' : 'saga.webp';
     }
 
     get trimMaskUrl() {

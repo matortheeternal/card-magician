@@ -1,6 +1,6 @@
 const BorderMixin = {
     get borderMaskFilename() {
-        return this.showCrown ? 'crown.png' : 'base.png';
+        return this.showCrown ? 'crown.webp' : 'base.webp';
     },
 
     get borderMaskFolder() {

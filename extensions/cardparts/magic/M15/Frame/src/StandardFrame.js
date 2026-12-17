@@ -48,9 +48,9 @@ export default class StandardFrame extends CardFrame.with(
     get crownMasks() {
         const masks = super.crownMasks;
         if (this.card.artSize === 'borderless' && this.card.isMiracle())
-            masks.push('mask/crown/miracle_borderless.png');
+            masks.push('mask/crown/miracle_borderless.webp');
         if (this.isExpanded && this.card.hasAlias?.())
-            masks.push('mask/crown/expanded_alias.png');
+            masks.push('mask/crown/expanded_alias.webp');
         return masks;
     }
 }

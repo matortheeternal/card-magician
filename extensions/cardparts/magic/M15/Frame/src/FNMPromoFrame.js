@@ -38,7 +38,7 @@ export default class FNMPromoFrame extends CardFrame.with(
 
     /* --- FRAME --- */
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameSubfolder() {
@@ -58,7 +58,7 @@ export default class FNMPromoFrame extends CardFrame.with(
     get crownMasks() {
         return [
             ...super.crownMasks,
-            this.resolveAssetPath('mask/frame/crown_fnm.png')
+            this.resolveAssetPath('mask/frame/crown_fnm.webp')
         ];
     }
 

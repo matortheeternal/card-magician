@@ -13,7 +13,7 @@ const StampBackingMixin = {
     async resolveStampBacking(card) {
         if (!card.resolvedStamp?.backing) return null;
         const image = this.coloredBlend(this.stampBackingFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             hasLandTemplates: true,
             blendCoords: HYBRID_BLEND_COORDS,
             hasClearVariant: true

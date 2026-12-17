@@ -25,7 +25,7 @@ const CrownMixin = {
     get crownMasks() {
         const masks = [];
         if (this.card.hasFaceSymbol?.())
-            masks.push(this.resolveAssetPath('mask/crown/face_symbol.png'));
+            masks.push(this.resolveAssetPath('mask/crown/face_symbol.webp'));
         return masks;
     },
 
@@ -44,7 +44,7 @@ const CrownMixin = {
     async resolveCrown(card) {
         if (!this.showCrown) return null;
         const image = this.coloredBlend(this.crownFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.crownBlendMaskFolder,
             hasClearVariant: true
         });

@@ -18,7 +18,7 @@ const MiracleTrimMixin = {
     async resolveMiracleTrim(card) {
         if (!this.showMiracleTrim) return null;
         const image = this.coloredBlend(this.miracleFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.miracleBlendMaskFolder,
             hasClearVariant: true
         });

@@ -18,7 +18,7 @@ const StampNotchMixin = {
     },
 
     get stampNotchMaskUrl() {
-        const path = `mask/stamp notch/${this.stampNotchSubfolder}.png`;
+        const path = `mask/stamp notch/${this.stampNotchSubfolder}.webp`;
         return this.resolveStampNotchAssetPath(path);
     },
 

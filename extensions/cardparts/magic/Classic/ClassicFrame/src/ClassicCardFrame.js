@@ -1,6 +1,10 @@
 import CardFrame from '../../../M15/Frame/src/CardFrame.js';
 
 export default class ClassicCardFrame extends CardFrame {
+    get frameExt() {
+        return '.jpg';
+    }
+
     resolveAssetPath(path) {
         return new URL(`../assets/${path}`, import.meta.url).pathname;
     }
@@ -18,7 +22,7 @@ export default class ClassicCardFrame extends CardFrame {
     }
 
     get alphaBlendMaskUrl() {
-        return `${this.frameBlendMaskFolder}/blend_alpha.png`;
+        return `${this.frameBlendMaskFolder}/blend_alpha.webp`;
     }
 
     get useLandHybridBlend() {

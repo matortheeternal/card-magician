@@ -14,7 +14,7 @@ const DraftTrimMixin = {
     async resolveDraftTrim(card) {
         if (!this.showDraftTrim) return null;
         const image = this.coloredBlend(this.draftFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.draftBlendMaskFolder
         });
         const maskedImg = this.maskTrim(image);

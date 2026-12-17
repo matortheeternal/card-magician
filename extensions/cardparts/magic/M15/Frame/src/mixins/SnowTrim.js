@@ -14,7 +14,7 @@ const SnowTrimMixin = {
     async resolveSnowTrim(card) {
         if (!this.showSnowTrim) return null;
         const image = this.coloredBlend(this.snowFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.snowBlendMaskFolder,
             hasLandTemplates: true
         });

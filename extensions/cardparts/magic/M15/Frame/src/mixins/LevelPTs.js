@@ -1,6 +1,6 @@
 const LevelPTsMixin = {
     getPtMult(level) {
-        return this.resolveAssetPath(`mask/ptmult/${level}.png`);
+        return this.resolveAssetPath(`mask/ptmult/${level}.webp`);
     },
 
     async getLevelPt(card, level) {

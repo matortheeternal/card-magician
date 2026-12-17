@@ -10,7 +10,7 @@ export default class GradientCardFrame extends ClassicCardFrame {
     }
 
     gradientMaskUrl(gradient) {
-        return `${this.blendMaskFolder}/blend_gradient_${gradient}.png`;
+        return `${this.blendMaskFolder}/blend_gradient_${gradient}.webp`;
     }
 
     get multicolorBlendMaskUrl() {

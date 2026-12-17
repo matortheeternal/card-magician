@@ -4,7 +4,7 @@ const VehicleTrimMixin = {
     },
 
     get vehicleTrimUrl() {
-        return this.resolveAssetPath('element/vehicle/trim.png');
+        return this.resolveAssetPath('element/vehicle/trim.webp');
     },
 
     async resolveVehicleTrim() {

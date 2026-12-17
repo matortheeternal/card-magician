@@ -52,7 +52,7 @@ export default class SagaFrame extends CardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'saga.png';
+        return 'saga.webp';
     }
 
     get frameBlendMaskFolder() {
@@ -65,7 +65,7 @@ export default class SagaFrame extends CardFrame.with(
 
     // --- TRIM MASKS ---
     get trimMaskFilename() {
-        return this.card.isCreature?.() ? 'creature.png' : 'saga.png';
+        return this.card.isCreature?.() ? 'creature.webp' : 'saga.webp';
     }
 
     get trimMaskUrl() {

@@ -18,7 +18,7 @@ import ART_SIZES from './artSizes.js';
 
 const DEVOID_ART_SIZES = {
     ...ART_SIZES,
-    frameless: { ...ART_SIZES.frameless, height: 429, mask: 'clear.png' },
+    frameless: { ...ART_SIZES.frameless, height: 429, mask: 'clear.webp' },
 };
 
 export default class DevoidFrame extends CardFrame.with(
@@ -48,7 +48,7 @@ export default class DevoidFrame extends CardFrame.with(
 
     /* --- FRAME --- */
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameHasLandTemplates() {
@@ -65,7 +65,7 @@ export default class DevoidFrame extends CardFrame.with(
 
     /* --- TRIM MASKS --- */
     get devoidTrimMaskUrl() {
-        return this.resolveAssetPath('mask/trim/devoid.png');
+        return this.resolveAssetPath('mask/trim/devoid.webp');
     }
 
     maskTrim(imageUrl) {
@@ -78,7 +78,7 @@ export default class DevoidFrame extends CardFrame.with(
     get crownMasks() {
         const masks = super.crownMasks;
         if (this.card.hasAlias?.())
-            masks.push('mask/crown/expanded_alias.png');
+            masks.push('mask/crown/expanded_alias.webp');
         return masks;
     }
 }

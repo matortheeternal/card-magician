@@ -34,7 +34,7 @@ export default class SplitFrame extends CardFrame.with(
 
     // --- FRAME ---
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameBlendMaskFolder() {
@@ -55,23 +55,23 @@ export default class SplitFrame extends CardFrame.with(
 
     resolveTextureImage(half) {
         const textureFolder = this.resolveSplitAssetPath('texture');
-        if (half.isLand) return `${textureFolder}/l.png`;
+        if (half.isLand) return `${textureFolder}/l.webp`;
         return half.coloredBlend(textureFolder, half.card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.frameBlendMaskFolder
         });
     }
 
     resolveHalfTexture(side, subcard) {
         const image = this.resolveTextureImage(this.forSubcard(subcard));
-        const maskUrl = this.resolveSplitAssetPath('mask/half.png');
+        const maskUrl = this.resolveSplitAssetPath('mask/half.webp');
         return this.background(`${side}-texture`, this.ctx.maskImage(image, maskUrl));
     }
 
     // --- BORDER ---
     get borderMaskFilename() {
-        if (this.card.artSize === 'borderless') return 'borderless.png';
-        return 'base.png';
+        if (this.card.artSize === 'borderless') return 'borderless.webp';
+        return 'base.webp';
     }
 
     get borderMaskUrl() {

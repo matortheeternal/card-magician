@@ -14,7 +14,7 @@ const PathTrimMixin = {
     async resolvePathTrim(card) {
         if (!this.showPathTrim) return null;
         const image = this.coloredBlend(this.pathFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.pathBlendMaskFolder
         });
         const maskedImg = this.maskTrim(image);

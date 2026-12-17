@@ -50,8 +50,12 @@ export default class TokenFrame extends CardFrame.with(
         return this.resolveTokenAssetPath(`frame/${this.frameHeight}`);
     }
 
+    get frameExt() {
+        return '.webp';
+    }
+
     get frameMaskFilename() {
-        return `${this.frameHeight}.png`;
+        return `${this.frameHeight}.webp`;
     }
 
     get frameHasLandTemplates() {
@@ -68,7 +72,7 @@ export default class TokenFrame extends CardFrame.with(
 
     // --- TRIM MASKS ---
     get trimMaskFilename() {
-        return `${this.frameHeight}.png`;
+        return `${this.frameHeight}.webp`;
     }
 
     get trimMaskUrl() {

@@ -19,6 +19,6 @@ export default class M20SpecialEmblemFrame extends CardFrame.with(
 
     // --- BORDER ---
     get borderMaskUrl() {
-        return this.resolveSpecialAssetPath('mask/border/normal.png');
+        return this.resolveSpecialAssetPath('mask/border/normal.webp');
     }
 }

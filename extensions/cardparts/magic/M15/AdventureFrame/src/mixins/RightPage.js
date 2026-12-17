@@ -13,7 +13,7 @@ const RightPageMixin = {
         if (!this.showRightPage) return null;
         const image = this.coloredBlend(this.rightPageUrl, card, {
             hybridMode: 'first',
-            ext: '.png'
+            ext: '.webp'
         });
         return this.background('right-page', image, 2);
     }

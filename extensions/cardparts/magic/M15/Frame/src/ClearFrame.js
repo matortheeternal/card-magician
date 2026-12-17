@@ -18,7 +18,7 @@ import ART_SIZES from './artSizes.js';
 
 const CLEAR_ART_SIZES = {
     ...ART_SIZES,
-    frameless: { ...ART_SIZES.frameless, mask: 'clear.png' },
+    frameless: { ...ART_SIZES.frameless, mask: 'clear.webp' },
 };
 
 export default class ClearFrame extends CardFrame.with(
@@ -43,7 +43,7 @@ export default class ClearFrame extends CardFrame.with(
     }
 
     coloredBlend(folder, card, options = {}) {
-        if (options.hasClearVariant) return `${folder}/x.png`;
+        if (options.hasClearVariant) return `${folder}/x.webp`;
         return super.coloredBlend(folder, card, options);
     }
 
@@ -70,7 +70,7 @@ export default class ClearFrame extends CardFrame.with(
     get crownMasks() {
         const masks = super.crownMasks;
         if (this.card.hasAlias?.())
-            masks.push('mask/crown/expanded_alias.png');
+            masks.push('mask/crown/expanded_alias.webp');
         return masks;
     }
 

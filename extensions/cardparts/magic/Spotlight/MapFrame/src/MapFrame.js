@@ -18,7 +18,7 @@ export default class MapFrame extends CardFrame.with(
 
     // --- FRAME RESOLUTION ---
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameMaskFolder() {
@@ -30,7 +30,7 @@ export default class MapFrame extends CardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'map.png';
+        return 'map.webp';
     }
 
     get frameBlendMaskFolder() {

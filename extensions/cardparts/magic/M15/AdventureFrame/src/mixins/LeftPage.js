@@ -14,7 +14,7 @@ const LeftPageMixin = {
         if (!this.showLeftPage) return null;
         const image = this.coloredBlend(this.leftPageUrl, card.adventure, {
             hybridMode: 'first',
-            ext: '.png'
+            ext: '.webp'
         });
         return this.background('left-page', image, 2);
     },

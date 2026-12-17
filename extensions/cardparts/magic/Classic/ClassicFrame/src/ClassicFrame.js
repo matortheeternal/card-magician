@@ -6,9 +6,9 @@ import TitleColor from './mixins/TitleColor.js';
 import LevelArrows from './mixins/LevelArrows.js';
 
 const ART_SIZES = {
-    standard: { width: 286, height: 233, mask: 'classic_standard.png' },
-    frameless: { width: 337, height: 485, mask: 'classic_fullart.png' },
-    borderless: { width: 375, height: 523, mask: 'classic_fullart.png' },
+    standard: { width: 286, height: 233, mask: 'classic_standard.webp' },
+    frameless: { width: 337, height: 485, mask: 'classic_fullart.webp' },
+    borderless: { width: 375, height: 523, mask: 'classic_fullart.webp' },
 };
 
 export default class ClassicFrame extends GradientCardFrame.with(
@@ -56,7 +56,7 @@ export default class ClassicFrame extends GradientCardFrame.with(
 
     get nonbasicLandMaskUrl() {
         const coloring = this.card.nonbasicLandColoring;
-        return `${this.frameBlendMaskFolder}/blend_land_${coloring}.png`;
+        return `${this.frameBlendMaskFolder}/blend_land_${coloring}.webp`;
     }
 
     colorNonbasicLand(image, folder, options) {
@@ -76,7 +76,7 @@ export default class ClassicFrame extends GradientCardFrame.with(
 
     /* --- BORDER --- */
     get borderMaskFilename() {
-        return 'classic.png';
+        return 'classic.webp';
     }
 
     resolveBorder(card) {

@@ -13,7 +13,7 @@ const BookmarkMixin = {
 
     async resolveBookmark(card) {
         const image = this.resolveColored(this.bookmarkFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendCoords: this.blendCoords,
         });
         return this.background('bookmark', image);

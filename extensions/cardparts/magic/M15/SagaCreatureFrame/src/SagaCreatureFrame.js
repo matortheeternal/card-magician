@@ -28,7 +28,7 @@ export default class SagaCreatureFrame extends CardFrame.with(
     }
 
     get frameExt() {
-        return '.png';
+        return '.webp';
     }
 
     get frameHasLandTemplates() {
@@ -44,7 +44,7 @@ export default class SagaCreatureFrame extends CardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'standard.png';
+        return 'standard.webp';
     }
 
     get frameBlendMaskFolder() {

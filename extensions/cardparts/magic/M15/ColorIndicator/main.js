@@ -14,7 +14,7 @@ export default class ColorIndicatorModule extends CardMagicianModule {
         const count = images.length;
         let result = images[0];
         for (let i = 1; i < count; i++) {
-            const mask = this.resolveAsset(`masks/${count}_${i}.png`);
+            const mask = this.resolveAsset(`masks/${count}_${i}.webp`);
             result = this.maskedBlend(result, images[i], mask);
         }
         return result.publish();

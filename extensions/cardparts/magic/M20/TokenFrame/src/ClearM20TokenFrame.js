@@ -6,7 +6,7 @@ export default class ClearM20TokenFrame extends M20TokenFrame {
     }
 
     coloredBlend(folder, card, options = {}) {
-        if (options.hasClearVariant) return `${folder}/x.png`;
+        if (options.hasClearVariant) return `${folder}/x.webp`;
         return super.coloredBlend(folder, card, options);
     }
 
