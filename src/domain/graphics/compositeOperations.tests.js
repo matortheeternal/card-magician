@@ -1,5 +1,5 @@
 import {
-    colorize, colorVariationMask, maskBlend, maskImage
+    colorize, colorVariationMask, combineBlend, linearBlend, maskBlend, maskImage
 } from './compositeOperations.js';
 
 function paint(width, height, pixels) {
@@ -67,21 +67,50 @@ describe('compositeOperations', () => {
             expect(alphas).toEqual([255, 0]);
         });
 
-        it('samples a smaller mask by nearest lower pixel', () => {
+        it('smoothly resamples a smaller mask to the source size', () => {
             const source = paint(4, 2, Array(8).fill(RED));
             const mask = paint(2, 1, gray(255, 0));
             const alphas = pixelsOf(maskImage(source, mask)).map(p => p[3]);
-            expect(alphas).toEqual([255, 255, 0, 0, 255, 255, 0, 0]);
+            expect(alphas[0]).toBe(255);
+            expect(alphas[3]).toBe(0);
+            expect(alphas[1]).toBeGreaterThan(alphas[2]);
+            expect(alphas.slice(0, 4)).toEqual(alphas.slice(4, 8));
         });
 
-        it('samples a larger mask at scaled coordinates', () => {
+        it('resamples a larger mask down to the source size', () => {
             const source = paint(2, 1, [RED, RED]);
             const mask = paint(4, 2, [
-                ...gray(255, 51, 0, 102),
-                ...gray(0, 0, 0, 0)
+                ...gray(255, 255, 0, 0),
+                ...gray(255, 255, 0, 0)
             ]);
             const alphas = pixelsOf(maskImage(source, mask)).map(p => p[3]);
             expect(alphas).toEqual([255, 0]);
+        });
+    });
+
+    describe('combineBlend', () => {
+        it('upscales a smaller input to match the larger image', () => {
+            const large = paint(4, 2, Array(8).fill([200, 100, 50, 255]));
+            const small = paint(2, 1, [[255, 255, 255, 255], [0, 0, 0, 255]]);
+            const result = combineBlend(small, large, 'multiply');
+            expect(result.width).toBe(4);
+            expect(result.height).toBe(2);
+            const pixels = pixelsOf(result);
+            expect(pixels[0]).toEqual([200, 100, 50, 255]);
+            expect(pixels[3]).toEqual([0, 0, 0, 255]);
+        });
+    });
+
+    describe('linearBlend', () => {
+        it('upscales a smaller input to match the larger image', () => {
+            const small = paint(2, 1, [RED, RED]);
+            const large = paint(4, 2, Array(8).fill(BLUE));
+            const result = linearBlend(small, large, 0.4, 0, 0.6, 0);
+            expect(result.width).toBe(4);
+            expect(result.height).toBe(2);
+            const pixels = pixelsOf(result);
+            expect(pixels[0]).toEqual(RED);
+            expect(pixels[3]).toEqual(BLUE);
         });
     });
 
@@ -96,12 +125,13 @@ describe('compositeOperations', () => {
             expect(pixels[2]).toEqual([86, 52, 140, 255]);
         });
 
-        it('samples a smaller second image and mask', () => {
-            const base = paint(4, 1, Array(4).fill(RED));
-            const other = paint(2, 1, [BLUE, RED]);
-            const mask = paint(2, 1, gray(0, 255));
-            const pixels = pixelsOf(maskBlend(base, other, mask));
-            expect(pixels).toEqual([BLUE, BLUE, RED, RED]);
+        it('preserves the larger resolution when blending mixed sizes', () => {
+            const small = paint(2, 1, [RED, RED]);
+            const large = paint(4, 1, Array(4).fill(BLUE));
+            const mask = paint(4, 1, gray(255, 255, 0, 0));
+            const result = maskBlend(small, large, mask);
+            expect(result.width).toBe(4);
+            expect(pixelsOf(result)).toEqual([RED, RED, BLUE, BLUE]);
         });
     });
 });

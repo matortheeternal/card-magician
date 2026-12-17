@@ -4,36 +4,45 @@ import Color from './Color.js';
 import ImageOp from './ImageOp.js';
 import alignedPixels from './alignedPixels.js';
 
-function blendImageData(baseData, topData, mode) {
+function maxDimensions(imgA, imgB) {
+    return {
+        width: Math.max(imgA.width, imgB.width),
+        height: Math.max(imgA.height, imgB.height)
+    };
+}
+
+function drawAligned(ctx, img, width, height) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, width, height);
+}
+
+function blendImageData(baseData, topPixels, mode) {
     const func = blendAlgorithms[mode];
     if (!func) throw new Error(`Blend mode not supported: ${mode}`);
 
     const out = new ImageData(baseData.width, baseData.height);
     const a = baseData.data;
-    const b = topData.data;
     const o = out.data;
 
     for (let i = 0; i < a.length; i += 4) {
-        o[i]   = func(a[i],   b[i]);
-        o[i+1] = func(a[i+1], b[i+1]);
-        o[i+2] = func(a[i+2], b[i+2]);
-        o[i+3] = Math.min(a[i+3], b[i+3]);
+        o[i]   = func(a[i],   topPixels[i]);
+        o[i+1] = func(a[i+1], topPixels[i+1]);
+        o[i+2] = func(a[i+2], topPixels[i+2]);
+        o[i+3] = Math.min(a[i+3], topPixels[i+3]);
     }
 
     return out;
 }
 
 export function combineBlend(imgA, imgB, mode) {
-    const { width, height } = imgA;
-    if (imgB.width !== width || imgB.height !== height)
-        throw new Error('Images must have the same size');
-
+    const { width, height } = maxDimensions(imgA, imgB);
     const { canvas, ctx } = newCanvas(width, height);
     ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(imgA, 0, 0);
+    drawAligned(ctx, imgA, width, height);
 
     const base = ctx.getImageData(0, 0, width, height);
-    const { imageData: top } = imageToCanvas(imgB);
+    const top = alignedPixels(canvas, imgB);
 
     const blended = blendImageData(base, top, mode);
     ctx.putImageData(blended, 0, 0);
@@ -41,13 +50,10 @@ export function combineBlend(imgA, imgB, mode) {
 }
 
 export function linearBlend(img1, img2, x1, y1, x2, y2) {
-    if (img1.width !== img2.width || img1.height !== img2.height)
-        throw new Error('Images must have the same size');
-
-    const { width, height } = img1;
+    const { width, height } = maxDimensions(img1, img2);
     const { canvas, ctx } = newCanvas(width, height);
 
-    ctx.drawImage(img1, 0, 0);
+    drawAligned(ctx, img1, width, height);
     ctx.save();
 
     const gradient = ctx.createLinearGradient(
@@ -60,18 +66,21 @@ export function linearBlend(img1, img2, x1, y1, x2, y2) {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'destination-over';
-    ctx.drawImage(img2, 0, 0);
+    drawAligned(ctx, img2, width, height);
     ctx.restore();
 
     return canvas;
 }
 
 export function maskBlend(img1, img2, mask) {
-    const { canvas, ctx, imageData } = imageToCanvas(img1);
+    const { width, height } = maxDimensions(img1, img2);
+    const { canvas, ctx } = newCanvas(width, height);
+    drawAligned(ctx, img1, width, height);
+    const imageData = ctx.getImageData(0, 0, width, height);
     const d = imageData.data;
 
-    const d2 = alignedPixels(img1, img2);
-    const m = alignedPixels(img1, mask);
+    const d2 = alignedPixels(canvas, img2);
+    const m = alignedPixels(canvas, mask);
 
     for (let i = 0; i < d.length; i += 4) {
         const weight = m[i];

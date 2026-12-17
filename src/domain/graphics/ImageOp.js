@@ -48,7 +48,7 @@ export default class ImageOp {
         return op.fn(...preparedArgs);
     }
 
-    async publish(imageFormat = 'image/png', imageQuality = 0.92) {
+    async publish(imageFormat = 'image/webp', imageQuality = 0.95) {
         const filename = this.makeFilename(imageFormat);
         if (imageCache.has(filename))
             return imageCache.get(filename);
