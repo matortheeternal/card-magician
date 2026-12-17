@@ -1,0 +1,50 @@
+front:
+  template: magic/M15/Battle
+  colorOverride: []
+  faceSymbol: null
+  name: Siege of the Dual Spire
+  manaCost:
+    __type: ManaCost
+    symbols: "2{W/U}{W/U}"
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Battle
+  subType: Siege
+  rulesText: >-
+    When Siege of the Dual Spire enters, draw a card and you gain 2 life.
+  flavorText: "\"Two banners, one horizon.\""
+  defense: "4"
+  power: ""
+  toughness: ""
+  showPT: ""
+  rarity: uncommon
+  illustrator: Example Artist
+  autoCollectorNumber: UM02
+  collectorNumber: "UM02"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  artSize: boxed
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: short
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 4

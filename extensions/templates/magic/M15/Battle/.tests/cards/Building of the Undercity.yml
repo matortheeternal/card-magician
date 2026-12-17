@@ -1,0 +1,52 @@
+front:
+  template: magic/M15/Battle
+  colorOverride: []
+  faceSymbol: battle
+  name: Building of the Undercity
+  manaCost:
+    __type: ManaCost
+    symbols: 1UB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Battle
+  subType: Conquest
+  rulesText: >-
+    When Building of the Undercity is defeated, each opponent loses life equal
+    to the number of nonland cards in your graveyard.
+  flavorText: null
+  defense: "5"
+  power: ""
+  toughness: ""
+  showPT: ""
+  rarity: rare
+  cardStamp: standard
+  illustrator: Example Artist
+  autoCollectorNumber: RM01
+  collectorNumber: "RM01"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  artSize: fullart
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 3

@@ -18,7 +18,7 @@ const TextureMixin = {
     async resolveTexture(card) {
         if (!this.showTexture) return null;
         const image = this.coloredBlend(this.textureFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.textureBlendMaskFolder
         });
         return this.background('texture', image);
@@ -26,7 +26,7 @@ const TextureMixin = {
 
     async resolveLandTexture() {
         if (!this.showTexture || !this.isLand) return null;
-        return this.background('land-texture', `${this.textureFolder}/l.png`);
+        return this.background('land-texture', `${this.textureFolder}/l.webp`);
     }
 };
 
@@ -34,7 +34,7 @@ const BorderFooterMixin = {
     async resolveBorderFooter() {
         return this.background(
             'border-footer',
-            this.resolveBattleAssetPath('element/border_footer.png')
+            this.resolveBattleAssetPath('element/border_footer.webp')
         );
     }
 };
@@ -42,13 +42,13 @@ const BorderFooterMixin = {
 const NamebarMixin = {
     async resolveNamebar(card) {
         const base = this.coloredBlend(this.namebarFolder, card, {
-            ext: '.png',
+            ext: '.webp',
             blendMaskFolder: this.namebarBlendMaskFolder
         });
         const image = this.card.hasFaceSymbol?.()
             ? this.ctx.maskImage(
                 base,
-                this.resolveBattleAssetPath('mask/namebar/left_symbol.png')
+                this.resolveBattleAssetPath('mask/namebar/left_symbol.webp')
             )
             : base;
         return this.background('namebar', image);
@@ -58,7 +58,7 @@ const NamebarMixin = {
 const NotchMixin = {
     async resolveNotch(card) {
         if (!this.showNotch) return null;
-        const image = this.resolveColored(this.notchFolder, card, { ext: '.png' });
+        const image = this.resolveColored(this.notchFolder, card, { ext: '.webp' });
         return this.background('notch', image);
     }
 };
@@ -166,10 +166,6 @@ export default class BattleFrame extends CardFrame.with(
         return new URL(`../assets/${path}`, import.meta.url).pathname;
     }
 
-    get frameExt() {
-        return '.png';
-    }
-
     get frameHasLandTemplates() {
         return false;
     }
@@ -183,7 +179,7 @@ export default class BattleFrame extends CardFrame.with(
     }
 
     get frameMaskFilename() {
-        return 'frame.png';
+        return 'frame.webp';
     }
 
     get frameBlendMaskFolder() {
@@ -211,7 +207,7 @@ export default class BattleFrame extends CardFrame.with(
     }
 
     get borderMaskUrl() {
-        return this.resolveBattleAssetPath('mask/border/base.png');
+        return this.resolveBattleAssetPath('mask/border/base.webp');
     }
 
     async resolveBorder(card) {
@@ -220,7 +216,7 @@ export default class BattleFrame extends CardFrame.with(
     }
 
     get vehicleTrimUrl() {
-        return this.resolveBattleAssetPath('element/vehicle.png');
+        return this.resolveBattleAssetPath('element/vehicle.webp');
     }
 
     async resolveVehicleTrim() {
@@ -229,7 +225,7 @@ export default class BattleFrame extends CardFrame.with(
     }
 
     get trimMaskUrl() {
-        return this.resolveBattleAssetPath('mask/trim/battle.png');
+        return this.resolveBattleAssetPath('mask/trim/battle.webp');
     }
 
     async resolveSnowTrim(card) {
