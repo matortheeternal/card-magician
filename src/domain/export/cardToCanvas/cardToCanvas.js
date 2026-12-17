@@ -26,41 +26,29 @@ function getZIndex(style) {
 }
 
 const UNBOUNDED_CLIP = 1e6;
+const OVERFLOW_TOLERANCE = 1;
 
 function isOverflowClipped(value) {
     return value === 'hidden' || value === 'clip';
 }
 
-function clipsOverflow(style) {
-    return isOverflowClipped(style.overflowX) || isOverflowClipped(style.overflowY);
+function hasOverflowX(node, style) {
+    return isOverflowClipped(style.overflowX)
+        && node.scrollWidth > node.clientWidth + OVERFLOW_TOLERANCE;
 }
 
-function clipAxis(clipped, start, size, startBorder, endBorder) {
-    if (!clipped) return { start: -UNBOUNDED_CLIP, size: UNBOUNDED_CLIP * 2 };
-    return {
-        start: start + startBorder,
-        size: Math.max(0, size - startBorder - endBorder)
-    };
+function clipsOverflow(node, style) {
+    return hasOverflowX(node, style);
 }
 
 function applyOverflowClip(ctx, node, style, rootRect) {
     const rect = node.getBoundingClientRect();
-    const x = clipAxis(
-        isOverflowClipped(style.overflowX),
-        rect.left - rootRect.left,
-        rect.width,
-        parseFloat(style.borderLeftWidth) || 0,
-        parseFloat(style.borderRightWidth) || 0
-    );
-    const y = clipAxis(
-        isOverflowClipped(style.overflowY),
-        rect.top - rootRect.top,
-        rect.height,
-        parseFloat(style.borderTopWidth) || 0,
-        parseFloat(style.borderBottomWidth) || 0
-    );
+    const borderLeft = parseFloat(style.borderLeftWidth) || 0;
+    const borderRight = parseFloat(style.borderRightWidth) || 0;
+    const x = rect.left - rootRect.left + borderLeft;
+    const width = Math.max(0, rect.width - borderLeft - borderRight);
     ctx.beginPath();
-    ctx.rect(x.start, y.start, x.size, y.size);
+    ctx.rect(x, -UNBOUNDED_CLIP, width, UNBOUNDED_CLIP * 2);
     ctx.clip();
 }
 
@@ -113,7 +101,7 @@ function applyAncestorClips(ctx, transforms, node, style, rootRect) {
     while (cur) {
         const curStyle = getComputedStyle(cur);
         if (createsStackingContext(transforms, cur, curStyle)) break;
-        if (clipsOverflow(curStyle))
+        if (clipsOverflow(cur, curStyle))
             applyOverflowClip(ctx, cur, curStyle, rootRect);
         cur = getContainingBlock(cur, curStyle);
     }
@@ -128,7 +116,7 @@ async function paintElement(transforms, { node, style }, ctx, rootRect) {
     if (style.background !== 'none')
         await drawBackground(ctx, node, style, rootRect);
     drawBorder(ctx, node, style, rootRect);
-    if (clipsOverflow(style))
+    if (clipsOverflow(node, style))
         applyOverflowClip(ctx, node, style, rootRect);
 
     await paintNodeContent(node, style, ctx, rootRect);
