@@ -128,4 +128,11 @@ describe('ProjectCollectionManager', () => {
         expect(manager.collection.map(item => item.name)).toEqual(['Phoenix']);
         expect(await platform.checkFolderExists(await stampsPath())).toBeFalse();
     });
+
+    it('saves scheduled changes when set-status is not registered yet', async () => {
+        window.actions.get.withArgs('set-status').and.returnValue(undefined);
+        manager.create('Phoenix');
+        await manager.flush();
+        expect(await storedFiles()).toEqual(['Phoenix.yml']);
+    });
 });

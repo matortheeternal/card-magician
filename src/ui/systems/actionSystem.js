@@ -11,3 +11,7 @@ export function executeAction(id, ...args) {
     if (!action) throw new Error('Could not find action: ' + id);
     return action(...args);
 }
+
+export function tryExecuteAction(id, ...args) {
+    return window.actions.get(id)?.(...args);
+}

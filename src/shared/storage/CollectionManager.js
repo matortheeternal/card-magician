@@ -1,6 +1,6 @@
 import platform from '../platformAdapter.js';
 import YAMLSerializer from '../../domain/projects/serializers/YAMLSerializer.js';
-import { executeAction } from '../../ui/systems/actionSystem.js';
+import { tryExecuteAction } from '../../ui/systems/actionSystem.js';
 
 const L = localize('collection-manager');
 const DEFAULT_DEBOUNCE_WAIT = 1000;
@@ -91,13 +91,13 @@ export default class CollectionManager {
      */
     async save() {
         try {
-            executeAction('set-status', 'saving');
+            tryExecuteAction('set-status', 'saving');
             await this.write();
-            executeAction('set-status', 'saved');
+            tryExecuteAction('set-status', 'saved');
             this.#saveFailed = false;
         } catch (error) {
             this.#saveFailed = true;
-            executeAction('set-status', 'failed');
+            tryExecuteAction('set-status', 'failed');
             throw error;
         }
     }
@@ -119,7 +119,7 @@ export default class CollectionManager {
      * @returns {void}
      */
     scheduleSave() {
-        executeAction('set-status', 'changes');
+        tryExecuteAction('set-status', 'changes');
         this.save().catch(err => report('save', err, [this.collection]));
     }
 

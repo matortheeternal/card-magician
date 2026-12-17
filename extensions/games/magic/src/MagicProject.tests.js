@@ -114,4 +114,42 @@ describe('Magic project collections', () => {
         await project.prepareForCards();
         expect(activeGame.borderColors.custom).toEqual([]);
     });
+
+    it('adopts legacy hex border colors before set-status is registered', async () => {
+        window.actions.get.withArgs('set-status').and.returnValue(undefined);
+        const cardsFolder = await platform.getJoinedPath(folder, 'cards');
+        await platform.createDirectory(cardsFolder);
+        const projectPath = await platform.getJoinedPath(folder, 'set.cmproj');
+        await platform.writeFile(projectPath, 'game: magic\ntitle: Legacy Borders\n');
+        await platform.writeFile(
+            await platform.getJoinedPath(cardsFolder, 'Bear.yml'),
+            [
+                'front:',
+                '  template: magic/M15/Main',
+                '  name: Bear',
+                '  superType: Creature',
+                '  subType: Bear',
+                '  power: "2"',
+                '  toughness: "2"',
+                '  showPT: true',
+                '  borderColor: "#9f1bec"',
+                ''
+            ].join('\n')
+        );
+
+        const project = await activeGame.Project.load(projectPath);
+        expect(project.cards.length).toBe(1);
+        const [bear] = project.cards;
+        expect(activeGame.borderColors.custom).toEqual([
+            jasmine.objectContaining({ id: '#9f1bec', name: '#9f1bec', color: '#9f1bec' })
+        ]);
+        expect(bear.front.borderColor).toBe('#9f1bec');
+        expect(activeGame.borderColors.colorFor(bear.front.borderColor)).toBe('#9f1bec');
+
+        await activeGame.customBorderColorManager.flush();
+        const savedPreset = await platform.readFile(
+            await platform.getJoinedPath(folder, 'custom', 'borderColors', '#9f1bec.yml')
+        );
+        expect(savedPreset).toContain('color: \'#9f1bec\'');
+    });
 });
