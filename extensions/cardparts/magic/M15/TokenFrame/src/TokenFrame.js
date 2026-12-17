@@ -2,7 +2,6 @@ import CardFrame from '../../Frame/src/CardFrame.js';
 import Frame from '../../Frame/src/mixins/Frame.js';
 import TrimMasks from '../../Frame/src/mixins/TrimMasks.js';
 import VehicleTrim from '../../Frame/src/mixins/VehicleTrim.js';
-import SnowTrim from '../../Frame/src/mixins/SnowTrim.js';
 import Border from '../../Frame/src/mixins/Border.js';
 import Crowns from '../../Frame/src/mixins/Crowns.js';
 import PT from '../../Frame/src/mixins/PT.js';
@@ -14,7 +13,6 @@ export default class TokenFrame extends CardFrame.with(
     Frame,
     TrimMasks,
     VehicleTrim,
-    SnowTrim,
     Border,
     Crowns,
     PT,

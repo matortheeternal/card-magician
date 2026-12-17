@@ -26,7 +26,7 @@
     overflow: visible;
 }
 
-.frame-token module-container[module="Art"] crop-image {
+.frame-token module-container[module="Art"] :is(crop-image, img) {
     display: block;
     height: 470px;
     position: absolute;

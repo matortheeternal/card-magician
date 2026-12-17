@@ -19,7 +19,7 @@
     border: none;
 }
 
-.frame-emblem module-container[module="Art"] crop-image {
+.frame-emblem module-container[module="Art"] :is(crop-image, img) {
     display: block;
     height: 523px;
     position: absolute;

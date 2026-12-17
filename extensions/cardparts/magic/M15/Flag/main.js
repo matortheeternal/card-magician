@@ -68,8 +68,8 @@ export default class FlagModule extends CardMagicianModule {
         const right = this.flagRightHTML;
         return (
             `<div class="flag" style="${this.flagStyle}">
-                <auto-fit-line class="flag-left" min="2">${left}</auto-fit-line>
-                <auto-fit-line class="flag-right" min="2">${right}</auto-fit-line>
+                <auto-fit-line class="flag-left" min="8">${left}</auto-fit-line>
+                <auto-fit-line class="flag-right" min="8">${right}</auto-fit-line>
             </div>`
         );
     }

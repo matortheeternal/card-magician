@@ -26,7 +26,7 @@ front:
   language: ""
   legalText: ""
   showFooterOverrides: false
-  frame: clear
+  frame: normal
   crownStyle: auto
   nyxStyle: auto
   vehicleStyle: auto

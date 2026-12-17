@@ -21,7 +21,7 @@ module-container[module="FaceSymbol"] {
     min-height: 0;
     margin: 1px 9px;
 
-    crop-image {
+    crop-image, img {
         display: block;
         height: 185%;
         position: absolute;
@@ -34,7 +34,7 @@ module-container[module="FaceSymbol"] {
     height: 187.5px;
 }
 
-.walker-tall module-container[module="Art"] crop-image {
+.walker-tall module-container[module="Art"] :is(crop-image, img) {
     height: 210%;
 }
 

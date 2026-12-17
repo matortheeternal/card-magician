@@ -72,4 +72,10 @@ export default class SagaFrame extends CardFrame.with(
         const trimMaskPath = `mask/${this.trimMaskFolder}/${this.trimMaskFilename}`;
         return this.resolveSagaAssetPath(trimMaskPath);
     }
+
+    get nyxFolder() {
+        if (this.card.nyxStyle === 'standard')
+            return this.resolveSagaAssetPath('element/nyx/standard');
+        return super.nyxFolder;
+    }
 }

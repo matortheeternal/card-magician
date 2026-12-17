@@ -2,6 +2,8 @@ const TAP_MANA_ABILITY_PATTERN = /^\{T\}:\s*Add\b.*/i;
 const ACTIVATED_MANA_ABILITY_PATTERN = /^[^(\n]*:\s*Add\b.*/i;
 const TRAILING_REMINDER_PATTERN = /\s*\([^()]*\)\s*$/;
 const WHITESPACE_PATTERN = /\s+/;
+const SYMBOL_TOKEN_PATTERN = /\{[^}]+\}/g;
+const MAX_FLAG_ABILITY_LENGTH = 26;
 const MODAL_FACE_SYMBOL_PREFIXES = ['modal_front', 'modal_back'];
 const TRANSFORM_FACE_SYMBOL_PREFIXES = ['sparker'];
 const TRANSFORM_FACE_SYMBOLS = new Set([
@@ -73,6 +75,21 @@ function formatManaList(symbols) {
     return `${symbols.slice(0, -1).join(', ')}, or ${symbols[symbols.length - 1]}`;
 }
 
+function truncateAbility(text) {
+    const visibleLength = text.replace(SYMBOL_TOKEN_PATTERN, 'XX').length;
+    if (visibleLength <= MAX_FLAG_ABILITY_LENGTH) return text;
+    let out = '';
+    let len = 0;
+    for (const token of text.split(WHITESPACE_PATTERN)) {
+        const tokenLen = token.replace(SYMBOL_TOKEN_PATTERN, 'XX').length;
+        const sep = out ? 1 : 0;
+        if (out && len + sep + tokenLen > MAX_FLAG_ABILITY_LENGTH - 1) break;
+        out += (sep ? ' ' : '') + token;
+        len += sep + tokenLen;
+    }
+    return `${out}…`;
+}
+
 function extractLandManaAbility(otherFace) {
     const lines = (otherFace.rulesText ?? '')
         .split('\n')
@@ -80,7 +97,10 @@ function extractLandManaAbility(otherFace) {
         .filter(Boolean);
     const match = lines.find(line => TAP_MANA_ABILITY_PATTERN.test(line))
         ?? lines.find(line => ACTIVATED_MANA_ABILITY_PATTERN.test(line));
-    if (match) return match.replace(TRAILING_REMINDER_PATTERN, '').trim();
+    if (match) {
+        const cleaned = match.replace(TRAILING_REMINDER_PATTERN, '').trim();
+        return truncateAbility(cleaned);
+    }
 
     const implicit = otherFace.getImplicitLandSymbols?.() ?? [];
     const symbols = implicit

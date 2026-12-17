@@ -114,7 +114,7 @@
 
 .frame-devoid.art-frameless  {
     module-container[module="Art"] {
-        crop-image {
+        crop-image, img {
             height: 185%;
             top: 0;
         }
@@ -126,6 +126,13 @@
         --type-line-right: 14px;
         margin: 0 3px 3px;
     }
+}
+
+:host(.back) .frame-clear module-container[module="Name"],
+:host(.back) .frame-clear module-container[module="Type"],
+:host(.back) .frame-snow-trim module-container[module="Name"],
+:host(.back) .frame-snow-trim module-container[module="Type"] {
+    color: #000;
 }
 
 .frame-conspiracy-scrolls {

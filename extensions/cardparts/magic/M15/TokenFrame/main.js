@@ -1,18 +1,11 @@
 import FrameModule from '../Frame/main.js';
 import TokenFrame from './src/TokenFrame.js';
-import ClearTokenFrame from './src/ClearTokenFrame.js';
 
 const L = localize('module-M15-token-frame');
 
 export default class TokenFrameModule extends FrameModule {
-    static frameOptions = [
-        { id: 'normal', name: L`Normal` },
-        { id: 'clear', name: L`Clear` },
-    ];
-
     static allowedOptions = [
-        'frame', 'crownStyle',
-        'vehicleStyle', 'snowStyle',
+        'crownStyle', 'vehicleStyle',
         'hybridStyle', 'hybridBlendStyle', 'borderColor'
     ];
 
@@ -35,7 +28,7 @@ export default class TokenFrameModule extends FrameModule {
         await super.init(card);
         card.isTall = () => card.otherFrameOptions?.tall;
 
-        card.frames = [TokenFrame, ClearTokenFrame];
+        card.frames = [TokenFrame];
     }
 
     get cardClasses() {

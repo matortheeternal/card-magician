@@ -85,5 +85,10 @@ export default class M20TokenFrame extends CardFrame.with(
         return this.resolveTokenAssetPath('mask/frame');
     }
 
+    // --- CROWNS ---
+    get crownFolder() {
+        return this.resolveAssetPath('element/crown/borderless');
+    }
+
     // TODO: snowbox, snowtype
 }

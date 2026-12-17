@@ -26,10 +26,9 @@ front:
   language: ""
   legalText: © 1998 Wizards
   showFooterOverrides: false
-  frame: clear
+  frame: normal
   crownStyle: auto
   vehicleStyle: auto
-  snowStyle: standard
   hybridStyle: []
   hybridBlendStyle: grey
   otherFrameOptions:

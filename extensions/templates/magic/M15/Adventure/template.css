@@ -60,7 +60,7 @@ div .type-line {
     overflow: visible;
 }
 
-.frame-spotlight module-container[module="Art"] crop-image {
+.frame-spotlight module-container[module="Art"] :is(crop-image, img) {
     display: block;
     height: 127%;
     position: absolute;

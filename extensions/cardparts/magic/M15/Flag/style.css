@@ -19,11 +19,14 @@ module-container[module="Flag"] {
 }
 
 .flag .flag-left {
+    display: block;
     font-family: "Beleren Bold", serif;
     font-size: 12px;
     font-kerning: none;
     flex: 0 1 auto;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .flag:has(.flag-right:not(:empty)) .flag-left {
@@ -39,11 +42,14 @@ module-container[module="Flag"] {
 }
 
 .flag .flag-right {
+    display: block;
     font-size: 13px;
     font-family: 'MPlantin', serif;
     margin-bottom: 1px;
     flex: 1 1 0;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: right;
 }
 

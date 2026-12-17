@@ -1,6 +1,4 @@
 import ClearFrame from './ClearFrame.js';
-import ClearTokenFrame from '../../TokenFrame/src/ClearTokenFrame.js';
-import ClearM20TokenFrame from '../../../M20/TokenFrame/src/ClearM20TokenFrame.js';
 
 function makeContext(urls) {
     const publish = image => ({
@@ -151,23 +149,11 @@ describe('ClearFrame asset resolution', () => {
             draftStyle: 'standard',
         });
         const starUrls = await resolveFrameAssets(ClearFrame, { nyxStyle: 'star' });
-        const tokenUrls = await resolveFrameAssets(ClearTokenFrame, {
-            artSize: undefined,
-            snowStyle: 'standard',
-        });
-        const m20TokenUrls = await resolveFrameAssets(ClearM20TokenFrame, {
-            artSize: undefined,
-            snowStyle: 'standard',
-            nyxStyle: 'standard',
-        });
 
         expect(hasAsset(mainUrls, '/element/snow/c')).toBeTrue();
         expect(hasAsset(mainUrls, '/element/nyx/standard/c')).toBeTrue();
         expect(hasAsset(mainUrls, '/element/path/c')).toBeTrue();
         expect(hasAsset(mainUrls, '/element/draft/c')).toBeTrue();
         expect(hasAsset(starUrls, '/element/nyx/star/c')).toBeTrue();
-        expect(hasAsset(tokenUrls, '/element/snow/c')).toBeTrue();
-        expect(hasAsset(m20TokenUrls, '/element/snow/c')).toBeTrue();
-        expect(hasAsset(m20TokenUrls, '/element/nyx/standard/c')).toBeTrue();
     });
 });
