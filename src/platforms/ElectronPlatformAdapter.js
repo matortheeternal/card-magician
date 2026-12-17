@@ -34,6 +34,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return true;
     }
 
+    get canRunCardReader() {
+        return true;
+    }
+
     get canQuit() {
         return true;
     }
@@ -133,8 +137,22 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('openSvgEditor', executable, filename);
     }
 
-    readCardImages(mtgrrFolder, imagePaths) {
-        return call('readCardImages', mtgrrFolder, imagePaths);
+    cardReaderOpen(modelDir) {
+        return call('cardReaderOpen', modelDir);
+    }
+
+    cardReaderDetect(sessionId, imagePath) {
+        return call('cardReaderDetect', sessionId, imagePath);
+    }
+
+    cardReaderReadLines(sessionId, imagePath, scale, foundLines, maskKey = null) {
+        return call(
+            'cardReaderReadLines', sessionId, imagePath, scale, foundLines, maskKey
+        );
+    }
+
+    cardReaderClose(sessionId) {
+        return call('cardReaderClose', sessionId);
     }
 
     openSingleFileDialog(label, filters) {
@@ -363,10 +381,6 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     onFileChange(callback) {
         return native.onFileChange(callback);
-    }
-
-    onMtgrrProgress(callback) {
-        return native.onMtgrrProgress(callback);
     }
 
     ready() {

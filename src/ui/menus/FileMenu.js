@@ -57,10 +57,12 @@ export default class FileMenu extends ReactiveMenu {
                 L`Import MSE set`,
                 () => executeAction('import-mse-set')
             ),
-            this.desktopMenuItem(
-                L`Import card images…`,
-                () => executeAction('import-card-images')
-            ),
+            ...(platform.canRunCardReader && activeGame?.cardImageImporter ? [
+                this.desktopMenuItem(
+                    L`Import card images…`,
+                    () => executeAction('import-card-images')
+                )
+            ] : []),
             this.menuItem(
                 L`Export current card`,
                 () => executeAction('export-card-image')

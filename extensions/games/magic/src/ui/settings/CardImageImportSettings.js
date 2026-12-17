@@ -1,27 +1,20 @@
-import CardMagicianSettings from './CardMagicianSettings.js';
-import { registerSettings } from './settingsRegistry.js';
-import platform from '../../shared/platformAdapter.js';
 import {
     DEFAULT_MTGRR_FOLDER,
     MTGRR_FOLDER_CONFIG_KEY
-} from '../../domain/import/images/importCardImages.js';
+} from '../../import/images/MagicCardImageImporter.js';
 
-const L = localize('settings');
+const L = localize('game-magic');
 
-export default class MtgrrSettings extends CardMagicianSettings {
-    static id = 'cm-mtgrr-settings';
+export default class CardImageImportSettings extends CardMagicianSettings {
+    static id = 'cm-magic-card-image-import-settings';
     static parentId = 'cm-application-settings';
     static label = L`Card Image Import`;
     static groupWeight = 125;
 
-    static hide() {
-        return !platform.canLaunchExternalEditors;
-    }
-
     static search(query) {
         const field = {
-            label: L`MTGRR folder`,
-            description: L`Local MTGRR reader path for importing card images`
+            label: L`MTGRR model folder`,
+            description: L`ONNX model bundle or MTGRR checkout path`
         };
         return this.fieldMatches(field, query) ? [field] : [];
     }
@@ -31,7 +24,8 @@ export default class MtgrrSettings extends CardMagicianSettings {
     }
 
     render() {
-        const intro = L`Choose the local MTGRR folder used to read card images.`;
+        const intro = L`Choose the ONNX model folder (or MTGRR checkout folder) `
+            + L`used to read Magic card images.`;
         this.innerHTML = (
             `<p class="text-muted">${intro}</p>
             <sl-input class="mtgrr-folder" clearable
@@ -45,9 +39,9 @@ export default class MtgrrSettings extends CardMagicianSettings {
                 </sl-button>
             </p>`
         );
-        this.input.value = activeGame?.config?.get(
+        this.input.value = activeGame.config.get(
             MTGRR_FOLDER_CONFIG_KEY, DEFAULT_MTGRR_FOLDER
-        ) ?? DEFAULT_MTGRR_FOLDER;
+        ) || DEFAULT_MTGRR_FOLDER;
     }
 
     bind() {
@@ -60,17 +54,15 @@ export default class MtgrrSettings extends CardMagicianSettings {
 
     async save() {
         const value = this.input.value.trim();
-        await activeGame?.config?.set(
+        await activeGame.config.set(
             MTGRR_FOLDER_CONFIG_KEY, value || DEFAULT_MTGRR_FOLDER
         );
     }
 
     async locate() {
-        const folder = await platform.openFolderDialog(L`Select MTGRR folder`);
+        const folder = await activeGame.platform.openFolderDialog(L`Select MTGRR folder`);
         if (!folder) return;
         this.input.value = folder;
         await this.save();
     }
 }
-
-registerSettings(MtgrrSettings);

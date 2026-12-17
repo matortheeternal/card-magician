@@ -1,6 +1,8 @@
 import { readRecentProjects } from '../../../domain/game/appConfig.js';
 import { getGames } from '../../../domain/game/gameManager.js';
-import platform from '../../../shared/platformAdapter.js';
+import {
+    getCardImageImportGames
+} from '../../../domain/import/images/importCardImages.js';
 
 const L = localize('project-select');
 const PATH_SEPARATOR_PATTERN = /[\/\\]/;
@@ -160,7 +162,7 @@ export default class ProjectSelect extends ReactiveComponent {
     }
 
     render() {
-        const importImagesItem = platform.canLaunchExternalEditors
+        const importImagesItem = getCardImageImportGames().length
             ? `<sl-menu-item value="images">${L`Card Images`}</sl-menu-item>`
             : '';
         this.innerHTML = (

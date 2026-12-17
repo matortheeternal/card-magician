@@ -4,63 +4,68 @@ import { registerAction } from '../../../ui/systems/actionSystem.js';
 import { openModal } from '../../../ui/modals/modalManager.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import { switchProject } from '../../projects/projectManager.js';
-import {
-    filterAndSortImageEntries,
-    formatImportSummary,
-    mapMtgrrRecords,
-    parseMtgrrJsonl
-} from './mapMtgrrRecords.js';
+import { getGames } from '../../game/gameManager.js';
 
 const L = localize('import-images');
 const report = createReporter({ unit: 'ImportImages', label: 'Card Image Importer' });
+const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 
-export const MAGIC_GAME = 'magic';
-export const DEFAULT_MTGRR_FOLDER = '~/git/mtgrr';
-export const MTGRR_FOLDER_CONFIG_KEY = 'mtgrrFolder';
-
-export function getMtgrrFolder() {
-    const configured = activeGame?.config?.get(MTGRR_FOLDER_CONFIG_KEY, '');
-    return configured?.trim() || DEFAULT_MTGRR_FOLDER;
+function isSupportedImageFile(name) {
+    const dot = name.lastIndexOf('.');
+    if (dot < 0) return false;
+    return IMAGE_EXTENSIONS.has(name.slice(dot).toLowerCase());
 }
 
-function finalizeFace(face) {
-    if (!face) return;
-    activeGame.addComputedProps(face);
-    if (face.adventure) activeGame.addComputedProps(face.adventure);
+export function filterAndSortImageEntries(entries) {
+    const entryName = item => item?.entry ?? item?.name ?? '';
+    return entries
+        .filter(item => {
+            const name = entryName(item);
+            if (!name) return false;
+            if (item.type && item.type !== 'FILE') return false;
+            if (item.isDirectory === true || item.isFile === false) return false;
+            return isSupportedImageFile(name);
+        })
+        .sort((a, b) => entryName(a).localeCompare(entryName(b)));
 }
 
-function buildCard(cardData) {
-    const card = new activeGame.Card(cardData);
-    finalizeFace(card.front);
-    finalizeFace(card.back);
-    return card;
+function createIpcEngine(sessionId) {
+    return {
+        detectCard: imagePath => platform.cardReaderDetect(sessionId, imagePath),
+        readCardLines: (imagePath, scale, foundLines, maskKey) => {
+            return platform.cardReaderReadLines(
+                sessionId, imagePath, scale, foundLines, maskKey
+            );
+        }
+    };
 }
 
 async function readAndBuildCards(imagePaths) {
-    progress.setStatus(L`Reading card images with MTGRR`);
-    progress.setOperation(L`Loading models...`);
+    const importer = activeGame?.cardImageImporter;
+    if (!importer)
+        throw new Error(L`This game does not support importing card images.`);
+
+    progress.setStatus(L`Loading card reader models`);
+    progress.setOperation(L`Initializing ONNX models...`);
     progress.setMax(imagePaths.length);
 
-    let lastDone = 0;
-    const unsubscribe = platform.onMtgrrProgress(({ done, total }) => {
-        const delta = Math.max(0, done - lastDone);
-        lastDone = Math.max(lastDone, done);
-        if (delta > 0) progress.increment(delta);
-        progress.setOperation(L`Read ${done} of ${total} images`);
-    });
-
-    let jsonl;
+    const sessionId = await platform.cardReaderOpen(importer.getModelFolder());
+    const engine = createIpcEngine(sessionId);
+    const records = [];
     try {
-        jsonl = await platform.readCardImages(getMtgrrFolder(), imagePaths);
+        progress.setStatus(L`Reading card images`);
+        for (let i = 0; i < imagePaths.length; i++) {
+            progress.setOperation(L`Reading ${i + 1} of ${imagePaths.length} images`);
+            records.push(await importer.readCard(engine, imagePaths[i]));
+            progress.increment();
+        }
     } finally {
-        unsubscribe();
+        await platform.cardReaderClose(sessionId);
     }
 
-    const records = parseMtgrrJsonl(jsonl);
-    const parseManaCost = cost => activeGame.ManaScribe.ManaCost.parse(cost);
-    const { cards: cardDataList, summary } = mapMtgrrRecords(records, { parseManaCost });
-    const cards = cardDataList.map(buildCard);
-    return { cards, summary };
+    const { cards: cardDataList, summary } = importer.mapRecords(records);
+    const cards = cardDataList.map(cardData => importer.buildCard(cardData));
+    return { cards, summary, formatSummary: () => importer.formatSummary(summary) };
 }
 
 async function saveNewProject(project, projectPath) {
@@ -76,27 +81,26 @@ async function openInWorkspace(createProject, saveProject) {
 }
 
 async function importNewProject(imagePaths, title, projectPath, openProject) {
-    let summary;
+    let result;
     await openProject(async () => {
         const project = new activeGame.Project();
         await project.prepareForCards();
         if (title) project.title = title;
-        const result = await readAndBuildCards(imagePaths);
-        summary = result.summary;
+        result = await readAndBuildCards(imagePaths);
         for (const card of result.cards) project.cards.push(card);
         project.afterCardsChanged();
         return project;
     }, project => saveNewProject(project, projectPath));
-    return summary;
+    return result;
 }
 
 async function importIntoProject(imagePaths, project) {
     await flushBeforeExit();
-    const { cards, summary } = await readAndBuildCards(imagePaths);
+    const result = await readAndBuildCards(imagePaths);
     progress.setStatus(L`Saving cards`);
-    progress.setRemaining(cards.length);
+    progress.setRemaining(result.cards.length);
     try {
-        for (const card of cards) {
+        for (const card of result.cards) {
             await card.save(true);
             project.cards.push(card);
             progress.increment();
@@ -105,7 +109,7 @@ async function importIntoProject(imagePaths, project) {
         changed(project, 'cards');
         project.afterCardsChanged();
     }
-    return summary;
+    return result;
 }
 
 async function runImport(folder, performImport) {
@@ -116,12 +120,12 @@ async function runImport(folder, performImport) {
         capturesHotkeys: true
     });
     try {
-        const summary = await performImport();
+        const result = await performImport();
         progress.complete();
-        await dialog.alert(formatImportSummary(summary), {
+        await dialog.alert(result.formatSummary(), {
             title: L`Card Image Import Summary`
         });
-        return summary;
+        return result.summary;
     } catch (error) {
         progress.onError(error);
         report('import', error, [folder]);
@@ -162,6 +166,11 @@ async function listFolderImages(folder) {
     );
 }
 
+export function getCardImageImportGames() {
+    if (!platform.canRunCardReader) return [];
+    return getGames().filter(game => Boolean(game.supportsCardImageImport));
+}
+
 export async function chooseCardImageImport(
     openProject = openInWorkspace, project = null
 ) {
@@ -182,9 +191,9 @@ export async function chooseCardImageImport(
 }
 
 registerAction('import-card-images', () => {
-    if (activeGame.id !== MAGIC_GAME) {
+    if (!platform.canRunCardReader || !activeGame?.cardImageImporter) {
         return dialog.alert(
-            L`Card image import requires a Magic: The Gathering project.`
+            L`Card image import is not available for this game.`
         );
     }
     return chooseCardImageImport(openInWorkspace, activeProject);

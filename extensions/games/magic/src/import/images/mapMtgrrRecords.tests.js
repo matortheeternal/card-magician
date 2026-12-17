@@ -5,7 +5,7 @@ import {
     parseMtgrrJsonl,
     splitTypeLine
 } from './mapMtgrrRecords.js';
-import { IMPORT_TEST_JSONL } from '../../../shared/testing/importTest.fixture.js';
+import { IMPORT_TEST_JSONL } from './importTest.fixture.js';
 
 describe('MTGRR image import mapping', () => {
     it('filters and sorts top-level image files by name', () => {

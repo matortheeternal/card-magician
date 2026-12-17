@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import FileWatchSet from '../host/FileWatchSet.js';
 import { launchSvgEditor } from './launchSvgEditor.js';
-import { runMtgrr } from './runMtgrr.js';
+import CardReaderSessions from './cardReaderSession.js';
 import FileSystem from '../host/FileSystem.js';
 import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
@@ -24,14 +24,22 @@ export default class NativeBridge {
         this.storage = new Storage(environment.paths.data);
         this.registry = new ExtensionRegistry(environment);
         this.remoteServer = new RemoteServer(environment);
+        this.cardReader = new CardReaderSessions();
         this.operations = this.createOperations();
         this.fileWatches = new FileWatchSet(event => this.sendFileWatchEvent(event));
         window.webContents.on('did-start-navigation', (_event, _url, inPlace, main) => {
-            if (main && !inPlace) this.closeFileWatchers();
+            if (main && !inPlace) {
+                this.closeFileWatchers();
+                void this.cardReader.closeAll();
+            }
         });
-        window.webContents.on('render-process-gone', () => this.closeFileWatchers());
+        window.webContents.on('render-process-gone', () => {
+            this.closeFileWatchers();
+            void this.cardReader.closeAll();
+        });
         window.on('closed', () => {
             this.closeFileWatchers();
+            void this.cardReader.closeAll();
             void this.remoteServer.stop();
         });
     }
@@ -89,11 +97,16 @@ export default class NativeBridge {
             openSvgEditor: (executable, filename) => {
                 return launchSvgEditor(executable, this.files.absolute(filename));
             },
-            readCardImages: (mtgrrFolder, imagePaths) => {
-                return runMtgrr(mtgrrFolder, imagePaths, progress => {
-                    this.sendMtgrrProgress(progress);
-                });
+            cardReaderOpen: modelDir => this.cardReader.open(modelDir),
+            cardReaderDetect: (sessionId, imagePath) => {
+                return this.cardReader.detect(sessionId, imagePath);
             },
+            cardReaderReadLines: (sessionId, imagePath, scale, foundLines, maskKey) => {
+                return this.cardReader.readLines(
+                    sessionId, imagePath, scale, foundLines, maskKey
+                );
+            },
+            cardReaderClose: sessionId => this.cardReader.close(sessionId),
             watchFile: (id, filename) => this.watchFile(id, filename),
             unwatchFile: id => this.unwatchFile(id),
             getMounts: () => this.resources.getMounts(),
@@ -146,11 +159,6 @@ export default class NativeBridge {
     sendFileWatchEvent(event) {
         if (this.window.webContents.isDestroyed()) return;
         this.window.webContents.send('card-magician:file-watch', event);
-    }
-
-    sendMtgrrProgress(progress) {
-        if (this.window.webContents.isDestroyed()) return;
-        this.window.webContents.send('card-magician:mtgrr-progress', progress);
     }
 
     compactWindow() {

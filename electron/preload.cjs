@@ -12,11 +12,6 @@ contextBridge.exposeInMainWorld('cardMagicianNative', {
         ipcRenderer.on('card-magician:file-watch', listener);
         return () => ipcRenderer.removeListener('card-magician:file-watch', listener);
     },
-    onMtgrrProgress: callback => {
-        const listener = (_event, data) => callback(data);
-        ipcRenderer.on('card-magician:mtgrr-progress', listener);
-        return () => ipcRenderer.removeListener('card-magician:mtgrr-progress', listener);
-    },
     onClose: callback => {
         ipcRenderer.removeAllListeners('card-magician:close');
         ipcRenderer.on('card-magician:close', () => callback());

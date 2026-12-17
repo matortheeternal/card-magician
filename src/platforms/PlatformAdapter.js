@@ -305,26 +305,62 @@ export default class PlatformAdapter {
     }
 
     /**
-     * Runs MTGRR on a list of card image paths and returns the raw JSONL output.
+     * Whether this host can run local ONNX card image reading models.
      *
      * @abstract
-     * @param {string} mtgrrFolder Path to the local MTGRR installation folder.
-     * @param {string[]} imagePaths Absolute paths to image files to read.
-     * @returns {Promise<string>} Raw JSONL text produced by MTGRR.
+     * @returns {boolean}
      */
-    readCardImages(mtgrrFolder, imagePaths) {
-        throw new Error('readCardImages must be implemented');
+    get canRunCardReader() {
+        throw new Error('canRunCardReader must be implemented');
     }
 
     /**
-     * Subscribes to progress notifications from readCardImages().
+     * Opens an ONNX card reader session for a model directory.
      *
      * @abstract
-     * @param {function({ done: number, total: number }): void} callback
-     * @returns {function(): void} Removes this listener when invoked.
+     * @param {string} modelDir Path to the ONNX model bundle or root checkout.
+     * @returns {Promise<string>} Session identifier.
      */
-    onMtgrrProgress(callback) {
-        throw new Error('onMtgrrProgress must be implemented');
+    cardReaderOpen(modelDir) {
+        throw new Error('cardReaderOpen must be implemented');
+    }
+
+    /**
+     * Runs line detection and visual classification on one card image.
+     *
+     * @abstract
+     * @param {string} sessionId
+     * @param {string} imagePath
+     * @returns {Promise<object>}
+     */
+    cardReaderDetect(sessionId, imagePath) {
+        throw new Error('cardReaderDetect must be implemented');
+    }
+
+    /**
+     * Filters detected lines by optional mask key and runs the text recognizer.
+     *
+     * @abstract
+     * @param {string} sessionId
+     * @param {string} imagePath
+     * @param {number} scale
+     * @param {object[]} foundLines
+     * @param {string | null} [maskKey]
+     * @returns {Promise<object[]>}
+     */
+    cardReaderReadLines(sessionId, imagePath, scale, foundLines, maskKey = null) {
+        throw new Error('cardReaderReadLines must be implemented');
+    }
+
+    /**
+     * Closes an open card reader session and releases model resources.
+     *
+     * @abstract
+     * @param {string} sessionId
+     * @returns {Promise<void>}
+     */
+    cardReaderClose(sessionId) {
+        throw new Error('cardReaderClose must be implemented');
     }
 
     /**

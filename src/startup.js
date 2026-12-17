@@ -6,7 +6,7 @@ import { chooseMseImport } from './domain/import/mse/importMseProject.js';
 import { MSE_GAME } from './domain/import/mse/importMse.js';
 import {
     chooseCardImageImport,
-    MAGIC_GAME
+    getCardImageImportGames
 } from './domain/import/images/importCardImages.js';
 import imageCache from './domain/graphics/ImageCache.js';
 import platform from './shared/platformAdapter.js';
@@ -206,9 +206,21 @@ registerAction('start-mse-import', () => chooseMseImport((create, save) => {
     return startGameSession(MSE_GAME, create, save);
 }));
 
-registerAction('start-card-images-import', () => chooseCardImageImport((create, save) => {
-    return startGameSession(MAGIC_GAME, create, save);
-}));
+registerAction('start-card-images-import', async () => {
+    const games = getCardImageImportGames();
+    if (!games.length) return;
+    let gameId = games[0].id;
+    if (games.length > 1) {
+        gameId = await dialog.choose(L`Which game are these card images for?`, {
+            title: L`Import Card Images`,
+            choices: games.map(g => ({ label: g.name, value: g.id }))
+        });
+        if (!gameId) return;
+    }
+    return chooseCardImageImport((create, save) => {
+        return startGameSession(gameId, create, save);
+    });
+});
 
 registerAction('start-new-project', (gameId, filePath) => startSession(() => {
     return startGameSession(gameId, () => createProjectAt(filePath));
