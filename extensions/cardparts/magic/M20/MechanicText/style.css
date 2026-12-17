@@ -1,3 +1,9 @@
+:host {
+    --mechanic-divider: none;
+    --mechanic-pinlines: none;
+    --mechanic-stampline: none;
+}
+
 module-container[module="Text"] {
     min-height: 0;
     height: auto;
@@ -5,6 +11,31 @@ module-container[module="Text"] {
     margin: 0 16px 0.5px 13px;
     background: rgba(0, 0, 0, 0.8);
     color: white;
+
+    &:has(div.section + div.section) {
+        padding: 0 5px 5px;
+        margin: -1px 11px 1px 10px;
+        background-image: var(--mechanic-stampline), var(--mechanic-pinlines);
+        background-size: 114% 6px, 114% 100%;
+        background-position: center bottom, center top;
+        background-repeat: no-repeat;
+
+        .text {
+            padding: 0;
+
+            div.section {
+                padding: 7px 8px;
+            }
+
+            div.section + div.section {
+                padding-top: 12px;
+                background-image: var(--mechanic-divider);
+                background-size: 118% 10px;
+                background-position: center top;
+                background-repeat: no-repeat;
+            }
+        }
+    }
 
     ul {
         display: flex;

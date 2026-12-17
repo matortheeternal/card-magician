@@ -47,6 +47,13 @@ export default class MechanicTextModule extends TextModule {
     }
 
     async styles() {
-        return [];
+        const dividerUrl = this.resolveAsset('divider.png');
+        const pinlinesUrl = this.resolveAsset('pinlines.png');
+        const stamplineUrl = this.resolveAsset('stampline.png');
+        return [`:host {
+            --mechanic-divider: url('${dividerUrl}');
+            --mechanic-pinlines: url('${pinlinesUrl}');
+            --mechanic-stampline: url('${stamplineUrl}');
+        }`];
     }
 }
