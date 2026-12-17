@@ -33,7 +33,7 @@ async function paintNode(node, style, ctx, rootRect) {
     if (node instanceof SVGElement)
         await drawSvg(ctx, node, rootRect);
     if (node instanceof Image)
-        await drawImage(ctx, node, rootRect);
+        await drawImage(ctx, node, style, rootRect);
     if (style.display === 'list-item')
         await drawListMarker(ctx, node, style, rootRect);
     for (const child of node.childNodes) {
@@ -60,6 +60,10 @@ async function paintElements(transforms, groupedNodes, ctx, rootRect) {
 
     for (const { node, style } of nodes) {
         ctx.save();
+
+        const opacity = parseFloat(style.opacity);
+        if (!isNaN(opacity) && opacity < 1)
+            ctx.globalAlpha *= opacity;
 
         const transform = transforms.get(node)?.transform || 'none';
         if (transform !== 'none') {

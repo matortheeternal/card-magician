@@ -64,11 +64,30 @@ async function decodeSource(url) {
     return createImageBitmap(await response.blob());
 }
 
-export async function drawImage(ctx, imgEl, rootRect) {
+function containedRect(rect, bitmap, rootRect) {
+    const scale = Math.min(rect.width / bitmap.width, rect.height / bitmap.height);
+    const width = bitmap.width * scale;
+    const height = bitmap.height * scale;
+    const x = rect.left - rootRect.left + (rect.width - width) / 2;
+    const y = rect.top - rootRect.top + (rect.height - height) / 2;
+    return { x, y, width, height };
+}
+
+export function imageRect(rect, bitmap, style, rootRect) {
+    if (style?.objectFit === 'contain')
+        return containedRect(rect, bitmap, rootRect);
+    return {
+        x: rect.left - rootRect.left,
+        y: rect.top - rootRect.top,
+        width: rect.width,
+        height: rect.height
+    };
+}
+
+export async function drawImage(ctx, imgEl, style, rootRect) {
     const rect = imgEl.getBoundingClientRect();
-    const x = rect.left - rootRect.left;
-    const y = rect.top - rootRect.top;
     const bitmap = await decodeSource(imgEl.currentSrc);
-    ctx.drawImage(bitmap, x, y, rect.width, rect.height);
+    const { x, y, width, height } = imageRect(rect, bitmap, style, rootRect);
+    ctx.drawImage(bitmap, x, y, width, height);
     bitmap.close();
 }
