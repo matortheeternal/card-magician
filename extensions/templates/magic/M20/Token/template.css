@@ -22,6 +22,7 @@
 }
 
 .frame-token module-container[module="Art"] {
+    border: none;
     margin: 0;
     overflow: visible;
 }
