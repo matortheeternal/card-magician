@@ -1,4 +1,4 @@
-import { imageRect } from './drawImage.js';
+import { drawSvg, imageRect } from './drawImage.js';
 
 describe('imageRect', () => {
     const rootRect = { left: 10, top: 20 };
@@ -37,5 +37,33 @@ describe('imageRect', () => {
             width: 180,
             height: 90
         });
+    });
+});
+
+describe('drawSvg', () => {
+    it('preserves inherited currentColor when painting inline SVG', async () => {
+        const host = document.createElement('div');
+        host.style.color = 'rgb(255, 255, 255)';
+        host.style.width = '20px';
+        host.style.height = '20px';
+        host.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"'
+            + ' fill="currentColor" style="display: block; width: 20px; height: 20px">'
+            + '<rect width="10" height="10"/></svg>';
+        document.body.appendChild(host);
+
+        try {
+            const svg = host.querySelector('svg');
+            const rect = svg.getBoundingClientRect();
+            const canvas = document.createElement('canvas');
+            canvas.width = 20;
+            canvas.height = 20;
+            const ctx = canvas.getContext('2d');
+            await drawSvg(ctx, svg, rect);
+
+            const pixel = Array.from(ctx.getImageData(10, 10, 1, 1).data);
+            expect(pixel).toEqual([255, 255, 255, 255]);
+        } finally {
+            host.remove();
+        }
     });
 });

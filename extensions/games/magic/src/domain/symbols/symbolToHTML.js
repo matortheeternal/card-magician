@@ -1,4 +1,5 @@
 import { colorKeys } from '../colors/colorOrder.js';
+import { energySvg } from './art/energySvg.js';
 
 const rawSymbolTypes = ['typedMana', 'tap', 'untap', 'energy'];
 
@@ -58,9 +59,6 @@ const imagePathAdapters = [{
     },
     resolve: (sym, size) => `${size}/single/${getKey(sym)}.webp`,
 }, {
-    match: sym => sym.type === 'energy',
-    resolve: () => `flat/single/e.webp`
-}, {
     match: sym => sym.type === 'tap' || sym.type === 'untap',
     resolve: (sym, size) => `${size}/tap/${getKey(sym)}.webp`,
 }];
@@ -90,6 +88,7 @@ function circleWithText(ctx, sym, size) {
 export function symbolToHTML(ctx, sym, size) {
     const artwork = ctx.customManaSymbols.artwork(sym, size);
     if (artwork) return symbolAbbr(artwork.url, '', artwork.oversized);
+    if (sym.type === 'energy') return `<abbr class="sym">${energySvg}</abbr>`;
     const adapter = imagePathAdapters.find(adapter => adapter.match(sym));
     if (!adapter && sym.raw.length > 1)
         return noSymbol(sym);

@@ -53,6 +53,13 @@ describe('Magic game symbols', () => {
         }
     });
 
+    it('renders energy symbols as inline currentColor SVG', () => {
+        const html = symbols.symbolsToHTML(symbols.parseSymbols('{E}'));
+        expect(html).toContain('<abbr class="sym"><svg ');
+        expect(html).toContain('fill="currentColor"');
+        expect(html).not.toContain('background-image:');
+    });
+
     it('preserves the circle fallback for single-character symbols', () => {
         const html = symbols.symbolsToHTML([
             { type: 'custom', raw: 'a', colors: [] }

@@ -14,6 +14,7 @@ function cloneSvg(svgEl) {
     const clone = svgEl.cloneNode(true);
     if (!clone.getAttribute('xmlns'))
         clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.style.color = getComputedStyle(svgEl).color;
 
     const styleEl = document.createElementNS(
         'http://www.w3.org/2000/svg',
