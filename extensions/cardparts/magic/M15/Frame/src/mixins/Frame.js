@@ -1,8 +1,4 @@
 const FrameMixin = {
-    get frameExt() {
-        return '.webp';
-    },
-
     get frameMaskFolder() {
         return this.resolveAssetPath('mask/frame');
     },

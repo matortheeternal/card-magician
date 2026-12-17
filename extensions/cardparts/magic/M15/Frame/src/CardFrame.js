@@ -106,6 +106,10 @@ export default class CardFrame {
         return { id, style };
     }
 
+    get frameExt() {
+        return '.webp';
+    }
+
     resolveColorKey(folder, key, options) {
         const isLand = this.isLand && options.hasLandTemplates;
         const landSuffix = isLand ? 'l' : '';
