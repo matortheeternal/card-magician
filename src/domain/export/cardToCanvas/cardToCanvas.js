@@ -150,6 +150,28 @@ function applyTransforms(transforms) {
     transforms.clear();
 }
 
+async function paintShadowRoot(transforms, shadowRoot, ctx, root, rootRect) {
+    const host = shadowRoot.host;
+    const hostStyle = host && host !== root ? getComputedStyle(host) : null;
+    const shouldClip = hostStyle && (
+        hostStyle.overflow === 'hidden' || hostStyle.overflow === 'clip'
+    );
+    if (!shouldClip)
+        return paintChildren(transforms, shadowRoot, ctx, rootRect);
+    ctx.save();
+    const hostRect = host.getBoundingClientRect();
+    ctx.beginPath();
+    ctx.rect(
+        hostRect.left - rootRect.left,
+        hostRect.top - rootRect.top,
+        hostRect.width,
+        hostRect.height
+    );
+    ctx.clip();
+    await paintChildren(transforms, shadowRoot, ctx, rootRect);
+    ctx.restore();
+}
+
 export async function cardToCanvas(root, { scale: defaultScale = 2, width } = {}) {
     const rootRect = root.getBoundingClientRect();
     const scale = width ? width / rootRect.width : defaultScale;
@@ -172,7 +194,7 @@ export async function cardToCanvas(root, { scale: defaultScale = 2, width } = {}
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     for (const shadowRoot of findAllShadowRoots(root))
-        await paintChildren(transforms, shadowRoot, ctx, rootRect);
+        await paintShadowRoot(transforms, shadowRoot, ctx, root, rootRect);
 
     applyTransforms(transforms);
 

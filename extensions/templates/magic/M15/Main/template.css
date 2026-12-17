@@ -1,8 +1,9 @@
 .meld-top, .meld-bottom {
-    position: absolute;
     transform-origin: center;
-    scale: 1.397;
-    transform: rotate(90deg);
+    transform: rotate(90deg) scale(1.397);
+}
+
+.meld-top {
     right: 48%;
 }
 

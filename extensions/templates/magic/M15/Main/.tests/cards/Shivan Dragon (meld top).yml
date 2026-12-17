@@ -1,0 +1,22 @@
+front:
+  template: magic/M15/Main
+  name: Shivan Dragon
+  manaCost:
+    __type: ManaCost
+    symbols: 4RR
+  superType: Creature
+  subType: Dragon
+  rulesText: |-
+    Flying
+    {R}: Shivan Dragon gets +1/+0 until end of turn.
+  flavorText: The undisputed master of the mountains.
+  power: "5"
+  toughness: "5"
+  showPT: true
+  rarity: common
+  illustrator: Melissa Benson
+  collectorNumber: "CR07"
+  legalText: © 1993 Wizards
+  meldStyle: top
+notes: ""
+tags: []
