@@ -77,8 +77,12 @@ export default class M20TokenFrame extends CardFrame.with(
     }
 
     // --- TRIM MASKS ---
-    get trimMaskFilename() {
-        return `${this.frameHeight}.webp`;
+    get trimMaskUrl() {
+        return this.resolveTokenAssetPath('mask/nyx.webp');
+    }
+
+    get nyxSubfolder() {
+        return 'star';
     }
 
     get frameMaskFolder() {

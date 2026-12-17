@@ -1,0 +1,47 @@
+front:
+  template: magic/M20/Token
+  colors: []
+  colorOverride:
+    - g
+  name: Ogre
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Ogre
+  rulesText: ""
+  flavorText: null
+  power: "2"
+  toughness: "2"
+  showPT: true
+  rarity: token
+  illustrator: ""
+  autoCollectorNumber: CC04
+  collectorNumber: "CC04"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  frame: normal
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  otherFrameOptions:
+    tall: false
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: short
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 30

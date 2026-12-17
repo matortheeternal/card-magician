@@ -35,14 +35,15 @@
 }
 
 .frame-token .type-line {
-    --type-line-height: 30px;
+    --type-line-height: 26px;
     --type-line-left: 12px;
     --type-line-right: 12px;
     font-size: 18px;
 }
 
 .frame-token module-container[module="Text"] {
-    height: 161px;
+    height: 159px;
+    margin-bottom: 6px;
 }
 
 .token-short module-container[module="Text"] {
