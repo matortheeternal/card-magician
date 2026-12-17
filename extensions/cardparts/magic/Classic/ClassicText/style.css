@@ -32,20 +32,27 @@ module-container[module="Text"] {
         text-shadow: 0 0 2px white;
         line-height: 1;
 
-        > div:first-of-type {
+        .level-label {
             font-family: 'MPlantin', serif;
             font-size: 7.5px;
+            margin-bottom: 0;
         }
 
-        > div:last-of-type {
+        .level-range {
             font-size: 22.5px;
             line-height: 0.7;
         }
     }
 
+    .level-content {
+        font-size: 18px;
+        padding: 0;
+    }
+
     .level-stats {
         top: 0;
         bottom: 0;
+        right: 0;
 
         .pt-text {
             justify-content: flex-end;
@@ -54,6 +61,7 @@ module-container[module="Text"] {
             padding: 0;
             font-family: 'MPlantin-Bold', serif;
             font-size: 22.5px;
+            line-height: inherit;
 
             > span:not(.d) {
                 flex-grow: 0;

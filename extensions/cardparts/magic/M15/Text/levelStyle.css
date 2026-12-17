@@ -16,7 +16,7 @@
 module-container[module="Text"]:has(.creature-level) {
     padding: 8px 5px 6px 0;
 
-    auto-fit-text {
+    > auto-fit-text {
         padding: 0;
     }
 
@@ -41,7 +41,7 @@ module-container[module="Text"]:has(.creature-level) {
 
 .creature-level {
     display: grid;
-    grid-template-columns: 0.8fr 3fr 1fr;
+    grid-template-columns: 68px 1fr 76px;
     position: relative;
     height: 53px;
     background-repeat: no-repeat;
@@ -55,17 +55,19 @@ module-container[module="Text"]:has(.creature-level) {
         background-repeat: no-repeat;
         background-position: 5px 6px;
         background-size: 57.5px 41.5px;
-        padding-left: 12px;
-        padding-right: 26px;
+        padding: 1px 21px 4px 14px;
         text-align: center;
         font-family: "Beleren Bold", serif;
+        line-height: 1;
 
-        > div:first-of-type {
-            font-size: 9px;
+        .level-label {
+            font-size: 7.5px;
+            margin-bottom: 1px;
         }
 
-        > div:last-of-type {
-            font-size: 16px;
+        .level-range {
+            font-size: 15px;
+            line-height: 1;
         }
     }
 
@@ -73,17 +75,19 @@ module-container[module="Text"]:has(.creature-level) {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        margin: 0.2em 0;
+        font-size: 15px;
+        min-height: 0;
+        padding: 2px 0;
 
         > p {
             margin: 0.2em 0;
         }
 
-        > p first-of-type {
+        > p:first-of-type {
             margin-top: 0;
         }
 
-        > p last-of-type {
+        > p:last-of-type {
             margin-bottom: 0;
         }
     }
@@ -93,13 +97,13 @@ module-container[module="Text"]:has(.creature-level) {
         flex-direction: column;
         justify-content: center;
         position: absolute;
-        right: 0;
-        top: 9px;
+        right: 2px;
+        top: 8px;
 
         .pt-text {
             height: 37px;
-            width: 71px;
-            padding-top: 7px;
+            width: 70px;
+            line-height: normal;
         }
     }
 }
