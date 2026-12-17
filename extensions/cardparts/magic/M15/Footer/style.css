@@ -2,6 +2,7 @@ module-container[module="Footer"][render="renderInfo"] {
     display: flex;
     flex-direction: row;
     flex-shrink: 0;
+    white-space: nowrap;
     gap: 4px;
     font-family: "Relay Medium", sans-serif;
     font-size: 8px;
@@ -52,6 +53,9 @@ module-container[module="Footer"][render="renderLegal"] {
 
 module-container[module="Footer"][render="renderLegal"] > div {
     text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 module-container[module="Footer"][render="renderLegal"] > .footnote {
