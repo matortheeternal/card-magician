@@ -6,8 +6,9 @@ const BookmarkStripeMixin = {
 
     async resolveBookmarkStripe() {
         if (!this.showBookmarkStripe) return null;
-        const image = this.resolveSagaAssetPath('bookmark/stripe.png');
-        return this.background('bookmark-stripe', image);
+        const image = this.resolveSagaAssetPath('bookmark/stripe.webp');
+        const id = this.isNotched ? 'bookmark-stripe-notched' : 'bookmark-stripe';
+        return this.background(id, image);
     },
 };
 

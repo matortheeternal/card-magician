@@ -32,4 +32,9 @@ export default class SagaFrameModule extends FrameModule {
         await super.init(card);
         card.frames = [SagaFrame];
     }
+
+    bind(card, watch) {
+        super.bind(card, watch);
+        watch(card, ['showNotchPT'], () => this.updateFrame(card));
+    }
 }

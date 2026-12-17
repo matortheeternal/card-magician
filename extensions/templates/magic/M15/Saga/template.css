@@ -15,9 +15,10 @@
     }
 
     module-container[module="PT"][render="renderNotchPT"] {
-        bottom: 82px;
-        left: 29px;
+        bottom: 84px;
+        left: 30px;
         right: unset;
+        color: #5a5a5a;
     }
 }
 

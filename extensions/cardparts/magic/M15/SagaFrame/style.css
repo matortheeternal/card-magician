@@ -1,9 +1,9 @@
-.bg.frame-bookmark {
-    background-size: 27px 365px;
-    background-position: 15px 58px;
+.bg.frame-bookmark-stripe {
+    background-size: 3px 294px;
+    background-position: 27px 138px;
 }
 
-.bg.frame-bookmark-stripe {
-    background-size: 27px 372px;
-    background-position: 14px 58px;
+.bg.frame-bookmark-stripe-notched {
+    background-size: 3px 268px;
+    background-position: 27px 138px;
 }
