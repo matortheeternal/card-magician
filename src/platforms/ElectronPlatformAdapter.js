@@ -133,6 +133,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('openSvgEditor', executable, filename);
     }
 
+    readCardImages(mtgrrFolder, imagePaths) {
+        return call('readCardImages', mtgrrFolder, imagePaths);
+    }
+
     openSingleFileDialog(label, filters) {
         return call('openSingleFileDialog', label, filters);
     }
@@ -359,6 +363,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     onFileChange(callback) {
         return native.onFileChange(callback);
+    }
+
+    onMtgrrProgress(callback) {
+        return native.onMtgrrProgress(callback);
     }
 
     ready() {

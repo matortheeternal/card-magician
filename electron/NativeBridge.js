@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import FileWatchSet from '../host/FileWatchSet.js';
 import { launchSvgEditor } from './launchSvgEditor.js';
+import { runMtgrr } from './runMtgrr.js';
 import FileSystem from '../host/FileSystem.js';
 import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
@@ -88,6 +89,11 @@ export default class NativeBridge {
             openSvgEditor: (executable, filename) => {
                 return launchSvgEditor(executable, this.files.absolute(filename));
             },
+            readCardImages: (mtgrrFolder, imagePaths) => {
+                return runMtgrr(mtgrrFolder, imagePaths, progress => {
+                    this.sendMtgrrProgress(progress);
+                });
+            },
             watchFile: (id, filename) => this.watchFile(id, filename),
             unwatchFile: id => this.unwatchFile(id),
             getMounts: () => this.resources.getMounts(),
@@ -140,6 +146,11 @@ export default class NativeBridge {
     sendFileWatchEvent(event) {
         if (this.window.webContents.isDestroyed()) return;
         this.window.webContents.send('card-magician:file-watch', event);
+    }
+
+    sendMtgrrProgress(progress) {
+        if (this.window.webContents.isDestroyed()) return;
+        this.window.webContents.send('card-magician:mtgrr-progress', progress);
     }
 
     compactWindow() {

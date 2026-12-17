@@ -305,6 +305,29 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Runs MTGRR on a list of card image paths and returns the raw JSONL output.
+     *
+     * @abstract
+     * @param {string} mtgrrFolder Path to the local MTGRR installation folder.
+     * @param {string[]} imagePaths Absolute paths to image files to read.
+     * @returns {Promise<string>} Raw JSONL text produced by MTGRR.
+     */
+    readCardImages(mtgrrFolder, imagePaths) {
+        throw new Error('readCardImages must be implemented');
+    }
+
+    /**
+     * Subscribes to progress notifications from readCardImages().
+     *
+     * @abstract
+     * @param {function({ done: number, total: number }): void} callback
+     * @returns {function(): void} Removes this listener when invoked.
+     */
+    onMtgrrProgress(callback) {
+        throw new Error('onMtgrrProgress must be implemented');
+    }
+
+    /**
      * Whether this client may install extension packages from local files.
      * Installed extensions run in every session, so hosts serving remote
      * clients may withhold this privilege.

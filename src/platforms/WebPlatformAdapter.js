@@ -69,6 +69,10 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return unsupported('Launching an SVG editor');
     }
 
+    readCardImages(mtgrrFolder, imagePaths) {
+        return unsupported('Importing card images');
+    }
+
     get canInstallLocalPackages() {
         return appEnvironment.capabilities?.installLocalPackages === true;
     }
@@ -282,6 +286,10 @@ export default class WebPlatformAdapter extends PlatformAdapter {
 
     onFileChange(callback) {
         return this.#fileWatches.subscribe(callback);
+    }
+
+    onMtgrrProgress() {
+        return () => {};
     }
 
     ready() {}
