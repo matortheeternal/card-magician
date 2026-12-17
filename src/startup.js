@@ -4,6 +4,10 @@ import { loadTemplates } from './domain/template/templateRegistry.js';
 import { loadGames, setGame } from './domain/game/gameManager.js';
 import { chooseMseImport } from './domain/import/mse/importMseProject.js';
 import { MSE_GAME } from './domain/import/mse/importMse.js';
+import {
+    chooseCardImageImport,
+    MAGIC_GAME
+} from './domain/import/images/importCardImages.js';
 import imageCache from './domain/graphics/ImageCache.js';
 import platform from './shared/platformAdapter.js';
 import { loadExporters } from './domain/export/exporterManager.js';
@@ -200,6 +204,10 @@ registerAction('start-project', filePath => startSession(async () => {
 
 registerAction('start-mse-import', () => chooseMseImport((create, save) => {
     return startGameSession(MSE_GAME, create, save);
+}));
+
+registerAction('start-card-images-import', () => chooseCardImageImport((create, save) => {
+    return startGameSession(MAGIC_GAME, create, save);
 }));
 
 registerAction('start-new-project', (gameId, filePath) => startSession(() => {

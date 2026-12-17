@@ -1,5 +1,6 @@
 import { readRecentProjects } from '../../../domain/game/appConfig.js';
 import { getGames } from '../../../domain/game/gameManager.js';
+import platform from '../../../shared/platformAdapter.js';
 
 const L = localize('project-select');
 const PATH_SEPARATOR_PATTERN = /[\/\\]/;
@@ -77,6 +78,8 @@ export default class ProjectSelect extends ReactiveComponent {
         });
         this.on('sl-select', event => {
             if (event.detail.item.value === 'mse') this.emit('cm-project-select-import');
+            if (event.detail.item.value === 'images')
+                this.emit('cm-project-select-import-images');
         });
         this.on('sl-input', () => this.renderProjects());
         this.on('keydown', event => {
@@ -157,6 +160,9 @@ export default class ProjectSelect extends ReactiveComponent {
     }
 
     render() {
+        const importImagesItem = platform.canLaunchExternalEditors
+            ? `<sl-menu-item value="images">${L`Card Images`}</sl-menu-item>`
+            : '';
         this.innerHTML = (
             `<header>
                 <sl-icon-button class="search-toggle" name="search"
@@ -180,6 +186,7 @@ export default class ProjectSelect extends ReactiveComponent {
                     <sl-button slot="trigger" caret>${L`Import`}</sl-button>
                     <sl-menu>
                         <sl-menu-item value="mse">${L`MSE Set`}</sl-menu-item>
+                        ${importImagesItem}
                     </sl-menu>
                 </sl-dropdown>
             </header>
