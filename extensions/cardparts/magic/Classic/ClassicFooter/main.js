@@ -15,6 +15,8 @@ export default class ClassicFooterModule extends FooterModule {
         watch(card, 'activeFrame', () => this.requestRender({ render: 'renderInfo' }));
     }
 
+    bindFooterColor() {}
+
     illustratorCredit(card, illustrator) {
         if (!card.activeFrame?.().showIllustratorLabel) return illustrator;
         return L`Illus. ${illustrator}`;

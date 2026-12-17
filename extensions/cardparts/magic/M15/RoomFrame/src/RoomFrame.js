@@ -9,6 +9,10 @@ export default class RoomFrame extends CardFrame.with(Frame, Border) {
         return { width: 448, height: 214 };
     }
 
+    get footerOverBorder() {
+        return true;
+    }
+
     get borderMaskFilename() {
         return 'room.webp';
     }

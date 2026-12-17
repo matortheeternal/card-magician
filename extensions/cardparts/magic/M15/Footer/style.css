@@ -1,11 +1,12 @@
 module-container[module="Footer"][render="renderInfo"] {
     display: flex;
     flex-direction: row;
+    flex-shrink: 0;
     gap: 4px;
     font-family: "Relay Medium", sans-serif;
     font-size: 8px;
     letter-spacing: 0.5px;
-    color: white;
+    color: var(--footer-color, white);
 }
 
 module-container[module="Footer"][render="renderInfo"]:has(div.row) {
@@ -36,8 +37,14 @@ module-container[module="Footer"][render="renderInfo"] .credit-name {
     font-kerning: none;
 }
 
+module-container[module="Footer"][render="renderInfo"] .set-code {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 module-container[module="Footer"][render="renderLegal"] {
-    color: white;
+    min-width: 0;
+    color: var(--footer-color, white);
     font-size: 8.5px;
     font-weight: initial;
     font-family: "MPlantin", sans-serif;

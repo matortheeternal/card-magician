@@ -17,6 +17,20 @@ function isHexColor(value) {
     return HEX_COLOR.test(value ?? '');
 }
 
+function linearizeChannel(channel) {
+    const s = channel / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance(hex) {
+    const r = linearizeChannel(parseInt(hex.slice(1, 3), 16));
+    const g = linearizeChannel(parseInt(hex.slice(3, 5), 16));
+    const b = linearizeChannel(parseInt(hex.slice(5, 7), 16));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+const LIGHT_LUMINANCE_THRESHOLD = 0.179;
+
 function presetMatches(preset, face) {
     const conditions = (preset.conditions ?? []).map(createCondition);
     if (!conditions.length) return false;
@@ -57,6 +71,14 @@ export default class BorderColors {
 
     colorFor(value) {
         return isHexColor(value) ? value : this.find(value).color;
+    }
+
+    isLight(value) {
+        return relativeLuminance(this.colorFor(value)) > LIGHT_LUMINANCE_THRESHOLD;
+    }
+
+    textColorFor(value) {
+        return this.isLight(value) ? 'black' : 'white';
     }
 
     searchName(value) {

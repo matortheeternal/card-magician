@@ -31,6 +31,21 @@ describe('BorderColors', () => {
         expect(borders.searchName(null)).toBe('black');
     });
 
+    it('chooses black text on light borders and white text on dark borders', () => {
+        const brightGreen = {
+            id: 'custom_green', name: 'Bright Green', color: '#4bd11a'
+        };
+        const darkNavy = { id: 'custom_navy', name: 'Dark Navy', color: '#1a2b4c' };
+        const borders = new BorderColors(memoryManager([brightGreen, darkNavy]));
+        expect(borders.textColorFor('black')).toBe('white');
+        expect(borders.textColorFor('white')).toBe('black');
+        expect(borders.textColorFor('silver')).toBe('black');
+        expect(borders.textColorFor('gold')).toBe('black');
+        expect(borders.textColorFor('custom_green')).toBe('black');
+        expect(borders.textColorFor('custom_navy')).toBe('white');
+        expect(borders.textColorFor(null)).toBe('white');
+    });
+
     it('searches built-in borders by id and custom borders by name', () => {
         const purple = { id: 'custom_purple', name: 'Royal Purple', color: '#8000ff' };
         const borders = new BorderColors(memoryManager([purple]));

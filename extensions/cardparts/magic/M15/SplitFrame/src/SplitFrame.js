@@ -69,6 +69,10 @@ export default class SplitFrame extends CardFrame.with(
     }
 
     // --- BORDER ---
+    get footerOverBorder() {
+        return true;
+    }
+
     get borderMaskFilename() {
         if (this.card.artSize === 'borderless') return 'borderless.webp';
         return 'base.webp';

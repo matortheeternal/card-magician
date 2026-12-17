@@ -77,6 +77,7 @@ div.footer {
     flex-direction: row;
     justify-content: space-between;
     align-items: start;
+    gap: 6px;
     height: 25px;
     padding: 0 10px;
     z-index: 2;

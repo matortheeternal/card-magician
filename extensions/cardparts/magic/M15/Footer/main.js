@@ -56,12 +56,36 @@ export default class FooterModule extends CardMagicianModule {
         watch(card, 'autoCollectorNumber',
               () => this.updateCollectorNumberPlaceholder(card)
         );
+        this.bindFooterColor(card, watch);
+    }
+
+    bindFooterColor(card, watch) {
+        this.applyFooterColor(card);
+        watch(card, [
+            'borderColor', 'activeFrame', 'superType', 'subType', 'rulesText'
+        ], () => this.applyFooterColor(card));
+        watch(activeProject, 'defaultBorderColor', () => this.applyFooterColor(card));
+        watch(activeGame.borderColors, 'presets', () => this.applyFooterColor(card));
+    }
+
+    footerColor(card) {
+        const frame = typeof card.activeFrame === 'function'
+            ? card.activeFrame()
+            : card.activeFrame;
+        if (!frame?.footerOverBorder) return 'white';
+        return activeGame.borderColors.textColorFor(card.resolved?.borderColor);
+    }
+
+    applyFooterColor(card) {
+        const footer = card.dom?.root?.querySelector('.footer');
+        if (!footer) return;
+        footer.style.setProperty('--footer-color', this.footerColor(card));
     }
 
     renderSetCodeAndLanguage(card) {
         const setCode = this.escapeHTML(card.setCode || activeProject.setCode || '');
         const language = this.escapeHTML(card.language || activeProject.language || '');
-        return `<div>${setCode} &bullet; ${language}</div>`;
+        return `<div class="set-code">${setCode} &bullet; ${language}</div>`;
     }
 
     renderCredit(name, icon, kind) {

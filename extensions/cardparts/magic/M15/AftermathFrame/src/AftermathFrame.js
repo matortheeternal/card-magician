@@ -27,6 +27,10 @@ export default class AftermathFrame extends CardFrame.with(
         };
     }
 
+    get footerOverBorder() {
+        return true;
+    }
+
     get borderMaskUrl() {
         return this.resolveAftermathAssetPath('mask/border/base.webp');
     }
