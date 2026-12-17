@@ -11,12 +11,6 @@
         margin: 0;
         padding: 15px 5px 10px 5px;
 
-        &:has(div.section + div.section) {
-            background-image: none;
-            margin: 0;
-            padding: 15px 5px 10px 5px;
-        }
-
         &[render="renderPreText"] {
             padding-top: 5px;
             font-family: MPlantin-Italic;

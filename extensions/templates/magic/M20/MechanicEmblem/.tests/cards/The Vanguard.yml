@@ -1,0 +1,34 @@
+front:
+  template: magic/M20/MechanicEmblem
+  name: The Vanguard
+  rarity: helper
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  preText: ""
+  rulesText: >-
+    _Shieldwall_ — Your vanguard has ward {1} as long as it's untapped.
+    _(Whenever it becomes the target of a spell or ability an opponent controls,
+    counter it unless that player pays {1}.)_
+  illustrator: ""
+  autoCollectorNumber: H02
+  collectorNumber: "H02"
+  setCode: ""
+  language: ""
+  legalText: ""
+  showFooterOverrides: false
+  frame: auto
+  commonSymbolStyle: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+notes: ""
+tags: []
+sequence: 28
