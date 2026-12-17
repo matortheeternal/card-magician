@@ -90,6 +90,7 @@ div .type-line {
 
 .page-style-blank:not(.frame-spotlight) .left .type-line,
 .page-style-name:not(.frame-spotlight) .left .type-line,
+.page-style-name_omen:not(.frame-spotlight) .left .type-line,
 .page-style-name_flat:not(.frame-spotlight) .left .type-line,
 .page-style-blank:not(.frame-spotlight) .left .header {
     display: none;

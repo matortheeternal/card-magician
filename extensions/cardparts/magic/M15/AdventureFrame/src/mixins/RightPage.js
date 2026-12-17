@@ -1,8 +1,6 @@
 const RightPageMixin = {
     get showRightPage() {
-        const isOmen = this.card.pageStyle?.includes?.('omen');
-        const isSpellPage = this.card.frame === 'reversed';
-        return !isOmen || !isSpellPage;
+        return !this.card.pageStyle?.includes?.('omen');
     },
 
     get rightPageUrl() {

@@ -1,9 +1,14 @@
 const BindingMixin = {
+    get showBinding() {
+        return !this.card.pageStyle?.includes?.('omen');
+    },
+
     get bindingUrl() {
         return this.resolveAdventureAssetPath('binding');
     },
 
     async resolveBinding(card) {
+        if (!this.showBinding) return null;
         const image = this.coloredBlend(this.bindingUrl, card);
         return this.background('binding', image, 1);
     }

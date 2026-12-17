@@ -38,6 +38,7 @@ module-container[module="AdventureFrame"]:not([render]) {
 }
 
 .frame-adventure.page-style-name_flat .left .header,
+.frame-adventure.page-style-name_omen .left .header,
 .frame-adventure.page-style-name .left .header {
     margin-bottom: 5px;
 }
