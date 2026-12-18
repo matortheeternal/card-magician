@@ -32,8 +32,6 @@ export default class WatermarkModule extends CardMagicianModule {
 
     async init() {
         this.watermarkField = this.fields[0];
-        const colors = await this.loadFile('assets/spotlightColors.json');
-        this.spotlightColors = JSON.parse(colors);
         this.loadWatermarkImages(this.watermarkField.options);
     }
 

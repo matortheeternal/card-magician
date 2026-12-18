@@ -24,7 +24,7 @@ export default class Watermark {
     resolveSpotlightColor(color) {
         const land = Boolean(this.card.isLand?.() || this.card.colorIdentity?.isLand?.());
         const options = { land, style: this.style.style };
-        return spotlightColor(this.ctx.spotlightColors, color, options);
+        return spotlightColor(color, options);
     }
 
     buildMaskedWatermark(imageUrl, color) {

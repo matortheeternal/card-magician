@@ -1,3 +1,4 @@
+import spotlightColor from './spotlightColor.js';
 import {
     computeWatermarkStyle,
     parseWatermarkStyle,
@@ -106,5 +107,13 @@ describe('watermarkStyleOption', () => {
             'dark/auto', 'dark/white', 'dark/blue', 'dark/black', 'dark/red',
             'dark/green', 'dark/multicolor', 'dark/colorless', 'dark/artifact'
         ]);
+    });
+
+    it('shows a swatch of the tint of each color', () => {
+        const [dark] = watermarkStyleOption().options.slice(1);
+        const [auto, white] = dark.items;
+        expect(auto.swatchColor).toBeUndefined();
+        expect(white.swatchColor).toBe(spotlightColor('w', { style: 'dark' }));
+        expect(white.swatchColor).toMatch(/^#[0-9a-f]{6}$/);
     });
 });

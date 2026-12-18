@@ -1,13 +1,9 @@
 import Watermark from './Watermark.js';
-
-const COLORS = {
-    w: '#c8c8c8', u: '#3264c8', r: '#c86432', m: '#c8c832', c: '#969696',
-    a: '#8c8c8c', ml: '#a0a032', ul: '#295b9f', rl: '#a05028'
-};
+import spotlightColor from './spotlightColor.js';
+import COLORS from '../assets/spotlightColors.json' with { type: 'json' };
 
 function makeContext(calls) {
     return {
-        spotlightColors: COLORS,
         maskedColorBlend(image, mask, color) {
             calls.masked.push({ image, mask, color });
             return {
@@ -180,8 +176,9 @@ describe('Watermark', () => {
         const lightCtx = makeContext(lightCalls);
         const lightResult = await new Watermark(lightCard, lightCtx).render();
 
-        expect(darkResult).toBe('masked:#828282');
-        expect(lightResult).toBe('masked:#94adcf');
+        expect(darkResult).toBe(`masked:${spotlightColor('w', { style: 'dark' })}`);
+        const lightColor = spotlightColor('u', { land: true, style: 'light' });
+        expect(lightResult).toBe(`masked:${lightColor}`);
     });
 
     it('uses the color of the watermark style over the card colors', async () => {

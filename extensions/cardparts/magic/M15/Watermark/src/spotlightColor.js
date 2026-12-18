@@ -2,7 +2,8 @@
 // one for each color key, with an 'l' suffix for lands. Custom colors take
 // their own color at the brightness of their recolor base, and the dark and
 // light watermark styles shade the color toward black or white.
-import { DARK, LIGHT } from './watermarkStyle.js';
+import SPOTLIGHT_COLORS from '../assets/spotlightColors.json' with { type: 'json' };
+import { DARK, LIGHT } from './styleIds.js';
 
 const COLORLESS_KEY = 'c';
 const MAX_CHANNEL = 255;
@@ -48,13 +49,14 @@ function baseColor(colors, key, landSuffix) {
 /**
  * The hex color a watermark of a color key is tinted with.
  *
- * @param {Object<string, string>} colors - Hex colors by color key.
  * @param {string} key - The color key, like 'w' or a custom color's key.
  * @param {{land?: boolean, style?: string}} [options] - Whether the card is a
  *     land, and the watermark style: 'dark', 'normal' or 'light'.
+ * @param {Object<string, string>} [colors] - Hex colors by color key.
  * @returns {string}
  */
-export default function spotlightColor(colors, key, { land, style } = {}) {
+export default function spotlightColor(key, options = {}, colors = SPOTLIGHT_COLORS) {
+    const { land, style } = options;
     const color = baseColor(colors, key, land ? 'l' : '');
     const shade = STYLE_SHADES[style];
     return toHex(shade ? color.map(shade) : color);

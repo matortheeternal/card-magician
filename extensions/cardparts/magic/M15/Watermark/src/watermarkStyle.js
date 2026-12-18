@@ -11,12 +11,12 @@
 // points of CIE lightness from its text box.
 
 import { symbolColors } from '../../FaceSymbol/src/symbolColors.js';
+import spotlightColor from './spotlightColor.js';
+import { DARK, LIGHT, NORMAL } from './styleIds.js';
+
+export { DARK, LIGHT, NORMAL };
 
 const L = localize('module-M15-watermark');
-
-export const DARK = 'dark';
-export const NORMAL = 'normal';
-export const LIGHT = 'light';
 const AUTO = 'auto';
 
 const FRAME_STYLES = {
@@ -102,9 +102,10 @@ const styleGroup = (style, name) => ({
     name,
     items: [
         { id: `${style}/${AUTO}`, name: L`Auto` },
-        ...symbolColors.map(({ id }) => ({
+        ...symbolColors.map(({ id, c }) => ({
             id: `${style}/${id}`,
-            name: id.toTitleCase()
+            name: id.toTitleCase(),
+            swatchColor: spotlightColor(c, { style })
         }))
     ]
 });

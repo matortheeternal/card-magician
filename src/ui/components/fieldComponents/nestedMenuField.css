@@ -31,3 +31,11 @@ sl-dropdown.select-like img.icon {
     max-height: 24px;
     max-width: 32px;
 }
+
+sl-dropdown.select-like .icon.swatch {
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--sl-color-neutral-300);
+    border-radius: var(--sl-border-radius-small);
+}

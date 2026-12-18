@@ -1,12 +1,8 @@
 import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
+import { hasMenuIcon, menuPrefixIcon } from './menuIcons.js';
 
 const menuDividerSpacing = '--spacing: var(--sl-spacing-3x-small)';
-
-function menuPrefixIcon(option) {
-    if (!option || !option.imageUrl) return '';
-    return `<img class="icon" slot="prefix" src="${option.imageUrl}" />`;
-}
 
 function submenu(option) {
     return `<sl-menu-item data-id="${option.id}" data-has-submenu>
@@ -36,7 +32,7 @@ function buildMenuHTML(label, options) {
         return menuItem(option);
     }).join('');
 
-    const optionsHaveIcons = options.some(opt => Boolean(opt.imageUrl));
+    const optionsHaveIcons = options.some(hasMenuIcon);
     const className = [
         'sl-select-field',
         optionsHaveIcons ? ['has-icons'] : []
