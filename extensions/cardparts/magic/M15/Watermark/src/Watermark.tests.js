@@ -23,7 +23,7 @@ function makeContext(calls) {
 
 function makeCard(overrides = {}) {
     return {
-        resolvedWatermark: { imageUrl: '/assets/tarkir/sultai.png', colored: false },
+        resolvedWatermark: { imageUrl: '/assets/tarkir/sultai.webp', colored: false },
         colorIdentity: {
             colors: [],
             isLand: () => false
@@ -63,7 +63,7 @@ describe('Watermark', () => {
 
         expect(result).toBe(`masked:${COLORS.m}`);
         expect(calls.blended).toEqual([]);
-        expect(calls.masked[0].mask).toBe('/assets/tarkir/sultai.png');
+        expect(calls.masked[0].mask).toBe('/assets/tarkir/sultai.webp');
     });
 
     it('uses the card color for 1-color cards', async () => {
@@ -149,12 +149,12 @@ describe('Watermark', () => {
     it('returns pre-colored watermarks unchanged', async () => {
         const calls = { masked: [], blended: [] };
         const card = makeCard({
-            resolvedWatermark: { imageUrl: '/assets/mana/w.png', colored: true }
+            resolvedWatermark: { imageUrl: '/assets/mana/w.webp', colored: true }
         });
 
         const result = await new Watermark(card, makeContext(calls)).render();
 
-        expect(result).toBe('/assets/mana/w.png');
+        expect(result).toBe('/assets/mana/w.webp');
         expect(calls.masked).toEqual([]);
         expect(calls.blended).toEqual([]);
     });

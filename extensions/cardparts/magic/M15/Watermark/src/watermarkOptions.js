@@ -20,7 +20,7 @@ const separator = () => ({ separator: true });
 const watermark = (id, name, extra = {}) => ({
     id,
     name: name || id.normalizeWords().toTitleCase(),
-    ...(id.includes('autodetect') ? {} : { imagePath: extra.imagePath || `${id}.png`}),
+    ...(id.includes('autodetect') ? {} : { imagePath: extra.imagePath || `${id}.webp`}),
     ...(extra ? extra.except('id', 'name', 'imagePath') : {})
 });
 
