@@ -65,7 +65,15 @@ class ExporterDAG {
     }
 }
 
-export function feedTheDag(exporters) {
+/**
+ * @param {Array<CardMagicianExporter>} exporters
+ * @param {object} [options]
+ * @param {boolean} [options.reportMax] - Whether to set the progress maximum to
+ * the number of outputs. A caller that splits one export into parts sets it
+ * itself.
+ * @returns {Array<DagNode>}
+ */
+export function feedTheDag(exporters, { reportMax = true } = {}) {
     log('export').debug('Feeding the DAG');
     const exportersById = exporters.toDictionary(exporter => exporter.id);
     const theDag = new ExporterDAG();
@@ -79,7 +87,7 @@ export function feedTheDag(exporters) {
     });
     progress.setOperation('Checking for circular dependencies');
     theDag.dontEatYourTail();
-    progress.setMax(theDag.totalSteps);
+    if (reportMax) progress.setMax(theDag.totalSteps);
     return theDag.footNodes;
 }
 
@@ -186,7 +194,7 @@ async function forwardArtifact(exporter, filePath, artifact, children, context) 
     signal?.throwIfAborted();
     log('export').debug(`Produced artifact "${filePath}"`);
     progress.setOperation(`Producing ${filePath}`);
-    progress.increment();
+    context.onOutput(exporter);
     const backgroundSave = await startSave(exporter, filePath, artifact, context);
     await exportCheckpoint(signal);
     await passArtifactDown(artifact, children, context);
@@ -226,15 +234,23 @@ async function walkFrom(node, context) {
         await forwardArtifact(exporter, filePath, artifact, node.children, context);
 }
 
+function countOutput() {
+    progress.increment();
+}
+
 /**
  * @param {Array<DagNode>} dagFootNodes
  * @param {AbortSignal} [signal]
+ * @param {object} [options]
+ * @param {function(CardMagicianExporter): void} [options.onOutput] - Called for
+ * each output, with the exporter that produced it. Counts it towards the
+ * export's progress by default.
  * @returns {Promise<void>}
  */
-export async function walkTheDag(dagFootNodes, signal) {
+export async function walkTheDag(dagFootNodes, signal, { onOutput = countOutput } = {}) {
     await exportCheckpoint(signal);
     log('export').debug('Walking the DAG');
-    const context = { signal, saves: new SaveQueue() };
+    const context = { signal, onOutput, saves: new SaveQueue() };
     try {
         for (const node of dagFootNodes) await walkFrom(node, context);
     } finally {

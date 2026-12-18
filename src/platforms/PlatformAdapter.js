@@ -1008,4 +1008,75 @@ export default class PlatformAdapter {
     onOpenFile(callback) {
         throw new Error('onOpenFile must be implemented');
     }
+
+    /**
+     * Whether exports can be rendered in hidden windows that run alongside the
+     * main window, each in a renderer process of its own.
+     *
+     * @abstract
+     * @returns {boolean} True when runRenderJob() and serveRenderJobs() work.
+     */
+    get canUseRenderWorkers() {
+        throw new Error('canUseRenderWorkers must be implemented');
+    }
+
+    /**
+     * Describes the machine, for deciding how many render workers to use.
+     *
+     * @abstract
+     * @returns {Promise<{cpus: number, freeMemory: number, totalMemory: number}>}
+     *   Logical processors, and free and total memory in bytes.
+     */
+    getSystemResources() {
+        throw new Error('getSystemResources must be implemented');
+    }
+
+    /**
+     * Runs a job in a render worker, starting the worker first if needed. Each
+     * slot is one worker, which runs one job at a time.
+     *
+     * @abstract
+     * @param {number} slot Which worker runs the job.
+     * @param {object} job Structured-cloneable job description.
+     * @returns {Promise<any>} What the worker's handler returned.
+     * @throws {Error} Rejects when the handler fails or the worker stops.
+     */
+    runRenderJob(slot, job) {
+        throw new Error('runRenderJob must be implemented');
+    }
+
+    /**
+     * Closes all render workers. Jobs they are running are rejected.
+     *
+     * @abstract
+     * @returns {Promise<void>}
+     */
+    closeRenderWorkers() {
+        throw new Error('closeRenderWorkers must be implemented');
+    }
+
+    /**
+     * Subscribes to progress that render workers report for their jobs.
+     *
+     * @abstract
+     * @param {function({slot: number, value: any}): void} callback
+     * @returns {function(): void} Removes the listener.
+     */
+    onRenderProgress(callback) {
+        throw new Error('onRenderProgress must be implemented');
+    }
+
+    /**
+     * In a render worker, runs the jobs the main window sends, and tells the host
+     * the worker is ready for them.
+     *
+     * @abstract
+     * @param {function(object, function(any): void): Promise<any>} handler
+     *   Receives each job and a function that reports progress, and returns
+     *   its result.
+     * @returns {Promise<void>} Resolves once the host knows the worker is ready.
+     */
+    serveRenderJobs(handler) {
+        throw new Error('serveRenderJobs must be implemented');
+    }
 }

@@ -1,6 +1,7 @@
 import CardSheetPair from './CardSheetPair.js';
 import { addNativeExporter } from '../exporterManager.js';
 import form from './form.html.js';
+import { selectedExportCards } from '../exportSelection.js';
 
 const L = localize('card-sheet-exporter');
 
@@ -65,13 +66,20 @@ export default class CardSheetExporter extends CardMagicianExporter {
     }
 
     get selectedCards() {
-        const listView = document.querySelector('cm-list-view');
-        const selection = listView.selection;
-        return window.activeProject.cards.filter(card => {
-            return selection.length === 1 || selection.some(row => {
-                return row.original === card;
-            });
-        });
+        return this.exportCards ?? selectedExportCards();
+    }
+
+    /**
+     * Returns how many card faces the sheets for these cards hold.
+     *
+     * @param {Array<CardMagicianCard>} cards
+     * @returns {number}
+     */
+    countFaces(cards) {
+        const pair = new CardSheetPair(this.config, 0);
+        return cards.reduce((total, card) => {
+            return total + (card.back && pair.adjacentBackFaces ? 2 : 1);
+        }, 0);
     }
 
     async prepare() {

@@ -18,6 +18,13 @@ export type ExporterMetadata = {
     version: string;
     folder?: string;
     dependencies?: string[];
+    /** Hidden from users; used only by other exporters. */
+    internal?: boolean;
+    /**
+     * Each card's outputs depend only on that card, so an export can be split
+     * by card between render windows.
+     */
+    parallel?: boolean;
 };
 export { default as CardMagicianCard } from './domain/card/CardMagicianCard.js';
 export type card = CardMagicianCardValue;
@@ -57,6 +64,8 @@ export type AppEnvironment = Readonly<{
     runtimeVersion: string;
     isDevelopment: boolean;
     supportsNativeColorScheme?: boolean;
+    /** True in a hidden window that renders exports for the main window. */
+    renderWorker?: boolean;
     resourceMode: 'bundle' | 'directory';
     args: readonly string[];
     capabilities?: Readonly<{

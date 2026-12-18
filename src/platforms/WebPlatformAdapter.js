@@ -93,6 +93,30 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return false;
     }
 
+    get canUseRenderWorkers() {
+        return false;
+    }
+
+    getSystemResources() {
+        return unsupported('Render workers');
+    }
+
+    runRenderJob(slot, job) {
+        return unsupported('Render workers');
+    }
+
+    closeRenderWorkers() {
+        return unsupported('Render workers');
+    }
+
+    onRenderProgress(callback) {
+        return () => {};
+    }
+
+    serveRenderJobs(handler) {
+        return unsupported('Render workers');
+    }
+
     getRemoteServerStatus() {
         return unsupported('Hosting a remote server');
     }

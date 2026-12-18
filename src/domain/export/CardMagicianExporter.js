@@ -13,6 +13,15 @@ export default class CardMagicianExporter {
     signal = null;
 
     /**
+     * The cards to export when this export is one part of a larger one, such
+     * as a part rendered in another window. Assigned before prepare() is
+     * invoked; null when the export covers the cards the user selected.
+     *
+     * @type {Array<CardMagicianCard>|null}
+     */
+    exportCards = null;
+
+    /**
      * Returns the option field definitions for this exporter.
      *
      * @abstract

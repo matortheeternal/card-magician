@@ -6,6 +6,7 @@ import ContentStore from './ContentStore.js';
 import NativeBridge from './NativeBridge.js';
 import ResourceServer, { origin, registerResourceScheme } from './ResourceServer.js';
 import WindowLifecycle from './WindowLifecycle.js';
+import RenderWorkers from './RenderWorkers.js';
 import FileOpener from './FileOpener.js';
 
 app.setName('Card Magician');
@@ -14,6 +15,11 @@ let mainWindow = null;
 const fileOpener = new FileOpener();
 registerResourceScheme();
 
+const webPreferences = {
+    preload: path.join(root, 'electron/preload.cjs'),
+    contextIsolation: true, nodeIntegration: false, sandbox: true
+};
+
 function createWindow() {
     const window = new BrowserWindow({
         title: 'Card Magician',
@@ -21,10 +27,7 @@ function createWindow() {
         minWidth: 800, minHeight: 600,
         backgroundColor: '#202124',
         icon: path.join(root, 'resources/icons/appIcon.png'),
-        webPreferences: {
-            preload: path.join(root, 'electron/preload.cjs'),
-            contextIsolation: true, nodeIntegration: false, sandbox: true
-        }
+        webPreferences
     });
     window.setMenuBarVisibility(false);
     return window;
@@ -62,7 +65,12 @@ async function start() {
     mainWindow = createWindow();
     fileOpener.attach(mainWindow);
     const lifecycle = new WindowLifecycle(mainWindow);
-    const bridge = new NativeBridge(mainWindow, environment, resources, lifecycle);
+    const renderWorkers = new RenderWorkers({
+        owner: mainWindow, url: `${origin}/`, webPreferences
+    });
+    const bridge = new NativeBridge(
+        mainWindow, environment, resources, lifecycle, renderWorkers
+    );
     bridge.start();
     configureNavigation(mainWindow);
     await mainWindow.loadURL(`${origin}${getArgument('--url', '/')}`);

@@ -24,6 +24,7 @@ import {
     showLoadingError
 } from './ui/systems/loadingService.js';
 import { emit } from './shared/htmlUtils.js';
+import { serveRenderJobs } from './domain/export/renderWorkers/renderWorker.js';
 import { registerAction } from './ui/systems/actionSystem.js';
 import { createProjectAt, switchProject } from './domain/projects/projectManager.js';
 import YAMLSerializer from './domain/projects/serializers/YAMLSerializer.js';
@@ -207,8 +208,24 @@ registerAction('start-new-project', (gameId, filePath) => startSession(() => {
 
 window.addEventListener('resize', applyDeviceLayout.debounce(200));
 
+// A hidden window that renders exports for the main window. It shows no
+// interface and opens projects only for the jobs it is given.
+async function startRenderWorker() {
+    hideLoading();
+    await initializeAppearance();
+    await mountExtensions();
+    await platform.mount('/cache', appEnvironment.paths.data + '/cache');
+    await loadGames();
+    applyDeviceLayout();
+    await serveRenderJobs(prepareGameSession);
+}
+
 (async function() {
     try {
+        if (appEnvironment.renderWorker) {
+            await startRenderWorker();
+            return;
+        }
         await initializeAppearance();
         await initializeLayout();
         await initializeColumnPreferences();

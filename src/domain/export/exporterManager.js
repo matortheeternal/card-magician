@@ -3,6 +3,7 @@ import { feedTheDag, walkTheDag } from './exporterDag.js';
 import { registerAction } from '../../ui/systems/actionSystem.js';
 import { openModal } from '../../ui/modals/modalManager.js';
 import * as progress from '../../ui/systems/progressSystem.js';
+import { runParallelExport } from './renderWorkers/parallelExport.js';
 
 const L = localize('export-manager');
 const report = createReporter({
@@ -79,7 +80,7 @@ export function getLoadedExporters() {
  * @param {ExporterParams} params
  * @returns {Promise<CardMagicianExporter>}
  */
-async function createExporter(params) {
+export async function createExporter(params) {
     const exporterMetadata = getExporter(params.id);
     const ExporterModule = await loadExporter(exporterMetadata);
     return new ExporterModule(params.config, exporterMetadata);
@@ -92,20 +93,30 @@ async function createExporter(params) {
  * the exporters to run. Must include all required exporters, if an exporter is required
  * due to a dependency but isn't present in this array, an error will be thrown.
  * @param {AbortSignal} [signal] - Cancels at the next export checkpoint.
+ * @param {object} [options]
+ * @param {Array<CardMagicianCard>} [options.cards] - Exports only these cards
+ * instead of the cards the user selected, as one part of a larger export. The
+ * caller then reports the export's progress.
+ * @param {function(CardMagicianExporter): void} [options.onOutput] - Called for
+ * each output with the exporter that produced it.
  * @returns {Promise<void>}
  */
-export async function runExporters(exporterParams, signal) {
+export async function runExporters(exporterParams, signal, options = {}) {
+    const { cards = null, onOutput } = options;
     signal?.throwIfAborted();
     const exporters = await Promise.all(
         exporterParams.map(params => createExporter(params))
     );
     signal?.throwIfAborted();
-    for (const exporter of exporters) exporter.signal = signal ?? null;
+    for (const exporter of exporters) {
+        exporter.signal = signal ?? null;
+        exporter.exportCards = cards;
+    }
     await Promise.all(exporters.map(exporter => exporter.prepare()));
     signal?.throwIfAborted();
     progress.setOperation('Building dependency tree');
-    const dagFootNodes = feedTheDag(exporters);
-    await walkTheDag(dagFootNodes, signal);
+    const dagFootNodes = feedTheDag(exporters, { reportMax: !cards });
+    await walkTheDag(dagFootNodes, signal, { onOutput });
 }
 
 function addDependencyParams(exporterId, set, params) {
@@ -136,6 +147,11 @@ export function gatherExporterParams(targetExporterId) {
     return Object.values(params);
 }
 
+async function exportWith(params, signal) {
+    if (await runParallelExport(params, signal)) return;
+    await runExporters(params, signal);
+}
+
 export async function runExport(exporterId) {
     if (exportInProgress) return false;
     if (!activeProject.folderPath) {
@@ -159,7 +175,7 @@ export async function runExport(exporterId) {
             progress.onError(new Error(`Could not export ${exporterId}`));
             return false;
         }
-        await runExporters(params, signal).catch(error => {
+        await exportWith(params, signal).catch(error => {
             if (!signal.aborted || error !== signal.reason) throw error;
         });
         if (!signal.aborted) progress.setTitle(L`Saving export info`);

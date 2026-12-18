@@ -19,5 +19,14 @@ contextBridge.exposeInMainWorld('cardMagicianNative', {
     onOpenFile: callback => {
         ipcRenderer.on('open-file', (e, filePath) => callback(filePath));
     },
+    onRenderJob: callback => {
+        ipcRenderer.on('card-magician:render-job', (_event, data) => callback(data));
+    },
+    onRenderProgress: callback => {
+        const channel = 'card-magician:render-progress';
+        const listener = (_event, data) => callback(data);
+        ipcRenderer.on(channel, listener);
+        return () => ipcRenderer.removeListener(channel, listener);
+    },
     ready: () => ipcRenderer.send('renderer-ready')
 });

@@ -1,5 +1,6 @@
 import { app, dialog, ipcMain, nativeTheme, shell } from 'electron';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import FileWatchSet from '../host/FileWatchSet.js';
 import { launchSvgEditor } from './launchSvgEditor.js';
@@ -16,14 +17,27 @@ const fileOperations = [
     'moveFile', 'copyFile', 'createDirectory', 'rmrf'
 ];
 
+// What render workers may do: read the workspace and project, and write export
+// outputs. Mounts are shared with the main window, so a worker can add the
+// mounts it needs but never remove one. Settings a worker changes while it
+// loads a game or project are kept in that worker only: saving its copy could
+// undo a change the main window made meanwhile.
+const renderWorkerOperations = [
+    'readDirectory', 'readFile', 'writeFile', 'readBinaryFile', 'writeBinaryFile',
+    'getStats', 'getAbsolutePath', 'getJoinedPath', 'getPathParts',
+    'checkFileExists', 'checkFolderExists', 'createDirectory',
+    'debugLog', 'getStoredData', 'getMounts', 'mount'
+];
+
 export default class NativeBridge {
-    constructor(window, environment, resources, lifecycle) {
-        Object.assign(this, { window, environment, resources, lifecycle });
+    constructor(window, environment, resources, lifecycle, renderWorkers) {
+        Object.assign(this, { window, environment, resources, lifecycle, renderWorkers });
         this.files = new FileSystem(environment.paths.content);
         this.storage = new Storage(environment.paths.data);
         this.registry = new ExtensionRegistry(environment);
         this.remoteServer = new RemoteServer(environment);
         this.operations = this.createOperations();
+        this.workerOperations = new WeakMap();
         this.fileWatches = new FileWatchSet(event => this.sendFileWatchEvent(event));
         window.webContents.on('did-start-navigation', (_event, _url, inPlace, main) => {
             if (main && !inPlace) this.closeFileWatchers();
@@ -35,17 +49,37 @@ export default class NativeBridge {
         });
     }
 
+    isRenderWorker(webContents) {
+        return this.renderWorkers?.isWorker(webContents) ?? false;
+    }
+
     trusted(event, bootstrap = false) {
-        if (event.sender !== this.window.webContents
-            || event.senderFrame !== event.sender.mainFrame) return false;
+        const known = event.sender === this.window.webContents
+            || this.isRenderWorker(event.sender);
+        if (!known || event.senderFrame !== event.sender.mainFrame) return false;
         return bootstrap || event.senderFrame.url.startsWith(`${origin}/`);
+    }
+
+    metadataFor(event) {
+        if (!this.trusted(event, true)) return null;
+        if (!this.isRenderWorker(event.sender)) return this.environment;
+        return { ...this.environment, renderWorker: true };
+    }
+
+    operationsFor(event) {
+        if (!this.trusted(event)) return null;
+        if (event.sender === this.window.webContents) return this.operations;
+        let operations = this.workerOperations.get(event.sender);
+        if (!operations) {
+            operations = this.createWorkerOperations(event.sender);
+            this.workerOperations.set(event.sender, operations);
+        }
+        return operations;
     }
 
     start() {
         ipcMain.on('card-magician:metadata', event => {
-            event.returnValue = this.trusted(event, true)
-                ? this.environment
-                : null;
+            event.returnValue = this.metadataFor(event);
         });
         ipcMain.handle('card-magician:native', (event, operation, args) => {
             return this.handle(event, operation, args);
@@ -53,14 +87,16 @@ export default class NativeBridge {
     }
 
     async handle(event, operation, args) {
-        const valid = this.trusted(event) && Object.hasOwn(this.operations, operation)
+        const operations = this.operationsFor(event);
+        const valid = operations && Object.hasOwn(operations, operation)
             && Array.isArray(args);
         if (!valid) {
-            const error = { message: 'Invalid native request', code: 'ACCESS_DENIED' };
+            const message = `Invalid native request: ${String(operation).slice(0, 64)}`;
+            const error = { message, code: 'ACCESS_DENIED' };
             return { error };
         }
         try {
-            return { value: await this.operations[operation](...args) };
+            return { value: await operations[operation](...args) };
         } catch (error) {
             return { error: { message: error.message, code: error.code } };
         }
@@ -120,10 +156,40 @@ export default class NativeBridge {
             startRemoteServer: () => this.remoteServer.start(),
             stopRemoteServer: () => this.remoteServer.stop(),
             createRemotePairingCode: () => this.remoteServer.createPairingCode()
-        });
+        }, this.renderWorkerOperations());
 
         this.addTestOperations(operations);
         return operations;
+    }
+
+    renderWorkerOperations() {
+        return {
+            getSystemResources: () => ({
+                cpus: os.availableParallelism(),
+                freeMemory: os.freemem(),
+                totalMemory: os.totalmem()
+            }),
+            runRenderJob: (slot, job) => this.renderWorkers.run(slot, job),
+            closeRenderWorkers: () => this.renderWorkers.close()
+        };
+    }
+
+    createWorkerOperations(sender) {
+        const operations = {};
+        for (const name of renderWorkerOperations)
+            operations[name] = this.operations[name];
+        return Object.assign(operations, {
+            unmount: () => {},
+            storeData: () => {},
+            setColorScheme: () => {},
+            renderWorkerReady: () => this.renderWorkers.ready(sender),
+            reportRenderJobProgress: (id, value) => {
+                this.renderWorkers.progress(sender, id, value);
+            },
+            finishRenderJob: (id, outcome) => {
+                this.renderWorkers.finish(sender, id, outcome);
+            }
+        });
     }
 
     async applicationUpdates() {

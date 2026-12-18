@@ -46,6 +46,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return true;
     }
 
+    get canUseRenderWorkers() {
+        return typeof native.onRenderJob === 'function';
+    }
+
     getRemoteServerStatus() {
         return call('getRemoteServerStatus');
     }
@@ -367,5 +371,37 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     onOpenFile(callback) {
         return native.onOpenFile(callback);
+    }
+
+    getSystemResources() {
+        return call('getSystemResources');
+    }
+
+    runRenderJob(slot, job) {
+        return call('runRenderJob', slot, job);
+    }
+
+    closeRenderWorkers() {
+        return call('closeRenderWorkers');
+    }
+
+    onRenderProgress(callback) {
+        return native.onRenderProgress(callback);
+    }
+
+    async serveRenderJobs(handler) {
+        native.onRenderJob(async ({ id, job }) => {
+            const report = value => {
+                void call('reportRenderJobProgress', id, value).catch(() => {});
+            };
+            const failure = error => ({
+                error: { message: error?.message ?? String(error), stack: error?.stack }
+            });
+            const outcome = await Promise.resolve()
+                .then(() => handler(job, report))
+                .then(value => ({ value }), failure);
+            await call('finishRenderJob', id, outcome);
+        });
+        await call('renderWorkerReady');
     }
 }
