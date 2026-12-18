@@ -34,10 +34,6 @@ export default class ClassFrame extends CardFrame.with(
         return new URL(`../assets/${path}`, import.meta.url).pathname;
     }
 
-    resolveSagaAssetPath(path) {
-        return new URL(`../../SagaFrame/assets/${path}`, import.meta.url).pathname;
-    }
-
     get frameSubfolder() {
         if (this.card.isBackDFC?.())
             return 'back';
@@ -54,12 +50,8 @@ export default class ClassFrame extends CardFrame.with(
         return 'class.webp';
     }
 
-    get frameBlendMaskSubfolder() {
-        return this.frameSubfolder === 'class' ? 'saga' : this.frameSubfolder;
-    }
-
     get frameBlendMaskFolder() {
-        return this.resolveSagaAssetPath(`mask/${this.frameBlendMaskSubfolder}`);
+        return this.resolveClassAssetPath(`mask/${this.frameSubfolder}`);
     }
 
     get frameFolder() {
@@ -67,11 +59,17 @@ export default class ClassFrame extends CardFrame.with(
     }
 
     get trimMaskFilename() {
-        return this.card.isCreature?.() ? 'creature.webp' : 'saga.webp';
+        return this.card.isCreature?.() ? 'creature.webp' : 'class.webp';
     }
 
     get trimMaskUrl() {
         const trimMaskPath = `mask/${this.trimMaskFolder}/${this.trimMaskFilename}`;
-        return this.resolveSagaAssetPath(trimMaskPath);
+        return this.resolveClassAssetPath(trimMaskPath);
+    }
+
+    get nyxFolder() {
+        if (this.card.nyxStyle === 'standard')
+            return this.resolveClassAssetPath('element/nyx/standard');
+        return super.nyxFolder;
     }
 }
