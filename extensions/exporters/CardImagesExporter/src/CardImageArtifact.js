@@ -17,6 +17,11 @@ export default class CardImageArtifact extends ExportArtifact {
         return this.baseCard;
     }
 
+    // The canvas is this card's own, so saving it can't race the next render.
+    get savesInBackground() {
+        return true;
+    }
+
     get imageType() {
         return MIME_TYPES[this.config.imageType];
     }

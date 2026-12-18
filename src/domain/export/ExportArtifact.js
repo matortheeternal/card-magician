@@ -27,6 +27,18 @@ export default class ExportArtifact {
     }
 
     /**
+     * Whether the export may go on to the next output while this artifact is
+     * being hashed, encoded and written. Only artifacts whose hash() and
+     * toBuffer() don't render anything, and don't read state that later outputs
+     * change, should say so.
+     *
+     * @returns {boolean}
+     */
+    get savesInBackground() {
+        return false;
+    }
+
+    /**
      * @abstract
      * Returns a Uint8Array or string to use when writing this artifact to disk.
      *

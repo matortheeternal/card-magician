@@ -134,6 +134,37 @@ async function saveArtifact(exporter, localPath, artifact, signal) {
     trackExport(artifact, artifactPath, hash);
 }
 
+const BACKGROUND_SAVES = 3;
+
+// Saves artifacts that allow it (savesInBackground) while the export renders
+// the next outputs, with at most BACKGROUND_SAVES running at once. A failed
+// save fails the export at the next output.
+class SaveQueue {
+    running = new Set();
+    error = null;
+
+    async add(save) {
+        this.throwIfFailed();
+        const task = save()
+            .catch(error => { this.error ??= error; })
+            .finally(() => this.running.delete(task));
+        this.running.add(task);
+        while (this.running.size >= BACKGROUND_SAVES)
+            await Promise.race(this.running);
+        this.throwIfFailed();
+        // Wrapped, so that awaiting add() doesn't wait for the save itself.
+        return { done: task };
+    }
+
+    throwIfFailed() {
+        if (this.error) throw this.error;
+    }
+
+    async settle() {
+        await Promise.all(this.running);
+    }
+}
+
 async function exportCheckpoint(signal) {
     if (!signal) return;
     signal.throwIfAborted();
@@ -141,33 +172,58 @@ async function exportCheckpoint(signal) {
     signal.throwIfAborted();
 }
 
-async function forwardArtifact(exporter, filePath, artifact, children, signal) {
+// Returns { done } for an artifact saved in the background.
+async function startSave(exporter, filePath, artifact, context) {
+    const { signal, saves } = context;
+    if (!exporter.saveOutputs) return;
+    const save = () => saveArtifact(exporter, filePath, artifact, signal);
+    if (artifact.savesInBackground) return saves.add(save);
+    await save();
+}
+
+async function forwardArtifact(exporter, filePath, artifact, children, context) {
+    const { signal } = context;
     signal?.throwIfAborted();
     log('export').debug(`Produced artifact "${filePath}"`);
     progress.setOperation(`Producing ${filePath}`);
     progress.increment();
-    if (exporter.saveOutputs) await saveArtifact(exporter, filePath, artifact, signal);
+    const backgroundSave = await startSave(exporter, filePath, artifact, context);
     await exportCheckpoint(signal);
-    await passArtifactDown(artifact, children, signal);
+    await passArtifactDown(artifact, children, context);
+    return backgroundSave;
 }
 
-async function forwardTransformedArtifact(exporter, output, children, signal) {
+async function forwardTransformedArtifact(exporter, output, children, context) {
     const { filePath, artifact } = output;
+    let backgroundSave;
     try {
-        await forwardArtifact(exporter, filePath, artifact, children, signal);
+        backgroundSave = await forwardArtifact(
+            exporter, filePath, artifact, children, context
+        );
     } finally {
-        artifact.cleanup?.();
+        const cleanup = () => artifact.cleanup?.();
+        if (backgroundSave) backgroundSave.done.finally(cleanup);
+        if (!backgroundSave) cleanup();
     }
 }
 
-async function passArtifactDown(sourceArtifact, targetNodes, signal) {
+async function passArtifactDown(sourceArtifact, targetNodes, context) {
     for (const node of targetNodes) {
-        signal?.throwIfAborted();
+        context.signal?.throwIfAborted();
         log('export').debug(`Passing to "${node.id}"`);
         const exporter = node.value;
         for await (const output of exporter.transform(sourceArtifact))
-            await forwardTransformedArtifact(exporter, output, node.children, signal);
+            await forwardTransformedArtifact(exporter, output, node.children, context);
     }
+}
+
+async function walkFrom(node, context) {
+    context.signal?.throwIfAborted();
+    progress.setStatus(`Exporting from ${node.id}`);
+    log('export').debug(`Walking from "${node.id}"`);
+    const exporter = node.value;
+    for await (const { filePath, artifact } of exporter.produce())
+        await forwardArtifact(exporter, filePath, artifact, node.children, context);
 }
 
 /**
@@ -178,12 +234,12 @@ async function passArtifactDown(sourceArtifact, targetNodes, signal) {
 export async function walkTheDag(dagFootNodes, signal) {
     await exportCheckpoint(signal);
     log('export').debug('Walking the DAG');
-    for (const node of dagFootNodes) {
-        signal?.throwIfAborted();
-        progress.setStatus(`Exporting from ${node.id}`);
-        log('export').debug(`Walking from "${node.id}"`);
-        const exporter = node.value;
-        for await (const { filePath, artifact } of exporter.produce())
-            await forwardArtifact(exporter, filePath, artifact, node.children, signal);
+    const context = { signal, saves: new SaveQueue() };
+    try {
+        for (const node of dagFootNodes) await walkFrom(node, context);
+    } finally {
+        // No save may still be writing once the export has ended, even if it failed.
+        await context.saves.settle();
     }
+    context.saves.throwIfFailed();
 }
