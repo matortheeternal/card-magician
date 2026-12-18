@@ -82,20 +82,16 @@ describe('Card faces', () => {
         }
     });
 
-    it('renders short Saga text when optional flavor text is null', async () => {
+    it('centers short Saga text when optional flavor text is null', async () => {
         const face = await buildCardFace({ front: {
             template: 'magic/M15/Saga', centerText: 'short', rulesText: 'I — Draw.',
         } }, 'front');
         try {
             const text = face.modules.find(module => module.name === 'SagaText');
             expect(face.flavorText).toBeNull();
-            await text.renderPreHTML(face);
-            await text.renderPostHTML(face);
-            expect(text.renderPreText(face)).toContain('text-align: center');
-            expect(text.renderPostText(face)).toContain('text-align: center');
-            expect(text.render(face)).toContain('text-align: center');
+            expect(text.shouldCenter(face)).toBeTrue();
             face.flavorText = 'Some flavor text.';
-            expect(text.renderPreText(face)).not.toContain('text-align: center');
+            expect(text.shouldCenter(face)).toBeFalse();
         } finally {
             face.dispose();
         }

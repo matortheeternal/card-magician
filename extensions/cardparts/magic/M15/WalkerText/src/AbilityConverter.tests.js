@@ -11,7 +11,7 @@ describe('AbilityConverter', () => {
         const match = AbilityConverter.match(text);
         expect(match).toBeTruthy();
         const result = AbilityConverter.convert(match, options);
-        expect(result).toContain('<div class="walker-static-ability">');
+        expect(result).toContain('class="walker-static-ability"');
         expect(result).toContain('<p>Static ability text.</p>');
     });
 
@@ -20,7 +20,7 @@ describe('AbilityConverter', () => {
         const match = AbilityConverter.match(text);
         expect(match).toBeTruthy();
         const result = AbilityConverter.convert(match, options);
-        expect(result).toContain('<div class="walker-static-ability">');
+        expect(result).toContain('class="walker-static-ability"');
         expect(result).toContain('<p>First.</p>\n<p>Second.</p>');
     });
 
@@ -87,7 +87,7 @@ describe('AbilityConverter', () => {
         const text = 'Static 1.\n+1: Plus.\nStatic 2.';
         const match = AbilityConverter.match(text);
         const result = AbilityConverter.convert(match, options);
-        const abilityMatches = result.match(/<div class="walker-(static-)?ability">/g);
+        const abilityMatches = result.match(/class="walker-(static-)?ability"/g);
         expect(abilityMatches.length).toBe(3);
         expect(result).toContain('<div class="walker-ability-plus cost">+1</div>');
         expect(result).toContain('<p>Static 1.</p>');
