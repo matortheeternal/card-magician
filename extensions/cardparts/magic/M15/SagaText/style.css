@@ -73,6 +73,49 @@ module-container[module="SagaText"] {
         font-style: normal;
         font-weight: 300;
     }
+
+    .flavor-text {
+        q, p {
+            font-family: "MPlantin-Italic", serif;
+            font-style: normal;
+            font-weight: 300;
+            display: block;
+            margin: 0.25em 0;
+        }
+
+        q {
+            text-indent: -0.15em;
+        }
+
+        cite.italic {
+            font-family: "MPlantin-Italic", serif;
+            font-style: normal;
+            font-weight: 300;
+        }
+
+        cite.normal {
+            font-family: "MPlantin", serif;
+            font-style: normal;
+            font-weight: 300;
+        }
+
+        q, p, cite {
+            display: block;
+            margin: 0.2em 0;
+
+            &:not(:last-child) {
+                margin-bottom: 0;
+            }
+
+            &:not(:first-child) {
+                margin-top: 0;
+            }
+        }
+
+        q::before, q::after {
+            content: none;
+        }
+    }
 }
 
 .symbol-block {

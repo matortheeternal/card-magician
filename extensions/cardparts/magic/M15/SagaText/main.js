@@ -50,6 +50,18 @@ export default class SagaText extends TextModule {
              + `Sacrifice after ${this.maxChapter}.)`;
     }
 
+    render(card) {
+        return (
+            `<auto-fit-text
+               ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}
+               class="${this.getTextClassName(card)}"
+               avoid="${this.getAvoidSelectors(card).join('; ')}"
+              >
+                <div class="rules-text">${card.rulesHTML}</div>
+            </auto-fit-text>`
+        );
+    }
+
     async renderPreHTML(card) {
         this.preHTML = card.textToHTML(card.preText || this.defaultPreText);
         changed(card, ['preHTML']);
@@ -62,9 +74,17 @@ export default class SagaText extends TextModule {
         this.requestRender({ render: 'renderPostText' });
     }
 
+    async renderFlavorHTML(card) {
+        this.flavorHTML = await card.textToHTML(card.flavorText);
+        this.requestRender({ render: 'renderPostText' });
+    }
+
     bind(card, watch) {
-        super.bind(card, watch);
-        watch(card, ['maxFontSize', 'chopTop', 'chopBottom', 'preText'],
+        watch(card, [
+            'rulesText', 'name', 'superType', 'symbolOrder'
+        ], () => this.renderRulesHTML(card));
+        watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
+        watch(card, ['maxFontSize', 'preText'],
               () => this.renderPreHTML(card));
         watch(card, ['maxFontSize', 'chopTop', 'chopBottom', 'postText'],
               () => this.renderPostHTML(card));
@@ -81,23 +101,22 @@ export default class SagaText extends TextModule {
 
     renderPreText(card) {
         return (
-            `<auto-fit-text
-               ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}
-               style="${this.getTextStyle(card, true)}"
-           >
+            `<auto-fit-text ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}>
                 <div class="pre-text">${this.preHTML}</div>
             </auto-fit-text>`
         );
     }
 
     renderPostText(card) {
+        const contents = card.postText
+            ? `<div class="post-text">${this.postHTML}</div>`
+            : `<div class="flavor-text">${this.flavorHTML}</div>`;
         return (
             `<auto-fit-text
                ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}
+               class="text"
                style="${this.getTextStyle(card)}"
-           >
-                <div class="post-text">${this.postHTML}</div>
-            </auto-fit-text>`
+           >${contents}</auto-fit-text>`
         );
     }
 
