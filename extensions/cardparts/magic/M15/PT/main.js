@@ -34,6 +34,12 @@ export default class PTModule extends CardMagicianModule {
         watch(card, ['showNotchPT'],
               () => this.requestRender({ render: 'renderNotchPT' })
         );
+        if (card.id === 'front') {
+            watch(card, ['rulesText'], () => {
+                const backCard = card.parent()?.back;
+                if (backCard) this.updateFrontNotchPt(backCard);
+            });
+        }
     }
 
     renderPT(card) {
