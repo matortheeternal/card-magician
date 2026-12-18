@@ -98,6 +98,10 @@ function isOverflowClipped(value) {
     return value === 'hidden' || value === 'clip';
 }
 
+// The box whose `text-overflow: ellipsis` applies to this text: the nearest
+// `overflow: hidden` ancestor reached through inline elements only. Only
+// single-line, no-wrap boxes are supported; their text is cut off at the
+// content edge. Nothing else is clipped (see cardToCanvas.js).
 function findEllipsisBox(textNode, style) {
     let el = textNode.parentElement;
     let elStyle = style;

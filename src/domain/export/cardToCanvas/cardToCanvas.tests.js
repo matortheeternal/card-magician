@@ -36,7 +36,7 @@ describe('cardToCanvas overflow and ellipsis', () => {
         face = null;
     });
 
-    it('clips child elements outside an overflow: hidden container', async () => {
+    it('does not clip child elements of an overflow: hidden element', async () => {
         face = createCardFace(
             '<div class="clip"><div class="wide"></div></div>',
             `
@@ -47,7 +47,7 @@ describe('cardToCanvas overflow and ellipsis', () => {
 
         const canvas = await cardToCanvas(face, { scale: 1 });
         expect(hasNonBlackPixels(canvas, 10, 10, 60, 20)).toBeTrue();
-        expect(hasNonBlackPixels(canvas, 90, 10, 80, 20)).toBeFalse();
+        expect(hasNonBlackPixels(canvas, 90, 10, 80, 20)).toBeTrue();
     });
 
     it('truncates overflowing text with ellipsis when text-overflow: ellipsis is set',

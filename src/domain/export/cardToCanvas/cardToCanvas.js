@@ -4,6 +4,25 @@ import { drawBackground } from './drawBackground.js';
 import { drawBorder } from './drawBorder.js';
 import drawListMarker from './drawListMarker.js';
 
+/**
+ * Paints card faces onto a canvas from their DOM and computed styles.
+ *
+ * cardToCanvas supports a subset of CSS, enough for card templates. Of the
+ * properties that hide overflowing content it supports only:
+ *
+ * - `text-overflow: ellipsis` on single-line boxes that do not wrap
+ *   (`white-space: nowrap; overflow: hidden; text-overflow: ellipsis`). Text in
+ *   such a box, or in inline elements inside it, is cut off at the box's
+ *   content edge and ends with an ellipsis (see drawText.js). Only text is cut
+ *   off; images, backgrounds and child boxes are painted in full.
+ * - `overflow: hidden` (or `clip`) on a shadow-root host, which clips
+ *   everything painted inside that shadow root to the host's box.
+ *
+ * `overflow: hidden` on any other element is not honored: content that
+ * overflows it is painted. Templates must size or wrap their content so that
+ * it fits, or use the ellipsis rule above for text.
+ */
+
 function isHidden(node, style) {
     return style.display === 'none'
         || node.visibility === 'hidden'
@@ -25,34 +44,11 @@ function getZIndex(style) {
     return style.position !== 'static' ? 0.5 : 0;
 }
 
-const UNBOUNDED_CLIP = 1e6;
-const OVERFLOW_TOLERANCE = 1;
-
-function isOverflowClipped(value) {
-    return value === 'hidden' || value === 'clip';
-}
-
-function hasOverflowX(node, style) {
-    return isOverflowClipped(style.overflowX)
-        && node.scrollWidth > node.clientWidth + OVERFLOW_TOLERANCE;
-}
-
-function clipsOverflow(node, style) {
-    return hasOverflowX(node, style);
-}
-
-function applyOverflowClip(ctx, node, style, rootRect) {
-    const rect = node.getBoundingClientRect();
-    const borderLeft = parseFloat(style.borderLeftWidth) || 0;
-    const borderRight = parseFloat(style.borderRightWidth) || 0;
-    const x = rect.left - rootRect.left + borderLeft;
-    const width = Math.max(0, rect.width - borderLeft - borderRight);
-    ctx.beginPath();
-    ctx.rect(x, -UNBOUNDED_CLIP, width, UNBOUNDED_CLIP * 2);
-    ctx.clip();
-}
-
-async function paintNodeContent(node, style, ctx, rootRect) {
+async function paintNode(node, style, ctx, rootRect) {
+    if (isHidden(node, style)) return;
+    if (style.background !== 'none')
+        await drawBackground(ctx, node, style, rootRect);
+    drawBorder(ctx, node, style, rootRect);
     if (node instanceof SVGElement)
         await drawSvg(ctx, node, rootRect);
     if (node instanceof Image)
@@ -75,65 +71,31 @@ function resolveChildNodes(parent) {
     return childNodes;
 }
 
-function applyNodeState(ctx, transforms, node, style) {
-    const opacity = parseFloat(style.opacity);
-    if (!isNaN(opacity) && opacity < 1)
-        ctx.globalAlpha *= opacity;
-
-    const transform = transforms.get(node)?.transform || 'none';
-    if (transform !== 'none') {
-        const mtx = transforms.get(node).resolvedTransform;
-        ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.e, mtx.f);
-    }
-}
-
-function getContainingBlock(el, style) {
-    if (style.position === 'fixed') return null;
-    if (style.position !== 'absolute') return el.parentElement;
-    let cur = el.parentElement;
-    while (cur && getComputedStyle(cur).position === 'static')
-        cur = cur.parentElement;
-    return cur;
-}
-
-function applyAncestorClips(ctx, transforms, node, style, rootRect) {
-    let cur = getContainingBlock(node, style);
-    while (cur) {
-        const curStyle = getComputedStyle(cur);
-        if (createsStackingContext(transforms, cur, curStyle)) break;
-        if (clipsOverflow(cur, curStyle))
-            applyOverflowClip(ctx, cur, curStyle, rootRect);
-        cur = getContainingBlock(cur, curStyle);
-    }
-}
-
-async function paintElement(transforms, { node, style }, ctx, rootRect) {
-    if (isHidden(node, style)) return;
-    ctx.save();
-    applyAncestorClips(ctx, transforms, node, style, rootRect);
-    applyNodeState(ctx, transforms, node, style);
-
-    if (style.background !== 'none')
-        await drawBackground(ctx, node, style, rootRect);
-    drawBorder(ctx, node, style, rootRect);
-    if (clipsOverflow(node, style))
-        applyOverflowClip(ctx, node, style, rootRect);
-
-    await paintNodeContent(node, style, ctx, rootRect);
-    if (node.children.length && createsStackingContext(transforms, node, style))
-        await paintChildren(transforms, node, ctx, rootRect);
-
-    ctx.restore();
-}
-
 async function paintElements(transforms, groupedNodes, ctx, rootRect) {
     const nodes = Array.from(groupedNodes.keys())
         .sort((a, b) => a - b)
         .map(key => groupedNodes.get(key))
         .flat();
 
-    for (const element of nodes)
-        await paintElement(transforms, element, ctx, rootRect);
+    for (const { node, style } of nodes) {
+        ctx.save();
+
+        const opacity = parseFloat(style.opacity);
+        if (!isNaN(opacity) && opacity < 1)
+            ctx.globalAlpha *= opacity;
+
+        const transform = transforms.get(node)?.transform || 'none';
+        if (transform !== 'none') {
+            const mtx = transforms.get(node).resolvedTransform;
+            ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.e, mtx.f);
+        }
+
+        await paintNode(node, style, ctx, rootRect);
+        if (node.children.length && createsStackingContext(transforms, node, style))
+            await paintChildren(transforms, node, ctx, rootRect);
+
+        ctx.restore();
+    }
 }
 
 function createsStackingContext(transforms, node, style) {
