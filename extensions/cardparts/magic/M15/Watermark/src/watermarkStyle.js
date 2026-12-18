@@ -1,0 +1,128 @@
+// Chooses the spotlight a watermark is tinted with: its style (dark, normal or
+// light) and its color, so that it stands out from the text box it is drawn on.
+// Values are 'auto' or '<style>/<color>', where an 'auto' color means the
+// card's own colors.
+//
+// The normal spotlights are made for the light text boxes of standard
+// frames, where they come out darker than the box. Other text boxes need a
+// darker tint (back faces, devoid and clear frames, colorless and black land
+// text boxes) or a lighter one (inverted frames). The choices below were
+// measured from the frame images: each gives a watermark at least about 10
+// points of CIE lightness from its text box.
+
+import { symbolColors } from '../../FaceSymbol/src/symbolColors.js';
+
+const L = localize('module-M15-watermark');
+
+export const DARK = 'dark';
+export const NORMAL = 'normal';
+export const LIGHT = 'light';
+const AUTO = 'auto';
+
+const FRAME_STYLES = {
+    inverted: LIGHT,
+    devoid: DARK,
+    clear: DARK
+};
+
+// Classic text boxes differ by color, so each color has its own choice.
+// Colors not listed keep the normal spotlight.
+const CLASSIC_STYLES = {
+    classic: {
+        a: DARK, b: DARK, bl: LIGHT, c: DARK, cl: DARK, g: LIGHT, gl: DARK,
+        m: LIGHT, ul: DARK, w: DARK, wl: DARK
+    },
+    shifted: {
+        a: DARK, b: DARK, bl: LIGHT, c: LIGHT, cl: DARK, g: LIGHT, gl: DARK,
+        ml: LIGHT, u: DARK, ul: DARK, w: DARK, wl: DARK
+    }
+};
+
+// Text boxes of M15 standard and face-symbol frames that the normal
+// spotlight matches.
+const DARK_M15_COLORS = new Set(['c']);
+const DARK_STANDARD_COLORS = new Set(['bl']);
+
+function isLand(card) {
+    return Boolean(card.isLand?.() || card.colorIdentity?.isLand?.());
+}
+
+/**
+ * The spotlight color key of a watermark with a single color, including its
+ * land suffix, or null for a hybrid watermark, which blends two colors.
+ *
+ * @param {CardFace} card
+ * @returns {string|null}
+ */
+export function watermarkColorKey(card) {
+    if (card.colorIdentity?.colors?.length === 2) return null;
+    const key = card.getCardColorKey?.() || 'c';
+    return isLand(card) ? `${key}l` : key;
+}
+
+/**
+ * The spotlight style that keeps a card face's watermark visible on its text
+ * box, from the face's frame, side and colors.
+ *
+ * @param {CardFace} card - The card face, with automatic options resolved.
+ * @returns {'dark'|'normal'|'light'}
+ */
+export function computeWatermarkStyle(card) {
+    const frameStyle = FRAME_STYLES[card.frame];
+    if (frameStyle) return frameStyle;
+    const key = watermarkColorKey(card);
+    const classicStyles = CLASSIC_STYLES[card.frame];
+    if (classicStyles) return classicStyles[key] ?? NORMAL;
+    return m15Style(card, key);
+}
+
+function m15Style(card, key) {
+    if (card.isBackDFC?.()) return DARK;
+    if (DARK_M15_COLORS.has(key)) return DARK;
+    const standardFrame = !card.isDFC?.() && !card.hasFaceSymbol?.();
+    if (standardFrame && DARK_STANDARD_COLORS.has(key)) return DARK;
+    return NORMAL;
+}
+
+/**
+ * The spotlight style and color key a resolved watermark style value asks
+ * for. A null color means the card's own colors.
+ *
+ * @param {string} [value] - A resolved value, like 'dark/auto' or 'light/blue'.
+ * @returns {{style: string, color: string|null}}
+ */
+export function parseWatermarkStyle(value) {
+    const [style, colorId] = (value ?? '').split('/');
+    const color = symbolColors.find(option => option.id === colorId)?.c ?? null;
+    return { style: [DARK, LIGHT].includes(style) ? style : NORMAL, color };
+}
+
+const styleGroup = (style, name) => ({
+    id: style,
+    name,
+    items: [
+        { id: `${style}/${AUTO}`, name: L`Auto` },
+        ...symbolColors.map(({ id }) => ({
+            id: `${style}/${id}`,
+            name: id.toTitleCase()
+        }))
+    ]
+});
+
+export function watermarkStyleOption() {
+    return {
+        id: 'watermarkStyle',
+        type: 'nested-menu',
+        label: L`Watermark Style`,
+        options: [
+            {
+                id: AUTO,
+                name: L`Auto`,
+                compute: card => `${computeWatermarkStyle(card)}/${AUTO}`
+            },
+            styleGroup(DARK, L`Dark`),
+            styleGroup(NORMAL, L`Normal`),
+            styleGroup(LIGHT, L`Light`)
+        ]
+    };
+}

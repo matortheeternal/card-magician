@@ -1,6 +1,7 @@
 import makeWatermarkOptions from './src/watermarkOptions.js';
 import { resolveOption } from '../FaceSymbol/src/helpers.js';
 import Watermark from './src/Watermark.js';
+import { watermarkStyleOption } from './src/watermarkStyle.js';
 
 const L = localize('module-M15-watermark');
 
@@ -13,6 +14,10 @@ export default class WatermarkModule extends CardMagicianModule {
             options: makeWatermarkOptions(),
             default: null
         }];
+    }
+
+    static createOptions() {
+        return [watermarkStyleOption()];
     }
 
     loadImage(opt) {
@@ -53,7 +58,10 @@ export default class WatermarkModule extends CardMagicianModule {
     }
 
     bind(card, watch) {
-        const fields = ['watermark', 'colorIdentity', 'superType', 'hybridStyle'];
+        const fields = [
+            'watermark', 'watermarkStyle', 'colorIdentity', 'superType',
+            'hybridStyle', 'frame', 'faceSymbol'
+        ];
         watch(card, fields, () => this.updateWatermark(card));
         watch(activeGame.watermarks, 'options', () => this.watermarksChanged(card));
     }

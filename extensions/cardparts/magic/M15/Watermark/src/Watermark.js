@@ -1,12 +1,15 @@
 import coloredAsset from '../../Color/src/coloredAsset.js';
+import { NORMAL, parseWatermarkStyle } from './watermarkStyle.js';
 
 export default class Watermark {
     constructor(card, ctx) {
         this.card = card;
         this.ctx = ctx;
+        this.style = parseWatermarkStyle(card.resolved?.watermarkStyle);
     }
 
     resolveWatermarkColors() {
+        if (this.style.color) return [this.style.color];
         const colors = this.card.colorIdentity?.colors || [];
         if (colors.length !== 2) return [this.card.getCardColorKey?.() || 'c'];
 
@@ -18,10 +21,18 @@ export default class Watermark {
             : [firstColor, secondColor];
     }
 
+    // The spotlights of the card's watermark style: the normal ones, or their
+    // dark or light versions.
+    get spotlightFolder() {
+        const { style } = this.style;
+        return style === NORMAL ? 'spotlight' : `spotlight/${style}`;
+    }
+
     resolveSpotlightImage(color) {
         const isLand = this.card.isLand?.() || this.card.colorIdentity?.isLand?.();
         const landSuffix = isLand ? 'l' : '';
-        const pathFor = key => this.ctx.resolveAsset(`spotlight/${key}${landSuffix}.png`);
+        const folder = this.spotlightFolder;
+        const pathFor = key => this.ctx.resolveAsset(`${folder}/${key}${landSuffix}.png`);
         return coloredAsset(this.ctx, color, pathFor);
     }
 

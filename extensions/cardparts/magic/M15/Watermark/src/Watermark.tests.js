@@ -156,4 +156,42 @@ describe('Watermark', () => {
         expect(calls.masked).toEqual([]);
         expect(calls.blended).toEqual([]);
     });
+
+    it('uses the dark or light spotlights of the watermark style', async () => {
+        const darkCalls = { masked: [], blended: [] };
+        const darkCard = makeCard({
+            getCardColorKey: () => 'w',
+            resolved: { watermarkStyle: 'dark/auto' }
+        });
+        const darkResult = await new Watermark(darkCard, makeContext(darkCalls)).render();
+
+        const lightCalls = { masked: [], blended: [] };
+        const lightCard = makeCard({
+            getCardColorKey: () => 'u',
+            isLand: () => true,
+            resolved: { watermarkStyle: 'light/auto' }
+        });
+        const lightCtx = makeContext(lightCalls);
+        const lightResult = await new Watermark(lightCard, lightCtx).render();
+
+        expect(darkResult).toBe('masked:/assets/spotlight/dark/w.png');
+        expect(lightResult).toBe('masked:/assets/spotlight/light/ul.png');
+    });
+
+    it('uses the color of the watermark style over the card colors', async () => {
+        const calls = { masked: [], blended: [] };
+        const card = makeCard({
+            colorIdentity: {
+                colors: [{ char: 'w' }, { char: 'u' }],
+                isLand: () => true
+            },
+            getCardColorKey: () => 'm',
+            resolved: { watermarkStyle: 'normal/red' }
+        });
+
+        const result = await new Watermark(card, makeContext(calls)).render();
+
+        expect(result).toBe('masked:/assets/spotlight/rl.png');
+        expect(calls.blended).toEqual([]);
+    });
 });
