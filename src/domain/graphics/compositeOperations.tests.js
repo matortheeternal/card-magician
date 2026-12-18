@@ -1,5 +1,6 @@
 import {
-    colorize, colorVariationMask, combineBlend, linearBlend, maskBlend, maskImage
+    colorize, colorVariationMask, combineBlend, linearBlend, maskBlend, maskBlendColor,
+    maskImage
 } from './compositeOperations.js';
 
 function paint(width, height, pixels) {
@@ -132,6 +133,25 @@ describe('compositeOperations', () => {
             const result = maskBlend(small, large, mask);
             expect(result.width).toBe(4);
             expect(pixelsOf(result)).toEqual([RED, RED, BLUE, BLUE]);
+        });
+    });
+
+    describe('maskBlendColor', () => {
+        it('mixes the color in where the mask is dark', () => {
+            const base = paint(3, 1, [RED, RED, RED]);
+            const mask = paint(3, 1, gray(255, 0, 102));
+            const pixels = pixelsOf(maskBlendColor(base, mask, '#0a3cdc'));
+            expect(pixels[0]).toEqual(RED);
+            expect(pixels[1]).toEqual(BLUE);
+            expect(pixels[2]).toEqual([86, 52, 140, 255]);
+        });
+
+        it('keeps the size and transparency of the image', () => {
+            const base = paint(2, 1, [[0, 0, 0, 0], [0, 0, 0, 128]]);
+            const mask = paint(4, 2, Array(8).fill([0, 0, 0, 255]));
+            const result = maskBlendColor(base, mask, '#0a3cdc');
+            expect([result.width, result.height]).toEqual([2, 1]);
+            expect(pixelsOf(result).map(pixel => pixel[3])).toEqual([0, 128]);
         });
     });
 });

@@ -95,6 +95,27 @@ export function maskBlend(img1, img2, mask) {
     return canvas;
 }
 
+// Like maskBlend with a solid color as the second image: the color shows where
+// the mask is dark. The result keeps the image's size and transparency.
+export function maskBlendColor(img, mask, hexColor) {
+    const color = Color.fromHex(hexColor);
+    const { canvas, ctx, imageData } = imageToCanvas(img);
+    const d = imageData.data;
+    const m = alignedPixels(img, mask);
+
+    for (let i = 0; i < d.length; i += 4) {
+        const weight = m[i];
+        const inv = 255 - weight;
+
+        d[i]     = (d[i]     * weight + color.r * inv) / 255;
+        d[i + 1] = (d[i + 1] * weight + color.g * inv) / 255;
+        d[i + 2] = (d[i + 2] * weight + color.b * inv) / 255;
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+    return canvas;
+}
+
 export function maskImage(sourceImg, maskImg) {
     const { canvas, ctx, imageData } = imageToCanvas(sourceImg);
     const data = imageData.data;
@@ -213,6 +234,7 @@ export function makeTransparent(image, opacityValue) {
 export const combineBlendOp = ImageOp.register(combineBlend, 2);
 export const linearBlendOp = ImageOp.register(linearBlend, 2);
 export const maskBlendOp = ImageOp.register(maskBlend, 3);
+export const maskBlendColorOp = ImageOp.register(maskBlendColor, 2);
 export const maskImageOp = ImageOp.register(maskImage, 2);
 export const maskColorOp = ImageOp.register(maskColor, 1);
 export const makeTransparentOp = ImageOp.register(makeTransparent, 1);

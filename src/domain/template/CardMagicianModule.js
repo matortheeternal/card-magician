@@ -6,6 +6,7 @@ import {
     combineBlendOp,
     linearBlendOp,
     makeTransparentOp,
+    maskBlendColorOp,
     maskBlendOp,
     maskColorOp,
     maskImageOp
@@ -223,6 +224,20 @@ export default class CardMagicianModule {
      */
     maskedBlend(imgToMask, baseImg, mask) {
         return maskBlendOp(imgToMask, baseImg, mask);
+    }
+
+    /**
+     * Blends a solid color into an image using a mask, like maskedBlend with
+     * the color in place of the base image. The result keeps the image's size
+     * and transparency.
+     *
+     * @param {ImageOp|string} imgToMask - The image whose pixels are blended.
+     * @param {ImageOp|string} mask - The mask image (uses red channel as mask).
+     * @param {HexColor} color - Hex color string (e.g. "#ff00aa").
+     * @returns {ImageOp} A deferred image operation.
+     */
+    maskedColorBlend(imgToMask, mask, color) {
+        return maskBlendColorOp(imgToMask, mask, color);
     }
 
     /**

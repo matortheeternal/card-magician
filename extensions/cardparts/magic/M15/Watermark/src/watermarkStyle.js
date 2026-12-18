@@ -1,9 +1,9 @@
-// Chooses the spotlight a watermark is tinted with: its style (dark, normal or
-// light) and its color, so that it stands out from the text box it is drawn on.
+// Chooses the color a watermark is tinted with: its style (dark, normal or
+// light) and its color key, so that it stands out from the text box it is drawn on.
 // Values are 'auto' or '<style>/<color>', where an 'auto' color means the
 // card's own colors.
 //
-// The normal spotlights are made for the light text boxes of standard
+// The normal colors are made for the light text boxes of standard
 // frames, where they come out darker than the box. Other text boxes need a
 // darker tint (back faces, devoid and clear frames, colorless and black land
 // text boxes) or a lighter one (inverted frames). The choices below were
@@ -26,7 +26,7 @@ const FRAME_STYLES = {
 };
 
 // Classic text boxes differ by color, so each color has its own choice.
-// Colors not listed keep the normal spotlight.
+// Colors not listed keep the normal style.
 const CLASSIC_STYLES = {
     classic: {
         a: DARK, b: DARK, bl: LIGHT, c: DARK, cl: DARK, g: LIGHT, gl: DARK,
@@ -39,7 +39,7 @@ const CLASSIC_STYLES = {
 };
 
 // Text boxes of M15 standard and face-symbol frames that the normal
-// spotlight matches.
+// colors match.
 const DARK_M15_COLORS = new Set(['c']);
 const DARK_STANDARD_COLORS = new Set(['bl']);
 
@@ -48,7 +48,7 @@ function isLand(card) {
 }
 
 /**
- * The spotlight color key of a watermark with a single color, including its
+ * The color key of a watermark with a single color, including its
  * land suffix, or null for a hybrid watermark, which blends two colors.
  *
  * @param {CardFace} card
@@ -61,7 +61,7 @@ export function watermarkColorKey(card) {
 }
 
 /**
- * The spotlight style that keeps a card face's watermark visible on its text
+ * The watermark style that keeps a card face's watermark visible on its text
  * box, from the face's frame, side and colors.
  *
  * @param {CardFace} card - The card face, with automatic options resolved.
@@ -85,7 +85,7 @@ function m15Style(card, key) {
 }
 
 /**
- * The spotlight style and color key a resolved watermark style value asks
+ * The watermark style and color key a resolved watermark style value asks
  * for. A null color means the card's own colors.
  *
  * @param {string} [value] - A resolved value, like 'dark/auto' or 'light/blue'.

@@ -1,20 +1,25 @@
 import Watermark from './Watermark.js';
 
+const COLORS = {
+    w: '#c8c8c8', u: '#3264c8', r: '#c86432', m: '#c8c832', c: '#969696',
+    a: '#8c8c8c', ml: '#a0a032', ul: '#295b9f', rl: '#a05028'
+};
+
 function makeContext(calls) {
     return {
-        resolveAsset: path => `/assets/${path}`,
-        maskedBlend(image, spotlight, mask) {
-            calls.masked.push({ image, spotlight, mask });
+        spotlightColors: COLORS,
+        maskedColorBlend(image, mask, color) {
+            calls.masked.push({ image, mask, color });
             return {
-                spotlight,
-                publish: async () => `masked:${spotlight}`
+                color,
+                publish: async () => `masked:${color}`
             };
         },
         linearBlend(imgA, imgB, x1, y1, x2, y2) {
             const coords = [x1, y1, x2, y2];
-            calls.blended.push({ a: imgA.spotlight, b: imgB.spotlight, coords });
+            calls.blended.push({ a: imgA.color, b: imgB.color, coords });
             return {
-                publish: async () => `blend:${imgA.spotlight}+${imgB.spotlight}`
+                publish: async () => `blend:${imgA.color}+${imgB.color}`
             };
         }
     };
@@ -48,7 +53,7 @@ describe('Watermark', () => {
         window.activeGame = previousGame;
     });
 
-    it('uses gold spotlight for 3+ color cards', async () => {
+    it('uses the gold color for 3+ color cards', async () => {
         const calls = { masked: [], blended: [] };
         const card = makeCard({
             colorIdentity: {
@@ -60,11 +65,12 @@ describe('Watermark', () => {
 
         const result = await new Watermark(card, makeContext(calls)).render();
 
-        expect(result).toBe('masked:/assets/spotlight/m.png');
+        expect(result).toBe(`masked:${COLORS.m}`);
         expect(calls.blended).toEqual([]);
+        expect(calls.masked[0].mask).toBe('/assets/tarkir/sultai.png');
     });
 
-    it('uses monocolor spotlight for 1-color cards', async () => {
+    it('uses the card color for 1-color cards', async () => {
         const calls = { masked: [], blended: [] };
         const card = makeCard({
             colorIdentity: {
@@ -76,10 +82,10 @@ describe('Watermark', () => {
 
         const result = await new Watermark(card, makeContext(calls)).render();
 
-        expect(result).toBe('masked:/assets/spotlight/w.png');
+        expect(result).toBe(`masked:${COLORS.w}`);
     });
 
-    it('uses artifact and colorless spotlights for 0-color cards', async () => {
+    it('uses artifact and colorless colors for 0-color cards', async () => {
         const artifactCalls = { masked: [], blended: [] };
         const artifactCard = makeCard({ getCardColorKey: () => 'a' });
         const artifactWatermark = new Watermark(artifactCard, makeContext(artifactCalls));
@@ -90,8 +96,8 @@ describe('Watermark', () => {
         const colorlessCtx = makeContext(colorlessCalls);
         const colorlessResult = await new Watermark(colorlessCard, colorlessCtx).render();
 
-        expect(artifactResult).toBe('masked:/assets/spotlight/a.png');
-        expect(colorlessResult).toBe('masked:/assets/spotlight/c.png');
+        expect(artifactResult).toBe(`masked:${COLORS.a}`);
+        expect(colorlessResult).toBe(`masked:${COLORS.c}`);
     });
 
     it('blends both colors in hybrid order for 2-color cards', async () => {
@@ -109,15 +115,15 @@ describe('Watermark', () => {
 
         const result = await new Watermark(card, makeContext(calls)).render();
 
-        expect(result).toBe('blend:/assets/spotlight/r.png+/assets/spotlight/w.png');
+        expect(result).toBe(`blend:${COLORS.r}+${COLORS.w}`);
         expect(calls.blended).toEqual([{
-            a: '/assets/spotlight/r.png',
-            b: '/assets/spotlight/w.png',
+            a: COLORS.r,
+            b: COLORS.w,
             coords: [0.4, 0, 0.6, 0]
         }]);
     });
 
-    it('uses land spotlights for lands and land overrides', async () => {
+    it('uses land colors for lands and land overrides', async () => {
         const landCalls = { masked: [], blended: [] };
         const landCard = makeCard({
             colorIdentity: {
@@ -140,8 +146,8 @@ describe('Watermark', () => {
         const overrideWatermark = new Watermark(overrideCard, makeContext(overrideCalls));
         const overrideResult = await overrideWatermark.render();
 
-        expect(landResult).toBe('masked:/assets/spotlight/ml.png');
-        expect(overrideResult).toBe('masked:/assets/spotlight/ul.png');
+        expect(landResult).toBe(`masked:${COLORS.ml}`);
+        expect(overrideResult).toBe(`masked:${COLORS.ul}`);
     });
 
     it('returns pre-colored watermarks unchanged', async () => {
@@ -157,7 +163,7 @@ describe('Watermark', () => {
         expect(calls.blended).toEqual([]);
     });
 
-    it('uses the dark or light spotlights of the watermark style', async () => {
+    it('shades the color for dark and light watermark styles', async () => {
         const darkCalls = { masked: [], blended: [] };
         const darkCard = makeCard({
             getCardColorKey: () => 'w',
@@ -174,8 +180,8 @@ describe('Watermark', () => {
         const lightCtx = makeContext(lightCalls);
         const lightResult = await new Watermark(lightCard, lightCtx).render();
 
-        expect(darkResult).toBe('masked:/assets/spotlight/dark/w.png');
-        expect(lightResult).toBe('masked:/assets/spotlight/light/ul.png');
+        expect(darkResult).toBe('masked:#828282');
+        expect(lightResult).toBe('masked:#94adcf');
     });
 
     it('uses the color of the watermark style over the card colors', async () => {
@@ -191,7 +197,7 @@ describe('Watermark', () => {
 
         const result = await new Watermark(card, makeContext(calls)).render();
 
-        expect(result).toBe('masked:/assets/spotlight/rl.png');
+        expect(result).toBe(`masked:${COLORS.rl}`);
         expect(calls.blended).toEqual([]);
     });
 });

@@ -1,5 +1,5 @@
-import coloredAsset from '../../Color/src/coloredAsset.js';
-import { NORMAL, parseWatermarkStyle } from './watermarkStyle.js';
+import spotlightColor from './spotlightColor.js';
+import { parseWatermarkStyle } from './watermarkStyle.js';
 
 export default class Watermark {
     constructor(card, ctx) {
@@ -21,24 +21,15 @@ export default class Watermark {
             : [firstColor, secondColor];
     }
 
-    // The spotlights of the card's watermark style: the normal ones, or their
-    // dark or light versions.
-    get spotlightFolder() {
-        const { style } = this.style;
-        return style === NORMAL ? 'spotlight' : `spotlight/${style}`;
-    }
-
-    resolveSpotlightImage(color) {
-        const isLand = this.card.isLand?.() || this.card.colorIdentity?.isLand?.();
-        const landSuffix = isLand ? 'l' : '';
-        const folder = this.spotlightFolder;
-        const pathFor = key => this.ctx.resolveAsset(`${folder}/${key}${landSuffix}.png`);
-        return coloredAsset(this.ctx, color, pathFor);
+    resolveSpotlightColor(color) {
+        const land = Boolean(this.card.isLand?.() || this.card.colorIdentity?.isLand?.());
+        const options = { land, style: this.style.style };
+        return spotlightColor(this.ctx.spotlightColors, color, options);
     }
 
     buildMaskedWatermark(imageUrl, color) {
-        const img = this.resolveSpotlightImage(color);
-        return this.ctx.maskedBlend(imageUrl, img, imageUrl);
+        const spotlight = this.resolveSpotlightColor(color);
+        return this.ctx.maskedColorBlend(imageUrl, imageUrl, spotlight);
     }
 
     buildWatermarkImage(watermark) {
