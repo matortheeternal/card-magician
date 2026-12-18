@@ -2,6 +2,7 @@ import CardSheetPair from './CardSheetPair.js';
 import { addNativeExporter } from '../exporterManager.js';
 import form from './form.html.js';
 import { selectedExportCards } from '../exportSelection.js';
+import * as progress from '../../../ui/systems/progressSystem.js';
 
 const L = localize('card-sheet-exporter');
 
@@ -84,15 +85,28 @@ export default class CardSheetExporter extends CardMagicianExporter {
 
     async prepare() {
         this.sheets = [];
-        for (const card of this.selectedCards) {
+        const cards = this.selectedCards;
+        this.cardCount = cards.length;
+        for (const card of cards) {
             if (!this.activeSheet?.hasSpaceFor(card))
                 this.appendNewCardSheet();
             this.activeSheet.add(card);
         }
     }
 
+    // Says which cards are rendered next, unless this is one part of an export
+    // split between windows, whose progress is reported for the whole.
+    reportSheet(sheet, first) {
+        const last = first + sheet.cardCount - 1;
+        if (this.exportCards) return;
+        progress.setOperation(L`Rendering cards ${first}–${last} of ${this.cardCount}`);
+    }
+
     async *produce() {
+        let first = 1;
         for (const sheet of this.sheets) {
+            this.reportSheet(sheet, first);
+            first += sheet.cardCount;
             for await (const value of sheet.produce())
                 yield value;
         }

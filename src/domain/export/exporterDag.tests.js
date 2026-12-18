@@ -34,6 +34,7 @@ class TestArtifact extends ExportArtifact {
 function producer(artifacts, log) {
     return {
         id: 'Test',
+        metadata: { id: 'Test', label: 'Test Files' },
         folder: 'test',
         saveOutputs: true,
         async *produce() {
@@ -138,6 +139,7 @@ describe('walkTheDag', () => {
         const card = new TestArtifact('card', { background: true, log });
         const child = {
             id: 'Child',
+            metadata: { id: 'Child' },
             folder: 'child',
             saveOutputs: true,
             async *transform() {
@@ -152,5 +154,60 @@ describe('walkTheDag', () => {
         await walk;
         await settle();
         expect(log).toContain('cleanup card');
+    });
+
+    describe('reporting', () => {
+        function recorder() {
+            const events = [];
+            return {
+                events,
+                status: message => events.push(['status', message]),
+                output: exporter => events.push(['output', exporter.id]),
+                saved: (name, unchanged) => events.push(['saved', name, unchanged])
+            };
+        }
+
+        it('names the exporters that save, and each file once it is saved', async () => {
+            const [artifact] = artifactsNamed(['a'], log);
+            const reporter = recorder();
+            const nodes = [node(producer([artifact], log))];
+            const walk = walkTheDag(nodes, null, { reporter });
+            artifact.buffer.resolve(new Uint8Array([1]));
+            await walk;
+            expect(reporter.events).toEqual([
+                ['status', 'Exporting Test Files'],
+                ['output', 'Test'],
+                ['saved', 'a.bin', false]
+            ]);
+        });
+
+        it('says when a file is skipped because it is unchanged', async () => {
+            const [artifact] = artifactsNamed(['a'], log);
+            artifact.card = { baseName: 'a' };
+            artifact.hash = async () => 'same';
+            window.activeProject.getImageExport = () => ({ hash: 'same' });
+            const reporter = recorder();
+            await walkTheDag([node(producer([artifact], log))], null, { reporter });
+            expect(reporter.events.at(-1)).toEqual(['saved', 'a.bin', true]);
+        });
+
+        it('describes internal exporters by the exporters that use them', async () => {
+            const source = new TestArtifact('sheet', { log });
+            const sheets = {
+                ...producer([source], log),
+                metadata: { id: 'Sheets', internal: true },
+                saveOutputs: false
+            };
+            const images = {
+                id: 'Images',
+                metadata: { id: 'Images', label: 'Images' },
+                folder: 'images',
+                saveOutputs: true,
+                async *transform() {}
+            };
+            const reporter = recorder();
+            await walkTheDag([node(sheets, [node(images)])], null, { reporter });
+            expect(reporter.events[0]).toEqual(['status', 'Exporting Images']);
+        });
     });
 });

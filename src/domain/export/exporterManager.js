@@ -96,13 +96,13 @@ export async function createExporter(params) {
  * @param {object} [options]
  * @param {Array<CardMagicianCard>} [options.cards] - Exports only these cards
  * instead of the cards the user selected, as one part of a larger export. The
- * caller then reports the export's progress.
- * @param {function(CardMagicianExporter): void} [options.onOutput] - Called for
- * each output with the exporter that produced it.
+ * caller then sets the progress maximum.
+ * @param {ExportReporter} [options.reporter] - Reports the export's progress;
+ * shows it in the progress modal by default.
  * @returns {Promise<void>}
  */
 export async function runExporters(exporterParams, signal, options = {}) {
-    const { cards = null, onOutput } = options;
+    const { cards = null, reporter } = options;
     signal?.throwIfAborted();
     const exporters = await Promise.all(
         exporterParams.map(params => createExporter(params))
@@ -114,9 +114,8 @@ export async function runExporters(exporterParams, signal, options = {}) {
     }
     await Promise.all(exporters.map(exporter => exporter.prepare()));
     signal?.throwIfAborted();
-    progress.setOperation('Building dependency tree');
     const dagFootNodes = feedTheDag(exporters, { reportMax: !cards });
-    await walkTheDag(dagFootNodes, signal, { onOutput });
+    await walkTheDag(dagFootNodes, signal, { reporter });
 }
 
 function addDependencyParams(exporterId, set, params) {
@@ -167,8 +166,7 @@ export async function runExport(exporterId) {
             capturesHotkeys: true,
             cancelCallback: () => controller.abort()
         });
-        progress.setStatus('Preparing cards');
-        progress.setStatus('Preparing exporters');
+        progress.setStatus(L`Preparing export`);
         const params = gatherExporterParams(exporterId);
         if (Object.keys(params).length === 0) {
             progress.setTitle('Exporter not found.');
@@ -178,7 +176,7 @@ export async function runExport(exporterId) {
         await exportWith(params, signal).catch(error => {
             if (!signal.aborted || error !== signal.reason) throw error;
         });
-        if (!signal.aborted) progress.setTitle(L`Saving export info`);
+        if (!signal.aborted) progress.setStatus(L`Saving export info`);
         await activeProject.saveExportInfo();
         if (signal.aborted) {
             progress.cancelled(L`Export cancelled`);

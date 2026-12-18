@@ -1,6 +1,7 @@
 import platform from '../../../shared/platformAdapter.js';
 import { installProject, switchProject } from '../../projects/projectManager.js';
 import { runExporters } from '../exporterManager.js';
+import { partReporter } from '../exporterDag.js';
 
 // The export the loaded project was read for. The main window saves its changes
 // before each export, so each export reads the project again.
@@ -32,19 +33,21 @@ function exportInfoFor(baseNames) {
  * Exports some of the project's cards, for the main window.
  *
  * @param {RenderJob} job
- * @param {function(number): void} reportFaces
+ * @param {function(object): void} report - Sends progress to the main window:
+ * { count } for saved outputs, { saved, unchanged } once each is saved.
  * @param {function(string): Promise<void>} prepareGameSession
  * @returns {Promise<{exportInfo: object}>} The export info of the job's cards.
  */
-async function runJob(job, reportFaces, prepareGameSession) {
+async function runJob(job, report, prepareGameSession) {
     await loadProject(job, prepareGameSession);
     const cards = findCards(job.cards);
     activeProject.exportInfo = structuredClone(job.exportInfo);
     await runExporters(job.params, null, {
         cards,
-        onOutput: exporter => {
-            if (exporter.saveOutputs) reportFaces(1);
-        }
+        reporter: partReporter({
+            count: count => report({ count }),
+            saved: (saved, unchanged) => report({ saved, unchanged })
+        })
     });
     return { exportInfo: exportInfoFor(job.cards) };
 }

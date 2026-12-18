@@ -2,6 +2,7 @@ import platform from '../../../shared/platformAdapter.js';
 import { flushBeforeExit } from '../../../lifecycle.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import { createExporter, getExporter, runExporters } from '../exporterManager.js';
+import { exportingMessage, partReporter, progressReporter } from '../exporterDag.js';
 import { selectedExportCards } from '../exportSelection.js';
 import { chooseRenderWorkerCount } from './renderWorkerCount.js';
 import { loadExportPreferences } from './exportPreferences.js';
@@ -119,9 +120,10 @@ class ParallelExport {
     runHere(cards) {
         return runExporters(this.params, this.signal, {
             cards,
-            onOutput: exporter => {
-                if (exporter.saveOutputs) progress.increment();
-            }
+            reporter: partReporter({
+                count: value => progress.increment(value),
+                saved: progressReporter.saved
+            })
         });
     }
 
@@ -158,7 +160,8 @@ class ParallelExport {
 
     async run(workers) {
         const unsubscribe = platform.onRenderProgress(({ value }) => {
-            progress.increment(value);
+            if (value.count) progress.increment(value.count);
+            if (value.saved) progressReporter.saved(value.saved, value.unchanged);
         });
         const abort = () => { void platform.closeRenderWorkers(); };
         this.signal.addEventListener('abort', abort);
@@ -201,7 +204,10 @@ export async function runParallelExport(params, signal) {
     // The workers read the project from disk
     await flushBeforeExit();
     log('export').info(`Exporting ${faces} faces with ${workers} render workers`);
-    progress.setStatus(L`Rendering cards in ${workers + 1} windows`);
+    const labels = groups.roots.map(id => getExporter(id).label ?? id);
+    progress.setStatus(exportingMessage(labels, workers + 1));
+    // Until the first card is saved: the windows take a few seconds to start
+    progress.setOperation(L`Starting render windows…`);
     progress.setMax(faces);
     await new ParallelExport(groups.split, cards, signal).run(workers);
     if (groups.local.length > 0) await runExporters(groups.local, signal);

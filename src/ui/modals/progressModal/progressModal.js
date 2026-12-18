@@ -10,6 +10,30 @@ const L = localize('progress-modal');
 // redrawn at most this often. Final states are shown at once.
 const UPDATE_INTERVAL_MS = 250;
 
+// The time left is estimated from the progress made over this long. Exports
+// progress in bursts (a sheet of cards is laid out, then each card is saved),
+// so it spans a few of them; it is also short enough to follow changes in
+// speed, such as when render windows join an export.
+const RATE_WINDOW_MS = 15000;
+// How long progress is measured before any estimate is shown
+const MIN_RATE_SPAN_MS = 1500;
+// The first steps of an export are the slowest (images load into the cache,
+// render windows start), so no estimate is shown before this share is done.
+const MIN_ESTIMATE_PROGRESS = 0.1;
+
+/**
+ * Describes how long is left, rounded so it doesn't flicker as it updates.
+ *
+ * @param {number} seconds
+ * @returns {string}
+ */
+export function formatTimeLeft(seconds) {
+    if (seconds < 5) return L`A few seconds left`;
+    if (seconds < 20) return L`About ${Math.ceil(seconds)} s left`;
+    if (seconds < 90) return L`About ${Math.ceil(seconds / 5) * 5} s left`;
+    return L`About ${Math.round(seconds / 60)} min left`;
+}
+
 export default class ProgressModal extends Modal {
     static id = 'cm-progress-modal';
     title = 'Progress';
@@ -24,6 +48,8 @@ export default class ProgressModal extends Modal {
     #maxProgress = 1;
     #lastUpdate = -Infinity;
     #updateTimer = null;
+    #samples = [];
+    #finished = false;
 
     connectedCallback() {
         super.connectedCallback();
@@ -84,8 +110,15 @@ export default class ProgressModal extends Modal {
     }
 
     set operationMessage(operationMessage) {
+        const blank = !this.#operationMessage.trim();
         this.#operationMessage = operationMessage;
-        this.scheduleUpdate();
+        // The first message of a step is shown at once: the step's work may
+        // keep the main thread too busy for a scheduled update to run soon.
+        if (!blank) {
+            this.scheduleUpdate();
+            return;
+        }
+        this.flushUpdate();
     }
 
     set maxProgress(maxProgress) {
@@ -114,7 +147,27 @@ export default class ProgressModal extends Modal {
 
     set progress(progress) {
         this.#progress = progress;
+        this.sampleProgress();
         this.scheduleUpdate();
+    }
+
+    sampleProgress() {
+        const now = performance.now();
+        this.#samples.push({ time: now, progress: this.#progress });
+        while (this.#samples.length > 2 && now - this.#samples[1].time > RATE_WINDOW_MS)
+            this.#samples.shift();
+    }
+
+    get timeLeft() {
+        if (this.#finished || this.#samples.length < 2) return '';
+        const first = this.#samples[0];
+        const last = this.#samples.at(-1);
+        const span = last.time - first.time;
+        const made = last.progress - first.progress;
+        const remaining = this.#maxProgress - this.#progress;
+        if (span < MIN_RATE_SPAN_MS || made <= 0 || remaining <= 0) return '';
+        if (this.#progress < this.#maxProgress * MIN_ESTIMATE_PROGRESS) return '';
+        return formatTimeLeft(remaining * span / made / 1000);
     }
 
     scheduleUpdate() {
@@ -130,6 +183,8 @@ export default class ProgressModal extends Modal {
         this.#lastUpdate = performance.now();
         const operation = this.querySelector('.operation-message');
         if (operation) operation.textContent = this.#operationMessage;
+        const timeLeft = this.querySelector('.time-left');
+        if (timeLeft) timeLeft.textContent = this.timeLeft;
         this.updateBar();
     }
 
@@ -158,6 +213,7 @@ export default class ProgressModal extends Modal {
     }
 
     onError(error) {
+        this.#finished = true;
         this.allowClose();
         this.statusMessage = 'Error';
         this.operationMessage = error.message;
@@ -165,6 +221,7 @@ export default class ProgressModal extends Modal {
     }
 
     done() {
+        this.#finished = true;
         this.progress = this.#maxProgress;
         this.statusMessage = 'Done.';
         this.operationMessage = `Completed in ${this.timeElapsed}`;
@@ -188,6 +245,7 @@ export default class ProgressModal extends Modal {
     }
 
     cancelled(title) {
+        this.#finished = true;
         this.setTitle(title);
         this.statusMessage = L`Cancelled.`;
         this.allowClose();
@@ -200,7 +258,10 @@ export default class ProgressModal extends Modal {
              <sl-progress-bar
                 value="${this.progressPercent.toFixed(0)}"
              >${this.progressBarLabel}</sl-progress-bar>
-             <div class="operation-message">${this.operationMessage}</div>`
+             <div class="progress-details">
+                 <span class="operation-message">${this.operationMessage}</span>
+                 <span class="time-left">${this.timeLeft}</span>
+             </div>`
         );
     }
 

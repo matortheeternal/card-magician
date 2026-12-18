@@ -1,6 +1,8 @@
 import platform from '../../shared/platformAdapter.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 
+const L = localize('export-manager');
+
 /**
  * @typedef DagNode
  * @template {CardMagicianExporter} T
@@ -85,7 +87,6 @@ export function feedTheDag(exporters, { reportMax = true } = {}) {
             theDag.addParent(node, exporter);
         });
     });
-    progress.setOperation('Checking for circular dependencies');
     theDag.dontEatYourTail();
     if (reportMax) progress.setMax(theDag.totalSteps);
     return theDag.footNodes;
@@ -122,11 +123,13 @@ function exportUnchanged(artifact, filePath, hash) {
     return cardExportInfo?.hash === hash;
 }
 
-async function saveArtifact(exporter, localPath, artifact, signal) {
+async function saveArtifact(exporter, localPath, artifact, context) {
+    const { signal, reporter } = context;
     const hash = await artifact.hash();
     const artifactPath = await platform.getJoinedPath(exporter.folder, localPath);
     if (exportUnchanged(artifact, artifactPath, hash)) {
         log('export').info(`Skipped unchanged ${artifactPath}`);
+        reporter.saved(localPath, true);
         return;
     }
     signal?.throwIfAborted();
@@ -140,6 +143,7 @@ async function saveArtifact(exporter, localPath, artifact, signal) {
     signal?.throwIfAborted();
     await handler.write(filePath, output);
     trackExport(artifact, artifactPath, hash);
+    reporter.saved(localPath, false);
 }
 
 const BACKGROUND_SAVES = 3;
@@ -182,9 +186,9 @@ async function exportCheckpoint(signal) {
 
 // Returns { done } for an artifact saved in the background.
 async function startSave(exporter, filePath, artifact, context) {
-    const { signal, saves } = context;
+    const { saves } = context;
     if (!exporter.saveOutputs) return;
-    const save = () => saveArtifact(exporter, filePath, artifact, signal);
+    const save = () => saveArtifact(exporter, filePath, artifact, context);
     if (artifact.savesInBackground) return saves.add(save);
     await save();
 }
@@ -193,8 +197,7 @@ async function forwardArtifact(exporter, filePath, artifact, children, context) 
     const { signal } = context;
     signal?.throwIfAborted();
     log('export').debug(`Produced artifact "${filePath}"`);
-    progress.setOperation(`Producing ${filePath}`);
-    context.onOutput(exporter);
+    context.reporter.output(exporter);
     const backgroundSave = await startSave(exporter, filePath, artifact, context);
     await exportCheckpoint(signal);
     await passArtifactDown(artifact, children, context);
@@ -225,32 +228,100 @@ async function passArtifactDown(sourceArtifact, targetNodes, context) {
     }
 }
 
+// The exporters that save what this node's outputs become, by their labels:
+// internal ones, such as card sheets, mean nothing to users.
+function savedLabels(node, labels = new Set()) {
+    const { metadata, saveOutputs } = node.value;
+    if (saveOutputs && !metadata.internal) labels.add(metadata.label ?? metadata.id);
+    for (const child of node.children) savedLabels(child, labels);
+    return labels;
+}
+
+/**
+ * Describes an export for its progress: "Exporting Card Images", or "Exporting
+ * Card Images in 4 windows" when it is split between windows.
+ *
+ * @param {Array<string>} labels - Labels of the exporters that save outputs.
+ * @param {number} [windows]
+ * @returns {string}
+ */
+export function exportingMessage(labels, windows = 1) {
+    const names = labels.join(', ');
+    if (windows > 1) return L`Exporting ${names} in ${windows} windows`;
+    return L`Exporting ${names}`;
+}
+
+/**
+ * @param {string} fileName
+ * @param {boolean} unchanged - Whether the file was left as it was.
+ * @returns {string}
+ */
+export function savedMessage(fileName, unchanged) {
+    if (unchanged) return L`${fileName} is unchanged`;
+    return L`Saved ${fileName}`;
+}
+
+/**
+ * @typedef ExportReporter
+ * @property {function(string): void} status - Describes the exporters run next.
+ * @property {function(CardMagicianExporter): void} output - Called for each
+ * output, with the exporter that produced it.
+ * @property {function(string, boolean): void} saved - Called with an output's
+ * file name once it has been saved, or skipped because it is unchanged.
+ */
+
+/** @type {ExportReporter} */
+export const progressReporter = {
+    status: message => progress.setStatus(message),
+    output: () => progress.increment(),
+    saved: (fileName, unchanged) => {
+        progress.setOperation(savedMessage(fileName, unchanged));
+    }
+};
+
+/**
+ * Reports one part of an export that is split between windows. It counts only
+ * the outputs that are saved, as the whole export's progress does, and leaves
+ * the status to whatever runs the whole export.
+ *
+ * @param {object} callbacks
+ * @param {function(number): void} callbacks.count - Counts saved outputs.
+ * @param {function(string, boolean): void} callbacks.saved
+ * @returns {ExportReporter}
+ */
+export function partReporter({ count, saved }) {
+    return {
+        status: () => {},
+        output: exporter => {
+            if (exporter.saveOutputs) count(1);
+        },
+        saved
+    };
+}
+
 async function walkFrom(node, context) {
     context.signal?.throwIfAborted();
-    progress.setStatus(`Exporting from ${node.id}`);
+    const labels = [...savedLabels(node)];
+    if (labels.length > 0) context.reporter.status(exportingMessage(labels));
     log('export').debug(`Walking from "${node.id}"`);
     const exporter = node.value;
     for await (const { filePath, artifact } of exporter.produce())
         await forwardArtifact(exporter, filePath, artifact, node.children, context);
 }
 
-function countOutput() {
-    progress.increment();
-}
-
 /**
  * @param {Array<DagNode>} dagFootNodes
  * @param {AbortSignal} [signal]
  * @param {object} [options]
- * @param {function(CardMagicianExporter): void} [options.onOutput] - Called for
- * each output, with the exporter that produced it. Counts it towards the
- * export's progress by default.
+ * @param {ExportReporter} [options.reporter] - Reports the export's progress;
+ * shows it in the progress modal by default.
  * @returns {Promise<void>}
  */
-export async function walkTheDag(dagFootNodes, signal, { onOutput = countOutput } = {}) {
+export async function walkTheDag(dagFootNodes, signal, options = {}) {
+    const { reporter = progressReporter } = options;
     await exportCheckpoint(signal);
     log('export').debug('Walking the DAG');
-    const context = { signal, onOutput, saves: new SaveQueue() };
+    const context = { signal, reporter, saves: new SaveQueue() };
     try {
         for (const node of dagFootNodes) await walkFrom(node, context);
     } finally {

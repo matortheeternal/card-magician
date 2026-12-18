@@ -17,6 +17,11 @@ export default class CardSheetPair {
         return this.config.backFaceMode === 'adjacent';
     }
 
+    // Cards, rather than faces: a card's back may be on the same sheet.
+    get cardCount() {
+        return new Set(this.front.cards.map(entry => entry.card)).size;
+    }
+
     get maxLength() {
         return this.config.rows * this.config.columns
             - (this.config.leaveLastEmpty ? 1 : 0);

@@ -45,7 +45,23 @@ sl-progress-bar::part(label) {
     transform: translateX(-50%);
 }
 
-.operation-message {
+.progress-details {
+    display: flex;
+    gap: var(--sl-spacing-medium);
+    min-height: 1.5em;
     font-size: var(--sl-font-size-small);
+}
+
+/* File names can be long; they shouldn't wrap or push the time left aside. */
+.progress-details .operation-message {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: pre;
+}
+
+.progress-details .time-left {
+    color: var(--sl-color-neutral-600);
+    white-space: nowrap;
 }
