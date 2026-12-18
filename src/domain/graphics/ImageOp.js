@@ -53,10 +53,13 @@ export default class ImageOp {
         if (imageCache.has(filename))
             return imageCache.get(filename);
         if (!pendingPublishes.has(filename)) {
-            log('cache').debug(`Cache miss ${filename}`);
-            const save = canvas =>
-                imageCache.save(filename, canvas, imageFormat, imageQuality);
-            const result = this.execute().then(save)
+            const render = () => {
+                log('cache').debug(`Cache miss ${filename}`);
+                return this.execute().then(canvas =>
+                    imageCache.save(filename, canvas, imageFormat, imageQuality));
+            };
+            const result = imageCache.load(filename)
+                .then(objectUrl => objectUrl ?? render())
                 .finally(() => pendingPublishes.delete(filename));
             pendingPublishes.set(filename, result);
         }

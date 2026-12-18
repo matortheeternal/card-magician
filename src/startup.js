@@ -39,8 +39,9 @@ const report = createReporter({ unit: 'startup' });
 let preparedGameId;
 let loadedWorkspaceResources = false;
 
-function ensureDirectories() {
-    return platform.createDirectory(appEnvironment.paths.data + '/cache/images');
+async function ensureDirectories() {
+    await platform.createDirectory(appEnvironment.paths.data + '/cache/images');
+    await platform.createDirectory(imageCache.cachePath);
 }
 
 async function setupPlatform() {
@@ -111,8 +112,6 @@ async function loadWorkspaceResources() {
     await loadCardskins();
     startupLog.debug('Loading scripts');
     await loadScripts();
-    startupLog.debug('Preloading image cache');
-    await imageCache.preload();
     loadedWorkspaceResources = true;
 }
 

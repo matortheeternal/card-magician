@@ -15,6 +15,7 @@ describe('ImageOp', () => {
         saved = new Map();
         spyOn(imageCache, 'has').and.callFake(name => saved.has(name));
         spyOn(imageCache, 'get').and.callFake(name => saved.get(name));
+        spyOn(imageCache, 'load').and.callFake(async name => saved.get(name) ?? null);
         spyOn(imageCache, 'save').and.callFake(async name => {
             await Promise.resolve();
             saved.set(name, `blob:${name}`);
@@ -40,5 +41,13 @@ describe('ImageOp', () => {
         imageCache.save.and.resolveTo('blob:retry');
         expect(await countedOp('retry').publish()).toBe('blob:retry');
         expect(renders).toBe(2);
+    });
+
+    it('uses an image saved to disk without rendering it again', async () => {
+        imageCache.load.and.callFake(async name => `blob:disk-${name}`);
+        const url = await countedOp('on-disk').publish();
+        expect(url).toMatch(/^blob:disk-img-/);
+        expect(renders).toBe(0);
+        expect(imageCache.save).not.toHaveBeenCalled();
     });
 });
