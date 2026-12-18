@@ -4,6 +4,12 @@ import { registerProgressEndpoint } from '../../systems/progressSystem.js';
 
 const L = localize('progress-modal');
 
+// Exports report progress for every card. Writing each update to the DOM
+// repaints the modal for every card, which costs a large share of export time
+// (the whole page is composited again), so the bar and operation message are
+// redrawn at most this often. Final states are shown at once.
+const UPDATE_INTERVAL_MS = 250;
+
 export default class ProgressModal extends Modal {
     static id = 'cm-progress-modal';
     title = 'Progress';
@@ -16,6 +22,8 @@ export default class ProgressModal extends Modal {
     #cancelling = false;
     #progress = 0;
     #maxProgress = 1;
+    #lastUpdate = -Infinity;
+    #updateTimer = null;
 
     connectedCallback() {
         super.connectedCallback();
@@ -36,6 +44,8 @@ export default class ProgressModal extends Modal {
     disconnectedCallback() {
         super.disconnectedCallback();
         this.#unregister?.();
+        clearTimeout(this.#updateTimer);
+        this.#updateTimer = null;
     }
 
     get capturesHotkeys() {
@@ -64,8 +74,9 @@ export default class ProgressModal extends Modal {
 
     set statusMessage(statusMessage) {
         this.#statusMessage = statusMessage;
-        this.operationMessage = ' ';
+        this.#operationMessage = ' ';
         this.querySelector('.status-message').textContent = statusMessage;
+        this.flushUpdate();
     }
 
     get operationMessage() {
@@ -74,12 +85,12 @@ export default class ProgressModal extends Modal {
 
     set operationMessage(operationMessage) {
         this.#operationMessage = operationMessage;
-        this.querySelector('.operation-message').textContent = operationMessage;
+        this.scheduleUpdate();
     }
 
     set maxProgress(maxProgress) {
         this.#maxProgress = Math.max(1, maxProgress);
-        if (this.#progress > 0) this.updateBar();
+        if (this.#progress > 0) this.scheduleUpdate();
     }
 
     get progress() {
@@ -103,6 +114,22 @@ export default class ProgressModal extends Modal {
 
     set progress(progress) {
         this.#progress = progress;
+        this.scheduleUpdate();
+    }
+
+    scheduleUpdate() {
+        if (this.#updateTimer) return;
+        const wait = this.#lastUpdate + UPDATE_INTERVAL_MS - performance.now();
+        if (wait <= 0) return this.flushUpdate();
+        this.#updateTimer = setTimeout(() => this.flushUpdate(), wait);
+    }
+
+    flushUpdate() {
+        clearTimeout(this.#updateTimer);
+        this.#updateTimer = null;
+        this.#lastUpdate = performance.now();
+        const operation = this.querySelector('.operation-message');
+        if (operation) operation.textContent = this.#operationMessage;
         this.updateBar();
     }
 
@@ -142,6 +169,7 @@ export default class ProgressModal extends Modal {
         this.statusMessage = 'Done.';
         this.operationMessage = `Completed in ${this.timeElapsed}`;
         this.classList.add('done');
+        this.flushUpdate();
         this.allowClose();
         if (this.data?.autoclose) closeModal();
     }

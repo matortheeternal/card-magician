@@ -19,6 +19,9 @@ sl-progress-bar::part(base) {
 }
 
 sl-progress-bar::part(indicator) {
+    /* No width animation: progress changes often and each change would
+       animate (and repaint the page) for 400 ms. */
+    transition: none;
     display: flex;
     align-items: center;
     justify-content: center;
