@@ -51,6 +51,15 @@ describe('card image records', () => {
         expect(summary.pairs[0].frontName).toBe('Day');
     });
 
+    it('pairs a transforming battle with its back', () => {
+        const front = record('Siege', { layout: 'transform', faceSymbol: 'battle' });
+        const back = record('Ruin', { layout: 'transform', faceSymbol: 'back_triangle' });
+        const { cards } = mapCardImageRecords([back, front], options);
+        expect(cards.length).toBe(1);
+        expect(cards[0].front.faceSymbol).toBe('battle');
+        expect(cards[0].back.faceSymbol).toBe('back_triangle');
+    });
+
     it('maps split halves and battle defense', () => {
         const parts = { top: { name: 'Report' }, bottom: { name: 'Block' } };
         const split = mapOne(record(null, { template: 'magic/Classic/Split', parts }));

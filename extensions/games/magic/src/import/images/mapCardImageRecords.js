@@ -1,6 +1,8 @@
 import { mapCardImageFace } from './cardImageFace.js';
 
-const BACK_FOR_FRONT = { day: 'night', modal_front: 'modal_back' };
+const BACK_FOR_FRONT = {
+    day: 'night', modal_front: 'modal_back', battle: 'back_triangle'
+};
 const PATH_SPLIT = /[\\/]/;
 
 const defaultOptions = {

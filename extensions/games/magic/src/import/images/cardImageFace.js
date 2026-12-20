@@ -2,7 +2,9 @@ const FACE_SYMBOLS = {
     day: 'day',
     night: 'night',
     modal_front: 'modal_front/autodetect',
-    modal_back: 'modal_back/autodetect'
+    modal_back: 'modal_back/autodetect',
+    battle: 'battle',
+    back_triangle: 'back_triangle'
 };
 const RARITIES = new Set(['common', 'uncommon', 'rare', 'mythic', 'special']);
 const TOKEN_TEMPLATES = new Set([
