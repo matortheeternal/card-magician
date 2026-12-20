@@ -1,8 +1,15 @@
 import { readRecentProjects } from '../../../domain/game/appConfig.js';
 import { getGames } from '../../../domain/game/gameManager.js';
+import {
+    getCardImageImportGames
+} from '../../../domain/import/images/importCardImages.js';
 
 const L = localize('project-select');
 const PATH_SEPARATOR_PATTERN = /[\/\\]/;
+const IMPORT_EVENTS = {
+    mse: 'cm-project-select-import',
+    images: 'cm-project-select-import-images'
+};
 const PROJECT_EXTENSION_PATTERN = /\.cmproj$/i;
 
 function describeProject({ filePath, title, openedAt = 0 }, game) {
@@ -76,7 +83,8 @@ export default class ProjectSelect extends ReactiveComponent {
             closeSearch: () => this.closeSearch()
         });
         this.on('sl-select', event => {
-            if (event.detail.item.value === 'mse') this.emit('cm-project-select-import');
+            const importEvent = IMPORT_EVENTS[event.detail.item.value];
+            if (importEvent) this.emit(importEvent);
         });
         this.on('sl-input', () => this.renderProjects());
         this.on('keydown', event => {
@@ -156,6 +164,11 @@ export default class ProjectSelect extends ReactiveComponent {
         this.emptyState.hidden = projects.length > 0;
     }
 
+    get cardImagesItem() {
+        if (!getCardImageImportGames().length) return '';
+        return `<sl-menu-item value="images">${L`Card Images`}</sl-menu-item>`;
+    }
+
     render() {
         this.innerHTML = (
             `<header>
@@ -180,6 +193,7 @@ export default class ProjectSelect extends ReactiveComponent {
                     <sl-button slot="trigger" caret>${L`Import`}</sl-button>
                     <sl-menu>
                         <sl-menu-item value="mse">${L`MSE Set`}</sl-menu-item>
+                        ${this.cardImagesItem}
                     </sl-menu>
                 </sl-dropdown>
             </header>
