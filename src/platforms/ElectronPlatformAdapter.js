@@ -34,6 +34,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return true;
     }
 
+    get canRunCardReader() {
+        return true;
+    }
+
     get canQuit() {
         return true;
     }
@@ -135,6 +139,18 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     openSvgEditor(executable, filename) {
         return call('openSvgEditor', executable, filename);
+    }
+
+    cardReaderOpen(models) {
+        return call('cardReaderOpen', models);
+    }
+
+    cardReaderRead(imagePath) {
+        return call('cardReaderRead', imagePath);
+    }
+
+    cardReaderClose() {
+        return call('cardReaderClose');
     }
 
     openSingleFileDialog(label, filters) {

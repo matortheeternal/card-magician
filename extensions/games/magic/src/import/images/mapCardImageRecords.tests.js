@@ -1,0 +1,115 @@
+import { ManaCost } from 'mana-scribe';
+import ColorIdentity from '../../domain/ColorIdentity.js';
+import { mapCardImageRecords } from './mapCardImageRecords.js';
+import { formatImportSummary } from './importSummary.js';
+
+const options = {
+    parseManaCost: cost => ManaCost.parse(cost),
+    normalizeColors: face => ColorIdentity.normalizeColorOverride(face)
+};
+
+function record(name, extra = {}) {
+    const { fields, ...rest } = extra;
+    return {
+        image: `/cards/${name}.png`,
+        renderer: 'card-magician',
+        layout: 'main',
+        template: 'magic/M15/Main',
+        faceSymbol: null,
+        fields: { name, manaCost: null, typeLine: null, rarity: 'common', ...fields },
+        ...rest
+    };
+}
+
+function mapOne(entry) {
+    return mapCardImageRecords([entry], options).cards[0];
+}
+
+describe('card image records', () => {
+    it('maps a creature face', () => {
+        const fields = {
+            manaCost: '{1}{G}', typeLine: 'Creature — Bear', power: '2', toughness: '2'
+        };
+        const { front, notes } = mapOne(record('Bear', { fields }));
+        expect(front.manaCost.toString()).toBe('1G');
+        expect(front.superType).toBe('Creature');
+        expect(front.subType).toBe('Bear');
+        expect(front.showPT).toBe(true);
+        expect(front.rarity).toBe('common');
+        expect(notes).toBe('Imported from: Bear.png');
+    });
+
+    it('pairs double-faced faces in either order', () => {
+        const back = record('Night', { faceSymbol: 'night' });
+        const front = record('Day', { faceSymbol: 'day' });
+        const { cards, summary } = mapCardImageRecords([back, front], options);
+        expect(cards.length).toBe(1);
+        expect(cards[0].front.faceSymbol).toBe('day');
+        expect(cards[0].back.name).toBe('Night');
+        expect(summary.pairs[0].frontName).toBe('Day');
+    });
+
+    it('maps split halves and battle defense', () => {
+        const parts = { top: { name: 'Report' }, bottom: { name: 'Block' } };
+        const split = mapOne(record(null, { template: 'magic/Classic/Split', parts }));
+        expect(split.front.top.name).toBe('Report');
+        expect(split.front.bottom.name).toBe('Block');
+        const battle = mapOne(record('Siege', { fields: { defense: '5' } }));
+        expect(battle.front.defense).toBe('5');
+    });
+
+    it('keeps a meld half and the frame color its text does not show', () => {
+        const half = record('Cleanser', { meldStyle: 'bottom', frameColor: 'w' });
+        const { front } = mapOne(half);
+        expect(front.meldStyle).toBe('bottom');
+        expect(front.colorOverride).toEqual(['w']);
+    });
+
+    it('takes colors from the cost when one is read', () => {
+        const fields = { manaCost: '{W}' };
+        const { front } = mapOne(record('Cleric', { fields, frameColor: 'w' }));
+        expect(front.colorOverride).toBeUndefined();
+    });
+
+    it('turns a color indicator into a color override', () => {
+        const fields = { colorIndicator: ['U', 'B'] };
+        const { front } = mapOne(record('Ghost', { fields }));
+        expect(front.colorOverride).toEqual(['u', 'b']);
+    });
+
+    it('leaves rarity off tokens', () => {
+        const { front } = mapOne(record('Soldier', { template: 'magic/M15/Token' }));
+        expect(front.rarity).toBeUndefined();
+    });
+
+    it('skips unreadable images and lists cards to check', () => {
+        const records = [
+            { image: '/cards/blank.png', error: 'not a card' },
+            record(null),
+            record('Guess', { rarityUncertain: true })
+        ];
+        const { cards, summary } = mapCardImageRecords(records, options);
+        expect(cards.length).toBe(2);
+        const skipped = { fileName: 'blank.png', reason: 'not a card' };
+        expect(summary.skipped).toEqual([skipped]);
+        expect(summary.needsAttention.map(item => item.reason)).toEqual([
+            'not a card', 'no name read', 'rarity guessed from the set symbol'
+        ]);
+    });
+});
+
+describe('card image import summary', () => {
+    it('lists pairs, skipped files and cards to check', () => {
+        const records = [
+            record('Day', { faceSymbol: 'day' }),
+            record('Night', { faceSymbol: 'night' }),
+            { image: '/cards/blank.png', error: 'not a card' }
+        ];
+        const { summary } = mapCardImageRecords(records, options);
+        const text = formatImportSummary(summary);
+        expect(text).toContain('Imported 1 cards (1 double-faced pairs).');
+        expect(text).toContain('Detected renderers: card-magician: 2.');
+        expect(text).toContain('  • Day // Night (Day.png, Night.png)');
+        expect(text).toContain('  • blank.png — not a card');
+    });
+});

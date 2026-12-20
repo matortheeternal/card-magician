@@ -30,6 +30,7 @@ import MagicProjectCollections from './domain/MagicProjectCollections.js';
 import MagicColors from './domain/colors/MagicColors.js';
 import { registerStatistics, statisticsPages } from './statistics/registerStatistics.js';
 import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
+import MagicCardImageImporter from './import/images/MagicCardImageImporter.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
 
 const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
@@ -38,6 +39,7 @@ const ROOM_SUBTYPE = /\broom\b/i;
 export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
+    #cardImageImporter;
     isKeyword = label => this.oracleAssistance.isKeyword(label, window.activeProject);
 
     constructor(metadata) {
@@ -58,6 +60,7 @@ export default class MagicTheGathering extends CardMagicianGame {
             canonicalTag, effectiveTags, equivalentTags, inheritedTagSources, specificTags
         };
         this.editCardTags = editCardTags;
+        this.#cardImageImporter = new MagicCardImageImporter(this);
         registerStatistics(this);
     }
 
@@ -135,6 +138,10 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get cacheLocations() {
         return [canonSetCacheLocation()];
+    }
+
+    get cardImageImporter() {
+        return this.#cardImageImporter;
     }
 
     get defaultTemplateId() {

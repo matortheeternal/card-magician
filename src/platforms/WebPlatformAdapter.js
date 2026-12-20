@@ -69,6 +69,18 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return unsupported('Launching an SVG editor');
     }
 
+    cardReaderOpen() {
+        return unsupported('Importing card images');
+    }
+
+    cardReaderRead() {
+        return unsupported('Importing card images');
+    }
+
+    cardReaderClose() {
+        return Promise.resolve();
+    }
+
     get canInstallLocalPackages() {
         return appEnvironment.capabilities?.installLocalPackages === true;
     }
@@ -78,6 +90,10 @@ export default class WebPlatformAdapter extends PlatformAdapter {
     }
 
     get canLaunchExternalEditors() {
+        return false;
+    }
+
+    get canRunCardReader() {
         return false;
     }
 

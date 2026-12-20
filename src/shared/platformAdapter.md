@@ -23,6 +23,8 @@ actions the host cannot perform:
 - `canInstallLocalPackages`: install extension packages from local files.
 - `canOpenFilesExternally`: `sysopen()` files and folders in system applications.
 - `canLaunchExternalEditors`: launch and locate editors such as Set Icon Editor.
+- `canRunCardReader`: read card images with the mtgrr card reader
+  (`cardReaderOpen()`, `cardReaderRead()`, `cardReaderClose()`).
 - `canQuit`: quit on request (Exit menu item, Quit button).
 - `canDelayClose`: keep the window open after a close request until pending saves
   finish. Without it, the close handler runs synchronously and returns `true` to

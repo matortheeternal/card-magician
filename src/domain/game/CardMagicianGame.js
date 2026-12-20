@@ -92,6 +92,17 @@ export default class CardMagicianGame {
     }
 
     /**
+     * Returns this game's card image importer, which maps the records the
+     * card reader reads from card images to this game's cards. Card image
+     * import is offered only for games that provide one.
+     *
+     * @returns {object|null} The importer, or null when the game has none.
+     */
+    get cardImageImporter() {
+        return null;
+    }
+
+    /**
      * Returns the id of the default template to use with this game.
      *
      * @abstract

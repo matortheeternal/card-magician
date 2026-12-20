@@ -4,6 +4,7 @@ import { loadTemplates } from './domain/template/templateRegistry.js';
 import { loadGames, setGame } from './domain/game/gameManager.js';
 import { chooseMseImport } from './domain/import/mse/importMseProject.js';
 import { MSE_GAME } from './domain/import/mse/importMse.js';
+import './domain/import/images/importCardImages.js';
 import imageCache from './domain/graphics/ImageCache.js';
 import platform from './shared/platformAdapter.js';
 import { loadExporters } from './domain/export/exporterManager.js';

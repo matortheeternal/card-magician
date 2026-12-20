@@ -339,6 +339,53 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Whether this host can read card images with the mtgrr card reader:
+     * cardReaderOpen(), cardReaderRead() and cardReaderClose().
+     *
+     * @abstract
+     * @returns {boolean} True when the card reader is available.
+     */
+    get canRunCardReader() {
+        throw new Error('canRunCardReader must be implemented');
+    }
+
+    /**
+     * Loads the card reader's models, replacing any reader already open.
+     * Without a model folder, the models are downloaded to the application's
+     * data folder the first time and checked against their checksums.
+     *
+     * @abstract
+     * @param {string} models Model folder path, or an empty string to download.
+     * @returns {Promise<void>} Resolves when the models are loaded.
+     * @throws {Error} Rejects when the models cannot be found, downloaded or loaded.
+     */
+    cardReaderOpen(models) {
+        throw new Error('cardReaderOpen must be implemented');
+    }
+
+    /**
+     * Reads one card image with the open card reader.
+     *
+     * @abstract
+     * @param {string} imagePath Absolute path of a PNG, JPEG or WebP image.
+     * @returns {Promise<object>} The card record mtgrr reads from the image.
+     * @throws {Error} Rejects when no reader is open or the image cannot be read.
+     */
+    cardReaderRead(imagePath) {
+        throw new Error('cardReaderRead must be implemented');
+    }
+
+    /**
+     * Releases the open card reader's models. Does nothing when none is open.
+     *
+     * @abstract
+     * @returns {Promise<void>} Resolves when the models are released.
+     */
+    cardReaderClose() {
+        throw new Error('cardReaderClose must be implemented');
+    }
+
+    /**
      * Whether terminateApp() can close the application on the user's request.
      * Browser tabs cannot reliably close themselves, so quit actions are hidden.
      *
