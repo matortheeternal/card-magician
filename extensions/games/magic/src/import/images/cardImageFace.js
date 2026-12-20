@@ -16,7 +16,7 @@ const DEFAULT_TEMPLATE = 'magic/M15/Main';
 const PART_TEXT_KEYS = [
     'name', 'rulesText', 'flavorText', 'power', 'toughness', 'loyalty', 'defense'
 ];
-const FACE_TEXT_KEYS = ['preText', 'postText'];
+const FACE_TEXT_KEYS = ['preText', 'postText', 'illustrator'];
 const TALL_WALKER_ABILITIES = 5;
 const TALL_WALKER_PARAGRAPHS = 6;
 const LOYALTY_ABILITY = /^[+−-]?(?:\d+|X): /;

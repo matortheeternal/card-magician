@@ -28,7 +28,8 @@ function mapOne(entry) {
 describe('card image records', () => {
     it('maps a creature face', () => {
         const fields = {
-            manaCost: '{1}{G}', typeLine: 'Creature — Bear', power: '2', toughness: '2'
+            manaCost: '{1}{G}', typeLine: 'Creature — Bear', power: '2', toughness: '2',
+            illustrator: 'Ota Pic'
         };
         const { front, notes } = mapOne(record('Bear', { fields }));
         expect(front.manaCost.toString()).toBe('1G');
@@ -36,6 +37,7 @@ describe('card image records', () => {
         expect(front.subType).toBe('Bear');
         expect(front.showPT).toBe(true);
         expect(front.rarity).toBe('common');
+        expect(front.illustrator).toBe('Ota Pic');
         expect(notes).toBe('Imported from: Bear.png');
     });
 
