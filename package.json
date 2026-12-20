@@ -56,10 +56,13 @@
     "fuzzysort": "^3.1.0",
     "highlight.js": "^11.11.1",
     "js-yaml": "^4.3.2",
+    "mtgrr": "file:../mtgrr/js",
     "notepack.io": "^3.0.1",
+    "onnxruntime-node": "^1.31.1",
     "pdf-lib": "^1.17.1",
     "sanitize-filename": "^1.6.3",
     "semver": "^7.8.6",
+    "sharp": "^0.35.6",
     "unzipit": "^2.0.3"
   },
   "devDependencies": {

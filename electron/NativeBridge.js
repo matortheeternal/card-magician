@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import FileWatchSet from '../host/FileWatchSet.js';
 import { launchSvgEditor } from './launchSvgEditor.js';
+import CardReaderService from './CardReaderService.js';
 import FileSystem from '../host/FileSystem.js';
 import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
@@ -36,15 +37,18 @@ export default class NativeBridge {
         this.storage = new Storage(environment.paths.data);
         this.registry = new ExtensionRegistry(environment);
         this.remoteServer = new RemoteServer(environment);
+        this.cardReader = new CardReaderService(
+            path.join(environment.paths.data, 'mtgrr')
+        );
         this.operations = this.createOperations();
         this.workerOperations = new WeakMap();
         this.fileWatches = new FileWatchSet(event => this.sendFileWatchEvent(event));
         window.webContents.on('did-start-navigation', (_event, _url, inPlace, main) => {
-            if (main && !inPlace) this.closeFileWatchers();
+            if (main && !inPlace) this.releaseWindowResources();
         });
-        window.webContents.on('render-process-gone', () => this.closeFileWatchers());
+        window.webContents.on('render-process-gone', () => this.releaseWindowResources());
         window.on('closed', () => {
-            this.closeFileWatchers();
+            this.releaseWindowResources();
             void this.remoteServer.stop();
         });
     }
@@ -124,6 +128,9 @@ export default class NativeBridge {
             openSvgEditor: (executable, filename) => {
                 return launchSvgEditor(executable, this.files.absolute(filename));
             },
+            cardReaderOpen: models => this.cardReader.open(models),
+            cardReaderRead: imagePath => this.cardReader.read(imagePath),
+            cardReaderClose: () => this.cardReader.close(),
             watchFile: (id, filename) => this.watchFile(id, filename),
             unwatchFile: id => this.unwatchFile(id),
             getMounts: () => this.resources.getMounts(),
@@ -222,6 +229,11 @@ export default class NativeBridge {
 
     closeFileWatchers() {
         this.fileWatches.clear();
+    }
+
+    releaseWindowResources() {
+        this.closeFileWatchers();
+        this.cardReader.close().catch(error => console.error(error));
     }
 
     dialogOperations() {
