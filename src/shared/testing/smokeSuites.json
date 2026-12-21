@@ -6,7 +6,8 @@
     "Extensions browser": ["Extensions browser", "Extension change modals", "Extension update modal", "Extension update notice", "Settings navigation badges", "Update settings"],
     "Workspace": [
         "Card editing", "Card files", "Clipboard", "Undo and redo", "Projects",
-        "Card display", "Set symbol", "Statistics", "MSE import", "Tag suggestions",
+        "Card display", "Set symbol", "Statistics", "MSE import", "Card image import",
+        "Tag suggestions",
         "Move cards", "Bulk edit", "Custom symbols", "Custom colors",
         "Storage settings"
     ]

@@ -94,7 +94,9 @@ export default class CardMagicianGame {
     /**
      * Returns this game's card image importer, which maps the records the
      * card reader reads from card images to this game's cards. Card image
-     * import is offered only for games that provide one.
+     * import is offered only for games that provide one. A card its mapRecords
+     * returns may carry `images`, PNG bytes by field path (such as
+     * `front.artImage`), which become image fields before buildCard.
      *
      * @returns {object|null} The importer, or null when the game has none.
      */

@@ -1,4 +1,5 @@
 import { mapCardImageFace } from './cardImageFace.js';
+import { cardImageArt } from './cardImageArt.js';
 
 const BACK_FOR_FRONT = {
     day: 'night', modal_front: 'modal_back', battle: 'back_triangle'
@@ -68,6 +69,8 @@ class CardImageImport {
         const card = { front: this.mapFace(front), notes: this.notes(faces) };
         if (back) card.back = this.mapFace(back);
         if (back) this.addPair(card, front, back);
+        const images = cardImageArt(front, back);
+        if (images) card.images = images;
         this.cards.push(card);
     }
 

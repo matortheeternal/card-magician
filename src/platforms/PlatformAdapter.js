@@ -368,7 +368,8 @@ export default class PlatformAdapter {
      *
      * @abstract
      * @param {string} imagePath Absolute path of a PNG, JPEG or WebP image.
-     * @returns {Promise<object>} The card record mtgrr reads from the image.
+     * @returns {Promise<object>} The card record mtgrr reads from the image, with each
+     *   art slot's cut as PNG bytes (`art[].png`).
      * @throws {Error} Rejects when no reader is open or the image cannot be read.
      */
     cardReaderRead(imagePath) {

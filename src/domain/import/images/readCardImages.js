@@ -1,5 +1,6 @@
 import platform from '../../../shared/platformAdapter.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
+import { placeImages } from './importedImages.js';
 
 const L = localize('import-images');
 
@@ -40,6 +41,8 @@ async function readRecords(importer, imagePaths) {
 export async function readCardImages(importer, imagePaths) {
     const records = await readRecords(importer, imagePaths);
     const { cards: cardDataList, summary } = importer.mapRecords(records);
-    const cards = cardDataList.map(cardData => importer.buildCard(cardData));
+    const cards = [];
+    for (const { images, ...cardData } of cardDataList)
+        cards.push(importer.buildCard(await placeImages(cardData, images)));
     return { cards, summary, formatSummary: () => importer.formatSummary(summary) };
 }

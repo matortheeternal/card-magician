@@ -18,7 +18,7 @@ export default class CardReaderService {
 
     read(imagePath) {
         if (!this.#reader) throw new Error('The card reader is not open.');
-        return this.#reader.read(imagePath);
+        return this.#reader.read(imagePath, { art: true });
     }
 
     async close() {

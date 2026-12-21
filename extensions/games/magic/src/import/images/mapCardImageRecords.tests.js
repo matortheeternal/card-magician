@@ -88,6 +88,29 @@ describe('card image records', () => {
         expect(front.colorOverride).toEqual(['u', 'b']);
     });
 
+    it('passes each art cut on as the image of its field', () => {
+        const png = name => new Uint8Array([name.length]);
+        const cut = slot => ({ slot, box: [0, 0, 1, 1], png: png(slot) });
+        const art = slots => slots.map(cut);
+        const front = record('Day', { faceSymbol: 'day', art: art(['artImage']) });
+        const back = record('Night', { faceSymbol: 'night', art: art(['artImage']) });
+        const [card] = mapCardImageRecords([front, back], options).cards;
+        expect(card.images).toEqual({
+            'front.artImage': png('artImage'), 'back.artImage': png('artImage')
+        });
+        const parts = { top: { name: 'Report' }, bottom: { name: 'Block' } };
+        const halves = art(['top.artImage', 'bottom.artImage']);
+        const template = 'magic/M15/Split';
+        const split = mapOne(record(null, { template, parts, art: halves }));
+        const fields = ['front.top.artImage', 'front.bottom.artImage'];
+        expect(Object.keys(split.images)).toEqual(fields);
+    });
+
+    it('leaves images off cards whose art was not cut out', () => {
+        const boxes = [{ slot: 'artImage', box: [0, 0, 1, 1] }];
+        expect(mapOne(record('Bear', { art: boxes })).images).toBeUndefined();
+    });
+
     it('leaves rarity off tokens', () => {
         const { front } = mapOne(record('Soldier', { template: 'magic/M15/Token' }));
         expect(front.rarity).toBeUndefined();
