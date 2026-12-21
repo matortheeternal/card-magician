@@ -37,9 +37,7 @@ export default class NativeBridge {
         this.storage = new Storage(environment.paths.data);
         this.registry = new ExtensionRegistry(environment);
         this.remoteServer = new RemoteServer(environment);
-        this.cardReader = new CardReaderService(
-            path.join(environment.paths.data, 'mtgrr')
-        );
+        this.cardReader = new CardReaderService();
         this.operations = this.createOperations();
         this.workerOperations = new WeakMap();
         this.fileWatches = new FileWatchSet(event => this.sendFileWatchEvent(event));
@@ -128,7 +126,9 @@ export default class NativeBridge {
             openSvgEditor: (executable, filename) => {
                 return launchSvgEditor(executable, this.files.absolute(filename));
             },
-            cardReaderOpen: () => this.cardReader.open(),
+            cardReaderOpen: cacheDir => {
+                return this.cardReader.open(this.files.absolute(cacheDir));
+            },
             cardReaderRead: imagePath => this.cardReader.read(imagePath),
             cardReaderClose: () => this.cardReader.close(),
             watchFile: (id, filename) => this.watchFile(id, filename),

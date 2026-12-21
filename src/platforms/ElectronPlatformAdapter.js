@@ -141,8 +141,8 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('openSvgEditor', executable, filename);
     }
 
-    cardReaderOpen() {
-        return call('cardReaderOpen');
+    cardReaderOpen(cacheDir) {
+        return call('cardReaderOpen', cacheDir);
     }
 
     cardReaderRead(imagePath) {

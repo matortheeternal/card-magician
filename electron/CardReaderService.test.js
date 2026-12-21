@@ -19,8 +19,8 @@ function fakeLoader() {
 
 test('loads the models into its cache and cuts out the art', async () => {
     const { loaded, load } = fakeLoader();
-    const service = new CardReaderService('/cache', load);
-    await service.open();
+    const service = new CardReaderService(load);
+    await service.open('/cache');
     const record = await service.read('/cards/bear.png');
     assert.deepEqual(record, { image: '/cards/bear.png', readOptions: { art: true } });
     assert.deepEqual(loaded[0].options, { cacheDir: '/cache' });
@@ -28,9 +28,9 @@ test('loads the models into its cache and cuts out the art', async () => {
 
 test('releases the previous reader when opened again or closed', async () => {
     const { loaded, load } = fakeLoader();
-    const service = new CardReaderService('/cache', load);
-    await service.open();
-    await service.open();
+    const service = new CardReaderService(load);
+    await service.open('/cache');
+    await service.open('/cache');
     assert.equal(loaded[0].disposed, true);
     await service.close();
     assert.equal(loaded[1].disposed, true);

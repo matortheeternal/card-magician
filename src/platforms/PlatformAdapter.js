@@ -351,14 +351,15 @@ export default class PlatformAdapter {
 
     /**
      * Loads the card reader's models, replacing any reader already open.
-     * The models are downloaded to the application's data folder the first
-     * time and checked against their checksums.
+     * The models are downloaded to the cache folder the first time and
+     * checked against their checksums.
      *
      * @abstract
+     * @param {string} cacheDir Absolute path of the folder that caches the models.
      * @returns {Promise<void>} Resolves when the models are loaded.
      * @throws {Error} Rejects when the models cannot be downloaded or loaded.
      */
-    cardReaderOpen() {
+    cardReaderOpen(cacheDir) {
         throw new Error('cardReaderOpen must be implemented');
     }
 

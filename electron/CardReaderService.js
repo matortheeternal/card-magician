@@ -7,18 +7,16 @@ function loadPool(options) {
 }
 
 export default class CardReaderService {
-    #cacheDir;
     #loadReader;
     #reader = null;
 
-    constructor(cacheDir, loadReader = loadPool) {
-        this.#cacheDir = cacheDir;
+    constructor(loadReader = loadPool) {
         this.#loadReader = loadReader;
     }
 
-    async open() {
+    async open(cacheDir) {
         await this.close();
-        this.#reader = await this.#loadReader({ cacheDir: this.#cacheDir });
+        this.#reader = await this.#loadReader({ cacheDir });
     }
 
     read(imagePath) {

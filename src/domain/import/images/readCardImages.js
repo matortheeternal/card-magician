@@ -1,6 +1,7 @@
 import platform from '../../../shared/platformAdapter.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import { placeImages } from './importedImages.js';
+import { cardReaderModelsPath } from './cardReaderModels.js';
 
 const L = localize('import-images');
 
@@ -30,7 +31,7 @@ async function readRecords(importer, imagePaths) {
     progress.setStatus(L`Loading card reader models`);
     progress.setOperation(L`Loading models`);
     progress.setMax(imagePaths.length);
-    await platform.cardReaderOpen();
+    await platform.cardReaderOpen(await cardReaderModelsPath());
     try {
         return await readImages(imagePaths);
     } finally {
