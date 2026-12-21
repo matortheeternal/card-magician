@@ -351,15 +351,14 @@ export default class PlatformAdapter {
 
     /**
      * Loads the card reader's models, replacing any reader already open.
-     * Without a model folder, the models are downloaded to the application's
-     * data folder the first time and checked against their checksums.
+     * The models are downloaded to the application's data folder the first
+     * time and checked against their checksums.
      *
      * @abstract
-     * @param {string} models Model folder path, or an empty string to download.
      * @returns {Promise<void>} Resolves when the models are loaded.
-     * @throws {Error} Rejects when the models cannot be found, downloaded or loaded.
+     * @throws {Error} Rejects when the models cannot be downloaded or loaded.
      */
-    cardReaderOpen(models) {
+    cardReaderOpen() {
         throw new Error('cardReaderOpen must be implemented');
     }
 

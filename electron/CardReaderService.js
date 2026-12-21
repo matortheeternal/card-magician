@@ -16,10 +16,9 @@ export default class CardReaderService {
         this.#loadReader = loadReader;
     }
 
-    async open(models) {
+    async open() {
         await this.close();
-        const options = { models: models || undefined, cacheDir: this.#cacheDir };
-        this.#reader = await this.#loadReader(options);
+        this.#reader = await this.#loadReader({ cacheDir: this.#cacheDir });
     }
 
     read(imagePath) {

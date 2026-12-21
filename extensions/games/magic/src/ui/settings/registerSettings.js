@@ -7,7 +7,6 @@ import CustomStampSettings from './CustomStampSettings.js';
 import CustomWatermarkSettings from './CustomWatermarkSettings.js';
 import CustomBorderColorSettings from './CustomBorderColorSettings.js';
 import SetIconEditorSettings from './SetIconEditorSettings.js';
-import CardImageImportSettings from './CardImageImportSettings.js';
 import MagicProjectDetails from './MagicProjectDetails.js';
 import InspectionSettings from './inspections/InspectionSettings.js';
 
@@ -22,8 +21,6 @@ export function registerSettings(game) {
     game.registerSettings(CustomBorderColorSettings);
     if (game.platform.canLaunchExternalEditors)
         game.registerSettings(SetIconEditorSettings);
-    if (game.platform.canRunCardReader)
-        game.registerSettings(CardImageImportSettings);
     game.registerSettings(MagicProjectDetails);
     game.registerSettings(InspectionSettings);
 }

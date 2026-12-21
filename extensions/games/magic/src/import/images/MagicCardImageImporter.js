@@ -2,17 +2,11 @@ import ColorIdentity from '../../domain/ColorIdentity.js';
 import { mapCardImageRecords } from './mapCardImageRecords.js';
 import { formatImportSummary } from './importSummary.js';
 
-export const MODEL_FOLDER_CONFIG_KEY = 'mtgrrModelFolder';
-
 export default class MagicCardImageImporter {
     #game;
 
     constructor(game) {
         this.#game = game;
-    }
-
-    getModelFolder() {
-        return this.#game.config?.get(MODEL_FOLDER_CONFIG_KEY, '')?.trim() ?? '';
     }
 
     mapRecords(records) {

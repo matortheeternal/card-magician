@@ -27,12 +27,10 @@ function readImages(imagePaths) {
 }
 
 async function readRecords(importer, imagePaths) {
-    const models = importer.getModelFolder();
-    const operation = models ? L`Loading models from ${models}` : L`Loading models`;
     progress.setStatus(L`Loading card reader models`);
-    progress.setOperation(operation);
+    progress.setOperation(L`Loading models`);
     progress.setMax(imagePaths.length);
-    await platform.cardReaderOpen(models);
+    await platform.cardReaderOpen();
     try {
         return await readImages(imagePaths);
     } finally {
