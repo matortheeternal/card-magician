@@ -13,15 +13,17 @@ async function readImage(imagePath) {
     }
 }
 
-async function readImages(imagePaths) {
+function readImages(imagePaths) {
     progress.setStatus(L`Reading card images`);
-    const records = [];
-    for (const [index, imagePath] of imagePaths.entries()) {
-        progress.setOperation(L`Reading ${index + 1} of ${imagePaths.length} images`);
-        records.push(await readImage(imagePath));
+    let read = 0;
+    const readCounted = async imagePath => {
+        const record = await readImage(imagePath);
+        read++;
+        progress.setOperation(L`Read ${read} of ${imagePaths.length} images`);
         progress.increment();
-    }
-    return records;
+        return record;
+    };
+    return Promise.all(imagePaths.map(readCounted));
 }
 
 async function readRecords(importer, imagePaths) {

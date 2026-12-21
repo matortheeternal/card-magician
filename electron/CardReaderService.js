@@ -1,11 +1,17 @@
-import { CardReader } from 'mtgrr';
+import { CardReaderPool } from 'mtgrr';
+
+const READER_WORKERS = 2;
+
+function loadPool(options) {
+    return CardReaderPool.load({ ...options, workers: READER_WORKERS });
+}
 
 export default class CardReaderService {
     #cacheDir;
     #loadReader;
     #reader = null;
 
-    constructor(cacheDir, loadReader = options => CardReader.load(options)) {
+    constructor(cacheDir, loadReader = loadPool) {
         this.#cacheDir = cacheDir;
         this.#loadReader = loadReader;
     }
