@@ -4,6 +4,7 @@ import { updateBaseName } from '../projects/cardNamer.js';
 import CardFiles from './CardFiles.js';
 import ImageFieldValue from './ImageFieldValue.js';
 import { waitForImageRetention } from './imageRetention.js';
+import { writeImageFile } from '../artLibrary/sharedArtFiles.js';
 import * as progress from '../../ui/systems/progressSystem.js';
 import { initializeFields } from '../../ui/systems/fieldSystem.js';
 import ResolvedCard from './resolved/ResolvedCard.js';
@@ -115,7 +116,7 @@ export default class CardMagicianCard {
         const extension = def.extensionForData?.(data);
         const filePath = await this.files.getCanonicalPath(key, extension);
         const oldPath = this.files.get(key);
-        await platform.writeBinaryFile(filePath, data);
+        await writeImageFile(filePath, data);
         if (oldPath && oldPath !== filePath) await platform.rmrf(oldPath);
         await this.files.set(key, filePath);
         delete image.dirty;
