@@ -160,8 +160,8 @@ export class ArtLibrary {
         this.markRootDirty(asset.root);
     }
 
-    recordAnalysis(asset, { hash, width, height }) {
-        Object.assign(asset, { hash, width, height });
+    recordAnalysis(asset, { hash, width, height, perceptualHash }) {
+        Object.assign(asset, { hash, width, height, perceptualHash });
         this.markRootDirty(asset.root);
     }
 

@@ -12,7 +12,8 @@ export const METADATA_FIELDS = ['title', 'artist', 'platform', 'sourceUrl'];
 
 function defaults() {
     return {
-        size: 0, modifiedAt: 0, hash: null, width: 0, height: 0, tags: [],
+        size: 0, modifiedAt: 0, hash: null, perceptualHash: null,
+        width: 0, height: 0, tags: [],
         title: '', artist: '', platform: '', sourceUrl: ''
     };
 }
@@ -64,7 +65,7 @@ export default class ArtAsset {
     }
 
     get needsIndexing() {
-        return !this.hash || !this.width;
+        return !this.hash || !this.width || !this.perceptualHash;
     }
 
     get isUntagged() {
@@ -83,6 +84,7 @@ export default class ArtAsset {
         this.size = scanned.size;
         this.modifiedAt = scanned.modifiedAt;
         this.hash = null;
+        this.perceptualHash = null;
         this.width = 0;
         this.height = 0;
     }
@@ -101,6 +103,7 @@ export default class ArtAsset {
         const data = {
             id: this.id, path: this.path, size: this.size,
             modifiedAt: this.modifiedAt, hash: this.hash,
+            perceptualHash: this.perceptualHash,
             width: this.width, height: this.height,
             addedAt: this.addedAt, tags: this.tags
         };

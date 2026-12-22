@@ -1,4 +1,5 @@
 import { hashBytes } from './hashBytes.js';
+import { perceptualHash } from './perceptualHash.js';
 
 const THUMBNAIL_SIZE = 384;
 const THUMBNAIL_QUALITY = 0.85;
@@ -32,6 +33,7 @@ export async function analyzeImage(bytes) {
             hash: await hashBytes(bytes),
             width: image.width,
             height: image.height,
+            perceptualHash: await perceptualHash(image),
             thumbnail: await encodeThumbnail(image)
         };
     } finally {
