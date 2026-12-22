@@ -9,15 +9,21 @@ import {
 } from './typeCatalog.js';
 import {
     activeBaseTypes, applyTypeChoice, extractFilterQuery, formatTypeLine,
-    hasToken, normalizeTypeLineInput, parseTypeLine
+    hasToken, normalizeTypeLineInput, parseTypeLine, wordsOf
 } from './typeLineParser.js';
 import { collectProjectSubtypes } from './projectSubtypes.js';
 
 const L = localize('type-line');
 
-const MAX_CREATURE_SUGGESTIONS = 8;
-const MAX_PROJECT_SUGGESTIONS = 6;
+const INITIAL_RACE_LIMIT = 14;
+const EXPANDED_RACE_LIMIT = 40;
+const INITIAL_CLASS_LIMIT = 12;
+const EXPANDED_CLASS_LIMIT = 24;
 const MAX_FILTER_RESULTS = 12;
+
+const KNOWN_CLASS_KEYS = new Set(
+    ALL_CREATURE_CLASSES.map(item => item.toLowerCase())
+);
 
 function getFaceColorKeys(face) {
     if (!face) return [];
@@ -35,10 +41,10 @@ function interleaveLists(lists) {
     return interleaved;
 }
 
-function prioritizeByColors(colorKeys, byColor, fallback, limit) {
-    if (!colorKeys.length) return fallback.slice(0, limit);
+function prioritizeByColors(colorKeys, byColor, fallback) {
+    if (!colorKeys.length) return fallback;
     const lists = colorKeys.map(color => byColor[color] ?? []);
-    return uniqueList([...interleaveLists(lists), ...fallback]).slice(0, limit);
+    return uniqueList([...interleaveLists(lists), ...fallback]);
 }
 
 function orderedBasicLands(colorKeys) {
@@ -47,33 +53,23 @@ function orderedBasicLands(colorKeys) {
 }
 
 function superChip(value, superType, extra = {}) {
-    return {
-        kind: 'super',
-        value,
-        label: value,
-        active: hasToken(superType, value),
-        ...extra
-    };
+    const active = hasToken(superType, value);
+    return { kind: 'super', value, label: value, active, ...extra };
 }
 
-function subChip(value, subType, extra = {}) {
+function subChip(value, subType, projectKeys, extra = {}) {
     return {
         kind: 'sub',
         value,
         label: value,
         active: hasToken(subType, value),
+        inProject: projectKeys?.has(value.toLowerCase()) ?? false,
         ...extra
     };
 }
 
 function comboChip(label, superType, subType, extra = {}) {
-    return {
-        kind: 'combo',
-        label,
-        superType,
-        subType,
-        ...extra
-    };
+    return { kind: 'combo', label, superType, subType, ...extra };
 }
 
 function matchesQuery(label, query) {
@@ -89,6 +85,7 @@ function rankMatch(label, query) {
 
 function buildFilteredSection(superType, subType, query, projectSubtypes) {
     const needle = query.toLowerCase();
+    const projectKeys = new Set(projectSubtypes.all.map(item => item.toLowerCase()));
     const candidates = [
         ...ALL_SUPERTYPES.map(value => superChip(value, superType)),
         ...ALL_BASE_TYPES.map(value => superChip(value, superType)),
@@ -105,7 +102,7 @@ function buildFilteredSection(superType, subType, query, projectSubtypes) {
             ...SUBTYPES_BY_BASE_TYPE.Battle,
             ...SUBTYPES_BY_BASE_TYPE.Dungeon,
             ...ALL_PLANESWALKERS
-        ]).map(value => subChip(value, subType))
+        ]).map(value => subChip(value, subType, projectKeys))
     ];
     const items = candidates
         .filter(item => matchesQuery(item.label, needle))
@@ -114,7 +111,7 @@ function buildFilteredSection(superType, subType, query, projectSubtypes) {
     return [{ id: 'filter', label: L`Matches`, items }];
 }
 
-function buildBasicLandSection(colorKeys, superType, subType, hasLand) {
+function buildBasicLandSection(colorKeys, superType, subType, hasLand, projectKeys) {
     const lands = orderedBasicLands(colorKeys);
     if (!hasLand) {
         return {
@@ -128,11 +125,13 @@ function buildBasicLandSection(colorKeys, superType, subType, hasLand) {
     return {
         id: 'basic-lands',
         label: L`Basic Land`,
-        items: lands.map(land => subChip(land, subType, { suggested: !subType }))
+        items: lands.map(land =>
+            subChip(land, subType, projectKeys, { suggested: !subType })
+        )
     };
 }
 
-function buildCoreTypeSection(superType, isLegendary, hasBaseType) {
+function buildCoreTypeSection(superType, isLegendary, hasBaseType, canExpand) {
     const items = [
         ...CORE_TYPES.map(type => {
             const likely = LEGENDARY_LIKELY_TYPES.has(type);
@@ -144,49 +143,60 @@ function buildCoreTypeSection(superType, isLegendary, hasBaseType) {
         }),
         ...CORE_SUPERTYPES.map(type => superChip(type, superType, { subtle: true }))
     ];
-    return { id: 'types', label: L`Types`, items };
+    return { id: 'types', label: L`Types`, items, inlineToggle: canExpand };
 }
 
-function buildCreatureSections(superType, subType, colorKeys, bases, projectSubtypes) {
-    const sections = [];
-    const isArtifact = bases.includes('Artifact');
-    const projectCreatures = (projectSubtypes.byType.get('Creature') ?? [])
-        .slice(0, MAX_PROJECT_SUGGESTIONS);
-    if (projectCreatures.length) {
-        sections.push({
-            id: 'project-subtypes',
-            label: L`In this project`,
-            items: projectCreatures.map(value => subChip(value, subType))
-        });
+function orderedCreatureRaces(colorKeys, bases, projectSubtypes) {
+    const projectCreatures = projectSubtypes.byType.get('Creature') ?? [];
+    const projectRaces = projectCreatures.filter(
+        item => !KNOWN_CLASS_KEYS.has(item.toLowerCase())
+    );
+    const colorRaces = prioritizeByColors(colorKeys, RACES_BY_COLOR, DEFAULT_RACES);
+    const artifactRaces = bases.includes('Artifact') ? ARTIFACT_CREATURE_SUBTYPES : [];
+    return uniqueList([...projectRaces, ...artifactRaces, ...colorRaces]);
+}
+
+function orderedCreatureClasses(colorKeys, projectSubtypes) {
+    const projectCreatures = projectSubtypes.byType.get('Creature') ?? [];
+    const projectClasses = projectCreatures.filter(
+        item => KNOWN_CLASS_KEYS.has(item.toLowerCase())
+    );
+    const colorClasses = prioritizeByColors(colorKeys, CLASSES_BY_COLOR, DEFAULT_CLASSES);
+    return uniqueList([...projectClasses, ...colorClasses]);
+}
+
+function buildCreatureSections(context) {
+    const { subType, colorKeys, bases, expanded, projectSubtypes, projectKeys } = context;
+    const hasSubtype = wordsOf(subType).length > 0;
+    if (!hasSubtype) {
+        const allRaces = orderedCreatureRaces(colorKeys, bases, projectSubtypes);
+        const limit = expanded ? EXPANDED_RACE_LIMIT : INITIAL_RACE_LIMIT;
+        const canExpand = allRaces.length > INITIAL_RACE_LIMIT;
+        return [{
+            id: 'creature-race',
+            label: L`Race`,
+            items: allRaces.slice(0, limit)
+                .map(value => subChip(value, subType, projectKeys)),
+            inlineToggle: canExpand
+        }];
     }
-    const baseRaces = prioritizeByColors(
-        colorKeys, RACES_BY_COLOR, DEFAULT_RACES, MAX_CREATURE_SUGGESTIONS
-    );
-    const races = isArtifact
-        ? uniqueList([...ARTIFACT_CREATURE_SUBTYPES, ...baseRaces])
-            .slice(0, MAX_CREATURE_SUGGESTIONS)
-        : baseRaces;
-    const classes = prioritizeByColors(
-        colorKeys, CLASSES_BY_COLOR, DEFAULT_CLASSES, MAX_CREATURE_SUGGESTIONS
-    );
-    sections.push({
-        id: 'creature-race',
-        label: L`Race`,
-        items: races.map(value => subChip(value, subType))
-    });
-    sections.push({
+    const allClasses = orderedCreatureClasses(colorKeys, projectSubtypes);
+    const limit = expanded ? EXPANDED_CLASS_LIMIT : INITIAL_CLASS_LIMIT;
+    const canExpand = allClasses.length > INITIAL_CLASS_LIMIT;
+    return [{
         id: 'creature-class',
         label: L`Class`,
-        items: classes.map(value => subChip(value, subType))
-    });
-    return sections;
+        items: allClasses.slice(0, limit)
+            .map(value => subChip(value, subType, projectKeys)),
+        inlineToggle: canExpand
+    }];
 }
 
 function catalogSubtypesFor(base, colorKeys) {
     if (base === 'Planeswalker') {
         return prioritizeByColors(
-            colorKeys, PLANESWALKERS_BY_COLOR, DEFAULT_PLANESWALKERS, 8
-        );
+            colorKeys, PLANESWALKERS_BY_COLOR, DEFAULT_PLANESWALKERS
+        ).slice(0, 10);
     }
     if (base === 'Land') {
         return uniqueList([
@@ -197,14 +207,15 @@ function catalogSubtypesFor(base, colorKeys) {
 }
 
 function buildSubtypeSectionForBase(base, context) {
-    const { bases, superType, subType, colorKeys, projectSubtypes } = context;
-    const projectItems = (projectSubtypes.byType.get(base) ?? [])
-        .slice(0, MAX_PROJECT_SUGGESTIONS);
+    const {
+        bases, superType, subType, colorKeys, projectSubtypes, projectKeys
+    } = context;
+    const projectItems = projectSubtypes.byType.get(base) ?? [];
     const combined = uniqueList([
         ...projectItems, ...catalogSubtypesFor(base, colorKeys)
     ]);
     if (!combined.length) return null;
-    const items = combined.map(value => subChip(value, subType));
+    const items = combined.map(value => subChip(value, subType, projectKeys));
     const canAddCreature = base === 'Artifact' || base === 'Enchantment';
     if (canAddCreature && !bases.includes('Creature')) {
         items.unshift(superChip('Creature', superType, {
@@ -228,7 +239,7 @@ function buildNonCreatureSubtypeSections(context) {
     return sections;
 }
 
-function buildExpandedSections(superType) {
+function buildExpandedTypeSections(superType) {
     const rareItems = [
         ...RARE_SUPERTYPES.map(value => superChip(value, superType, { subtle: true })),
         ...RARE_TYPES.map(value => superChip(value, superType, { subtle: true }))
@@ -238,7 +249,12 @@ function buildExpandedSections(superType) {
     );
     return [
         { id: 'rare-types', label: L`More types`, items: rareItems },
-        { id: 'extended-types', label: L`Extended`, items: extendedItems }
+        {
+            id: 'extended-types',
+            label: L`Extended`,
+            items: extendedItems,
+            inlineToggle: true
+        }
     ];
 }
 
@@ -248,44 +264,41 @@ function buildContextSections({ face, superType, subType, expanded, projectSubty
     const isBasic = hasToken(superType, 'Basic');
     const isLegendary = hasToken(superType, 'Legendary');
     const isCreature = bases.includes('Creature') || bases.includes('Kindred');
+    const projectKeys = new Set(projectSubtypes.all.map(item => item.toLowerCase()));
     const sections = [];
+
     if (isBasic) {
         sections.push(buildBasicLandSection(
-            colorKeys, superType, subType, bases.includes('Land')
+            colorKeys, superType, subType, bases.includes('Land'), projectKeys
         ));
     }
-    if (!bases.length || expanded)
-        sections.push(buildCoreTypeSection(superType, isLegendary, bases.length > 0));
+
+    if (!bases.length) {
+        sections.push(buildCoreTypeSection(superType, isLegendary, false, !expanded));
+        if (expanded) sections.push(...buildExpandedTypeSections(superType));
+        return sections;
+    }
+
     if (isCreature) {
-        sections.push(...buildCreatureSections(
-            superType, subType, colorKeys, bases, projectSubtypes
-        ));
+        sections.push(...buildCreatureSections({
+            subType, colorKeys, bases, expanded, projectSubtypes, projectKeys
+        }));
     }
+
     sections.push(...buildNonCreatureSubtypeSections({
-        bases, superType, subType, colorKeys, projectSubtypes
+        bases, superType, subType, colorKeys, projectSubtypes, projectKeys
     }));
-    if (expanded) sections.push(...buildExpandedSections(superType));
+
     return sections;
 }
 
 export default class MagicTypeLineAssistance {
     watchFields = ['superType', 'subType', 'colorIdentity', 'manaCost', 'colorOverride'];
 
-    format(superType, subType) {
-        return formatTypeLine(superType, subType);
-    }
-
-    normalizeInput(raw) {
-        return normalizeTypeLineInput(raw);
-    }
-
-    parse(raw) {
-        return parseTypeLine(raw);
-    }
-
-    extractQuery(raw) {
-        return extractFilterQuery(raw);
-    }
+    format(superType, subType) { return formatTypeLine(superType, subType); }
+    normalizeInput(raw) { return normalizeTypeLineInput(raw); }
+    parse(raw) { return parseTypeLine(raw); }
+    extractQuery(raw) { return extractFilterQuery(raw); }
 
     applyChoice(superType, subType, choice, { query = '', project } = {}) {
         const projectSubtypes = collectProjectSubtypes(project);
@@ -301,11 +314,11 @@ export default class MagicTypeLineAssistance {
             const sections = buildFilteredSection(
                 superType, subType, query, projectSubtypes
             );
-            return { sections, canExpand: false };
+            return { sections };
         }
         const sections = buildContextSections({
             face, superType, subType, expanded, projectSubtypes
         });
-        return { sections, canExpand: true };
+        return { sections };
     }
 }

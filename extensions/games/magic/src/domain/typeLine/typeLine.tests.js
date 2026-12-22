@@ -88,12 +88,32 @@ describe('Magic type line assistance', () => {
         expect(labels).toContain('Golem');
     });
 
+    it('shows only races for untyped creatures and expands to more races', () => {
+        const collapsed = assistance.getSuggestions({
+            face: {},
+            superType: 'Creature',
+            subType: ''
+        });
+        expect(collapsed.sections.map(s => s.id)).toEqual(['creature-race']);
+        expect(collapsed.sections[0].items.length).toBe(14);
+        expect(collapsed.sections[0].inlineToggle).toBeTrue();
+
+        const expanded = assistance.getSuggestions({
+            face: {},
+            superType: 'Creature',
+            subType: '',
+            expanded: true
+        });
+        expect(expanded.sections.map(s => s.id)).toEqual(['creature-race']);
+        expect(expanded.sections[0].items.length).toBeGreaterThan(20);
+    });
+
     it('uses the card face color to prioritize spellcaster and race choices', () => {
         const blueFace = { manaCost: ManaCost.parse('{1}{U}') };
         const blueResult = assistance.getSuggestions({
             face: blueFace,
             superType: 'Creature',
-            subType: ''
+            subType: 'Human'
         });
         const blueClasses = blueResult.sections
             .find(s => s.id === 'creature-class').items.map(i => i.value);
@@ -103,7 +123,7 @@ describe('Magic type line assistance', () => {
         const blackResult = assistance.getSuggestions({
             face: blackFace,
             superType: 'Creature',
-            subType: ''
+            subType: 'Human'
         });
         const blackClasses = blackResult.sections
             .find(s => s.id === 'creature-class').items.map(i => i.value);
@@ -120,21 +140,37 @@ describe('Magic type line assistance', () => {
         expect(basicLands[0]).toBe('Forest');
     });
 
-    it('surfaces subtypes already used in the active project', () => {
+    it('orders project subtypes first with inProject styling and no duplication', () => {
         const project = {
             cards: [
                 { front: { superType: 'Creature', subType: 'Otter' } },
-                { front: { superType: 'Creature', subType: 'Otter Wizard' } }
+                { front: { superType: 'Creature', subType: 'Otter Wizard' } },
+                { front: { superType: 'Creature', subType: 'Giant Wizard' } }
             ]
         };
-        const result = assistance.getSuggestions({
+        const races = assistance.getSuggestions({
             face: {},
             superType: 'Creature',
             subType: '',
             project
         });
-        const projectSection = result.sections.find(s => s.id === 'project-subtypes');
-        expect(projectSection.items.map(i => i.value)).toEqual(['Otter', 'Wizard']);
+        expect(races.sections.map(s => s.id)).toEqual(['creature-race']);
+        const raceItems = races.sections[0].items;
+        expect(raceItems[0].value).toBe('Otter');
+        expect(raceItems[0].inProject).toBeTrue();
+        expect(raceItems[1].value).toBe('Giant');
+        expect(raceItems[1].inProject).toBeTrue();
+        expect(new Set(raceItems.map(i => i.value)).size).toBe(raceItems.length);
+
+        const classes = assistance.getSuggestions({
+            face: {},
+            superType: 'Creature',
+            subType: 'Otter',
+            project
+        });
+        const classItems = classes.sections[0].items;
+        expect(classItems[0].value).toBe('Wizard');
+        expect(classItems[0].inProject).toBeTrue();
 
         expect(assistance.applyChoice(
             '', '', { kind: 'sub', value: 'Otter' }, { project }

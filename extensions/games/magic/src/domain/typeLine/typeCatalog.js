@@ -82,11 +82,18 @@ export const CLASSES_BY_COLOR = {
 
 export const DEFAULT_RACES = [
     'Human', 'Elf', 'Goblin', 'Zombie', 'Spirit', 'Dragon',
-    'Angel', 'Beast', 'Vampire', 'Merfolk', 'Elemental', 'Bird'
+    'Angel', 'Beast', 'Vampire', 'Merfolk', 'Elemental', 'Bird',
+    'Cat', 'Giant', 'Dwarf', 'Wolf', 'Demon', 'Horror',
+    'Spider', 'Snake', 'Insect', 'Treefolk', 'Faerie', 'Skeleton',
+    'Rat', 'Drake', 'Hydra', 'Sphinx', 'Devil', 'Orc',
+    'Ogre', 'Minotaur', 'Wurm', 'Fungus', 'Lizard', 'Griffin',
+    'Kor', 'Phoenix', 'Illusion', 'Bat', 'Fox', 'Eldrazi'
 ];
 export const DEFAULT_CLASSES = [
     'Warrior', 'Wizard', 'Knight', 'Rogue', 'Cleric', 'Druid',
-    'Soldier', 'Shaman', 'Warlock', 'Artificer', 'Scout', 'Assassin'
+    'Soldier', 'Shaman', 'Warlock', 'Artificer', 'Scout', 'Assassin',
+    'Advisor', 'Archer', 'Barbarian', 'Bard', 'Berserker', 'Citizen',
+    'Mercenary', 'Monk', 'Ninja', 'Noble', 'Pirate', 'Ranger'
 ];
 
 export const ALL_CREATURE_RACES = uniqueList([

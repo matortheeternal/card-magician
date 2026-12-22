@@ -211,6 +211,7 @@ export default class TypeLineField extends FieldComponent {
             { query: this.#query, project: window.activeProject }
         );
         this.#query = '';
+        this.#expanded = false;
         this.commitChange(next, { historyBoundary: true });
         this.loadValue();
         this.renderBar();
@@ -274,7 +275,6 @@ export default class TypeLineField extends FieldComponent {
         });
         this.#sections = result.sections.filter(section => section.items.length > 0);
         const markup = renderTypeLineBar(this.#sections, {
-            canExpand: result.canExpand,
             expanded: this.#expanded
         });
         if (!markup) return this.hideBar();

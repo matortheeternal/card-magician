@@ -34,6 +34,7 @@ cm-type-line {
     .type-line-chips {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: var(--sl-spacing-3x-small);
     }
 
@@ -56,6 +57,12 @@ cm-type-line {
         &:focus-visible {
             outline: var(--sl-focus-ring);
             outline-offset: var(--sl-focus-ring-offset);
+        }
+
+        &.in-project {
+            background: var(--sl-color-primary-50);
+            border-color: var(--sl-color-primary-400);
+            color: var(--sl-color-neutral-1000);
         }
 
         &.active {
@@ -82,13 +89,26 @@ cm-type-line {
         }
     }
 
-    .type-line-footer {
-        display: flex;
-        justify-content: flex-end;
-    }
-
     .type-expand-btn {
-        border-style: dashed;
-        color: var(--sl-color-neutral-600);
+        border: none;
+        border-radius: var(--sl-border-radius-small);
+        background: transparent;
+        color: var(--sl-color-primary-600);
+        font-family: inherit;
+        font-size: var(--sl-font-size-x-small);
+        font-weight: var(--sl-font-weight-semibold);
+        line-height: 1.3;
+        padding: 2px var(--sl-spacing-2x-small);
+        cursor: pointer;
+
+        &:hover {
+            background: var(--sl-color-primary-50);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: var(--sl-focus-ring);
+            outline-offset: var(--sl-focus-ring-offset);
+        }
     }
 }
