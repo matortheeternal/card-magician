@@ -43,6 +43,10 @@ export default class ArtAsset {
         return dot < 0 ? '' : this.filename.slice(dot).toLowerCase();
     }
 
+    get stem() {
+        return this.filename.slice(0, this.filename.length - this.extension.length);
+    }
+
     get format() {
         return FORMAT_NAMES[this.extension] ?? this.extension.slice(1).toUpperCase();
     }

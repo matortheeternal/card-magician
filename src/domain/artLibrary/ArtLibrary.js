@@ -193,6 +193,14 @@ export class ArtLibrary {
         changed(this, 'assets');
     }
 
+    applyCredits(proposals) {
+        for (const { asset, credits } of proposals) {
+            Object.assign(asset, credits);
+            this.markRootDirty(asset.root);
+        }
+        changed(this, 'assets');
+    }
+
     ignore(assets) {
         for (const asset of assets) {
             asset.root.ignore(asset.path);

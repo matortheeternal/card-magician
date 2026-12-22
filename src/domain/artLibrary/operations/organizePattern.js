@@ -5,7 +5,7 @@ const UNKNOWN = '_Unknown';
 const TOKEN_PATTERN = /\{(\w+)\}/g;
 
 function stem(asset) {
-    return asset.filename.slice(0, asset.filename.length - asset.extension.length);
+    return asset.stem;
 }
 
 const TOKENS = {
