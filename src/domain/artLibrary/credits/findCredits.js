@@ -1,4 +1,5 @@
 import { METADATA_FIELDS } from '../ArtAsset.js';
+import { nameKey } from './creditText.js';
 
 const L = localize('art-credits');
 
@@ -29,13 +30,24 @@ function manualRule() {
     return { id: 'manual', name: L`Chosen by you` };
 }
 
+function agreesOnArtist({ asset, credits }, found) {
+    const artist = credits.artist ?? asset.artist;
+    return !artist || !found.artist || nameKey(artist) === nameKey(found.artist);
+}
+
+function accepts(rule, proposal, found) {
+    if (!found) return false;
+    return !rule.mustAgreeOnArtist || agreesOnArtist(proposal, found);
+}
+
 function propose(asset, rules, context) {
     const proposal = { asset, credits: {}, sources: {} };
     const chosen = context.manual?.get(asset.id);
     if (chosen) fill(proposal, chosen, manualRule(), true);
     for (const rule of rules) {
         const found = rule.match(asset, context);
-        if (found) fill(proposal, found, rule, context.overwrite);
+        if (!accepts(rule, proposal, found)) continue;
+        fill(proposal, found, rule, context.overwrite);
     }
     return withoutUnchanged(proposal);
 }

@@ -102,6 +102,23 @@ describe('Finding art credits', () => {
         });
     });
 
+    it('ignores image matches credited to a different artist', () => {
+        const image = asset('Centaur Communalist - Brian Valeza.jpg');
+        const repost = {
+            title: '', artist: 'fantasyworldart', platform: 'Instagram',
+            url: 'https://www.instagram.com/fantasyworldart/p/B0WOmk7D1no/'
+        };
+        const context = {
+            knownArtists: new KnownArtists(),
+            imageMatches: new Map([[image.id, repost]])
+        };
+        const rules = new CreditRuleSet().enabledRules;
+        const [proposal] = findCredits([image], rules, context);
+        expect(proposal.credits).toEqual({
+            title: 'Centaur Communalist', artist: 'Brian Valeza'
+        });
+    });
+
     it('uses the first enabled rule that finds each credit', () => {
         const rules = new CreditRuleSet();
         expect(rules.addPattern('{artist} - {title}')).toBeTrue();

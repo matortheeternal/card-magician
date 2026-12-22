@@ -78,6 +78,7 @@ export function getBuiltInCreditRules() {
         name: L`Same image on aether-index`,
         example: L`Recognizes the picture itself, whatever the file is called`,
         usesImageMatches: true,
+        mustAgreeOnArtist: true,
         match: matchImage
     }, {
         id: 'known-artists',
