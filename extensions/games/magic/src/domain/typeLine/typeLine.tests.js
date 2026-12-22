@@ -95,7 +95,11 @@ describe('Magic type line assistance', () => {
             subType: ''
         });
         expect(collapsed.sections.map(s => s.id)).toEqual(['creature-race']);
-        expect(collapsed.sections[0].items.length).toBe(14);
+        const raceSubtypes = collapsed.sections[0].items.filter(i => i.kind === 'sub');
+        const modifiers = collapsed.sections[0].items.filter(i => i.modifier);
+        expect(raceSubtypes.length).toBe(14);
+        expect(modifiers.map(i => i.value))
+            .toEqual(['Legendary', 'Artifact', 'Enchantment']);
         expect(collapsed.sections[0].inlineToggle).toBeTrue();
 
         const expanded = assistance.getSuggestions({
@@ -105,7 +109,80 @@ describe('Magic type line assistance', () => {
             expanded: true
         });
         expect(expanded.sections.map(s => s.id)).toEqual(['creature-race']);
-        expect(expanded.sections[0].items.length).toBeGreaterThan(20);
+        expect(expanded.sections[0].items.filter(i => i.kind === 'sub').length)
+            .toBeGreaterThan(30);
+    });
+
+    it('defaults to Class after a race and allows switching back to Race', () => {
+        const defaultNext = assistance.getSuggestions({
+            face: {},
+            superType: 'Creature',
+            subType: 'Zombie'
+        });
+        expect(defaultNext.sections[0].id).toBe('creature-class');
+        expect(defaultNext.sections[0].modeToggle?.mode).toBe('race');
+
+        const switched = assistance.getSuggestions({
+            face: {},
+            superType: 'Creature',
+            subType: 'Zombie',
+            creatureMode: 'race'
+        });
+        expect(switched.sections[0].id).toBe('creature-race');
+        expect(switched.sections[0].modeToggle?.mode).toBe('class');
+    });
+
+    it('produces Legendary Planeswalker when selecting Planeswalker', () => {
+        const start = assistance.getSuggestions({
+            face: {}, superType: '', subType: ''
+        });
+        const walker = start.sections[0].items.find(i => i.label === 'Planeswalker');
+        expect(assistance.applyChoice('', '', walker))
+            .toEqual({ superType: 'Legendary Planeswalker', subType: '' });
+    });
+
+    it('guides Token and Kindred to a card type before subtypes', () => {
+        const token = assistance.getSuggestions({
+            face: {}, superType: 'Token', subType: ''
+        });
+        expect(token.sections.map(s => s.id)).toEqual(['token-types', 'token-presets']);
+
+        const kindred = assistance.getSuggestions({
+            face: {}, superType: 'Kindred', subType: ''
+        });
+        expect(kindred.sections.map(s => s.id)).toEqual(['kindred-types']);
+
+        const kindredInstant = assistance.getSuggestions({
+            face: {}, superType: 'Kindred Instant', subType: ''
+        });
+        expect(kindredInstant.sections.map(s => s.id)).toEqual(['creature-race']);
+    });
+
+    it('collapses Instant and Sorcery unless the project uses spell subtypes', () => {
+        const emptyProject = assistance.getSuggestions({
+            face: {}, superType: 'Instant', subType: ''
+        });
+        expect(emptyProject.sections).toEqual([]);
+
+        const arcaneProject = {
+            cards: [{ front: { superType: 'Instant', subType: 'Arcane' } }]
+        };
+        const withArcane = assistance.getSuggestions({
+            face: {}, superType: 'Instant', subType: '', project: arcaneProject
+        });
+        expect(withArcane.sections[0].items.map(i => i.value)).toEqual(['Arcane']);
+    });
+
+    it('keeps Basic and Artifact Creature suggestions focused', () => {
+        const basic = assistance.getSuggestions({
+            face: {}, superType: 'Basic', subType: ''
+        });
+        expect(basic.sections.map(s => s.id)).toEqual(['basic-lands']);
+
+        const artCreature = assistance.getSuggestions({
+            face: {}, superType: 'Artifact Creature', subType: ''
+        });
+        expect(artCreature.sections.map(s => s.id)).toEqual(['creature-race']);
     });
 
     it('uses the card face color to prioritize spellcaster and race choices', () => {

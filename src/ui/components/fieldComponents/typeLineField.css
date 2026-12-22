@@ -23,6 +23,13 @@ cm-type-line {
         border-top: 1px solid var(--sl-color-neutral-200);
     }
 
+    .type-line-section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sl-spacing-2x-small);
+    }
+
     .type-line-section-label {
         font-size: var(--sl-font-size-2x-small);
         font-weight: var(--sl-font-weight-semibold);
@@ -65,6 +72,13 @@ cm-type-line {
             color: var(--sl-color-neutral-1000);
         }
 
+        &.modifier {
+            border-style: dashed;
+            border-color: var(--sl-color-neutral-400);
+            background: transparent;
+            color: var(--sl-color-neutral-700);
+        }
+
         &.active {
             background: var(--sl-color-primary-600);
             border-color: var(--sl-color-primary-600);
@@ -89,7 +103,8 @@ cm-type-line {
         }
     }
 
-    .type-expand-btn {
+    .type-expand-btn,
+    .type-mode-btn {
         border: none;
         border-radius: var(--sl-border-radius-small);
         background: transparent;

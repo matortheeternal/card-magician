@@ -2,13 +2,21 @@ import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 
 const L = localize('type-line');
 
+const CHIP_FLAGS = [
+    ['suggested', 'suggested', true],
+    ['inProject', 'in-project', true],
+    ['modifier', 'modifier', true],
+    ['dimmed', 'dimmed', false],
+    ['subtle', 'subtle', false]
+];
+
 function chipClasses(item) {
     const classes = ['type-chip'];
     if (item.active) classes.push('active');
-    if (item.suggested && !item.active) classes.push('suggested');
-    if (item.inProject && !item.active) classes.push('in-project');
-    if (item.dimmed) classes.push('dimmed');
-    if (item.subtle) classes.push('subtle');
+    for (const [prop, className, skipWhenActive] of CHIP_FLAGS) {
+        if (!item[prop] || (skipWhenActive && item.active)) continue;
+        classes.push(className);
+    }
     return classes.join(' ');
 }
 
@@ -28,14 +36,27 @@ function renderExpandToggle(expanded) {
     );
 }
 
+function renderModeToggle(modeToggle) {
+    if (!modeToggle) return '';
+    return (
+        '<button type="button" class="type-mode-btn" '
+        + `data-mode-toggle="${esc(modeToggle.mode)}">`
+        + `${escapeHTML(modeToggle.label)}</button>`
+    );
+}
+
 function renderSection(section, sectionIndex, expanded) {
     const chips = section.items
         .map((item, itemIndex) => renderChip(item, sectionIndex, itemIndex))
         .join('');
     const toggle = section.inlineToggle ? renderExpandToggle(expanded) : '';
+    const modeToggle = renderModeToggle(section.modeToggle);
     return (
         `<div class="type-line-section" data-section-id="${esc(section.id)}">`
+        + '<div class="type-line-section-header">'
         + `<span class="type-line-section-label">${escapeHTML(section.label)}</span>`
+        + `${modeToggle}`
+        + '</div>'
         + `<div class="type-line-chips">${chips}${toggle}</div>`
         + '</div>'
     );

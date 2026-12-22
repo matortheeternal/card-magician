@@ -24,6 +24,11 @@ export const LEGENDARY_LIKELY_TYPES = new Set([
     'Creature', 'Artifact', 'Land', 'Planeswalker', 'Enchantment'
 ]);
 
+export const TOKEN_CARD_TYPES = ['Creature', 'Artifact', 'Enchantment'];
+export const KINDRED_CARD_TYPES = ['Instant', 'Sorcery', 'Enchantment', 'Artifact'];
+
+export const TOKEN_ARTIFACT_PRESETS = ['Treasure', 'Food', 'Clue', 'Blood', 'Map'];
+
 export const BASIC_LANDS = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
 export const BASIC_LAND_BY_COLOR = {
     w: 'Plains',
@@ -87,13 +92,19 @@ export const DEFAULT_RACES = [
     'Spider', 'Snake', 'Insect', 'Treefolk', 'Faerie', 'Skeleton',
     'Rat', 'Drake', 'Hydra', 'Sphinx', 'Devil', 'Orc',
     'Ogre', 'Minotaur', 'Wurm', 'Fungus', 'Lizard', 'Griffin',
-    'Kor', 'Phoenix', 'Illusion', 'Bat', 'Fox', 'Eldrazi'
+    'Kor', 'Phoenix', 'Illusion', 'Bat', 'Fox', 'Eldrazi',
+    'Dinosaur', 'Sliver', 'Phyrexian', 'Saproling', 'Plant', 'Wall',
+    'Gargoyle', 'Shade', 'Specter', 'Kithkin', 'Centaur', 'Satyr',
+    'Dryad', 'Viashino', 'Loxodon', 'Leonin', 'Vedalken', 'Werewolf'
 ];
+
 export const DEFAULT_CLASSES = [
     'Warrior', 'Wizard', 'Knight', 'Rogue', 'Cleric', 'Druid',
     'Soldier', 'Shaman', 'Warlock', 'Artificer', 'Scout', 'Assassin',
     'Advisor', 'Archer', 'Barbarian', 'Bard', 'Berserker', 'Citizen',
-    'Mercenary', 'Monk', 'Ninja', 'Noble', 'Pirate', 'Ranger'
+    'Mercenary', 'Monk', 'Ninja', 'Noble', 'Peasant', 'Pirate',
+    'Ranger', 'Rebel', 'Samurai', 'Detective', 'Doctor', 'Pilot',
+    'Mystic', 'Nomad'
 ];
 
 export const ALL_CREATURE_RACES = uniqueList([
@@ -120,6 +131,13 @@ export const SUBTYPES_BY_BASE_TYPE = {
     Battle: BATTLE_SUBTYPES,
     Dungeon: DUNGEON_SUBTYPES,
     Planeswalker: DEFAULT_PLANESWALKERS
+};
+
+export const CONTEXT_MODIFIERS = {
+    Creature: ['Legendary', 'Artifact', 'Enchantment'],
+    Artifact: ['Creature', 'Legendary', 'Land', 'Enchantment'],
+    Enchantment: ['Creature', 'Legendary', 'Artifact'],
+    Land: ['Basic', 'Legendary', 'Artifact', 'Snow']
 };
 
 const PARENT_TYPE_ENTRIES = [

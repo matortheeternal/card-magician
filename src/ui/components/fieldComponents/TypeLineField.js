@@ -27,6 +27,7 @@ export default class TypeLineField extends FieldComponent {
     #inspectionFindings = [];
     #open = false;
     #expanded = false;
+    #creatureMode = null;
     #query = '';
     #sections = [];
     #editingText = false;
@@ -189,6 +190,13 @@ export default class TypeLineField extends FieldComponent {
     }
 
     handleBarClick(event) {
+        const modeToggle = event.target.closest('[data-mode-toggle]');
+        if (modeToggle) {
+            this.#creatureMode = modeToggle.dataset.modeToggle;
+            this.#expanded = false;
+            this.renderBar();
+            return;
+        }
         const toggle = event.target.closest('[data-toggle-expand]');
         if (toggle) {
             this.#expanded = !this.#expanded;
@@ -212,6 +220,7 @@ export default class TypeLineField extends FieldComponent {
         );
         this.#query = '';
         this.#expanded = false;
+        this.#creatureMode = null;
         this.commitChange(next, { historyBoundary: true });
         this.loadValue();
         this.renderBar();
@@ -234,6 +243,8 @@ export default class TypeLineField extends FieldComponent {
 
     handleClear() {
         this.#query = '';
+        this.#expanded = false;
+        this.#creatureMode = null;
         this.commitChange({ superType: '', subType: '' }, { historyBoundary: true });
         this.loadValue();
         this.#open = true;
@@ -271,6 +282,7 @@ export default class TypeLineField extends FieldComponent {
             subType: current.subType,
             query: this.#query,
             expanded: this.#expanded,
+            creatureMode: this.#creatureMode,
             project: window.activeProject
         });
         this.#sections = result.sections.filter(section => section.items.length > 0);
