@@ -121,6 +121,10 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return unsupported('Hashing art files');
     }
 
+    shareFile(source, target, hash) {
+        return unsupported('Sharing art files');
+    }
+
     trashItem(filename) {
         return unsupported('Moving files to the trash');
     }

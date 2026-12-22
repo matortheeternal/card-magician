@@ -62,6 +62,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('hashFile', filename);
     }
 
+    shareFile(source, target, hash) {
+        return call('shareFile', source, target, hash);
+    }
+
     trashItem(filename) {
         return call('trashItem', filename);
     }

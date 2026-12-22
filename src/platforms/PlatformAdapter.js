@@ -456,6 +456,24 @@ export default class PlatformAdapter {
     }
 
     /**
+     * Makes target share source's storage on disk instead of holding its own copy:
+     * a copy-on-write clone where the file system supports one, otherwise a hard
+     * link. Target is replaced by rename, so a later write to either path never
+     * changes the other.
+     *
+     * @abstract
+     * @param {string} source Existing file whose contents target should have.
+     * @param {string} target File to create or replace.
+     * @param {string} hash Expected SHA-256 of source; nothing is shared on mismatch.
+     * @returns {Promise<'clone'|'link'|'already'|null>} How target now shares
+     *   source's storage, or null when it could not, leaving target untouched.
+     * @throws {Error} Rejects if source cannot be read or target cannot be written.
+     */
+    shareFile(source, target, hash) {
+        throw new Error('shareFile must be implemented');
+    }
+
+    /**
      * Moves a file or folder to the operating system's trash, where the user can
      * restore it.
      *

@@ -7,6 +7,7 @@ import { launchSvgEditor } from './launchSvgEditor.js';
 import CardReaderService from './CardReaderService.js';
 import FileSystem from '../host/FileSystem.js';
 import { hashFile, scanImageFolder } from '../host/imageFolder.js';
+import { shareFile } from '../host/sharedFiles.js';
 import { requestArtSource } from '../host/artSourceRequest.js';
 import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
@@ -127,6 +128,9 @@ export default class NativeBridge {
             open: filename => this.openPath(filename),
             scanImageFolder: folder => scanImageFolder(this.files.absolute(folder)),
             hashFile: filename => hashFile(this.files.absolute(filename)),
+            shareFile: (source, target, hash) => shareFile(
+                this.files.absolute(source), this.files.absolute(target), hash
+            ),
             trashItem: filename => shell.trashItem(this.files.absolute(filename)),
             requestArtSource: (url, options) => requestArtSource(url, options),
             openSvgEditor: (executable, filename) => {
