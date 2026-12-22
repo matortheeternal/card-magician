@@ -8,6 +8,7 @@ const L = localize('import-mse');
 const XML_TAG_PATTERN = /<[^>]*>/g;
 const DESIGNER_BRUSHES = ['mechanics', 'wide mechanics'];
 const SYMBOL_TAG_PATTERN = /<sym(?:-auto)?>([^<]+)<\/sym(?:-auto)?>/g;
+const ANGLED_APOSTROPHE_PATTERN = /[\u2018\u2019]/g;
 
 /**
  * Removes XML tags from the input string, preserving the text in the tags.
@@ -100,6 +101,10 @@ function parseRgbStringToHex(rgbString) {
         .join('');
 }
 
+function normalizeCardName(name) {
+    return name.replaceAll(ANGLED_APOSTROPHE_PATTERN, '\'');
+}
+
 export default {
     notes: (value, cmCard) => cmCard.notes = stripTags(value),
     card_color: (value, cmCardFace) => {
@@ -107,7 +112,7 @@ export default {
             .map(key => colorSymbols[key])
             .filter(Boolean);
     },
-    name: (value, cmCardFace) => cmCardFace.name = value,
+    name: (value, cmCardFace) => cmCardFace.name = normalizeCardName(value),
     alias: (value, cmCardFace) => cmCardFace.alias = value,
     casting_cost: (value, cmCardFace) => {
         cmCardFace.manaCost = activeGame.ManaScribe.ManaCost.parse(value);

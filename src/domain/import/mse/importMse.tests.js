@@ -51,6 +51,14 @@ describe('partial MSE card import', () => {
         expect(card.front.name).toBe('Single');
     });
 
+    it('replaces angled apostrophes in card names', async () => {
+        const card = await importSingle({
+            name: 'Worldsoul\u2019s Vigor', name_2: '\u2018Urza\u2019s\u2019 Echo'
+        }, 'm15-mainframe-dfc');
+        expect(card.front.name).toBe('Worldsoul\'s Vigor');
+        expect(card.back.name).toBe('\'Urza\'s\' Echo');
+    });
+
     async function importSingle(source, stylesheet = 'm15-altered') {
         return importCard({
             card: [source], stylesheet, stylesheet_version: '2026-09-06'
