@@ -546,9 +546,13 @@ window.CardMagicianModule = CardMagicianModule;
 
 /**
  * Image selection field (with crop parameters, etc.)
+ * Set `role` to "art" on the field that holds a card's artwork. Art fields
+ * offer the user's art library when choosing an image, and new cards made
+ * from library images place the image in the art field.
  *
  * @typedef {Omit<BaseField, "default"> & {
  *    type: "image",
+ *    role?: "art",
  *    default?: ImageFieldValue
  * }} ImageField
  */

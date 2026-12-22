@@ -7,6 +7,7 @@ export default class ArtModule extends CardMagicianModule {
         return [{
             id: 'artImage',
             type: 'image',
+            role: 'art',
             label: L`Art Image`
         }];
     }
