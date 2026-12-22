@@ -26,14 +26,14 @@ describe('Image matches', () => {
     });
 
     it('accepts close matches only when they stand apart', () => {
-        expect(acceptedMatch([result('a', 'Ann', 3), result('b', 'Bo', 4)]).key)
+        expect(acceptedMatch([result('a', 'Ann', 1), result('b', 'Bo', 1)]).key)
             .toBe('a');
-        expect(acceptedMatch([result('a', 'Ann', 6), result('b', 'Bo', 9)]).key)
+        expect(acceptedMatch([result('a', 'Ann', 2), result('b', 'Bo', 7)]).key)
             .toBe('a');
-        expect(acceptedMatch([result('a', 'Ann', 6), result('b', 'Bo', 7)])).toBeNull();
-        expect(acceptedMatch([result('a', 'Ann', 6), result('c', 'Ann', 6)]).key)
+        expect(acceptedMatch([result('a', 'Ann', 2), result('b', 'Bo', 6)])).toBeNull();
+        expect(acceptedMatch([result('a', 'Ann', 4), result('c', 'Ann', 4)]).key)
             .toBe('a');
-        expect(acceptedMatch([result('a', 'Ann', 8)])).toBeNull();
+        expect(acceptedMatch([result('a', 'Ann', 5)])).toBeNull();
         expect(acceptedMatch([])).toBeNull();
     });
 });

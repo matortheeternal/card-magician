@@ -1,7 +1,7 @@
 const ASSETS_PER_REQUEST = 250;
-const SURE_DISTANCE = 4;
-const CLOSE_DISTANCE = 7;
-const MIN_RIVAL_GAP = 3;
+const SURE_DISTANCE = 1;
+const CLOSE_DISTANCE = 4;
+const MIN_RIVAL_GAP = 5;
 const NO_RIVAL_DISTANCE = 11;
 
 function batches(items) {
