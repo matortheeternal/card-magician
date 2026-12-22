@@ -651,7 +651,7 @@ describe('Undo and redo', () => {
                scope.inputValue('template:magic/M15/Token');
                await eventually(() => !setting('symbolOrder'));
                expect(setting('nameFont')).toBeUndefined();
-               expect(groupLabel('frame')).toBe('Token Frame');
+               expect(groupLabel('crownStyle')).toBe('Token Frame');
                scope.inputValue('template:magic/M15/Split');
                await eventually(() => setting('symbolOrder'));
                expect(groupLabel('symbolOrder')).toBe('Cost');
