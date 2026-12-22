@@ -23,11 +23,10 @@ export default class AetherIndexSource extends ArtSource {
         });
     }
 
-    async search({ query, offset = 0, limit = 60 }) {
-        const response = await this.request('/api/search', {
-            method: 'POST',
-            body: { layers: [query], offset, limit }
-        });
+    async search({ query, offset = 0, limit = 60, exclude }) {
+        const body = { layers: [query], offset, limit };
+        if (exclude) body.exclude = exclude;
+        const response = await this.request('/api/search', { method: 'POST', body });
         return {
             results: (response.results ?? []).map(result => this.toRemoteArt(result)),
             total: response.total ?? 0,

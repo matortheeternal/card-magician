@@ -1,0 +1,32 @@
+cm-art-result-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-medium);
+
+    > p {
+        margin: 0;
+        font-size: var(--sl-font-size-small);
+    }
+
+    .art-preview img {
+        display: block;
+        width: 100%;
+        max-height: 20rem;
+        object-fit: contain;
+        border-radius: var(--sl-border-radius-medium);
+        background: var(--sl-color-neutral-100);
+    }
+
+    .art-facts {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-3x-small);
+        overflow-wrap: anywhere;
+    }
+
+    footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-x-small);
+    }
+}

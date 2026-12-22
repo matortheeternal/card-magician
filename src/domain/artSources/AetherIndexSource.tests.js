@@ -37,6 +37,12 @@ describe('aether-index art source', () => {
         expect(results[0].key).toBe('aether-index:obLq1k');
     });
 
+    it('sends the categories to hide with each search', async () => {
+        const { source, requests } = sourceAnswering({ results: [] });
+        await source.search({ query: 'elf', exclude: ['canon'] });
+        expect(requests[0].options.body.exclude).toEqual(['canon']);
+    });
+
     it('drops links that are not http or https', async () => {
         const { source } = sourceAnswering({
             results: [{ id: 'x', url: 'javascript:alert(1)', artistUrl: 'file:///etc' }]

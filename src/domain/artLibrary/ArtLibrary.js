@@ -5,6 +5,7 @@ import LibraryRoot from './LibraryRoot.js';
 import LibraryIndexer from './LibraryIndexer.js';
 import { scanRoot } from './scanRoot.js';
 import { normalizeTag } from './artTags.js';
+import { sourceUrlKey } from './sourceUrlKey.js';
 import {
     deleteRootAssets, readLibrary, readRootAssets, thumbnailsFolder, writeLibrary,
     writeRootAssets
@@ -65,6 +66,15 @@ export class ArtLibrary {
 
     contains(asset) {
         return this.#ids.has(asset.id);
+    }
+
+    get sourceUrlKeys() {
+        const keys = new Set();
+        for (const asset of this.assets) {
+            const key = asset.sourceUrl && sourceUrlKey(asset.sourceUrl);
+            if (key) keys.add(key);
+        }
+        return keys;
     }
 
     get tagCounts() {

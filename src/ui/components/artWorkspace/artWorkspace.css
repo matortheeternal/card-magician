@@ -5,7 +5,14 @@ cm-art-workspace {
     min-height: 0;
     overflow: hidden;
 
-    > cm-art-library-view {
+    > header {
+        display: flex;
+        justify-content: center;
+        padding: var(--sl-spacing-2x-small);
+        border-bottom: 1px solid var(--sl-input-border-color);
+    }
+
+    > [data-mode] {
         flex: 1;
         min-height: 0;
     }

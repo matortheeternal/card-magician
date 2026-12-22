@@ -1,0 +1,17 @@
+cm-art-discover-filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-small);
+
+    > header {
+        display: flex;
+        align-items: center;
+        min-height: 2rem;
+    }
+
+    > section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-x-small);
+    }
+}
