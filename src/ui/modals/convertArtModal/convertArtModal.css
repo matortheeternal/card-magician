@@ -1,0 +1,16 @@
+cm-convert-art-modal {
+    .modal-body {
+        width: min(32rem, 85vw);
+        gap: var(--sl-spacing-medium);
+    }
+
+    .convert-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--sl-spacing-small) var(--sl-spacing-medium);
+    }
+
+    .convert-summary {
+        margin: 0;
+    }
+}

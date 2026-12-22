@@ -3,6 +3,8 @@ import platform from '../../../shared/platformAdapter.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import { createCardsFromArt } from '../../../domain/artLibrary/createCardsFromArt.js';
 import { executeAction } from '../../systems/actionSystem.js';
+import { openModal } from '../../modals/modalManager.js';
+import { runArtOperation } from './runArtOperation.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
 import '../artSidebar/ArtSidebar.js';
 import '../artBrowser/ArtBrowser.js';
@@ -58,6 +60,7 @@ export default class ArtWorkspace extends ReactiveComponent {
             artLibrary.setMetadata(this.selection, detail.field, detail.value);
         });
         this.on('cm-art-create-cards', () => this.createCards());
+        this.on('cm-art-convert', () => this.convertSelection());
         this.on('cm-art-ignore', () => this.ignoreSelection());
         this.on('cm-art-ignore-folder', () => this.ignoreFolder());
         this.on('cm-art-trash', () => this.trashSelection());
@@ -120,6 +123,20 @@ export default class ArtWorkspace extends ReactiveComponent {
         await executeAction('create-cards', cards);
         this.workspaceTabs.show('cards');
         await executeAction('reveal-card', cards[0]);
+    }
+
+    convertSelection() {
+        openModal('cm-convert-art-modal', {
+            assets: this.selection,
+            onConfirm: ({ operation }) => this.convert(operation)
+        });
+    }
+
+    convert(operation) {
+        return runArtOperation(operation, {
+            title: L`Converting images`,
+            doneMessage: count => L`Converted ${imageCountLabel(count)}.`
+        });
     }
 
     ignoreSelection() {

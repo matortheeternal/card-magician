@@ -134,6 +134,11 @@ export class ArtLibrary {
         this.indexer.enqueue([asset]);
     }
 
+    relocate(asset, path, { size, modifiedAt }) {
+        Object.assign(asset, { path, size, modifiedAt });
+        this.markRootDirty(asset.root);
+    }
+
     recordAnalysis(asset, { hash, width, height }) {
         Object.assign(asset, { hash, width, height });
         this.markRootDirty(asset.root);
