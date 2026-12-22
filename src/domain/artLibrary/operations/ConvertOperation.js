@@ -11,6 +11,10 @@ function withExtension(path, extension) {
     return path.slice(0, path.lastIndexOf('.')) + extension;
 }
 
+function isResized(asset, size) {
+    return size.width !== asset.width || size.height !== asset.height;
+}
+
 function targetPath(asset, format) {
     if (format.extensions.includes(asset.extension)) return asset.path;
     return withExtension(asset.path, formatExtension(format));
@@ -33,14 +37,21 @@ export default class ConvertOperation extends LibraryOperation {
         return {
             asset,
             format: this.profile.targetFormat(asset),
-            size: this.profile.targetSize(asset)
+            size: this.profile.targetSize(asset),
+            quality: this.profile.qualityFor(asset)
         };
     }
 
-    async apply({ asset, format, size }) {
+    keepsOriginal({ asset, size }, input, output) {
+        return this.profile.shrinkOnly && !isResized(asset, size)
+            && output.length >= input.length;
+    }
+
+    async apply(item) {
+        const { asset, format, size, quality } = item;
         const bytes = await platform.readBinaryFile(await asset.filePath());
-        const quality = this.profile.quality / 100;
-        const output = await encodeArtImage(bytes, size, format, quality);
+        const output = await encodeArtImage(bytes, size, format, quality / 100);
+        if (this.keepsOriginal(item, bytes, output)) return 'notSmaller';
         const to = await findFreePath(asset.root, targetPath(asset, format), asset.path);
         const replacement = { from: asset.path, to, bytes: output, size };
         const stats = await replaceImageFile(asset.root, replacement);

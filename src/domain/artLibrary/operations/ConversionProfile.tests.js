@@ -1,5 +1,5 @@
 import ArtAsset from '../ArtAsset.js';
-import ConversionProfile from './ConversionProfile.js';
+import ConversionProfile, { PRESETS } from './ConversionProfile.js';
 
 function asset(path, width, height) {
     return new ArtAsset({ path, width, height });
@@ -40,5 +40,46 @@ describe('Art conversion profiles', () => {
         const saved = new ConversionProfile({ maxHeight: 1200, format: 'jpeg' }).save();
         expect(ConversionProfile.load(saved).save()).toEqual(saved);
         expect(ConversionProfile.load(null)).toBeNull();
+    });
+
+    it('loads policies saved before presets as custom settings', () => {
+        const saved = { maxWidth: 800, format: 'png', quality: 90 };
+        const profile = ConversionProfile.load(saved);
+        expect(profile.isCustom).toBeTrue();
+        expect(profile.maxWidth).toBe(800);
+    });
+
+    it('saves only the name of a preset', () => {
+        const profile = new ConversionProfile({ preset: 'webp-lossless', maxWidth: 10 });
+        expect(profile.save()).toEqual({ preset: 'webp-lossless' });
+        expect(profile.maxWidth).toBe(0);
+        expect(profile.changesNothing).toBeFalse();
+    });
+
+    it('shrinks the shortest side of large images to the preset limit', () => {
+        const profile = new ConversionProfile({ preset: 'webp' });
+        expect(profile.targetSize({ width: 3200, height: 1800 }))
+            .toEqual({ width: 2844, height: 1600 });
+        expect(profile.targetSize({ width: 1500, height: 4000 }))
+            .toEqual({ width: 1500, height: 4000 });
+        expect(profile.needsResize(asset('a.jpg', 1601, 1700))).toBeTrue();
+    });
+
+    it('leaves small compressed images alone when shrinking', () => {
+        const profile = new ConversionProfile({ preset: 'webp' });
+        expect(profile.conforms(asset('a.jpg', 1200, 1600))).toBeTrue();
+        expect(profile.conforms(asset('a.webp', 900, 900))).toBeTrue();
+        expect(profile.conforms(asset('a.png', 900, 900))).toBeFalse();
+        expect(profile.conforms(asset('a.bmp', 900, 900))).toBeFalse();
+        expect(profile.conforms(asset('a.jpg', 1700, 2400))).toBeFalse();
+    });
+
+    it('keeps lossless images lossless only in the lossless preset', () => {
+        const lossy = new ConversionProfile({ preset: 'webp' });
+        const lossless = new ConversionProfile({ preset: 'webp-lossless' });
+        expect(lossy.qualityFor(asset('a.png', 1, 1))).toBe(90);
+        expect(lossless.qualityFor(asset('a.png', 1, 1))).toBe(100);
+        expect(lossless.qualityFor(asset('a.jpg', 1, 1))).toBe(90);
+        expect(Object.keys(PRESETS)).toEqual(['webp', 'webp-lossless']);
     });
 });

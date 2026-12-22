@@ -9,6 +9,12 @@ export const OUTPUT_FORMATS = [
 
 export const LOSSLESS_FORMAT_ID = 'png';
 
+const LOSSLESS_SOURCE_EXTENSIONS = ['.png', '.bmp'];
+
+export function isLosslessSource(extension) {
+    return LOSSLESS_SOURCE_EXTENSIONS.includes(extension);
+}
+
 export function outputFormat(id) {
     return OUTPUT_FORMATS.find(format => format.id === id) ?? null;
 }
