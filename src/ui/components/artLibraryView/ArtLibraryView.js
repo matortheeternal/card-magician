@@ -68,7 +68,6 @@ export default class ArtLibraryView extends ReactiveComponent {
         });
         this.on('cm-art-create-cards', () => this.createCards());
         this.on('cm-art-convert', () => this.convertSelection());
-        this.on('cm-art-organize', () => this.organizeSelection());
         this.on('cm-art-ignore', () => this.ignoreSelection());
         this.on('cm-art-ignore-folder', () => this.ignoreFolder());
         this.on('cm-art-trash', () => this.trashSelection());
@@ -157,14 +156,13 @@ export default class ArtLibraryView extends ReactiveComponent {
         });
     }
 
-    organizeSelection() {
-        const assets = this.selection;
-        const roots = [...new Set(assets.map(asset => asset.root))];
+    organizeRoot(root) {
         openModal('cm-organize-art-modal', {
-            assets,
-            pattern: roots[0].organizePattern,
+            root,
+            assets: artLibrary.assetsOf(root),
+            pattern: root.organizePattern,
             onConfirm: ({ pattern, operation }) => {
-                artLibrary.setOrganizePattern(roots, pattern);
+                artLibrary.setOrganizePattern(root, pattern);
                 return runArtOperation(operation, {
                     title: L`Organizing images`,
                     doneMessage: count => L`Moved ${imageCountLabel(count)}.`

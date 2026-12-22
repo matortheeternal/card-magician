@@ -126,8 +126,8 @@ export class ArtLibrary {
         changed(this, 'roots');
     }
 
-    setOrganizePattern(roots, pattern) {
-        for (const root of roots) root.organizePattern = pattern;
+    setOrganizePattern(root, pattern) {
+        root.organizePattern = pattern;
         this.#markLibraryDirty();
     }
 

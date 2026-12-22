@@ -60,7 +60,7 @@ export default class OrganizeArtModal extends Modal {
     }
 
     connectedCallback() {
-        this.title = L`Organize images`;
+        this.title = L`Organize ${this.data.root.name}`;
         this.#draft = { pattern: this.data.pattern ?? DEFAULT_ORGANIZE_PATTERN };
         super.connectedCallback();
         this.setAttribute('role', 'dialog');
