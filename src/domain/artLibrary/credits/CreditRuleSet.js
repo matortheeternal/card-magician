@@ -5,8 +5,9 @@ export default class CreditRuleSet {
     #order = [];
     #disabled = new Set();
 
-    constructor({ rules = [], patterns = [] } = {}) {
+    constructor({ rules = [], patterns = [], artists = [] } = {}) {
         this.patterns = [...new Set(patterns)];
+        this.artists = [...new Set(artists)];
         const available = this.#available();
         const stored = rules.filter(entry => available.has(entry.id));
         const storedIds = new Set(stored.map(entry => entry.id));
@@ -54,6 +55,12 @@ export default class CreditRuleSet {
         return true;
     }
 
+    addArtist(text) {
+        const name = text.trim();
+        if (!name || this.artists.includes(name)) return;
+        this.artists.push(name);
+    }
+
     removePattern(id) {
         const rule = this.#available().get(id);
         if (!rule?.isPattern) return;
@@ -65,7 +72,8 @@ export default class CreditRuleSet {
     save() {
         return {
             rules: this.entries.map(({ rule, enabled }) => ({ id: rule.id, enabled })),
-            patterns: this.patterns
+            patterns: this.patterns,
+            artists: this.artists
         };
     }
 }

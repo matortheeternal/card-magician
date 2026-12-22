@@ -8,7 +8,8 @@ function validStored(stored) {
     if (!stored || typeof stored !== 'object') return {};
     return {
         rules: Array.isArray(stored.rules) ? stored.rules : [],
-        patterns: Array.isArray(stored.patterns) ? stored.patterns.map(String) : []
+        patterns: Array.isArray(stored.patterns) ? stored.patterns.map(String) : [],
+        artists: Array.isArray(stored.artists) ? stored.artists.map(String) : []
     };
 }
 

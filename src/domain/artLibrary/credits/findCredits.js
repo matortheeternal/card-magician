@@ -1,5 +1,7 @@
 import { METADATA_FIELDS } from '../ArtAsset.js';
 
+const L = localize('art-credits');
+
 function canFill(asset, field, credits, overwrite) {
     return !credits[field] && (overwrite || !asset[field]);
 }
@@ -23,8 +25,14 @@ function withoutUnchanged(proposal) {
     return proposal;
 }
 
+function manualRule() {
+    return { id: 'manual', name: L`Chosen by you` };
+}
+
 function propose(asset, rules, context) {
     const proposal = { asset, credits: {}, sources: {} };
+    const chosen = context.manual?.get(asset.id);
+    if (chosen) fill(proposal, chosen, manualRule(), true);
     for (const rule of rules) {
         const found = rule.match(asset.stem, context);
         if (found) fill(proposal, found, rule, context.overwrite);
@@ -32,7 +40,14 @@ function propose(asset, rules, context) {
     return withoutUnchanged(proposal);
 }
 
+export function hasCredits(proposal) {
+    return Object.keys(proposal.credits).length > 0;
+}
+
+export function proposeCredits(assets, rules, context) {
+    return assets.map(asset => propose(asset, rules, context));
+}
+
 export function findCredits(assets, rules, context) {
-    return assets.map(asset => propose(asset, rules, context))
-        .filter(proposal => Object.keys(proposal.credits).length);
+    return proposeCredits(assets, rules, context).filter(hasCredits);
 }

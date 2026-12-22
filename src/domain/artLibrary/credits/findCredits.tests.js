@@ -75,6 +75,16 @@ describe('Finding art credits', () => {
         expect(proposal.credits.artist).toBe('Walter Quinar');
     });
 
+    it('puts credits chosen by hand before every rule', () => {
+        const island = asset('island Timothy Rodriguez.jpg');
+        const rules = new CreditRuleSet().enabledRules;
+        const manual = new Map([[island.id, { artist: 'Timothy Rodriguez' }]]);
+        const context = { knownArtists: new KnownArtists(), manual };
+        const [proposal] = findCredits([island], rules, context);
+        expect(proposal.credits).toEqual({ artist: 'Timothy Rodriguez' });
+        expect(proposal.sources.artist.id).toBe('manual');
+    });
+
     it('uses the first enabled rule that finds each credit', () => {
         const rules = new CreditRuleSet();
         expect(rules.addPattern('{artist} - {title}')).toBeTrue();
@@ -92,6 +102,7 @@ describe('Credit rule sets', () => {
         rules.addPattern('{title}_{*}_{artist}');
         rules.move('artstation', -1);
         rules.setEnabled('title-artist', false);
+        rules.addArtist('Dylan Cole');
         const restored = new CreditRuleSet(rules.save());
         expect(restored.entries.map(({ rule, enabled }) => [rule.id, enabled])).toEqual([
             ['pattern:{title}_{*}_{artist}', true],
@@ -100,6 +111,7 @@ describe('Credit rule sets', () => {
             ['known-artists', true],
             ['title-artist', false]
         ]);
+        expect(restored.artists).toEqual(['Dylan Cole']);
         restored.removePattern('pattern:{title}_{*}_{artist}');
         expect(restored.patterns).toEqual([]);
     });
