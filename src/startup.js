@@ -69,11 +69,23 @@ function setupDevState() {
     return devState;
 }
 
+function artWorkspaceTab() {
+    if (!platform.canManageArtLibrary) return { tab: '', panel: '' };
+    return {
+        tab: `<sl-tab slot="nav" panel="art">${L`Art`}</sl-tab>`,
+        panel: `<sl-tab-panel name="art">
+            <cm-art-workspace></cm-art-workspace>
+        </sl-tab-panel>`
+    };
+}
+
 function showMainUI() {
+    const art = artWorkspaceTab();
     document.querySelector('main').innerHTML = (
         `<cm-title-bar></cm-title-bar>
         <sl-tab-group id="workspace-tabs" no-scroll-controls>
             <sl-tab slot="nav" panel="cards">${L`Cards`}</sl-tab>
+            ${art.tab}
             <sl-tab slot="nav" panel="statistics">${L`Statistics`}</sl-tab>
             <sl-tab slot="nav" panel="settings">${L`Settings`}</sl-tab>
 
@@ -83,6 +95,7 @@ function showMainUI() {
                  <cm-card-list></cm-card-list>
                  <cm-card-form class="drawer-right"></cm-card-form>
             </sl-tab-panel>
+            ${art.panel}
             <sl-tab-panel name="statistics">
                 <cm-project-stats></cm-project-stats>
             </sl-tab-panel>
@@ -93,6 +106,7 @@ function showMainUI() {
     );
     const tabs = document.querySelector('#workspace-tabs');
     const tabWorkspaces = {
+        art: 'cm-art-workspace',
         settings: 'cm-settings-workspace',
         statistics: 'cm-project-stats'
     };

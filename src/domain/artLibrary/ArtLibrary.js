@@ -4,6 +4,7 @@ import ArtAsset from './ArtAsset.js';
 import LibraryRoot from './LibraryRoot.js';
 import LibraryIndexer from './LibraryIndexer.js';
 import { scanRoot } from './scanRoot.js';
+import { normalizeTag } from './artTags.js';
 import {
     deleteRootAssets, readLibrary, readRootAssets, thumbnailsFolder, writeLibrary,
     writeRootAssets
@@ -137,7 +138,9 @@ export class ArtLibrary {
         this.markRootDirty(asset.root);
     }
 
-    addTag(assets, tag) {
+    addTag(assets, text) {
+        const tag = normalizeTag(text);
+        if (!tag) return;
         for (const asset of assets) {
             if (asset.hasTag(tag)) continue;
             asset.tags = [...asset.tags, tag].sort((a, b) => a.localeCompare(b));
