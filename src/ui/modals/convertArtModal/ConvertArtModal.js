@@ -1,5 +1,6 @@
 import Modal from '../Modal.js';
 import { registerModal } from '../modalManager.js';
+import { escapeHTML } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import ConversionProfile, {
     DEFAULT_QUALITY, KEEP_FORMAT
@@ -84,9 +85,10 @@ export default class ConvertArtModal extends Modal {
     }
 
     connectedCallback() {
-        this.title = this.root
+        const label = this.root
             ? L`Conversion policy for ${this.root.name}`
             : L`Convert images`;
+        this.title = escapeHTML(label);
         const initial = this.data.profile ?? new ConversionProfile();
         const { maxWidth, maxHeight, format, quality } = initial.save();
         this.#draft = {
@@ -95,7 +97,7 @@ export default class ConvertArtModal extends Modal {
         super.connectedCallback();
         this.setAttribute('role', 'dialog');
         this.setAttribute('aria-modal', 'true');
-        this.setAttribute('aria-label', this.title);
+        this.setAttribute('aria-label', label);
         this.updateSummary();
     }
 

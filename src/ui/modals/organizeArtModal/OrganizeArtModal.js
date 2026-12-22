@@ -1,5 +1,6 @@
 import Modal from '../Modal.js';
 import { registerModal } from '../modalManager.js';
+import { escapeHTML } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import OrganizeOperation
     from '../../../domain/artLibrary/operations/OrganizeOperation.js';
@@ -60,12 +61,13 @@ export default class OrganizeArtModal extends Modal {
     }
 
     connectedCallback() {
-        this.title = L`Organize ${this.data.root.name}`;
+        const label = L`Organize ${this.data.root.name}`;
+        this.title = escapeHTML(label);
         this.#draft = { pattern: this.data.pattern ?? DEFAULT_ORGANIZE_PATTERN };
         super.connectedCallback();
         this.setAttribute('role', 'dialog');
         this.setAttribute('aria-modal', 'true');
-        this.setAttribute('aria-label', this.title);
+        this.setAttribute('aria-label', label);
         this.updatePreview();
     }
 
