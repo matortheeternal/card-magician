@@ -23,8 +23,13 @@ export function differenceHash(luma) {
     return bits.match(NIBBLE).map(nibble => parseInt(nibble, 2).toString(16)).join('');
 }
 
-export async function perceptualHash(image) {
-    const small = await createImageBitmap(image, {
+function centerSquare({ width, height }) {
+    const side = Math.min(width, height);
+    return [Math.floor((width - side) / 2), Math.floor((height - side) / 2), side, side];
+}
+
+async function hashRegion(image, region) {
+    const small = await createImageBitmap(image, ...region, {
         resizeWidth: HASH_WIDTH, resizeHeight: HASH_HEIGHT, resizeQuality: 'high'
     });
     const canvas = new OffscreenCanvas(HASH_WIDTH, HASH_HEIGHT);
@@ -35,4 +40,11 @@ export async function perceptualHash(image) {
     small.close();
     const { data } = context.getImageData(0, 0, HASH_WIDTH, HASH_HEIGHT);
     return differenceHash(lumaValues(data));
+}
+
+export async function perceptualHashes(image) {
+    return {
+        perceptualHash: await hashRegion(image, [0, 0, image.width, image.height]),
+        centerHash: await hashRegion(image, centerSquare(image))
+    };
 }
