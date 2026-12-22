@@ -47,7 +47,6 @@ export default class ArtBrowser extends ReactiveComponent {
     }
 
     render() {
-        const rescanLabel = L`Rescan folders`;
         const searchHint = L`Search art, or t:tag a:artist is:untagged`;
         this.innerHTML = `
             <header>
@@ -61,10 +60,6 @@ export default class ArtBrowser extends ReactiveComponent {
                 </sl-select>
                 <sl-range class="art-size" min="96" max="320" step="32" value="160"
                     label="${esc(L`Thumbnail size`)}" tooltip="none"></sl-range>
-                <sl-tooltip content="${esc(rescanLabel)}">
-                    <sl-icon-button name="arrow-clockwise" label="${esc(rescanLabel)}"
-                        data-click-action="rescan"></sl-icon-button>
-                </sl-tooltip>
             </header>
             <sl-spinner class="art-loading" hidden></sl-spinner>
             <div class="art-empty" hidden>
@@ -83,8 +78,7 @@ export default class ArtBrowser extends ReactiveComponent {
     bind() {
         const search = (() => this.refresh()).debounce(SEARCH_DELAY);
         this.handleEvents('click', {
-            addRoot: () => this.addRoot(),
-            rescan: () => artLibrary.scanAll()
+            addRoot: () => this.addRoot()
         });
         this.searchInput.addEventListener('sl-input', search);
         this.searchInput.addEventListener('sl-clear', () => this.refresh());

@@ -1,6 +1,6 @@
 cm-art-library-view {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr) 20rem;
+    grid-template-columns: 18rem minmax(0, 1fr) 20rem;
     min-height: 0;
     overflow: hidden;
     font-family: var(--sl-font-sans);
@@ -18,5 +18,9 @@ cm-art-library-view {
 
     > cm-art-details {
         border-inline-start: 1px solid var(--sl-input-border-color);
+    }
+
+    > cm-context-menu {
+        position: absolute;
     }
 }

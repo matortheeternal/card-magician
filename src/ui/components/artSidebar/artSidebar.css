@@ -8,6 +8,10 @@ cm-art-sidebar {
         align-items: center;
         justify-content: space-between;
         min-height: 2rem;
+
+        > span {
+            display: flex;
+        }
     }
 
     ul {

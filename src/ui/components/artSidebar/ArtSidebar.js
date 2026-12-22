@@ -1,5 +1,4 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import platform from '../../../shared/platformAdapter.js';
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import { quoteQueryValue } from '../../../domain/artLibrary/artQuery.js';
 
@@ -33,15 +32,10 @@ function renderOfflineIcon() {
 
 function renderRoot(library, root) {
     const query = `in:${quoteQueryValue(root.name)}`;
-    const openButton = platform.canOpenFilesExternally
-        ? renderIconButton('folder2-open', L`Open folder`, 'openRoot', root.id)
-        : '';
-    return `<li class="art-root" title="${esc(root.path)}">
+    return `<li class="art-root" title="${esc(root.path)}" data-root-id="${esc(root.id)}">
         ${renderQueryButton(root.name, query, library.assetsOf(root).length)}
         ${root.isOffline ? renderOfflineIcon() : ''}
-        ${openButton}
-        ${renderIconButton('sliders', L`Conversion policy`, 'editPolicy', root.id)}
-        ${renderIconButton('x-lg', L`Remove from library`, 'removeRoot', root.id)}
+        ${renderIconButton('three-dots-vertical', L`Folder actions`, 'rootMenu', root.id)}
     </li>`;
 }
 
@@ -74,10 +68,25 @@ export default class ArtSidebar extends ReactiveComponent {
                 query: event.target.closest('[data-query]').dataset.query
             }),
             addRoot: () => this.emit('cm-art-add-root'),
-            openRoot: event => this.emitAction(event, 'cm-art-open-root'),
-            editPolicy: event => this.emitAction(event, 'cm-art-edit-policy'),
-            removeRoot: event => this.emitAction(event, 'cm-art-remove-root')
+            rescan: () => this.emit('cm-art-rescan'),
+            rootMenu: event => this.onMenuButton(event)
         });
+        this.on('contextmenu', event => this.onContextMenu(event));
+    }
+
+    onMenuButton(event) {
+        const button = event.target.closest('sl-icon-button');
+        this.openRootMenu(event, button.getBoundingClientRect());
+    }
+
+    onContextMenu(event) {
+        if (!event.target.closest('.art-root')) return;
+        event.preventDefault();
+        this.openRootMenu(event, new DOMRect(event.clientX, event.clientY));
+    }
+
+    openRootMenu(event, { left, bottom }) {
+        this.emitAction(event, 'cm-art-root-menu', { x: left, y: bottom });
     }
 
     emitAction(event, name, detail = {}) {
@@ -95,9 +104,12 @@ export default class ArtSidebar extends ReactiveComponent {
     }
 
     renderFolders(library) {
-        const addButton = renderIconButton('plus-lg', L`Add folder`, 'addRoot', '');
+        const actions = `<span>
+            ${renderIconButton('arrow-clockwise', L`Rescan folders`, 'rescan', '')}
+            ${renderIconButton('plus-lg', L`Add folder`, 'addRoot', '')}
+        </span>`;
         const items = library.roots.map(root => renderRoot(library, root));
-        return renderSection(L`Folders`, items, L`No folders yet.`, addButton);
+        return renderSection(L`Folders`, items, L`No folders yet.`, actions);
     }
 
     renderFilters(assets, usage) {

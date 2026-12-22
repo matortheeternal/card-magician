@@ -6,6 +6,8 @@ import { executeAction } from '../../systems/actionSystem.js';
 import { openModal } from '../../modals/modalManager.js';
 import { runArtOperation } from './runArtOperation.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
+import { rootMenu } from './artMenus.js';
+import '../contextMenu/contextMenu.js';
 import '../artSidebar/ArtSidebar.js';
 import '../artBrowser/ArtBrowser.js';
 import '../artDetails/ArtDetails.js';
@@ -19,6 +21,7 @@ export default class ArtLibraryView extends ReactiveComponent {
     get sidebar() { return this.querySelector('cm-art-sidebar'); }
     get browser() { return this.querySelector('cm-art-browser'); }
     get details() { return this.querySelector('cm-art-details'); }
+    get contextMenu() { return this.querySelector('cm-context-menu'); }
     get workspaceTabs() { return document.querySelector('#workspace-tabs'); }
 
     connectedCallback() {
@@ -30,7 +33,8 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.innerHTML = `
             <cm-art-sidebar></cm-art-sidebar>
             <cm-art-browser></cm-art-browser>
-            <cm-art-details></cm-art-details>`;
+            <cm-art-details></cm-art-details>
+            <cm-context-menu></cm-context-menu>`;
     }
 
     bind() {
@@ -42,9 +46,11 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.on('cm-art-browser-refresh', ({ detail }) => this.refresh(detail));
         this.on('cm-art-query', ({ detail }) => this.browser.setQuery(detail.query));
         this.on('cm-art-add-root', () => this.browser.addRoot());
-        this.on('cm-art-open-root', ({ detail }) => this.openRoot(detail.rootId));
-        this.on('cm-art-remove-root', ({ detail }) => this.removeRoot(detail.rootId));
-        this.on('cm-art-edit-policy', ({ detail }) => this.editPolicy(detail.rootId));
+        this.on('cm-art-rescan', () => artLibrary.scanAll());
+        this.on('cm-art-root-menu', ({ detail }) => {
+            const menu = rootMenu(this, this.findRoot(detail.rootId));
+            void this.contextMenu.open(menu, detail.x, detail.y);
+        });
     }
 
     bindSelectionEvents() {
@@ -88,8 +94,7 @@ export default class ArtLibraryView extends ReactiveComponent {
         return artLibrary.roots.find(root => root.id === rootId);
     }
 
-    async removeRoot(rootId) {
-        const root = this.findRoot(rootId);
+    async removeRoot(root) {
         const message = [
             L`Remove ${root.name} from the art library?`,
             L`Its images stay on disk, but their tags and credits are forgotten.`
@@ -101,8 +106,8 @@ export default class ArtLibraryView extends ReactiveComponent {
         await artLibrary.removeRoot(root);
     }
 
-    openRoot(rootId) {
-        return this.openFile(this.findRoot(rootId).path);
+    openRoot(root) {
+        return this.openFile(root.path);
     }
 
     async showFolder(asset) {
@@ -134,8 +139,7 @@ export default class ArtLibraryView extends ReactiveComponent {
         });
     }
 
-    editPolicy(rootId) {
-        const root = this.findRoot(rootId);
+    editPolicy(root) {
         openModal('cm-convert-art-modal', {
             root,
             profile: root.policy,

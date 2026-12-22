@@ -11,6 +11,6 @@ export const shoelaceIcons = [
     'collection', 'discord', 'download', 'exclamation-circle',
     'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
     'folder2-open', 'heart', 'image', 'info-circle', 'list', 'lock', 'pencil',
-    'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'stop-fill', 'trash',
-    'trash3', 'unlock', 'x-lg'
+    'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'stop-fill',
+    'three-dots-vertical', 'trash', 'trash3', 'unlock', 'x-lg'
 ];
