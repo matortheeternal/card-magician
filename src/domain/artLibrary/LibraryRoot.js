@@ -1,4 +1,5 @@
 import platform from '../../shared/platformAdapter.js';
+import ConversionProfile from './operations/ConversionProfile.js';
 
 const PATH_SEPARATORS = /[\\/]+/;
 const TRAILING_SEPARATORS = /\/+$/;
@@ -18,11 +19,12 @@ function normalizedFolder(path) {
 export default class LibraryRoot {
     isOffline = false;
 
-    constructor({ id, path, name, ignoredPaths = [] }) {
+    constructor({ id, path, name, ignoredPaths = [], policy = null }) {
         this.id = id ?? crypto.randomUUID();
         this.path = path;
         this.name = name ?? lastPathSegment(path);
         this.ignoredPaths = ignoredPaths;
+        this.policy = ConversionProfile.load(policy);
     }
 
     get mountUrl() {
@@ -57,9 +59,11 @@ export default class LibraryRoot {
     }
 
     save() {
-        return {
+        const data = {
             id: this.id, path: this.path, name: this.name,
             ignoredPaths: this.ignoredPaths
         };
+        if (this.policy) data.policy = this.policy.save();
+        return data;
     }
 }

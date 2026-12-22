@@ -40,6 +40,7 @@ function renderRoot(library, root) {
         ${renderQueryButton(root.name, query, library.assetsOf(root).length)}
         ${root.isOffline ? renderOfflineIcon() : ''}
         ${openButton}
+        ${renderIconButton('sliders', L`Conversion policy`, 'editPolicy', root.id)}
         ${renderIconButton('x-lg', L`Remove from library`, 'removeRoot', root.id)}
     </li>`;
 }
@@ -74,6 +75,7 @@ export default class ArtSidebar extends ReactiveComponent {
             }),
             addRoot: () => this.emit('cm-art-add-root'),
             openRoot: event => this.emitAction(event, 'cm-art-open-root'),
+            editPolicy: event => this.emitAction(event, 'cm-art-edit-policy'),
             removeRoot: event => this.emitAction(event, 'cm-art-remove-root')
         });
     }

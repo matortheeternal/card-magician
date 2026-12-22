@@ -50,7 +50,8 @@ export default class ConvertArtModal extends Modal {
     get model() { return this.#draft; }
     get summary() { return this.querySelector('.convert-summary'); }
     get convertButton() { return this.querySelector('[data-click-action="convert"]'); }
-    get assets() { return this.data.assets; }
+    get root() { return this.data.root ?? null; }
+    get assets() { return this.root ? artLibrary.assetsOf(this.root) : this.data.assets; }
 
     get fields() {
         return [
@@ -77,12 +78,15 @@ export default class ConvertArtModal extends Modal {
     get onClickHandlers() {
         return {
             ...super.onClickHandlers,
-            convert: () => this.confirm()
+            convert: () => this.confirm(true),
+            savePolicy: () => this.confirm(false)
         };
     }
 
     connectedCallback() {
-        this.title = L`Convert images`;
+        this.title = this.root
+            ? L`Conversion policy for ${this.root.name}`
+            : L`Convert images`;
         const initial = this.data.profile ?? new ConversionProfile();
         const { maxWidth, maxHeight, format, quality } = initial.save();
         this.#draft = {
@@ -117,10 +121,11 @@ export default class ConvertArtModal extends Modal {
         this.convertButton.disabled = !count;
     }
 
-    confirm() {
+    confirm(convert) {
         const operation = this.plan();
         this.close();
-        this.data.onConfirm({ profile: this.profile, operation });
+        const profile = this.profile;
+        this.data.onConfirm({ profile, operation: convert ? operation : null });
     }
 
     renderBody() {
@@ -132,10 +137,15 @@ export default class ConvertArtModal extends Modal {
     }
 
     renderActions() {
+        const savePolicy = this.root
+            ? `<sl-button data-click-action="savePolicy">${L`Save policy`}</sl-button>`
+            : '';
+        const convertLabel = this.root ? L`Save and convert` : L`Convert`;
         return `
             <sl-button data-click-action="close">${L`Cancel`}</sl-button>
+            ${savePolicy}
             <sl-button data-click-action="convert" variant="primary">
-                ${L`Convert`}
+                ${convertLabel}
             </sl-button>`;
     }
 }

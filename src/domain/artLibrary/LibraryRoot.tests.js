@@ -27,4 +27,12 @@ describe('Art library root', () => {
         expect(root.fileUrl('Elves/forest elf#1.jpg'))
             .toBe('/art-root-r1/Elves/forest%20elf%231.jpg');
     });
+
+    it('saves its conversion policy only when it has one', () => {
+        const policy = { maxWidth: 2000, maxHeight: 0, format: 'webp', quality: 85 };
+        const root = new LibraryRoot({ path: '/art', policy });
+        expect(root.save().policy).toEqual(policy);
+        expect(Object.hasOwn(new LibraryRoot({ path: '/art' }).save(), 'policy'))
+            .toBeFalse();
+    });
 });

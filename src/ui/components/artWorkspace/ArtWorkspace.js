@@ -44,6 +44,7 @@ export default class ArtWorkspace extends ReactiveComponent {
         this.on('cm-art-add-root', () => this.browser.addRoot());
         this.on('cm-art-open-root', ({ detail }) => this.openRoot(detail.rootId));
         this.on('cm-art-remove-root', ({ detail }) => this.removeRoot(detail.rootId));
+        this.on('cm-art-edit-policy', ({ detail }) => this.editPolicy(detail.rootId));
     }
 
     bindSelectionEvents() {
@@ -129,6 +130,18 @@ export default class ArtWorkspace extends ReactiveComponent {
         openModal('cm-convert-art-modal', {
             assets: this.selection,
             onConfirm: ({ operation }) => this.convert(operation)
+        });
+    }
+
+    editPolicy(rootId) {
+        const root = this.findRoot(rootId);
+        openModal('cm-convert-art-modal', {
+            root,
+            profile: root.policy,
+            onConfirm: ({ profile, operation }) => {
+                artLibrary.setPolicy(root, profile);
+                if (operation) void this.convert(operation);
+            }
         });
     }
 

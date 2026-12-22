@@ -110,6 +110,12 @@ export class ArtLibrary {
         changed(this, ['roots', 'assets']);
     }
 
+    setPolicy(root, profile) {
+        root.policy = profile.changesNothing ? null : profile;
+        this.#markLibraryDirty();
+        changed(this, 'roots');
+    }
+
     scan(root) {
         if (!this.#scans.has(root)) {
             const scan = this.#scanAndIndex(root)
