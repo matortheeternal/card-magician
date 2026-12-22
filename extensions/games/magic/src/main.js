@@ -148,6 +148,14 @@ export default class MagicTheGathering extends CardMagicianGame {
         return 'magic/M15/Main';
     }
 
+    get artFieldPath() {
+        return 'front.artImage';
+    }
+
+    artCreditFields(source) {
+        return { illustrator: source.artist };
+    }
+
     get defaultBackImage() {
         return '/' + this.resolveAsset('back.webp');
     }

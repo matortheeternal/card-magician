@@ -9,6 +9,7 @@ import {
 import { executeAction, registerAction } from '../../systems/actionSystem.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import { AUTO_TEMPLATE } from '../../../domain/template/autoTemplate.js';
+import { canCreateArtCards, createArtCard } from '../../../domain/card/artCards.js';
 import { openModal } from '../../modals/modalManager.js';
 import * as history from '../../systems/historySystem.js';
 import {
@@ -307,7 +308,7 @@ export default class CardList extends ReactiveComponent {
     }
 
     canDrop(event) {
-        return Array.from(event.dataTransfer.items)
+        return canCreateArtCards(activeGame) && Array.from(event.dataTransfer.items)
             .some(item => item.kind === 'file' && item.type.startsWith('image'));
     }
 
@@ -320,17 +321,13 @@ export default class CardList extends ReactiveComponent {
     async onDrop(event) {
         event.preventDefault();
         event.stopPropagation();
+        if (!canCreateArtCards(activeGame)) return;
         const files = Array.from(event.dataTransfer.items).filter(item => {
             return item.kind === 'file' && item.type.startsWith('image');
         }).map(item => item.getAsFile());
         const cards = [];
-        for (const file of files) {
-            const card = new activeGame.Card();
-            // TODO: This needs to be cross-game compatible.
-            card.front.template ??= activeGame.defaultTemplateId;
-            card.front.artImage = await ImageFieldValue.fromFile(file);
-            cards.push(card);
-        }
+        for (const file of files)
+            cards.push(createArtCard(activeGame, await ImageFieldValue.fromFile(file)));
         await this.createCards(cards);
     }
 }

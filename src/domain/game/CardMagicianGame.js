@@ -115,6 +115,34 @@ export default class CardMagicianGame {
     };
 
     /**
+     * Returns the dot-separated path on a new card where an image becomes the
+     * card's artwork, such as `front.artImage`. Card Magician uses it to make
+     * cards from images dropped on the card list or chosen in the art library.
+     * New cards use the automatic template, and the model holding the artwork
+     * also receives the credit from `artCreditFields`.
+     *
+     * @returns {string|null}
+     *   The artwork path, or null when this game cannot make cards from images.
+     */
+    get artFieldPath() {
+        return null;
+    }
+
+    /**
+     * Returns the field values that credit the creator of an image used as card
+     * art. They are applied to the model holding the art field when an image
+     * from the art library is chosen, and only to fields that are blank, so a
+     * credit the user entered is never replaced.
+     *
+     * @param {ImageSource} source - Where the image came from, including its artist.
+     * @returns {Object<string, string>}
+     *   Field IDs mapped to the values to apply. Blank values are skipped.
+     */
+    artCreditFields(source) {
+        return {};
+    }
+
+    /**
      * Returns the physical trim size of this game's cards, used when producing
      * printable output. Defaults to poker size.
      *
