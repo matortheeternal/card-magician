@@ -3,7 +3,8 @@ cm-art-grid {
     min-height: 0;
     overflow: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--art-tile-size), 1fr));
+    grid-template-columns: repeat(auto-fill, var(--art-tile-size));
+    justify-content: center;
     align-content: start;
     gap: var(--sl-spacing-small);
     padding: var(--sl-spacing-small);

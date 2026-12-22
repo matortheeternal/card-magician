@@ -59,7 +59,7 @@ export default class ArtBrowser extends ReactiveComponent {
                     aria-label="${esc(L`Sort`)}">
                     ${getArtSorts().map(renderSortOption).join('')}
                 </sl-select>
-                <sl-range class="art-size" min="96" max="320" step="16" value="160"
+                <sl-range class="art-size" min="96" max="320" step="32" value="160"
                     label="${esc(L`Thumbnail size`)}" tooltip="none"></sl-range>
                 <sl-tooltip content="${esc(rescanLabel)}">
                     <sl-icon-button name="arrow-clockwise" label="${esc(rescanLabel)}"
