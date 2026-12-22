@@ -1,7 +1,7 @@
 import * as progress from '../../systems/progressSystem.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
 
-const L = localize('art-workspace');
+const L = localize('art-library-view');
 
 function reportResult({ done, failed }, doneMessage) {
     if (failed.length) {
