@@ -3,6 +3,7 @@ import platform from '../../../shared/platformAdapter.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import { formatByteSize } from '../../../shared/formatByteSize.js';
 import { METADATA_FIELDS } from '../../../domain/artLibrary/ArtAsset.js';
+import { canCreateArtCards } from '../../../domain/card/artCards.js';
 import '../artTagEditor/ArtTagEditor.js';
 
 const L = localize('art-details');
@@ -54,6 +55,10 @@ function renderButton(action, label, attributes = '') {
         data-click-action="${action}">${label}</sl-button>`;
 }
 
+function createCardsLabel(count) {
+    return count === 1 ? L`Create card` : L`Create ${count} cards`;
+}
+
 function selectionKey(assets) {
     return assets.map(asset => asset.id).join(',');
 }
@@ -75,6 +80,7 @@ export default class ArtDetails extends ReactiveComponent {
 
     bind() {
         this.handleEvents('click', {
+            createCards: () => this.emit('cm-art-create-cards'),
             openImage: () => this.emit('cm-art-open', { asset: this.assets[0] }),
             showFolder: () => this.emit('cm-art-show-folder', { asset: this.assets[0] }),
             openSource: () => this.openSource(),
@@ -160,7 +166,11 @@ export default class ArtDetails extends ReactiveComponent {
     renderActions() {
         const single = this.assets.length === 1 ? this.assets[0] : null;
         const external = platform.canOpenFilesExternally && single;
+        const createCards = canCreateArtCards(activeGame)
+            ? renderButton('createCards', createCardsLabel(this.assets.length))
+            : '';
         return [
+            createCards,
             external ? renderButton('openImage', L`Open`) : '',
             external ? renderButton('showFolder', L`Show in folder`) : '',
             single?.sourceUrl ? renderButton('openSource', L`Open source page`) : '',

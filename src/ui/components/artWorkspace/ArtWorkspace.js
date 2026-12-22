@@ -1,6 +1,8 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import platform from '../../../shared/platformAdapter.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
+import { createCardsFromArt } from '../../../domain/artLibrary/createCardsFromArt.js';
+import { executeAction } from '../../systems/actionSystem.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
 import '../artSidebar/ArtSidebar.js';
 import '../artBrowser/ArtBrowser.js';
@@ -14,6 +16,7 @@ export default class ArtWorkspace extends ReactiveComponent {
     get sidebar() { return this.querySelector('cm-art-sidebar'); }
     get browser() { return this.querySelector('cm-art-browser'); }
     get details() { return this.querySelector('cm-art-details'); }
+    get workspaceTabs() { return document.querySelector('#workspace-tabs'); }
 
     connectedCallback() {
         this.render();
@@ -53,6 +56,7 @@ export default class ArtWorkspace extends ReactiveComponent {
         this.on('cm-art-metadata-change', ({ detail }) => {
             artLibrary.setMetadata(this.selection, detail.field, detail.value);
         });
+        this.on('cm-art-create-cards', () => this.createCards());
         this.on('cm-art-ignore', () => this.ignoreSelection());
         this.on('cm-art-ignore-folder', () => this.ignoreFolder());
         this.on('cm-art-trash', () => this.trashSelection());
@@ -103,6 +107,16 @@ export default class ArtWorkspace extends ReactiveComponent {
         } catch (error) {
             toast.warning(L`Could not open: ${error.message}`);
         }
+    }
+
+    async createCards() {
+        const { cards, failed } = await createCardsFromArt(activeGame, this.selection);
+        if (failed)
+            toast.warning(L`${imageCountLabel(failed)} could not be made into cards.`);
+        if (!cards.length) return;
+        await executeAction('create-cards', cards);
+        this.workspaceTabs.show('cards');
+        await executeAction('reveal-card', cards[0]);
     }
 
     ignoreSelection() {
