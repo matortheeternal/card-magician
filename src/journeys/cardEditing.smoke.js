@@ -91,6 +91,10 @@ describe('Card editing', () => {
     async function replaceAndCropFrontArt(card) {
         const field = new FieldInteractor('artImage', { faceKey: 'front' });
         await field.setValue(otherArt);
+        const expectedDefaultCrop = ImageCrop.forAspectRatio(
+            field.value.width, field.value.height, field.fieldElement.field.aspectRatio
+        );
+        expect({ ...field.value.crop }).toEqual({ ...expectedDefaultCrop });
         await flushCard();
         await expectFileContent(card.files.get('front.artImage'), otherArt);
         field.fieldElement.setCrop(new ImageCrop(600, 400, 13, 26));

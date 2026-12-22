@@ -10,10 +10,10 @@ export default class ImageFieldValue {
         this.crop = crop || new ImageCrop();
     }
 
-    static async fromFile(file) {
+    static async fromFile(file, aspectRatio) {
         const imageUrl = createURL(file);
         const { width, height } = await getImageSize(imageUrl);
-        const crop = new ImageCrop(width, height);
+        const crop = ImageCrop.forAspectRatio(width, height, aspectRatio);
         const value = new this(imageUrl, width, height, crop);
         value.dirty = true;
         return value;

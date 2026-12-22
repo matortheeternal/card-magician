@@ -108,11 +108,16 @@ export default class ImageField extends FieldComponent {
         updateCropRegion(this.value, img, cropRegion);
     }
 
+    createImageValue(file) {
+        const aspectRatio = this.field.disableCrop ? null : this.field.aspectRatio;
+        return ImageFieldValue.fromFile(file, aspectRatio);
+    }
+
     async getChangedValue(event) {
         const file = event.target.files?.[0];
         if (!file || !file.type.startsWith('image/'))
             return this.value;
-        return ImageFieldValue.fromFile(file);
+        return this.createImageValue(file);
     }
 
     selectImage() {
@@ -171,8 +176,9 @@ export default class ImageField extends FieldComponent {
         const item = Array.from(event.dataTransfer.items).find(item => {
             return item.kind === 'file' && item.type.startsWith('image');
         });
+        if (!item) return;
         const oldValue = this.value;
-        const newValue = await ImageFieldValue.fromFile(item.getAsFile());
+        const newValue = await this.createImageValue(item.getAsFile());
         this.value = newValue;
         emit(this, 'cm-field-changed', { fieldId: this.field.id, oldValue, newValue });
     }

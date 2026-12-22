@@ -43,15 +43,11 @@ export default class CropImageToolbox extends HTMLElement {
     }
 
     resetCrop() {
-        const crop = this.value.crop;
-        crop.width = this.value.width;
-        crop.height = crop.width / this.modal.aspectRatio;
-        if (crop.height > this.value.height) {
-            crop.height = this.value.height;
-            crop.width = crop.height * this.modal.aspectRatio;
-        }
-        this.centerCropVertically();
-        this.centerCropHorizontally();
+        this.value.crop.fitAspectRatio(
+            this.value.width,
+            this.value.height,
+            this.modal.aspectRatio
+        );
         this.editor.publishCrop();
     }
 
