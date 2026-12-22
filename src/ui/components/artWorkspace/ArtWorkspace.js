@@ -1,48 +1,19 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import platform from '../../../shared/platformAdapter.js';
-import { esc } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
-import { parseArtQuery } from '../../../domain/artLibrary/artQuery.js';
-import { getArtSorts } from './artSorts.js';
+import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
 import '../artSidebar/ArtSidebar.js';
-import '../artGrid/ArtGrid.js';
+import '../artBrowser/ArtBrowser.js';
 import '../artDetails/ArtDetails.js';
 
 const L = localize('art-workspace');
-const report = createReporter({ unit: 'ArtWorkspace' });
-const SEARCH_DELAY = 150;
-
-function renderSortOption({ id, label }) {
-    return `<sl-option value="${id}">${label}</sl-option>`;
-}
-
-function addRootErrorMessage(error) {
-    if (error.code !== 'ROOT_OVERLAPS')
-        return L`Could not add the folder: ${error.message}`;
-    return L`This folder overlaps the art library folder ${error.root.path}.`;
-}
-
-function imageCountLabel(count) {
-    return count === 1 ? L`1 image` : L`${count} images`;
-}
 
 export default class ArtWorkspace extends ReactiveComponent {
     selection = [];
-    shown = [];
-    #opening = null;
 
     get sidebar() { return this.querySelector('cm-art-sidebar'); }
-    get grid() { return this.querySelector('cm-art-grid'); }
+    get browser() { return this.querySelector('cm-art-browser'); }
     get details() { return this.querySelector('cm-art-details'); }
-    get searchInput() { return this.querySelector('.art-search'); }
-    get sortSelect() { return this.querySelector('.art-sort'); }
-    get sizeRange() { return this.querySelector('.art-size'); }
-    get emptyState() { return this.querySelector('.art-empty'); }
-    get emptyMessage() { return this.emptyState.querySelector('p'); }
-    get addFolderButton() { return this.emptyState.querySelector('sl-button'); }
-    get statusText() { return this.querySelector('.art-status'); }
-    get progressText() { return this.querySelector('.art-progress'); }
-    get loader() { return this.querySelector('.art-loading'); }
 
     connectedCallback() {
         this.render();
@@ -50,69 +21,23 @@ export default class ArtWorkspace extends ReactiveComponent {
     }
 
     render() {
-        const rescanLabel = L`Rescan folders`;
-        const searchHint = L`Search art, or t:tag a:artist is:untagged`;
         this.innerHTML = `
             <cm-art-sidebar></cm-art-sidebar>
-            <section class="art-browser" aria-label="${esc(L`Art library`)}">
-                <header>
-                    <sl-input class="art-search" type="search" size="small" clearable
-                        placeholder="${esc(searchHint)}">
-                        <sl-icon name="search" slot="prefix"></sl-icon>
-                    </sl-input>
-                    <sl-select class="art-sort" size="small" value="added"
-                        aria-label="${esc(L`Sort`)}">
-                        ${getArtSorts().map(renderSortOption).join('')}
-                    </sl-select>
-                    <sl-range class="art-size" min="96" max="320" step="16" value="160"
-                        label="${esc(L`Thumbnail size`)}" tooltip="none"></sl-range>
-                    <sl-tooltip content="${esc(rescanLabel)}">
-                        <sl-icon-button name="arrow-clockwise" label="${esc(rescanLabel)}"
-                            data-click-action="rescan"></sl-icon-button>
-                    </sl-tooltip>
-                </header>
-                <sl-spinner class="art-loading" hidden></sl-spinner>
-                <div class="art-empty" hidden>
-                    <p class="text-muted"></p>
-                    <sl-button size="small" variant="primary" data-click-action="addRoot">
-                        ${L`Add folder`}
-                    </sl-button>
-                </div>
-                <cm-art-grid></cm-art-grid>
-                <footer class="status-bar">
-                    <span class="art-status"></span>
-                    <span class="art-progress"></span>
-                </footer>
-            </section>
+            <cm-art-browser></cm-art-browser>
             <cm-art-details></cm-art-details>`;
     }
 
     bind() {
-        this.bindToolbar();
         this.bindLibraryEvents();
         this.bindSelectionEvents();
     }
 
-    bindToolbar() {
-        const search = (() => this.refresh()).debounce(SEARCH_DELAY);
-        this.handleEvents('click', {
-            addRoot: () => this.addRoot(),
-            rescan: () => artLibrary.scanAll()
-        });
-        this.searchInput.addEventListener('sl-input', search);
-        this.searchInput.addEventListener('sl-clear', () => this.refresh());
-        this.sortSelect.addEventListener('sl-change', () => this.refresh());
-        this.sizeRange.addEventListener('sl-input', () => this.resizeTiles());
-    }
-
     bindLibraryEvents() {
-        this.on('cm-art-query', ({ detail }) => this.setQuery(detail.query));
-        this.on('cm-art-add-root', () => this.addRoot());
+        this.on('cm-art-browser-refresh', ({ detail }) => this.refresh(detail.selection));
+        this.on('cm-art-query', ({ detail }) => this.browser.setQuery(detail.query));
+        this.on('cm-art-add-root', () => this.browser.addRoot());
         this.on('cm-art-open-root', ({ detail }) => this.openRoot(detail.rootId));
         this.on('cm-art-remove-root', ({ detail }) => this.removeRoot(detail.rootId));
-        this.on('cm-art-thumbnail-missing', ({ detail }) => {
-            artLibrary.reindex(detail.asset);
-        });
     }
 
     bindSelectionEvents() {
@@ -134,101 +59,21 @@ export default class ArtWorkspace extends ReactiveComponent {
     }
 
     activate() {
-        this.#opening ??= this.open();
-        void this.#opening.then(() => artLibrary.scanAll());
+        this.browser.activate();
     }
 
-    async open() {
-        this.loader.hidden = false;
-        try {
-            await artLibrary.open();
-        } catch (error) {
-            report('open', error);
-            this.showEmptyState(L`The art library could not be loaded.`, false);
-            return;
-        } finally {
-            this.loader.hidden = true;
-        }
-        this.watch('library', artLibrary, ['assets', 'roots'], () => this.refresh());
-        const { indexer } = artLibrary;
-        this.watch('indexer', indexer, 'progress', () => this.updateProgress());
-        this.refresh();
-    }
-
-    get sort() {
-        const sorts = getArtSorts();
-        return sorts.find(option => option.id === this.sortSelect.value) ?? sorts[0];
-    }
-
-    setQuery(query) {
-        this.searchInput.value = query;
-        this.refresh();
-    }
-
-    refresh() {
-        const query = parseArtQuery(this.searchInput.value);
-        this.shown = artLibrary.assets.filter(query.matches).sort(this.sort.compare);
+    refresh(selection) {
         this.sidebar.update(artLibrary);
-        this.grid.show(this.shown);
-        this.select(this.grid.selection);
-        this.updateEmptyState();
+        this.select(selection);
     }
 
     select(assets) {
         this.selection = assets;
         this.details.show(assets, artLibrary.tagCounts.map(([tag]) => tag));
-        this.updateStatus();
-    }
-
-    updateEmptyState() {
-        if (!artLibrary.roots.length) {
-            const message = L`Add a folder of images to start your art library.`;
-            return this.showEmptyState(message);
-        }
-        if (!this.shown.length)
-            return this.showEmptyState(L`No images match this search.`, false);
-        this.emptyState.hidden = true;
-        this.grid.hidden = false;
-    }
-
-    showEmptyState(message, canAddFolder = true) {
-        this.emptyMessage.textContent = message;
-        this.addFolderButton.hidden = !canAddFolder;
-        this.emptyState.hidden = false;
-        this.grid.hidden = true;
-    }
-
-    updateStatus() {
-        const total = artLibrary.assets.length;
-        const parts = [L`Showing ${this.shown.length} / ${imageCountLabel(total)}`];
-        if (this.selection.length) parts.push(L`${this.selection.length} selected`);
-        this.statusText.textContent = parts.join(' · ');
-    }
-
-    updateProgress() {
-        const { pending, completed, total } = artLibrary.indexer;
-        this.progressText.textContent = pending
-            ? L`Indexing ${completed} / ${imageCountLabel(total)}`
-            : '';
-        this.grid.refreshThumbnails();
-    }
-
-    resizeTiles() {
-        this.style.setProperty('--art-tile-size', `${this.sizeRange.value}px`);
     }
 
     findRoot(rootId) {
         return artLibrary.roots.find(root => root.id === rootId);
-    }
-
-    async addRoot() {
-        const path = await platform.openFolderDialog(L`Add art folder`);
-        if (!path) return;
-        try {
-            await artLibrary.addRoot(path);
-        } catch (error) {
-            await dialog.alert(addRootErrorMessage(error));
-        }
     }
 
     async removeRoot(rootId) {

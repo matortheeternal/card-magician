@@ -1,4 +1,4 @@
-const L = localize('art-workspace');
+const L = localize('art-browser');
 
 function pixelCount(asset) {
     return asset.width * asset.height;
