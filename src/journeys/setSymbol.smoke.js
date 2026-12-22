@@ -87,9 +87,9 @@ describe('Set symbol', () => {
         try {
             await editWithExternalEditor(modal, launch, symbol(100));
             expect(launch).toHaveBeenCalledWith(EDITOR_PATH, activeProject.symbolPath);
-            await eventually(() => cardSymbolViewBox() === '0 0 100 100');
+            await eventually(() => cardSymbolViewBox() === '-4 -4 108 108');
             expect(modal.querySelector('cm-edit-set-symbol svg').getAttribute('viewBox'))
-                .toBe('0 0 100 100');
+                .toBe('-4 -4 108 108');
             await activeProject.saveSymbol();
             await platform.rmrf(activeProject.symbolPath);
             await platform.writeFile(activeProject.symbolPath, '<svg><broken');
