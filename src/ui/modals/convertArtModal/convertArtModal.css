@@ -10,6 +10,11 @@ cm-convert-art-modal {
         gap: var(--sl-spacing-small) var(--sl-spacing-medium);
     }
 
+    .convert-preset-description {
+        margin: 0;
+        color: var(--cm-muted-text);
+    }
+
     .convert-summary {
         margin: 0;
     }

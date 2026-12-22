@@ -181,11 +181,14 @@ export default class ArtLibraryView extends ReactiveComponent {
         });
     }
 
-    convert(operation) {
-        return runArtOperation(operation, {
+    async convert(operation) {
+        const { skipped } = await runArtOperation(operation, {
             title: L`Converting images`,
             doneMessage: count => L`Converted ${imageCountLabel(count)}.`
         });
+        const kept = skipped.filter(({ reason }) => reason === 'notSmaller').length;
+        if (!kept) return;
+        toast.info(L`Kept ${imageCountLabel(kept)} that would not have been smaller.`);
     }
 
     organizeRoot(root) {
