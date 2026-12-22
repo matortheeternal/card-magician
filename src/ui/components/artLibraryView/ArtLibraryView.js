@@ -9,6 +9,7 @@ import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
 import {
     loadCreditRules
 } from '../../../domain/artLibrary/credits/creditRulePreferences.js';
+import { reverseSearchImage } from '../../../domain/artLibrary/reverseImageSearch.js';
 import { rootMenu, selectionMenu } from './artMenus.js';
 import '../contextMenu/contextMenu.js';
 import '../artSidebar/ArtSidebar.js';
@@ -61,6 +62,9 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.on('cm-art-open', ({ detail }) => this.openFile(detail.asset.filePath()));
         this.on('cm-art-show-folder', ({ detail }) => this.showFolder(detail.asset));
         this.on('cm-art-open-source', ({ detail }) => this.openSource(detail.asset));
+        this.on('cm-art-reverse-search', ({ detail }) => {
+            void this.reverseSearch(detail.asset);
+        });
         this.on('cm-art-context-menu', ({ detail }) => {
             const menu = selectionMenu(this, this.selection);
             void this.contextMenu.open(menu, detail.x, detail.y);
@@ -134,6 +138,14 @@ export default class ArtLibraryView extends ReactiveComponent {
             await platform.openUrl(asset.sourceUrl);
         } catch (error) {
             toast.warning(L`Could not open the source page: ${error.message}`);
+        }
+    }
+
+    async reverseSearch(asset) {
+        try {
+            await reverseSearchImage(asset);
+        } catch (error) {
+            toast.warning(L`Could not start the image search: ${error.message}`);
         }
     }
 

@@ -42,7 +42,9 @@ function singleItems(view, asset) {
         external && { label: L`Open`, action: () => view.openFile(asset.filePath()) },
         external && { label: L`Show in folder`, action: () => view.showFolder(asset) },
         asset.sourceUrl
-            && { label: L`Open source page`, action: () => view.openSource(asset) }
+            && { label: L`Open source page`, action: () => view.openSource(asset) },
+        external
+            && { label: L`Search Google Lens…`, action: () => view.reverseSearch(asset) }
     ];
 }
 

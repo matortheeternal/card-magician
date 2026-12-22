@@ -89,6 +89,9 @@ export default class ArtDetails extends ReactiveComponent {
             openImage: () => this.emit('cm-art-open', { asset: this.assets[0] }),
             showFolder: () => this.emit('cm-art-show-folder', { asset: this.assets[0] }),
             openSource: () => this.emit('cm-art-open-source', { asset: this.assets[0] }),
+            reverseSearch: () => {
+                this.emit('cm-art-reverse-search', { asset: this.assets[0] });
+            },
             ignore: () => this.emit('cm-art-ignore'),
             ignoreFolder: () => this.emit('cm-art-ignore-folder'),
             trash: () => this.emit('cm-art-trash')
@@ -161,17 +164,24 @@ export default class ArtDetails extends ReactiveComponent {
         ];
     }
 
+    renderSingleActions(single) {
+        const external = platform.canOpenFilesExternally;
+        return [
+            external ? renderButton('openImage', L`Open`) : '',
+            external ? renderButton('showFolder', L`Show in folder`) : '',
+            single.sourceUrl ? renderButton('openSource', L`Open source page`) : '',
+            external ? renderButton('reverseSearch', L`Search Google Lens`) : ''
+        ];
+    }
+
     renderActions() {
         const single = this.assets.length === 1 ? this.assets[0] : null;
-        const external = platform.canOpenFilesExternally && single;
         const createCards = canCreateArtCards(activeGame)
             ? renderButton('createCards', createCardsLabel(this.assets.length))
             : '';
         return [
             createCards,
-            external ? renderButton('openImage', L`Open`) : '',
-            external ? renderButton('showFolder', L`Show in folder`) : '',
-            single?.sourceUrl ? renderButton('openSource', L`Open source page`) : '',
+            ...single ? this.renderSingleActions(single) : [],
             renderButton('convert', L`Convert…`),
             renderButton('ignore', L`Ignore`),
             single?.folder ? renderButton('ignoreFolder', L`Ignore folder`) : '',
