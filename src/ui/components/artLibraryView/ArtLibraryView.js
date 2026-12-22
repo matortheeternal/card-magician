@@ -6,7 +6,7 @@ import { executeAction } from '../../systems/actionSystem.js';
 import { openModal } from '../../modals/modalManager.js';
 import { runArtOperation } from './runArtOperation.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
-import { rootMenu } from './artMenus.js';
+import { rootMenu, selectionMenu } from './artMenus.js';
 import '../contextMenu/contextMenu.js';
 import '../artSidebar/ArtSidebar.js';
 import '../artBrowser/ArtBrowser.js';
@@ -57,6 +57,11 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.on('cm-art-selection-change', ({ detail }) => this.select(detail.assets));
         this.on('cm-art-open', ({ detail }) => this.openFile(detail.asset.filePath()));
         this.on('cm-art-show-folder', ({ detail }) => this.showFolder(detail.asset));
+        this.on('cm-art-open-source', ({ detail }) => this.openSource(detail.asset));
+        this.on('cm-art-context-menu', ({ detail }) => {
+            const menu = selectionMenu(this, this.selection);
+            void this.contextMenu.open(menu, detail.x, detail.y);
+        });
         this.on('cm-art-tag-add', ({ detail }) => {
             artLibrary.addTag(this.selection, detail.tag);
         });
@@ -118,6 +123,14 @@ export default class ArtLibraryView extends ReactiveComponent {
             await platform.sysopen(await pathPromise);
         } catch (error) {
             toast.warning(L`Could not open: ${error.message}`);
+        }
+    }
+
+    async openSource(asset) {
+        try {
+            await platform.openUrl(asset.sourceUrl);
+        } catch (error) {
+            toast.warning(L`Could not open the source page: ${error.message}`);
         }
     }
 

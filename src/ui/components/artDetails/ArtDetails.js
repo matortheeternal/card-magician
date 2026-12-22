@@ -4,6 +4,7 @@ import { esc } from '../../../shared/htmlUtils.js';
 import { formatByteSize } from '../../../shared/formatByteSize.js';
 import { METADATA_FIELDS } from '../../../domain/artLibrary/ArtAsset.js';
 import { canCreateArtCards } from '../../../domain/card/artCards.js';
+import { createCardsLabel } from '../artLibraryView/artMenus.js';
 import '../artTagEditor/ArtTagEditor.js';
 
 const L = localize('art-details');
@@ -61,10 +62,6 @@ function renderButton(action, label, attributes = '') {
         data-click-action="${action}">${label}</sl-button>`;
 }
 
-function createCardsLabel(count) {
-    return count === 1 ? L`Create card` : L`Create ${count} cards`;
-}
-
 function selectionKey(assets) {
     return assets.map(asset => asset.id).join(',');
 }
@@ -91,7 +88,7 @@ export default class ArtDetails extends ReactiveComponent {
             convert: () => this.emit('cm-art-convert'),
             openImage: () => this.emit('cm-art-open', { asset: this.assets[0] }),
             showFolder: () => this.emit('cm-art-show-folder', { asset: this.assets[0] }),
-            openSource: () => this.openSource(),
+            openSource: () => this.emit('cm-art-open-source', { asset: this.assets[0] }),
             ignore: () => this.emit('cm-art-ignore'),
             ignoreFolder: () => this.emit('cm-art-ignore-folder'),
             trash: () => this.emit('cm-art-trash')
@@ -102,14 +99,6 @@ export default class ArtDetails extends ReactiveComponent {
                 value: String(detail.newValue ?? '').trim()
             });
         });
-    }
-
-    async openSource() {
-        try {
-            await platform.openUrl(this.assets[0].sourceUrl);
-        } catch (error) {
-            toast.warning(L`Could not open the source page: ${error.message}`);
-        }
     }
 
     show(assets, vocabulary, usage = new Map()) {

@@ -35,6 +35,7 @@ export default class ArtGrid extends ReactiveComponent {
     bind() {
         this.on('click', event => this.onClick(event));
         this.on('dblclick', event => this.onDoubleClick(event));
+        this.on('contextmenu', event => this.onContextMenu(event));
         this.on('keydown', event => this.onKeyDown(event));
         this.addEventListener('error', event => this.onImageError(event), true);
     }
@@ -104,6 +105,17 @@ export default class ArtGrid extends ReactiveComponent {
     onDoubleClick(event) {
         const asset = event.target.closest('.art-tile')?.asset;
         if (asset) this.emit('cm-art-open', { asset });
+    }
+
+    onContextMenu(event) {
+        const asset = event.target.closest('.art-tile')?.asset;
+        if (!asset) return;
+        event.preventDefault();
+        if (!this.#selected.has(asset)) {
+            this.#anchor = asset;
+            this.select([asset]);
+        }
+        this.emit('cm-art-context-menu', { x: event.clientX, y: event.clientY });
     }
 
     get keyHandlers() {
