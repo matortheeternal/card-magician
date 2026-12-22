@@ -53,8 +53,24 @@ cm-find-credits-modal {
         min-height: 0;
     }
 
-    .credit-summary {
+    .credit-summary,
+    .credit-assign-hint {
         margin: 0 0 var(--sl-spacing-small);
+    }
+
+    .credit-assign {
+        display: flex;
+        align-items: center;
+        gap: var(--sl-spacing-small);
+        margin-bottom: var(--sl-spacing-small);
+
+        strong {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     }
 
     .credit-preview {
@@ -89,6 +105,34 @@ cm-find-credits-modal {
         padding: var(--sl-spacing-3x-small) var(--sl-spacing-x-small);
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+
+    th:nth-child(2) {
+        width: 24%;
+    }
+
+    td.credit-words {
+        white-space: normal;
+    }
+
+    .credit-word {
+        margin: 0 var(--sl-spacing-3x-small) var(--sl-spacing-3x-small) 0;
+        padding: 0 var(--sl-spacing-2x-small);
+        border: 1px solid transparent;
+        border-radius: var(--sl-border-radius-small);
+        background: var(--sl-color-neutral-50);
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--sl-input-border-color);
+        }
+
+        &[aria-pressed="true"] {
+            border-color: var(--sl-color-primary-600);
+            background: var(--sl-color-primary-100);
+        }
     }
 
     td.credit-replaces {

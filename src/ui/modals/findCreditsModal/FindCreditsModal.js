@@ -1,46 +1,23 @@
 import Modal from '../Modal.js';
 import { registerModal } from '../modalManager.js';
-import { esc } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import KnownArtists from '../../../domain/artLibrary/credits/KnownArtists.js';
-import { findCredits } from '../../../domain/artLibrary/credits/findCredits.js';
+import {
+    hasCredits, proposeCredits
+} from '../../../domain/artLibrary/credits/findCredits.js';
+import {
+    displayName, displayText
+} from '../../../domain/artLibrary/credits/creditText.js';
 import {
     saveCreditRules
 } from '../../../domain/artLibrary/credits/creditRulePreferences.js';
 import { imageCountLabel } from '../../components/artBrowser/imageCountLabel.js';
 import { createPreviewRow } from './creditPreview.js';
+import { patternHelp, renderRuleList, ruleFields } from './creditRuleList.js';
+import WordSelection from './WordSelection.js';
 
 const L = localize('find-credits-modal');
-
-function renderIconButton(name, label, action, ruleId) {
-    return `<sl-icon-button name="${name}" label="${esc(label)}"
-        data-click-action="${action}" data-rule-id="${esc(ruleId)}"></sl-icon-button>`;
-}
-
-function renderRule({ rule }) {
-    const remove = rule.isPattern
-        ? renderIconButton('x-lg', L`Remove pattern`, 'removePattern', rule.id)
-        : '';
-    const example = rule.example
-        ? `<small class="text-muted">${esc(rule.example)}</small>`
-        : '';
-    return `<li>
-        <div>
-            <form-field field-id="${esc(rule.id)}"></form-field>
-            ${example}
-        </div>
-        ${renderIconButton('arrow-up', L`Move up`, 'moveUp', rule.id)}
-        ${renderIconButton('arrow-down', L`Move down`, 'moveDown', rule.id)}
-        ${remove}
-    </li>`;
-}
-
-function patternHelp() {
-    return [
-        L`Matches file names without their extension.`,
-        L`Use {title}, {artist}, and {platform} for credits, and {*} to skip text.`
-    ].join(' ');
-}
+const PHRASE_CLEANERS = { artist: displayName, title: displayText };
 
 function replacesLabel(previous) {
     return L`Replaces ${previous}`;
@@ -52,20 +29,22 @@ export default class FindCreditsModal extends Modal {
     #draft = { pattern: '', overwrite: false };
     #proposals = [];
     #excluded = new Set();
+    #manual = new Map();
+    #selection = new WordSelection();
+    #assets = new Map();
 
     get model() { return this.#draft; }
     get ruleSet() { return this.data.rules; }
     get ruleList() { return this.querySelector('.credit-rules'); }
     get previewBody() { return this.querySelector('.credit-preview tbody'); }
     get summary() { return this.querySelector('.credit-summary'); }
+    get assignBar() { return this.querySelector('.credit-assign'); }
+    get assignHint() { return this.querySelector('.credit-assign-hint'); }
     get applyButton() { return this.querySelector('[data-click-action="apply"]'); }
 
     get fields() {
-        const rules = this.ruleSet.entries.map(({ rule }) => ({
-            id: rule.id, type: 'switch', size: 'small', label: rule.name
-        }));
         return [
-            ...rules,
+            ...ruleFields(this.ruleSet),
             { id: 'pattern', label: L`Add a file name pattern`,
                 placeholder: '{artist} - {title}', description: patternHelp() },
             { id: 'overwrite', type: 'switch', label: L`Replace existing credits` }
@@ -73,7 +52,9 @@ export default class FindCreditsModal extends Modal {
     }
 
     get chosen() {
-        return this.#proposals.filter(({ asset }) => !this.#excluded.has(asset.id));
+        return this.#proposals.filter(proposal => {
+            return hasCredits(proposal) && !this.#excluded.has(proposal.asset.id);
+        });
     }
 
     get onClickHandlers() {
@@ -85,12 +66,16 @@ export default class FindCreditsModal extends Modal {
             }),
             moveUp: event => this.changeRules(event, id => this.ruleSet.move(id, -1)),
             moveDown: event => this.changeRules(event, id => this.ruleSet.move(id, 1)),
+            selectWord: event => this.selectWord(event),
+            assignArtist: () => this.assignPhrase('artist'),
+            assignTitle: () => this.assignPhrase('title'),
             apply: () => this.apply()
         };
     }
 
     connectedCallback() {
         this.title = L`Find credits`;
+        this.#assets = new Map(this.data.assets.map(asset => [asset.id, asset]));
         this.syncRuleSwitches();
         super.connectedCallback();
         this.setAttribute('role', 'dialog');
@@ -130,6 +115,10 @@ export default class FindCreditsModal extends Modal {
 
     changeRules(event, change) {
         change(event.target.closest('[data-rule-id]').dataset.ruleId);
+        this.saveRules();
+    }
+
+    saveRules() {
         void saveCreditRules(this.ruleSet);
         this.syncRuleSwitches();
         this.renderRules();
@@ -143,31 +132,70 @@ export default class FindCreditsModal extends Modal {
         }
         this.#draft.pattern = '';
         this.querySelector('form-field[field-id="pattern"]').fieldElement.loadValue();
-        void saveCreditRules(this.ruleSet);
-        this.syncRuleSwitches();
-        this.renderRules();
-        this.updatePreview();
+        this.saveRules();
+    }
+
+    wordAt(element) {
+        const { assetId, wordIndex } = element.dataset;
+        return [this.#assets.get(assetId), Number(wordIndex)];
+    }
+
+    selectWord(event) {
+        this.#selection.select(...this.wordAt(event.target), event.shiftKey);
+        for (const button of this.querySelectorAll('.credit-word')) {
+            const selected = this.#selection.includes(...this.wordAt(button));
+            button.setAttribute('aria-pressed', String(selected));
+        }
+        this.updateAssignBar();
+    }
+
+    assignPhrase(field) {
+        const { asset, phrase } = this.#selection;
+        const value = PHRASE_CLEANERS[field](phrase);
+        this.#manual.set(asset.id, { ...this.#manual.get(asset.id), [field]: value });
+        this.#excluded.delete(asset.id);
+        this.#selection.clear();
+        if (field === 'artist') this.ruleSet.addArtist(value);
+        this.saveRules();
+    }
+
+    updateAssignBar() {
+        const empty = this.#selection.isEmpty;
+        this.assignBar.hidden = empty;
+        this.assignHint.hidden = !empty;
+        if (empty) return;
+        this.assignBar.querySelector('strong').textContent = this.#selection.phrase;
     }
 
     renderRules() {
-        this.ruleList.innerHTML = this.ruleSet.entries.map(renderRule).join('');
+        this.ruleList.innerHTML = renderRuleList(this.ruleSet);
+    }
+
+    get knownArtists() {
+        const names = artLibrary.assets.map(asset => asset.artist);
+        return new KnownArtists([...this.ruleSet.artists, ...names]);
     }
 
     updatePreview() {
         const context = {
-            knownArtists: KnownArtists.fromAssets(artLibrary.assets),
-            overwrite: this.#draft.overwrite
+            knownArtists: this.knownArtists,
+            overwrite: this.#draft.overwrite,
+            manual: this.#manual
         };
         const rules = this.ruleSet.enabledRules;
-        this.#proposals = findCredits(this.data.assets, rules, context);
+        this.#proposals = proposeCredits(this.data.assets, rules, context);
+        const options = {
+            excluded: this.#excluded, selection: this.#selection, replacesLabel
+        };
         this.previewBody.replaceChildren(...this.#proposals.map(proposal => {
-            return createPreviewRow(proposal, this.#excluded, replacesLabel);
+            return createPreviewRow(proposal, options);
         }));
+        this.updateAssignBar();
         this.updateSummary();
     }
 
     updateSummary() {
-        const found = this.#proposals.length;
+        const found = this.#proposals.filter(hasCredits).length;
         const total = this.data.assets.length;
         this.summary.textContent = found
             ? L`Found credits for ${found} of ${imageCountLabel(total)}.`
@@ -199,6 +227,7 @@ export default class FindCreditsModal extends Modal {
             </aside>
             <section class="credit-results">
                 <p class="credit-summary"></p>
+                ${this.renderAssignBar()}
                 <div class="credit-preview">
                     <table>
                         <thead><tr>
@@ -210,6 +239,24 @@ export default class FindCreditsModal extends Modal {
                     </table>
                 </div>
             </section>`;
+    }
+
+    renderAssignBar() {
+        const hint = [
+            L`Click words in a file name to use them as its artist or title.`,
+            L`Shift-click another word to select a phrase.`
+        ].join(' ');
+        return `
+            <p class="credit-assign-hint text-muted">${hint}</p>
+            <div class="credit-assign" hidden>
+                <strong></strong>
+                <sl-button size="small" outline data-click-action="assignArtist">
+                    ${L`Use as artist`}
+                </sl-button>
+                <sl-button size="small" outline data-click-action="assignTitle">
+                    ${L`Use as title`}
+                </sl-button>
+            </div>`;
     }
 
     renderActions() {
