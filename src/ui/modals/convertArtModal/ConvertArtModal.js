@@ -3,15 +3,14 @@ import { registerModal } from '../modalManager.js';
 import { escapeHTML } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import ConversionProfile, {
-    CUSTOM_PRESET, DEFAULT_PRESET, DEFAULT_QUALITY, KEEP_FORMAT, PRESETS
+    CUSTOM_PRESET, DEFAULT_PRESET, DEFAULT_QUALITY, KEEP_FORMAT, PRESET_TARGET
 } from '../../../domain/artLibrary/operations/ConversionProfile.js';
 import ConvertOperation from '../../../domain/artLibrary/operations/ConvertOperation.js';
 import { OUTPUT_FORMATS } from '../../../domain/artLibrary/operations/imageFormats.js';
 import { imageCountLabel } from '../../components/artBrowser/imageCountLabel.js';
 
 const L = localize('convert-art-modal');
-const CUSTOM_FIELD_IDS = ['maxWidth', 'maxHeight', 'format', 'quality'];
-const SHORT_SIDE = PRESETS[DEFAULT_PRESET].maxShortSide;
+const CUSTOM_FIELD_IDS = ['targetWidth', 'targetHeight', 'format', 'quality'];
 
 function presetOptions() {
     return [
@@ -23,7 +22,7 @@ function presetOptions() {
 
 function presetDescriptions() {
     const scaled = [
-        L`Images over ${SHORT_SIDE} pixels on their shorter side are scaled down.`,
+        L`Images over ${PRESET_TARGET} pixels on their shorter side are scaled down.`,
         L`Scaled images are saved as high-quality WebP.`
     ];
     const untouched = L`Other JPEG and WebP images are left as they are.`;
@@ -31,7 +30,10 @@ function presetDescriptions() {
     return {
         webp: [...scaled, L`PNG and BMP images become high-quality WebP.`, untouched],
         'webp-lossless': [...scaled, lossless, untouched],
-        [CUSTOM_PRESET]: [L`Choose the size limits, format and quality yourself.`]
+        [CUSTOM_PRESET]: [
+            L`Larger images are scaled down until they just cover the target size.`,
+            L`Leave a side empty to ignore it.`
+        ]
     };
 }
 
@@ -52,9 +54,10 @@ function skipLabels() {
     };
 }
 
-function initialDraft({ preset, maxWidth, maxHeight, format, quality }) {
+function initialDraft({ preset, targetWidth, targetHeight, format, quality }) {
     return {
-        preset, maxWidth: maxWidth || '', maxHeight: maxHeight || '', format, quality
+        preset, targetWidth: targetWidth || '', targetHeight: targetHeight || '',
+        format, quality
     };
 }
 
@@ -90,10 +93,10 @@ export default class ConvertArtModal extends Modal {
     get fields() {
         return [
             { id: 'preset', label: L`Preset`, type: 'select', options: presetOptions() },
-            { id: 'maxWidth', label: L`Maximum width`, type: 'number', min: 0,
-                placeholder: L`No limit` },
-            { id: 'maxHeight', label: L`Maximum height`, type: 'number', min: 0,
-                placeholder: L`No limit` },
+            { id: 'targetWidth', label: L`Target width`, type: 'number', min: 0,
+                placeholder: L`Any` },
+            { id: 'targetHeight', label: L`Target height`, type: 'number', min: 0,
+                placeholder: L`Any` },
             { id: 'format', label: L`Format`, type: 'select', options: formatOptions() },
             { id: 'quality', label: L`Quality`, type: 'number', min: 1, max: 100,
                 description: L`Used for JPEG and WebP. WebP at 100 is lossless.` }
@@ -102,10 +105,10 @@ export default class ConvertArtModal extends Modal {
 
     get profile() {
         if (!this.isCustom) return new ConversionProfile({ preset: this.#draft.preset });
-        const { maxWidth, maxHeight, format, quality } = this.#draft;
+        const { targetWidth, targetHeight, format, quality } = this.#draft;
         return new ConversionProfile({
-            maxWidth: toLimit(maxWidth),
-            maxHeight: toLimit(maxHeight),
+            targetWidth: toLimit(targetWidth),
+            targetHeight: toLimit(targetHeight),
             format,
             quality: Math.min(100, toLimit(quality) || DEFAULT_QUALITY)
         });

@@ -29,7 +29,8 @@ describe('Art library root', () => {
     });
 
     it('saves its conversion policy only when it has one', () => {
-        const policy = { maxWidth: 2000, maxHeight: 0, format: 'webp', quality: 85 };
+        const policy = { targetWidth: 2000, targetHeight: 0, format: 'webp',
+            quality: 85 };
         const root = new LibraryRoot({ path: '/art', policy });
         expect(root.save().policy).toEqual(policy);
         expect(Object.hasOwn(new LibraryRoot({ path: '/art' }).save(), 'policy'))

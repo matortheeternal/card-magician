@@ -8,7 +8,7 @@ function asset(path, width = 2000, height = 1000) {
 
 describe('Converting art', () => {
     it('plans a format and size for images that need converting', () => {
-        const profile = new ConversionProfile({ maxWidth: 1000, format: 'webp' });
+        const profile = new ConversionProfile({ targetWidth: 1000, format: 'webp' });
         const operation = new ConvertOperation({}, profile).plan([asset('a.png')]);
         const [item] = operation.items;
         expect(item.format.id).toBe('webp');

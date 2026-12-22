@@ -1,6 +1,5 @@
 import platform from '../../shared/platformAdapter.js';
 import { escapeHTML } from '../../shared/htmlUtils.js';
-import ConversionProfile from './operations/ConversionProfile.js';
 import { outputFormat } from './operations/imageFormats.js';
 import { encodeArtImage, readImageSize } from './operations/encodeArtImage.js';
 
@@ -42,11 +41,17 @@ form.submit();
 </html>`;
 }
 
+function searchSize({ width, height }) {
+    const scale = Math.min(1, SEARCH_SIZE / Math.max(width, height));
+    return {
+        width: Math.max(1, Math.round(width * scale)),
+        height: Math.max(1, Math.round(height * scale))
+    };
+}
+
 async function searchImageBytes(asset) {
     const bytes = await platform.readBinaryFile(await asset.filePath());
-    const limit = SEARCH_SIZE;
-    const profile = new ConversionProfile({ maxWidth: limit, maxHeight: limit });
-    const size = profile.targetSize(await readImageSize(bytes));
+    const size = searchSize(await readImageSize(bytes));
     return encodeArtImage(bytes, size, outputFormat('jpeg'), SEARCH_QUALITY);
 }
 

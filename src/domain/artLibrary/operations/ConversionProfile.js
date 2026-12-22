@@ -8,41 +8,36 @@ export const LOSSLESS_QUALITY = 100;
 export const CUSTOM_PRESET = 'custom';
 export const DEFAULT_PRESET = 'webp';
 
-const SHRINK = { maxShortSide: 1600, format: 'webp', quality: DEFAULT_QUALITY,
-    shrinkOnly: true };
+export const PRESET_TARGET = 1600;
+
+const SHRINK = { targetWidth: PRESET_TARGET, targetHeight: PRESET_TARGET, format: 'webp',
+    quality: DEFAULT_QUALITY, shrinkOnly: true };
 
 export const PRESETS = {
     webp: { ...SHRINK, losslessSourceQuality: DEFAULT_QUALITY },
     'webp-lossless': { ...SHRINK, losslessSourceQuality: LOSSLESS_QUALITY }
 };
 
-function limitScale(limit, length) {
-    return limit ? limit / length : 1;
+function targetScale(target, length) {
+    return target ? target / length : 0;
 }
 
-function shortSide({ width, height }) {
-    return Math.min(width, height);
-}
-
-const UNUSED_BY_CUSTOM = { maxShortSide: 0, shrinkOnly: false };
-
-function customSettings({ maxWidth = 0, maxHeight = 0, format = KEEP_FORMAT,
+function customSettings({ targetWidth = 0, targetHeight = 0, format = KEEP_FORMAT,
     quality = DEFAULT_QUALITY }) {
-    return { ...UNUSED_BY_CUSTOM, maxWidth, maxHeight, format, quality };
+    return { targetWidth, targetHeight, format, quality, shrinkOnly: false };
 }
 
 function resolveSettings({ preset = CUSTOM_PRESET, ...custom }) {
     if (!PRESETS[preset]) return { preset: CUSTOM_PRESET, ...customSettings(custom) };
-    return { maxWidth: 0, maxHeight: 0, ...PRESETS[preset], preset };
+    return { ...PRESETS[preset], preset };
 }
 
 export default class ConversionProfile {
     constructor(data = {}) {
         const settings = resolveSettings(data);
         this.preset = settings.preset;
-        this.maxWidth = settings.maxWidth;
-        this.maxHeight = settings.maxHeight;
-        this.maxShortSide = settings.maxShortSide;
+        this.targetWidth = settings.targetWidth;
+        this.targetHeight = settings.targetHeight;
         this.format = settings.format;
         this.quality = settings.quality;
         this.losslessSourceQuality = settings.losslessSourceQuality ?? settings.quality;
@@ -62,7 +57,8 @@ export default class ConversionProfile {
     }
 
     get changesNothing() {
-        return this.isCustom && this.keepsFormat && !this.maxWidth && !this.maxHeight;
+        const resizes = this.targetWidth || this.targetHeight;
+        return this.isCustom && this.keepsFormat && !resizes;
     }
 
     targetFormat(asset) {
@@ -75,13 +71,15 @@ export default class ConversionProfile {
         return this.quality;
     }
 
+    scaleFor({ width, height }) {
+        if (!this.targetWidth && !this.targetHeight) return 1;
+        const widthScale = targetScale(this.targetWidth, width);
+        const heightScale = targetScale(this.targetHeight, height);
+        return Math.min(1, Math.max(widthScale, heightScale));
+    }
+
     targetSize({ width, height }) {
-        const scales = [
-            limitScale(this.maxWidth, width),
-            limitScale(this.maxHeight, height),
-            limitScale(this.maxShortSide, shortSide({ width, height }))
-        ];
-        const scale = Math.min(1, ...scales);
+        const scale = this.scaleFor({ width, height });
         return {
             width: Math.max(1, Math.round(width * scale)),
             height: Math.max(1, Math.round(height * scale))
@@ -89,9 +87,7 @@ export default class ConversionProfile {
     }
 
     needsResize(asset) {
-        return (this.maxWidth && asset.width > this.maxWidth)
-            || (this.maxHeight && asset.height > this.maxHeight)
-            || (this.maxShortSide && shortSide(asset) > this.maxShortSide);
+        return this.scaleFor(asset) < 1;
     }
 
     conforms(asset) {
@@ -102,7 +98,7 @@ export default class ConversionProfile {
 
     save() {
         if (!this.isCustom) return { preset: this.preset };
-        const { maxWidth, maxHeight, format, quality } = this;
-        return { maxWidth, maxHeight, format, quality };
+        const { targetWidth, targetHeight, format, quality } = this;
+        return { targetWidth, targetHeight, format, quality };
     }
 }

@@ -6,20 +6,24 @@ function asset(path, width, height) {
 }
 
 describe('Art conversion profiles', () => {
-    it('fits images inside the limits without upscaling', () => {
-        const profile = new ConversionProfile({ maxWidth: 1000, maxHeight: 800 });
-        expect(profile.targetSize({ width: 2000, height: 1000 }))
-            .toEqual({ width: 1000, height: 500 });
-        expect(profile.targetSize({ width: 1000, height: 1600 }))
-            .toEqual({ width: 500, height: 800 });
+    it('shrinks images only until they still cover the target size', () => {
+        const profile = new ConversionProfile({ targetWidth: 1000, targetHeight: 800 });
+        expect(profile.targetSize({ width: 4000, height: 2000 }))
+            .toEqual({ width: 1600, height: 800 });
+        expect(profile.targetSize({ width: 2000, height: 4000 }))
+            .toEqual({ width: 1000, height: 2000 });
+        expect(profile.targetSize({ width: 3000, height: 600 }))
+            .toEqual({ width: 3000, height: 600 });
         expect(profile.targetSize({ width: 300, height: 200 }))
             .toEqual({ width: 300, height: 200 });
     });
 
-    it('treats a missing limit as unlimited', () => {
-        const profile = new ConversionProfile({ maxWidth: 500 });
+    it('ignores a missing target side', () => {
+        const profile = new ConversionProfile({ targetWidth: 500 });
         expect(profile.targetSize({ width: 1000, height: 4000 }))
             .toEqual({ width: 500, height: 2000 });
+        const unlimited = new ConversionProfile();
+        expect(unlimited.needsResize(asset('a.png', 9000, 9000))).toBeFalse();
     });
 
     it('keeps each image format, or uses PNG when it cannot be written', () => {
@@ -30,29 +34,24 @@ describe('Art conversion profiles', () => {
     });
 
     it('accepts images in the target format and within the limits', () => {
-        const profile = new ConversionProfile({ maxWidth: 1000, format: 'webp' });
+        const profile = new ConversionProfile({ targetWidth: 1000, format: 'webp' });
         expect(profile.conforms(asset('a.webp', 1000, 3000))).toBeTrue();
         expect(profile.conforms(asset('a.webp', 1001, 300))).toBeFalse();
         expect(profile.conforms(asset('a.png', 800, 300))).toBeFalse();
     });
 
     it('round-trips through saved data', () => {
-        const saved = new ConversionProfile({ maxHeight: 1200, format: 'jpeg' }).save();
+        const profile = new ConversionProfile({ targetHeight: 1200, format: 'jpeg' });
+        const saved = profile.save();
         expect(ConversionProfile.load(saved).save()).toEqual(saved);
         expect(ConversionProfile.load(null)).toBeNull();
     });
 
-    it('loads policies saved before presets as custom settings', () => {
-        const saved = { maxWidth: 800, format: 'png', quality: 90 };
-        const profile = ConversionProfile.load(saved);
-        expect(profile.isCustom).toBeTrue();
-        expect(profile.maxWidth).toBe(800);
-    });
-
     it('saves only the name of a preset', () => {
-        const profile = new ConversionProfile({ preset: 'webp-lossless', maxWidth: 10 });
+        const data = { preset: 'webp-lossless', targetWidth: 10 };
+        const profile = new ConversionProfile(data);
         expect(profile.save()).toEqual({ preset: 'webp-lossless' });
-        expect(profile.maxWidth).toBe(0);
+        expect(profile.targetWidth).toBe(1600);
         expect(profile.changesNothing).toBeFalse();
     });
 
