@@ -83,10 +83,11 @@ export default class ArtSidebar extends ReactiveComponent {
         this.emit(name, { rootId, ...detail });
     }
 
-    update(library) {
+    update(library, usage) {
+        const filters = this.renderFilters(library.assets, usage);
         this.innerHTML = [
             this.renderFolders(library),
-            renderSection(L`Show`, this.renderFilters(library.assets), ''),
+            renderSection(L`Show`, filters, ''),
             renderSection(L`Tags`, library.tagCounts.map(renderTagItem), L`No tags yet.`)
         ].join('');
     }
@@ -97,13 +98,16 @@ export default class ArtSidebar extends ReactiveComponent {
         return renderSection(L`Folders`, items, L`No folders yet.`, addButton);
     }
 
-    renderFilters(assets) {
+    renderFilters(assets, usage) {
         const untagged = countWhere(assets, asset => asset.isUntagged);
         const uncredited = countWhere(assets, asset => asset.isUncredited);
+        const used = countWhere(assets, asset => usage.has(asset.hash));
         return [
             renderQueryItem(L`All images`, '', assets.length),
             renderQueryItem(L`Untagged`, 'is:untagged', untagged),
-            renderQueryItem(L`Uncredited`, 'is:uncredited', uncredited)
+            renderQueryItem(L`Uncredited`, 'is:uncredited', uncredited),
+            renderQueryItem(L`Used in this project`, 'is:used', used),
+            renderQueryItem(L`Unused`, 'is:unused', assets.length - used)
         ];
     }
 }

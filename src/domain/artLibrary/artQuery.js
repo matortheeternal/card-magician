@@ -1,8 +1,10 @@
 const TOKEN_PATTERN = /(-?)(?:([a-z]+):)?(?:"([^"]*)"|(\S+))/gi;
 
 const FLAGS = {
-    untagged: asset => asset.isUntagged,
-    uncredited: asset => asset.isUncredited
+    untagged: () => asset => asset.isUntagged,
+    uncredited: () => asset => asset.isUncredited,
+    used: ({ usage }) => asset => usage.has(asset.hash),
+    unused: ({ usage }) => asset => !usage.has(asset.hash)
 };
 
 function includesText(value, text) {
@@ -20,7 +22,7 @@ const KEYED_TERMS = {
     a: text => asset => includesText(asset.artist, text),
     p: text => asset => includesText(asset.platform, text),
     in: text => asset => asset.location.toLowerCase().startsWith(text),
-    is: text => FLAGS[text] ?? (() => false)
+    is: (text, context) => FLAGS[text]?.(context) ?? (() => false)
 };
 
 function wordTerm(key, text) {
@@ -28,15 +30,18 @@ function wordTerm(key, text) {
     return asset => matchesWord(asset, word);
 }
 
-function createTerm([, negation, key, quoted, bare]) {
+function createTerm([, negation, key, quoted, bare], context) {
     const text = (quoted ?? bare).toLowerCase();
     const createKeyed = KEYED_TERMS[key?.toLowerCase()];
-    const term = createKeyed ? createKeyed(text) : wordTerm(key?.toLowerCase(), text);
+    const term = createKeyed
+        ? createKeyed(text, context)
+        : wordTerm(key?.toLowerCase(), text);
     return negation ? asset => !term(asset) : term;
 }
 
-export function parseArtQuery(text) {
-    const terms = [...text.matchAll(TOKEN_PATTERN)].map(createTerm);
+export function parseArtQuery(text, context = { usage: new Map() }) {
+    const tokens = [...text.matchAll(TOKEN_PATTERN)];
+    const terms = tokens.map(token => createTerm(token, context));
     return {
         isEmpty: terms.length === 0,
         matches: asset => terms.every(term => term(asset))

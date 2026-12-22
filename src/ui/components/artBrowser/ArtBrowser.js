@@ -3,6 +3,7 @@ import platform from '../../../shared/platformAdapter.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import { parseArtQuery } from '../../../domain/artLibrary/artQuery.js';
+import { countArtUsage } from '../../../domain/artLibrary/artUsage.js';
 import { getArtSorts } from './artSorts.js';
 import { imageCountLabel } from './imageCountLabel.js';
 import '../artGrid/ArtGrid.js';
@@ -23,6 +24,7 @@ function addRootErrorMessage(error) {
 
 export default class ArtBrowser extends ReactiveComponent {
     shown = [];
+    usage = new Map();
     #opening = null;
 
     get grid() { return this.querySelector('cm-art-grid'); }
@@ -94,9 +96,11 @@ export default class ArtBrowser extends ReactiveComponent {
         });
     }
 
-    activate() {
+    async activate() {
         this.#opening ??= this.open();
-        void this.#opening.then(() => artLibrary.scanAll());
+        if (!await this.#opening) return;
+        this.refresh();
+        await artLibrary.scanAll();
     }
 
     async open() {
@@ -106,14 +110,14 @@ export default class ArtBrowser extends ReactiveComponent {
         } catch (error) {
             report('open', error);
             this.showEmptyState(L`The art library could not be loaded.`, false);
-            return;
+            return false;
         } finally {
             this.loader.hidden = true;
         }
         this.watch('library', artLibrary, ['assets', 'roots'], () => this.refresh());
         const { indexer } = artLibrary;
         this.watch('indexer', indexer, 'progress', () => this.updateProgress());
-        this.refresh();
+        return true;
     }
 
     get sort() {
@@ -127,12 +131,15 @@ export default class ArtBrowser extends ReactiveComponent {
     }
 
     refresh() {
-        const query = parseArtQuery(this.searchInput.value);
+        this.usage = countArtUsage(activeProject.cards);
+        const query = parseArtQuery(this.searchInput.value, { usage: this.usage });
         this.shown = artLibrary.assets.filter(query.matches).sort(this.sort.compare);
         this.grid.show(this.shown);
         this.updateEmptyState();
         this.updateStatus();
-        this.emit('cm-art-browser-refresh', { selection: this.selection });
+        this.emit('cm-art-browser-refresh', {
+            selection: this.selection, usage: this.usage
+        });
     }
 
     updateEmptyState() {

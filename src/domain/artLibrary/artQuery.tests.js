@@ -10,7 +10,9 @@ function asset(path, data = {}) {
     return result;
 }
 
-const elf = asset('Forests/elf.jpg', { artist: 'Jane Doe', tags: ['elf', 'green'] });
+const elf = asset('Forests/elf.jpg', {
+    artist: 'Jane Doe', tags: ['elf', 'green'], hash: 'elf-hash'
+});
 const dragon = asset('Mountains/dragon.png', { platform: 'ArtStation', tags: ['red'] });
 const sketch = asset('sketch.webp');
 const all = [elf, dragon, sketch];
@@ -57,5 +59,13 @@ describe('Art library query', () => {
         const link = asset('link.jpg', { sourceUrl: '', title: 'see https:example' });
         const query = parseArtQuery('https:example');
         expect(query.matches(link)).toBeTrue();
+    });
+
+    it('filters by use in the open project', () => {
+        const usage = new Map([['elf-hash', 2]]);
+        const filter = text => all.filter(parseArtQuery(text, { usage }).matches);
+        expect(filter('is:used')).toEqual([elf]);
+        expect(filter('is:unused')).toEqual([dragon, sketch]);
+        expect(search('is:used')).toEqual([]);
     });
 });

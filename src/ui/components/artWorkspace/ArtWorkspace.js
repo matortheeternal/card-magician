@@ -12,6 +12,7 @@ const L = localize('art-workspace');
 
 export default class ArtWorkspace extends ReactiveComponent {
     selection = [];
+    usage = new Map();
 
     get sidebar() { return this.querySelector('cm-art-sidebar'); }
     get browser() { return this.querySelector('cm-art-browser'); }
@@ -36,7 +37,7 @@ export default class ArtWorkspace extends ReactiveComponent {
     }
 
     bindLibraryEvents() {
-        this.on('cm-art-browser-refresh', ({ detail }) => this.refresh(detail.selection));
+        this.on('cm-art-browser-refresh', ({ detail }) => this.refresh(detail));
         this.on('cm-art-query', ({ detail }) => this.browser.setQuery(detail.query));
         this.on('cm-art-add-root', () => this.browser.addRoot());
         this.on('cm-art-open-root', ({ detail }) => this.openRoot(detail.rootId));
@@ -66,14 +67,16 @@ export default class ArtWorkspace extends ReactiveComponent {
         this.browser.activate();
     }
 
-    refresh(selection) {
-        this.sidebar.update(artLibrary);
+    refresh({ selection, usage }) {
+        this.usage = usage;
+        this.sidebar.update(artLibrary, usage);
         this.select(selection);
     }
 
     select(assets) {
         this.selection = assets;
-        this.details.show(assets, artLibrary.tagCounts.map(([tag]) => tag));
+        const vocabulary = artLibrary.tagCounts.map(([tag]) => tag);
+        this.details.show(assets, vocabulary, this.usage);
     }
 
     findRoot(rootId) {

@@ -32,11 +32,17 @@ function totalSize(assets) {
     return assets.reduce((total, asset) => total + asset.size, 0);
 }
 
-function factLines(assets) {
+function usageLabel(count) {
+    if (!count) return L`Not used in this project`;
+    return count === 1 ? L`Used by 1 card` : L`Used by ${count} cards`;
+}
+
+function factLines(assets, usage) {
     if (assets.length !== 1)
         return [L`${assets.length} images selected`, formatByteSize(totalSize(assets))];
     const [asset] = assets;
-    return [asset.filename, asset.location, describeImage(asset)];
+    const usedBy = usageLabel(usage.get(asset.hash));
+    return [asset.filename, asset.location, describeImage(asset), usedBy];
 }
 
 function createFact(text, tagName, className = '') {
@@ -65,6 +71,7 @@ function selectionKey(assets) {
 
 export default class ArtDetails extends ReactiveComponent {
     assets = [];
+    usage = new Map();
     model = {};
     fields = [];
     #key = null;
@@ -104,9 +111,10 @@ export default class ArtDetails extends ReactiveComponent {
         }
     }
 
-    show(assets, vocabulary) {
+    show(assets, vocabulary, usage = new Map()) {
         const key = selectionKey(assets);
         this.assets = assets;
+        this.usage = usage;
         if (key !== this.#key) {
             this.#key = key;
             this.render();
@@ -156,7 +164,7 @@ export default class ArtDetails extends ReactiveComponent {
     }
 
     renderFacts() {
-        const [title, ...lines] = factLines(this.assets);
+        const [title, ...lines] = factLines(this.assets, this.usage);
         return [
             createFact(title, 'strong'),
             ...lines.map(line => createFact(line, 'small', 'text-muted'))
