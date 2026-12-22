@@ -20,6 +20,10 @@ export function rootMenu(view, root) {
         platform.canOpenFilesExternally
             && { label: L`Open folder`, action: () => view.openRoot(root) },
         { label: L`Rescan`, action: () => artLibrary.scan(root) },
+        {
+            label: L`Find credits…`,
+            action: () => view.findCredits(artLibrary.assetsOf(root))
+        },
         { label: L`Organize…`, action: () => view.organizeRoot(root) },
         { label: L`Conversion policy…`, action: () => view.editPolicy(root) },
         DIVIDER,
@@ -50,6 +54,7 @@ export function selectionMenu(view, assets) {
         },
         ...single ? singleItems(view, single) : [],
         DIVIDER,
+        { label: L`Find credits…`, action: () => view.findCredits(assets) },
         { label: L`Convert…`, action: () => view.convertSelection() },
         DIVIDER,
         { label: L`Ignore`, action: () => view.ignoreSelection() },

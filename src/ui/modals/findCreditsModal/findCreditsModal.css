@@ -1,0 +1,97 @@
+cm-find-credits-modal {
+    .modal-body {
+        display: grid;
+        grid-template-columns: 18rem minmax(0, 1fr);
+        gap: var(--sl-spacing-large);
+        width: min(72rem, 92vw);
+        height: min(40rem, 75vh);
+    }
+
+    .credit-options {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sl-spacing-small);
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .credit-rules {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            padding-block: var(--sl-spacing-2x-small);
+        }
+
+        li > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        small {
+            display: block;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .credit-pattern {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--sl-spacing-x-small);
+
+        form-field {
+            flex: 1;
+        }
+    }
+
+    .credit-results {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .credit-summary {
+        margin: 0 0 var(--sl-spacing-small);
+    }
+
+    .credit-preview {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        border: 1px solid var(--sl-input-border-color);
+        border-radius: var(--sl-input-border-radius-small);
+    }
+
+    table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: var(--sl-font-size-small);
+    }
+
+    th {
+        position: sticky;
+        top: 0;
+        background: var(--sl-color-neutral-50);
+        text-align: start;
+    }
+
+    th:first-child {
+        width: 2rem;
+    }
+
+    th,
+    td {
+        overflow: hidden;
+        padding: var(--sl-spacing-3x-small) var(--sl-spacing-x-small);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    td.credit-replaces {
+        color: var(--sl-color-warning-700);
+    }
+}

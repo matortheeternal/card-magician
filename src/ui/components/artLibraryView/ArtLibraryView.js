@@ -6,6 +6,9 @@ import { executeAction } from '../../systems/actionSystem.js';
 import { openModal } from '../../modals/modalManager.js';
 import { runArtOperation } from './runArtOperation.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
+import {
+    loadCreditRules
+} from '../../../domain/artLibrary/credits/creditRulePreferences.js';
 import { rootMenu, selectionMenu } from './artMenus.js';
 import '../contextMenu/contextMenu.js';
 import '../artSidebar/ArtSidebar.js';
@@ -142,6 +145,10 @@ export default class ArtLibraryView extends ReactiveComponent {
         await executeAction('create-cards', cards);
         this.workspaceTabs.show('cards');
         await executeAction('reveal-card', cards[0]);
+    }
+
+    async findCredits(assets) {
+        openModal('cm-find-credits-modal', { assets, rules: await loadCreditRules() });
     }
 
     convertSelection() {

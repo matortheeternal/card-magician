@@ -5,8 +5,6 @@ const REGEX_SPECIAL = /[.*+?^${}()|[\]\\]/g;
 const ANY_TEXT = '.*?';
 const CLEANERS = { title: displayText, artist: displayName, platform: displayText };
 
-export const CREDIT_PATTERN_TOKENS = ['title', 'artist', 'platform', '*'];
-
 function escapeLiteral(text) {
     return text.replace(REGEX_SPECIAL, '\\$&');
 }
