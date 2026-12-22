@@ -99,6 +99,10 @@ export function determineImageType(data) {
     throw new Error('Unknown image type');
 }
 
+export function imageMimeTypeForData(data) {
+    return detectImageFormat(data)?.mimeType ?? null;
+}
+
 export function imageExtensionForData(data, fallback = '.jpg') {
     if (!data) return fallback;
     return detectImageFormat(data)?.extension ?? fallback;

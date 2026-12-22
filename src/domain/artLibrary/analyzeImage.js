@@ -1,15 +1,8 @@
+import { hashBytes } from './hashBytes.js';
+
 const THUMBNAIL_SIZE = 384;
 const THUMBNAIL_QUALITY = 0.85;
 
-function toHex(buffer) {
-    return [...new Uint8Array(buffer)]
-        .map(byte => byte.toString(16).padStart(2, '0'))
-        .join('');
-}
-
-async function hashBytes(bytes) {
-    return toHex(await crypto.subtle.digest('SHA-256', bytes));
-}
 
 function thumbnailSize(width, height) {
     const scale = Math.min(1, THUMBNAIL_SIZE / Math.max(width, height));

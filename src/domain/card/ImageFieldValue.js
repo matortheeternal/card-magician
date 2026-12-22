@@ -1,13 +1,15 @@
 import { getImageSize } from '../../shared/imageUtils.js';
 import ImageCrop from './ImageCrop.js';
+import ImageSource from './ImageSource.js';
 import { createURL } from '../../ui/systems/objectUrlSystem.js';
 
 export default class ImageFieldValue {
-    constructor(imageUrl = null, width = 0, height = 0, crop) {
+    constructor(imageUrl = null, width = 0, height = 0, crop, source = null) {
         this.imageUrl = imageUrl;
         this.width = width;
         this.height = height;
         this.crop = crop || new ImageCrop();
+        this.source = source;
     }
 
     static async fromFile(file, aspectRatio) {
@@ -24,7 +26,8 @@ export default class ImageFieldValue {
             data.imageUrl,
             data.width || 0,
             data.height || 0,
-            ImageCrop.load(data)
+            ImageCrop.load(data),
+            ImageSource.load(data.source)
         );
     }
 
@@ -37,8 +40,13 @@ export default class ImageFieldValue {
         return {
             width: this.width,
             height: this.height,
-            ...this.crop.save()
+            ...this.crop.save(),
+            ...this.saveSource()
         };
+    }
+
+    saveSource() {
+        return this.source ? { source: this.source.save() } : {};
     }
 
     clone() {
@@ -46,7 +54,8 @@ export default class ImageFieldValue {
             this.imageUrl,
             this.width,
             this.height,
-            this.crop.clone()
+            this.crop.clone(),
+            this.source
         );
         clone.scale = this.scale;
         clone.dirty = true;
