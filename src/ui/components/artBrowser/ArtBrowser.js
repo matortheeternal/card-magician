@@ -24,6 +24,7 @@ function addRootErrorMessage(error) {
 
 export default class ArtBrowser extends ReactiveComponent {
     shown = [];
+    matchCount = 0;
     usage = new Map();
     #opening = null;
     #usageRequest = 0;
@@ -111,7 +112,7 @@ export default class ArtBrowser extends ReactiveComponent {
         } finally {
             this.loader.hidden = true;
         }
-        this.watch('library', artLibrary, ['assets', 'roots'], () => this.refresh());
+        this.watch('library', artLibrary, ['assets', 'roots'], () => this.update());
         const { indexer } = artLibrary;
         this.watch('indexer', indexer, 'progress', () => this.updateProgress());
         return true;
@@ -132,13 +133,23 @@ export default class ArtBrowser extends ReactiveComponent {
         const usage = await findArtUsage(activeProject.cards, artLibrary.assets);
         if (request !== this.#usageRequest) return;
         this.usage = usage;
-        this.refresh();
+        this.update();
     }
 
-    refresh() {
+    update() {
+        this.refresh(new Set(this.shown));
+    }
+
+    refresh(kept = new Set()) {
         const query = parseArtQuery(this.searchInput.value, { usage: this.usage });
-        this.shown = artLibrary.assets.filter(query.matches).sort(this.sort.compare);
-        this.grid.show(this.shown);
+        const unmatched = new Set(artLibrary.assets.filter(asset => {
+            return kept.has(asset) && !query.matches(asset);
+        }));
+        this.shown = artLibrary.assets
+            .filter(asset => unmatched.has(asset) || query.matches(asset))
+            .sort(this.sort.compare);
+        this.matchCount = this.shown.length - unmatched.size;
+        this.grid.show(this.shown, unmatched);
         this.updateEmptyState();
         this.updateStatus();
         this.emit('cm-art-browser-refresh', {
@@ -167,7 +178,9 @@ export default class ArtBrowser extends ReactiveComponent {
     updateStatus() {
         const total = artLibrary.assets.length;
         const { length } = this.selection;
-        const parts = [L`Showing ${this.shown.length} / ${imageCountLabel(total)}`];
+        const parts = [L`Showing ${this.matchCount} / ${imageCountLabel(total)}`];
+        const unmatched = this.shown.length - this.matchCount;
+        if (unmatched) parts.push(L`${unmatched} no longer match`);
         if (length) parts.push(L`${length} selected`);
         this.statusText.textContent = parts.join(' · ');
     }
