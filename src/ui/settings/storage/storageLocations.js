@@ -7,6 +7,7 @@ import ClearableLocation from './ClearableLocation.js';
 import ImageCacheLocation from './ImageCacheLocation.js';
 import CardClipboardLocation from './CardClipboardLocation.js';
 import ExtensionsLocation from './ExtensionsLocation.js';
+import platform from '../../../shared/platformAdapter.js';
 
 const L = localize('storage-settings');
 
@@ -18,6 +19,26 @@ function cardReaderLocations() {
 function gameCacheLocations() {
     const locations = window.activeGame?.cacheLocations ?? [];
     return locations.map(location => new ClearableLocation(location));
+}
+
+function artLibraryLocations() {
+    if (!platform.canManageArtLibrary) return [];
+    return [
+        new StorageLocation({
+            id: 'art-library',
+            label: L`Art library`,
+            description: L`Folders, tags, and credits of your art library. The images
+                themselves stay in their own folders.`,
+            segments: ['art-library', 'assets']
+        }),
+        new ClearableLocation({
+            id: 'art-thumbnails',
+            label: L`Art thumbnails`,
+            description: L`Small previews of art library images. Clearing them is safe:
+                they are rebuilt as images are displayed.`,
+            segments: ['art-library', 'thumbs']
+        })
+    ];
 }
 
 export function createStorageLocations() {
@@ -32,6 +53,7 @@ export function createStorageLocations() {
         }),
         ...cardReaderLocations(),
         ...gameCacheLocations(),
+        ...artLibraryLocations(),
         new ExtensionsLocation({
             id: 'extensions',
             label: L`Extensions`,
