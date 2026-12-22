@@ -85,6 +85,23 @@ describe('Finding art credits', () => {
         expect(proposal.sources.artist.id).toBe('manual');
     });
 
+    it('credits images that match an artwork on an art source', () => {
+        const image = asset('621597467_18093217937477902_n.jpg');
+        const art = {
+            title: '', artist: 'mgonzalezart', platform: 'Instagram',
+            url: 'https://www.instagram.com/mgonzalezart/p/CxZhTeQLODp/'
+        };
+        const context = {
+            knownArtists: new KnownArtists(),
+            imageMatches: new Map([[image.id, art]])
+        };
+        const rules = new CreditRuleSet().enabledRules;
+        const [proposal] = findCredits([image], rules, context);
+        expect(proposal.credits).toEqual({
+            artist: 'mgonzalezart', platform: 'Instagram', sourceUrl: art.url
+        });
+    });
+
     it('uses the first enabled rule that finds each credit', () => {
         const rules = new CreditRuleSet();
         expect(rules.addPattern('{artist} - {title}')).toBeTrue();
@@ -107,9 +124,10 @@ describe('Credit rule sets', () => {
         expect(restored.entries.map(({ rule, enabled }) => [rule.id, enabled])).toEqual([
             ['pattern:{title}_{*}_{artist}', true],
             ['deviantart', true],
+            ['title-artist', false],
+            ['aether-index', true],
             ['artstation', true],
-            ['known-artists', true],
-            ['title-artist', false]
+            ['known-artists', true]
         ]);
         expect(restored.artists).toEqual(['Dylan Cole']);
         restored.removePattern('pattern:{title}_{*}_{artist}');

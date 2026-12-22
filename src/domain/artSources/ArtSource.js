@@ -22,6 +22,10 @@ export default class ArtSource {
         throw new Error(`${this.constructor.name} does not implement search`);
     }
 
+    async match() {
+        throw new Error(`${this.constructor.name} does not implement match`);
+    }
+
     async status() {
         throw new Error(`${this.constructor.name} does not implement status`);
     }

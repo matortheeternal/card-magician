@@ -51,4 +51,24 @@ describe('aether-index art source', () => {
         expect(result.url).toBe('');
         expect(result.artistUrl).toBe('');
     });
+
+    it('matches perceptual hashes to artworks', async () => {
+        const { source, requests } = sourceAnswering({
+            matches: [{
+                hash: 'aa', results: [{
+                    id: 'qA8GE2', title: 'Dragon Rider', artist: 'Alexandr Elichev',
+                    url: 'https://www.artstation.com/artwork/qA8GE2',
+                    platform: 'artstation', distance: 2
+                }]
+            }, { hash: 'bb', results: [] }]
+        });
+        const matches = await source.match(['aa', 'bb']);
+        expect(requests[0]).toEqual({
+            url: 'http://localhost:8080/api/match',
+            options: { method: 'POST', body: { hashes: ['aa', 'bb'] } }
+        });
+        expect(matches[0][0].art.artist).toBe('Alexandr Elichev');
+        expect(matches[0][0].distance).toBe(2);
+        expect(matches[1]).toEqual([]);
+    });
 });

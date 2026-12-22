@@ -13,7 +13,7 @@ function deviationUrl(id) {
     return `https://www.deviantart.com/deviation/${parseInt(id, 36)}`;
 }
 
-function matchDeviantArt(stem) {
+function matchDeviantArt({ stem }) {
     const match = DEVIANTART_NAME.exec(stem);
     if (!match) return null;
     const [, title, handle, id] = match;
@@ -32,7 +32,7 @@ function slugArtist(words, knownArtists) {
     return { name: displayText(words.slice(0, count).join(' ')), count };
 }
 
-function matchArtStation(stem, { knownArtists }) {
+function matchArtStation({ stem }, { knownArtists }) {
     if (!SLUG_NAME.test(stem)) return null;
     const words = stem.split('-');
     const { name, count } = slugArtist(words, knownArtists);
@@ -43,16 +43,23 @@ function matchArtStation(stem, { knownArtists }) {
     };
 }
 
-function matchTitleArtist(stem) {
+function matchTitleArtist({ stem }) {
     if (!CASED_OR_SPACED.test(stem)) return null;
     const match = TITLE_ARTIST_NAME.exec(stem);
     if (!match || HEX_ID.test(match[1])) return null;
     return { title: displayText(match[1]), artist: displayName(match[2]) };
 }
 
-function matchKnownArtist(stem, { knownArtists }) {
+function matchKnownArtist({ stem }, { knownArtists }) {
     const artist = knownArtists.findIn(stem);
     return artist ? { artist } : null;
+}
+
+function matchImage(asset, { imageMatches }) {
+    const art = imageMatches?.get(asset.id);
+    if (!art) return null;
+    const { title, artist, platform, url } = art;
+    return { title, artist, platform, sourceUrl: url };
 }
 
 export function getBuiltInCreditRules() {
@@ -61,6 +68,17 @@ export function getBuiltInCreditRules() {
         name: L`DeviantArt downloads`,
         example: 'title_by_artist_d1a2b3c-pre.jpg',
         match: matchDeviantArt
+    }, {
+        id: 'title-artist',
+        name: L`Title, then artist`,
+        example: 'Title - Artist.jpg, TitleWords-ArtistName.png',
+        match: matchTitleArtist
+    }, {
+        id: 'aether-index',
+        name: L`Same image on aether-index`,
+        example: L`Recognizes the picture itself, whatever the file is called`,
+        usesImageMatches: true,
+        match: matchImage
     }, {
         id: 'known-artists',
         name: L`Artists already in your library`,
@@ -71,10 +89,5 @@ export function getBuiltInCreditRules() {
         name: L`ArtStation downloads`,
         example: 'artist-name-artwork-title.jpg',
         match: matchArtStation
-    }, {
-        id: 'title-artist',
-        name: L`Title, then artist`,
-        example: 'Title - Artist.jpg, TitleWords-ArtistName.png',
-        match: matchTitleArtist
     }];
 }

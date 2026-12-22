@@ -38,7 +38,7 @@ export function createPatternRule(pattern) {
         name: pattern,
         pattern,
         isPattern: true,
-        match: stem => {
+        match: ({ stem }) => {
             const groups = expression?.exec(stem)?.groups;
             return groups ? cleanGroups(groups) : null;
         }

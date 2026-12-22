@@ -34,7 +34,7 @@ function propose(asset, rules, context) {
     const chosen = context.manual?.get(asset.id);
     if (chosen) fill(proposal, chosen, manualRule(), true);
     for (const rule of rules) {
-        const found = rule.match(asset.stem, context);
+        const found = rule.match(asset, context);
         if (found) fill(proposal, found, rule, context.overwrite);
     }
     return withoutUnchanged(proposal);
