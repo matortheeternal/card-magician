@@ -544,7 +544,7 @@ describe('Card editing', () => {
         expect(label.hasAttribute('title')).toBeFalse();
         const cardGroup = parentProblemRow(result);
         expect(cardGroup.querySelector('.problem-label').textContent).toBe('Flagged');
-        expect(cardGroup.querySelector('img').src).toContain('/single/u.png');
+        expect(cardGroup.querySelector('img').src).toContain('/single/u.webp');
         const inspection = parentProblemRow(cardGroup);
         expect(inspection.textContent).toBe('“Enters the battlefield”');
         const wording = parentProblemRow(inspection);
