@@ -60,6 +60,7 @@ front:
   centerText: never
   citationStyle: italic
   mutateStyle: auto
+  watermarkStyle: auto
   commonSymbolStyle: standard
 notes: ""
 tags: []
