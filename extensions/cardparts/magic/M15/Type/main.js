@@ -3,6 +3,14 @@ const L = localize('module-M15-face-symbol');
 export default class TypeModule extends CardMagicianModule {
     static createFields() {
         return [
+            {
+                id: 'typeLine',
+                type: 'typeLine',
+                label: L`Type`,
+                superTypeField: 'superType',
+                subTypeField: 'subType',
+                virtual: true
+            },
             { id: 'superType', label: L`Super Type` },
             { id: 'subType', label: L`Sub Type` }
         ];

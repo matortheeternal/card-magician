@@ -35,6 +35,7 @@ export function isMissing(value) {
 
 export function initializeFields(fields, obj = {}) {
     for (const field of fields) {
+        if (field.virtual) continue;
         if (!isMissing(obj[field.id])) continue;
         obj[field.id] = getDefaultValue(field);
     }

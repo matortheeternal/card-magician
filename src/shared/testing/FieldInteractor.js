@@ -14,6 +14,8 @@ export const CARD_FACE_FORM = 0;
 export const CARD_PROPERTIES = 1;
 export const SETTINGS = 2;
 
+const TYPE_LINE_FIELDS = new Set(['superType', 'subType']);
+
 export default class FieldInteractor {
     constructor(fieldId, options = {}) {
         this.fieldId = fieldId;
@@ -31,9 +33,15 @@ export default class FieldInteractor {
     get formField() {
         if (!this._formField?.parentElement)
             this._formField = null;
-        return this._formField ||= document.querySelector(
+        this._formField ||= document.querySelector(
             `${this.formSelector} ${this.fieldSelector}`
         );
+        if (!this._formField && TYPE_LINE_FIELDS.has(this.fieldId)) {
+            this._formField = document.querySelector(
+                `${this.formSelector} form-field[field-id="typeLine"]`
+            );
+        }
+        return this._formField;
     }
 
     get exists() {
@@ -57,11 +65,21 @@ export default class FieldInteractor {
                 resolve,
                 { once: true }
             );
+            if (this.formField.fieldId === 'typeLine' && this.fieldId === 'superType') {
+                this.fieldElement.inputSuperType(value);
+                return;
+            }
+            if (this.formField.fieldId === 'typeLine' && this.fieldId === 'subType') {
+                this.fieldElement.inputSubType(value);
+                return;
+            }
             this.fieldElement.inputValue(value);
         });
     }
 
     get value() {
+        if (this.formField.fieldId === 'typeLine' && TYPE_LINE_FIELDS.has(this.fieldId))
+            return this.fieldElement.value?.[this.fieldId];
         return this.fieldElement.value;
     }
 

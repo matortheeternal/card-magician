@@ -4,7 +4,7 @@ const matchFields = ['superType', 'subType'];
 const whitespace = /\s+/u;
 
 export function isAutoTemplateField(fieldId) {
-    return matchFields.includes(fieldId);
+    return matchFields.includes(fieldId) || fieldId === 'typeLine';
 }
 
 function getWords(value) {
@@ -12,7 +12,7 @@ function getWords(value) {
 }
 
 function getMatchScore(rule, face) {
-    if (!rule || Object.keys(rule).some(key => !isAutoTemplateField(key))) return 0;
+    if (!rule || Object.keys(rule).some(key => !matchFields.includes(key))) return 0;
     let score = 0;
     for (const [field, required] of Object.entries(rule)) {
         if (!Array.isArray(required) || !required.length) return 0;

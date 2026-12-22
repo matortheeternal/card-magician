@@ -18,6 +18,7 @@ import MakeManaCostAdapter from './domain/ManaCostAdapter.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 import ColorIdentity from './domain/ColorIdentity.js';
 import OracleAssistance from './domain/OracleAssistance.js';
+import MagicTypeLineAssistance from './domain/typeLine/MagicTypeLineAssistance.js';
 import mtg from './domain/hljsMtg.js';
 import { entriesFor } from './domain/projectMechanics.js';
 import baseCardFields from './baseCardFields.js';
@@ -56,6 +57,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.typographicQuotes = typographicQuotes;
         this.convertQuotesWithState = convertQuotesWithState;
         this.oracleAssistance = new OracleAssistance();
+        this.typeLineAssistance = new MagicTypeLineAssistance();
         this.tagRelationships = {
             canonicalTag, effectiveTags, equivalentTags, inheritedTagSources, specificTags
         };

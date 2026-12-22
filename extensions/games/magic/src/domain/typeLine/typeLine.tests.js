@@ -1,0 +1,172 @@
+import { ManaCost } from 'mana-scribe';
+import MagicTypeLineAssistance from './MagicTypeLineAssistance.js';
+import {
+    formatTypeLine,
+    normalizeTypeLineInput,
+    parseTypeLine,
+    toggleSuperTypeToken
+} from './typeLineParser.js';
+
+describe('Magic type line assistance', () => {
+    const assistance = new MagicTypeLineAssistance();
+
+    it('orders Artifact before Creature and Enchantment before Creature', () => {
+        const artifactCreature = toggleSuperTypeToken('Creature', 'Artifact');
+        expect(artifactCreature).toBe('Artifact Creature');
+
+        const legendaryArtifactCreature = toggleSuperTypeToken(
+            artifactCreature, 'Legendary'
+        );
+        expect(legendaryArtifactCreature).toBe('Legendary Artifact Creature');
+
+        const enchantmentCreature = toggleSuperTypeToken('Creature', 'Enchantment');
+        expect(enchantmentCreature).toBe('Enchantment Creature');
+    });
+
+    it('normalizes hyphen separators and parses superType and subType', () => {
+        expect(normalizeTypeLineInput('Creature - ')).toBe('Creature — ');
+        expect(normalizeTypeLineInput('Creature -- Elf')).toBe('Creature — Elf');
+        expect(parseTypeLine('Legendary Creature — Elf Druid')).toEqual({
+            superType: 'Legendary Creature',
+            subType: 'Elf Druid',
+            hasSeparator: true
+        });
+        expect(formatTypeLine('Instant', '')).toBe('Instant');
+        expect(formatTypeLine('Basic Land', 'Forest')).toBe('Basic Land — Forest');
+    });
+
+    it('auto-fills required card types when selecting subtypes', () => {
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Elf' }))
+            .toEqual({ superType: 'Creature', subType: 'Elf' });
+
+        expect(assistance.applyChoice(
+            'Kindred Instant', '', { kind: 'sub', value: 'Elf' }
+        )).toEqual({ superType: 'Kindred Instant', subType: 'Elf' });
+
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Vehicle' }))
+            .toEqual({ superType: 'Artifact', subType: 'Vehicle' });
+
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Construct' }))
+            .toEqual({ superType: 'Artifact Creature', subType: 'Construct' });
+
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Golem' }))
+            .toEqual({ superType: 'Artifact Creature', subType: 'Golem' });
+
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Saga' }))
+            .toEqual({ superType: 'Enchantment', subType: 'Saga' });
+
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Forest' }))
+            .toEqual({ superType: 'Land', subType: 'Forest' });
+
+        expect(assistance.applyChoice('', '', { kind: 'sub', value: 'Siege' }))
+            .toEqual({ superType: 'Battle', subType: 'Siege' });
+    });
+
+    it('excludes Golem and Construct from plain Artifact suggestions', () => {
+        const result = assistance.getSuggestions({
+            face: {},
+            superType: 'Artifact',
+            subType: ''
+        });
+        const artifactSection = result.sections.find(s => s.id === 'subtypes-artifact');
+        const labels = artifactSection.items.map(item => item.value);
+        expect(labels).toContain('Equipment');
+        expect(labels).toContain('Vehicle');
+        expect(labels).not.toContain('Golem');
+        expect(labels).not.toContain('Construct');
+    });
+
+    it('includes Golem and Construct for Artifact Creatures', () => {
+        const result = assistance.getSuggestions({
+            face: {},
+            superType: 'Artifact Creature',
+            subType: ''
+        });
+        const raceSection = result.sections.find(s => s.id === 'creature-race');
+        const labels = raceSection.items.map(item => item.value);
+        expect(labels).toContain('Construct');
+        expect(labels).toContain('Golem');
+    });
+
+    it('uses the card face color to prioritize spellcaster and race choices', () => {
+        const blueFace = { manaCost: ManaCost.parse('{1}{U}') };
+        const blueResult = assistance.getSuggestions({
+            face: blueFace,
+            superType: 'Creature',
+            subType: ''
+        });
+        const blueClasses = blueResult.sections
+            .find(s => s.id === 'creature-class').items.map(i => i.value);
+        expect(blueClasses[0]).toBe('Wizard');
+
+        const blackFace = { manaCost: ManaCost.parse('{1}{B}') };
+        const blackResult = assistance.getSuggestions({
+            face: blackFace,
+            superType: 'Creature',
+            subType: ''
+        });
+        const blackClasses = blackResult.sections
+            .find(s => s.id === 'creature-class').items.map(i => i.value);
+        expect(blackClasses[0]).toBe('Warlock');
+
+        const greenFace = { manaCost: ManaCost.parse('{1}{G}') };
+        const greenBasic = assistance.getSuggestions({
+            face: greenFace,
+            superType: 'Basic',
+            subType: ''
+        });
+        const basicLands = greenBasic.sections
+            .find(s => s.id === 'basic-lands').items.map(i => i.subType);
+        expect(basicLands[0]).toBe('Forest');
+    });
+
+    it('surfaces subtypes already used in the active project', () => {
+        const project = {
+            cards: [
+                { front: { superType: 'Creature', subType: 'Otter' } },
+                { front: { superType: 'Creature', subType: 'Otter Wizard' } }
+            ]
+        };
+        const result = assistance.getSuggestions({
+            face: {},
+            superType: 'Creature',
+            subType: '',
+            project
+        });
+        const projectSection = result.sections.find(s => s.id === 'project-subtypes');
+        expect(projectSection.items.map(i => i.value)).toEqual(['Otter', 'Wizard']);
+
+        expect(assistance.applyChoice(
+            '', '', { kind: 'sub', value: 'Otter' }, { project }
+        )).toEqual({ superType: 'Creature', subType: 'Otter' });
+    });
+
+    it('filters live when typing and replaces the partial token on selection', () => {
+        const filtered = assistance.getSuggestions({
+            face: {},
+            superType: 'veh',
+            subType: '',
+            query: 'veh'
+        });
+        const matches = filtered.sections[0].items.map(i => i.value);
+        expect(matches).toContain('Vehicle');
+
+        const applied = assistance.applyChoice(
+            'veh', '', { kind: 'sub', value: 'Vehicle' }, { query: 'veh' }
+        );
+        expect(applied).toEqual({ superType: 'Artifact', subType: 'Vehicle' });
+    });
+
+    it('highlights likely types when Legendary is selected without a base type', () => {
+        const result = assistance.getSuggestions({
+            face: {},
+            superType: 'Legendary',
+            subType: ''
+        });
+        const types = result.sections.find(s => s.id === 'types').items;
+        const creature = types.find(i => i.value === 'Creature');
+        const instant = types.find(i => i.value === 'Instant');
+        expect(creature.suggested).toBeTrue();
+        expect(instant.dimmed).toBeTrue();
+    });
+});

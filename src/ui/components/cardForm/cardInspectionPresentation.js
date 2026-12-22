@@ -48,7 +48,8 @@ export default function presentInspections(findings, fields, summary) {
     for (const { fieldElement, model, fieldId } of fields) {
         if (!fieldElement?.setInspectionFindings) continue;
         if (fieldElement.hidden) continue;
-        const warnings = byFace.get(model)?.get(fieldId) ?? [];
+        const targetIds = fieldElement.fieldIds ?? [fieldId];
+        const warnings = targetIds.flatMap(id => byFace.get(model)?.get(id) ?? []);
         fieldElement.setInspectionFindings(warnings);
         for (const warning of warnings) unplaced.delete(warning);
     }
