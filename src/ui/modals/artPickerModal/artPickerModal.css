@@ -1,0 +1,15 @@
+cm-art-picker-modal {
+    .modal-body {
+        width: min(64rem, 85vw);
+        height: min(40rem, 75vh);
+        padding: 0;
+    }
+
+    cm-art-browser {
+        flex: 1;
+    }
+
+    [data-click-action="browseFiles"] {
+        margin-inline-end: auto;
+    }
+}

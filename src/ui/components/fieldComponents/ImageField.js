@@ -2,8 +2,13 @@ import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import { emit } from '../../../shared/htmlUtils.js';
-import { openModal } from '../../modals/modalManager.js';
+import platform from '../../../shared/platformAdapter.js';
+import { getActiveModal, openModal } from '../../modals/modalManager.js';
+import { createArtImageValue } from '../../../domain/artLibrary/artImageValue.js';
+import { artCreditChanges } from '../../../domain/card/artCards.js';
 import imageFieldHtml from './imageField.html.js';
+
+const L = localize('image-field');
 
 function computePreviewSize(srcW, srcH, maxW, maxH) {
     const widthRatio = maxW / srcW;
@@ -108,9 +113,18 @@ export default class ImageField extends FieldComponent {
         updateCropRegion(this.value, img, cropRegion);
     }
 
+    get aspectRatio() {
+        return this.field.disableCrop ? null : this.field.aspectRatio;
+    }
+
+    get usesArtLibrary() {
+        return this.field.role === 'art'
+            && platform.canManageArtLibrary
+            && !getActiveModal();
+    }
+
     createImageValue(file) {
-        const aspectRatio = this.field.disableCrop ? null : this.field.aspectRatio;
-        return ImageFieldValue.fromFile(file, aspectRatio);
+        return ImageFieldValue.fromFile(file, this.aspectRatio);
     }
 
     async getChangedValue(event) {
@@ -121,9 +135,46 @@ export default class ImageField extends FieldComponent {
     }
 
     selectImage() {
+        if (this.usesArtLibrary) return this.chooseArt();
+        return this.browseFiles();
+    }
+
+    browseFiles() {
         const fileInput = this.querySelector('input[type="file"]');
         fileInput.click();
         return true;
+    }
+
+    chooseArt() {
+        openModal('cm-art-picker-modal', {
+            onChoose: asset => this.useArt(asset),
+            onBrowseFiles: () => this.browseFiles()
+        });
+        return true;
+    }
+
+    async useArt(asset) {
+        try {
+            const value = await createArtImageValue(asset, this.aspectRatio);
+            this.replaceImage(value);
+            this.creditArt(value.source);
+        } catch (error) {
+            toast.warning(L`Could not use ${asset.filename}: ${error.message}`);
+        }
+    }
+
+    replaceImage(newValue) {
+        const oldValue = this.value;
+        this.value = newValue;
+        emit(this, 'cm-field-changed', { fieldId: this.field.id, oldValue, newValue });
+    }
+
+    creditArt(source) {
+        for (const change of artCreditChanges(activeGame, this.model, source)) {
+            this.model[change.fieldId] = change.newValue;
+            changed(this.model, change.fieldId);
+            emit(this, 'cm-field-changed', change);
+        }
     }
 
     clear() {
@@ -177,10 +228,7 @@ export default class ImageField extends FieldComponent {
             return item.kind === 'file' && item.type.startsWith('image');
         });
         if (!item) return;
-        const oldValue = this.value;
-        const newValue = await this.createImageValue(item.getAsFile());
-        this.value = newValue;
-        emit(this, 'cm-field-changed', { fieldId: this.field.id, oldValue, newValue });
+        this.replaceImage(await this.createImageValue(item.getAsFile()));
     }
 }
 
