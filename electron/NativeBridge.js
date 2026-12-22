@@ -6,6 +6,7 @@ import FileWatchSet from '../host/FileWatchSet.js';
 import { launchSvgEditor } from './launchSvgEditor.js';
 import CardReaderService from './CardReaderService.js';
 import FileSystem from '../host/FileSystem.js';
+import { hashFile, scanImageFolder } from '../host/imageFolder.js';
 import Storage from '../host/Storage.js';
 import ExtensionRegistry from './ExtensionRegistry.js';
 import RemoteServer from './RemoteServer.js';
@@ -123,6 +124,9 @@ export default class NativeBridge {
             clearStoredData: () => this.storage.clear(),
             openUrl: url => this.openUrl(url),
             open: filename => this.openPath(filename),
+            scanImageFolder: folder => scanImageFolder(this.files.absolute(folder)),
+            hashFile: filename => hashFile(this.files.absolute(filename)),
+            trashItem: filename => shell.trashItem(this.files.absolute(filename)),
             openSvgEditor: (executable, filename) => {
                 return launchSvgEditor(executable, this.files.absolute(filename));
             },

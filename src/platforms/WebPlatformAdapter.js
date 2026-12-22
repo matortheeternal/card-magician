@@ -109,6 +109,22 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return false;
     }
 
+    get canManageArtLibrary() {
+        return false;
+    }
+
+    scanImageFolder(folder) {
+        return unsupported('Scanning art folders');
+    }
+
+    hashFile(filename) {
+        return unsupported('Hashing art files');
+    }
+
+    trashItem(filename) {
+        return unsupported('Moving files to the trash');
+    }
+
     get canUseRenderWorkers() {
         return false;
     }

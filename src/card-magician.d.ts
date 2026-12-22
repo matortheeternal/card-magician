@@ -115,5 +115,5 @@ export type DialogService = {
     prompt(message: string, options?: DialogOptions): Promise<string | null>;
 };
 export type {
-    DirectoryEntry, DiskUsage, FileStats, PathParts
+    DirectoryEntry, DiskUsage, FileStats, PathParts, ScannedImage
 } from './platforms/PlatformAdapter.js';

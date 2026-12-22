@@ -50,6 +50,22 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return true;
     }
 
+    get canManageArtLibrary() {
+        return true;
+    }
+
+    scanImageFolder(folder) {
+        return call('scanImageFolder', folder);
+    }
+
+    hashFile(filename) {
+        return call('hashFile', filename);
+    }
+
+    trashItem(filename) {
+        return call('trashItem', filename);
+    }
+
     get canUseRenderWorkers() {
         return typeof native.onRenderJob === 'function';
     }

@@ -3,6 +3,7 @@ declare global {
     type FileStats = import('./card-magician.js').FileStats;
     type DiskUsage = import('./card-magician.js').DiskUsage;
     type PathParts = import('./card-magician.js').PathParts;
+    type ScannedImage = import('./card-magician.js').ScannedImage;
     type Category = import('./card-magician.js').Category;
     type StatisticsDimension = import('./card-magician.js').StatisticsDimension;
     type StatisticsField = import('./card-magician.js').StatisticsField;

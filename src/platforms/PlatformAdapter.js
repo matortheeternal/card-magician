@@ -40,6 +40,15 @@
  */
 
 /**
+ * An image file found by scanning a folder.
+ *
+ * @typedef {object} ScannedImage
+ * @property {string} path Path relative to the scanned folder, using forward slashes.
+ * @property {number} size Size in bytes.
+ * @property {number} modifiedAt Modification time in milliseconds since the Unix epoch.
+ */
+
+/**
  * A named group of file extensions displayed in a native file dialog.
  *
  * @typedef {object} FileDialogFilter
@@ -407,6 +416,56 @@ export default class PlatformAdapter {
      */
     get canDelayClose() {
         throw new Error('canDelayClose must be implemented');
+    }
+
+    /**
+     * Whether this host can manage the art library: scan, hash, and trash image
+     * files in folders the user chooses anywhere on the host.
+     *
+     * @abstract
+     * @returns {boolean} True when the art library is supported.
+     */
+    get canManageArtLibrary() {
+        throw new Error('canManageArtLibrary must be implemented');
+    }
+
+    /**
+     * Lists the image files inside a folder and its descendants. Entries whose
+     * path contains a hidden (dot-prefixed) component are skipped, as are files
+     * that disappear or cannot be inspected during the scan.
+     *
+     * @abstract
+     * @param {string} folder Folder to scan.
+     * @returns {Promise<ScannedImage[]>} Images found, in no particular order.
+     * @throws {Error} Rejects if the folder is missing or cannot be read.
+     */
+    scanImageFolder(folder) {
+        throw new Error('scanImageFolder must be implemented');
+    }
+
+    /**
+     * Computes the SHA-256 hash of a file's contents.
+     *
+     * @abstract
+     * @param {string} filename File to hash.
+     * @returns {Promise<string>} Lowercase hexadecimal digest.
+     * @throws {Error} Rejects if the file is missing or cannot be read.
+     */
+    hashFile(filename) {
+        throw new Error('hashFile must be implemented');
+    }
+
+    /**
+     * Moves a file or folder to the operating system's trash, where the user can
+     * restore it.
+     *
+     * @abstract
+     * @param {string} filename File or folder to move.
+     * @returns {Promise<void>} Resolves when the item is in the trash.
+     * @throws {Error} Rejects if the item is missing or cannot be trashed.
+     */
+    trashItem(filename) {
+        throw new Error('trashItem must be implemented');
     }
 
     /**
