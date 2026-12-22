@@ -373,7 +373,7 @@ describe('Undo and redo', () => {
         }
 
         async function openTemplatePicker() {
-            templateField().button.click();
+            await cmTest.click(templateField().button);
             const picker = await eventually(() => document.querySelector(
                 'cm-template-picker-modal cm-template-picker'
             ));
