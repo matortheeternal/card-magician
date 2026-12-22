@@ -58,10 +58,10 @@ module-container[render="renderPT"] {
 
 .aftermath-bottom {
     position: absolute;
-    top: 285px;
+    top: 287px;
     left: 15px;
     width: 345px;
-    height: 203px;
+    height: 201px;
     container-type: size;
 }
 
@@ -77,25 +77,25 @@ module-container[render="renderPT"] {
 
     .header {
         height: 42px;
-        padding: 14px 7px 2px 5px;
+        padding: 14px 7px 2px 8px;
     }
 
     module-container[module="Art"] {
         height: 107px;
-        margin: 5px 11px 0 10px;
+        margin: 5px 9px 0;
     }
 
     .type-line {
         --type-line-height: 26px;
-        --type-line-left: 8px;
-        --type-line-right: 8px;
+        --type-line-left: 10px;
+        --type-line-right: 10px;
         margin: 5px 3px 0;
     }
 
     module-container[module="Text"] {
         height: 140px;
         margin-top: 7px;
-        padding: 4px 7px 4px 8px;
+        padding: 4px 10px 4px 11px;
     }
 
     module-container[render="renderPT"] {

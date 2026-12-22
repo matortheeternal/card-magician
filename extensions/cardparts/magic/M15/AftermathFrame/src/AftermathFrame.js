@@ -23,7 +23,7 @@ export default class AftermathFrame extends CardFrame.with(
     get artDimensions() {
         return {
             top: { width: 317, height: 117 },
-            bottom: { width: 182, height: 107 }
+            bottom: { width: 183, height: 107 }
         };
     }
 
