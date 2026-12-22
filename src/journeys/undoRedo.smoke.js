@@ -741,14 +741,16 @@ describe('Undo and redo', () => {
                const type = new FieldInteractor('superType', back);
                const template = new FieldInteractor('template', back);
                await template.fieldElement.inputValue('auto');
+               await type.fieldElement.input.updateComplete;
                type.fieldElement.input.focus();
+               await eventually(() => document.activeElement === type.fieldElement.input);
                await setCardFields({ superType: 'Planeswalker' }, back);
                await flushCard();
                expect(activeEditorCard.back.resolvedTemplate.id).toBe('magic/M15/Walker');
                expect(activeEditorCard.front.template).toBe('auto');
                expect(document.querySelector('cm-card-form').activeFaceId).toBe('back');
                const rebuiltType = new FieldInteractor('superType', back).fieldElement;
-               expect(document.activeElement).toBe(rebuiltType.input);
+               await eventually(() => document.activeElement === rebuiltType.input);
            });
 
         it('keeps a manual template fixed as the type line changes', async () => {
