@@ -1,5 +1,5 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
+import { libraryTilePresenter } from './libraryTilePresenter.js';
 
 function createTile(asset) {
     const tile = document.createElement('figure');
@@ -10,12 +10,15 @@ function createTile(asset) {
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
+    const badge = document.createElement('small');
+    badge.className = 'art-badge';
     const caption = document.createElement('figcaption');
-    tile.append(image, caption);
+    tile.append(image, badge, caption);
     return tile;
 }
 
 export default class ArtGrid extends ReactiveComponent {
+    presenter = libraryTilePresenter;
     #tiles = new Map();
     #awaitingThumbnails = new Set();
     #assets = [];
@@ -49,18 +52,22 @@ export default class ArtGrid extends ReactiveComponent {
     }
 
     tileFor(asset) {
-        const tile = this.#tiles.get(asset.id) ?? createTile(asset);
-        this.#tiles.set(asset.id, tile);
+        const key = this.presenter.key(asset);
+        const tile = this.#tiles.get(key) ?? createTile(asset);
+        this.#tiles.set(key, tile);
         tile.asset = asset;
-        tile.title = asset.location;
-        tile.querySelector('figcaption').textContent = asset.filename;
+        tile.title = this.presenter.tooltip(asset);
+        tile.querySelector('figcaption').textContent = this.presenter.caption(asset);
+        const badge = tile.querySelector('.art-badge');
+        badge.textContent = this.presenter.badge(asset);
+        badge.hidden = !badge.textContent;
         tile.setAttribute('aria-selected', String(this.#selected.has(asset)));
         this.showThumbnail(tile);
         return tile;
     }
 
     showThumbnail(tile) {
-        const url = artLibrary.thumbnailUrl(tile.asset);
+        const url = this.presenter.thumbnailUrl(tile.asset);
         if (!url) {
             this.#awaitingThumbnails.add(tile);
             return;
@@ -76,6 +83,7 @@ export default class ArtGrid extends ReactiveComponent {
 
     onImageError(event) {
         const tile = event.target.closest?.('.art-tile');
+        if (!this.presenter.rebuildsThumbnails) return;
         if (!tile || tile.dataset.thumbnailRetried) return;
         tile.dataset.thumbnailRetried = 'true';
         event.target.removeAttribute('src');

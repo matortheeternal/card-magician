@@ -10,6 +10,7 @@ cm-art-grid {
     outline: none;
 
     .art-tile {
+        position: relative;
         margin: 0;
         padding: var(--sl-spacing-2x-small);
         border-radius: var(--sl-border-radius-medium);
@@ -33,6 +34,17 @@ cm-art-grid {
         object-fit: contain;
         border-radius: var(--sl-border-radius-small);
         background: var(--sl-color-neutral-100);
+    }
+
+    .art-badge {
+        position: absolute;
+        inset-block-start: var(--sl-spacing-x-small);
+        inset-inline-start: var(--sl-spacing-x-small);
+        padding: 0 var(--sl-spacing-2x-small);
+        border-radius: var(--sl-border-radius-small);
+        background: var(--sl-color-primary-600);
+        color: var(--sl-color-neutral-0);
+        font-size: var(--sl-font-size-2x-small);
     }
 
     figcaption {
