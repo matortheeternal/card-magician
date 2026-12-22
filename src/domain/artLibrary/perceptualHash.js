@@ -1,6 +1,9 @@
 const HASH_WIDTH = 9;
 const HASH_HEIGHT = 8;
 const NIBBLE = /.{4}/g;
+const BLOCK = 16;
+const SAMPLE_WIDTH = HASH_WIDTH * BLOCK;
+const SAMPLE_HEIGHT = HASH_HEIGHT * BLOCK;
 const LUMA = [0.299, 0.587, 0.114];
 
 export function lumaValues(rgba) {
@@ -28,18 +31,35 @@ function centerSquare({ width, height }) {
     return [Math.floor((width - side) / 2), Math.floor((height - side) / 2), side, side];
 }
 
+function blockLuma(rgba, x, y) {
+    let total = 0;
+    for (let row = 0; row < BLOCK; row++) {
+        const start = ((y * BLOCK + row) * SAMPLE_WIDTH + x * BLOCK) * 4;
+        total += lumaValues(rgba.subarray(start, start + BLOCK * 4))
+            .reduce((sum, value) => sum + value, 0);
+    }
+    return total;
+}
+
+export function blockSums(rgba) {
+    const values = [];
+    for (let y = 0; y < HASH_HEIGHT; y++)
+        for (let x = 0; x < HASH_WIDTH; x++) values.push(blockLuma(rgba, x, y));
+    return values;
+}
+
 async function hashRegion(image, region) {
-    const small = await createImageBitmap(image, ...region, {
-        resizeWidth: HASH_WIDTH, resizeHeight: HASH_HEIGHT, resizeQuality: 'high'
+    const sample = await createImageBitmap(image, ...region, {
+        resizeWidth: SAMPLE_WIDTH, resizeHeight: SAMPLE_HEIGHT, resizeQuality: 'high'
     });
-    const canvas = new OffscreenCanvas(HASH_WIDTH, HASH_HEIGHT);
+    const canvas = new OffscreenCanvas(SAMPLE_WIDTH, SAMPLE_HEIGHT);
     const context = canvas.getContext('2d');
     context.fillStyle = '#fff';
-    context.fillRect(0, 0, HASH_WIDTH, HASH_HEIGHT);
-    context.drawImage(small, 0, 0);
-    small.close();
-    const { data } = context.getImageData(0, 0, HASH_WIDTH, HASH_HEIGHT);
-    return differenceHash(lumaValues(data));
+    context.fillRect(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+    context.drawImage(sample, 0, 0);
+    sample.close();
+    const { data } = context.getImageData(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+    return differenceHash(blockSums(data));
 }
 
 export async function perceptualHashes(image) {
