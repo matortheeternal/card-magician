@@ -5,6 +5,7 @@ const BLOCK = 16;
 const SAMPLE_WIDTH = HASH_WIDTH * BLOCK;
 const SAMPLE_HEIGHT = HASH_HEIGHT * BLOCK;
 const LUMA = [0.299, 0.587, 0.114];
+const NIBBLE_BIT_COUNTS = [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4];
 
 export function lumaValues(rgba) {
     const values = [];
@@ -60,6 +61,24 @@ async function hashRegion(image, region) {
     sample.close();
     const { data } = context.getImageData(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
     return differenceHash(blockSums(data));
+}
+
+export function hashDistance(a, b) {
+    let distance = 0;
+    for (let index = 0; index < a.length; index++)
+        distance += NIBBLE_BIT_COUNTS[parseInt(a[index], 16) ^ parseInt(b[index], 16)];
+    return distance;
+}
+
+export async function perceptualHashOfBytes(bytes) {
+    const image = await createImageBitmap(new Blob([bytes]), {
+        imageOrientation: 'from-image'
+    });
+    try {
+        return await hashRegion(image, [0, 0, image.width, image.height]);
+    } finally {
+        image.close();
+    }
 }
 
 export async function perceptualHashes(image) {
