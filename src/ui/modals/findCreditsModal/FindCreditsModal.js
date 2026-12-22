@@ -11,6 +11,8 @@ import {
 import {
     saveCreditRules
 } from '../../../domain/artLibrary/credits/creditRulePreferences.js';
+import { findImageMatches } from '../../../domain/artLibrary/credits/imageMatches.js';
+import { getArtSource } from '../../../domain/artSources/artSources.js';
 import { imageCountLabel } from '../../components/artBrowser/imageCountLabel.js';
 import { createPreviewRow } from './creditPreview.js';
 import { patternHelp, renderRuleList, ruleFields } from './creditRuleList.js';
@@ -32,6 +34,8 @@ export default class FindCreditsModal extends Modal {
     #manual = new Map();
     #selection = new WordSelection();
     #assets = new Map();
+    #imageMatches = null;
+    #matching = false;
 
     get model() { return this.#draft; }
     get ruleSet() { return this.data.rules; }
@@ -83,6 +87,7 @@ export default class FindCreditsModal extends Modal {
         this.setAttribute('aria-label', this.title);
         this.renderRules();
         this.updatePreview();
+        void this.loadImageMatches();
     }
 
     bind() {
@@ -101,8 +106,29 @@ export default class FindCreditsModal extends Modal {
         if (fieldId !== 'overwrite') {
             this.ruleSet.setEnabled(fieldId, this.#draft[fieldId]);
             void saveCreditRules(this.ruleSet);
+            void this.loadImageMatches();
         }
         this.updatePreview();
+    }
+
+    get needsImageMatches() {
+        if (this.#imageMatches) return false;
+        return this.ruleSet.enabledRules.some(rule => rule.usesImageMatches);
+    }
+
+    async loadImageMatches() {
+        if (!this.needsImageMatches || this.#matching) return;
+        this.#matching = true;
+        this.updateSummary();
+        try {
+            const source = await getArtSource();
+            this.#imageMatches = await findImageMatches(source, this.data.assets);
+        } catch (error) {
+            this.#imageMatches = new Map();
+            toast.warning(L`aether-index could not be searched: ${error.message}`);
+        }
+        this.#matching = false;
+        if (this.isConnected) this.updatePreview();
     }
 
     onCheckboxChange(event) {
@@ -180,7 +206,8 @@ export default class FindCreditsModal extends Modal {
         const context = {
             knownArtists: this.knownArtists,
             overwrite: this.#draft.overwrite,
-            manual: this.#manual
+            manual: this.#manual,
+            imageMatches: this.#imageMatches
         };
         const rules = this.ruleSet.enabledRules;
         this.#proposals = proposeCredits(this.data.assets, rules, context);
@@ -197,9 +224,11 @@ export default class FindCreditsModal extends Modal {
     updateSummary() {
         const found = this.#proposals.filter(hasCredits).length;
         const total = this.data.assets.length;
-        this.summary.textContent = found
+        const lines = [found
             ? L`Found credits for ${found} of ${imageCountLabel(total)}.`
-            : L`No new credits found in these file names.`;
+            : L`No new credits found.`];
+        if (this.#matching) lines.push(L`Looking for these images on aether-index…`);
+        this.summary.textContent = lines.join(' ');
         const count = this.chosen.length;
         this.applyButton.disabled = !count;
         this.applyButton.textContent = L`Apply to ${imageCountLabel(count)}`;
