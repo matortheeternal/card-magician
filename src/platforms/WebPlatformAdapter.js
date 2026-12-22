@@ -125,6 +125,10 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return unsupported('Moving files to the trash');
     }
 
+    requestArtSource(url, options) {
+        return unsupported('Searching art sources');
+    }
+
     get canUseRenderWorkers() {
         return false;
     }

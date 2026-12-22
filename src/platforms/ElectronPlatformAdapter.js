@@ -66,6 +66,10 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
         return call('trashItem', filename);
     }
 
+    requestArtSource(url, options = {}) {
+        return call('requestArtSource', url, options);
+    }
+
     get canUseRenderWorkers() {
         return typeof native.onRenderJob === 'function';
     }
