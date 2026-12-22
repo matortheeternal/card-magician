@@ -116,6 +116,11 @@ export class ArtLibrary {
         changed(this, 'roots');
     }
 
+    setOrganizePattern(roots, pattern) {
+        for (const root of roots) root.organizePattern = pattern;
+        this.#markLibraryDirty();
+    }
+
     scan(root) {
         if (!this.#scans.has(root)) {
             const scan = this.#scanAndIndex(root)

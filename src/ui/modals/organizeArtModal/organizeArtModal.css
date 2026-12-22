@@ -1,0 +1,24 @@
+cm-organize-art-modal {
+    .modal-body {
+        width: min(44rem, 85vw);
+    }
+
+    p {
+        margin: var(--sl-spacing-x-small) 0 0;
+    }
+
+    .organize-moves {
+        max-height: min(20rem, 40vh);
+        overflow: auto;
+        margin: var(--sl-spacing-small) 0 0;
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        border: 1px solid var(--sl-input-border-color);
+        border-radius: var(--sl-input-border-radius-small);
+        list-style: none;
+        font-size: var(--sl-font-size-small);
+    }
+
+    .organize-moves li {
+        overflow-wrap: anywhere;
+    }
+}

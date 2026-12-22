@@ -19,12 +19,15 @@ function normalizedFolder(path) {
 export default class LibraryRoot {
     isOffline = false;
 
-    constructor({ id, path, name, ignoredPaths = [], policy = null }) {
+    constructor({
+        id, path, name, ignoredPaths = [], policy = null, organizePattern = null
+    }) {
         this.id = id ?? crypto.randomUUID();
         this.path = path;
         this.name = name ?? lastPathSegment(path);
         this.ignoredPaths = ignoredPaths;
         this.policy = ConversionProfile.load(policy);
+        this.organizePattern = organizePattern;
     }
 
     get mountUrl() {
@@ -64,6 +67,7 @@ export default class LibraryRoot {
             ignoredPaths: this.ignoredPaths
         };
         if (this.policy) data.policy = this.policy.save();
+        if (this.organizePattern) data.organizePattern = this.organizePattern;
         return data;
     }
 }

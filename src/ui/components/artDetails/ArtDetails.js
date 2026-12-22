@@ -89,6 +89,7 @@ export default class ArtDetails extends ReactiveComponent {
         this.handleEvents('click', {
             createCards: () => this.emit('cm-art-create-cards'),
             convert: () => this.emit('cm-art-convert'),
+            organize: () => this.emit('cm-art-organize'),
             openImage: () => this.emit('cm-art-open', { asset: this.assets[0] }),
             showFolder: () => this.emit('cm-art-show-folder', { asset: this.assets[0] }),
             openSource: () => this.openSource(),
@@ -184,6 +185,7 @@ export default class ArtDetails extends ReactiveComponent {
             external ? renderButton('showFolder', L`Show in folder`) : '',
             single?.sourceUrl ? renderButton('openSource', L`Open source page`) : '',
             renderButton('convert', L`Convert…`),
+            renderButton('organize', L`Organize…`),
             renderButton('ignore', L`Ignore`),
             single?.folder ? renderButton('ignoreFolder', L`Ignore folder`) : '',
             renderButton('trash', L`Move to trash`, 'variant="danger"')
