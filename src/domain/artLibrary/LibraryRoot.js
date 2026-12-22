@@ -1,0 +1,65 @@
+import platform from '../../shared/platformAdapter.js';
+
+const PATH_SEPARATORS = /[\\/]+/;
+const TRAILING_SEPARATORS = /\/+$/;
+
+function lastPathSegment(path) {
+    return path.split(PATH_SEPARATORS).filter(Boolean).at(-1) ?? path;
+}
+
+function encodePath(relativePath) {
+    return relativePath.split('/').map(encodeURIComponent).join('/');
+}
+
+function normalizedFolder(path) {
+    return path.replaceAll('\\', '/').replace(TRAILING_SEPARATORS, '');
+}
+
+export default class LibraryRoot {
+    isOffline = false;
+
+    constructor({ id, path, name, ignoredPaths = [] }) {
+        this.id = id ?? crypto.randomUUID();
+        this.path = path;
+        this.name = name ?? lastPathSegment(path);
+        this.ignoredPaths = ignoredPaths;
+    }
+
+    get mountUrl() {
+        return `/art-root-${this.id}`;
+    }
+
+    fileUrl(relativePath) {
+        return `${this.mountUrl}/${encodePath(relativePath)}`;
+    }
+
+    filePath(relativePath) {
+        return platform.getJoinedPath(this.path, relativePath);
+    }
+
+    isIgnored(relativePath) {
+        return this.ignoredPaths.some(ignored => {
+            return relativePath === ignored || relativePath.startsWith(`${ignored}/`);
+        });
+    }
+
+    ignore(relativePath) {
+        if (this.isIgnored(relativePath)) return;
+        this.ignoredPaths.push(relativePath);
+    }
+
+    overlaps(path) {
+        const own = normalizedFolder(this.path);
+        const other = normalizedFolder(path);
+        return own === other
+            || other.startsWith(`${own}/`)
+            || own.startsWith(`${other}/`);
+    }
+
+    save() {
+        return {
+            id: this.id, path: this.path, name: this.name,
+            ignoredPaths: this.ignoredPaths
+        };
+    }
+}

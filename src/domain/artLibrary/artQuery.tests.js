@@ -1,0 +1,61 @@
+import ArtAsset from './ArtAsset.js';
+import LibraryRoot from './LibraryRoot.js';
+import { parseArtQuery } from './artQuery.js';
+
+const root = new LibraryRoot({ path: '/home/user/Art' });
+
+function asset(path, data = {}) {
+    const result = new ArtAsset({ rootId: root.id, path, ...data });
+    result.root = root;
+    return result;
+}
+
+const elf = asset('Forests/elf.jpg', { artist: 'Jane Doe', tags: ['elf', 'green'] });
+const dragon = asset('Mountains/dragon.png', { platform: 'ArtStation', tags: ['red'] });
+const sketch = asset('sketch.webp');
+const all = [elf, dragon, sketch];
+
+function search(text) {
+    const query = parseArtQuery(text);
+    return all.filter(query.matches);
+}
+
+describe('Art library query', () => {
+    it('matches everything when empty', () => {
+        expect(parseArtQuery('  ').isEmpty).toBeTrue();
+        expect(search('')).toEqual(all);
+    });
+
+    it('matches plain words against names, folders, credits, and tags', () => {
+        expect(search('dragon')).toEqual([dragon]);
+        expect(search('forests')).toEqual([elf]);
+        expect(search('jane')).toEqual([elf]);
+        expect(search('GREEN')).toEqual([elf]);
+    });
+
+    it('requires every term to match', () => {
+        expect(search('elf jane')).toEqual([elf]);
+        expect(search('elf dragon')).toEqual([]);
+    });
+
+    it('filters by tag, artist, platform, and folder', () => {
+        expect(search('t:red')).toEqual([dragon]);
+        expect(search('t:re')).toEqual([]);
+        expect(search('a:"jane doe"')).toEqual([elf]);
+        expect(search('p:artstation')).toEqual([dragon]);
+        expect(search('in:Art/Forests')).toEqual([elf]);
+    });
+
+    it('filters by flags and negates terms', () => {
+        expect(search('is:untagged')).toEqual([sketch]);
+        expect(search('is:uncredited')).toEqual([dragon, sketch]);
+        expect(search('-is:untagged -t:red')).toEqual([elf]);
+        expect(search('is:unknown')).toEqual([]);
+    });
+
+    it('treats unknown keys as plain text', () => {
+        const link = asset('link.jpg', { sourceUrl: '', title: 'see https:example' });
+        const query = parseArtQuery('https:example');
+        expect(query.matches(link)).toBeTrue();
+    });
+});
