@@ -130,6 +130,7 @@ export class ArtLibrary {
     }
 
     reindex(asset) {
+        asset.hash = null;
         this.indexer.enqueue([asset]);
     }
 

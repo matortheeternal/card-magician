@@ -78,6 +78,8 @@ export default class ArtGrid extends ReactiveComponent {
         const tile = event.target.closest?.('.art-tile');
         if (!tile || tile.dataset.thumbnailRetried) return;
         tile.dataset.thumbnailRetried = 'true';
+        event.target.removeAttribute('src');
+        this.#awaitingThumbnails.add(tile);
         this.emit('cm-art-thumbnail-missing', { asset: tile.asset });
     }
 
