@@ -42,15 +42,10 @@ function formatOptions() {
     ];
 }
 
-function conformsLabel(profile) {
-    if (profile.shrinkOnly)
-        return count => L`Leaving ${imageCountLabel(count)} that are small enough.`;
-    return count => L`Skipping ${imageCountLabel(count)} that already match.`;
-}
-
-function skipLabels(profile) {
+function skipLabels() {
     return {
-        conforms: conformsLabel(profile),
+        conforms: count =>
+            L`${imageCountLabel(count)} will be skipped and left unchanged.`,
         animated: count => L`Skipping ${imageCountLabel(count)} that may be animated.`,
         notIndexed: count =>
             L`Skipping ${imageCountLabel(count)} that are still being indexed.`
@@ -161,7 +156,7 @@ export default class ConvertArtModal extends Modal {
         const lines = [count
             ? L`${imageCountLabel(count)} will be converted. Originals go to the trash.`
             : L`No images need converting.`];
-        const labels = skipLabels(operation.profile);
+        const labels = skipLabels();
         for (const [reason, skipped] of countReasons(operation.skipped))
             lines.push(labels[reason](skipped));
         this.summary.textContent = lines.join(' ');
