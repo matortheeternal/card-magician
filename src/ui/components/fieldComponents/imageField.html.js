@@ -1,3 +1,5 @@
+const L = localize('image-field');
+
 export default
 `<sl-card class="dropzone">
     <div class="upload-prompt" data-click-action="selectImage">
@@ -13,6 +15,14 @@ export default
                     data-click-action="clearImage"
                 ></sl-icon-button>
             </sl-tooltip>
+            <sl-tooltip content="${L`Edit popout`}">
+                <sl-icon-button
+                    class="popout-btn"
+                    name="layers"
+                    label="${L`Edit popout`}"
+                    data-click-action="editPopout"
+                ></sl-icon-button>
+            </sl-tooltip>
             <sl-tooltip content="Crop image">
                 <sl-icon-button
                     class="crop-btn"
@@ -25,6 +35,7 @@ export default
             <div class="preview-container" data-click-action="selectImage">
                 <img class="preview-image" alt="Preview" />
                 <div class="crop-region"></div>
+                <img class="popout-preview" alt="" hidden />
             </div>
         </sl-tooltip>
     </div>

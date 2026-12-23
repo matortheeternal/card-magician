@@ -45,6 +45,13 @@ function updateCropRegion(value, previewImgEl, cropRegion) {
     cropRegion.style.setProperty('top', `${srcY * yFactor}px`);
 }
 
+function updatePopoutPreview(value, popoutPreview) {
+    popoutPreview.hidden = !value.hasPopmask;
+    if (!value.hasPopmask) return;
+    popoutPreview.setAttribute('src', value.imageUrl);
+    popoutPreview.style.maskImage = `url("${value.popmask.imageUrl}")`;
+}
+
 export default class ImageField extends FieldComponent {
     static tagName = 'cm-image-select';
     eventKey = 'change';
@@ -59,6 +66,7 @@ export default class ImageField extends FieldComponent {
             },
             selectImage: this.selectImage,
             cropImage: this.cropImage,
+            editPopout: this.editPopout,
         });
     }
 
@@ -86,6 +94,7 @@ export default class ImageField extends FieldComponent {
         if (!this.field || !this.model) return;
         this.innerHTML = `<label>${this.field.label}</label>\n` + imageFieldHtml;
         this.cropButton.hidden = Boolean(this.field.disableCrop);
+        this.popoutButton.hidden = !this.supportsPopout;
         requestAnimationFrame(() => this.loadValue());
     }
 
@@ -110,10 +119,19 @@ export default class ImageField extends FieldComponent {
         const cropRegion = preview.querySelector('div.crop-region');
         img.setAttribute('src', this.value.imageUrl);
         updateCropRegion(this.value, img, cropRegion);
+        updatePopoutPreview(this.value, preview.querySelector('img.popout-preview'));
     }
 
     get cropButton() {
         return this.querySelector('.crop-btn');
+    }
+
+    get popoutButton() {
+        return this.querySelector('.popout-btn');
+    }
+
+    get supportsPopout() {
+        return this.field.role === 'art' && !this.field.disableCrop;
     }
 
     get aspectRatio() {
@@ -211,6 +229,11 @@ export default class ImageField extends FieldComponent {
     cropImage(event) {
         if (this.field.disableCrop) return;
         return this.openArtEditor(event, 'edit');
+    }
+
+    editPopout(event) {
+        if (!this.supportsPopout) return;
+        return this.openArtEditor(event, 'popout');
     }
 
     canDrop(event) {
