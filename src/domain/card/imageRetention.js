@@ -10,9 +10,15 @@ async function retainUrl(url, blob) {
     return createURL(await response.blob());
 }
 
+export async function retainPopmask(retained, value) {
+    if (!value.popmask) return;
+    retained.popmask.imageUrl = await retainUrl(value.popmask.imageUrl);
+}
+
 export async function retainImage(value, blob) {
     const retained = value.clone();
     retained.imageUrl = await retainUrl(value.imageUrl, blob);
+    await retainPopmask(retained, value);
     return retained;
 }
 

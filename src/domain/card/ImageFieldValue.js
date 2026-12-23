@@ -49,6 +49,10 @@ export default class ImageFieldValue {
         return this.source ? { source: this.source.save() } : {};
     }
 
+    get hasPopmask() {
+        return Boolean(this.popmask?.imageUrl);
+    }
+
     clone() {
         const clone = new this.constructor(
             this.imageUrl,
@@ -59,6 +63,7 @@ export default class ImageFieldValue {
         );
         clone.scale = this.scale;
         clone.dirty = true;
+        if (this.popmask) clone.popmask = this.popmask.clone();
         return clone;
     }
 
