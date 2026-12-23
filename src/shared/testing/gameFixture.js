@@ -2,6 +2,7 @@ import '../../domain/game/CardMagicianGame.js';
 import '../../domain/card/CardMagicianCard.js';
 import '../../domain/card/CardFileDefinition.js';
 import '../../domain/card/CardImageFileDefinition.js';
+import '../../domain/card/PopmaskFileDefinition.js';
 import '../../domain/projects/CardMagicianProject.js';
 import '../../domain/template/CardMagicianModule.js';
 import '../../ui/settings/CardMagicianSettings.js';

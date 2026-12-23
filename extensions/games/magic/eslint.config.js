@@ -33,6 +33,7 @@ export default [
                 CardMagicianSettings: 'readonly',
                 CardFileDefinition: 'readonly',
                 CardImageFileDefinition: 'readonly',
+                PopmaskFileDefinition: 'readonly',
                 ReactiveComponent: 'readonly',
                 Modal: 'readonly',
                 dialog: 'readonly',

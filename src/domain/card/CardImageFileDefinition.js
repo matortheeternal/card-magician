@@ -1,4 +1,5 @@
 import CardFileDefinition from './CardFileDefinition.js';
+import ImageFieldValue from './ImageFieldValue.js';
 import { IMAGE_EXTENSIONS, imageExtensionForData } from '../../shared/imageUtils.js';
 
 export default class CardImageFileDefinition extends CardFileDefinition {
@@ -6,6 +7,10 @@ export default class CardImageFileDefinition extends CardFileDefinition {
         super(key, options);
         this.fieldPath ||= key.split('.');
         this.extension ||= '.jpg';
+    }
+
+    get holdsArt() {
+        return true;
     }
 
     get extensions() {
@@ -19,6 +24,11 @@ export default class CardImageFileDefinition extends CardFileDefinition {
             const match = filesByName.get(filename);
             if (match) return match;
         }
+    }
+
+    isCleared(card) {
+        const field = this.getField(card);
+        return field instanceof ImageFieldValue && !field.imageUrl;
     }
 
     extensionForData(data) {
