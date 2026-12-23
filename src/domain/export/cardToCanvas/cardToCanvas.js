@@ -3,6 +3,7 @@ import { drawText } from './drawText.js';
 import { drawBackground } from './drawBackground.js';
 import { drawBorder } from './drawBorder.js';
 import drawListMarker from './drawListMarker.js';
+import { hasMask, paintMasked } from './drawMask.js';
 
 /**
  * Paints card faces onto a canvas from their DOM and computed styles.
@@ -21,6 +22,11 @@ import drawListMarker from './drawListMarker.js';
  * `overflow: hidden` on any other element is not honored: content that
  * overflows it is painted. Templates must size or wrap their content so that
  * it fits, or use the ellipsis rule above for text.
+ *
+ * `mask-image` is supported for `url()` images with `mask-size`,
+ * `mask-position`, `mask-origin` and `mask-mode` (`alpha` or `luminance`).
+ * Mask images are drawn once, as if `mask-repeat: no-repeat` were set, and
+ * several mask layers are combined as if `mask-composite: add` were set.
  */
 
 function isHidden(node, style) {
@@ -90,19 +96,32 @@ async function paintElements(transforms, groupedNodes, ctx, rootRect) {
             ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.e, mtx.f);
         }
 
-        await paintNode(node, style, ctx, rootRect);
-        if (node.children.length && createsStackingContext(transforms, node, style))
-            await paintChildren(transforms, node, ctx, rootRect);
+        await paintStackingNode(transforms, node, style, ctx, rootRect);
 
         ctx.restore();
     }
+}
+
+async function paintContent(transforms, node, style, ctx, rootRect) {
+    await paintNode(node, style, ctx, rootRect);
+    if (node.children.length && createsStackingContext(transforms, node, style))
+        await paintChildren(transforms, node, ctx, rootRect);
+}
+
+async function paintStackingNode(transforms, node, style, ctx, rootRect) {
+    if (!hasMask(style))
+        return paintContent(transforms, node, style, ctx, rootRect);
+    await paintMasked(ctx, node, style, rootRect, layerCtx => (
+        paintContent(transforms, node, style, layerCtx, rootRect)
+    ));
 }
 
 function createsStackingContext(transforms, node, style) {
     const transform = transforms.get(node)?.transform || 'none';
     return (style.position !== 'static' && style.zIndex !== 'auto')
         || parseFloat(style.opacity) < 1
-        || transform !== 'none';
+        || transform !== 'none'
+        || hasMask(style);
 }
 
 function stackNodes(transforms, elementNodes, groupedNodes) {
