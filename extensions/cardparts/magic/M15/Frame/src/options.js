@@ -95,8 +95,6 @@ export default (frameOptions) => ([{
         { id: 'puma',             name: L`PUMA` },
         { id: 'mutate',           name: L`Mutate` },
         { id: 'pumaMutate',       name: L`PUMA Mutate` },
-        { id: 'sideBlend',        name: L`Side Blend` },
-        { id: 'topBlend',         name: L`Top Blend` },
     ]
 }, {
     id: 'crownStyle',
