@@ -43,7 +43,12 @@ function findAllShadowRoots(startElement) {
     }).map(node => node.shadowRoot);
 }
 
+function generatesBox(style) {
+    return style.display !== 'contents';
+}
+
 function getZIndex(style) {
+    if (!generatesBox(style)) return 0;
     const zIndex = parseInt(style.zIndex, 10);
     const res = isNaN(zIndex) ? 0 : zIndex;
     if (res !== 0) return res;
@@ -117,6 +122,7 @@ async function paintStackingNode(transforms, node, style, ctx, rootRect) {
 }
 
 function createsStackingContext(transforms, node, style) {
+    if (!generatesBox(style)) return false;
     const transform = transforms.get(node)?.transform || 'none';
     return (style.position !== 'static' && style.zIndex !== 'auto')
         || parseFloat(style.opacity) < 1

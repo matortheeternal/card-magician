@@ -175,3 +175,27 @@ describe('cardToCanvas masks', () => {
         expect(hasNonBlackPixels(canvas, 110, 10, 80, 40)).toBeFalse();
     });
 });
+
+describe('cardToCanvas display: contents', () => {
+    let face;
+
+    afterEach(() => {
+        face?.remove();
+        face = null;
+    });
+
+    it('stacks the children of a display: contents element with its parent', async () => {
+        face = createCardFace(
+            '<div class="cover"></div>'
+                + '<div class="contents"><div class="top"></div></div>',
+            `
+            .cover { position: absolute; inset: 0; z-index: 1; background: #000; }
+            .contents { display: contents; position: relative; z-index: 0; }
+            .top { position: absolute; inset: 0; z-index: 2; background: #fff; }
+            `
+        );
+
+        const canvas = await cardToCanvas(face, { scale: 1 });
+        expect(hasNonBlackPixels(canvas, 10, 10, 180, 40)).toBeTrue();
+    });
+});
