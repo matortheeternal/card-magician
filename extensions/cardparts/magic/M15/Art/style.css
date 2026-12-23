@@ -19,4 +19,44 @@ module-container[module="Art"] crop-image {
     height: 100%;
     width: 100%;
     transform: translateZ(1px);
+    anchor-name: --art;
+}
+
+module-container[module="Art"][subcard="top"] crop-image {
+    anchor-name: --art-top;
+}
+
+module-container[module="Art"][subcard="bottom"] crop-image {
+    anchor-name: --art-bottom;
+}
+
+module-container[module="Art"][render="renderPopout"] {
+    display: contents;
+}
+
+module-container[module="Art"] .popout {
+    position: absolute;
+    position-anchor: --art;
+    top: anchor(top);
+    left: anchor(left);
+    width: anchor-size(width);
+    height: anchor-size(height);
+    z-index: 100;
+    pointer-events: none;
+
+    & > div {
+        position: absolute;
+        background-size: 100% 100%;
+        mask-size: 100% 100%;
+        mask-repeat: no-repeat;
+        mask-mode: luminance;
+    }
+}
+
+module-container[module="Art"][subcard="top"] .popout {
+    position-anchor: --art-top;
+}
+
+module-container[module="Art"][subcard="bottom"] .popout {
+    position-anchor: --art-bottom;
 }

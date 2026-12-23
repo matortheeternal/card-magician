@@ -1,4 +1,5 @@
 import coloredAsset from '../Color/src/coloredAsset.js';
+import { canRenderPopout, popoutHtml } from './src/popoutHtml.js';
 
 const L = localize('module-M15-art');
 
@@ -77,18 +78,34 @@ export default class ArtModule extends CardMagicianModule {
 
     bind(card, watch) {
         watch(card, ['colorIdentity', 'superType'], () => this.updateDefaultImage(card));
-        watch(card, ['artImage'], () => this.requestRender());
+        watch(card, ['artImage'], () => this.requestRender({ render: '*' }));
+    }
+
+    artCrop(card) {
+        return card.artImage.crop;
+    }
+
+    placeholderImageUrl(card) {
+        return card.defaultImageUrl;
     }
 
     render(card) {
-        if (!card.defaultImageUrl && !card.artImage.imageUrl) return '';
+        const placeholderUrl = this.placeholderImageUrl(card);
+        if (!placeholderUrl && !card.artImage.imageUrl) return '';
+        const crop = this.artCrop(card);
         return card.artImage.imageUrl ? (
-            `<crop-image crop-width="${card.artImage.crop.width}"
-                         crop-height="${card.artImage.crop.height}"
-                         offset-x="${card.artImage.crop.xOffset}"
-                         offset-y="${card.artImage.crop.yOffset}"
+            `<crop-image crop-width="${crop.width}"
+                         crop-height="${crop.height}"
+                         offset-x="${crop.xOffset}"
+                         offset-y="${crop.yOffset}"
                          src="${card.artImage.imageUrl}">
             </crop-image>`
-        ) : `<img src="${card.defaultImageUrl}" />`;
+        ) : `<img src="${placeholderUrl}" />`;
+    }
+
+    renderPopout(card) {
+        const crop = this.artCrop(card);
+        if (!canRenderPopout(card.artImage, crop)) return '';
+        return popoutHtml(card.artImage, crop);
     }
 }

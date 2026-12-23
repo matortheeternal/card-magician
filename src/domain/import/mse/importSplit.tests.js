@@ -217,7 +217,8 @@ describe('MSE split import', () => {
             expect(frame).not.toBeNull();
             expect(getComputedStyle(frame).width).toBe('482px');
             expect(root.querySelectorAll('[module="Type"]').length).toBe(1);
-            expect(root.querySelectorAll('[module="Art"]').length).toBe(1);
+            const artWindows = '[module="Art"]:not([render="renderPopout"])';
+            expect(root.querySelectorAll(artWindows).length).toBe(1);
             expect(roomLayout.querySelector('.type-line').textContent)
                 .toContain('Enchantment — Room');
             expect(roomLayout.textContent).toContain('(Unlock either door.)');
