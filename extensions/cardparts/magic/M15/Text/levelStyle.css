@@ -97,7 +97,7 @@ module-container[module="Text"]:has(.creature-level) {
         flex-direction: column;
         justify-content: center;
         position: absolute;
-        right: 2px;
+        right: 0;
         top: 8px;
 
         .pt-text {

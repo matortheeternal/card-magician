@@ -6,7 +6,7 @@ module-container[render="renderPT"] {
     position: absolute;
     bottom: 21px;
     height: 37px;
-    right: 22px;
+    right: 20px;
     width: 70px;
     z-index: 3;
 }
