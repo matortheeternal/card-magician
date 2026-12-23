@@ -24,6 +24,14 @@ export function renderImageField() {
                         data-click-action="clearImage"
                     ></sl-icon-button>
                 </sl-tooltip>
+                <sl-tooltip content="${esc(L`Edit popout`)}">
+                    <sl-icon-button
+                        class="popout-btn"
+                        name="layers"
+                        label="${esc(L`Edit popout`)}"
+                        data-click-action="editPopout"
+                    ></sl-icon-button>
+                </sl-tooltip>
                 <sl-tooltip content="${esc(L`Crop image`)}">
                     <sl-icon-button
                         class="crop-btn"
@@ -45,6 +53,7 @@ export function renderImageField() {
                 <div class="preview-container" data-click-action="selectImage">
                     <img class="preview-image" alt="${esc(L`Preview`)}" />
                     <div class="crop-region"></div>
+                    <img class="popout-preview" alt="" hidden />
                 </div>
             </sl-tooltip>
         </div>

@@ -114,3 +114,18 @@ cm-image-select .crop-btn::part(base) {
 cm-image-select .clear-btn::part(base) {
     color: var(--sl-color-danger-600);
 }
+
+cm-image-select img.popout-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    mask-mode: luminance;
+}
+
+cm-image-select .popout-btn::part(base) {
+    color: var(--sl-color-primary-600);
+}
