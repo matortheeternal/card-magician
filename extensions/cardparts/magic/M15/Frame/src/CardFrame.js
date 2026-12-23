@@ -238,6 +238,12 @@ export default class CardFrame {
         );
     }
 
+    topElementBlend(element, folder, card, options) {
+        if (this.isClearTops)
+            return this.resolveAssetPath(`element/${element}/standard/x.webp`);
+        return this.coloredBlend(folder, card, options);
+    }
+
     applyMasks(base, masks) {
         let img = base;
         for (const mask of masks.filter(Boolean))

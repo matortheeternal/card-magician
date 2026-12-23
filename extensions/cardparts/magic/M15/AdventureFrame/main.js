@@ -3,6 +3,15 @@ import AdventureFrame from './src/AdventureFrame.js';
 import AdventureSpotlightFrame from './src/AdventureSpotlightFrame.js';
 
 const L = localize('module-M15-adventure-frame');
+const UNSUPPORTED_ART_SIZES = ['clearTops'];
+
+function withSupportedChoices(option) {
+    if (option.id !== 'artSize') return option;
+    const options = option.options.filter(
+        ({ id }) => !UNSUPPORTED_ART_SIZES.includes(id)
+    );
+    return { ...option, options };
+}
 
 export default class AdventureFrameModule extends FrameModule {
     static frameOptions = [
@@ -12,7 +21,7 @@ export default class AdventureFrameModule extends FrameModule {
     ];
 
     static createOptions() {
-        return [...super.createOptions(), {
+        return [...super.createOptions().map(withSupportedChoices), {
             id: 'pageStyle',
             label: L`Page Style`,
             type: 'select',

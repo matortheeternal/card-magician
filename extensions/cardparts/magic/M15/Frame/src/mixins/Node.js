@@ -17,13 +17,11 @@ const NodeMixin = {
 
     async resolveNode(card) {
         if (!this.showNode) return null;
-        const image = this.isClearTops
-            ? this.resolveAssetPath('element/node/standard/x.webp')
-            : this.coloredBlend(this.nodeFolder, card, {
-                ext: '.png',
-                blendMaskFolder: this.nodeBlendMaskFolder,
-                hasClearVariant: true
-            });
+        const image = this.topElementBlend('node', this.nodeFolder, card, {
+            ext: '.png',
+            blendMaskFolder: this.nodeBlendMaskFolder,
+            hasClearVariant: true
+        });
         return this.background('node', image);
     },
 };
