@@ -7,6 +7,7 @@ import FNMPromoFrame from './src/FNMPromoFrame.js';
 import InvertedFrame from './src/InvertedFrame.js';
 import PlaneshiftedFrame from './src/PlaneshiftedFrame.js';
 import DKAFrame from './src/DKAFrame.js';
+import UniversesBeyondFrame from './src/UniversesBeyondFrame.js';
 
 export default class FrameModule extends CardMagicianModule {
     static createOptions() {
@@ -21,6 +22,7 @@ export default class FrameModule extends CardMagicianModule {
             FNMPromoFrame,
             PlaneshiftedFrame,
             DKAFrame,
+            UniversesBeyondFrame,
             StandardFrame
         ];
 

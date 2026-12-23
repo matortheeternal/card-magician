@@ -1,0 +1,73 @@
+front:
+  template: magic/M15/Main
+  colors:
+    - char: r
+      name: red
+      sources:
+        hybrid: true
+    - char: w
+      name: white
+      sources:
+        hybrid: true
+  colorOverride: []
+  faceSymbol: null
+  name: Ezio, Brash Novice
+  manaCost:
+    __type: ManaCost
+    symbols: 1{R/W}
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human
+  rulesText: |-
+    Whenever Ezio, Brash Novice attacks, put a +1/+1 counter on it.
+    As long as Ezio has two or more counters on it, it has first strike and is an Assassin in addition to its other types.
+  flavorText: '"When I was a young man, I had liberty but I did not see it. I had time, but I did not know it. And I had love, but I did not feel it."'
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "1"
+  toughness: "1"
+  showPT: true
+  rarity: uncommon
+  illustrator: Elizabeth Peiró
+  autoCollectorNumber: UM01
+  collectorNumber: "0055"
+  setCode: ACR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  frame: auto
+  artSize: auto
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: standard
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+  cardStamp: flat/universes-beyond
+notes: ""
+tags: []
+sequence: 205

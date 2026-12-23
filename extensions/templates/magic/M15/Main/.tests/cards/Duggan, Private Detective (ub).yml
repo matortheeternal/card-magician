@@ -1,0 +1,74 @@
+front:
+  template: magic/M15/Main
+  colors:
+    - char: g
+      name: green
+      sources:
+        normal: true
+    - char: u
+      name: blue
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: null
+  name: Duggan, Private Detective
+  manaCost:
+    __type: ManaCost
+    symbols: 2GU
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Detective
+  rulesText: |-
+    Duggan's power and toughness are each equal to the number of cards in your hand.
+    Whenever Duggan enters the battlefield or attacks, investigate.
+    _The Most Important Punch in History_ — {1}{G}, {T}: Duggan deals damage equal to twice its power to another target creature. Activate only once.
+  flavorText: null
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "*"
+  toughness: "*"
+  showPT: true
+  rarity: rare
+  illustrator: Craig J Spearing
+  autoCollectorNumber: RM01
+  collectorNumber: "0123"
+  setCode: WHO
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  frame: auto
+  artSize: auto
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: standard
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+  cardStamp: universes-beyond
+notes: ""
+tags: []
+sequence: 202

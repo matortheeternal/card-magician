@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "render": "Bag End Porter (ub)",
+      "scans": ["ltr/153", "pip/42", "fin/87"]
+    },
+    {
+      "render": "Duggan, Private Detective (ub)",
+      "scans": ["who/123", "pip/89", "ltr/253"],
+      "landmarks": {
+        "frame top": {"axis": "y", "band": [330, 420], "near": 22, "direction": "rise", "window": 6}
+      }
+    }
+  ],
+  "landmarks": {
+    "frame top": {"axis": "y", "band": [330, 420], "near": 30, "direction": "rise", "anchor": true},
+    "name bar top": {"axis": "y", "band": [330, 420], "near": 52, "direction": "rise", "window": 5, "anchor": true},
+    "name bar bottom": {"axis": "y", "band": [330, 420], "near": 118, "direction": "rise", "window": 4, "anchor": true},
+    "type bar top": {"axis": "y", "band": [330, 420], "near": 590, "direction": "rise", "window": 5, "anchor": true},
+    "type bar bottom": {"axis": "y", "band": [330, 420], "near": 649, "direction": "rise", "window": 3, "anchor": true},
+    "text box bottom": {"axis": "y", "band": [150, 250], "near": 965, "direction": "fall", "window": 3, "anchor": true},
+    "frame left": {"axis": "x", "band": [700, 900], "near": 30, "direction": "rise", "anchor": true},
+    "text box left": {"axis": "x", "band": [700, 900], "near": 56, "direction": "rise", "window": 4, "anchor": true},
+    "text box right": {"axis": "x", "band": [700, 900], "near": 694, "direction": "fall", "window": 6, "anchor": true},
+    "frame right": {"axis": "x", "band": [700, 900], "near": 720, "direction": "fall", "anchor": true},
+    "name cap top": {"kind": "ink-top", "box": [60, 60, 88, 102], "contrast": 100},
+    "name baseline": {"kind": "ink-bottom", "box": [60, 60, 88, 102], "contrast": 100},
+    "name left": {"kind": "ink-left", "box": [59, 64, 120, 100], "contrast": 100},
+    "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 100},
+    "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 100},
+    "type left": {"kind": "ink-left", "box": [59, 600, 120, 634], "contrast": 100},
+    "rules left": {"kind": "ink-left", "box": [60, 665, 120, 860], "contrast": 100},
+    "collector top": {"kind": "ink-top", "box": [45, 976, 140, 1004], "contrast": 80}
+  }
+}
