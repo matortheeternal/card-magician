@@ -7,6 +7,7 @@ import MissingTokenCards from './project/MissingTokenCards.js';
 import UnrecognizedText from './templating/UnrecognizedText.js';
 import SelfReference from './templating/SelfReference.js';
 import LowercaseSubtype from './templating/LowercaseSubtype.js';
+import DoubleHyphen from './templating/DoubleHyphen.js';
 import { OUTDATED_WORDINGS } from './templating/outdatedWordings.js';
 import { ORACLE_WORDINGS } from './templating/OracleWordingInspection.js';
 import MissingReminderText from './templating/MissingReminderText.js';
@@ -28,6 +29,7 @@ export const CARD_INSPECTIONS = [
     new UnrecognizedText(),
     new SelfReference(),
     new LowercaseSubtype(),
+    new DoubleHyphen(),
     ...OUTDATED_WORDINGS,
     ...ORACLE_WORDINGS,
     new MissingReminderText(),
