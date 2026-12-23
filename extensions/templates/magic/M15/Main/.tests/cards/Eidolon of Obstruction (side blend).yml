@@ -1,0 +1,69 @@
+front:
+  template: magic/M15/Main
+  colors:
+    - char: w
+      name: white
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: null
+  name: Eidolon of Obstruction
+  manaCost:
+    __type: ManaCost
+    symbols: 1W
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Spirit
+  rulesText: |-
+    First strike
+    Loyalty abilities of planeswalkers your opponents control cost {1} more to activate.
+  flavorText: null
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "2"
+  toughness: "1"
+  showPT: true
+  rarity: rare
+  illustrator: Jason Rainville
+  autoCollectorNumber: RW01
+  collectorNumber: "299"
+  setCode: THB
+  language: EN
+  legalText: ™ & © 2020 Wizards of the Coast
+  showFooterOverrides: true
+  frame: auto
+  artSize: puma
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+  cardStamp: standard
+notes: ""
+tags: []
+sequence: 129

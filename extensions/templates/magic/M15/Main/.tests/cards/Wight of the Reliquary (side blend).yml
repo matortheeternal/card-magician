@@ -1,0 +1,74 @@
+front:
+  template: magic/M15/Main
+  colors:
+    - char: b
+      name: black
+      sources:
+        normal: true
+    - char: g
+      name: green
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: null
+  name: Wight of the Reliquary
+  manaCost:
+    __type: ManaCost
+    symbols: BG
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Zombie Knight
+  rulesText: |-
+    Vigilance
+    Wight of the Reliquary gets +1/+1 for each creature card in your graveyard.
+    {T}, Sacrifice another creature: Search your library for a land card, put it onto the battlefield tapped, then shuffle.
+  flavorText: Her new demonic overlords prized her knowledge of Bant's landscape.
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "2"
+  toughness: "2"
+  showPT: true
+  rarity: rare
+  illustrator: Scott Murphy
+  autoCollectorNumber: RM01
+  collectorNumber: "0460"
+  setCode: MH3
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  frame: auto
+  artSize: puma
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+  cardStamp: standard
+notes: ""
+tags: []
+sequence: 126

@@ -1,5 +1,7 @@
 const BorderMixin = {
     get borderMaskFilename() {
+        if (this.artSizeSettings.sideBlend)
+            return this.showCrown ? 'puma_crown.webp' : 'puma.webp';
         return this.showCrown ? 'crown.webp' : 'base.webp';
     },
 

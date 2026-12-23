@@ -1,0 +1,70 @@
+front:
+  template: magic/M15/Main
+  colors:
+    - char: u
+      name: blue
+      sources:
+        normal: true
+  colorOverride: []
+  faceSymbol: null
+  name: Icebreaker Kraken
+  manaCost:
+    __type: ManaCost
+    symbols: 10UU
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Snow Creature
+  subType: Kraken
+  rulesText: |-
+    This spell costs {1} less to cast for each snow land you control.
+    When Icebreaker Kraken enters the battlefield, artifacts and creatures target opponent controls don't untap during that player's next untap step.
+    Return three snow lands you control to their owner's hand: Return Icebreaker Kraken to its owner's hand.
+  flavorText: null
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "8"
+  toughness: "8"
+  showPT: true
+  rarity: rare
+  illustrator: Chris Cold
+  autoCollectorNumber: RU02
+  collectorNumber: "345"
+  setCode: KHM
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  frame: auto
+  artSize: puma
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+  cardStamp: standard
+notes: ""
+tags: []
+sequence: 130

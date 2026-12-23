@@ -1,9 +1,10 @@
 const PUMA = {
     width: 375,
-    height: 264,
+    height: 285,
     mask: 'puma.webp',
     expanded: true,
-    pumaTypeBar: true
+    pumaTypeBar: true,
+    sideBlend: true
 };
 
 export default {
@@ -12,6 +13,6 @@ export default {
     borderless: { width: 375, height: 467, mask: 'borderless.webp', expanded: true },
     puma: { ...PUMA },
     mutate: { width: 316, height: 334, mask: 'mutate.webp' },
-    pumaMutate: { ...PUMA, height: 334, mask: 'puma_mutate.webp' },
+    pumaMutate: { ...PUMA, height: 348, mask: 'puma_mutate.webp' },
     spacecraft: { width: 375, height: 467, mask: 'spacecraft.webp', expanded: true },
 };

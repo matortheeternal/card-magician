@@ -71,8 +71,8 @@
         crop-image, img {
             display: block;
             position: absolute;
-            height: 114.3%;
-            top: 0;
+            height: 120%;
+            top: -6%;
         }
     }
 
@@ -104,8 +104,8 @@
         crop-image, img {
             display: block;
             position: absolute;
-            height: 144.6%;
-            top: 0;
+            height: 151%;
+            top: -6%;
         }
     }
 

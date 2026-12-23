@@ -1,0 +1,71 @@
+front:
+  template: magic/M15/Main
+  colors:
+    - char: r
+      name: red
+      sources:
+        hybrid: true
+    - char: w
+      name: white
+      sources:
+        hybrid: true
+  colorOverride: []
+  faceSymbol: null
+  name: Blade Historian
+  manaCost:
+    __type: ManaCost
+    symbols: "{R/W}{R/W}{R/W}{R/W}"
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Cleric
+  rulesText: Attacking creatures you control have double strike.
+  flavorText: null
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "2"
+  toughness: "3"
+  showPT: true
+  rarity: rare
+  illustrator: Cristi Balanescu
+  autoCollectorNumber: RH01
+  collectorNumber: "334"
+  setCode: STX
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  frame: auto
+  artSize: puma
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+  cardStamp: standard
+notes: ""
+tags: []
+sequence: 127

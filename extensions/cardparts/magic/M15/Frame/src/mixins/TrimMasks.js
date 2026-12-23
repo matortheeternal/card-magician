@@ -4,6 +4,7 @@ const TrimMasksMixin = {
     },
 
     get trimMaskFilename() {
+        if (this.artSizeSettings.sideBlend) return 'puma.webp';
         return 'standard.webp';
     },
 

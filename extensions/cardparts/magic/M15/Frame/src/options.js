@@ -91,9 +91,9 @@ export default (frameOptions) => ([{
         { id: 'frameless',        name: L`Frameless` },
         { id: 'borderless',       name: L`Borderless` },
         { id: 'spacecraft',       name: L`Spacecraft` },
-        { id: 'puma',             name: L`PUMA` },
+        { id: 'puma',             name: L`Side Blend` },
         { id: 'mutate',           name: L`Mutate` },
-        { id: 'pumaMutate',       name: L`PUMA Mutate` },
+        { id: 'pumaMutate',       name: L`Side Blend Mutate` },
     ]
 }, {
     id: 'crownStyle',
