@@ -1,8 +1,9 @@
 const ASSETS_PER_REQUEST = 250;
 const SURE_DISTANCE = 1;
-const CLOSE_DISTANCE = 4;
+const CLOSE_DISTANCE = 3;
 const MIN_RIVAL_GAP = 5;
 const NO_RIVAL_DISTANCE = 11;
+const SEARCH_DISTANCE = CLOSE_DISTANCE + MIN_RIVAL_GAP - 1;
 
 function batches(items) {
     const result = [];
@@ -36,7 +37,7 @@ export function acceptedMatch(results) {
 
 async function matchBatch(source, assets, matches) {
     const hashes = assets.flatMap(hashesOf);
-    const results = await source.match(hashes);
+    const results = await source.match(hashes, SEARCH_DISTANCE);
     let index = 0;
     for (const asset of assets) {
         const count = hashesOf(asset).length;

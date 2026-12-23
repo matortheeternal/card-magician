@@ -13,15 +13,15 @@ describe('Image matches', () => {
         }));
         const requests = [];
         const source = {
-            match: async hashes => {
-                requests.push(hashes.length);
+            match: async (hashes, maxDistance) => {
+                requests.push({ count: hashes.length, maxDistance });
                 return hashes.map(hash => {
                     return hash === 'center7' ? [result('art7', 'Ann', 1)] : [];
                 });
             }
         };
         const matches = await findImageMatches(source, assets);
-        expect(requests).toEqual([500]);
+        expect(requests).toEqual([{ count: 500, maxDistance: 7 }]);
         expect([...matches]).toEqual([['a7', { key: 'art7', artist: 'Ann' }]]);
     });
 
@@ -31,9 +31,9 @@ describe('Image matches', () => {
         expect(acceptedMatch([result('a', 'Ann', 2), result('b', 'Bo', 7)]).key)
             .toBe('a');
         expect(acceptedMatch([result('a', 'Ann', 2), result('b', 'Bo', 6)])).toBeNull();
-        expect(acceptedMatch([result('a', 'Ann', 4), result('c', 'Ann', 4)]).key)
+        expect(acceptedMatch([result('a', 'Ann', 3), result('c', 'Ann', 3)]).key)
             .toBe('a');
-        expect(acceptedMatch([result('a', 'Ann', 5)])).toBeNull();
+        expect(acceptedMatch([result('a', 'Ann', 4)])).toBeNull();
         expect(acceptedMatch([])).toBeNull();
     });
 });

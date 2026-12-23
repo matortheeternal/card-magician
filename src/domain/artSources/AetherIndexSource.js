@@ -34,9 +34,9 @@ export default class AetherIndexSource extends ArtSource {
         };
     }
 
-    async match(hashes) {
+    async match(hashes, maxDistance) {
         const response = await this.request('/api/match', {
-            method: 'POST', body: { hashes }
+            method: 'POST', body: { hashes, maxDistance }
         });
         return (response.matches ?? []).map(match => {
             return (match.results ?? []).map(result => ({

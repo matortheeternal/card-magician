@@ -62,10 +62,10 @@ describe('aether-index art source', () => {
                 }]
             }, { hash: 'bb', results: [] }]
         });
-        const matches = await source.match(['aa', 'bb']);
+        const matches = await source.match(['aa', 'bb'], 7);
         expect(requests[0]).toEqual({
             url: 'http://localhost:8080/api/match',
-            options: { method: 'POST', body: { hashes: ['aa', 'bb'] } }
+            options: { method: 'POST', body: { hashes: ['aa', 'bb'], maxDistance: 7 } }
         });
         expect(matches[0][0].art.artist).toBe('Alexandr Elichev');
         expect(matches[0][0].distance).toBe(2);
