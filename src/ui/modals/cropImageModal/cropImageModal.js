@@ -10,9 +10,10 @@ export default class CropImageModal extends Modal {
     static id = 'cm-crop-image-modal';
     maxWidth = 600;
     maxHeight = 600;
+    capturesHotkeys = true;
 
     connectedCallback() {
-        this.title = `${L`Crop Image`}`;
+        this.title = L`Edit Art`;
         const useMobileView = window.innerWidth <= 900;
         this.maxWidth = useMobileView ? 300 : 600;
         this.maxHeight = useMobileView ? 300 : 600;
@@ -25,12 +26,28 @@ export default class CropImageModal extends Modal {
         this.clampCrop();
         this.updatePreviewStyle();
         this.updatePreview();
+        this.showInitialTab();
     }
 
     bind() {
         super.bind();
         this.cropBox = this.querySelector('.crop-box');
         this.previewContainer = this.querySelector('.preview-container');
+    }
+
+    get tabGroup() {
+        return this.querySelector('sl-tab-group');
+    }
+
+    get popoutEditor() {
+        return this.querySelector('cm-popout-editor');
+    }
+
+    async showInitialTab() {
+        if (!this.data.tab) return;
+        await customElements.whenDefined('sl-tab-group');
+        await this.tabGroup.updateComplete;
+        this.tabGroup.show(this.data.tab);
     }
 
     get onClickHandlers() {
@@ -105,8 +122,9 @@ export default class CropImageModal extends Modal {
         );
     }
 
-    save() {
-        this.data.callback(this.realCrop);
+    async save() {
+        const popmask = await this.popoutEditor.popmaskEdit();
+        this.data.callback({ crop: this.realCrop, popmask });
         this.close();
     }
 }

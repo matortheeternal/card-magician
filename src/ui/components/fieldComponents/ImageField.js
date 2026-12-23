@@ -85,8 +85,7 @@ export default class ImageField extends FieldComponent {
     render() {
         if (!this.field || !this.model) return;
         this.innerHTML = `<label>${this.field.label}</label>\n` + imageFieldHtml;
-        const cropButton = this.querySelector('.crop-btn');
-        if (this.field.disableCrop) cropButton.hidden = true;
+        this.cropButton.hidden = Boolean(this.field.disableCrop);
         requestAnimationFrame(() => this.loadValue());
     }
 
@@ -111,6 +110,10 @@ export default class ImageField extends FieldComponent {
         const cropRegion = preview.querySelector('div.crop-region');
         img.setAttribute('src', this.value.imageUrl);
         updateCropRegion(this.value, img, cropRegion);
+    }
+
+    get cropButton() {
+        return this.querySelector('.crop-btn');
     }
 
     get aspectRatio() {
@@ -187,27 +190,27 @@ export default class ImageField extends FieldComponent {
         });
     }
 
-    setCrop(newValue) {
-        const oldValue = this.value;
-        this.value = this.value.clone();
-        this.value.crop = newValue;
-        changed(this.model, this.field.id);
-        emit(this, 'cm-field-changed', {
-            fieldId: this.field.id,
-            oldValue,
-            newValue: this.value
-        });
+    applyArtEdit({ crop, popmask }) {
+        const newValue = this.value.clone();
+        newValue.crop = crop;
+        if (popmask !== undefined) newValue.popmask = popmask || undefined;
+        this.replaceImage(newValue);
     }
 
-    cropImage(event) {
-        if (this.field.disableCrop) return;
+    openArtEditor(event, tab) {
         event.stopPropagation();
         openModal('cm-crop-image-modal', {
             value: this.value.clone(),
             aspectRatio: this.field.aspectRatio,
-            callback: value => this.setCrop(value)
+            tab,
+            callback: edit => this.applyArtEdit(edit)
         });
         return true;
+    }
+
+    cropImage(event) {
+        if (this.field.disableCrop) return;
+        return this.openArtEditor(event, 'edit');
     }
 
     canDrop(event) {

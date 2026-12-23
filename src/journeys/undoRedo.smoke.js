@@ -279,7 +279,7 @@ describe('Undo and redo', () => {
         const field = artField();
         const before = field.value.crop.clone();
         const ValueClass = field.value.constructor;
-        field.fieldElement.setCrop(new ImageCrop(100, 120, 3, 4));
+        field.fieldElement.applyArtEdit({ crop: new ImageCrop(100, 120, 3, 4) });
         await flushCard();
         await undo();
         expect({ ...field.value.crop }).toEqual({ ...before });
