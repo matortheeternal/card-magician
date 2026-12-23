@@ -1,0 +1,51 @@
+cm-art-artist-list {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--sl-spacing-medium);
+
+    ol {
+        display: grid;
+        gap: var(--sl-spacing-large);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    header {
+        display: flex;
+        align-items: baseline;
+        gap: var(--sl-spacing-small);
+        margin-block-end: var(--sl-spacing-x-small);
+    }
+
+    header > small {
+        flex: 1;
+    }
+
+    .art-samples {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: var(--sl-spacing-x-small);
+    }
+
+    .art-samples button {
+        aspect-ratio: 1;
+        padding: 0;
+        overflow: hidden;
+        border: none;
+        border-radius: var(--sl-border-radius-medium);
+        background: var(--sl-color-neutral-100);
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--sl-color-primary-600);
+        }
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}

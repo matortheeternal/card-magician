@@ -1,0 +1,61 @@
+import ReactiveComponent from '../ReactiveComponent.js';
+import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
+import { quoteQueryValue } from '../../../domain/artLibrary/artQuery.js';
+
+const L = localize('art-artist-list');
+
+function matchCountLabel(count) {
+    return count === 1 ? L`1 matching work` : L`${count.toLocaleString()} matching works`;
+}
+
+function renderSample({ key, imageUrl, description }) {
+    return `<button data-click-action="select" data-key="${esc(key)}"
+        title="${esc(description)}">
+        <img src="${esc(imageUrl)}" alt="${esc(description)}" loading="lazy">
+    </button>`;
+}
+
+function renderArtist({ name, matches, samples }) {
+    return `<li>
+        <header>
+            <strong>${escapeHTML(name)}</strong>
+            <small class="text-muted">${matchCountLabel(matches)}</small>
+            <sl-button size="small" pill data-click-action="searchArtist"
+                data-artist="${esc(name)}">
+                <sl-icon name="search" slot="prefix"></sl-icon>${L`Search their work`}
+            </sl-button>
+        </header>
+        <div class="art-samples">${samples.map(renderSample).join('')}</div>
+    </li>`;
+}
+
+export default class ArtArtistList extends ReactiveComponent {
+    #artists = [];
+
+    connectedCallback() {
+        this.handleEvents('click', {
+            select: ({ target }) => {
+                const { key } = target.closest('[data-key]').dataset;
+                this.emit('cm-art-selection-change', { assets: [this.findSample(key)] });
+            },
+            searchArtist: ({ target }) => {
+                const { artist } = target.closest('[data-artist]').dataset;
+                const query = `a:${quoteQueryValue(artist)}`;
+                this.emit('cm-art-discover-query', { query });
+            }
+        });
+    }
+
+    findSample(key) {
+        const samples = this.#artists.flatMap(artist => artist.samples);
+        return samples.find(sample => sample.key === key);
+    }
+
+    show(artists) {
+        if (artists === this.#artists) return;
+        this.#artists = artists;
+        this.innerHTML = `<ol>${artists.map(renderArtist).join('')}</ol>`;
+    }
+}
+
+customElements.define('cm-art-artist-list', ArtArtistList);

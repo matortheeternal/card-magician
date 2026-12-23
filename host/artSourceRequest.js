@@ -9,13 +9,13 @@ function requestUrl(url) {
     return target;
 }
 
-function requestInit(method, body) {
+function requestInit({ method = 'GET', body, contentType }) {
     const init = { method, signal: AbortSignal.timeout(TIMEOUT_MS) };
     if (body === undefined) return init;
     return {
         ...init,
-        body: JSON.stringify(body),
-        headers: { 'content-type': 'application/json' }
+        body: contentType ? body : JSON.stringify(body),
+        headers: { 'content-type': contentType ?? 'application/json' }
     };
 }
 
@@ -43,8 +43,8 @@ function responseError(response, text) {
     return error;
 }
 
-export async function requestArtSource(url, { method = 'GET', body } = {}) {
-    const response = await fetch(requestUrl(url), requestInit(method, body));
+export async function requestArtSource(url, options = {}) {
+    const response = await fetch(requestUrl(url), requestInit(options));
     const text = await readText(response);
     if (!response.ok) throw responseError(response, text);
     return JSON.parse(text);

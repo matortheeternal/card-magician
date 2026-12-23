@@ -487,13 +487,15 @@ export default class PlatformAdapter {
     }
 
     /**
-     * Sends a JSON request to an art source such as aether-index. Requests go
+     * Sends a request to an art source such as aether-index. Requests go
      * through the host because art sources do not allow cross-origin requests.
      *
      * @abstract
      * @param {string} url An http or https URL.
-     * @param {{ method?: string, body?: object }} [options] The method (GET by
-     *     default) and a body to send as JSON.
+     * @param {{
+     *     method?: string, body?: object|ArrayBuffer, contentType?: string
+     * }} [options] The method (GET by default) and a body, sent as JSON unless a
+     *     content type is given, which sends the body's bytes unchanged.
      * @returns {Promise<object>} The parsed JSON response.
      * @throws {Error} Rejects for other protocols, timeouts, oversized or
      *     non-JSON responses, and error statuses (code ART_SOURCE_HTTP).

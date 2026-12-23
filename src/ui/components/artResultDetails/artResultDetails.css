@@ -24,6 +24,25 @@ cm-art-result-details {
         overflow-wrap: anywhere;
     }
 
+    dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        margin: 0;
+        font-size: var(--sl-font-size-small);
+    }
+
+    dd {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-3x-small);
+        margin: 0;
+    }
+
+    dd small {
+        margin-inline-start: var(--sl-spacing-2x-small);
+    }
+
     footer {
         display: flex;
         flex-wrap: wrap;

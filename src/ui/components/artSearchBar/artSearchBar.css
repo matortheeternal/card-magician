@@ -1,0 +1,38 @@
+cm-art-search-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-spacing-small);
+
+    .art-search-field {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+cm-art-suggestion-menu {
+    position: absolute;
+    inset: calc(100% + var(--sl-spacing-2x-small)) 0 auto;
+    z-index: 2;
+    max-height: 22rem;
+    overflow-y: auto;
+    padding-block: var(--sl-spacing-2x-small);
+    border: 1px solid var(--sl-panel-border-color);
+    border-radius: var(--sl-border-radius-large);
+    background: var(--sl-panel-background-color);
+    box-shadow: var(--sl-shadow-large);
+
+    [role="option"] {
+        display: grid;
+        grid-template-columns: 4.5rem 1fr auto;
+        align-items: baseline;
+        gap: var(--sl-spacing-small);
+        padding: var(--sl-spacing-x-small) var(--sl-spacing-medium);
+        cursor: pointer;
+
+        &:hover,
+        &[aria-selected="true"] {
+            background: var(--sl-color-primary-100);
+        }
+    }
+}

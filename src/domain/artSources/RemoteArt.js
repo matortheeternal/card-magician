@@ -1,8 +1,8 @@
 export default class RemoteArt {
     constructor({ sourceId, id, title = '', artist = '', artistUrl = '', url = '',
-        platform = '', imageUrl = '' }) {
+        platform = '', imageUrl = '', canon = null }) {
         Object.assign(this, { sourceId, id, title, artist, artistUrl, url, platform,
-            imageUrl });
+            imageUrl, canon });
     }
 
     get key() {
@@ -11,6 +11,10 @@ export default class RemoteArt {
 
     get caption() {
         return this.artist || this.title;
+    }
+
+    get subcaption() {
+        return this.artist ? this.title : '';
     }
 
     get description() {

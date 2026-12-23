@@ -1,6 +1,7 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import platform from '../../../shared/platformAdapter.js';
 import { quoteQueryValue } from '../../../domain/artLibrary/artQuery.js';
+import { renderTraits } from './artTraitList.js';
 
 const L = localize('art-result-details');
 
@@ -28,8 +29,25 @@ function downloadHint() {
     ].join(' ');
 }
 
+function canonMessage({ cardName, setName }) {
+    if (!cardName)
+        return L`This image carries the Magic logo, so it is likely official art.`;
+    return L`This art is printed on ${cardName} (${setName}).`;
+}
+
+function createCanonWarning(canon) {
+    const alert = document.createElement('sl-alert');
+    Object.assign(alert, { variant: 'warning', open: true });
+    const icon = document.createElement('sl-icon');
+    Object.assign(icon, { name: 'exclamation-triangle', slot: 'icon' });
+    alert.append(icon, canonMessage(canon));
+    return alert;
+}
+
 export default class ArtResultDetails extends ReactiveComponent {
     result = null;
+
+    get traits() { return this.querySelector('dl'); }
 
     connectedCallback() {
         this.handleEvents('click', {
@@ -63,9 +81,15 @@ export default class ArtResultDetails extends ReactiveComponent {
         this.replaceChildren(
             this.renderPreview(),
             this.renderFacts(inLibrary),
+            ...result.canon ? [createCanonWarning(result.canon)] : [],
             this.renderActions(),
-            createText('p', downloadHint(), 'text-muted')
+            createText('p', downloadHint(), 'text-muted'),
+            document.createElement('dl')
         );
+    }
+
+    showTraits(groups) {
+        this.traits.innerHTML = renderTraits(groups);
     }
 
     renderPreview() {

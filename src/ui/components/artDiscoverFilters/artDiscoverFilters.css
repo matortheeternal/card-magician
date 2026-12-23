@@ -1,17 +1,14 @@
 cm-art-discover-filters {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--sl-spacing-small);
 
-    > header {
-        display: flex;
-        align-items: center;
-        min-height: 2rem;
+    > sl-select {
+        width: 12rem;
     }
 
-    > section {
-        display: flex;
-        flex-direction: column;
-        gap: var(--sl-spacing-x-small);
+    sl-menu-item small {
+        margin-inline-start: var(--sl-spacing-large);
     }
 }

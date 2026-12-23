@@ -53,6 +53,33 @@ cm-art-grid {
         font-size: var(--sl-font-size-2x-small);
     }
 
+    .art-tile-actions {
+        position: absolute;
+        inset-block-start: var(--sl-spacing-x-small);
+        inset-inline-end: var(--sl-spacing-x-small);
+        display: flex;
+        border-radius: var(--sl-border-radius-pill);
+        background: rgb(0 0 0 / 55%);
+        color: white;
+        opacity: 0;
+        transition: opacity var(--sl-transition-fast);
+    }
+
+    .art-tile:is(:hover, :focus-within) .art-tile-actions {
+        opacity: 1;
+    }
+
+    .art-tile-actions sl-icon-button::part(base) {
+        color: inherit;
+    }
+
+    .art-subcaption {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
     .art-caption {
         margin-top: var(--sl-spacing-3x-small);
         overflow: hidden;

@@ -39,6 +39,20 @@ test('art source requests send and receive JSON', async () => {
     });
 });
 
+test('art source requests send files as they are', async () => {
+    await withServer(async (request, response) => {
+        const body = await readBody(request);
+        const type = request.headers['content-type'];
+        response.end(JSON.stringify({ body, type }));
+    }, async origin => {
+        const result = await requestArtSource(`${origin}/api/uploads`, {
+            method: 'POST', body: new TextEncoder().encode('pixels').buffer,
+            contentType: 'image/png'
+        });
+        assert.deepEqual(result, { body: 'pixels', type: 'image/png' });
+    });
+});
+
 test('art source errors carry the status and server message', async () => {
     await withServer((request, response) => {
         response.statusCode = 400;

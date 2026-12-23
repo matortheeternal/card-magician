@@ -11,8 +11,8 @@ export const shoelaceIcons = [
     'chevron-left', 'chevron-right', 'circle', 'circle-half', 'clipboard',
     'collection', 'discord', 'download', 'exclamation-circle',
     'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
-    'folder2-open', 'heart', 'image', 'info-circle', 'link-45deg', 'list',
-    'lock', 'pencil',
-    'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'stop-fill',
+    'folder2-open', 'grid-3x3-gap', 'heart', 'image', 'info-circle', 'layers',
+    'link-45deg', 'list', 'lock', 'pencil', 'people',
+    'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'stars', 'stop-fill',
     'three-dots-vertical', 'trash', 'trash3', 'unlock', 'x-lg'
 ];

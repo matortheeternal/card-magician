@@ -1,7 +1,32 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { libraryTilePresenter } from './libraryTilePresenter.js';
 
-function createTile(asset) {
+function createText(tagName, className) {
+    const element = document.createElement(tagName);
+    element.className = className;
+    return element;
+}
+
+function createActionButton({ id, icon, label }) {
+    const button = document.createElement('sl-icon-button');
+    Object.assign(button, { name: icon, label, title: label });
+    button.dataset.tileAction = id;
+    return button;
+}
+
+function createActions(actions) {
+    const container = document.createElement('div');
+    container.className = 'art-tile-actions';
+    container.append(...actions.map(createActionButton));
+    return container;
+}
+
+function showText(element, text) {
+    element.textContent = text;
+    element.hidden = !text;
+}
+
+function createTile(asset, actions) {
     const tile = document.createElement('div');
     tile.className = 'art-tile';
     tile.setAttribute('role', 'option');
@@ -10,11 +35,11 @@ function createTile(asset) {
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
-    const badge = document.createElement('small');
-    badge.className = 'art-badge';
-    const caption = document.createElement('div');
-    caption.className = 'art-caption';
-    tile.append(image, badge, caption);
+    tile.append(
+        image, createText('small', 'art-badge'), createText('div', 'art-caption'),
+        createText('small', 'art-subcaption text-muted')
+    );
+    if (actions.length) tile.append(createActions(actions));
     return tile;
 }
 
@@ -73,14 +98,13 @@ export default class ArtGrid extends ReactiveComponent {
 
     tileFor(asset) {
         const key = this.presenter.key(asset);
-        const tile = this.#tiles.get(key) ?? createTile(asset);
+        const tile = this.#tiles.get(key) ?? createTile(asset, this.presenter.actions);
         this.#tiles.set(key, tile);
         tile.asset = asset;
         tile.title = this.presenter.tooltip(asset);
         tile.querySelector('.art-caption').textContent = this.presenter.caption(asset);
-        const badge = tile.querySelector('.art-badge');
-        badge.textContent = this.presenter.badge(asset);
-        badge.hidden = !badge.textContent;
+        showText(tile.querySelector('.art-subcaption'), this.presenter.subcaption(asset));
+        showText(tile.querySelector('.art-badge'), this.presenter.badge(asset));
         tile.setAttribute('aria-selected', String(this.#selected.has(asset)));
         this.showThumbnail(tile);
         return tile;
@@ -114,6 +138,8 @@ export default class ArtGrid extends ReactiveComponent {
     onClick(event) {
         const asset = event.target.closest('.art-tile')?.asset;
         if (!asset) return this.select([]);
+        const action = event.target.closest('[data-tile-action]')?.dataset.tileAction;
+        if (action) return this.emit('cm-art-tile-action', { action, asset });
         if (event.shiftKey && this.#assets.includes(this.#anchor))
             return this.selectRange(asset);
         this.#anchor = asset;
@@ -122,6 +148,7 @@ export default class ArtGrid extends ReactiveComponent {
     }
 
     onDoubleClick(event) {
+        if (event.target.closest('[data-tile-action]')) return;
         const asset = event.target.closest('.art-tile')?.asset;
         if (asset) this.emit('cm-art-open', { asset });
     }
