@@ -215,6 +215,15 @@ describe('Magic type line assistance', () => {
         const basicLands = greenBasic.sections
             .find(s => s.id === 'basic-lands').items.map(i => i.subType);
         expect(basicLands[0]).toBe('Forest');
+
+        const stringCostResult = assistance.getSuggestions({
+            face: { manaCost: '1U' },
+            superType: 'Creature',
+            subType: 'Human'
+        });
+        const stringCostClasses = stringCostResult.sections
+            .find(s => s.id === 'creature-class').items.map(i => i.value);
+        expect(stringCostClasses[0]).toBe('Wizard');
     });
 
     it('orders project subtypes first with inProject styling and no duplication', () => {

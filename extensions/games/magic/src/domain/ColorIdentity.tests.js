@@ -52,6 +52,12 @@ describe('card face colors', () => {
             rulesText: '{T}: Add {G}.'
         })).toEqual(['w']);
     });
+
+    it('parses string mana costs from face models', () => {
+        expect(colors({ manaCost: '1U' })).toEqual(['u']);
+        expect(colors({ manaCost: '{2}{R}{G}' })).toEqual(['r', 'g']);
+        expect(colors({ manaCost: '' })).toEqual([]);
+    });
 });
 
 describe('custom colors', () => {

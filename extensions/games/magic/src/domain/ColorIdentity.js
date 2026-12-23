@@ -32,8 +32,9 @@ export default class ColorIdentity {
 
     static fromCardFace(cardFace, { includeOverride = true } = {}) {
         const identity = new this();
-        if (cardFace.manaCost)
-            identity.addColorSource('card', cardFace.manaCost.symbols);
+        const manaSymbols = getManaCostSymbols(cardFace.manaCost);
+        if (manaSymbols.length)
+            identity.addColorSource('card', manaSymbols);
         identity.addColorSource('type', getImplicitLandSymbols(cardFace));
         if (cardFace.rulesText && isLand(cardFace))
             identity.addColorSource('text', getTextSymbols(cardFace.rulesText));
@@ -144,6 +145,12 @@ export default class ColorIdentity {
     }
 }
 
+function getManaCostSymbols(manaCost) {
+    if (!manaCost) return [];
+    if (typeof manaCost === 'string') return ManaCost.parse(manaCost).symbols;
+    return manaCost.symbols ?? [];
+}
+
 function getTextSymbols(rulesText) {
     const symbols = [];
     for (const match of rulesText.matchAll(MANA_SYMBOL_PATTERN)) {
@@ -158,10 +165,7 @@ export function getCardFaceColors(cardFace) {
 }
 
 export function getPrintedColors(face) {
-    const { colorOverride } = face;
-    const manaCost = typeof face.manaCost === 'string'
-        ? ManaCost.parse(face.manaCost)
-        : face.manaCost;
+    const { manaCost, colorOverride } = face;
     return getCardFaceColors({ manaCost, colorOverride })
         .map(color => color.char.toUpperCase());
 }
