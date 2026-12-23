@@ -92,6 +92,7 @@ export default (frameOptions) => ([{
         { id: 'borderless',       name: L`Borderless` },
         { id: 'spacecraft',       name: L`Spacecraft` },
         { id: 'puma',             name: L`Side Blend` },
+        { id: 'clearTops',        name: L`Top Blend` },
         { id: 'mutate',           name: L`Mutate` },
         { id: 'pumaMutate',       name: L`Side Blend Mutate` },
     ]

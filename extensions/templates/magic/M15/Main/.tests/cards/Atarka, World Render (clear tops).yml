@@ -1,0 +1,63 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: Atarka, World Render
+  manaCost:
+    __type: ManaCost
+    symbols: 5RG
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Dragon
+  rulesText: |-
+    Flying, trample
+    Whenever a Dragon you control attacks, it gains double strike until end of turn.
+  flavorText: ""
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: "6"
+  toughness: "4"
+  showPT: true
+  rarity: rare
+  illustrator: Karl Kopinski
+  autoCollectorNumber: RM01
+  collectorNumber: "CT02"
+  setCode: ""
+  language: ""
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: auto
+  artSize: clearTops
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 128

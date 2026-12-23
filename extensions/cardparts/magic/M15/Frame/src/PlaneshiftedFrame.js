@@ -1,5 +1,6 @@
 import CardFrame from './CardFrame.js';
 import Frame from './mixins/Frame.js';
+import ClearTops from './mixins/ClearTops.js';
 import TrimMasks from './mixins/TrimMasks.js';
 import VehicleTrim from './mixins/VehicleTrim.js';
 import SnowTrim from './mixins/SnowTrim.js';
@@ -33,6 +34,7 @@ function hasSupportedColors(identity) {
 
 export default class PlaneshiftedFrame extends CardFrame.with(
     Frame,
+    ClearTops,
     TrimMasks,
     VehicleTrim,
     SnowTrim,

@@ -67,6 +67,10 @@ export default class CardFrame {
         return Boolean(this.artSizeSettings.expanded);
     }
 
+    get isClearTops() {
+        return Boolean(this.artSizeSettings.clearTops);
+    }
+
     get isLand() {
         return this.card.isLand?.() || this.card?.colorIdentity?.isLand();
     }

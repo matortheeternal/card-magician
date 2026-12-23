@@ -19,6 +19,7 @@ import ART_SIZES from './artSizes.js';
 const CLEAR_ART_SIZES = {
     ...ART_SIZES,
     frameless: { ...ART_SIZES.frameless, mask: 'clear.webp' },
+    clearTops: { ...ART_SIZES.clearTops, mask: 'clear.webp', clearTops: false },
 };
 
 export default class ClearFrame extends CardFrame.with(

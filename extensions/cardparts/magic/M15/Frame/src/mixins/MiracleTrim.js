@@ -16,6 +16,8 @@ const MiracleTrimMixin = {
     },
 
     get miracleMaskUrl() {
+        if (this.showCrown && this.isClearTops)
+            return this.resolveAssetPath('mask/miracle/top.webp');
         if (this.showCrown && this.isExpanded)
             return this.resolveAssetPath('mask/miracle/onlypoint.webp');
         if (this.showCrown)
@@ -25,11 +27,13 @@ const MiracleTrimMixin = {
 
     async resolveMiracleTrim(card) {
         if (!this.showMiracleTrim) return null;
-        const image = this.coloredBlend(this.miracleFolder, card, {
-            ext: '.webp',
-            blendMaskFolder: this.miracleBlendMaskFolder,
-            hasClearVariant: true
-        });
+        const image = this.isClearTops
+            ? this.resolveAssetPath('element/miracle/standard/x.webp')
+            : this.coloredBlend(this.miracleFolder, card, {
+                ext: '.webp',
+                blendMaskFolder: this.miracleBlendMaskFolder,
+                hasClearVariant: true
+            });
         const maskedImg = this.miracleMaskUrl
             ? this.ctx.maskImage(image, this.miracleMaskUrl)
             : image;

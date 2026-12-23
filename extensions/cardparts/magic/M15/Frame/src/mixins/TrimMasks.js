@@ -20,7 +20,10 @@ const TrimMasksMixin = {
     },
 
     maskTrim(image) {
-        return this.ctx.maskImage(image, this.trimMaskUrl);
+        const masked = this.ctx.maskImage(image, this.trimMaskUrl);
+        if (!this.isClearTops) return masked;
+        const clearTopsMask = this.resolveAssetPath('mask/frame/clear_tops.webp');
+        return this.ctx.maskImage(masked, clearTopsMask);
     },
 };
 

@@ -19,6 +19,7 @@ import ART_SIZES from './artSizes.js';
 const DEVOID_ART_SIZES = {
     ...ART_SIZES,
     frameless: { ...ART_SIZES.frameless, height: 429, mask: 'clear.webp' },
+    clearTops: { ...ART_SIZES.clearTops, mask: 'clear.webp', clearTops: false },
 };
 
 export default class DevoidFrame extends CardFrame.with(

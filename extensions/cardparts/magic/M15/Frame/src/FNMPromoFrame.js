@@ -1,5 +1,6 @@
 import CardFrame from './CardFrame.js';
 import Frame from './mixins/Frame.js';
+import ClearTops from './mixins/ClearTops.js';
 import TrimMasks from './mixins/TrimMasks.js';
 import VehicleTrim from './mixins/VehicleTrim.js';
 import SnowTrim from './mixins/SnowTrim.js';
@@ -17,6 +18,7 @@ import StampNotch from './mixins/StampNotch.js';
 
 export default class FNMPromoFrame extends CardFrame.with(
     Frame,
+    ClearTops,
     TrimMasks,
     VehicleTrim,
     SnowTrim,
@@ -56,6 +58,7 @@ export default class FNMPromoFrame extends CardFrame.with(
 
     // --- CROWNS ---
     get crownMasks() {
+        if (this.isClearTops) return super.crownMasks;
         return [
             ...super.crownMasks,
             this.resolveAssetPath('mask/frame/crown_fnm.webp')

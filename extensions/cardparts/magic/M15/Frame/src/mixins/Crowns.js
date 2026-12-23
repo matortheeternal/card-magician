@@ -37,11 +37,13 @@ const CrownMixin = {
 
     async resolveCrown(card) {
         if (!this.showCrown) return null;
-        const image = this.coloredBlend(this.crownFolder, card, {
-            ext: '.webp',
-            blendMaskFolder: this.crownBlendMaskFolder,
-            hasClearVariant: true
-        });
+        const image = this.isClearTops
+            ? this.resolveAssetPath('element/crown/standard/x.webp')
+            : this.coloredBlend(this.crownFolder, card, {
+                ext: '.webp',
+                blendMaskFolder: this.crownBlendMaskFolder,
+                hasClearVariant: true
+            });
         const maskedImg = this.applyMasks(image, this.crownMasks);
         return this.background('crown', maskedImg);
     },

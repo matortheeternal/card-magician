@@ -9,10 +9,12 @@ const AliasMixin = {
 
     async resolveAlias(card) {
         if (!card.alias) return;
-        const image = this.coloredBlend(this.aliasFolder, card, {
-            ext: '.png',
-            hasClearVariant: true
-        });
+        const image = this.isClearTops
+            ? this.resolveAssetPath('element/alias/standard/x.webp')
+            : this.coloredBlend(this.aliasFolder, card, {
+                ext: '.png',
+                hasClearVariant: true
+            });
         return this.background('alias', image);
     },
 };

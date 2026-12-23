@@ -90,6 +90,23 @@
     }
 }
 
+.art-clearTops {
+    module-container[module="Art"] {
+        margin-left: 0;
+        margin-right: 0;
+        border: none;
+        overflow: visible;
+
+        crop-image, img {
+            display: block;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 291px;
+        }
+    }
+}
+
 .art-mutate {
     module-container[module="Art"] {
         overflow: visible;
@@ -182,6 +199,11 @@
         color: white;
         text-shadow: 0.75px 0.75px rgba(0, 0, 0, 0.85);
     }
+}
+
+.frame-clear-tops .header {
+    color: #181818;
+    text-shadow: none;
 }
 
 .text-box {

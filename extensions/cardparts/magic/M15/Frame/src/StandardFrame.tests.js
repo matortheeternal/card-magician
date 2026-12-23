@@ -158,4 +158,76 @@ describe('StandardFrame mask resolution', () => {
             expect(urls.some(u => u.includes('expanded_alias'))).toBeFalse();
         }
     });
+
+    it('resolves clear top overlay and clear top elements for clearTops', async () => {
+        const urls = await resolveFrameAssets(StandardFrame, {
+            artSize: 'clearTops',
+            crownStyle: 'standard',
+            miracleStyle: 'standard',
+            nyxStyle: 'standard',
+            alias: 'Nickname',
+            isDFC: () => true,
+            isFrontDFC: () => true,
+            isTransform: () => true,
+            hasFaceSymbol: () => true,
+            isMiracle: () => true,
+        });
+
+        expect(urls.some(u => u.endsWith('/mask/frame/clear_tops.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/mask/frame/clear_tops_inv.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/frame/notched/x.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/element/crown/standard/x.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/element/miracle/standard/x.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/mask/miracle/top.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/element/node/standard/x.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/element/alias/standard/x.webp'))).toBeTrue();
+    });
+
+    it('keeps frames intact across alternate frames with clearTops', async () => {
+        const [
+            { default: ClearFrame },
+            { default: DevoidFrame },
+            { default: InvertedFrame },
+            { default: FNMPromoFrame },
+            { default: PlaneshiftedFrame },
+        ] = await Promise.all([
+            import('./ClearFrame.js'),
+            import('./DevoidFrame.js'),
+            import('./InvertedFrame.js'),
+            import('./FNMPromoFrame.js'),
+            import('./PlaneshiftedFrame.js'),
+        ]);
+
+        const clearUrls = await resolveFrameAssets(ClearFrame, {
+            frame: 'clear',
+            artSize: 'clearTops',
+        });
+        expect(clearUrls.some(u => u.endsWith('/mask/frame/clear.webp'))).toBeTrue();
+        expect(clearUrls.some(u => u.endsWith('/clear_tops.webp'))).toBeFalse();
+
+        const devoidUrls = await resolveFrameAssets(DevoidFrame, {
+            frame: 'devoid',
+            artSize: 'clearTops',
+            otherFrameOptions: { avoidCoveringDevoid: true },
+        });
+        expect(devoidUrls.some(u => u.endsWith('/mask/frame/clear.webp'))).toBeTrue();
+        expect(devoidUrls.some(u => u.endsWith('/clear_tops.webp'))).toBeFalse();
+
+        for (const [FrameClass, frameId] of [
+            [InvertedFrame, 'inverted'],
+            [FNMPromoFrame, 'fnm'],
+            [PlaneshiftedFrame, 'planeshifted'],
+        ]) {
+            const urls = await resolveFrameAssets(FrameClass, {
+                frame: frameId,
+                artSize: 'clearTops',
+                crownStyle: 'standard',
+            });
+            expect(urls.some(u => u.endsWith('/clear_tops.webp'))).toBeTrue();
+            expect(urls.some(u => u.endsWith('/clear_tops_inv.webp'))).toBeTrue();
+            expect(urls.some(u => u.endsWith('/frame/standard/x.webp'))).toBeTrue();
+            expect(urls.some(u => u.endsWith('/crown/standard/x.webp'))).toBeTrue();
+            expect(urls.some(u => u.endsWith('/crown_fnm.webp'))).toBeFalse();
+        }
+    });
 });
