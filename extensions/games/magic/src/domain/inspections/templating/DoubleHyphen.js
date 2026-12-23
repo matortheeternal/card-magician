@@ -9,7 +9,10 @@ const EM_DASH = '—';
 function dashFinding(match) {
     const [expected] = match;
     return {
-        message: L`Rules text uses an em dash (—) rather than two hyphens.`,
+        message: L([
+            'To insert an em dash (—), use the em dash button in the rules text'
+            + ' toolbar or press Alt+Shift+Minus.'
+        ]),
         location: rulesRange({ start: match.index, end: match.index + expected.length }),
         resolution: {
             type: 'replace', label: L`Replace with “—”`,
@@ -25,9 +28,10 @@ export default class DoubleHyphen extends CardInspection {
             title: L`Double hyphens`,
             category: TEMPLATING,
             description: L([
-                'Two hyphens are often typed in place of an em dash (—), which'
-                + ' rules text uses after ability words, in modal choices, and in'
-                + ' costs such as Ward—Pay 2 life.'
+                'Finds two hyphens typed where an em dash (—) may be intended, such'
+                + ' as after ability words, in modal choices, and in costs such as'
+                + ' Ward—Pay 2 life. Em dashes are inserted with the em dash button'
+                + ' in the rules text toolbar or Alt+Shift+Minus.'
             ])
         });
     }
