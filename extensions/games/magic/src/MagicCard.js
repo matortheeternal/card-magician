@@ -5,6 +5,11 @@ import ColorIdentity from './domain/ColorIdentity.js';
 
 const INDICATOR_COLOR_COUNTS = [1, 2];
 
+function artFileDefinitions(key, options) {
+    const art = new CardImageFileDefinition(key, options);
+    return [art, new PopmaskFileDefinition(art)];
+}
+
 const cardFacts = {
     keywords: card => card.keywords ?? [],
     producedMana: card => activeGame.oracleAssistance.cardProducedMana(card),
@@ -47,16 +52,10 @@ export default class MagicCard extends window.CardMagicianCard {
     get fileDefinitions() {
         return [
             ...super.fileDefinitions,
-            new CardImageFileDefinition('front.artImage'),
-            new CardImageFileDefinition('back.artImage', {
-                suffix: ' - Back'
-            }),
-            new CardImageFileDefinition('front.top.artImage', {
-                suffix: ' - Top'
-            }),
-            new CardImageFileDefinition('front.bottom.artImage', {
-                suffix: ' - Bottom'
-            }),
+            ...artFileDefinitions('front.artImage'),
+            ...artFileDefinitions('back.artImage', { suffix: ' - Back' }),
+            ...artFileDefinitions('front.top.artImage', { suffix: ' - Top' }),
+            ...artFileDefinitions('front.bottom.artImage', { suffix: ' - Bottom' }),
         ];
     }
 

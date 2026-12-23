@@ -103,11 +103,8 @@ export default class CardMagicianCard {
     }
 
     async removeClearedImages() {
-        for (const [key, field] of this.files.fields) {
-            if (field.constructor !== ImageFieldValue) continue;
-            if (!field?.imageUrl && this.files.has(key))
-                await this.files.remove(key);
-        }
+        for (const key of this.files.clearedKeys)
+            await this.files.remove(key);
     }
 
     async saveImage(key, image) {

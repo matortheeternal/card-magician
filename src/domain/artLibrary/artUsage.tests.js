@@ -2,8 +2,8 @@ import { countArtUsage, findArtUsage } from './artUsage.js';
 import { perceptualHashOfBytes } from './perceptualHash.js';
 
 function card(...hashes) {
-    const fields = hashes.map((hash, index) => [`image${index}`, { source: { hash } }]);
-    return { files: { fields: [...fields, ['empty', {}]] } };
+    const images = hashes.map(hash => ({ source: { hash } }));
+    return { files: { artImages: [...images, {}] } };
 }
 
 async function stripes(colors, size = 64) {
@@ -25,7 +25,7 @@ function cardWithImage(bytes, source = null) {
         source,
         loadImageData: async () => bytes
     };
-    return { files: { fields: [['art', image]] } };
+    return { files: { artImages: [image] } };
 }
 
 describe('Art library usage', () => {

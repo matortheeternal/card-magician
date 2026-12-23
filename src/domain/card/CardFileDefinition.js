@@ -46,6 +46,10 @@ export default class CardFileDefinition {
         throw new Error('Not implemented');
     }
 
+    isCleared(card) {
+        return false;
+    }
+
     getFilename(card, extension) {
         return this.formatFilename(card.baseName, extension);
     }

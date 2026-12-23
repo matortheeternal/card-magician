@@ -43,6 +43,19 @@ export default class CardFiles {
         return results;
     }
 
+    get artImages() {
+        return this.definitions
+            .filter(def => def.holdsArt)
+            .map(def => def.getField(this.card))
+            .filter(Boolean);
+    }
+
+    get clearedKeys() {
+        return this.definitions
+            .filter(def => this.has(def.key) && def.isCleared(this.card))
+            .map(def => def.key);
+    }
+
     get cardsFolderPath() {
         return window.activeProject.cardsFolderPath;
     }

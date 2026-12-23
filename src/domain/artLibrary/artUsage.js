@@ -7,8 +7,8 @@ const EMPTY_HASH = '0000000000000000';
 const cardImageHashes = new Map();
 
 function cardImages(card) {
-    return [...card.files.fields].map(([, image]) => image)
-        .filter(image => image?.imageUrl || image?.source?.hash);
+    return card.files.artImages
+        .filter(image => image.imageUrl || image.source?.hash);
 }
 
 function sourceHashes(card) {
