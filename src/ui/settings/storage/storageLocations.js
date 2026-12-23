@@ -7,7 +7,6 @@ import ClearableLocation from './ClearableLocation.js';
 import ImageCacheLocation from './ImageCacheLocation.js';
 import CardClipboardLocation from './CardClipboardLocation.js';
 import ExtensionsLocation from './ExtensionsLocation.js';
-import platform from '../../../shared/platformAdapter.js';
 
 const L = localize('storage-settings');
 
