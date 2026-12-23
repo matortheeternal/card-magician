@@ -1,11 +1,9 @@
 import renderTagField, { renderTagSuggestion } from './tagField.html.js';
 import FieldComponent from './FieldComponent.js';
-import { emit } from '../../../shared/htmlUtils.js';
+import { emit, esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import { suggestedTagsFor } from '../../../domain/game/tagSuggestions.js';
-import {
-    rememberTag, searchTags, tagManager, tagStyle
-} from '../../../domain/game/tagManager.js';
+import { cardTagPool } from '../../../domain/game/cardTagPool.js';
 
 const L = localize('tag-field');
 const INITIAL_SUGGESTION_LIMIT = 6;
@@ -45,7 +43,7 @@ export default class TagField extends FieldComponent {
         });
         this.addEventListener('sl-remove', event => this.handleRemove(event));
         this.addEventListener('input', () => this.handleInput());
-        this.watch('tag-styles', tagManager, 'tags', () => this.loadValue());
+        this.watch('tag-styles', this.tagPool.manager, 'tags', () => this.loadValue());
         this.bindSuggestions();
     }
 
@@ -64,6 +62,10 @@ export default class TagField extends FieldComponent {
         const fields = ['rulesText', ...assistance.faceFields];
         for (const [index, face] of assistance.getSuggestionModels(this.model).entries())
             this.watch(`suggestion-face-${index}`, face, fields, refresh);
+    }
+
+    get tagPool() {
+        return cardTagPool;
     }
 
     get suggestionsContainer() {
@@ -202,16 +204,21 @@ export default class TagField extends FieldComponent {
     }
 
     render() {
-        this.innerHTML = renderTagField(this.field.label);
+        this.innerHTML = this.renderMarkup();
         this.loadValue();
         this.bindKeyDown();
+    }
+
+    renderMarkup() {
+        return renderTagField(this.field.label);
     }
 
     createTagElement(tagText) {
         const el = document.createElement('sl-tag');
         el.setAttribute('removable', '');
         el.setAttribute('size', 'small');
-        el.dataset.tagStyle = tagStyle(tagText);
+        el.dataset.tagStyle = this.tagPool.style(tagText);
+        el.dataset.tag = tagText;
         el.textContent = tagText;
         return el;
     }
@@ -244,7 +251,7 @@ export default class TagField extends FieldComponent {
     }
 
     addTypedTag(tagText) {
-        rememberTag(tagText);
+        this.tagPool.remember(tagText);
         this.addTag(tagText);
     }
 
@@ -297,17 +304,17 @@ export default class TagField extends FieldComponent {
 
     generateNewTagItem(newTagText) {
         return (
-            `<sl-option data-click-action="onItemSelected" value="${newTagText}">
-                Add new tag "${newTagText}"
+            `<sl-option data-click-action="onItemSelected" value="${esc(newTagText)}">
+                ${escapeHTML(L`Add new tag "${newTagText}"`)}
             </sl-option>`
         );
     }
 
     renderMenu(matches) {
-        const newTagText = this.textInput.value.trim().toLowerCase().replaceAll(' ', '-');
+        const newTagText = this.tagPool.normalize(this.textInput.value);
         const menuItems = matches.map(tag => (
-            `<sl-option data-click-action="onItemSelected" value="${tag.text}">
-                ${tag.text}
+            `<sl-option data-click-action="onItemSelected" value="${esc(tag.text)}">
+                ${escapeHTML(tag.text)}
             </sl-option>`
         ));
         if (!matches.some(tag => tag.text === newTagText))
@@ -324,12 +331,12 @@ export default class TagField extends FieldComponent {
             return;
         }
 
-        const matches = searchTags(this.textInput.value);
+        const matches = this.tagPool.search(this.textInput.value);
         this.renderMenu(matches);
     }
 
     handleRemove(event) {
-        this.editTags([], event.target.textContent.trim());
+        this.editTags([], event.target.dataset.tag);
     }
 }
 
