@@ -2,6 +2,7 @@ import CssValueParser from './CssValueParser.js';
 
 const URL_FUNCTION_PATTERN = /^url\(/i;
 const ZERO_LENGTH_PATTERN = /^[+-]?0(?:\.0+)?$/;
+const CSS_ESCAPE_PATTERN = /\\(.)/g;
 
 function splitCssValue(css, isSeparator) {
     return new CssValueParser(css, isSeparator).parse();
@@ -23,7 +24,7 @@ export function extractImageUrl(css) {
     let url = css.slice(match[0].length, -1).trim();
     if (url[0] === '"' || url[0] === '\'') {
         if (!url.endsWith(url[0])) return;
-        url = url.slice(1, -1);
+        url = url.slice(1, -1).replace(CSS_ESCAPE_PATTERN, '$1');
     }
     return url;
 }
