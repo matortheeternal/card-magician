@@ -33,8 +33,7 @@ function computeCrownStyle(card) {
 }
 
 function computeNyxStyle(card) {
-    if (!card.isEnchantment?.()) return 'disabled';
-    return card.frame === 'planeshifted' ? 'shifted' : 'standard';
+    return card.isEnchantment?.() ? 'standard' : 'disabled';
 }
 
 function computePathStyle(card) {

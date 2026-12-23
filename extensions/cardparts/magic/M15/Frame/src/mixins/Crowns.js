@@ -16,10 +16,7 @@ const CrownMixin = {
     get crownFolder() {
         if (this.isExpanded)
             return this.resolveAssetPath('element/crown/borderless');
-        let subfolder = this.crownSubfolder;
-        if (this.card.frame === 'planeshifted' && !subfolder.startsWith('brawl'))
-            subfolder = `shifted/${subfolder}`;
-        return this.resolveAssetPath(`element/crown/${subfolder}`);
+        return this.resolveAssetPath(`element/crown/${this.crownSubfolder}`);
     },
 
     get crownMasks() {
@@ -31,10 +28,7 @@ const CrownMixin = {
 
     get crownBlendMaskSubfolder() {
         const subfolder = this.crownSubfolder;
-        if (subfolder.startsWith('brawl')) return 'standard';
-        return this.card.frame === 'planeshifted'
-            ? `shifted/${subfolder}`
-            : subfolder;
+        return subfolder.startsWith('brawl') ? 'standard' : subfolder;
     },
 
     get crownBlendMaskFolder() {

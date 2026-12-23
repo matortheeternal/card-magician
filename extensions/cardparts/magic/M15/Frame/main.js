@@ -5,6 +5,7 @@ import StandardFrame from './src/StandardFrame.js';
 import ClearFrame from './src/ClearFrame.js';
 import FNMPromoFrame from './src/FNMPromoFrame.js';
 import InvertedFrame from './src/InvertedFrame.js';
+import PlaneshiftedFrame from './src/PlaneshiftedFrame.js';
 
 export default class FrameModule extends CardMagicianModule {
     static createOptions() {
@@ -17,6 +18,7 @@ export default class FrameModule extends CardMagicianModule {
             ClearFrame,
             InvertedFrame,
             FNMPromoFrame,
+            PlaneshiftedFrame,
             StandardFrame
         ];
 

@@ -1,0 +1,22 @@
+front:
+  template: magic/M15/Main
+  name: Mirri the Cursed
+  manaCost:
+    __type: ManaCost
+    symbols: 2BB
+  superType: Legendary Creature
+  subType: Vampire Cat
+  rulesText: |-
+    Flying, first strike, haste
+    Whenever Mirri the Cursed deals combat damage to a creature, put a +1/+1 counter on Mirri the Cursed.
+  power: "3"
+  toughness: "2"
+  showPT: true
+  rarity: rare
+  cardStamp: standard
+  illustrator: Kev Walker
+  collectorNumber: "RB01"
+  frame: planeshifted
+notes: ""
+tags: []
+sequence: 116

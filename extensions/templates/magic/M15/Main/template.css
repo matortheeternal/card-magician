@@ -165,6 +165,14 @@
     }
 }
 
+.frame-planeshifted {
+    .header, .type-line,
+    module-container[render="renderPT"] {
+        color: white;
+        text-shadow: 0.75px 0.75px rgba(0, 0, 0, 0.85);
+    }
+}
+
 .text-box {
     position: relative;
 }

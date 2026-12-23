@@ -4,8 +4,7 @@ const StampNotchMixin = {
     },
 
     get stampNotchSubfolder() {
-        const shape = this.stampNotchShape;
-        return this.card.frame === 'planeshifted' ? `${shape}/shifted` : shape;
+        return this.stampNotchShape;
     },
 
     resolveStampNotchAssetPath(path) {

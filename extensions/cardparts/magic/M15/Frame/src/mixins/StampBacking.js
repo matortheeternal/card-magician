@@ -2,8 +2,7 @@ const HYBRID_BLEND_COORDS = [-0.3, 0, 1.3, 0];
 
 const StampBackingMixin = {
     get stampBackingSubfolder() {
-        const shape = this.card.resolvedStamp.backing;
-        return this.card.frame === 'planeshifted' ? `${shape}/shifted` : shape;
+        return this.card.resolvedStamp.backing;
     },
 
     get stampBackingFolder() {

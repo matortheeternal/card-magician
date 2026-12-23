@@ -4,7 +4,6 @@ const NodeMixin = {
     },
 
     get nodeSubfolder() {
-        if (this.card.frame === 'planeshifted') return 'shifted';
         return 'standard';
     },
 

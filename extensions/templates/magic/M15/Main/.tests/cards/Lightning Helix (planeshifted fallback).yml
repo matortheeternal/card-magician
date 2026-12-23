@@ -1,0 +1,16 @@
+front:
+  template: magic/M15/Main
+  name: Lightning Helix
+  manaCost:
+    __type: ManaCost
+    symbols: RW
+  superType: Legendary Instant
+  rulesText: Lightning Helix deals 3 damage to any target and you gain 3 life.
+  rarity: rare
+  cardStamp: standard
+  illustrator: Kev Walker
+  collectorNumber: "RM01"
+  frame: planeshifted
+notes: ""
+tags: []
+sequence: 117

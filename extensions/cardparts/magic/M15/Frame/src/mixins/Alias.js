@@ -1,8 +1,6 @@
 const AliasMixin = {
     get aliasSubfolder() {
-        return this.card.frame === 'planeshifted'
-            ? 'shifted'
-            : 'standard';
+        return 'standard';
     },
 
     get aliasFolder() {
