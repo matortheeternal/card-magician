@@ -46,7 +46,7 @@ export default class ArtGrid extends ReactiveComponent {
 
     show(assets, unmatched = new Set()) {
         this.#assets = assets;
-        this.replaceChildren(...assets.map(asset => {
+        this.arrange(assets.map(asset => {
             const tile = this.tileFor(asset);
             tile.classList.toggle('art-tile-unmatched', unmatched.has(asset));
             return tile;
@@ -54,6 +54,20 @@ export default class ArtGrid extends ReactiveComponent {
         const visible = new Set(assets);
         const pruned = [...this.#selected].filter(asset => visible.has(asset));
         if (pruned.length !== this.#selected.size) this.select(pruned);
+    }
+
+    arrange(tiles) {
+        const wanted = new Set(tiles);
+        for (const child of [...this.children])
+            if (!wanted.has(child)) child.remove();
+        let next = this.firstElementChild;
+        for (const tile of tiles) {
+            if (tile !== next) {
+                this.insertBefore(tile, next);
+                continue;
+            }
+            next = next.nextElementSibling;
+        }
     }
 
     tileFor(asset) {
