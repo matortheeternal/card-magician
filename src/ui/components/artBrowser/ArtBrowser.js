@@ -2,7 +2,9 @@ import ReactiveComponent from '../ReactiveComponent.js';
 import platform from '../../../shared/platformAdapter.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
-import { parseArtQuery, toggleQueryTerm } from '../../../domain/artLibrary/artQuery.js';
+import {
+    ALL_FOLDERS_TERM, parseArtQuery, toggleQueryTerm
+} from '../../../domain/artLibrary/artQuery.js';
 import { countArtUsage, findArtUsage } from '../../../domain/artLibrary/artUsage.js';
 import { getArtSorts } from './artSorts.js';
 import { imageCountLabel } from './imageCountLabel.js';
@@ -23,6 +25,7 @@ function addRootErrorMessage(error) {
 }
 
 export default class ArtBrowser extends ReactiveComponent {
+    scope = [];
     shown = [];
     matchCount = 0;
     usage = new Map();
@@ -35,7 +38,8 @@ export default class ArtBrowser extends ReactiveComponent {
     get sizeRange() { return this.querySelector('.art-size'); }
     get emptyState() { return this.querySelector('.art-empty'); }
     get emptyMessage() { return this.emptyState.querySelector('p'); }
-    get addFolderButton() { return this.emptyState.querySelector('sl-button'); }
+    get addFolderButton() { return this.querySelector('.art-add-folder'); }
+    get searchAllButton() { return this.querySelector('.art-search-all'); }
     get statusText() { return this.querySelector('.art-status'); }
     get progressText() { return this.querySelector('.art-progress'); }
     get loader() { return this.querySelector('.art-loading'); }
@@ -66,9 +70,10 @@ export default class ArtBrowser extends ReactiveComponent {
             <sl-spinner class="art-loading" hidden></sl-spinner>
             <div class="art-empty" hidden>
                 <p class="text-muted"></p>
-                <sl-button size="small" variant="primary" data-click-action="addRoot">
-                    ${L`Add folder`}
-                </sl-button>
+                <sl-button class="art-add-folder" size="small" variant="primary"
+                    data-click-action="addRoot">${L`Add folder`}</sl-button>
+                <sl-button class="art-search-all" size="small"
+                    data-click-action="searchAll">${L`Search all folders`}</sl-button>
             </div>
             <cm-art-grid></cm-art-grid>
             <footer class="status-bar">
@@ -80,7 +85,8 @@ export default class ArtBrowser extends ReactiveComponent {
     bind() {
         const search = (() => this.refresh()).debounce(SEARCH_DELAY);
         this.handleEvents('click', {
-            addRoot: () => this.addRoot()
+            addRoot: () => this.addRoot(),
+            searchAll: () => this.toggleQueryTerm(ALL_FOLDERS_TERM)
         });
         this.searchInput.addEventListener('sl-input', search);
         this.searchInput.addEventListener('sl-clear', () => this.refresh());
@@ -107,7 +113,7 @@ export default class ArtBrowser extends ReactiveComponent {
             await artLibrary.open();
         } catch (error) {
             report('open', error);
-            this.showEmptyState(L`The art library could not be loaded.`, false);
+            this.showEmptyState(L`The art library could not be loaded.`);
             return false;
         } finally {
             this.loader.hidden = true;
@@ -146,10 +152,13 @@ export default class ArtBrowser extends ReactiveComponent {
 
     refresh(kept = new Set()) {
         const query = parseArtQuery(this.searchInput.value, { usage: this.usage });
-        const unmatched = new Set(artLibrary.assets.filter(asset => {
+        this.scope = query.choosesFolder
+            ? artLibrary.assets
+            : artLibrary.assetsFor(activeProject);
+        const unmatched = new Set(this.scope.filter(asset => {
             return kept.has(asset) && !query.matches(asset);
         }));
-        this.shown = artLibrary.assets
+        this.shown = this.scope
             .filter(asset => unmatched.has(asset) || query.matches(asset))
             .sort(this.sort.compare);
         this.matchCount = this.shown.length - unmatched.size;
@@ -164,23 +173,31 @@ export default class ArtBrowser extends ReactiveComponent {
     updateEmptyState() {
         if (!artLibrary.roots.length) {
             const message = L`Add a folder of images to start your art library.`;
-            return this.showEmptyState(message);
+            return this.showEmptyState(message, this.addFolderButton);
         }
-        if (!this.shown.length)
-            return this.showEmptyState(L`No images match this search.`, false);
+        if (!this.shown.length) return this.showNoMatches();
         this.emptyState.hidden = true;
         this.grid.hidden = false;
     }
 
-    showEmptyState(message, canAddFolder = true) {
+    showNoMatches() {
+        if (this.scope.length === artLibrary.assets.length)
+            return this.showEmptyState(L`No images match this search.`);
+        const { name } = artLibrary.primaryRootOf(activeProject);
+        const message = L`No images in ${name} match this search.`;
+        this.showEmptyState(message, this.searchAllButton);
+    }
+
+    showEmptyState(message, action = null) {
         this.emptyMessage.textContent = message;
-        this.addFolderButton.hidden = !canAddFolder;
+        for (const button of [this.addFolderButton, this.searchAllButton])
+            button.hidden = button !== action;
         this.emptyState.hidden = false;
         this.grid.hidden = true;
     }
 
     updateStatus() {
-        const total = artLibrary.assets.length;
+        const total = this.scope.length;
         const { length } = this.selection;
         const parts = [L`Showing ${this.matchCount} / ${imageCountLabel(total)}`];
         const unmatched = this.shown.length - this.matchCount;

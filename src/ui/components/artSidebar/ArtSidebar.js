@@ -1,6 +1,9 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
-import { quoteQueryValue } from '../../../domain/artLibrary/artQuery.js';
+import {
+    ALL_FOLDERS_TERM, quoteQueryValue
+} from '../../../domain/artLibrary/artQuery.js';
+import { countTags } from '../../../domain/artLibrary/artTags.js';
 import { artTagPool } from '../../../domain/artLibrary/artTagPool.js';
 import { artTagGroupLabel } from '../fieldComponents/artTagGroupLabels.js';
 
@@ -32,13 +35,27 @@ function renderOfflineIcon() {
     </sl-tooltip>`;
 }
 
-function renderRoot(library, root) {
+function renderPrimaryButton(root, isPrimary) {
+    if (isPrimary) {
+        const label = L`Primary folder of this project. Click to show every folder.`;
+        return renderIconButton('star-fill', label, 'togglePrimary', root.id);
+    }
+    const label = L`Make this the primary folder of this project`;
+    return renderIconButton('star', label, 'togglePrimary', root.id);
+}
+
+function renderRoot(library, root, isPrimary) {
     const query = `in:${quoteQueryValue(root.name)}`;
     return `<li class="art-root" title="${esc(root.path)}" data-root-id="${esc(root.id)}">
         ${renderQueryButton(root.name, query, library.assetsOf(root).length)}
         ${root.isOffline ? renderOfflineIcon() : ''}
+        ${renderPrimaryButton(root, isPrimary)}
         ${renderIconButton('three-dots-vertical', L`Folder actions`, 'rootMenu', root.id)}
     </li>`;
+}
+
+function renderAllFolders(library) {
+    return renderQueryItem(L`All folders`, ALL_FOLDERS_TERM, library.assets.length);
 }
 
 function renderSection(title, items, emptyText, action = '') {
@@ -71,8 +88,8 @@ function renderTagGroup(id, tags, counts) {
         <ul>${items.join('')}</ul>`;
 }
 
-function renderTagSection(library) {
-    const counts = new Map(library.tagCounts);
+function renderTagSection(assets) {
+    const counts = new Map(countTags(assets));
     const groups = artTagPool.groups
         .map(({ id, tags }) => renderTagGroup(id, tags, counts));
     const content = groups.join('').trim()
@@ -96,6 +113,7 @@ export default class ArtSidebar extends ReactiveComponent {
             }),
             addRoot: () => this.emit('cm-art-add-root'),
             rescan: () => this.emit('cm-art-rescan'),
+            togglePrimary: event => this.emitAction(event, 'cm-art-toggle-primary'),
             rootMenu: event => this.onMenuButton(event)
         });
         this.on('contextmenu', event => this.onContextMenu(event));
@@ -121,21 +139,25 @@ export default class ArtSidebar extends ReactiveComponent {
         this.emit(name, { rootId, ...detail });
     }
 
-    update(library, usage) {
-        const filters = this.renderFilters(library.assets, usage);
+    update(library, project, usage) {
+        const assets = library.assetsFor(project);
+        const filters = this.renderFilters(assets, usage);
         this.innerHTML = [
-            this.renderFolders(library),
+            this.renderFolders(library, library.primaryRootOf(project)),
             renderSection(L`Show`, filters, ''),
-            renderTagSection(library)
+            renderTagSection(assets)
         ].join('');
     }
 
-    renderFolders(library) {
+    renderFolders(library, primaryRoot) {
         const actions = `<span>
             ${renderIconButton('arrow-clockwise', L`Rescan folders`, 'rescan', '')}
             ${renderIconButton('plus-lg', L`Add folder`, 'addRoot', '')}
         </span>`;
-        const items = library.roots.map(root => renderRoot(library, root));
+        const items = library.roots.map(root => {
+            return renderRoot(library, root, root === primaryRoot);
+        });
+        if (primaryRoot) items.unshift(renderAllFolders(library));
         return renderSection(L`Folders`, items, L`No folders yet.`, actions);
     }
 

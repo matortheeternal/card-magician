@@ -2,9 +2,10 @@ import platform from '../../shared/platformAdapter.js';
 import { registerPendingSave } from '../../lifecycle.js';
 import ArtAsset from './ArtAsset.js';
 import LibraryRoot from './LibraryRoot.js';
+import PrimaryRoots from './PrimaryRoots.js';
 import LibraryIndexer from './LibraryIndexer.js';
 import { scanRoot } from './scanRoot.js';
-import { normalizeTag } from './artTags.js';
+import { countTags, normalizeTag } from './artTags.js';
 import { artTagManager } from './artTagManager.js';
 import { sourceUrlKey } from './sourceUrlKey.js';
 import {
@@ -26,6 +27,7 @@ export class ArtLibrary {
     roots = [];
     assets = [];
     indexer = new LibraryIndexer(this);
+    #primaryRoots = new PrimaryRoots();
     #ids = new Set();
     #dirtyRoots = new Set();
     #libraryDirty = false;
@@ -39,7 +41,8 @@ export class ArtLibrary {
     }
 
     async #load() {
-        const { roots } = await readLibrary();
+        const { roots, primaryRoots } = await readLibrary();
+        this.#primaryRoots = new PrimaryRoots(primaryRoots);
         await artTagManager.load();
         await platform.mount(THUMBNAILS_URL, await thumbnailsFolder());
         registerPendingSave(this.save);
@@ -66,6 +69,21 @@ export class ArtLibrary {
         return this.assets.filter(asset => asset.rootId === root.id);
     }
 
+    primaryRootOf(project) {
+        return this.roots.find(root => this.#primaryRoots.isPrimary(project, root));
+    }
+
+    assetsFor(project) {
+        const root = this.primaryRootOf(project);
+        return root ? this.assetsOf(root) : this.assets;
+    }
+
+    togglePrimaryRoot(project, root) {
+        this.#primaryRoots.toggle(project, root);
+        this.#markLibraryDirty();
+        changed(this, 'roots');
+    }
+
     contains(asset) {
         return this.#ids.has(asset.id);
     }
@@ -80,10 +98,7 @@ export class ArtLibrary {
     }
 
     get tagCounts() {
-        const counts = new Map();
-        for (const asset of this.assets)
-            for (const tag of asset.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-        return [...counts].sort(([a], [b]) => a.localeCompare(b));
+        return countTags(this.assets);
     }
 
     addAssets(assets) {
@@ -116,6 +131,7 @@ export class ArtLibrary {
         this.removeAssets(this.assetsOf(root));
         this.roots = this.roots.filter(other => other !== root);
         this.#dirtyRoots.delete(root.id);
+        this.#primaryRoots.forget(root);
         await platform.unmount(root.mountUrl);
         await deleteRootAssets(root.id);
         this.#markLibraryDirty();
@@ -257,7 +273,7 @@ export class ArtLibrary {
         this.#dirtyRoots.clear();
         if (this.#libraryDirty) {
             this.#libraryDirty = false;
-            await writeLibrary(this.roots);
+            await writeLibrary(this.roots, this.#primaryRoots);
         }
         const dirtyRoots = this.roots.filter(root => rootIds.includes(root.id));
         for (const root of dirtyRoots)

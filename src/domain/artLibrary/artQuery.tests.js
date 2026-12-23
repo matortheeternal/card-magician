@@ -55,6 +55,19 @@ describe('Art library query', () => {
         expect(search('is:unknown')).toEqual([]);
     });
 
+    it('knows when it chooses its own folder', () => {
+        const chooses = text => parseArtQuery(text).choosesFolder;
+        expect(chooses('elf in:Art')).toBeTrue();
+        expect(chooses('IN:*')).toBeTrue();
+        expect(chooses('elf t:in')).toBeFalse();
+        expect(chooses('-in:Art/Forests')).toBeFalse();
+    });
+
+    it('matches every folder with a star', () => {
+        expect(search('in:*')).toEqual(all);
+        expect(search('in:* t:red')).toEqual([dragon]);
+    });
+
     it('treats unknown keys as plain text', () => {
         const link = asset('link.jpg', { sourceUrl: '', title: 'see https:example' });
         const query = parseArtQuery('https:example');

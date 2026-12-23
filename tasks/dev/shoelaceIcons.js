@@ -13,6 +13,7 @@ export const shoelaceIcons = [
     'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
     'folder2-open', 'grid-3x3-gap', 'heart', 'image', 'info-circle', 'layers',
     'link-45deg', 'list', 'lock', 'pencil', 'people',
-    'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'stars', 'stop-fill',
+    'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'star', 'star-fill',
+    'stars', 'stop-fill',
     'three-dots-vertical', 'trash', 'trash3', 'unlock', 'x-lg'
 ];

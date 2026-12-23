@@ -51,6 +51,9 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.on('cm-art-query', ({ detail }) => this.applyQuery(detail));
         this.on('cm-art-add-root', () => this.browser.addRoot());
         this.on('cm-art-rescan', () => artLibrary.scanAll());
+        this.on('cm-art-toggle-primary', ({ detail }) => {
+            this.togglePrimary(this.findRoot(detail.rootId));
+        });
         this.on('cm-art-root-menu', ({ detail }) => {
             const menu = rootMenu(this, this.findRoot(detail.rootId));
             void this.contextMenu.open(menu, detail.x, detail.y);
@@ -97,7 +100,7 @@ export default class ArtLibraryView extends ReactiveComponent {
 
     refresh({ selection, usage }) {
         this.usage = usage;
-        this.sidebar.update(artLibrary, usage);
+        this.sidebar.update(artLibrary, activeProject, usage);
         this.select(selection);
     }
 
@@ -108,6 +111,10 @@ export default class ArtLibraryView extends ReactiveComponent {
 
     findRoot(rootId) {
         return artLibrary.roots.find(root => root.id === rootId);
+    }
+
+    togglePrimary(root) {
+        artLibrary.togglePrimaryRoot(activeProject, root);
     }
 
     async removeRoot(root) {

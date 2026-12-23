@@ -39,9 +39,10 @@ export async function readLibrary() {
     return readJson(await libraryPath(LIBRARY_FILE), { roots: [] });
 }
 
-export async function writeLibrary(roots) {
+export async function writeLibrary(roots, primaryRoots) {
     await writeJson(await libraryPath(LIBRARY_FILE), {
-        roots: roots.map(root => root.save())
+        roots: roots.map(root => root.save()),
+        primaryRoots: primaryRoots.save()
     });
 }
 
