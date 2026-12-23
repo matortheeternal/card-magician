@@ -112,6 +112,17 @@ describe('StandardFrame mask resolution', () => {
         expect(urls.some(u => u.includes('mask/crown/miracle_borderless'))).toBeFalse();
     });
 
+    it('uses pointcrown mask for standard-art legendary miracles', async () => {
+        const urls = await resolveFrameAssets(StandardFrame, {
+            artSize: 'standard',
+            crownStyle: 'standard',
+            miracleStyle: 'standard',
+            isMiracle: () => true,
+        });
+
+        expect(urls.some(u => u.endsWith('/mask/miracle/pointcrown.webp'))).toBeTrue();
+    });
+
     it('omits nonexistent alias blend masks on multicolor/artifact aliases', async () => {
         const multiUrls = await resolveFrameAssets(StandardFrame, {
             artSize: 'borderless',
