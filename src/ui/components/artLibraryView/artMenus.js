@@ -59,8 +59,8 @@ export function selectionMenu(view, assets) {
         { label: L`Find credits…`, action: () => view.findCredits(assets) },
         { label: L`Convert…`, action: () => view.convertSelection() },
         DIVIDER,
-        { label: L`Ignore`, action: () => view.ignoreSelection() },
-        single?.folder && { label: L`Ignore folder`, action: () => view.ignoreFolder() },
+        { label: L`Hide`, action: () => view.hideSelection() },
+        single?.folder && { label: L`Hide folder`, action: () => view.hideFolder() },
         { label: L`Move to trash`, action: () => view.trashSelection() }
     ];
     return menuOf(items);

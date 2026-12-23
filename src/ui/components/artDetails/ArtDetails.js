@@ -3,8 +3,7 @@ import platform from '../../../shared/platformAdapter.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import { formatByteSize } from '../../../shared/formatByteSize.js';
 import { METADATA_FIELDS } from '../../../domain/artLibrary/ArtAsset.js';
-import { canCreateArtCards } from '../../../domain/card/artCards.js';
-import { createCardsLabel } from '../artLibraryView/artMenus.js';
+import { renderFooterActions, renderImageTools } from './artDetailsActions.js';
 
 const L = localize('art-details');
 
@@ -43,11 +42,9 @@ function usageLabel(count) {
 }
 
 function factLines(assets, usage) {
-    if (assets.length !== 1)
-        return [L`${assets.length} images selected`, formatByteSize(totalSize(assets))];
+    if (assets.length !== 1) return [formatByteSize(totalSize(assets))];
     const [asset] = assets;
-    const usedBy = usageLabel(usage.get(asset.hash));
-    return [asset.filename, asset.location, describeImage(asset), usedBy];
+    return [describeImage(asset), usageLabel(usage.get(asset.hash))];
 }
 
 function createFact(text, tagName, className = '') {
@@ -57,13 +54,21 @@ function createFact(text, tagName, className = '') {
     return element;
 }
 
+function titleFact(assets) {
+    if (assets.length !== 1)
+        return createFact(L`${assets.length} images selected`, 'strong');
+    const [asset] = assets;
+    const fact = createFact(asset.filename, 'strong');
+    fact.title = asset.location;
+    return fact;
+}
+
 function renderFormField(id) {
     return `<form-field field-id="${id}"></form-field>`;
 }
 
-function renderButton(action, label, attributes = '') {
-    return `<sl-button size="small" outline ${attributes}
-        data-click-action="${action}">${label}</sl-button>`;
+function openImageAction() {
+    return platform.canOpenFilesExternally ? 'data-click-action="openImage"' : '';
 }
 
 function selectionKey(assets) {
@@ -88,15 +93,13 @@ export default class ArtDetails extends ReactiveComponent {
     bind() {
         this.handleEvents('click', {
             createCards: () => this.emit('cm-art-create-cards'),
-            convert: () => this.emit('cm-art-convert'),
             openImage: () => this.emit('cm-art-open', { asset: this.assets[0] }),
             showFolder: () => this.emit('cm-art-show-folder', { asset: this.assets[0] }),
             openSource: () => this.emit('cm-art-open-source', { asset: this.assets[0] }),
             reverseSearch: () => {
                 this.emit('cm-art-reverse-search', { asset: this.assets[0] });
             },
-            ignore: () => this.emit('cm-art-ignore'),
-            ignoreFolder: () => this.emit('cm-art-ignore-folder'),
+            hide: () => this.emit('cm-art-hide'),
             trash: () => this.emit('cm-art-trash')
         });
         this.on('cm-field-changed', ({ detail }) => {
@@ -138,7 +141,7 @@ export default class ArtDetails extends ReactiveComponent {
             <section class="art-metadata">
                 ${[...METADATA_FIELDS, 'tags'].map(renderFormField).join('')}
             </section>
-            <footer>${this.renderActions()}</footer>`;
+            <footer>${renderFooterActions(this.assets.length)}</footer>`;
     }
 
     prepareForm() {
@@ -159,41 +162,17 @@ export default class ArtDetails extends ReactiveComponent {
     renderPreview() {
         const asset = this.assets[0];
         return `<header class="art-preview">
-            <img src="${esc(asset.imageUrl)}" alt="">
+            <img src="${esc(asset.imageUrl)}" alt="" ${openImageAction()}>
+            ${renderImageTools(asset)}
         </header>`;
     }
 
     renderFacts() {
-        const [title, ...lines] = factLines(this.assets, this.usage);
+        const lines = factLines(this.assets, this.usage);
         return [
-            createFact(title, 'strong'),
+            titleFact(this.assets),
             ...lines.map(line => createFact(line, 'small', 'text-muted'))
         ];
-    }
-
-    renderSingleActions(single) {
-        const external = platform.canOpenFilesExternally;
-        return [
-            external ? renderButton('openImage', L`Open`) : '',
-            external ? renderButton('showFolder', L`Show in folder`) : '',
-            single.sourceUrl ? renderButton('openSource', L`Open source page`) : '',
-            external ? renderButton('reverseSearch', L`Search Google Lens`) : ''
-        ];
-    }
-
-    renderActions() {
-        const single = this.assets.length === 1 ? this.assets[0] : null;
-        const createCards = canCreateArtCards(activeGame)
-            ? renderButton('createCards', createCardsLabel(this.assets.length))
-            : '';
-        return [
-            createCards,
-            ...single ? this.renderSingleActions(single) : [],
-            renderButton('convert', L`Convert…`),
-            renderButton('ignore', L`Ignore`),
-            single?.folder ? renderButton('ignoreFolder', L`Ignore folder`) : '',
-            renderButton('trash', L`Move to trash`, 'variant="danger"')
-        ].join('');
     }
 }
 

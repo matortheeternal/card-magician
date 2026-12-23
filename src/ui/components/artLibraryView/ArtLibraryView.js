@@ -79,9 +79,7 @@ export default class ArtLibraryView extends ReactiveComponent {
             artLibrary.setMetadata(this.selection, detail.field, detail.value);
         });
         this.on('cm-art-create-cards', () => this.createCards());
-        this.on('cm-art-convert', () => this.convertSelection());
-        this.on('cm-art-ignore', () => this.ignoreSelection());
-        this.on('cm-art-ignore-folder', () => this.ignoreFolder());
+        this.on('cm-art-hide', () => this.hideSelection());
         this.on('cm-art-trash', () => this.trashSelection());
     }
 
@@ -213,16 +211,16 @@ export default class ArtLibraryView extends ReactiveComponent {
         });
     }
 
-    ignoreSelection() {
+    hideSelection() {
         const count = this.selection.length;
         artLibrary.ignore(this.selection);
-        toast.info(L`Ignoring ${imageCountLabel(count)}. Ignored files stay on disk.`);
+        toast.info(L`Hid ${imageCountLabel(count)}. Hidden images stay on disk.`);
     }
 
-    ignoreFolder() {
+    hideFolder() {
         const [asset] = this.selection;
         artLibrary.ignoreFolder(asset.root, asset.folder);
-        toast.info(L`Ignoring the folder ${asset.folder}.`);
+        toast.info(L`Hid the folder ${asset.folder}.`);
     }
 
     async trashSelection() {

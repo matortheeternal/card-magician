@@ -7,6 +7,15 @@ cm-art-details {
         margin: 0;
     }
 
+    .art-preview nav {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .art-preview img[data-click-action] {
+        cursor: pointer;
+    }
+
     .art-preview img {
         display: block;
         width: 100%;
@@ -27,9 +36,18 @@ cm-art-details {
         overflow-wrap: anywhere;
     }
 
-    footer {
+    footer,
+    footer > span {
         display: flex;
         flex-wrap: wrap;
         gap: var(--sl-spacing-x-small);
+    }
+
+    footer {
+        margin-block: var(--sl-spacing-small);
+    }
+
+    footer > span {
+        margin-inline-start: auto;
     }
 }

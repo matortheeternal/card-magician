@@ -1,6 +1,6 @@
 cm-art-library-view {
     display: grid;
-    grid-template-columns: 18rem minmax(0, 1fr) 20rem;
+    grid-template-columns: 18rem minmax(0, 1fr) 22rem;
     min-height: 0;
     overflow: hidden;
     font-family: var(--sl-font-sans);
