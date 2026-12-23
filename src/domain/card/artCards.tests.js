@@ -7,8 +7,8 @@ class TestCard {
 
 const game = {
     Card: TestCard,
-    defaultTemplateId: 'test/Main',
     artFieldPath: 'front.artImage',
+    defaultTemplateId: 'test/Main',
     artCreditFields: source => ({ illustrator: source.artist, designer: '' })
 };
 
@@ -24,6 +24,13 @@ describe('Cards made from art', () => {
         expect(card.front.template).toBe('test/Main');
         expect(card.front.illustrator).toBe('Jane Doe');
         expect(card.front.designer).toBeUndefined();
+    });
+
+    it('starts from the given face values', () => {
+        const face = { template: 'auto', superType: 'Land' };
+        const card = createArtCard(game, image(), face);
+        expect(card.front.template).toBe('auto');
+        expect(card.front.superType).toBe('Land');
     });
 
     it('credits only blank fields', () => {

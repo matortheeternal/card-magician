@@ -25,9 +25,9 @@ export function canCreateArtCards(game) {
     return Boolean(game?.artFieldPath);
 }
 
-export function createArtCard(game, image) {
+export function createArtCard(game, image, face = {}) {
     const card = new game.Card();
-    card.front ??= {};
+    card.front = Object.assign(card.front ?? {}, face);
     card.front.template ??= game.defaultTemplateId;
     const model = placeImage(card, game.artFieldPath, image);
     for (const change of artCreditChanges(game, model, image.source))

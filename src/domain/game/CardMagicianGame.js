@@ -143,6 +143,21 @@ export default class CardMagicianGame {
     }
 
     /**
+     * Returns field values for the front face of a card made from an image in
+     * the art library, derived from the image's tags. They are applied before
+     * the artwork is placed, so a game can preselect values such as card types,
+     * costs, or rarity. These cards use the automatic template, which can then
+     * match the face's type line.
+     *
+     * @param {string[]} tags - The image's art library tags, in lowercase.
+     * @returns {Object<string, any>}
+     *   Face field IDs mapped to values. Empty when the tags imply nothing.
+     */
+    artCardFace(tags) {
+        return {};
+    }
+
+    /**
      * Returns the physical trim size of this game's cards, used when producing
      * printable output. Defaults to poker size.
      *
