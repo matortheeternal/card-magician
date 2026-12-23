@@ -9,7 +9,7 @@
 
 :host:has(.creature-level) {
     module-container[render="renderPT"] {
-        bottom: 150px;
+        bottom: 149px;
     }
 }
 
@@ -43,19 +43,23 @@ module-container[module="Text"]:has(.creature-level) {
     display: grid;
     grid-template-columns: 68px 1fr 76px;
     position: relative;
-    height: 53px;
+    height: 51px;
     background-repeat: no-repeat;
     background-size: 316px;
     background-position: 13px;
+
+    &:last-child {
+        height: 55px;
+    }
 
     .level-arrow {
         display: flex;
         flex-direction: column;
         justify-content: center;
         background-repeat: no-repeat;
-        background-position: 5px 6px;
+        background-position: 5px calc(50% + 3px);
         background-size: 57.5px 41.5px;
-        padding: 1px 21px 4px 14px;
+        padding: 4px 21px 0 14px;
         text-align: center;
         font-family: "Beleren Bold", serif;
         line-height: 1;
@@ -98,7 +102,8 @@ module-container[module="Text"]:has(.creature-level) {
         justify-content: center;
         position: absolute;
         right: 0;
-        top: 8px;
+        top: 7px;
+        bottom: 0;
 
         .pt-text {
             height: 37px;
