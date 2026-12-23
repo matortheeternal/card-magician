@@ -1,0 +1,24 @@
+front:
+  template: magic/M15/Main
+  name: Purphoros, God of the Forge
+  manaCost:
+    __type: ManaCost
+    symbols: 3R
+  superType: Legendary Enchantment Creature
+  subType: God
+  rulesText: |-
+    Indestructible
+    Whenever another creature enters under your control, Purphoros deals 2 damage to each opponent.
+    {2}{R}: Creatures you control get +1/+0 until end of turn.
+  power: "6"
+  toughness: "5"
+  showPT: true
+  rarity: mythic
+  cardStamp: standard
+  illustrator: Eric Deschamps
+  collectorNumber: "DKA4"
+  frame: dka
+  artSize: frameless
+notes: ""
+tags: []
+sequence: 130

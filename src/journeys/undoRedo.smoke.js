@@ -393,7 +393,7 @@ describe('Undo and redo', () => {
 
         it('resets choices a template lacks and restores them on undo', async () => {
             await changeTemplate('magic/M15/Main');
-            await setFrontOption('frame', 'extended');
+            await setFrontOption('frame', 'dka');
             await flushCard();
             await changeTemplate('magic/M15/Land');
             expect(activeEditorCard.front.frame).toBe('auto');
@@ -404,8 +404,8 @@ describe('Undo and redo', () => {
             await undo();
             await undo();
             expect(activeEditorCard.front.template).toBe('magic/M15/Main');
-            expect(activeEditorCard.front.frame).toBe('extended');
-            expect((await readCardData(card)).front.frame).toBe('extended');
+            expect(activeEditorCard.front.frame).toBe('dka');
+            expect((await readCardData(card)).front.frame).toBe('dka');
 
             await redo();
             expect(activeEditorCard.front.template).toBe('magic/M15/Land');

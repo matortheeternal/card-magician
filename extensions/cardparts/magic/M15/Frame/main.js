@@ -6,6 +6,7 @@ import ClearFrame from './src/ClearFrame.js';
 import FNMPromoFrame from './src/FNMPromoFrame.js';
 import InvertedFrame from './src/InvertedFrame.js';
 import PlaneshiftedFrame from './src/PlaneshiftedFrame.js';
+import DKAFrame from './src/DKAFrame.js';
 
 export default class FrameModule extends CardMagicianModule {
     static createOptions() {
@@ -19,6 +20,7 @@ export default class FrameModule extends CardMagicianModule {
             InvertedFrame,
             FNMPromoFrame,
             PlaneshiftedFrame,
+            DKAFrame,
             StandardFrame
         ];
 
@@ -38,7 +40,7 @@ export default class FrameModule extends CardMagicianModule {
         if (meldStyle !== 'none') classes.push(`meld-${meldStyle}`);
         for (const bg of this.backgrounds)
             classes.push(`frame-${bg.id}`);
-        if (resolved.artSize) classes.push(`art-${resolved.artSize}`);
+        classes.push(`art-${this.activeFrame.artSize}`);
         return classes;
     }
 

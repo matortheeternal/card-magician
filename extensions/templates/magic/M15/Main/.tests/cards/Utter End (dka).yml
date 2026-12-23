@@ -1,0 +1,18 @@
+front:
+  template: magic/M15/Main
+  name: Utter End
+  manaCost:
+    __type: ManaCost
+    symbols: 2WB
+  superType: Instant
+  subType: ""
+  rulesText: Exile target nonland permanent.
+  flavorText: "\"I came seeking a challenge. All I found was you.\""
+  rarity: rare
+  cardStamp: standard
+  illustrator: Jack Wang
+  collectorNumber: "DKA2"
+  frame: dka
+notes: ""
+tags: []
+sequence: 128

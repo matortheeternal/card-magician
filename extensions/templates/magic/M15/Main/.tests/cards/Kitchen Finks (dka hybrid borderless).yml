@@ -1,0 +1,23 @@
+front:
+  template: magic/M15/Main
+  name: Kitchen Finks
+  manaCost:
+    __type: ManaCost
+    symbols: 1{G/W}{G/W}
+  superType: Creature
+  subType: Ouphe
+  rulesText: |-
+    When Kitchen Finks enters, you gain 2 life.
+    Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+  watermark: ravnica/wg
+  power: "3"
+  toughness: "2"
+  showPT: true
+  rarity: uncommon
+  illustrator: Kev Walker
+  collectorNumber: "DKA3"
+  frame: dka
+  artSize: borderless
+notes: ""
+tags: []
+sequence: 129

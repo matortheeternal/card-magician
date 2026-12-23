@@ -70,7 +70,7 @@ function defaultFrameChoices() {
         { id: 'devoid',          name: L`Devoid` },
         { id: 'clear',           name: L`Clear` },
         { id: 'fnm',             name: L`FNM Promo` },
-        { id: 'extended',        name: L`Extended` },
+        { id: 'dka',             name: L`DKA` },
         { id: 'inverted',        name: L`Inverted` },
         { id: 'planeshifted',    name: L`Planeshifted` },
     ];

@@ -1,0 +1,20 @@
+front:
+  template: magic/M15/Main
+  name: Chief Engineer
+  manaCost:
+    __type: ManaCost
+    symbols: 1U
+  superType: Creature
+  subType: Vedalken Artificer
+  rulesText: Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)
+  power: "1"
+  toughness: "3"
+  showPT: true
+  rarity: rare
+  cardStamp: standard
+  illustrator: Ryan Barger
+  collectorNumber: "DKA1"
+  frame: dka
+notes: ""
+tags: []
+sequence: 127
