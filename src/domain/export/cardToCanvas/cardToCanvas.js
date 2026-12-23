@@ -4,6 +4,7 @@ import { drawBackground } from './drawBackground.js';
 import { drawBorder } from './drawBorder.js';
 import drawListMarker from './drawListMarker.js';
 import { drawFiltered, hasFilter } from './drawFiltered.js';
+import { hasMask, paintMasked } from './drawMask.js';
 
 /**
  * Paints card faces onto a canvas from their DOM and computed styles.
@@ -26,6 +27,11 @@ import { drawFiltered, hasFilter } from './drawFiltered.js';
  * `filter` is honored on any HTML element and applies to everything inside it.
  * Only the first `text-shadow` is painted, and text strokes are not painted.
  * Outline text and symbols with a chain of `drop-shadow` filters instead.
+ *
+ * `mask-image` is supported for `url()` images with `mask-size`,
+ * `mask-position`, `mask-origin` and `mask-mode` (`alpha` or `luminance`).
+ * Mask images are drawn once, as if `mask-repeat: no-repeat` were set, and
+ * several mask layers are combined as if `mask-composite: add` were set.
  */
 
 function isHidden(node, style) {
@@ -82,13 +88,21 @@ async function paintContent(transforms, { node, style }, ctx, rootRect) {
         await paintChildren(transforms, node, ctx, rootRect);
 }
 
-async function paintElement(transforms, element, ctx, rootRect) {
+async function paintFiltered(transforms, element, ctx, rootRect) {
     if (!hasFilter(element.style))
         return paintContent(transforms, element, ctx, rootRect);
     await drawFiltered(
         ctx, element.style,
         layer => paintContent(transforms, element, layer, rootRect)
     );
+}
+
+async function paintElement(transforms, element, ctx, rootRect) {
+    if (!hasMask(element.style))
+        return paintFiltered(transforms, element, ctx, rootRect);
+    await paintMasked(ctx, element.node, element.style, rootRect, layerCtx => (
+        paintFiltered(transforms, element, layerCtx, rootRect)
+    ));
 }
 
 async function paintElements(transforms, groupedNodes, ctx, rootRect) {
@@ -120,7 +134,8 @@ function createsStackingContext(transforms, node, style) {
     return (style.position !== 'static' && style.zIndex !== 'auto')
         || parseFloat(style.opacity) < 1
         || hasFilter(style)
-        || transform !== 'none';
+        || transform !== 'none'
+        || hasMask(style);
 }
 
 function stackNodes(transforms, elementNodes, groupedNodes) {

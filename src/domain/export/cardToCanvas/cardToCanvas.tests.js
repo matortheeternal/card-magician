@@ -209,3 +209,49 @@ describe('cardToCanvas edges', () => {
         expectSolidEdges(canvas);
     });
 });
+
+describe('cardToCanvas masks', () => {
+    const halfWhiteMask = 'data:image/svg+xml,'
+        + '%3Csvg xmlns="http://www.w3.org/2000/svg" width="20" height="10"%3E'
+        + '%3Crect width="20" height="10" fill="%23000"/%3E'
+        + '%3Crect width="10" height="10" fill="%23fff"/%3E%3C/svg%3E';
+    const halfOpaqueMask = 'data:image/svg+xml,'
+        + '%3Csvg xmlns="http://www.w3.org/2000/svg" width="20" height="10"%3E'
+        + '%3Crect width="10" height="10" fill="%23000"/%3E%3C/svg%3E';
+    let face;
+
+    afterEach(() => {
+        face?.remove();
+        face = null;
+    });
+
+    function createMaskedFace(maskUrl, mode) {
+        return createCardFace('<div class="masked"></div>', `
+            .masked {
+                width: 200px;
+                height: 60px;
+                background: #ffffff;
+                mask-image: url('${maskUrl}');
+                mask-size: 100% 100%;
+                mask-repeat: no-repeat;
+                mask-mode: ${mode};
+            }
+        `);
+    }
+
+    it('hides the parts of an element a luminance mask leaves black', async () => {
+        face = createMaskedFace(halfWhiteMask, 'luminance');
+
+        const canvas = await cardToCanvas(face, { scale: 1 });
+        expect(hasNonBlackPixels(canvas, 10, 10, 80, 40)).toBeTrue();
+        expect(hasNonBlackPixels(canvas, 110, 10, 80, 40)).toBeFalse();
+    });
+
+    it('hides the parts of an element an alpha mask leaves transparent', async () => {
+        face = createMaskedFace(halfOpaqueMask, 'alpha');
+
+        const canvas = await cardToCanvas(face, { scale: 1 });
+        expect(hasNonBlackPixels(canvas, 10, 10, 80, 40)).toBeTrue();
+        expect(hasNonBlackPixels(canvas, 110, 10, 80, 40)).toBeFalse();
+    });
+});
