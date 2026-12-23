@@ -143,7 +143,7 @@ export default class ArtDetails extends ReactiveComponent {
             const value = sharedValue(this.assets, id);
             this.model[id] = value ?? '';
             return {
-                id, label: labels[id], eventKey: 'sl-change',
+                id, label: labels[id],
                 placeholder: value === null ? L`Multiple values` : ''
             };
         });
