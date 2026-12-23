@@ -4,16 +4,16 @@ import { quoteQueryValue } from '../../../domain/artLibrary/artQuery.js';
 
 const L = localize('art-sidebar');
 
-function renderQueryButton(label, query, count) {
+function renderQueryButton(label, query, count, hint = '') {
     return `<button class="plain-button" data-click-action="query"
-        data-query="${esc(query)}">
+        data-query="${esc(query)}" title="${esc(hint)}">
         <span>${escapeHTML(label)}</span>
         <small class="text-muted">${count}</small>
     </button>`;
 }
 
-function renderQueryItem(label, query, count) {
-    return `<li>${renderQueryButton(label, query, count)}</li>`;
+function renderQueryItem(label, query, count, hint = '') {
+    return `<li>${renderQueryButton(label, query, count, hint)}</li>`;
 }
 
 function renderIconButton(name, label, action, rootId) {
@@ -54,7 +54,8 @@ function countWhere(assets, predicate) {
 }
 
 function renderTagItem([tag, count]) {
-    return renderQueryItem(tag, `t:${quoteQueryValue(tag)}`, count);
+    const hint = L`Ctrl-click to combine with the current search`;
+    return renderQueryItem(tag, `t:${quoteQueryValue(tag)}`, count, hint);
 }
 
 export default class ArtSidebar extends ReactiveComponent {
@@ -65,7 +66,8 @@ export default class ArtSidebar extends ReactiveComponent {
     bind() {
         this.handleEvents('click', {
             query: event => this.emitAction(event, 'cm-art-query', {
-                query: event.target.closest('[data-query]').dataset.query
+                query: event.target.closest('[data-query]').dataset.query,
+                combine: event.ctrlKey || event.metaKey
             }),
             addRoot: () => this.emit('cm-art-add-root'),
             rescan: () => this.emit('cm-art-rescan'),

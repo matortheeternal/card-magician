@@ -48,7 +48,7 @@ export default class ArtLibraryView extends ReactiveComponent {
 
     bindLibraryEvents() {
         this.on('cm-art-browser-refresh', ({ detail }) => this.refresh(detail));
-        this.on('cm-art-query', ({ detail }) => this.browser.setQuery(detail.query));
+        this.on('cm-art-query', ({ detail }) => this.applyQuery(detail));
         this.on('cm-art-add-root', () => this.browser.addRoot());
         this.on('cm-art-rescan', () => artLibrary.scanAll());
         this.on('cm-art-root-menu', ({ detail }) => {
@@ -83,6 +83,14 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.on('cm-art-ignore', () => this.ignoreSelection());
         this.on('cm-art-ignore-folder', () => this.ignoreFolder());
         this.on('cm-art-trash', () => this.trashSelection());
+    }
+
+    applyQuery({ query, combine }) {
+        if (combine && query) {
+            this.browser.toggleQueryTerm(query);
+            return;
+        }
+        this.browser.setQuery(query);
     }
 
     activate() {

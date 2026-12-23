@@ -1,6 +1,6 @@
 import ArtAsset from './ArtAsset.js';
 import LibraryRoot from './LibraryRoot.js';
-import { parseArtQuery } from './artQuery.js';
+import { parseArtQuery, toggleQueryTerm } from './artQuery.js';
 
 const root = new LibraryRoot({ path: '/home/user/Art' });
 
@@ -67,5 +67,15 @@ describe('Art library query', () => {
         expect(filter('is:used')).toEqual([elf]);
         expect(filter('is:unused')).toEqual([dragon, sketch]);
         expect(search('is:used')).toEqual([]);
+    });
+
+    it('adds a term that is not in the query', () => {
+        expect(toggleQueryTerm('', 't:red')).toBe('t:red');
+        expect(toggleQueryTerm('t:red', 't:creature')).toBe('t:red t:creature');
+    });
+
+    it('removes a term that is already in the query', () => {
+        expect(toggleQueryTerm('t:red  t:creature', 't:red')).toBe('t:creature');
+        expect(toggleQueryTerm('elf T:"big cat"', 't:"big cat"')).toBe('elf');
     });
 });

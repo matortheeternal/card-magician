@@ -2,7 +2,7 @@ import ReactiveComponent from '../ReactiveComponent.js';
 import platform from '../../../shared/platformAdapter.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
-import { parseArtQuery } from '../../../domain/artLibrary/artQuery.js';
+import { parseArtQuery, toggleQueryTerm } from '../../../domain/artLibrary/artQuery.js';
 import { countArtUsage, findArtUsage } from '../../../domain/artLibrary/artUsage.js';
 import { getArtSorts } from './artSorts.js';
 import { imageCountLabel } from './imageCountLabel.js';
@@ -126,6 +126,10 @@ export default class ArtBrowser extends ReactiveComponent {
     setQuery(query) {
         this.searchInput.value = query;
         this.refresh();
+    }
+
+    toggleQueryTerm(term) {
+        this.setQuery(toggleQueryTerm(this.searchInput.value, term));
     }
 
     async updateUsage() {

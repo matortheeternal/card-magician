@@ -48,6 +48,13 @@ export function parseArtQuery(text, context = { usage: new Map() }) {
     };
 }
 
+export function toggleQueryTerm(query, term) {
+    const tokens = [...query.matchAll(TOKEN_PATTERN)].map(([token]) => token);
+    const remaining = tokens.filter(token => token.toLowerCase() !== term.toLowerCase());
+    if (remaining.length === tokens.length) remaining.push(term);
+    return remaining.join(' ');
+}
+
 export function quoteQueryValue(value) {
     return value.includes(' ') ? `"${value}"` : value;
 }
