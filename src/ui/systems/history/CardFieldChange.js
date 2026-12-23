@@ -1,7 +1,7 @@
 import HistoryEntry from './HistoryEntry.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import {
-    prepareImageRetention, retainImage
+    prepareImageRetention, retainImage, retainPopmask
 } from '../../../domain/card/imageRetention.js';
 import { executeAction } from '../actionSystem.js';
 
@@ -51,6 +51,7 @@ export default class CardFieldChange extends HistoryEntry {
         if (!this.hasSameImageSource()) return this.retainValue(this.newValue);
         const retained = this.newValue.clone();
         retained.imageUrl = (await oldValue).imageUrl;
+        await retainPopmask(retained, this.newValue);
         return retained;
     }
 
