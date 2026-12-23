@@ -1,6 +1,8 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import { quoteQueryValue } from '../../../domain/artLibrary/artQuery.js';
+import { artTagPool } from '../../../domain/artLibrary/artTagPool.js';
+import { artTagGroupLabel } from '../fieldComponents/artTagGroupLabels.js';
 
 const L = localize('art-sidebar');
 
@@ -53,9 +55,32 @@ function countWhere(assets, predicate) {
     return assets.filter(predicate).length;
 }
 
-function renderTagItem([tag, count]) {
+function renderTagItem(tag, count) {
     const hint = L`Ctrl-click to combine with the current search`;
     return renderQueryItem(tag, `t:${quoteQueryValue(tag)}`, count, hint);
+}
+
+function renderTagGroup(id, tags, counts) {
+    const items = [];
+    for (const tag of tags) {
+        const count = counts.get(tag);
+        if (count) items.push(renderTagItem(tag, count));
+    }
+    if (!items.length) return '';
+    return `<small class="text-muted">${artTagGroupLabel(id)}</small>
+        <ul>${items.join('')}</ul>`;
+}
+
+function renderTagSection(library) {
+    const counts = new Map(library.tagCounts);
+    const groups = artTagPool.groups
+        .map(({ id, tags }) => renderTagGroup(id, tags, counts));
+    const content = groups.join('').trim()
+        || `<p class="text-muted"><small>${L`No tags yet.`}</small></p>`;
+    return `<section class="art-tag-groups">
+        <header><strong>${L`Tags`}</strong></header>
+        ${content}
+    </section>`;
 }
 
 export default class ArtSidebar extends ReactiveComponent {
@@ -101,7 +126,7 @@ export default class ArtSidebar extends ReactiveComponent {
         this.innerHTML = [
             this.renderFolders(library),
             renderSection(L`Show`, filters, ''),
-            renderSection(L`Tags`, library.tagCounts.map(renderTagItem), L`No tags yet.`)
+            renderTagSection(library)
         ].join('');
     }
 

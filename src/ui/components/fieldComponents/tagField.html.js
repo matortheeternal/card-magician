@@ -16,7 +16,7 @@ export function renderTagSuggestion(tag) {
     );
 }
 
-export default function renderTagField(label) {
+export function renderTagInput(label) {
     return `
         <label class="form-control__label">${label}</label>
         <div class="input">
@@ -39,7 +39,11 @@ export default function renderTagField(label) {
                 <input slot="anchor" type="text" placeholder="${esc(L`Add tag...`)}" />
                 <div class="menu"></div>
             </sl-popup>
-        </div>
+        </div>`;
+}
+
+function renderSuggestionArea() {
+    return `
         <div class="tag-suggestions" role="group" hidden
              aria-label="${esc(L`Tag suggestions`)}">
             <span class="tag-suggestion-label">${L`Suggestions`}</span>
@@ -47,4 +51,8 @@ export default function renderTagField(label) {
             <sl-button size="small" variant="text" hidden
                        data-click-action="toggleSuggestions"></sl-button>
         </div>`;
+}
+
+export default function renderTagField(label) {
+    return renderTagInput(label) + renderSuggestionArea();
 }

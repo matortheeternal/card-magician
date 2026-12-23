@@ -5,8 +5,12 @@ const LIBRARY_FILE = 'library.json';
 const ASSETS_FOLDER = 'assets';
 const THUMBNAILS_FOLDER = 'thumbs';
 
+export function libraryFolderSegments() {
+    return [appEnvironment.paths.data, 'art-library'];
+}
+
 export function libraryFolder() {
-    return platform.getJoinedPath(appEnvironment.paths.data, 'art-library');
+    return platform.getJoinedPath(...libraryFolderSegments());
 }
 
 export async function thumbnailsFolder() {

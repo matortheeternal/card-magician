@@ -5,7 +5,6 @@ import { formatByteSize } from '../../../shared/formatByteSize.js';
 import { METADATA_FIELDS } from '../../../domain/artLibrary/ArtAsset.js';
 import { canCreateArtCards } from '../../../domain/card/artCards.js';
 import { createCardsLabel } from '../artLibraryView/artMenus.js';
-import '../artTagEditor/ArtTagEditor.js';
 
 const L = localize('art-details');
 
@@ -16,6 +15,11 @@ function metadataLabels() {
         platform: L`Platform`,
         sourceUrl: L`Source URL`
     };
+}
+
+function tagUnion(assets) {
+    const tags = new Set(assets.flatMap(asset => asset.tags));
+    return [...tags].sort((a, b) => a.localeCompare(b));
 }
 
 function sharedValue(assets, field) {
@@ -73,13 +77,12 @@ export default class ArtDetails extends ReactiveComponent {
     fields = [];
     #key = null;
 
-    get tagEditor() { return this.querySelector('cm-art-tags'); }
     get facts() { return this.querySelector('.art-facts'); }
 
     connectedCallback() {
         this.dataset.formProvider = '';
         this.bind();
-        this.show([], []);
+        this.show([]);
     }
 
     bind() {
@@ -104,7 +107,7 @@ export default class ArtDetails extends ReactiveComponent {
         });
     }
 
-    show(assets, vocabulary, usage = new Map()) {
+    show(assets, usage = new Map()) {
         const key = selectionKey(assets);
         this.assets = assets;
         this.usage = usage;
@@ -113,7 +116,13 @@ export default class ArtDetails extends ReactiveComponent {
             this.render();
         }
         this.facts?.replaceChildren(...this.renderFacts());
-        this.tagEditor?.show(assets, vocabulary);
+        this.updateTags();
+    }
+
+    updateTags() {
+        this.model.selection = this.assets;
+        this.model.tags = tagUnion(this.assets);
+        changed(this.model, 'tags');
     }
 
     render() {
@@ -127,19 +136,15 @@ export default class ArtDetails extends ReactiveComponent {
             ${this.assets.length === 1 ? this.renderPreview() : ''}
             <section class="art-facts"></section>
             <section class="art-metadata">
-                ${METADATA_FIELDS.map(renderFormField).join('')}
-            </section>
-            <section class="art-tags">
-                <strong>${L`Tags`}</strong>
-                <cm-art-tags></cm-art-tags>
+                ${[...METADATA_FIELDS, 'tags'].map(renderFormField).join('')}
             </section>
             <footer>${this.renderActions()}</footer>`;
     }
 
     prepareForm() {
         const labels = metadataLabels();
-        this.model = {};
-        this.fields = METADATA_FIELDS.map(id => {
+        this.model = { selection: this.assets, tags: tagUnion(this.assets) };
+        const metadataFields = METADATA_FIELDS.map(id => {
             const value = sharedValue(this.assets, id);
             this.model[id] = value ?? '';
             return {
@@ -147,6 +152,8 @@ export default class ArtDetails extends ReactiveComponent {
                 placeholder: value === null ? L`Multiple values` : ''
             };
         });
+        const tagsField = { id: 'tags', type: 'art-tags', label: L`Tags` };
+        this.fields = [...metadataFields, tagsField];
     }
 
     renderPreview() {

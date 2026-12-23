@@ -5,6 +5,7 @@ import LibraryRoot from './LibraryRoot.js';
 import LibraryIndexer from './LibraryIndexer.js';
 import { scanRoot } from './scanRoot.js';
 import { normalizeTag } from './artTags.js';
+import { artTagManager } from './artTagManager.js';
 import { sourceUrlKey } from './sourceUrlKey.js';
 import {
     deleteRootAssets, readLibrary, readRootAssets, thumbnailsFolder, writeLibrary,
@@ -39,6 +40,7 @@ export class ArtLibrary {
 
     async #load() {
         const { roots } = await readLibrary();
+        await artTagManager.load();
         await platform.mount(THUMBNAILS_URL, await thumbnailsFolder());
         registerPendingSave(this.save);
         for (const data of roots)

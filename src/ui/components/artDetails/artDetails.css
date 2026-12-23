@@ -17,8 +17,7 @@ cm-art-details {
     }
 
     .art-facts,
-    .art-metadata,
-    .art-tags {
+    .art-metadata {
         display: flex;
         flex-direction: column;
     }
@@ -26,14 +25,6 @@ cm-art-details {
     .art-facts {
         gap: var(--sl-spacing-3x-small);
         overflow-wrap: anywhere;
-    }
-
-    .art-metadata {
-        gap: var(--sl-spacing-small);
-    }
-
-    .art-tags {
-        gap: var(--sl-spacing-x-small);
     }
 
     footer {

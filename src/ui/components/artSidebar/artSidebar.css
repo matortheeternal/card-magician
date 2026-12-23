@@ -40,6 +40,12 @@ cm-art-sidebar {
         white-space: nowrap;
     }
 
+    .art-tag-groups > small {
+        display: block;
+        margin-top: var(--sl-spacing-x-small);
+        padding-inline: var(--sl-spacing-x-small);
+    }
+
     .art-root > sl-tooltip > sl-icon {
         color: var(--sl-color-warning-600);
     }

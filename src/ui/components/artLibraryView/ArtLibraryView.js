@@ -105,8 +105,7 @@ export default class ArtLibraryView extends ReactiveComponent {
 
     select(assets) {
         this.selection = assets;
-        const vocabulary = artLibrary.tagCounts.map(([tag]) => tag);
-        this.details.show(assets, vocabulary, this.usage);
+        this.details.show(assets, this.usage);
     }
 
     findRoot(rootId) {

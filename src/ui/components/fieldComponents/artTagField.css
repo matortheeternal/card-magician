@@ -1,0 +1,36 @@
+cm-art-tags {
+    [data-click-action] {
+        cursor: pointer;
+    }
+
+    div.input input[type="text"] {
+        min-width: 3em;
+        width: 3em;
+    }
+
+    sl-tag.partial-tag::part(base) {
+        border-style: dashed;
+    }
+
+    .partial-tag small {
+        margin-inline-start: var(--sl-spacing-2x-small);
+        opacity: 0.7;
+    }
+
+    .quick-tags section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sl-spacing-2x-small);
+        margin-top: var(--sl-spacing-x-small);
+
+        small {
+            flex-basis: 100%;
+        }
+
+        span {
+            display: contents;
+        }
+    }
+
+}
