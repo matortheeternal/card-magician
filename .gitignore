@@ -31,3 +31,9 @@ cache/
 # ESLint's optional local cache
 .eslintcache
 /extensions/cardskins/
+
+# Deployed from the spotlight templates repository
+/extensions/cardparts/magic/Spotlight/*
+!/extensions/cardparts/magic/Spotlight/MapFrame/
+/extensions/templates/magic/Spotlight/*
+!/extensions/templates/magic/Spotlight/Map/
