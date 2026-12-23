@@ -97,7 +97,7 @@ describe('Card editing', () => {
         expect({ ...field.value.crop }).toEqual({ ...expectedDefaultCrop });
         await flushCard();
         await expectFileContent(card.files.get('front.artImage'), otherArt);
-        field.fieldElement.setCrop(new ImageCrop(600, 400, 13, 26));
+        field.fieldElement.applyArtEdit({ crop: new ImageCrop(600, 400, 13, 26) });
         await flushCard();
         const data = await readCardData(card);
         expectCardData(data.front.artImage.crop, {
@@ -989,7 +989,7 @@ describe('Card editing', () => {
                 'RenderScheduler:flushed', resolve, { once: true }
             );
         });
-        field.fieldElement.setCrop(new ImageCrop(600, 400, 13, 26));
+        field.fieldElement.applyArtEdit({ crop: new ImageCrop(600, 400, 13, 26) });
         await rendered;
         await flushCard();
 
