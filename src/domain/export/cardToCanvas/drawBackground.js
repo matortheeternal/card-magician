@@ -1,139 +1,13 @@
-import CssValueParser from './CssValueParser.js';
 import { loadImage } from '../../../shared/imageUtils.js';
-
-const URL_FUNCTION_PATTERN = /^url\(/i;
-const ZERO_LENGTH_PATTERN = /^[+-]?0(?:\.0+)?$/;
-
-function splitCssValue(css, isSeparator) {
-    return new CssValueParser(css, isSeparator).parse();
-}
-
-function splitCssList(css) {
-    return splitCssValue(css || '', char => char === ',');
-}
-
-function splitCssTokens(css) {
-    return splitCssValue(css || '', char => /\s/.test(char));
-}
-
-function extractBackgroundUrl(css) {
-    css = css.trim();
-    const match = css.match(URL_FUNCTION_PATTERN);
-    if (!match || !css.endsWith(')')) return;
-
-    let url = css.slice(match[0].length, -1).trim();
-    if (url[0] === '"' || url[0] === '\'') {
-        if (!url.endsWith(url[0])) return;
-        url = url.slice(1, -1);
-    }
-    return url;
-}
-
-function parseBackgroundPart(str, parentDimension) {
-    str = str.trim();
-    if (ZERO_LENGTH_PATTERN.test(str)) return 0;
-    if (str.endsWith('px')) return parseFloat(str);
-    if (str.endsWith('%'))
-        return parseFloat(str) * parentDimension / 100;
-
-    const number = '([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))';
-    const calc = str.match(new RegExp(
-        `^calc\\(\\s*${number}(px|%)\\s*([+-])\\s*${number}(px|%)\\s*\\)$`,
-        'i'
-    ));
-    if (!calc) throw new Error(`unrecognized expression ${str}`);
-
-    const first = parseBackgroundPart(calc[1] + calc[2], parentDimension);
-    const second = parseBackgroundPart(calc[4] + calc[5], parentDimension);
-    return calc[3] === '+' ? first + second : first - second;
-}
-
-function resolveDimension(value, parentDimension) {
-    if (value === 'auto') return null;
-    return parseBackgroundPart(value, parentDimension);
-}
-
-function getBackgroundSize(img, rect, backgroundSize) {
-    const [width = 'auto', height = 'auto'] = splitCssTokens(backgroundSize);
-    if (width === 'auto' && height === 'auto')
-        return { width: img.width, height: img.height };
-
-    const resolvedWidth = resolveDimension(width, rect.width);
-    const resolvedHeight = resolveDimension(height, rect.height);
-
-    return {
-        width: resolvedWidth ?? resolvedHeight * img.width / img.height,
-        height: resolvedHeight ?? resolvedWidth * img.height / img.width
-    };
-}
-
-const borderWidthKeys = [
-    'borderLeftWidth', 'borderRightWidth',
-    'borderTopWidth', 'borderBottomWidth'
-];
-
-const paddingKeys = [
-    'paddingLeft', 'paddingRight',
-    'paddingTop', 'paddingBottom'
-];
+import {
+    extractImageUrl, getLayerValue, getOriginRect, parseStylesToFloat,
+    placeImageLayer, splitCssList
+} from './imageLayers.js';
 
 const borderRadiusKeys = [
     'borderTopLeftRadius', 'borderTopRightRadius',
     'borderBottomRightRadius', 'borderBottomLeftRadius'
 ];
-
-function parseStylesToFloat(style, keys) {
-    return keys.reduce((obj, key) => {
-        obj[key] = parseFloat(style[key]);
-        return obj;
-    }, {});
-}
-
-function getOriginRect(rect, style, backgroundOrigin) {
-    if (backgroundOrigin === 'border-box') return rect;
-    const border = parseStylesToFloat(style, borderWidthKeys);
-    if (backgroundOrigin === 'padding-box') {
-        return new DOMRect(
-            rect.x + border.borderLeftWidth,
-            rect.y + border.borderTopWidth,
-            rect.width - border.borderLeftWidth - border.borderRightWidth,
-            rect.height - border.borderTopWidth - border.borderBottomWidth
-        );
-    }
-    const padding = parseStylesToFloat(style, paddingKeys);
-    return new DOMRect(
-        rect.x + padding.paddingLeft + border.borderLeftWidth,
-        rect.y + padding.paddingTop + border.borderTopWidth,
-        rect.width - padding.paddingLeft - padding.paddingRight
-            - border.borderLeftWidth - border.borderRightWidth,
-        rect.height - padding.paddingTop - padding.paddingBottom
-            - border.borderTopWidth - border.borderBottomWidth
-    );
-}
-
-function normalizePositionToken(token) {
-    token = token.trim();
-    if (token === 'left' || token === 'top') return '0%';
-    if (token === 'center') return '50%';
-    if (token === 'right' || token === 'bottom') return '100%';
-    return token;
-}
-
-function parsePositionValue(token, areaSize, imageSize) {
-    token = normalizePositionToken(token);
-    return parseBackgroundPart(token, areaSize - imageSize);
-}
-
-function getBackgroundPosition(rootRect, originRect, imgSize, backgroundPosition) {
-    const [xToken = '0%', yToken = '0%'] = splitCssTokens(backgroundPosition);
-    const offsetX = parsePositionValue(xToken, originRect.width, imgSize.width);
-    const offsetY = parsePositionValue(yToken, originRect.height, imgSize.height);
-
-    const x = originRect.left - rootRect.left + offsetX;
-    const y = originRect.top - rootRect.top + offsetY;
-
-    return { x, y };
-}
 
 function drawBackgroundColor(ctx, style) {
     ctx.fillStyle = style.backgroundColor;
@@ -141,29 +15,25 @@ function drawBackgroundColor(ctx, style) {
 }
 
 async function drawBackgroundImage(ctx, elementRect, rootRect, style, layer) {
-    const { url, size, position, repeat, origin } = layer;
-    const img = await loadImage(url);
-    const originRect = getOriginRect(elementRect, style, origin);
-    const imgSize = getBackgroundSize(img, originRect, size);
-    const { x, y } = getBackgroundPosition(
-        rootRect, originRect, imgSize, position
-    );
+    const img = await loadImage(layer.url);
+    const originRect = getOriginRect(elementRect, style, layer.origin);
+    const { x, y, width, height } = placeImageLayer(img, originRect, rootRect, layer);
 
-    if (repeat === 'no-repeat') {
-        ctx.drawImage(img, x, y, imgSize.width, imgSize.height);
+    if (layer.repeat === 'no-repeat') {
+        ctx.drawImage(img, x, y, width, height);
         return;
     }
 
-    const pattern = ctx.createPattern(img, repeat);
+    const pattern = ctx.createPattern(img, layer.repeat);
     if (!pattern) {
-        ctx.drawImage(img, x, y, imgSize.width, imgSize.height);
+        ctx.drawImage(img, x, y, width, height);
         return;
     }
 
     const matrix = new DOMMatrix();
     matrix.translateSelf(x, y);
-    if (imgSize.width !== img.width || imgSize.height !== img.height)
-        matrix.scaleSelf(imgSize.width / img.width, imgSize.height / img.height);
+    if (width !== img.width || height !== img.height)
+        matrix.scaleSelf(width / img.width, height / img.height);
     pattern.setTransform(matrix);
 
     ctx.fillStyle = pattern;
@@ -175,10 +45,6 @@ async function drawBackgroundImage(ctx, elementRect, rootRect, style, layer) {
     );
 }
 
-function getLayerValue(values, index, defaultValue) {
-    return values.length ? values[index % values.length] : defaultValue;
-}
-
 async function drawBackgroundImages(ctx, elementRect, rootRect, style) {
     const images = splitCssList(style.backgroundImage);
     const positions = splitCssList(style.backgroundPosition);
@@ -187,7 +53,7 @@ async function drawBackgroundImages(ctx, elementRect, rootRect, style) {
     const origins = splitCssList(style.backgroundOrigin);
 
     for (let i = images.length - 1; i >= 0; i--) {
-        const url = extractBackgroundUrl(images[i]);
+        const url = extractImageUrl(images[i]);
         if (!url) continue;
         await drawBackgroundImage(ctx, elementRect, rootRect, style, {
             url,
