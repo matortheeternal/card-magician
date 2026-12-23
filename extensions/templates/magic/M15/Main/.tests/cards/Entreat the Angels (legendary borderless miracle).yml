@@ -1,0 +1,63 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: Entreat the Angels
+  manaCost:
+    __type: ManaCost
+    symbols: XXWWW
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Sorcery
+  subType: ""
+  rulesText: |-
+    Create X 4/4 white Angel creature tokens with flying.
+    Miracle {X}{W}{W}
+  flavorText: ""
+  watermark: null
+  flagLeft: ""
+  flagRight: ""
+  power: ""
+  toughness: ""
+  showPT: false
+  rarity: mythic
+  illustrator: Todd Lockwood
+  autoCollectorNumber: MW01
+  collectorNumber: "MW01"
+  setCode: ""
+  language: ""
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: auto
+  artSize: borderless
+  crownStyle: auto
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ""
+  chopBottom: ""
+  maxFontSize: ""
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ""
+tags: []
+sequence: 124

@@ -15,6 +15,14 @@ const MiracleTrimMixin = {
         return this.resolveAssetPath('mask/miracle');
     },
 
+    get miracleMaskUrl() {
+        if (this.showCrown && this.isExpanded)
+            return this.resolveAssetPath('mask/miracle/onlypoint.webp');
+        if (this.showCrown)
+            return this.resolveAssetPath('mask/miracle/pointcrown.webp');
+        return null;
+    },
+
     async resolveMiracleTrim(card) {
         if (!this.showMiracleTrim) return null;
         const image = this.coloredBlend(this.miracleFolder, card, {
@@ -22,7 +30,10 @@ const MiracleTrimMixin = {
             blendMaskFolder: this.miracleBlendMaskFolder,
             hasClearVariant: true
         });
-        return this.background('miracle-trim', image);
+        const maskedImg = this.miracleMaskUrl
+            ? this.ctx.maskImage(image, this.miracleMaskUrl)
+            : image;
+        return this.background('miracle-trim', maskedImg);
     },
 };
 

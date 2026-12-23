@@ -67,13 +67,6 @@ export default class ClearFrame extends CardFrame.with(
         return this.resolveAssetPath(`element/crown/${this.crownSubfolder}`);
     }
 
-    get crownMasks() {
-        const masks = super.crownMasks;
-        if (this.card.hasAlias?.())
-            masks.push('mask/crown/expanded_alias.webp');
-        return masks;
-    }
-
     /* --- MIRACLE --- */
     get miracleSubfolder() {
         return 'standard';

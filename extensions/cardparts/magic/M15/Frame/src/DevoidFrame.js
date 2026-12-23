@@ -73,12 +73,4 @@ export default class DevoidFrame extends CardFrame.with(
         if (!this.card.otherFrameOptions.avoidCoveringDevoid) return maskedImg;
         return this.ctx.maskImage(maskedImg, this.devoidTrimMaskUrl);
     }
-
-    /* --- CROWN --- */
-    get crownMasks() {
-        const masks = super.crownMasks;
-        if (this.card.hasAlias?.())
-            masks.push('mask/crown/expanded_alias.webp');
-        return masks;
-    }
 }
