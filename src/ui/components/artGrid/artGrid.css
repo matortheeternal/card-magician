@@ -1,4 +1,6 @@
 cm-art-grid {
+    --art-tile-padding: var(--sl-spacing-2x-small);
+    --art-tile-size: calc(var(--art-thumbnail-size) + 2 * var(--art-tile-padding));
     flex: 1;
     min-height: 0;
     overflow: auto;
@@ -12,8 +14,7 @@ cm-art-grid {
 
     .art-tile {
         position: relative;
-        margin: 0;
-        padding: var(--sl-spacing-2x-small);
+        padding: var(--art-tile-padding);
         border-radius: var(--sl-border-radius-medium);
         content-visibility: auto;
         contain-intrinsic-size: auto calc(var(--art-tile-size) + 1.5rem);
@@ -34,7 +35,7 @@ cm-art-grid {
 
     img {
         display: block;
-        width: 100%;
+        width: var(--art-thumbnail-size);
         aspect-ratio: 1;
         object-fit: contain;
         border-radius: var(--sl-border-radius-small);
@@ -52,7 +53,7 @@ cm-art-grid {
         font-size: var(--sl-font-size-2x-small);
     }
 
-    figcaption {
+    .art-caption {
         margin-top: var(--sl-spacing-3x-small);
         overflow: hidden;
         font-size: var(--sl-font-size-x-small);

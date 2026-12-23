@@ -1,5 +1,5 @@
 cm-art-discover {
-    --art-tile-size: 160px;
+    --art-thumbnail-size: 160px;
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr) 20rem;
     min-height: 0;

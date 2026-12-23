@@ -1,5 +1,5 @@
 cm-art-browser {
-    --art-tile-size: 160px;
+    --art-thumbnail-size: 160px;
     display: flex;
     flex-direction: column;
     min-width: 0;

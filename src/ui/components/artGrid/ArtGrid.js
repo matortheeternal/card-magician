@@ -2,7 +2,7 @@ import ReactiveComponent from '../ReactiveComponent.js';
 import { libraryTilePresenter } from './libraryTilePresenter.js';
 
 function createTile(asset) {
-    const tile = document.createElement('figure');
+    const tile = document.createElement('div');
     tile.className = 'art-tile';
     tile.setAttribute('role', 'option');
     tile.asset = asset;
@@ -12,7 +12,8 @@ function createTile(asset) {
     image.decoding = 'async';
     const badge = document.createElement('small');
     badge.className = 'art-badge';
-    const caption = document.createElement('figcaption');
+    const caption = document.createElement('div');
+    caption.className = 'art-caption';
     tile.append(image, badge, caption);
     return tile;
 }
@@ -76,7 +77,7 @@ export default class ArtGrid extends ReactiveComponent {
         this.#tiles.set(key, tile);
         tile.asset = asset;
         tile.title = this.presenter.tooltip(asset);
-        tile.querySelector('figcaption').textContent = this.presenter.caption(asset);
+        tile.querySelector('.art-caption').textContent = this.presenter.caption(asset);
         const badge = tile.querySelector('.art-badge');
         badge.textContent = this.presenter.badge(asset);
         badge.hidden = !badge.textContent;

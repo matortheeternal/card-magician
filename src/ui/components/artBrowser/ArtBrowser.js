@@ -60,7 +60,7 @@ export default class ArtBrowser extends ReactiveComponent {
                     aria-label="${esc(L`Sort`)}">
                     ${getArtSorts().map(renderSortOption).join('')}
                 </sl-select>
-                <sl-range class="art-size" min="96" max="320" step="32" value="160"
+                <sl-range class="art-size" min="96" max="384" step="32" value="160"
                     label="${esc(L`Thumbnail size`)}" tooltip="none"></sl-range>
             </header>
             <sl-spinner class="art-loading" hidden></sl-spinner>
@@ -195,7 +195,7 @@ export default class ArtBrowser extends ReactiveComponent {
     }
 
     resizeTiles() {
-        this.style.setProperty('--art-tile-size', `${this.sizeRange.value}px`);
+        this.style.setProperty('--art-thumbnail-size', `${this.sizeRange.value}px`);
     }
 
     async addRoot() {
