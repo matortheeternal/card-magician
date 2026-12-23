@@ -7,6 +7,6 @@ export default class EmblemArtModule extends ArtModule {
     }
 
     bind(card, watch) {
-        watch(card, ['artImage'], () => this.requestRender());
+        watch(card, ['artImage'], () => this.requestRender({ render: '*' }));
     }
 }

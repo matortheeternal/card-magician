@@ -8,7 +8,7 @@ export default class RoomArtModule extends ArtModule {
     bind(card, watch) {
         watch(card.bottom, ['colorIdentity', 'superType'],
               () => this.updateDefaultImage(card.bottom));
-        watch(card, 'artImage', () => this.requestRender());
+        watch(card, 'artImage', () => this.requestRender({ render: '*' }));
     }
 
     fitCrop(crop, dimensions) {
@@ -24,12 +24,11 @@ export default class RoomArtModule extends ArtModule {
         };
     }
 
-    render(card) {
-        const { imageUrl, crop } = card.artImage;
-        const fittedCrop = this.fitCrop(crop, card.activeFrame.artDimensions);
-        return super.render({
-            artImage: { imageUrl, crop: fittedCrop },
-            defaultImageUrl: card.bottom.defaultImageUrl
-        });
+    artCrop(card) {
+        return this.fitCrop(card.artImage.crop, card.activeFrame.artDimensions);
+    }
+
+    placeholderImageUrl(card) {
+        return card.bottom.defaultImageUrl;
     }
 }
