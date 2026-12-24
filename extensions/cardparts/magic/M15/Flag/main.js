@@ -55,11 +55,10 @@ export default class FlagModule extends CardMagicianModule {
     bind(card, watch) {
         this.syncOtherFaceWatch(card, watch);
         watch(card, ['flagLeft', 'flagRight'], () => this.updateFlagContent(card));
-        watch(card, ['colorIdentity', 'superType', 'activeFrame'],
-              () => this.updateFlagStyle(card)
-        );
+        watch(card, ['colorIdentity', 'superType'], () => this.updateFlagStyle(card));
         watch(card, 'parent', () => {
             this.syncOtherFaceWatch(card, watch);
+            this.updateFlagStyle(card);
             this.updateShowFlag(card);
             this.updateFlagContent(card);
         });

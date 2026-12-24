@@ -137,11 +137,6 @@ export default class BorderlessFrame extends CardFrame.with(
         return this.isSymbolOnRight ? 'node-right' : 'node';
     }
 
-    /* --- FLAG --- */
-    get flagShowsOtherFaceColor() {
-        return true;
-    }
-
     /* --- CROWN --- */
     get symbolCrownSubfolder() {
         return this.isSymbolOnRight ? 'outlined_symbol_right' : 'outlined_symbol';

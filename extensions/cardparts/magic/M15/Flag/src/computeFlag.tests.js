@@ -204,20 +204,15 @@ describe('M15 Flag autofill', () => {
     });
 
     describe('flagColorFace', () => {
-        it('uses the other face only on frames that ask for it', () => {
+        it('uses the other face', () => {
             const colored = { getCardColorKey: () => 'g' };
             const { front, back } = makeMDFC(colored, colored);
-            expect(flagColorFace(front)).toBe(front);
-            front.activeFrame = () => ({ flagShowsOtherFaceColor: false });
-            expect(flagColorFace(front)).toBe(front);
-            front.activeFrame = () => ({ flagShowsOtherFaceColor: true });
             expect(flagColorFace(front)).toBe(back);
+            expect(flagColorFace(back)).toBe(front);
         });
 
         it('keeps the own color without another face', () => {
-            const single = makeFace({
-                activeFrame: () => ({ flagShowsOtherFaceColor: true })
-            });
+            const single = makeFace();
             expect(flagColorFace(single)).toBe(single);
         });
     });

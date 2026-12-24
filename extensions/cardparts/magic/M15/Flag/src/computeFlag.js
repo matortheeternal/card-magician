@@ -22,7 +22,6 @@ export function getOtherFace(card) {
 }
 
 export function flagColorFace(card) {
-    if (!card.activeFrame?.()?.flagShowsOtherFaceColor) return card;
     const otherFace = getOtherFace(card);
     return otherFace?.getCardColorKey ? otherFace : card;
 }
