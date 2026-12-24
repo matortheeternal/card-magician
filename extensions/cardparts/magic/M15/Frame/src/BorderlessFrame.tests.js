@@ -98,6 +98,22 @@ function hasAsset(urls, ending) {
     return urls.some(url => decodeURIComponent(url).endsWith(ending));
 }
 
+const legendaryFront = {
+    crownStyle: 'standard',
+    faceSymbol: 'front_triangle',
+    hasFaceSymbol: () => true,
+    isDFC: () => true,
+    isFrontDFC: () => true,
+    isTransform: () => true,
+};
+
+const legendaryBack = {
+    ...legendaryFront,
+    faceSymbol: 'back_triangle',
+    isFrontDFC: () => false,
+    isBackDFC: () => true,
+};
+
 describe('BorderlessFrame', () => {
     let previousGame;
     let BorderlessDarkFrame;
@@ -126,11 +142,12 @@ describe('BorderlessFrame', () => {
         expect(BorderlessTintedFrame.matches(tintedCard)).toBeTrue();
         expect(BorderlessTintedFrame.matches(makeCard())).toBeFalse();
         for (const layout of [
-            { isDFC: () => true },
             { isStation: () => true },
             { hasLevels: () => true },
             { mutateStyle: 'standard' },
         ]) expect(BorderlessDarkFrame.matches(makeCard(layout))).toBeFalse();
+        const doubleFaced = makeCard({ isDFC: () => true });
+        expect(BorderlessDarkFrame.matches(doubleFaced)).toBeTrue();
         window.activeGame.textStructures.matchPrototype = () => ({ groups: {} });
         expect(BorderlessDarkFrame.matches(makeCard())).toBeFalse();
     });
@@ -217,5 +234,83 @@ describe('BorderlessFrame', () => {
         expect(dark.getPtPath(vehicle)).toMatch(/borderless\/v\.png$/);
         expect(tinted.getPtPath(makeCard()))
             .toMatch(/\/element\/pt\/borderless_tinted\/u\.png$/);
+    });
+    it('draws the symbol on the left and a notch on transforming fronts', async () => {
+        const { urls, backgrounds } = await resolveFrameAssets(
+            BorderlessDarkFrame, legendaryFront);
+        for (const ending of [
+            '/frame/borderless dark/standard_notched/u.webp',
+            '/mask/border/borderless_notched.webp',
+            '/mask/frame/borderless_no_name.webp',
+            '/element/node/borderless dark/circle/u.png',
+            '/element/crown/outlined_symbol/u.webp',
+        ]) expect(hasAsset(urls, ending)).withContext(ending).toBeTrue();
+        expect(backgrounds.some(({ id }) => id === 'node-right')).toBeFalse();
+    });
+
+    it('mirrors the symbol and leaves out the notch on backs', async () => {
+        const { urls, backgrounds } = await resolveFrameAssets(
+            BorderlessTintedFrame, legendaryBack);
+        for (const ending of [
+            '/frame/borderless tinted/standard/u.webp',
+            '/mask/border/borderless.webp',
+            '/element/node/borderless tinted/circle_right/u.png',
+            '/element/crown/outlined_symbol_right/u.webp',
+        ]) expect(hasAsset(urls, ending)).withContext(ending).toBeTrue();
+        expect(backgrounds.some(({ id }) => id === 'node-right')).toBeTrue();
+    });
+
+    it('keeps older back symbols on the left', () => {
+        const night = makeCard({ ...legendaryBack, faceSymbol: 'night' });
+        const frame = new BorderlessDarkFrame(night, makeContext([]));
+        expect(frame.nodeSubfolder).toBe('circle');
+        expect(frame.symbolCrownSubfolder).toBe('outlined_symbol');
+    });
+
+    it('points the end of modal symbols only without a crown', () => {
+        const modal = { ...legendaryFront, faceSymbol: 'modal_front/red' };
+        const crowned = new BorderlessDarkFrame(makeCard(modal), makeContext([]));
+        const plainCard = makeCard({ ...modal, crownStyle: 'disabled' });
+        const plain = new BorderlessDarkFrame(plainCard, makeContext([]));
+        expect(crowned.nodeSubfolder).toBe('circle');
+        expect(plain.nodeSubfolder).toBe('eye');
+    });
+
+    it('combines the notch with a stamp and shows it for meld cards', async () => {
+        const { urls } = await resolveFrameAssets(BorderlessDarkFrame, {
+            faceSymbol: 'meld',
+            hasFaceSymbol: () => true,
+            resolvedStamp: { backing: 'round' },
+        });
+        expect(hasAsset(urls, '/borderless dark/round_notched/u.webp')).toBeTrue();
+        expect(hasAsset(urls, '/border/borderless_round_notched.webp')).toBeTrue();
+    });
+
+    it('draws the vignette only on dark lands with two colors', async () => {
+        const land = { ...twoColors, isLand: () => true };
+        const framePath = '/frame/borderless dark dual land/standard/g.webp';
+        const dual = await resolveFrameAssets(BorderlessDarkFrame, land);
+        const spell = await resolveFrameAssets(BorderlessDarkFrame, twoColors);
+        const single = await resolveFrameAssets(BorderlessDarkFrame, {
+            isLand: () => true
+        });
+        const artifact = await resolveFrameAssets(BorderlessDarkFrame, {
+            ...land,
+            isArtifact: () => true,
+        });
+        expect(hasAsset(dual.urls, framePath)).toBeTrue();
+        for (const { urls } of [spell, single, artifact])
+            expect(urls.some(url => url.includes('dual'))).toBeFalse();
+    });
+
+    it('draws devoid cards in silver around a colored name bar', async () => {
+        const devoid = { rulesText: 'Devoid', crownStyle: 'standard' };
+        const { urls, frame } = await resolveFrameAssets(BorderlessDarkFrame, devoid);
+        expect(hasAsset(urls, '/frame/borderless dark/standard/u.webp')).toBeTrue();
+        expect(hasAsset(urls, '/frame/borderless dark/standard/c.webp')).toBeTrue();
+        expect(hasAsset(urls, '/mask/borderless dark/blend_devoid.webp')).toBeTrue();
+        expect(hasAsset(urls, '/crown/outlined/c.webp')).toBeTrue();
+        expect(hasAsset(urls, '/crown/outlined/u.webp')).toBeFalse();
+        expect(frame.getPtKey(frame.card)).toBe('c');
     });
 });

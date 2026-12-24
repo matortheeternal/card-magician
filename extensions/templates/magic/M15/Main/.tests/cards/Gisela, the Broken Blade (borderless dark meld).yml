@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Gisela, the Broken Blade
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Angel Horror
+  rulesText: |-
+    Flying, first strike, lifelink
+    At the beginning of your end step, if you both own and control Gisela, the Broken Blade and a creature named Bruna, the Fading Light, exile them, then meld them into Brisela, Voice of Nightmares.
+  flavorText: '"My word is forever shattered."'
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: mythic
+  illustrator: Scott M. Fischer
+  autoCollectorNumber: '1335'
+  collectorNumber: '1335'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: meld
+notes: sld/1335
+tags: []
+sequence: 241

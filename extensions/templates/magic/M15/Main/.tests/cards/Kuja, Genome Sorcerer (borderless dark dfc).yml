@@ -1,0 +1,77 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Kuja, Genome Sorcerer
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Mutant Wizard
+  rulesText: At the beginning of your end step, create a tapped 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent." Then if you control four or more Wizards, transform Kuja.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Masateru Ikeda
+  autoCollectorNumber: '544'
+  collectorNumber: '544'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - b
+  - r
+  name: Trance Kuja, Fate Defied
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Avatar Wizard
+  rulesText: Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '6'
+  showPT: true
+  rarity: rare
+  illustrator: Robert Cornelius
+  autoCollectorNumber: '544'
+  collectorNumber: '544'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: back_triangle
+notes: fin/544
+tags: []
+sequence: 232

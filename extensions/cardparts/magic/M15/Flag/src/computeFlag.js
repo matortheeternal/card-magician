@@ -21,6 +21,12 @@ export function getOtherFace(card) {
     return null;
 }
 
+export function flagColorFace(card) {
+    if (!card.activeFrame?.()?.flagShowsOtherFaceColor) return card;
+    const otherFace = getOtherFace(card);
+    return otherFace?.getCardColorKey ? otherFace : card;
+}
+
 export function getFaceSymbolFamily(faceSymbol) {
     if (!faceSymbol || typeof faceSymbol !== 'string') return null;
     const prefix = faceSymbol.split('/')[0];

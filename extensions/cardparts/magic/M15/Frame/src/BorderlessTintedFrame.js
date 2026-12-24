@@ -18,12 +18,19 @@ export default class BorderlessTintedFrame extends BorderlessFrame {
         return 'borderless_tinted';
     }
 
+    get hasOtherBars() {
+        return this.useMulticolorBlend || this.useHybridBlend;
+    }
+
+    get useArtifactBlend() {
+        if (!super.useArtifactBlend) return false;
+        return !(this.hasOtherBars && this.blendMaskFolder === this.nodeBlendMaskFolder);
+    }
+
     get artifactBlendMaskUrl() {
         if (this.blendMaskFolder !== this.frameBlendMaskFolder)
             return super.artifactBlendMaskUrl;
-        const hasOtherBars = this.useMulticolorBlend || this.useHybridBlend;
-        const name = hasOtherBars ? 'blend_artifact_multicolor' : 'blend_artifact';
-        const suffix = this.stampShape ? `_${this.stampShape}` : '';
-        return `${this.blendMaskFolder}/${name}${suffix}.webp`;
+        const name = this.hasOtherBars ? 'blend_artifact_multicolor' : 'blend_artifact';
+        return `${this.blendMaskFolder}/${this.shapedName(name)}.webp`;
     }
 }

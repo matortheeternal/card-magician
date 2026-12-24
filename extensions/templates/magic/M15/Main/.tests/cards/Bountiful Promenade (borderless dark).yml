@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Bountiful Promenade
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    This land enters tapped unless you have two or more opponents.
+    {T}: Add {G} or {W}.
+  flavorText: Miku and her friends are celebrated in song, story... and topiary!
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Nemusuke
+  autoCollectorNumber: '2440'
+  collectorNumber: '2440'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: sld/2440
+tags: []
+sequence: 246

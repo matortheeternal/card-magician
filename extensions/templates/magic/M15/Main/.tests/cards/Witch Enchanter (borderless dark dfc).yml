@@ -1,0 +1,78 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Witch Enchanter
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Warlock
+  rulesText: When this creature enters, destroy target artifact or enchantment an opponent controls.
+  flavorText: Many botanical charms are available for even the hobbyist magical gardener.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: SimzArt
+  autoCollectorNumber: '2655'
+  collectorNumber: '2655'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: modal_front/white
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Witch-Blessed Meadow
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {W}.
+  flavorText: It's important to have a place to recharge among friends.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: SimzArt
+  autoCollectorNumber: '2655'
+  collectorNumber: '2655'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: modal_back/white
+  flagLeft: Human
+notes: sld/2655
+tags: []
+sequence: 239

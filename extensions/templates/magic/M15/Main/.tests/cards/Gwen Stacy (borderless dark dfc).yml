@@ -1,0 +1,82 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Gwen Stacy
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Performer Hero
+  rulesText: |-
+    When Gwen Stacy enters, exile the top card of your library. You may play that card for as long as you control this creature.
+    {2}{U}{R}{W}: Transform Gwen Stacy. Activate only as a sorcery.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '1'
+  showPT: true
+  rarity: mythic
+  illustrator: Jim Cheung
+  autoCollectorNumber: '202'
+  collectorNumber: '202'
+  setCode: SPM
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: modal_front/red
+  flagLeft: 4/4 Creature
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Ghost-Spider
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2URW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Spider Human Hero
+  rulesText: |-
+    Flying, vigilance, haste
+    Whenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider.
+    Remove two counters from Ghost-Spider: Exile the top card of your library. You may play that card this turn.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Jay David Ramos
+  autoCollectorNumber: '202'
+  collectorNumber: '202'
+  setCode: SPM
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: modal_back/multicolor
+  flagLeft: 2/1 Creature
+notes: spm/202
+tags: []
+sequence: 238

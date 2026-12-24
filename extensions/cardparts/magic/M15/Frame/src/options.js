@@ -1,7 +1,7 @@
 import autoOption from './autoOption.js';
 import borderColorOptions from './borderColorOptions.js';
+import hasDevoid from './hasDevoid.js';
 
-const DEVOID_PATTERN = /\bdevoid\b/i;
 const BORDERLESS_FRAMES = new Set(['borderlessDark', 'borderlessTinted']);
 const L = localize('module-M15-frame');
 
@@ -12,7 +12,7 @@ function isColorlessSpell(card) {
 }
 
 function computeFrame(card) {
-    if (DEVOID_PATTERN.test(card.rulesText)) return 'devoid';
+    if (hasDevoid(card)) return 'devoid';
     if (isColorlessSpell(card)) return 'clear';
     return 'standard';
 }

@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Aang, Swift Savior
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1WU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Avatar Ally
+  rulesText: |-
+    Flash
+    Flying
+    When Aang enters, airbend up to one other target creature or spell.
+    Waterbend {8}: Transform Aang.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Claudiu-Antoniu Magherusan
+  autoCollectorNumber: '298'
+  collectorNumber: '298'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Aang and La, Ocean's Fury
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Avatar Spirit Ally
+  rulesText: |-
+    Reach, trample
+    Whenever Aang and La attack, put a +1/+1 counter on each tapped creature you control.
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: rare
+  illustrator: Claudiu-Antoniu Magherusan
+  autoCollectorNumber: '298'
+  collectorNumber: '298'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: back_triangle
+notes: tla/298
+tags: []
+sequence: 233

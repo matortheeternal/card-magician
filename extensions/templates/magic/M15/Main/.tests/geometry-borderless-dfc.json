@@ -1,0 +1,211 @@
+{
+  "cards": [
+    {
+      "render": "Vincent Valentine (borderless dark dfc) - front",
+      "scans": ["fin/528"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [68, 80], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [68, 80], "near": 108.8, "direction": "fall", "window": 4},
+        "name cap top": {"kind": "ink-top", "box": [122, 60, 136, 102], "contrast": 100},
+        "name baseline": {"kind": "ink-bottom", "box": [122, 60, 136, 102], "contrast": 100},
+        "name left": {"kind": "ink-left", "box": [116, 64, 150, 98], "contrast": 100}
+      }
+    },
+    {
+      "render": "Vincent Valentine (borderless dark dfc) - back",
+      "scans": ["fin/528/back"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 648.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 704.9, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [670, 682], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [670, 682], "near": 108.8, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Kuja, Genome Sorcerer (borderless dark dfc) - front",
+      "scans": ["fin/544"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [68, 80], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [68, 80], "near": 108.8, "direction": "fall", "window": 4},
+        "name cap top": {"kind": "ink-top", "box": [122, 60, 136, 102], "contrast": 100},
+        "name baseline": {"kind": "ink-bottom", "box": [122, 60, 136, 102], "contrast": 100},
+        "name left": {"kind": "ink-left", "box": [116, 64, 150, 98], "contrast": 100},
+        "notch upper edge": {"axis": "x", "band": [888, 890], "near": 718.5, "direction": "fall", "window": 6},
+        "notch lower edge": {"axis": "x", "band": [908, 910], "near": 715.5, "direction": "fall", "window": 6}
+      }
+    },
+    {
+      "render": "Kuja, Genome Sorcerer (borderless dark dfc) - back",
+      "scans": ["fin/544/back"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 648.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 704.9, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [670, 682], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [670, 682], "near": 108.8, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Avatar Aang (borderless dark dfc) - front",
+      "scans": ["tla/308"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [68, 80], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [68, 80], "near": 108.8, "direction": "fall", "window": 4},
+        "notch lower edge": {"axis": "x", "band": [908, 910], "near": 715.5, "direction": "fall", "window": 6}
+      }
+    },
+    {
+      "render": "Avatar Aang (borderless dark dfc) - back",
+      "scans": ["tla/308/back"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 648.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 704.9, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [670, 682], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [670, 682], "near": 108.8, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Sygg, Wanderwine Wisdom (borderless dark dfc) - front",
+      "scans": ["ecl/288"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [68, 80], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [68, 80], "near": 108.8, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Colonel John Jameson (borderless dark dfc) - front",
+      "scans": ["lmar/3"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [68, 80], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [68, 80], "near": 108.8, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Gwen Stacy (borderless dark dfc) - front",
+      "scans": ["spm/202"],
+      "landmarks": {
+        "name cap top": {"kind": "ink-top", "box": [122, 60, 136, 102], "contrast": 100},
+        "name baseline": {"kind": "ink-bottom", "box": [122, 60, 136, 102], "contrast": 100},
+        "name left": {"kind": "ink-left", "box": [116, 64, 150, 98], "contrast": 100},
+        "flag top": {"axis": "y", "band": [150, 190], "near": 929.8, "direction": "rise", "window": 5},
+        "flag bottom": {"axis": "y", "band": [60, 250], "near": 971.8, "direction": "fall", "window": 5},
+        "flag arrow back": {"axis": "x", "band": [945, 955], "near": 44, "direction": "fall", "window": 5},
+        "text box bottom": {"axis": "y", "band": [450, 570], "near": 970.6, "direction": "fall", "window": 4, "anchor": true}
+      }
+    },
+    {
+      "render": "Gwen Stacy (borderless dark dfc) - back",
+      "scans": ["spm/202/back"],
+      "landmarks": {
+        "flag top": {"axis": "y", "band": [150, 190], "near": 929.8, "direction": "rise", "window": 5},
+        "flag bottom": {"axis": "y", "band": [60, 250], "near": 971.8, "direction": "fall", "window": 5},
+        "flag arrow back": {"axis": "x", "band": [945, 955], "near": 44, "direction": "fall", "window": 5},
+        "text box bottom": {"axis": "y", "band": [450, 570], "near": 970.6, "direction": "fall", "window": 4, "anchor": true}
+      }
+    },
+    {
+      "render": "Witch Enchanter (borderless dark dfc) - front",
+      "scans": ["sld/2655"],
+      "landmarks": {
+        "flag top": {"axis": "y", "band": [150, 190], "near": 929.8, "direction": "rise", "window": 5},
+        "flag bottom": {"axis": "y", "band": [60, 250], "near": 971.8, "direction": "fall", "window": 5},
+        "flag arrow back": {"axis": "x", "band": [945, 955], "near": 44, "direction": "fall", "window": 5},
+        "text box bottom": {"axis": "y", "band": [450, 570], "near": 970.6, "direction": "fall", "window": 4, "anchor": true}
+      }
+    },
+    {
+      "render": "Vanille, Cheerful l'Cie (borderless dark meld)",
+      "scans": ["fin/392"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "symbol ring top": {"axis": "y", "band": [68, 80], "near": 52.2, "direction": "rise", "window": 4},
+        "symbol ring bottom": {"axis": "y", "band": [68, 80], "near": 108.8, "direction": "fall", "window": 4},
+        "name cap top": {"kind": "ink-top", "box": [122, 60, 136, 102], "contrast": 100},
+        "name baseline": {"kind": "ink-bottom", "box": [122, 60, 136, 102], "contrast": 100},
+        "name left": {"kind": "ink-left", "box": [116, 64, 150, 98], "contrast": 100}
+      }
+    },
+    {
+      "render": "Shipwreck Marsh (borderless dark)",
+      "scans": ["fra/401"],
+      "landmarks": {
+        "name bar bottom": {"axis": "y", "band": [250, 500], "near": 109, "direction": "fall", "window": 3, "anchor": true}
+      }
+    },
+    {
+      "render": "Rockfall Vale (borderless dark)",
+      "scans": ["fra/400"],
+      "landmarks": {
+        "name bar bottom": {"axis": "y", "band": [250, 500], "near": 109, "direction": "fall", "window": 3, "anchor": true}
+      }
+    }
+  ],
+  "landmarks": {
+    "name bar bottom": {
+      "axis": "y",
+      "band": [250, 500],
+      "near": 105.5,
+      "direction": "fall",
+      "window": 2,
+      "anchor": true
+    },
+    "type bar top": {
+      "axis": "y",
+      "band": [250, 500],
+      "near": 588.4,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    },
+    "type bar bottom": {
+      "axis": "y",
+      "band": [250, 500],
+      "near": 654.9,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    },
+    "text box bottom": {
+      "axis": "y",
+      "band": [150, 300],
+      "near": 970.6,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    },
+    "text box left": {
+      "axis": "x",
+      "band": [670, 750],
+      "near": 55.4,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    },
+    "text box right": {
+      "axis": "x",
+      "band": [670, 750],
+      "near": 693.6,
+      "direction": "rise",
+      "window": 4,
+      "anchor": true
+    },
+    "text box right edge": {
+      "axis": "x",
+      "band": [670, 750],
+      "near": 700.3,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    }
+  }
+}

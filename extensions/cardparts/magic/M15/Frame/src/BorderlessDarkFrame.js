@@ -13,4 +13,13 @@ export default class BorderlessDarkFrame extends BorderlessFrame {
     get lookFolder() {
         return 'borderless dark';
     }
+
+    get isDualLand() {
+        if (!this.isLand || this.isArtifact) return false;
+        return this.card.colorIdentity?.colors?.length === 2;
+    }
+
+    get frameLookFolder() {
+        return this.isDualLand ? 'borderless dark dual land' : this.lookFolder;
+    }
 }

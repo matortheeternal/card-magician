@@ -1,0 +1,83 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Avabruck Caretaker
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4GG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Werewolf
+  rulesText: |-
+    Hexproof
+    At the beginning of combat on your turn, put two +1/+1 counters on another target creature you control.
+    Daybound
+  flavorText: '"If anyone asks, we met online."'
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Kev Walker
+  autoCollectorNumber: '1608'
+  collectorNumber: '1608'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - g
+  name: Hollowhenge Huntmaster
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Werewolf
+  rulesText: |-
+    Hexproof
+    Other permanents you control have hexproof.
+    At the beginning of combat on your turn, put two +1/+1 counters on each creature you control.
+    Nightbound
+  flavorText: '"PLEASE DO NOT BE ALARMED. WE TIP VERY WELL."'
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: mythic
+  illustrator: Kev Walker
+  autoCollectorNumber: '1608'
+  collectorNumber: '1608'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: back_triangle
+notes: sld/1608
+tags: []
+sequence: 236

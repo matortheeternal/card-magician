@@ -1,0 +1,82 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Colonel John Jameson
+  alias: Huntmaster of the Fells
+  manaCost:
+    __type: ManaCost
+    symbols: 2RG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Werewolf
+  rulesText: |-
+    Whenever this creature enters or transforms into Colonel John Jameson, create a 2/2 green Wolf creature token and you gain 2 life.
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Mark Spears
+  autoCollectorNumber: '3'
+  collectorNumber: '3'
+  setCode: LMAR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - r
+  - g
+  name: Man-Wolf
+  alias: Ravager of the Fells
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Werewolf
+  rulesText: |-
+    Trample
+    Whenever this creature transforms into Man-Wolf, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Mark Spears
+  autoCollectorNumber: '3'
+  collectorNumber: '3'
+  setCode: LMAR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: back_triangle
+notes: lmar/3
+tags: []
+sequence: 237

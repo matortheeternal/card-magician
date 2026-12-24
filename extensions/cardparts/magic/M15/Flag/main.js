@@ -1,12 +1,13 @@
 import coloredAsset from '../Color/src/coloredAsset.js';
 import imageUrl from '../Color/src/imageUrl.js';
 import {
-    getOtherFace, resolveFlagLeft, resolveFlagRight, shouldShowFlag
+    flagColorFace, getOtherFace, resolveFlagLeft, resolveFlagRight, shouldShowFlag
 } from './src/computeFlag.js';
 
 const L = localize('module-M15-flag');
 const OTHER_FACE_FIELDS = [
-    'superType', 'subType', 'manaCost', 'symbolOrder', 'rulesText', 'faceSymbol'
+    'superType', 'subType', 'manaCost', 'symbolOrder', 'rulesText', 'faceSymbol',
+    'colorIdentity'
 ];
 
 export default class FlagModule extends CardMagicianModule {
@@ -20,7 +21,8 @@ export default class FlagModule extends CardMagicianModule {
     async updateFlagStyle(card) {
         const folder = card.id === 'back' ? 'back' : 'front';
         const pathFor = key => this.resolveAsset(`${folder}/${key}.png`);
-        const url = await imageUrl(coloredAsset(this, card.getCardColorKey(), pathFor));
+        const colorKey = flagColorFace(card).getCardColorKey();
+        const url = await imageUrl(coloredAsset(this, colorKey, pathFor));
         this.flagStyle = `background-image: url('${url}')`;
         this.requestRender();
     }
@@ -44,6 +46,7 @@ export default class FlagModule extends CardMagicianModule {
         this.watchedOtherFace = otherFace;
         if (!otherFace) return;
         this.otherFaceWatcher = watch(otherFace, OTHER_FACE_FIELDS, () => {
+            this.updateFlagStyle(card);
             this.updateShowFlag(card);
             this.updateFlagContent(card);
         });
@@ -52,7 +55,9 @@ export default class FlagModule extends CardMagicianModule {
     bind(card, watch) {
         this.syncOtherFaceWatch(card, watch);
         watch(card, ['flagLeft', 'flagRight'], () => this.updateFlagContent(card));
-        watch(card, ['colorIdentity', 'superType'], () => this.updateFlagStyle(card));
+        watch(card, ['colorIdentity', 'superType', 'activeFrame'],
+              () => this.updateFlagStyle(card)
+        );
         watch(card, 'parent', () => {
             this.syncOtherFaceWatch(card, watch);
             this.updateShowFlag(card);

@@ -1,0 +1,79 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Bruna, the Fading Light
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 5WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Angel Horror
+  rulesText: |
+    When you cast this spell, you may return target Angel or Human creature card from your graveyard to the battlefield.
+    Flying, vigilance
+  flavorText: '"My heart is no longer my own."'
+  watermark: null
+  power: '5'
+  toughness: '7'
+  showPT: true
+  rarity: rare
+  illustrator: Scott M. Fischer
+  autoCollectorNumber: '1336'
+  collectorNumber: '1336'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: meld
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Brisela, Voice of Nightmares
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Eldrazi Angel
+  rulesText: |-
+    Flying, first strike, vigilance, lifelink
+    Your opponents can't cast spells with mana value 3 or less.
+  flavorText: Flesh tears then knits anew. Bones crack, splinter, and fuse together. Two sundered bodies become one writhing mass. The one becomes Emrakul.
+  watermark: null
+  power: '9'
+  toughness: '10'
+  showPT: true
+  rarity: mythic
+  illustrator: Scott M. Fischer
+  autoCollectorNumber: 1336b
+  collectorNumber: 1336b
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  meldStyle: bottom
+notes: sld/1336b
+tags: []
+sequence: 243

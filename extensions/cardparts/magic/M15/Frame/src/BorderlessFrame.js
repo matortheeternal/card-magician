@@ -7,8 +7,11 @@ import Node from './mixins/Node.js';
 import Crowns from './mixins/Crowns.js';
 import Alias from './mixins/Alias.js';
 import PT from './mixins/PT.js';
+import hasDevoid from './hasDevoid.js';
 
 const STAMP_SHAPES = new Set(['round', 'triangle']);
+const RIGHT_FACE_SYMBOLS = new Set(['back_triangle']);
+const POINTED_FACE_SYMBOL_PREFIX = 'modal_';
 
 export default class BorderlessFrame extends CardFrame.with(
     Border,
@@ -32,7 +35,38 @@ export default class BorderlessFrame extends CardFrame.with(
         return STAMP_SHAPES.has(shape) ? shape : null;
     }
 
+    get isNotched() {
+        if (this.card.isBackDFC?.()) return false;
+        if (this.card.faceSymbol === 'meld') return true;
+        return Boolean(this.card.isFrontDFC?.() && this.card.isTransform?.());
+    }
+
+    shapedName(...names) {
+        return [
+            ...names,
+            this.stampShape,
+            this.isNotched && 'notched'
+        ].filter(Boolean).join('_');
+    }
+
     /* --- BLENDS --- */
+    get isDevoid() {
+        return hasDevoid(this.card);
+    }
+
+    get nameBarMaskFolders() {
+        return [this.frameBlendMaskFolder, this.nodeBlendMaskFolder];
+    }
+
+    coloredBlend(folder, card, options) {
+        const image = super.coloredBlend(folder, card, options);
+        if (!this.isDevoid) return image;
+        const colorless = `${folder}/c${options.ext}`;
+        const maskFolder = options.blendMaskFolder;
+        if (!this.nameBarMaskFolders.includes(maskFolder)) return colorless;
+        return this.ctx.maskedBlend(image, colorless, `${maskFolder}/blend_devoid.webp`);
+    }
+
     getColorSplitMask() {
         const direction = this.isVerticalHybrid ? 'vertical' : 'horizontal';
         return this.resolveAssetPath(`mask/split/${direction}.webp`);
@@ -44,17 +78,26 @@ export default class BorderlessFrame extends CardFrame.with(
     }
 
     get borderMaskFilename() {
-        return this.stampShape ? `borderless_${this.stampShape}.webp` : 'borderless.webp';
+        return `${this.shapedName('borderless')}.webp`;
     }
 
     /* --- FRAME --- */
+    get frameLookFolder() {
+        return this.lookFolder;
+    }
+
     get frameFolder() {
-        const shape = this.stampShape ?? 'standard';
-        return this.resolveAssetPath(`frame/${this.lookFolder}/${shape}`);
+        const shape = this.shapedName(this.stampShape ? null : 'standard');
+        return this.resolveAssetPath(`frame/${this.frameLookFolder}/${shape}`);
     }
 
     get frameBlendMaskFolder() {
-        return this.resolveAssetPath(`mask/${this.lookFolder}`);
+        return this.resolveAssetPath(`mask/${this.frameLookFolder}`);
+    }
+
+    get frameCutMasks() {
+        if (!this.showNode) return [];
+        return [this.resolveAssetPath('mask/frame/borderless_no_name.webp')];
     }
 
     get frameHasLandTemplates() {
@@ -65,9 +108,54 @@ export default class BorderlessFrame extends CardFrame.with(
         return image;
     }
 
+    /* --- FACE SYMBOL --- */
+    get showNode() {
+        return Boolean(this.card.hasFaceSymbol?.());
+    }
+
+    get isSymbolOnRight() {
+        return Boolean(this.card.isBackDFC?.())
+            && RIGHT_FACE_SYMBOLS.has(this.card.faceSymbol);
+    }
+
+    get hasPointedNode() {
+        return !this.showCrown
+            && Boolean(this.card.faceSymbol?.startsWith(POINTED_FACE_SYMBOL_PREFIX));
+    }
+
+    get nodeSubfolder() {
+        if (this.isSymbolOnRight) return 'circle_right';
+        return this.hasPointedNode ? 'eye' : 'circle';
+    }
+
+    get nodeFolder() {
+        const folder = `element/node/${this.lookFolder}/${this.nodeSubfolder}`;
+        return this.resolveAssetPath(folder);
+    }
+
+    get nodeBlendMaskFolder() {
+        return this.resolveAssetPath(`mask/${this.lookFolder}/${this.nodeSubfolder}`);
+    }
+
+    async resolveNode(card) {
+        const node = await super.resolveNode(card);
+        if (node && this.isSymbolOnRight) node.id = 'node-right';
+        return node;
+    }
+
+    /* --- FLAG --- */
+    get flagShowsOtherFaceColor() {
+        return true;
+    }
+
     /* --- CROWN --- */
+    get symbolCrownSubfolder() {
+        return this.isSymbolOnRight ? 'outlined_symbol_right' : 'outlined_symbol';
+    }
+
     get crownFolder() {
-        return this.resolveAssetPath('element/crown/outlined');
+        const subfolder = this.showNode ? this.symbolCrownSubfolder : 'outlined';
+        return this.resolveAssetPath(`element/crown/${subfolder}`);
     }
 
     get crownBlendMaskSubfolder() {
@@ -75,10 +163,8 @@ export default class BorderlessFrame extends CardFrame.with(
     }
 
     get crownMasks() {
-        const masks = [...super.crownMasks];
-        if (this.card.alias)
-            masks.push(this.resolveAssetPath('mask/crown/borderless_alias.webp'));
-        return masks;
+        if (!this.card.alias) return [];
+        return [this.resolveAssetPath('mask/crown/borderless_alias.webp')];
     }
 
     /* --- ALIAS --- */
@@ -94,6 +180,10 @@ export default class BorderlessFrame extends CardFrame.with(
 
     get showVehicleTrim() {
         return this.card.vehicleStyle === 'standard';
+    }
+
+    getPtKey(card) {
+        return this.isDevoid ? 'c' : super.getPtKey(card);
     }
 
     getPtPath(card) {

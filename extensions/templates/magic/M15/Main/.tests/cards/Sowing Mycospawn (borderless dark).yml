@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Sowing Mycospawn
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Eldrazi Fungus
+  rulesText: |-
+    Devoid
+    Kicker {1}{C}
+    When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle.
+    When you cast this spell, if it was kicked, exile target land.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Nils Hamm
+  autoCollectorNumber: '340'
+  collectorNumber: '340'
+  setCode: MH3
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: mh3/340
+tags: []
+sequence: 248

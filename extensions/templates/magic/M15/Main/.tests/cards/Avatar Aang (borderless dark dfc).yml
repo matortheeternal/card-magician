@@ -1,0 +1,80 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Avatar Aang
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: RGWU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Avatar Ally
+  rulesText: |-
+    Flying, firebending 2
+    Whenever you waterbend, earthbend, firebend, or airbend, draw a card. Then if you've done all four this turn, transform Avatar Aang.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Dominik Mayer
+  autoCollectorNumber: '308'
+  collectorNumber: '308'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Aang, Master of Elements
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Avatar Ally
+  rulesText: |-
+    Flying
+    Spells you cast cost {W}{U}{B}{R}{G} less to cast.
+    At the beginning of each upkeep, you may transform Aang, Master of Elements. If you do, you gain 4 life, draw four cards, put four +1/+1 counters on him, and he deals 4 damage to each opponent.
+  flavorText: ''
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: mythic
+  illustrator: Dominik Mayer
+  autoCollectorNumber: '308'
+  collectorNumber: '308'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: back_triangle
+notes: tla/308
+tags: []
+sequence: 234

@@ -1,0 +1,78 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Lucy Westenra
+  alias: Innocent Traveler
+  manaCost:
+    __type: ManaCost
+    symbols: 2BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human
+  rulesText: At the beginning of your upkeep, any opponent may sacrifice a creature. If no one does, transform Innocent Traveler.
+  flavorText: I looked at her throat just now as she lay asleep, and the tiny wounds seem not to have healed.
+  watermark: null
+  power: '1'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Igor Kieryluk
+  autoCollectorNumber: '336'
+  collectorNumber: '336'
+  setCode: VOW
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessTinted
+  faceSymbol: day
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - b
+  name: Lucy, Arisen Vampire
+  alias: Malicious Invader
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Vampire
+  rulesText: |-
+    Flying
+    Malicious Invader gets +2/+0 as long as an opponent controls a Human.
+  flavorText: Van Helsing raised his lantern and drew the slide; by the concentrated light that fell on Lucy's face we could see that the lips were crimson with fresh blood.
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Igor Kieryluk
+  autoCollectorNumber: '336'
+  collectorNumber: '336'
+  setCode: VOW
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessTinted
+  faceSymbol: night
+notes: vow/336
+tags: []
+sequence: 240

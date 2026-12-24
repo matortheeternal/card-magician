@@ -1,5 +1,5 @@
 import {
-    computeFlagLeft, computeFlagRight, resolveFlagLeft, resolveFlagRight
+    computeFlagLeft, computeFlagRight, flagColorFace, resolveFlagLeft, resolveFlagRight
 } from './computeFlag.js';
 import FlagModule from '../main.js';
 
@@ -200,6 +200,25 @@ describe('M15 Flag autofill', () => {
             expect(resolveFlagLeft(back)).toBe('Elephant');
             expect(resolveFlagRight(back)).toBe('{0}');
             expect(back.flagLeft).toBe('');
+        });
+    });
+
+    describe('flagColorFace', () => {
+        it('uses the other face only on frames that ask for it', () => {
+            const colored = { getCardColorKey: () => 'g' };
+            const { front, back } = makeMDFC(colored, colored);
+            expect(flagColorFace(front)).toBe(front);
+            front.activeFrame = () => ({ flagShowsOtherFaceColor: false });
+            expect(flagColorFace(front)).toBe(front);
+            front.activeFrame = () => ({ flagShowsOtherFaceColor: true });
+            expect(flagColorFace(front)).toBe(back);
+        });
+
+        it('keeps the own color without another face', () => {
+            const single = makeFace({
+                activeFrame: () => ({ flagShowsOtherFaceColor: true })
+            });
+            expect(flagColorFace(single)).toBe(single);
         });
     });
 

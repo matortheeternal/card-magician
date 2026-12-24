@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Ulalek, Fused Atrocity
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{C/W}{C/U}{C/B}{C/R}{C/G}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Eldrazi
+  rulesText: |-
+    Devoid
+    Whenever you cast an Eldrazi spell, you may pay {C}{C}. If you do, copy all spells you control, then copy all other activated and triggered abilities you control. You may choose new targets for the copies. (Mana abilities can't be copied.)
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Cosmin Podar
+  autoCollectorNumber: '16'
+  collectorNumber: '16'
+  setCode: M3C
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: m3c/16
+tags: []
+sequence: 247

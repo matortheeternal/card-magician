@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Vanille, Cheerful l'Cie
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Cleric
+  rulesText: |-
+    When Vanille enters, mill two cards, then return a permanent card from your graveyard to your hand.
+    At the beginning of your first main phase, if you both own and control Vanille and a creature named Fang, Fearless l'Cie, you may pay {3}{B}{G}. If you do, exile them, then meld them into Ragnarok, Divine Deliverance.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: ikeda_cpt
+  autoCollectorNumber: '392'
+  collectorNumber: '392'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: borderlessDark
+  faceSymbol: meld
+notes: fin/392
+tags: []
+sequence: 242
