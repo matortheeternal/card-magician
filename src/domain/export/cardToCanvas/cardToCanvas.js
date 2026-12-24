@@ -202,13 +202,13 @@ export async function cardToCanvas(root, { scale: defaultScale = 2, width } = {}
 
     const canvas = document.createElement('canvas');
 
-    canvas.width = Math.ceil(rootRect.width * scale);
-    canvas.height = Math.ceil(rootRect.height * scale);
+    canvas.width = Math.round(rootRect.width * scale);
+    canvas.height = Math.round(rootRect.height * scale);
 
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.scale(scale, scale);
+    ctx.scale(canvas.width / rootRect.width, canvas.height / rootRect.height);
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 

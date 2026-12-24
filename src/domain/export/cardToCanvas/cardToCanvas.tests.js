@@ -129,3 +129,58 @@ describe('cardToCanvas overflow and ellipsis', () => {
         }
     });
 });
+
+function edgePixels(canvas) {
+    const ctx = canvas.getContext('2d');
+    const { width, height } = canvas;
+    const edges = [
+        [0, 0, width, 1],
+        [0, height - 1, width, 1],
+        [0, 0, 1, height],
+        [width - 1, 0, 1, height]
+    ];
+    return edges.flatMap(edge => Array.from(ctx.getImageData(...edge).data));
+}
+
+describe('cardToCanvas edges', () => {
+    let face;
+
+    afterEach(() => face?.remove());
+
+    async function renderWhiteFace(width, height, options) {
+        face = createCardFace(
+            '<div class="fill"></div>',
+            '.fill { width: 100%; height: 100%; background: #ffffff; }'
+        );
+        face.style.width = `${width}px`;
+        face.style.height = `${height}px`;
+        return cardToCanvas(face, options);
+    }
+
+    function expectSolidEdges(canvas) {
+        expect(edgePixels(canvas).every(value => value === 255)).toBeTrue();
+    }
+
+    it('fills every edge pixel of a card at whole and fractional scales', async () => {
+        for (const scale of [1, 2, 2.5, 3, 3.3]) {
+            expectSolidEdges(await renderWhiteFace(375, 523, { scale }));
+            face.remove();
+        }
+    });
+
+    it('keeps the card size when display scaling makes it fractional', async () => {
+        const options = { scale: 3 };
+        for (const offset of [-0.02, 0.02]) {
+            const canvas = await renderWhiteFace(375 + offset, 523 + offset, options);
+            expect([canvas.width, canvas.height]).toEqual([1125, 1569]);
+            expectSolidEdges(canvas);
+            face.remove();
+        }
+    });
+
+    it('fills every edge pixel when rendered to a requested width', async () => {
+        const canvas = await renderWhiteFace(374.98, 523, { width: 744 });
+        expect(canvas.width).toBe(744);
+        expectSolidEdges(canvas);
+    });
+});
