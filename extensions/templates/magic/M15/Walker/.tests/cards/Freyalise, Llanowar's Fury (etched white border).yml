@@ -1,0 +1,30 @@
+front:
+  template: magic/M15/Walker
+  name: Freyalise, Llanowar's Fury
+  manaCost:
+    __type: ManaCost
+    symbols: 3GG
+  superType: Legendary Planeswalker
+  subType: Freyalise
+  rulesText: |-
+    +2: Create a 1/1 green Elf Druid creature token with "{T}: Add {G}."
+    −2: Destroy target artifact or enchantment.
+    −6: Draw a card for each green creature you control.
+    Freyalise, Llanowar's Fury can be your commander.
+  rarity: rare
+  illustrator: Adam Paquette
+  autoCollectorNumber: '560'
+  collectorNumber: '0560'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  borderColor: white
+  frame: etched
+  otherFrameOptions:
+    tall: true
+notes: cmm/560
+tags: []
+sequence: 302

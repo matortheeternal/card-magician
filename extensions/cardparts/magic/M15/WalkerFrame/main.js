@@ -10,6 +10,7 @@ const L = localize('module-M15-walker-frame');
 
 export default class WalkerFrameModule extends FrameModule {
     static createOptions() {
+        const borderColor = super.createOptions().find(({ id }) => id === 'borderColor');
         return [{
             id: 'frame',
             type: 'select',
@@ -36,7 +37,7 @@ export default class WalkerFrameModule extends FrameModule {
                 { id: 'tall', label: L`Tall text box` },
             ],
             default: { tall: false }
-        }];
+        }, borderColor];
     }
 
     async init(card) {
