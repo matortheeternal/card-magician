@@ -57,6 +57,16 @@ Later steps depend on earlier ones, so finish each before the next:
 6. **Combinations**: check blending, trims and options at full size.
 7. **Tests**, icon and hand-off.
 
+For a spotlight template, start with the tools in the spotlight templates repository. They
+write the card part, the template, the test cards and the geometry file, so there is no
+need to read other templates first:
+
+```sh
+tools/inventory.py <source folder> ... --out renders/inventory
+tools/new_template.py WantedPoster --label "Wanted Poster" --description "..." \
+    --prints otj/300 otj/301 otj/302 otj/310
+```
+
 ## 1. Study
 
 Collect at least six printings, and more when the treatment has more variants. Look for:
@@ -104,10 +114,15 @@ A geometry file pairs renders with scans of the same card, and lists landmarks.
 }
 ```
 
+`new_template.py` writes this file with every standard landmark. Edges it could not settle
+are marked `"guess": true`, and it lists the edges that all scans share so you can choose.
+Measure each guess, then remove the mark: `compare` fails while any is left.
+
 - An **edge** landmark is the strongest light/dark step within `window` pixels of `near`,
   averaged over `band`. `rise` means dark to light.
 - An **ink** landmark (`ink-top`, `ink-bottom`, `ink-left`, `ink-right`) is the extent of
-  the text inside `box`. The box must not touch the bar's border.
+  the text inside `box`. The box must not touch the bar's border, and
+  `compare` fails when the ink reaches the measured side of the box.
   Do not add the right end of a line of text: it depends on the typeface, not on position.
 - **Anchors** line the scan up with the render. Use at least three per axis, spread
   across the card.
@@ -144,7 +159,8 @@ asset fixed with CSS breaks again when the asset is corrected.
 
 **Resolution.** Frames, crowns, masks and full-card textures are **750×1050**; battles and
 other landscape frames are 1050×750. Never upscale a smaller frame to reach that size. If
-no HD source exists, stop and report it.
+no HD source exists, stop and report it. For cards printed since February 2024, HD frames
+can be built from official card images with the `frame-blanks` project.
 
 **Format.** WebP. Lossless for masks and small icons, quality 95 for frames and textures.
 Convert from the original PNG, never from another lossy file. The shared `PT` mixin
@@ -212,8 +228,10 @@ Rules:
 - A cutout has edges about one pixel wide. Only a deliberate fade is soft.
 - **Look at how print changes from one color to the other** on two-color cards. Many
   spotlights use a splatter, tear or brush edge instead of a fade. Card Conjurer packs often
-  ship that edge as `rightHalf.png` or `maskRightHalf.png`; use its alpha for the frame, the
-  crown and the stamp notch.
+  ship that edge as `rightHalf.png` or `maskRightHalf.png`. Turn its alpha into a mask that
+  is white where the first color stays, and return its path from `colorSplitMaskUrl`. The
+  frame, crown and stamp notch then use it. Override `crownColorSplitMaskUrl` or
+  `stampBackingColorSplitMaskUrl` when those images have another size.
 - Two layers that meet should share one mask, so no gap or double edge can appear.
 
 ### Check them
@@ -295,6 +313,14 @@ existing template and keep its field order.
 
 ## 6. Combinations
 
+```sh
+tools/sheet.py templates/Spotlight/WantedPoster renders --out renders/sheets
+```
+
+This puts every render beside its print, and writes close-ups of the cost, corners,
+two-color edge, stamp, footer and power/toughness box at three times export size. Look at
+every close-up before hand-off. Most of what earlier threads missed is visible there.
+
 Most masking mistakes only show on particular cards. Render each of these at full size and
 look at the **whole edge** of every bar, not only at the measured positions:
 
@@ -343,8 +369,10 @@ name, version and option mapping in the hand-off instead.
 
 ## Tests
 
-Each template has a `.tests` project with real cards. Copy `Tests.cmproj` and one card from
-the closest template. Every card needs a fixed `collectorNumber` and should use the
+Each template has a `.tests` project with real cards. In the spotlight repository,
+`tools/test_cards.py <template folder> <set>/<number> ...` writes them from printed cards,
+restores most older wording and lists the words it could not read on the scan. Elsewhere,
+copy `Tests.cmproj` and one card from the closest template. Every card needs a fixed `collectorNumber` and should use the
 template's current `id`. Use a printed card wherever one exists, with the wording and
 italics on the scan. Current rules text often differs, and then wraps differently.
 
