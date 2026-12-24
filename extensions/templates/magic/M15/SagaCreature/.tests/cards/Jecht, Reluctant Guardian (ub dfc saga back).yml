@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Jecht, Reluctant Guardian
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Warrior
+  rulesText: |-
+    Menace
+    Whenever Jecht deals combat damage to a player, you may exile it, then return it to the battlefield transformed under its owner's control.
+  flavorText: '"Well, well, trying to follow in my footsteps, are you?"'
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Michael MacRae
+  autoCollectorNumber: '104'
+  collectorNumber: '104'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/SagaCreature
+  colorOverride:
+  - b
+  name: Braska's Final Aeon
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: Saga Nightmare
+  rulesText: |-
+    I, II — Jecht Beam — Each opponent discards a card and you draw a card.
+    III — Ultimate Jecht Shot — Each opponent sacrifices two creatures of their choice.
+  flavorText: ''
+  watermark: null
+  power: '7'
+  toughness: '7'
+  showPT: true
+  rarity: rare
+  illustrator: Michael MacRae
+  autoCollectorNumber: '104'
+  collectorNumber: '104'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  postText: Menace
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/104
+tags: []
+sequence: 131

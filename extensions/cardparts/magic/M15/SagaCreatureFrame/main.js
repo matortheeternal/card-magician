@@ -2,6 +2,7 @@ import FrameModule from '../Frame/main.js';
 import autoOption from '../Frame/src/autoOption.js';
 import BorderlessSagaCreatureFrame from './src/BorderlessSagaCreatureFrame.js';
 import SagaCreatureFrame from './src/SagaCreatureFrame.js';
+import UniversesBeyondSagaBackFrame from './src/UniversesBeyondSagaBackFrame.js';
 
 const L = localize('module-M15-saga-creature-frame');
 
@@ -27,6 +28,10 @@ export default class SagaCreatureFrameModule extends FrameModule {
 
     async init(card) {
         await super.init(card);
-        card.frames = [BorderlessSagaCreatureFrame, SagaCreatureFrame];
+        card.frames = [
+            BorderlessSagaCreatureFrame,
+            UniversesBeyondSagaBackFrame,
+            SagaCreatureFrame
+        ];
     }
 }

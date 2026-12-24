@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {"render": "Crystal Fragments (ub dfc saga back) - back", "scans": ["fin/13/back"], "landmarks": {"column line left": {"axis": "x", "band": [130, 200], "near": 49.3, "direction": "rise", "window": 4, "anchor": true}, "box line right": {"axis": "x", "band": [885, 905], "near": 693.6, "direction": "rise", "window": 4, "anchor": true}}},
+    {"render": "Jecht, Reluctant Guardian (ub dfc saga back) - back", "scans": ["fin/104/back"], "landmarks": {"box line right": {"axis": "x", "band": [885, 905], "near": 693.6, "direction": "rise", "window": 4, "anchor": true}}},
+    {"render": "Terra, Magical Adept (ub dfc saga back) - back", "scans": ["fin/245/back"], "landmarks": {"column line left": {"axis": "x", "band": [130, 200], "near": 49.3, "direction": "rise", "window": 4, "anchor": true}}}
+  ],
+  "landmarks": {
+    "symbol ring left": {"axis": "x", "band": [78, 83], "near": 648.4, "direction": "rise", "window": 4},
+    "symbol ring right": {"axis": "x", "band": [78, 83], "near": 704.6, "direction": "fall", "window": 4},
+    "symbol ring top": {"axis": "y", "band": [674, 678], "near": 52.4, "direction": "rise", "window": 4},
+    "symbol ring bottom": {"axis": "y", "band": [674, 678], "near": 108.6, "direction": "fall", "window": 4},
+    "type bar line left": {"axis": "x", "band": [820, 836], "near": 38.3, "direction": "rise", "window": 4, "anchor": true},
+    "type bar line right": {"axis": "x", "band": [820, 836], "near": 704.2, "direction": "rise", "window": 4, "anchor": true},
+    "name line top": {"axis": "y", "band": [200, 340], "near": 44.2, "direction": "rise", "window": 4, "anchor": true},
+    "name line bottom": {"axis": "y", "band": [200, 340], "near": 111.9, "direction": "rise", "window": 4, "anchor": true},
+    "column line right": {"axis": "x", "band": [130, 200], "near": 55.4, "direction": "fall", "window": 4, "anchor": true},
+    "type bar line top": {"axis": "y", "band": [430, 560], "near": 791.4, "direction": "rise", "window": 4, "anchor": true},
+    "type bar line bottom": {"axis": "y", "band": [430, 560], "near": 858, "direction": "rise", "window": 4, "anchor": true},
+    "box line bottom": {"axis": "y", "band": [180, 290], "near": 964.3, "direction": "rise", "window": 4}
+  }
+}

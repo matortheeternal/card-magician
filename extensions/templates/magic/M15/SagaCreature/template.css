@@ -56,8 +56,12 @@
     }
 }
 
+:host > div:not(.frame-borderlessSagaCreature, .frame-beyond-node, .frame-beyond-node-right)
+    module-container[module="FaceSymbol"] {
+    display: none;
+}
+
 :host > div:not(.frame-borderlessSagaCreature) {
-    module-container[module="FaceSymbol"],
     module-container[module="Flag"],
     module-container[render="renderNotchPT"] {
         display: none;

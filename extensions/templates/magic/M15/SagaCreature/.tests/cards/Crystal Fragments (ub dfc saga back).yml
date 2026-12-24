@@ -1,0 +1,82 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Crystal Fragments
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Equipment
+  rulesText: |-
+    Equipped creature gets +1/+1.
+    {5}{W}{W}: Exile this Equipment, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+    Equip {1}
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Bachzim
+  autoCollectorNumber: '13'
+  collectorNumber: '13'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/SagaCreature
+  colorOverride:
+  - w
+  name: 'Summon: Alexander'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Construct
+  rulesText: |-
+    I, II — Prevent all damage that would be dealt to creatures you control this turn.
+    III — Tap all creatures your opponents control.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Bachzim
+  autoCollectorNumber: '13'
+  collectorNumber: '13'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  postText: Flying
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/13
+tags: []
+sequence: 129
