@@ -1,0 +1,86 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Phyrexian Dragon Engine
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Phyrexian Dragon
+  rulesText: |-
+    Double strike
+    When Phyrexian Dragon Engine enters from your graveyard, you may discard your hand. If you do, draw three cards.
+    Unearth {3}{R}{R}
+    (Melds with Mishra, Claimed by Gix.)
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Chris Rahn
+  autoCollectorNumber: '163'
+  collectorNumber: '163'
+  setCode: BRO
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  faceSymbol: meld
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - b
+  - r
+  name: Mishra, Lost to Phyrexia
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact Creature
+  subType: Phyrexian Artificer
+  rulesText: |-
+    Whenever Mishra enters the battlefield or attacks, choose three —
+    • Target opponent discards two cards.
+    • Mishra deals 3 damage to any target.
+    • Destroy target artifact or planeswalker.
+    • Creatures you control gain menace and trample until end of turn.
+    • Creatures you don't control get -1/-1 until end of turn.
+    • Create two tapped Powerstone tokens.
+  flavorText: ''
+  watermark: null
+  power: '9'
+  toughness: '9'
+  showPT: true
+  rarity: mythic
+  illustrator: Chris Rahn
+  autoCollectorNumber: 163b
+  collectorNumber: 163b
+  setCode: BRO
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: null
+notes: bro/163
+tags: []
+sequence: 262

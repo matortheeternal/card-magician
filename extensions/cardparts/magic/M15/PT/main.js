@@ -1,3 +1,5 @@
+import isNotched from '../Frame/src/isNotched.js';
+
 const L = localize('module-M15-pt');
 
 export default class PTModule extends CardMagicianModule {
@@ -22,7 +24,7 @@ export default class PTModule extends CardMagicianModule {
     updateFrontNotchPt(card) {
         if (card.id !== 'back') return;
         const frontCard = card.parent().front;
-        frontCard.showNotchPT = card.showPT && frontCard?.isTransform();
+        frontCard.showNotchPT = card.showPT && isNotched(frontCard);
         frontCard.notchPtText = `${card.power}/${card.toughness}`;
         changed(frontCard, 'showNotchPT');
         changed(frontCard, 'notchPtText');
@@ -35,7 +37,7 @@ export default class PTModule extends CardMagicianModule {
               () => this.requestRender({ render: 'renderNotchPT' })
         );
         if (card.id === 'front') {
-            watch(card, ['rulesText'], () => {
+            watch(card, ['rulesText', 'faceSymbol'], () => {
                 const backCard = card.parent()?.back;
                 if (backCard) this.updateFrontNotchPt(backCard);
             });

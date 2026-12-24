@@ -1,8 +1,8 @@
+import isNotched from '../isNotched.js';
+
 const ClearTopsMixin = {
     get clearTopsFrameSubfolder() {
-        if (this.card.isFrontDFC?.() && this.card.isTransform?.())
-            return 'notched';
-        return 'standard';
+        return isNotched(this.card) ? 'notched' : 'standard';
     },
 
     get clearTopsFrameUrl() {

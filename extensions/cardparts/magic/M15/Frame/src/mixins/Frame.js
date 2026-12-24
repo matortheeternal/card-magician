@@ -1,10 +1,12 @@
+import isNotched from '../isNotched.js';
+
 const FrameMixin = {
     get frameMaskFolder() {
         return this.resolveAssetPath('mask/frame');
     },
 
     get frameSubfolder() {
-        if (this.card.isFrontDFC?.() && this.card.isTransform?.())
+        if (isNotched(this.card))
             return 'notched';
         if (this.card.isBackDFC?.())
             return 'back';
