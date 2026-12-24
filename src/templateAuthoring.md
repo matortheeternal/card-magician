@@ -172,11 +172,12 @@ accent to its target and leaves grays and soft edges alone.
 ## 3. Assets
 
 **Resolution.** Frames, crowns, masks and full-card textures are **750×1050**; battles and
-other landscape frames are 1050×750. Never upscale a smaller frame to reach that size. If
-no HD source exists, stop and report it. For cards printed since February 2024, HD frames
-can be built from official card images with the `frame-blanks` project.
+other landscape frames are 1050×750. Magic Set Editor's 744×1039 images also count as HD; use
+them at that size. Never upscale a smaller frame. If no HD source exists, stop and report
+it. For cards printed since February 2024, HD frames can be built from official card images
+with the `frame-blanks` project.
 
-**Format.** WebP. Lossless for masks and small icons, quality 95 for frames and textures.
+**Format.** WebP. Lossless for masks, small icons and pieces that overlap a frame, quality 95 for frames and textures.
 Convert from the original PNG, never from another lossy file. The shared `PT` mixin
 expects `.png` unless you override `getPtPath`.
 
@@ -221,6 +222,12 @@ the same size, outline and layout, and come from the same source.
   versions is what broke Split, Sagas and Classes.
 - When you replace a folder, replace the masks and check the CSS that was tuned to it.
 - Do not mix art from two packs in one folder: texture and shading differ visibly.
+
+### See-through boxes
+
+Print often shows art through the text box. Measure its tint and opacity on every print of a
+color, in a strip without text: over the darkest art the color is `opacity × tint`, and over
+the brightest it is that plus `(1 − opacity) × 255`.
 
 ### Masks
 
