@@ -243,32 +243,27 @@ module-container[module="Text"] {
         z-index: 10;
 
         div.cost {
-            background-size: 100%;
-            background-position-y: bottom;
+            width: 48px;
+            height: 40px;
+            margin: 0 -3px -5px 0;
+            padding: 10px 5.8px 0 5.2px;
+            background-size: 48px 40px;
             background-repeat: no-repeat;
             color: white;
-            width: 45px;
-            height: 35px;
             text-align: center;
-            padding: 8px 4px 0 4px;
             font-size: 16px;
             font-family: 'Beleren Bold';
 
             &.walker-ability-plus {
-                background-size: 100% 36px;
                 background-image: var(--walker-ability-plus-bg);
             }
 
             &.walker-ability-minus {
-                background-size: 100% 36px;
                 background-image: var(--walker-ability-minus-bg);
             }
 
             &.walker-ability-zero {
                 background-image: var(--walker-ability-zero-bg);
-                background-size: 100% 40px;
-                background-position-y: -6px;
-                padding-top: 6px;
             }
         }
 

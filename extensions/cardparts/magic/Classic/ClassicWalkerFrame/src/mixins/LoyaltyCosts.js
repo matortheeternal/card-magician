@@ -1,5 +1,5 @@
 function loyaltyCostUrl(type) {
-    return new URL(`../../assets/loyalty/${type}.png`, import.meta.url).pathname;
+    return new URL(`../../assets/loyalty/${type}.webp`, import.meta.url).pathname;
 }
 
 const LoyaltyCostsMixin = {

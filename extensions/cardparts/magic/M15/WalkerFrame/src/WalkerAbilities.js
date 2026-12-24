@@ -1,6 +1,6 @@
 const WalkerAbilitiesMixin = {
     resolveCostIcon(type) {
-        return this.resolveWalkerAssetPath(`loyalty/${type}.png`);
+        return this.resolveWalkerAssetPath(`loyalty/${type}.webp`);
     },
 
     resolveAbilityBorder(type) {

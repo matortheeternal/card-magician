@@ -28,13 +28,11 @@ module-container[module="Text"] {
     .walker-ability-cost div.cost:is(
         .walker-ability-plus, .walker-ability-minus, .walker-ability-zero
     ) {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 42px;
-        height: 40px;
-        padding: 0;
-        background-size: 100% 100%;
+        width: 45px;
+        margin: 0 -3px 0 0;
+        padding-top: 11.5px;
+        background-position: 0 2.5px;
+        background-size: 45px 37.5px;
         font-family: 'MPlantin', serif;
         font-size: 16px;
     }
