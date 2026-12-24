@@ -1,0 +1,54 @@
+front:
+  template: magic/M15/Walker
+  name: Oko, Lorwyn Liege
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  superType: Legendary Planeswalker
+  subType: Oko
+  rulesText: |-
+    At the beginning of your first main phase, you may pay {G}. If you do, transform Oko.
+    +2: Up to one target creature gains all creature types.
+    +1: Target creature gets -2/-0 until your next turn.
+  rarity: mythic
+  illustrator: Steve Prescott
+  collectorNumber: '287'
+  setCode: ECL
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  artSize: borderless
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Walker
+  name: Oko, Shadowmoor Scion
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Legendary Planeswalker
+  subType: Oko
+  rulesText: |-
+    At the beginning of your first main phase, you may pay {U}. If you do, transform Oko.
+    −1: Mill three cards. You may put a permanent card from among them into your hand.
+    −3: Create two 3/3 green Elk creature tokens.
+    −6: Choose a creature type. You get an emblem with "Creatures you control of the chosen type get +3/+3 and have vigilance and hexproof."
+  rarity: mythic
+  illustrator: Steve Prescott
+  collectorNumber: '287'
+  setCode: ECL
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  loyalty: '3'
+  artSize: borderless
+  otherFrameOptions:
+    tall: true
+  faceSymbol: back_triangle
+  colorOverride:
+  - g
+notes: ''
+tags: []
+sequence: 26

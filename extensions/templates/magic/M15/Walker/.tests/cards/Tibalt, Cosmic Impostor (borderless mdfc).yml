@@ -1,0 +1,53 @@
+front:
+  template: magic/M15/Main
+  name: Valki, God of Lies
+  manaCost:
+    __type: ManaCost
+    symbols: 1B
+  superType: Legendary Creature
+  subType: God
+  rulesText: |-
+    When Valki enters the battlefield, each opponent reveals their hand. For each opponent, exile a creature card they revealed this way until Valki leaves the battlefield.
+    {X}: Choose a creature card exiled with Valki with mana value X. Valki becomes a copy of that card.
+  rarity: mythic
+  illustrator: Grzegorz Rutkowski
+  collectorNumber: '286'
+  setCode: KHM
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  faceSymbol: modal_front/autodetect
+  frame: borderlessTinted
+  power: '2'
+  toughness: '1'
+  showPT: true
+back:
+  template: magic/M15/Walker
+  name: Tibalt, Cosmic Impostor
+  manaCost:
+    __type: ManaCost
+    symbols: 5BR
+  superType: Legendary Planeswalker
+  subType: Tibalt
+  rulesText: |-
+    As Tibalt enters the battlefield, you get an emblem with "You may play cards exiled with Tibalt, Cosmic Impostor, and you may spend mana as though it were mana of any color to cast those spells."
+    +2: Exile the top card of each player's library.
+    −3: Exile target artifact or creature.
+    −8: Exile all graveyards. Add {R}{R}{R}.
+  rarity: mythic
+  illustrator: Grzegorz Rutkowski
+  collectorNumber: '286'
+  setCode: KHM
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  loyalty: '5'
+  artSize: borderless
+  otherFrameOptions:
+    tall: true
+  faceSymbol: modal_back/autodetect
+notes: ''
+tags: []
+sequence: 27

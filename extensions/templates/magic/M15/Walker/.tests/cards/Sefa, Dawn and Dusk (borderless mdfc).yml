@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Walker
+  name: Sefa, Dawn
+  manaCost:
+    __type: ManaCost
+    symbols: 1WU
+  superType: Legendary Planeswalker
+  subType: Sefa
+  rulesText: |-
+    +1: Draw a card, then discard a card.
+    −2: Create a 1/1 white Spirit creature token with flying.
+    −7: You get an emblem with "Spirits you control get +2/+2."
+  loyalty: '4'
+  rarity: mythic
+  illustrator: Mator
+  collectorNumber: BH02
+  artSize: borderless
+  faceSymbol: modal_front/autodetect
+back:
+  template: magic/M15/Walker
+  name: Sefa, Dusk
+  manaCost:
+    __type: ManaCost
+    symbols: 2BR
+  superType: Legendary Planeswalker
+  subType: Sefa
+  rulesText: |-
+    +1: Draw a card, then discard a card.
+    −2: Create a 1/1 white Spirit creature token with flying.
+    −7: You get an emblem with "Spirits you control get +2/+2."
+  loyalty: '4'
+  rarity: mythic
+  illustrator: Mator
+  collectorNumber: BH02
+  artSize: borderless
+  faceSymbol: modal_back/autodetect
+  cardStamp: universes-beyond
+notes: ''
+tags: []
+sequence: 31

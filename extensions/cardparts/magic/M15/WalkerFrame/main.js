@@ -1,6 +1,8 @@
 import FrameModule from '../Frame/main.js';
 import autoOption from '../Frame/src/autoOption.js';
 import WalkerFrame from './src/WalkerFrame.js';
+import BorderlessWalkerFrame from './src/BorderlessWalkerFrame.js';
+import DarkBoxWalkerFrame from './src/DarkBoxWalkerFrame.js';
 
 const L = localize('module-M15-walker-frame');
 
@@ -12,8 +14,9 @@ export default class WalkerFrameModule extends FrameModule {
             label: L`Art Size`,
             options: [
                 autoOption(() => 'normal'),
-                { id: 'normal',     name: L`Normal` },
+                { id: 'normal', name: L`Normal` },
                 { id: 'borderless', name: L`Borderless` },
+                { id: 'borderlessDarkBox', name: L`Borderless, Dark Text Box` },
             ]
         }, {
             id: 'otherFrameOptions',
@@ -29,7 +32,7 @@ export default class WalkerFrameModule extends FrameModule {
     async init(card) {
         await super.init(card);
         card.isTall = () => card.otherFrameOptions?.tall;
-        card.frames = [WalkerFrame];
+        card.frames = [BorderlessWalkerFrame, DarkBoxWalkerFrame, WalkerFrame];
     }
 
     get cardClasses() {
@@ -40,10 +43,7 @@ export default class WalkerFrameModule extends FrameModule {
     }
 
     bind(card, watch) {
-        watch(card, [
-            'colorIdentity', 'superType', 'subType', 'rulesHTML', 'parent', 'frame',
-            'artSize', 'meldStyle', 'otherFrameOptions', 'faceSymbol', 'abilityRects',
-            'resolvedStamp'
-        ], () => this.updateFrame(card));
+        super.bind(card, watch);
+        watch(card, 'abilityRects', () => this.updateFrame(card));
     }
 }

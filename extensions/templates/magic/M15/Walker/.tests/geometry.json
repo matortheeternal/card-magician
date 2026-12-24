@@ -1,0 +1,130 @@
+{
+  "landmarks": {
+    "name line top": {"axis": "y", "band": [420, 500], "near": 36, "direction": "fall", "window": 4, "anchor": true},
+    "name line bottom": {"axis": "y", "band": [420, 500], "near": 97.8, "direction": "rise", "window": 4, "anchor": true},
+    "name line right": {"axis": "x", "band": [72, 82], "near": 707.7, "direction": "rise", "window": 4, "anchor": true},
+    "box line right": {"axis": "x", "band": [700, 708], "near": 694.4, "direction": "rise", "window": 4, "anchor": true},
+    "name cap top": {"kind": "ink-top", "box": [58, 44, 84, 92], "contrast": 100},
+    "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100},
+    "type cap top": {"kind": "ink-top", "box": [60, 594, 82, 636], "contrast": 90},
+    "type baseline": {"kind": "ink-bottom", "box": [60, 594, 74, 636], "contrast": 90},
+    "type left": {"kind": "ink-left", "box": [54, 596, 120, 632], "contrast": 90},
+    "type line top": {"axis": "y", "band": [560, 620], "near": 585.8, "direction": "fall", "window": 4},
+    "type line bottom": {"axis": "y", "band": [560, 620], "near": 647.6, "direction": "rise", "window": 4},
+    "box line top": {"axis": "y", "band": [400, 560], "near": 653.6, "direction": "fall", "window": 4},
+    "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90},
+    "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90},
+    "set code bottom": {"kind": "ink-bottom", "box": [40, 996, 100, 1022], "contrast": 90},
+    "set code left": {"kind": "ink-left", "box": [36, 996, 100, 1018], "contrast": 90}
+  },
+  "cards": [
+    {
+      "render": "Ajani, Caller of the Pride (borderless)",
+      "scans": ["fdn/357"],
+      "landmarks": {
+        "box line bottom": {"axis": "y", "band": [250, 320], "near": 955.7, "direction": "fall", "window": 4, "anchor": true},
+        "arch line top": {"axis": "y", "band": [371, 379], "near": 943.5, "direction": "fall", "window": 4},
+        "panel line left": {"axis": "x", "band": [604, 612], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "cost right": {"kind": "ink-right", "box": [660, 50, 699, 88], "contrast": 100}
+      }
+    },
+    {
+      "render": "Chandra, Flameshaper (borderless)",
+      "scans": ["fdn/360"],
+      "landmarks": {
+        "box line bottom": {"axis": "y", "band": [250, 320], "near": 955.7, "direction": "fall", "window": 4, "anchor": true},
+        "arch line top": {"axis": "y", "band": [371, 379], "near": 943.5, "direction": "fall", "window": 4},
+        "panel line left": {"axis": "x", "band": [604, 612], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "cost right": {"kind": "ink-right", "box": [660, 50, 699, 88], "contrast": 100},
+        "cost bottom": {"kind": "ink-bottom", "box": [600, 48, 690, 91], "contrast": 100}
+      }
+    },
+    {
+      "render": "Vivien Reid (borderless)",
+      "scans": ["fdn/361"],
+      "landmarks": {
+        "box line bottom": {"axis": "y", "band": [250, 320], "near": 955.7, "direction": "fall", "window": 4, "anchor": true},
+        "arch line top": {"axis": "y", "band": [371, 379], "near": 943.5, "direction": "fall", "window": 4},
+        "panel line left": {"axis": "x", "band": [604, 612], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "cost bottom": {"kind": "ink-bottom", "box": [600, 48, 690, 91], "contrast": 100}
+      }
+    },
+    {
+      "render": "Kaito, Cunning Infiltrator (borderless tall)",
+      "scans": ["fdn/358"],
+      "landmarks": {
+        "box line bottom": {"axis": "y", "band": [250, 320], "near": 955.7, "direction": "fall", "window": 4, "anchor": true},
+        "arch line top": {"axis": "y", "band": [371, 379], "near": 943.5, "direction": "fall", "window": 4},
+        "panel line left": {"axis": "x", "band": [534, 542], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [60, 524, 82, 566], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 524, 74, 566], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [54, 526, 120, 562], "contrast": 90},
+        "type line top": {"axis": "y", "band": [560, 620], "near": 515.4, "direction": "fall", "window": 4},
+        "type line bottom": {"axis": "y", "band": [560, 620], "near": 577.6, "direction": "rise", "window": 4},
+        "box line top": {"axis": "y", "band": [400, 560], "near": 583.5, "direction": "fall", "window": 4},
+        "cost bottom": {"kind": "ink-bottom", "box": [600, 48, 690, 91], "contrast": 100}
+      }
+    },
+    {
+      "render": "Liliana, Dreadhorde General (borderless tall)",
+      "scans": ["fdn/359"],
+      "landmarks": {
+        "box line bottom": {"axis": "y", "band": [250, 320], "near": 955.7, "direction": "fall", "window": 4, "anchor": true},
+        "arch line top": {"axis": "y", "band": [371, 379], "near": 943.5, "direction": "fall", "window": 4},
+        "panel line left": {"axis": "x", "band": [534, 542], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [60, 524, 82, 566], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 524, 74, 566], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [54, 526, 120, 562], "contrast": 90},
+        "type line top": {"axis": "y", "band": [560, 620], "near": 515.4, "direction": "fall", "window": 4},
+        "type line bottom": {"axis": "y", "band": [560, 620], "near": 577.6, "direction": "rise", "window": 4},
+        "box line top": {"axis": "y", "band": [400, 560], "near": 583.5, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "The Eternal Wanderer (borderless dark box tall)",
+      "scans": ["one/335"],
+      "landmarks": {
+        "panel line left": {"axis": "x", "band": [534, 542], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [60, 524, 82, 566], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 524, 74, 566], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [54, 526, 120, 562], "contrast": 90, "tolerance": 3.5},
+        "type line top": {"axis": "y", "band": [560, 620], "near": 518.4, "direction": "fall", "window": 8, "anchor": true},
+        "type line bottom": {"axis": "y", "band": [560, 620], "near": 580.6, "direction": "rise", "window": 8},
+        "box line top": {"axis": "y", "band": [400, 560], "near": 586.5, "direction": "fall", "window": 7},
+        "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100, "tolerance": 3.5},
+        "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90, "tolerance": 3.5},
+        "set code left": {"kind": "ink-left", "box": [36, 996, 100, 1018], "contrast": 90, "tolerance": 3.5},
+        "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90, "tolerance": 3.5}
+      }
+    },
+    {
+      "render": "Koth, Fire of Resistance (borderless dark box)",
+      "scans": ["one/338"],
+      "landmarks": {
+        "panel line left": {"axis": "x", "band": [604, 612], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
+        "type line top": {"axis": "y", "band": [560, 620], "near": 588.8, "direction": "fall", "window": 8, "anchor": true},
+        "type line bottom": {"axis": "y", "band": [560, 620], "near": 650.6, "direction": "rise", "window": 8},
+        "box line top": {"axis": "y", "band": [400, 560], "near": 656.6, "direction": "fall", "window": 7},
+        "type left": {"kind": "ink-left", "box": [54, 596, 120, 632], "contrast": 90, "tolerance": 3.5},
+        "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100, "tolerance": 3.5},
+        "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90, "tolerance": 3.5},
+        "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90, "tolerance": 3.5}
+      }
+    },
+    {
+      "render": "Garruk Relentless (borderless dfc) - front",
+      "scans": ["sld/2169"],
+      "landmarks": {
+        "box line bottom": {"axis": "y", "band": [250, 320], "near": 955.7, "direction": "fall", "window": 4, "anchor": true},
+        "arch line top": {"axis": "y", "band": [371, 379], "near": 943.5, "direction": "fall", "window": 4},
+        "name left": {"kind": "ink-left", "box": [116, 50, 160, 78], "contrast": 100},
+        "name cap top": {"kind": "ink-top", "box": [120, 44, 150, 92], "contrast": 100},
+        "symbol top": {"axis": "y", "band": [70, 78], "near": 36, "direction": "rise", "window": 6},
+        "symbol bottom": {"axis": "y", "band": [70, 78], "near": 96, "direction": "fall", "window": 6},
+        "symbol left": {"axis": "x", "band": [62, 70], "near": 45, "direction": "rise", "window": 6, "anchor": true},
+        "symbol right": {"axis": "x", "band": [62, 70], "near": 104, "direction": "fall", "window": 6},
+        "notch point": {"axis": "x", "band": [896, 900], "near": 712, "direction": "fall", "window": 4}
+      }
+    }
+  ]
+}

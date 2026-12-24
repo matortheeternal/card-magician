@@ -1,0 +1,28 @@
+front:
+  template: magic/M15/Walker
+  name: Kaito, Cunning Infiltrator
+  manaCost:
+    __type: ManaCost
+    symbols: 1UU
+  superType: Legendary Planeswalker
+  subType: Kaito
+  rulesText: |-
+    Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.
+    +1: Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.
+    −2: Create a 2/1 blue Ninja creature token.
+    −9: You get an emblem with "Whenever a player casts a spell, you create a 2/1 blue Ninja creature token."
+  rarity: mythic
+  illustrator: Michal Ivan
+  collectorNumber: '358'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  artSize: borderless
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 15

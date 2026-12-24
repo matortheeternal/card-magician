@@ -1,0 +1,28 @@
+front:
+  template: magic/M15/Walker
+  name: Professor Dellian Fel
+  manaCost:
+    __type: ManaCost
+    symbols: 2BG
+  superType: Legendary Planeswalker
+  subType: Dellian
+  rulesText: |-
+    +2: You gain 3 life.
+    0: You draw a card and lose 1 life.
+    −3: Destroy target creature.
+    −6: You get an emblem with "Whenever you gain life, target opponent loses that much life."
+  rarity: mythic
+  illustrator: Qistina Khalidah
+  collectorNumber: '283'
+  setCode: SOS
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '5'
+  artSize: borderless
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 19

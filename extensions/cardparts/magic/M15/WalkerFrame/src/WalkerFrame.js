@@ -1,4 +1,4 @@
-import CardFrame from '../../Frame/src/CardFrame.js';
+import BaseWalkerFrame from './BaseWalkerFrame.js';
 import Frame from '../../Frame/src/mixins/Frame.js';
 import TrimMasks from '../../Frame/src/mixins/TrimMasks.js';
 import Border from '../../Frame/src/mixins/Border.js';
@@ -6,7 +6,7 @@ import Node from '../../Frame/src/mixins/Node.js';
 import WalkerAbilities from './WalkerAbilities.js';
 import StampNotch from '../../Frame/src/mixins/StampNotch.js';
 
-export default class WalkerFrame extends CardFrame.with(
+export default class WalkerFrame extends BaseWalkerFrame.with(
     Frame,
     TrimMasks,
     Border,
@@ -14,10 +14,6 @@ export default class WalkerFrame extends CardFrame.with(
     WalkerAbilities,
     StampNotch,
 ) {
-    get frameExt() {
-        return '.webp';
-    }
-
     static matches() {
         return true;
     }
@@ -26,24 +22,13 @@ export default class WalkerFrame extends CardFrame.with(
         return { width: 316, height: 429 };
     }
 
-    resolveWalkerAssetPath(path) {
-        return new URL(`../assets/${path}`, import.meta.url).pathname;
-    }
-
     // --- FRAME ---
-    get frameHeight() {
-        return this.card.isTall?.() ? 'tall' : 'normal';
-    }
-
     get frameMaskFolder() {
         return this.resolveWalkerAssetPath(`mask/frame mask/${this.frameHeight}`);
     }
 
     get frameMaskFilename() {
-        // tall walkers don't support fullart
-        if (this.frameHeight === 'tall')
-            return 'base.webp';
-        return this.card.artSize === 'borderless' ? 'full.webp' : 'base.webp';
+        return 'base.webp';
     }
 
     get frameBlendMaskFolder() {

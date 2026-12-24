@@ -8,10 +8,10 @@ import Crowns from './mixins/Crowns.js';
 import Alias from './mixins/Alias.js';
 import PT from './mixins/PT.js';
 import hasDevoid from './hasDevoid.js';
+import isNotched from './isNotched.js';
+import { isPointedSymbol, isSymbolOnRight } from './faceSymbolShape.js';
 
 const STAMP_SHAPES = new Set(['round', 'triangle']);
-const RIGHT_FACE_SYMBOLS = new Set(['back_triangle']);
-const POINTED_FACE_SYMBOL_PREFIX = 'modal_';
 
 export default class BorderlessFrame extends CardFrame.with(
     Border,
@@ -36,9 +36,7 @@ export default class BorderlessFrame extends CardFrame.with(
     }
 
     get isNotched() {
-        if (this.card.isBackDFC?.()) return false;
-        if (this.card.faceSymbol === 'meld') return true;
-        return Boolean(this.card.isFrontDFC?.() && this.card.isTransform?.());
+        return isNotched(this.card);
     }
 
     shapedName(...names) {
@@ -114,13 +112,11 @@ export default class BorderlessFrame extends CardFrame.with(
     }
 
     get isSymbolOnRight() {
-        return Boolean(this.card.isBackDFC?.())
-            && RIGHT_FACE_SYMBOLS.has(this.card.faceSymbol);
+        return isSymbolOnRight(this.card);
     }
 
     get hasPointedNode() {
-        return !this.showCrown
-            && Boolean(this.card.faceSymbol?.startsWith(POINTED_FACE_SYMBOL_PREFIX));
+        return !this.showCrown && isPointedSymbol(this.card);
     }
 
     get nodeSubfolder() {

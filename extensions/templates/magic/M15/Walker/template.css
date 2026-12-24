@@ -1,8 +1,8 @@
-.frame-standard .type-line {
+:is(.frame-standard, .art-borderless) .type-line {
     margin: 0 3px 4px;
 }
 
-.frame-standard .header {
+:is(.frame-standard, .art-borderless) .header {
     padding-top: 3px;
     padding-bottom: 4px;
     height: 34px;
@@ -48,4 +48,126 @@ module-container[module="Stamp"] {
         left: 0;
         top: 1px;
     }
+}
+
+.art-borderless {
+    module-container[module="Art"] {
+        overflow: visible;
+        min-height: 0;
+        margin: 0;
+        border: none;
+
+        crop-image, img {
+            display: block;
+            width: 375px;
+            height: 523px;
+            position: absolute;
+            left: -15px;
+            top: -49px;
+        }
+    }
+
+    &.walker-tall module-container[module="Type"] {
+        top: 0;
+    }
+
+    &.walker-tall module-container[module="Art"] :is(crop-image, img) {
+        height: 523px;
+    }
+
+    module-container[module="Name"], module-container[module="Type"] {
+        position: relative;
+        top: 1px;
+    }
+
+    module-container[module="Type"] {
+        top: 1.5px;
+    }
+
+    module-container[module="Cost"] {
+        position: relative;
+        top: 1.5px;
+        right: 0.5px;
+    }
+
+    .footer {
+        top: -1px;
+        padding: 0 11px 0 9px;
+    }
+
+    .bg:is(
+        .frame-name-bar, .frame-name-flat, .frame-name-eye,
+        .frame-name-circle, .frame-name-circle-right
+    ) {
+        height: 62.8px;
+    }
+
+    &:is(.frame-name-circle, .frame-name-eye) .header {
+        padding-left: 41.5px;
+    }
+
+    &.frame-name-circle-right .header {
+        padding-right: 41.5px;
+    }
+
+    module-container[module="FaceSymbol"] {
+        left: 2.5px;
+    }
+
+    module-container[module="FaceSymbol"]:has(.modal-front, .modal-back) {
+        left: 0.5px;
+    }
+
+    &.frame-name-circle-right module-container[module="FaceSymbol"] {
+        left: auto;
+        right: 7px;
+    }
+
+    module-container[module="Text"] {
+        background-color: transparent;
+        background-image: var(--walker-box-bg);
+        background-size: 375px 523px;
+        background-position: -15px calc(100% + 45px);
+        background-repeat: no-repeat;
+    }
+
+    .walker-ability .walker-ability-cost div.cost {
+        padding-top: 9.4px;
+        font-size: 17px;
+    }
+
+    .rules-text > div:last-of-type {
+        border-bottom-right-radius: 15px;
+    }
+
+    .loyalty-text {
+        padding: 9.5px 12px 4px 20.5px;
+        background-image: var(--walker-loyalty-bg) !important;
+        background-size: 70px 44px;
+
+        &:has(> div:empty) {
+            display: none;
+        }
+    }
+
+    module-container[module="Flag"] {
+        left: 12px;
+        bottom: 36px;
+        width: 165.5px;
+        height: 22.5px;
+    }
+
+    .flag {
+        padding: 0 14.5px;
+        background-size: 100% 100%;
+    }
+
+    .flag .flag-left {
+        font-size: 11.5px;
+    }
+}
+
+.color-b.art-borderless :is(.header, .type-line),
+.frame-borderlessDarkBox :is(.header, .type-line, .text) {
+    color: white;
 }

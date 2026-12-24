@@ -1,0 +1,21 @@
+front:
+  template: magic/M15/Walker
+  name: Nera, Veilwalker
+  manaCost:
+    __type: ManaCost
+    symbols: 2{W/U}{W/U}
+  superType: Legendary Planeswalker
+  subType: Nera
+  rulesText: |-
+    +1: Draw a card, then discard a card.
+    −2: Create a 1/1 white Spirit creature token with flying.
+    −7: You get an emblem with "Spirits you control get +2/+2."
+  loyalty: '4'
+  rarity: mythic
+  illustrator: Mator
+  collectorNumber: BH01
+  artSize: borderless
+  cardStamp: universes-beyond
+notes: ''
+tags: []
+sequence: 30

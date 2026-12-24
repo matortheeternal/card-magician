@@ -1,0 +1,52 @@
+front:
+  template: magic/M15/Walker
+  name: Recyclops, Eco-friendly
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  superType: Legendary Planeswalker
+  subType: Garruk
+  rulesText: |-
+    When Garruk has two or fewer loyalty counters on him, transform him.
+    0: Garruk deals 3 damage to target creature. That creature deals damage equal to its power to him.
+    0: Create a 2/2 green Wolf creature token.
+  rarity: mythic
+  illustrator: Justyna Dura
+  collectorNumber: '2169'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  artSize: borderless
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Walker
+  name: Recyclops, Nature's Vengeance
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Legendary Planeswalker
+  subType: Garruk
+  rulesText: |-
+    +1: Create a 1/1 black Wolf creature token with deathtouch.
+    −1: Sacrifice a creature. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.
+    −3: Creatures you control gain trample and get +X/+X until end of turn, where X is the number of creature cards in your graveyard.
+  rarity: mythic
+  illustrator: Justyna Dura
+  collectorNumber: '2169'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  loyalty: ''
+  artSize: borderless
+  faceSymbol: back_triangle
+  colorOverride:
+  - b
+  - g
+notes: ''
+tags: []
+sequence: 29

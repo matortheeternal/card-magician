@@ -1,0 +1,28 @@
+front:
+  template: magic/M15/Walker
+  name: The Eternal Wanderer
+  manaCost:
+    __type: ManaCost
+    symbols: 4WW
+  superType: Legendary Planeswalker
+  subType: ''
+  rulesText: |-
+    No more than one creature can attack The Eternal Wanderer each combat.
+    +1: Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning of that player's next end step.
+    0: Create a 2/2 white Samurai creature token with double strike.
+    −4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way.
+  rarity: rare
+  illustrator: Kento Matsuura
+  collectorNumber: '335'
+  setCode: ONE
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '5'
+  artSize: borderlessDarkBox
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 23

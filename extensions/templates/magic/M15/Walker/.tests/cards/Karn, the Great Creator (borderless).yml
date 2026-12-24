@@ -1,0 +1,25 @@
+front:
+  template: magic/M15/Walker
+  name: Karn, the Great Creator
+  manaCost:
+    __type: ManaCost
+    symbols: '4'
+  superType: Legendary Planeswalker
+  subType: Karn
+  rulesText: |-
+    Activated abilities of artifacts your opponents control can't be activated.
+    +1: Until your next turn, up to one target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value.
+    −2: You may reveal an artifact card you own from outside the game or choose a face-up artifact card you own in exile. Put that card into your hand.
+  rarity: mythic
+  illustrator: Mike Burns
+  collectorNumber: '73'
+  setCode: BLC
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '5'
+  artSize: borderless
+notes: ''
+tags: []
+sequence: 22

@@ -1,0 +1,25 @@
+front:
+  template: magic/M15/Walker
+  name: Vivien Reid
+  manaCost:
+    __type: ManaCost
+    symbols: 3GG
+  superType: Legendary Planeswalker
+  subType: Vivien
+  rulesText: |-
+    +1: Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+    −3: Destroy target artifact, enchantment, or creature with flying.
+    −8: You get an emblem with "Creatures you control get +2/+2 and have vigilance, trample, and indestructible."
+  rarity: mythic
+  illustrator: Zara Alfonso
+  collectorNumber: '361'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '5'
+  artSize: borderless
+notes: ''
+tags: []
+sequence: 18

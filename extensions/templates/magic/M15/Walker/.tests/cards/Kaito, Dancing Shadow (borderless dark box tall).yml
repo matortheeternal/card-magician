@@ -1,0 +1,28 @@
+front:
+  template: magic/M15/Walker
+  name: Kaito, Dancing Shadow
+  manaCost:
+    __type: ManaCost
+    symbols: 2UB
+  superType: Legendary Planeswalker
+  subType: Kaito
+  rulesText: |-
+    Whenever one or more creatures you control deal combat damage to a player, you may return one of them to its owner's hand. If you do, you may activate loyalty abilities of Kaito twice this turn rather than only once.
+    +1: Up to one target creature can't attack or block until your next turn.
+    0: Draw a card.
+    −2: Create a 2/2 colorless Drone artifact creature token with deathtouch and "When this token leaves the battlefield, each opponent loses 2 life and you gain 2 life."
+  rarity: rare
+  illustrator: Kento Matsuura
+  collectorNumber: '340'
+  setCode: ONE
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  artSize: borderlessDarkBox
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 25

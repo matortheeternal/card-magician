@@ -1,0 +1,52 @@
+front:
+  template: magic/M15/Walker
+  name: Arlinn, the Pack's Hope
+  manaCost:
+    __type: ManaCost
+    symbols: 2RG
+  superType: Legendary Planeswalker
+  subType: Arlinn
+  rulesText: |-
+    Daybound
+    +1: Until your next turn, you may cast creature spells as though they had flash, and each creature you control enters the battlefield with an additional +1/+1 counter on it.
+    −3: Create two 2/2 green Wolf creature tokens.
+  rarity: mythic
+  illustrator: Eric Deschamps
+  collectorNumber: '279'
+  setCode: MID
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '4'
+  artSize: borderless
+  faceSymbol: day
+back:
+  template: magic/M15/Walker
+  name: Arlinn, the Moon's Fury
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Legendary Planeswalker
+  subType: Arlinn
+  rulesText: |-
+    Nightbound
+    +2: Add {R}{G}.
+    0: Until end of turn, Arlinn becomes a 5/5 Werewolf creature with trample, indestructible, and haste.
+  rarity: mythic
+  illustrator: Eric Deschamps
+  collectorNumber: '279'
+  setCode: MID
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  loyalty: '4'
+  artSize: borderless
+  faceSymbol: night
+  colorOverride:
+  - r
+  - g
+notes: ''
+tags: []
+sequence: 28

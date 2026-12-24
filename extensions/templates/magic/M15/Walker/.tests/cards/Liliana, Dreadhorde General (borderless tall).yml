@@ -1,0 +1,28 @@
+front:
+  template: magic/M15/Walker
+  name: Liliana, Dreadhorde General
+  manaCost:
+    __type: ManaCost
+    symbols: 4BB
+  superType: Legendary Planeswalker
+  subType: Liliana
+  rulesText: |-
+    Whenever a creature you control dies, draw a card.
+    +1: Create a 2/2 black Zombie creature token.
+    −4: Each player sacrifices two creatures of their choice.
+    −9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.
+  rarity: mythic
+  illustrator: Dmitry Burmak
+  collectorNumber: '359'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '6'
+  artSize: borderless
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 16
