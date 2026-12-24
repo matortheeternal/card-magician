@@ -1,10 +1,10 @@
-import stampKinds, { stampKindsWithDesigns } from './stampKinds.js';
+import stampKinds, {
+    DEFAULT_STAMP_KIND_ID, stampKindsWithDesigns
+} from './stampKinds.js';
 import stampBehaviors from './stampBehaviors.js';
 import stampMasks from './masks/stampMasks.js';
 
-const L = localize('game-magic-stamps');
 const RARE_RARITIES = new Set(['rare', 'mythic', 'special']);
-const DEFAULT_KIND_ID = 'standard';
 
 function artKey(stamp) {
     return `${stamp.image?.imageUrl}|${stamp.mask}`;
@@ -95,10 +95,7 @@ export default class CardStamps {
         return {
             id: `${kind.id}-designs`,
             name: kind.name,
-            items: [
-                { ...toOption(kind), name: L`Canon` },
-                ...kind.designs.map(toOption)
-            ]
+            items: kind.designs.map(toOption)
         };
     }
 
@@ -115,7 +112,8 @@ export default class CardStamps {
     }
 
     defaultKind(project) {
-        return this.findKind(project.defaultStamp) ?? this.findKind(DEFAULT_KIND_ID);
+        return this.findKind(project.defaultStamp)
+            ?? this.findKind(DEFAULT_STAMP_KIND_ID);
     }
 
     defaultStampId(project, rarity) {
