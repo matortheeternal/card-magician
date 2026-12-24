@@ -34,6 +34,13 @@ describe('Art search session', () => {
         });
     });
 
+    it('drops stacked searches when starting over', async () => {
+        const { session, requests } = sessionAnswering(() => pageOf(1));
+        await session.stack('s:gpt');
+        await session.startOver('green elf');
+        expect(requests.at(-1).layers).toEqual(['green elf']);
+    });
+
     it('swaps the current search with the layer being edited', async () => {
         const { session } = sessionAnswering(() => pageOf(1));
         await session.stack('s:gpt');

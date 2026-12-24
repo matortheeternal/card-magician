@@ -38,6 +38,11 @@ export default class ArtSearchSession {
         return this.run();
     }
 
+    startOver(query) {
+        this.layers = [];
+        return this.search(query);
+    }
+
     stack(query) {
         const layer = query.trim();
         if (layer) this.layers.push(layer);

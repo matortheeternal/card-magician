@@ -7,6 +7,8 @@ const L = localize('art-workspace');
 export default class ArtWorkspace extends ReactiveComponent {
     get modeSwitch() { return this.querySelector('.art-modes'); }
     get views() { return [...this.querySelectorAll('[data-mode]')]; }
+    get discoverView() { return this.querySelector('cm-art-discover'); }
+    get workspaceTabs() { return this.closest('#workspace-tabs'); }
     get activeView() {
         return this.querySelector(`[data-mode="${this.modeSwitch.value}"]`);
     }
@@ -31,6 +33,13 @@ export default class ArtWorkspace extends ReactiveComponent {
     showMode() {
         for (const view of this.views) view.hidden = view !== this.activeView;
         this.activate();
+    }
+
+    discover(query) {
+        this.modeSwitch.value = 'discover';
+        this.showMode();
+        this.workspaceTabs.show('art');
+        void this.discoverView.startSearch(query);
     }
 
     activate() {

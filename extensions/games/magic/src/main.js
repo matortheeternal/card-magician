@@ -32,6 +32,7 @@ import MagicColors from './domain/colors/MagicColors.js';
 import { registerStatistics, statisticsPages } from './statistics/registerStatistics.js';
 import { canonSetCacheLocation } from './domain/canonSets/canonSetSource.js';
 import MagicCardImageImporter from './import/images/MagicCardImageImporter.js';
+import { artSearchQuery } from './domain/artCards/artSearchQuery.js';
 import { faceFromArtTags } from './domain/artCards/faceFromArtTags.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
 
@@ -161,6 +162,10 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     artCardFace(tags) {
         return faceFromArtTags(tags, cost => ManaScribe.ManaCost.parse(cost));
+    }
+
+    artSearchQuery(face) {
+        return artSearchQuery(face);
     }
 
     get defaultBackImage() {

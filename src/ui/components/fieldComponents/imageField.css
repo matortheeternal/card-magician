@@ -7,6 +7,7 @@ cm-image-select {
 }
 
 cm-image-select sl-card {
+    --padding: 0;
     user-select: none;
     -webkit-user-select: none;
     position: relative;
@@ -31,7 +32,29 @@ cm-image-select label {
 }
 
 cm-image-select .upload-prompt {
+    display: flex;
+}
+
+cm-image-select .upload-prompt button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--sl-spacing-large) var(--sl-spacing-small);
+    border: none;
+    border-radius: var(--sl-input-border-radius-medium);
+    background: none;
     color: var(--sl-color-neutral-700);
+    font: inherit;
+    cursor: pointer;
+}
+
+cm-image-select .upload-prompt button:is(:hover, :focus-visible) {
+    background-color: var(--sl-color-neutral-100);
+}
+
+cm-image-select .preview {
+    padding: var(--sl-spacing-large);
 }
 
 cm-image-select .upload-prompt sl-icon {

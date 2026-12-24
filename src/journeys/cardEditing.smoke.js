@@ -887,6 +887,37 @@ describe('Card editing', () => {
         }
     });
 
+    it('discovers art for the card from its art field', async () => {
+        await createCard();
+        await setCardFields({
+            name: 'Bouldertoss Giant', superType: 'Creature', subType: 'Giant'
+        });
+        await flushCard();
+        const artField = document.querySelector('cm-card-form cm-image-select');
+        const tabs = document.querySelector('#workspace-tabs');
+        const { session, searchBar } = tabs.querySelector('cm-art-discover');
+        const search = jasmine.createSpy('search').and.resolveTo({
+            items: [], layers: [], total: 0, hidden: {}, tookMs: 1
+        });
+        spyOn(session, 'getSource').and.resolveTo({ search });
+        session.layers = ['s:gpt'];
+        const query = '"Bouldertoss Giant" t:creature t:giant';
+        try {
+            const button = await cmTest.eventually(() => artField.querySelector(
+                '.upload-prompt [data-click-action="discoverArt"]:not([hidden])'));
+            await cmTest.click(button);
+            await cmTest.eventually(() => search.calls.any());
+            expect(search.calls.mostRecent().args[0].layers).toEqual([query]);
+            expect(searchBar.value).toBe(query);
+            await cmTest.eventually(() => {
+                return tabs.querySelector('sl-tab-panel[name="art"]').active;
+            });
+        } finally {
+            await session.startOver('');
+            tabs.show('cards');
+        }
+    });
+
     async function exerciseTagCatalog() {
         const tabs = document.querySelector('#workspace-tabs');
         const workspace = tabs.querySelector('cm-settings-workspace');

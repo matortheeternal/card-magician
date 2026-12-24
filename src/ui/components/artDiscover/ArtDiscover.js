@@ -162,6 +162,11 @@ export default class ArtDiscover extends ReactiveComponent {
         return this.session.search(query);
     }
 
+    startSearch(query) {
+        this.searchBar.value = query;
+        return this.session.startOver(query);
+    }
+
     stack(query) {
         this.searchBar.value = '';
         return this.session.stack(query);

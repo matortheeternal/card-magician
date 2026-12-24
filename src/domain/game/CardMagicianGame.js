@@ -158,6 +158,20 @@ export default class CardMagicianGame {
     }
 
     /**
+     * Returns the query that starts a search for a card's artwork. Card Magician
+     * runs it in the Art workspace's Discover view when the user chooses to
+     * discover art from an art field. The query uses Discover's search syntax,
+     * such as `"Quoted description" t:creature`.
+     *
+     * @param {object} model - The model holding the art field, such as a card face.
+     * @returns {string}
+     *   The search query. Empty opens Discover without searching.
+     */
+    artSearchQuery(model) {
+        return '';
+    }
+
+    /**
      * Returns the physical trim size of this game's cards, used when producing
      * printable output. Defaults to poker size.
      *

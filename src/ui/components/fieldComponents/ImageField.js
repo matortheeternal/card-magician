@@ -3,10 +3,10 @@ import { registerField } from '../../systems/fieldComponentRegistry.js';
 import ImageFieldValue from '../../../domain/card/ImageFieldValue.js';
 import { emit } from '../../../shared/htmlUtils.js';
 import platform from '../../../shared/platformAdapter.js';
-import { getActiveModal, openModal } from '../../modals/modalManager.js';
+import { openModal } from '../../modals/modalManager.js';
 import { createArtImageValue } from '../../../domain/artLibrary/artImageValue.js';
 import { artCreditChanges } from '../../../domain/card/artCards.js';
-import imageFieldHtml from './imageField.html.js';
+import { renderImageField } from './imageField.html.js';
 
 const L = localize('image-field');
 
@@ -59,6 +59,7 @@ export default class ImageField extends FieldComponent {
             },
             selectImage: this.selectImage,
             cropImage: this.cropImage,
+            discoverArt: this.discoverArt
         });
     }
 
@@ -84,10 +85,18 @@ export default class ImageField extends FieldComponent {
 
     render() {
         if (!this.field || !this.model) return;
-        this.innerHTML = `<label>${this.field.label}</label>\n` + imageFieldHtml;
+        this.innerHTML = `<label>${this.field.label}</label>\n` + renderImageField();
         const cropButton = this.querySelector('.crop-btn');
         if (this.field.disableCrop) cropButton.hidden = true;
-        requestAnimationFrame(() => this.loadValue());
+        requestAnimationFrame(() => {
+            this.showDiscoverActions();
+            this.loadValue();
+        });
+    }
+
+    showDiscoverActions() {
+        for (const action of this.discoverActions)
+            action.hidden = !this.usesArtLibrary;
     }
 
     inputValue(value) {
@@ -113,6 +122,14 @@ export default class ImageField extends FieldComponent {
         updateCropRegion(this.value, img, cropRegion);
     }
 
+    get discoverActions() {
+        return this.querySelectorAll('[data-click-action="discoverArt"]');
+    }
+
+    get artWorkspace() {
+        return document.querySelector('cm-art-workspace');
+    }
+
     get aspectRatio() {
         return this.field.disableCrop ? null : this.field.aspectRatio;
     }
@@ -120,7 +137,7 @@ export default class ImageField extends FieldComponent {
     get usesArtLibrary() {
         return this.field.role === 'art'
             && platform.canManageArtLibrary
-            && !getActiveModal();
+            && !this.closest('.modal-container');
     }
 
     createImageValue(file) {
@@ -151,6 +168,10 @@ export default class ImageField extends FieldComponent {
             onBrowseFiles: () => this.browseFiles()
         });
         return true;
+    }
+
+    discoverArt() {
+        this.artWorkspace.discover(activeGame.artSearchQuery(this.model));
     }
 
     async useArt(asset) {
