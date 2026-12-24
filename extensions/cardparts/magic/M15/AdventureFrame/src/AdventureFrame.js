@@ -1,5 +1,6 @@
 import CardFrame from '../../Frame/src/CardFrame.js';
 import Frame from '../../Frame/src/mixins/Frame.js';
+import PumaTypeBar from '../../Frame/src/mixins/PumaTypeBar.js';
 import TrimMasks from '../../Frame/src/mixins/TrimMasks.js';
 import VehicleTrim from '../../Frame/src/mixins/VehicleTrim.js';
 import SnowTrim from '../../Frame/src/mixins/SnowTrim.js';
@@ -16,12 +17,15 @@ import RightPage from './mixins/RightPage.js';
 import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
 import PathTrim from '../../Frame/src/mixins/PathTrim.js';
 import StampBacking from '../../Frame/src/mixins/StampBacking.js';
+import ART_SIZES from '../../Frame/src/artSizes.js';
 import STAMP_FACE_VARIANTS from '../../Frame/src/mixins/stampFaceVariants.js';
 
 const OPEN_PAGE_STYLES = /flat|omen/;
+const ADVENTURE_ART_SIZES = { standard: ART_SIZES.standard, puma: ART_SIZES.puma };
 
 export default class AdventureFrame extends CardFrame.with(
     Frame,
+    PumaTypeBar,
     TrimMasks,
     VehicleTrim,
     SnowTrim,
@@ -45,6 +49,10 @@ export default class AdventureFrame extends CardFrame.with(
 
     resolveAdventureAssetPath(path) {
         return new URL(`../assets/${path}`, import.meta.url).pathname;
+    }
+
+    get artSizes() {
+        return ADVENTURE_ART_SIZES;
     }
 
     /* --- FRAME --- */

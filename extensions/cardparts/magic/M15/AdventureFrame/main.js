@@ -5,12 +5,12 @@ import AdventureBorderlessFrame from './src/AdventureBorderlessFrame.js';
 import AdventureBorderlessDarkFrame from './src/AdventureBorderlessDarkFrame.js';
 
 const L = localize('module-M15-adventure-frame');
-const UNSUPPORTED_ART_SIZES = ['clearTops'];
+const PRINTED_ART_SIZES = ['auto', 'standard', 'borderless', 'puma'];
 
-function withSupportedChoices(option) {
+function withPrintedChoices(option) {
     if (option.id !== 'artSize') return option;
     const options = option.options.filter(
-        ({ id }) => !UNSUPPORTED_ART_SIZES.includes(id)
+        ({ id }) => PRINTED_ART_SIZES.includes(id)
     );
     return { ...option, options };
 }
@@ -24,7 +24,7 @@ export default class AdventureFrameModule extends FrameModule {
     ];
 
     static createOptions() {
-        return [...super.createOptions().map(withSupportedChoices), {
+        return [...super.createOptions().map(withPrintedChoices), {
             id: 'pageStyle',
             label: L`Page Style`,
             type: 'select',

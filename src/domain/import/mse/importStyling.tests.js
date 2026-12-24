@@ -37,6 +37,21 @@ describe('MSE styling import', () => {
         expect(neverToken.centerText).toBe('never');
     });
 
+    it('imports the looks and page styles of adventures', async () => {
+        const importAdventure = styling => importStyled('m15-adventure', styling);
+        const dark = await importAdventure({ frames: 'borderless, nyx' });
+        const paper = await importAdventure({
+            frames: 'borderless',
+            other_options: 'use pages on borderless',
+            left_style: 'name page'
+        });
+        const spotlight = await importAdventure({ frames: 'Spotlight' });
+        expect([dark.frame, dark.artSize]).toEqual(['borderlessDark', 'borderless']);
+        expect([paper.frame, paper.artSize]).toEqual(['normal', 'borderless']);
+        expect(paper.pageStyle).toBe('name');
+        expect(spotlight.frame).toBe('spotlight');
+    });
+
     it('imports classic frame options from the old style', async () => {
         const face = await importStyled('old', {
             alpha_style_blending: 'yes',

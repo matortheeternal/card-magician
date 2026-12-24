@@ -1,6 +1,8 @@
 import M15AlteredImporter from './M15AlteredImporter.js';
 import { onFace, skipped } from '../faceFields.js';
 
+const PAGE_SUFFIX = / page$/;
+
 const adventureFieldLocations = {
     ...onFace('front', ['additional_credit_2', 'additional_credit_brush_2']),
     ...skipped(['illustrator_2', 'vorthos_box_2', 'card_stamp_2'])
@@ -43,13 +45,27 @@ export default class M15AdventureImporter extends M15AlteredImporter {
         const key = this.isReversed
             ? this.stylingData?.right_style
             : this.stylingData?.left_style;
-        return pageStyleMap[key];
+        return pageStyleMap[key?.replace(PAGE_SUFFIX, '')];
     }
 
     get frame() {
         if (this.isReversed) return 'reversed';
-        if (this.mseFrames.includes('spotlight')) return 'spotlight';
+        if (this.mseFrames.includes('Spotlight')) return 'spotlight';
+        if (this.isBorderless && !this.usesPagesOnBorderless) return 'borderlessDark';
         return 'normal';
+    }
+
+    get isBorderless() {
+        return this.mseFrames.includes('borderless');
+    }
+
+    get usesPagesOnBorderless() {
+        const otherOptions = this.stylingData?.other_options?.split(', ') ?? [];
+        return otherOptions.includes('use pages on borderless');
+    }
+
+    get artSize() {
+        return this.isBorderless ? 'borderless' : super.artSize;
     }
 
     async import() {

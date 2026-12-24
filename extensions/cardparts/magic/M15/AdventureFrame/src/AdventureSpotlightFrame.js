@@ -4,6 +4,9 @@ import Border from '../../Frame/src/mixins/Border.js';
 import PT from '../../Frame/src/mixins/PT.js';
 import LeftPage from './mixins/LeftPage.js';
 import StampBacking from '../../Frame/src/mixins/StampBacking.js';
+import ART_SIZES from '../../Frame/src/artSizes.js';
+
+const SPOTLIGHT_ART_SIZES = { standard: ART_SIZES.standard };
 
 export default class AdventureSpotlightFrame extends CardFrame.with(
     Frame,
@@ -18,6 +21,10 @@ export default class AdventureSpotlightFrame extends CardFrame.with(
 
     resolveAdventureAssetPath(path) {
         return new URL(`../assets/${path}`, import.meta.url).pathname;
+    }
+
+    get artSizes() {
+        return SPOTLIGHT_ART_SIZES;
     }
 
     get useHybridBlend() {
