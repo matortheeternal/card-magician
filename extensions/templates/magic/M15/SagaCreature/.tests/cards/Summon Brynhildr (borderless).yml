@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Brynhildr'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Knight
+  rulesText: 'I — _Chain_ — Exile the top card of your library. During any turn you put a lore counter on this Saga, you may play that card.
+
+    II, III — _Gestalt Mode_ — When you next cast a creature spell this turn, it gains haste until end of turn.'
+  flavorText: A name in blood, a pact of flame.
+  watermark: null
+  power: '2'
+  toughness: '1'
+  showPT: true
+  rarity: rare
+  illustrator: Tomohito
+  autoCollectorNumber: '366'
+  collectorNumber: '366'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+notes: fin/366
+tags: []
+sequence: 119

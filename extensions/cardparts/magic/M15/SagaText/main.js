@@ -91,9 +91,10 @@ export default class SagaText extends TextModule {
     }
 
     renderPreText(card) {
+        const preTextClass = card.preText ? 'pre-text' : 'pre-text default';
         return (
             `<auto-fit-text ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}>
-                <div class="pre-text">${this.preHTML}</div>
+                <div class="${preTextClass}">${this.preHTML}</div>
             </auto-fit-text>`
         );
     }
@@ -115,6 +116,9 @@ export default class SagaText extends TextModule {
         return (
             `.chapter-bar {
                 background-image: url("${this.resolveAsset('bar.png')}");
+            }
+            .art-borderless .chapter-bar {
+                background-image: url("${this.resolveAsset('bar_borderless.webp')}");
             }`
         );
     }

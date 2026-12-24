@@ -1,0 +1,79 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: The Legend of Kuruk
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Saga
+  rulesText: 'I, II — Scry 2, then draw a card.
+
+    III — Exile this Saga, then return it to the battlefield transformed under your control.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Barbara Rosiak
+  autoCollectorNumber: '355'
+  collectorNumber: '355'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  faceSymbol: front_triangle
+notes: tla/355
+tags: []
+sequence: 105
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Avatar Kuruk
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Avatar
+  rulesText: 'Whenever you cast a spell, create a 1/1 colorless Spirit creature token with "This token can''t block or be blocked by non-Spirit creatures."
+
+    Exhaust — Waterbend {20}: Take an extra turn after this one. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}. Activate each exhaust ability only once.)'
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: mythic
+  illustrator: Barbara Rosiak
+  autoCollectorNumber: '355'
+  collectorNumber: '355'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  frame: borderlessDark

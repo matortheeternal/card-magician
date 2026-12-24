@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Fat Chocobo'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Bird
+  rulesText: 'I — _Wark_ — Create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
+
+    II, III, IV — _Kerplunk_ — Creatures you control gain trample until end of turn.'
+  flavorText: A pleasingly plump summon.
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: common
+  illustrator: Buchi
+  autoCollectorNumber: '371'
+  collectorNumber: '371'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+notes: fin/371
+tags: []
+sequence: 120

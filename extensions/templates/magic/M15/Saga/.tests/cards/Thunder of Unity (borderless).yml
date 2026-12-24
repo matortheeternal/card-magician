@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: Thunder of Unity
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: RWB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Saga
+  rulesText: 'I — You draw two cards and you lose 2 life.
+
+    II, III — Whenever a creature you control enters this turn, each opponent loses 1 life and you gain 1 life.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Lie Setiawan
+  autoCollectorNumber: '391'
+  collectorNumber: '391'
+  setCode: TDM
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+notes: tdm/391
+tags: []
+sequence: 103

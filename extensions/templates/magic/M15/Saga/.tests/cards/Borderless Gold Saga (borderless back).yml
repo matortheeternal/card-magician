@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Gold Front
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WUB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Bear
+  rulesText: When this creature dies, return it transformed.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: '4'
+  collectorNumber: '4'
+  setCode: TST
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: front_triangle
+back:
+  template: magic/M15/Saga
+  colorOverride:
+  - w
+  - u
+  - b
+  name: Borderless Gold Saga
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Saga
+  rulesText: 'I — Destroy target artifact.
+
+    II — Scry 2.
+
+    III — Draw two cards.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: '4'
+  collectorNumber: '4'
+  setCode: TST
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  artSize: borderless
+sequence: 113
+notes: ''
+tags: []

@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Primal Odin'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Knight
+  rulesText: 'I — _Gungnir_ — Destroy target creature an opponent controls.
+
+    II — _Zantetsuken_ — This creature gains "Whenever this creature deals combat damage to a player, that player loses the game."
+
+    III — _Hall of Sorrow_ — Draw two cards. Each player loses 2 life.'
+  flavorText: The elder primal Odin has returned to Eorzea.
+  watermark: null
+  power: '5'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Tomohito
+  autoCollectorNumber: '365'
+  collectorNumber: '365'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+notes: fin/365
+tags: []
+sequence: 118

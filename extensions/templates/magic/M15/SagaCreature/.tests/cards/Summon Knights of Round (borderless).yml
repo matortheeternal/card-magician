@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Knights of Round'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 6WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Knight
+  rulesText: 'I, II, III, IV — Create three 2/2 white Knight creature tokens.
+
+    V — _Ultimate End_ — Other creatures you control get +2/+2 until end of turn. Put an indestructible counter on each of them.'
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: mythic
+  illustrator: Hisashi Momose
+  autoCollectorNumber: '359'
+  collectorNumber: '359'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  postText: Indestructible
+notes: fin/359
+tags: []
+sequence: 115

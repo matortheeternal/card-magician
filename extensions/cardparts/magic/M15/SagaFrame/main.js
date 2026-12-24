@@ -1,5 +1,6 @@
 import FrameModule from '../Frame/main.js';
 import autoOption from '../Frame/src/autoOption.js';
+import BorderlessSagaFrame from './src/BorderlessSagaFrame.js';
 import SagaFrame from './src/SagaFrame.js';
 
 const L = localize('module-M15-saga-frame');
@@ -30,7 +31,7 @@ export default class SagaFrameModule extends FrameModule {
 
     async init(card) {
         await super.init(card);
-        card.frames = [SagaFrame];
+        card.frames = [BorderlessSagaFrame, SagaFrame];
     }
 
     bind(card, watch) {

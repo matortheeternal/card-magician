@@ -1,0 +1,45 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Magus Sisters'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Faerie
+  rulesText: 'I, II, III — Choose one at random —
+
+    • _Combine Powers!_ — Put three +1/+1 counters on target creature.
+
+    • _Defense!_ — Put a shield counter on target creature. You gain 3 life.
+
+    • _Fight!_ — This creature fights up to one target creature an opponent controls.'
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: rare
+  illustrator: Karo ARAI
+  autoCollectorNumber: '200'
+  collectorNumber: '200'
+  setCode: FIC
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  postText: Haste
+notes: fic/200
+tags: []
+sequence: 121

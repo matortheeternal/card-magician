@@ -1,0 +1,48 @@
+{
+  "landmarks": {
+    "type bar line left": {"axis": "x", "band": [905, 921], "near": 38.3, "direction": "rise", "window": 4, "anchor": true},
+    "type bar line right": {"axis": "x", "band": [905, 921], "near": 704.2, "direction": "rise", "window": 4, "anchor": true},
+    "name line bottom": {"axis": "y", "band": [200, 340], "near": 111.9, "direction": "rise", "window": 4, "anchor": true},
+    "column line left": {"axis": "x", "band": [130, 200], "near": 49.3, "direction": "rise", "window": 4, "anchor": true},
+    "column line right": {"axis": "x", "band": [130, 200], "near": 55.4, "direction": "fall", "window": 4, "anchor": true},
+    "type bar line top": {"axis": "y", "band": [200, 340], "near": 876, "direction": "rise", "window": 4, "anchor": true},
+    "type bar line bottom": {"axis": "y", "band": [470, 560], "near": 943.8, "direction": "rise", "window": 4, "anchor": true},
+    "type cap top": {"kind": "ink-top", "box": [62, 886, 80, 940], "contrast": 100},
+    "type baseline": {"kind": "ink-bottom", "box": [62, 886, 74, 940], "contrast": 100},
+    "type left": {"kind": "ink-left", "box": [58, 892, 120, 930], "contrast": 100},
+    "copyright right": {"kind": "ink-right", "box": [600, 975, 730, 1005], "contrast": 90},
+    "set code left": {"kind": "ink-left", "box": [36, 996, 100, 1012], "contrast": 90},
+    "set code bottom": {"kind": "ink-bottom", "box": [46, 996, 68, 1022], "contrast": 90}
+  },
+  "cards": [
+    {
+      "render": "Thunder of Unity (borderless)",
+      "scans": ["tdm/391"],
+      "landmarks": {
+        "name line top": {"axis": "y", "band": [200, 340], "near": 44.2, "direction": "rise", "window": 4},
+        "name left": {"kind": "ink-left", "box": [58, 64, 120, 92], "contrast": 100},
+        "name cap top": {"kind": "ink-top", "box": [62, 56, 84, 100], "contrast": 100}
+      }
+    },
+    {
+      "render": "The Legend of Yangchen (borderless dfc) - front",
+      "scans": ["tla/354"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "name left": {"kind": "ink-left", "box": [116, 64, 150, 98], "contrast": 50},
+        "notch tip": {"axis": "x", "band": [845, 849], "near": 25.3, "direction": "rise", "window": 4}
+      }
+    },
+    {
+      "render": "The Legend of Kuruk (borderless dfc) - front",
+      "scans": ["tla/355"],
+      "landmarks": {
+        "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
+        "symbol ring right": {"axis": "x", "band": [74, 86], "near": 102.8, "direction": "fall", "window": 4},
+        "name left": {"kind": "ink-left", "box": [116, 64, 150, 98], "contrast": 100},
+        "notch tip": {"axis": "x", "band": [845, 849], "near": 25.3, "direction": "rise", "window": 4}
+      }
+    }
+  ]
+}

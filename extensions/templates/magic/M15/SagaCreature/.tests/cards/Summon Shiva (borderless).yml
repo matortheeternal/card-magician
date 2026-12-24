@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Shiva'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Elemental
+  rulesText: 'I, II — _Heavenly Strike_ — Tap target creature an opponent controls. Put a stun counter on it.
+
+    III — _Diamond Dust_ — Draw a card for each tapped creature your opponents control.'
+  flavorText: '"Let us summon a sea in a new dream world."'
+  watermark: null
+  power: '4'
+  toughness: '5'
+  showPT: true
+  rarity: uncommon
+  illustrator: Taku Haruno
+  autoCollectorNumber: '362'
+  collectorNumber: '362'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+notes: fin/362
+tags: []
+sequence: 117

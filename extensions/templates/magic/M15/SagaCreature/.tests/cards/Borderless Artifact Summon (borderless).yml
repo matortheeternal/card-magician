@@ -1,0 +1,43 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: Borderless Artifact Summon
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Enchantment Creature
+  subType: Saga Golem
+  rulesText: 'I — Destroy target artifact.
+
+    II — Scry 2.
+
+    III — Draw two cards.'
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: '2'
+  collectorNumber: '2'
+  setCode: TST
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  postText: Flying
+sequence: 127
+notes: ''
+tags: []

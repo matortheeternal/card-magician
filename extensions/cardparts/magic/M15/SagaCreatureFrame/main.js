@@ -1,13 +1,32 @@
 import FrameModule from '../Frame/main.js';
+import autoOption from '../Frame/src/autoOption.js';
+import BorderlessSagaCreatureFrame from './src/BorderlessSagaCreatureFrame.js';
 import SagaCreatureFrame from './src/SagaCreatureFrame.js';
+
+const L = localize('module-M15-saga-creature-frame');
 
 export default class SagaCreatureFrameModule extends FrameModule {
     static createOptions() {
-        return super.createOptions().filter(opt => opt.id === 'ubStyle');
+        const parentOptionIds = ['crownStyle', 'ubStyle'];
+        return [
+            {
+                id: 'artSize',
+                type: 'select',
+                label: L`Art Size`,
+                options: [
+                    autoOption(() => 'normal'),
+                    { id: 'normal',     name: L`Normal` },
+                    { id: 'borderless', name: L`Borderless` },
+                ]
+            },
+            ...super.createOptions().filter(
+                opt => parentOptionIds.includes(opt.id)
+            ),
+        ];
     }
 
     async init(card) {
         await super.init(card);
-        card.frames = [SagaCreatureFrame];
+        card.frames = [BorderlessSagaCreatureFrame, SagaCreatureFrame];
     }
 }

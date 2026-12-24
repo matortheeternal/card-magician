@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: The Legend of Kyoshi
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4GG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Saga
+  rulesText: 'I — Draw cards equal to the greatest power among creatures you control.
+
+    II — Earthbend X, where X is the number of cards in your hand. That land becomes an Island in addition to its other types.
+
+    III — Exile this Saga, then return it to the battlefield transformed under your control.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Sija Hong
+  autoCollectorNumber: '358'
+  collectorNumber: '358'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  faceSymbol: front_triangle
+notes: tla/358
+tags: []
+sequence: 108
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Avatar Kyoshi
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Avatar
+  rulesText: 'Lands you control have trample and hexproof.
+
+    {T}: Add X mana of any one color, where X is the greatest power among creatures you control.'
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Sija Hong
+  autoCollectorNumber: '358'
+  collectorNumber: '358'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  frame: borderlessDark

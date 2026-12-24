@@ -1,0 +1,43 @@
+front:
+  template: magic/M15/SagaCreature
+  colorOverride: []
+  name: 'Summon: Bahamut'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '9'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Saga Dragon
+  rulesText: 'I, II — Destroy up to one target nonland permanent.
+
+    III — Draw two cards.
+
+    IV — _Mega Flare_ — This creature deals damage equal to the total mana value of other permanents you control to each opponent.'
+  flavorText: ''
+  watermark: null
+  power: '9'
+  toughness: '9'
+  showPT: true
+  rarity: mythic
+  illustrator: Kota Nakatsubo
+  autoCollectorNumber: '356'
+  collectorNumber: '356'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  postText: Flying
+notes: fin/356
+tags: []
+sequence: 114

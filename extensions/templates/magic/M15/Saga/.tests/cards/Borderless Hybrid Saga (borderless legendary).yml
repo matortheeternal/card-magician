@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: Borderless Hybrid Saga
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1{G/U}{G/U}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment
+  subType: Saga
+  rulesText: 'I — Destroy target artifact.
+
+    II — Scry 2.
+
+    III — Draw two cards.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: '1'
+  collectorNumber: '1'
+  setCode: TST
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+sequence: 110
+notes: ''
+tags: []

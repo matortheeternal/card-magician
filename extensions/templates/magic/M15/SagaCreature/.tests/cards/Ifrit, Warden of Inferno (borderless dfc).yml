@@ -1,0 +1,80 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Clive, Ifrit's Dominant
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Noble Warrior
+  rulesText: 'When Clive enters, you may discard your hand, then draw cards equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)
+
+    {4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner''s control. Activate only as a sorcery.'
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Kazuya Takahashi
+  autoCollectorNumber: '318'
+  collectorNumber: '318'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  frame: borderlessDark
+back:
+  template: magic/M15/SagaCreature
+  colorOverride:
+  - r
+  name: Ifrit, Warden of Inferno
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: Saga Demon
+  rulesText: 'I — _Lunge_ — Ifrit fights up to one other target creature.
+
+    II, III — _Brimstone_ — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield.'
+  flavorText: '"No matter how bitter the truth that awaits me, I will press on."'
+  watermark: null
+  power: '9'
+  toughness: '9'
+  showPT: true
+  rarity: mythic
+  illustrator: Kazuya Takahashi
+  autoCollectorNumber: '318'
+  collectorNumber: '318'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  artSize: borderless
+  faceSymbol: back_triangle
+sequence: 122
+notes: fin/318/back
+tags: []

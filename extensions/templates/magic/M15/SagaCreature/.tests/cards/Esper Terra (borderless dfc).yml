@@ -1,0 +1,82 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Terra, Magical Adept
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1RG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Wizard Warrior
+  rulesText: 'When Terra enters, mill five cards. Put up to one enchantment card milled this way into your hand.
+
+    Trance — {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its owner''s control. Activate only as a sorcery.'
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Yoshitaka Amano
+  autoCollectorNumber: '323'
+  collectorNumber: '323'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  frame: borderlessDark
+back:
+  template: magic/M15/SagaCreature
+  colorOverride:
+  - g
+  - r
+  name: Esper Terra
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: Saga Wizard
+  rulesText: 'I, II, III — Create a token that''s a copy of target nonlegendary enchantment you control. It gains haste. If it''s a Saga, put up to three lore counters on it. Sacrifice it at the beginning of your next end step.
+
+    IV — Add {W}{W}, {U}{U}, {B}{B}, {R}{R}, and {G}{G}. Exile Esper Terra, then return it to the battlefield.'
+  flavorText: ''
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: mythic
+  illustrator: Yoshitaka Amano
+  autoCollectorNumber: '323'
+  collectorNumber: '323'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  artSize: borderless
+  postText: Flying
+  faceSymbol: back_triangle
+sequence: 123
+notes: fin/323/back
+tags: []

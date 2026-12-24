@@ -1,0 +1,80 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: Fable of the Mirror-Breaker
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Saga
+  rulesText: 'I — Create a 2/2 red Goblin Shaman creature token with "Whenever this token attacks, create a Treasure token."
+
+    II — You may discard up to two cards. If you do, draw that many cards.
+
+    III — Exile this Saga, then return it to the battlefield transformed under your control.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Warren Mahy
+  autoCollectorNumber: '44'
+  collectorNumber: '44'
+  setCode: SCH
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  faceSymbol: front_triangle
+notes: sch/44
+tags: []
+sequence: 109
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - r
+  name: Reflection of Kiki-Jiki
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Goblin Shaman
+  rulesText: '{1}, {T}: Create a token that''s a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.'
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Warren Mahy
+  autoCollectorNumber: '44'
+  collectorNumber: '44'
+  setCode: SCH
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  frame: borderlessDark

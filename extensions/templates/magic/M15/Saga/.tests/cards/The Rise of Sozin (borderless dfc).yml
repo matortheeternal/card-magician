@@ -1,0 +1,82 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: The Rise of Sozin
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Saga
+  rulesText: 'I — Destroy all creatures.
+
+    II — Choose a card name. Search target opponent''s graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.
+
+    III — Exile this Saga, then return it to the battlefield transformed under your control.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Barbara Rosiak
+  autoCollectorNumber: '356'
+  collectorNumber: '356'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  faceSymbol: front_triangle
+notes: tla/356
+tags: []
+sequence: 106
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - b
+  name: Fire Lord Sozin
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Noble
+  rulesText: 'Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}. This mana lasts until end of combat.)
+
+    Whenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do, put any number of target creature cards with total mana value X or less from that player''s graveyard onto the battlefield under your control.'
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Barbara Rosiak
+  autoCollectorNumber: '356'
+  collectorNumber: '356'
+  setCode: TLA
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  frame: borderlessDark

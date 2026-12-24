@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Saga
+  colorOverride: []
+  name: Borderless Artifact Saga
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Enchantment
+  subType: Saga
+  rulesText: 'I — Destroy target artifact.
+
+    II — Scry 2.
+
+    III — Draw two cards.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: '2'
+  collectorNumber: '2'
+  setCode: TST
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+sequence: 111
+notes: ''
+tags: []
