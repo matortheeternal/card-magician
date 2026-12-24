@@ -1,0 +1,92 @@
+:host :is(.frame-borderlessSaga, .frame-borderlessSagaCreature) {
+    .header, .type-line, .text-column, .saga-columns, .post-text, .flavor-text,
+    module-container[render="renderPT"] {
+        color: white;
+    }
+
+    module-container[render="renderPreText"]:has(.default) {
+        display: none;
+    }
+
+    .pre-text {
+        height: auto;
+    }
+
+    .chapter-bar {
+        width: 153px;
+        height: 5.5px;
+        margin-left: -1px;
+        background-position: 0 0;
+        background-size: 100% 100%;
+    }
+
+    &:has(.pre-text.default) .chapter-bar:first-child {
+        display: none;
+    }
+
+    .saga-chapter {
+        flex-grow: 1;
+
+        .chapter-icons > div {
+            width: 31.75px;
+            height: 34px;
+            margin: 2.5px 0 2.5px -1.75px;
+        }
+
+        .chapter-icons:has(> :nth-child(4)) > div {
+            margin-block: 0.75px;
+        }
+
+        &:last-of-type .chapter-icons {
+            margin-bottom: 0;
+        }
+    }
+
+    .bg:is(
+        .frame-name-flat, .frame-name-eye, .frame-name-circle, .frame-name-circle-right
+    ) {
+        height: 63px;
+    }
+
+    &:is(.frame-name-circle, .frame-name-eye) .header {
+        padding-left: 41.5px;
+    }
+
+    &.frame-name-circle-right .header {
+        padding-right: 41.5px;
+    }
+
+    module-container[module="FaceSymbol"] {
+        left: 2.5px;
+    }
+
+    module-container[module="FaceSymbol"]:has(.modal-front, .modal-back) {
+        left: 0.5px;
+    }
+
+    &.frame-name-circle-right module-container[module="FaceSymbol"] {
+        left: auto;
+        right: 7px;
+    }
+
+    .flag {
+        padding: 0 14.5px;
+        background-size: 100% 100%;
+    }
+
+    .flag .flag-left {
+        font-size: 11.5px;
+    }
+
+    .footer {
+        left: -1px;
+        top: -1px;
+    }
+
+    .pt-text {
+        height: 37px;
+        margin-top: -2px;
+        padding-top: 6px;
+        background-size: 70px 37px;
+    }
+}

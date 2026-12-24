@@ -14,7 +14,7 @@ const FrameMixin = {
     },
 
     get hasNotchedFrame() {
-        return this.frameFolder.endsWith('/notched');
+        return this.frameFolder === this.resolveAssetPath('frame/notched');
     },
 
     get frameFolder() {
