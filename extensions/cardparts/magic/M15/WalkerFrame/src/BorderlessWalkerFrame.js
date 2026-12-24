@@ -77,11 +77,6 @@ export default class BorderlessWalkerFrame extends BaseWalkerFrame.with(
         return true;
     }
 
-    /* --- FLAG --- */
-    get flagShowsOtherFaceColor() {
-        return true;
-    }
-
     /* --- TEXT BOX --- */
     resolveAbilityBorder(type) {
         return this.resolveBorderlessPath(`stripe/${this.boxLook}/${type}.webp`);
