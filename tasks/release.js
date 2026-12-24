@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { build as bundle } from 'esbuild';
 import { build } from './build.js';
 import { buildWeb } from './buildWeb.js';
+import { mainProcessBundles } from './release/mainProcessBundles.js';
 
 const EXCLUDED_DIRECTORY_PATTERN = /(?:^|\/)(?:node_modules|tests|unused)(?:\/|$)/;
 const EXCLUDED_EXTENSION_PATTERN = /\.(?:map|test\.js|tests\.js|smoke\.js)$/;
@@ -58,29 +59,9 @@ async function writePackageMetadata() {
     );
 }
 
-async function bundleUpdater() {
-    await bundle({
-        entryPoints: ['electron/autoUpdates.js'],
-        outfile: path.join(stagePath, 'electron', 'autoUpdates.js'),
-        bundle: true,
-        platform: 'node',
-        format: 'esm',
-        external: ['electron'],
-        banner: {
-            js: 'import { createRequire } from \'node:module\';\n'
-                + 'const require = createRequire(import.meta.url);'
-        }
-    });
-}
-
-async function bundleExtensionRegistry() {
-    await bundle({
-        entryPoints: ['electron/ExtensionRegistry.js'],
-        outfile: path.join(stagePath, 'electron', 'ExtensionRegistry.js'),
-        bundle: true,
-        platform: 'node',
-        format: 'esm'
-    });
+async function bundleMainProcess() {
+    for (const options of mainProcessBundles)
+        await bundle({ ...options, outfile: path.join(stagePath, options.outfile) });
 }
 
 function checkPlatform(arg) {
@@ -164,6 +145,5 @@ await build({ minify: true, tests: false });
 await buildWeb({ minify: true });
 await createExtensionBundle();
 await stageApplication();
-await bundleExtensionRegistry();
-await bundleUpdater();
+await bundleMainProcess();
 await createInstallers(platforms);
