@@ -50,6 +50,17 @@ describe('cardToCanvas filters', () => {
         expect(getPixel(canvas, 93, 60)).toEqual([0, 0, 0]);
     });
 
+    it('applies chained filters in order', async () => {
+        const canvas = await render(`.box {
+            filter:
+                drop-shadow(5px 0 0 rgb(0, 0, 255))
+                drop-shadow(5px 0 0 rgb(0, 255, 0));
+        }`);
+        expect(getPixel(canvas, 30, 30)).toEqual([255, 0, 0]);
+        expect(getPixel(canvas, 42, 30)).toEqual([0, 0, 255]);
+        expect(getPixel(canvas, 47, 30)).toEqual([0, 255, 0]);
+    });
+
     it('applies opacity once, after the filter', async () => {
         const canvas = await render('.box { filter: invert(1); opacity: 0.5; }');
         const [red, green, blue] = getPixel(canvas, 30, 30);

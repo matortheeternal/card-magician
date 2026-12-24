@@ -1,4 +1,5 @@
 const PIXEL_LENGTH_PATTERN = /(-?\d*\.?\d+(?:e-?\d+)?)px/g;
+const FILTER_FUNCTION_PATTERN = /[a-z-]+\((?:[^()]|\([^()]*\))*\)/g;
 
 export function hasFilter(style) {
     return Boolean(style.filter) && style.filter !== 'none';
@@ -11,7 +12,6 @@ function createLayer(ctx) {
     const layer = canvas.getContext('2d');
     layer.imageSmoothingEnabled = ctx.imageSmoothingEnabled;
     layer.imageSmoothingQuality = ctx.imageSmoothingQuality;
-    layer.setTransform(ctx.getTransform());
     return layer;
 }
 
@@ -20,16 +20,36 @@ function getScale(ctx) {
     return Math.hypot(a, b);
 }
 
-function scaleFilter(filter, scale) {
-    return filter.replace(PIXEL_LENGTH_PATTERN, (_, length) => `${length * scale}px`);
+function resolveFilters(filter, scale) {
+    const scaled = filter.replace(
+        PIXEL_LENGTH_PATTERN, (_, length) => `${length * scale}px`
+    );
+    return scaled.match(FILTER_FUNCTION_PATTERN) ?? [];
+}
+
+function applyFiltersInSeparatePasses(layer, filters) {
+    let source = layer;
+    let target = createLayer(layer);
+    for (const filter of filters) {
+        target.clearRect(0, 0, target.canvas.width, target.canvas.height);
+        target.filter = filter;
+        target.drawImage(source.canvas, 0, 0);
+        [source, target] = [target, source];
+    }
+    return source;
 }
 
 export async function drawFiltered(ctx, style, paint) {
     const layer = createLayer(ctx);
+    layer.save();
+    layer.setTransform(ctx.getTransform());
     await paint(layer);
+    layer.restore();
+    const filtered = applyFiltersInSeparatePasses(
+        layer, resolveFilters(style.filter, getScale(ctx))
+    );
     ctx.save();
-    ctx.filter = scaleFilter(style.filter, getScale(ctx));
     ctx.resetTransform();
-    ctx.drawImage(layer.canvas, 0, 0);
+    ctx.drawImage(filtered.canvas, 0, 0);
     ctx.restore();
 }
