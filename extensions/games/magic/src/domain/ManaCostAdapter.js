@@ -13,7 +13,7 @@ export default function MakeManaCostAdapter(SerializerAdapter, ManaCost) {
         async encode(manaCost) {
             return {
                 __type: ManaCostAdapter.nodeType,
-                data: manaCost.toString(true)
+                data: manaCost.toString(true, false)
             };
         }
 

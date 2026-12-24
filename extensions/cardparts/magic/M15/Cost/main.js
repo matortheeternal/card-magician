@@ -1,3 +1,5 @@
+import { manaCostToText, textToManaCost } from './src/manaCostText.js';
+
 const L = localize('module-M15-cost');
 
 const ManaCost = activeGame.ManaScribe.ManaCost;
@@ -19,8 +21,8 @@ export default class CostModule extends CardMagicianModule {
         return [{
             id: 'manaCost',
             label: L`Mana Cost`,
-            save: value => ManaCost.parse(value),
-            load: data  => data.manaCost.toString()
+            save: (value, card) => textToManaCost(value, card),
+            load: data => manaCostToText(data.manaCost, data)
         }];
     }
 

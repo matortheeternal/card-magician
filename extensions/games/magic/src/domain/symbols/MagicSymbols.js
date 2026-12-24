@@ -4,7 +4,7 @@ import { getCardFaces } from '../cardModels.js';
 import { getKey, symbolToHTML } from './symbolToHTML.js';
 
 function colorProfile(face) {
-    const manaCost = ManaCost.parse(face.manaCost?.toString() ?? '');
+    const manaCost = ManaCost.parse(face.manaCost?.toString(true) ?? '');
     const identity = ColorIdentity.fromCardFace({ ...face, manaCost });
     return { identity, manaCost };
 }
