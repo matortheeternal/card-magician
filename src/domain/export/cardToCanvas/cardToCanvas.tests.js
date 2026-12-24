@@ -142,6 +142,31 @@ function edgePixels(canvas) {
     return edges.flatMap(edge => Array.from(ctx.getImageData(...edge).data));
 }
 
+describe('cardToCanvas visibility', () => {
+    let face;
+
+    afterEach(() => {
+        face?.remove();
+        face = null;
+    });
+
+    it('leaves out hidden elements but paints visible ones inside them', async () => {
+        face = createCardFace(
+            '<div class="hidden"><div></div><div class="shown"></div></div>',
+            `
+            div { width: 100px; height: 20px; background: #ffffff; }
+            .hidden { height: 60px; visibility: hidden; }
+            .shown { visibility: visible; }
+            `
+        );
+
+        const canvas = await cardToCanvas(face, { scale: 1 });
+        expect(hasNonBlackPixels(canvas, 0, 0, 100, 19)).toBeFalse();
+        expect(hasNonBlackPixels(canvas, 0, 21, 100, 18)).toBeTrue();
+        expect(hasNonBlackPixels(canvas, 0, 41, 100, 19)).toBeFalse();
+    });
+});
+
 describe('cardToCanvas edges', () => {
     let face;
 

@@ -30,7 +30,7 @@ import { drawFiltered, hasFilter } from './drawFiltered.js';
 
 function isHidden(node, style) {
     return style.display === 'none'
-        || node.visibility === 'hidden'
+        || style.visibility === 'hidden'
         || node.tagName === 'STYLE';
 }
 
