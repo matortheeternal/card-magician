@@ -155,6 +155,20 @@ it or move `near` to make a failing measurement pass.
 low in its bar, the bar may be what is wrong. Compare edges first, then text: a wrong
 asset fixed with CSS breaks again when the asset is corrected.
 
+### Colors
+
+Compare the pinline, side pieces, crown and power/toughness box of **every color** with
+print. Asset packs are often brighter than the printed card, and white cards do not show it.
+
+```sh
+tools/colors.py renders/<card>.png dbl/64 dbl/70 dbl/75 --at 697-703,740-840
+```
+
+Take target colors from this tool, never from a scan itself. Most images of sets before
+about 2023 are scans that shift colors: M15 blue is `0 119 180` and scans as about
+`28 84 169`. The tool corrects for that. In an asset script, `tools/recolor.py` moves an
+accent to its target and leaves grays and soft edges alone.
+
 ## 3. Assets
 
 **Resolution.** Frames, crowns, masks and full-card textures are **750×1050**; battles and
@@ -376,7 +390,8 @@ copy `Tests.cmproj` and one card from the closest template. Every card needs a f
 template's current `id`. Use a printed card wherever one exists, with the wording and
 italics on the scan. Current rules text often differs, and then wraps differently.
 
-Include one card for each code path, not for each color. A typical spotlight template needs:
+Include one card for each code path. If the template has colored artwork, also include one
+card for each color, a creature where possible, so that its colors can be compared. A typical spotlight template needs:
 
 - a monocolored creature with rules text and flavor text
 - a noncreature spell with long rules text
@@ -405,6 +420,7 @@ elsewhere means a shared part changed. Find out why and report it.
 - Every printed variant found in the study is supported or listed as left out.
 - `canon.py compare` passes for the template's geometry file, with at least two scans for
   each card where two printings exist.
+- `colors.py` was run for every color, and each remaining difference is explained.
 - `check_assets.py` reports nothing unexplained.
 - `render.mjs` finishes without problems for every test card.
 - Every combination in the table above that applies was inspected at full size.
