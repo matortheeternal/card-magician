@@ -34,8 +34,13 @@ function computeCrownStyle(card) {
     return 'standard';
 }
 
+function hasNyxTrim(card) {
+    if (!card.isEnchantment?.()) return false;
+    return card.frame !== 'etched' || Boolean(card.isCreature?.());
+}
+
 function computeNyxStyle(card) {
-    return card.isEnchantment?.() ? 'standard' : 'disabled';
+    return hasNyxTrim(card) ? 'standard' : 'disabled';
 }
 
 function computePathStyle(card) {
@@ -77,6 +82,7 @@ function defaultFrameChoices() {
         { id: 'planeshifted',    name: L`Planeshifted` },
         { id: 'borderlessDark',  name: L`Borderless Dark` },
         { id: 'borderlessTinted', name: L`Borderless Tinted` },
+        { id: 'etched',          name: L`Etched` },
     ];
 }
 

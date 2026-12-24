@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Kaheera, the Orphanguard
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1{G/W}{G/W}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Cat Beast
+  rulesText: |-
+    Companion — Each creature card in your starting deck is a Cat, Elemental, Nightmare, Dinosaur, or Beast card.
+    Vigilance
+    Each other creature you control that's a Cat, Elemental, Nightmare, Dinosaur, or Beast gets +1/+1 and has vigilance.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Ryan Pancoast
+  autoCollectorNumber: '112'
+  collectorNumber: '112'
+  setCode: MUL
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: etched
+notes: mul/112
+tags: []
+sequence: 273

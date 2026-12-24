@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Ohran Frostfang
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3GG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Snow Creature
+  subType: Snake
+  rulesText: |-
+    Attacking creatures you control have deathtouch.
+    Whenever a creature you control deals combat damage to a player, draw a card.
+  flavorText: Silent as a snowdrift. Inexorable as an avalanche.
+  watermark: null
+  power: '2'
+  toughness: '6'
+  showPT: true
+  rarity: rare
+  illustrator: Torstein Nordstrand
+  autoCollectorNumber: '567'
+  collectorNumber: '567'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: etched
+notes: cmm/567
+tags: []
+sequence: 276

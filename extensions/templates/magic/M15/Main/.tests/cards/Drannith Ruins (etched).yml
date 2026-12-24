@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Drannith Ruins
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {C}.
+    {2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Martin de Diego Sádaba
+  autoCollectorNumber: '150'
+  collectorNumber: '150'
+  setCode: MAT
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: etched
+notes: mat/150
+tags: []
+sequence: 267

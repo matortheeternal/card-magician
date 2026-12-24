@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Anikthea, Hand of Erebos
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2WBG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: Demigod
+  rulesText: |-
+    Menace
+    Other enchantment creatures you control have menace.
+    Whenever Anikthea enters the battlefield or attacks, exile up to one target non-Aura enchantment card from your graveyard. Create a token that's a copy of that card, except it's a 3/3 black Zombie creature in addition to its other types.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Magali Villeneuve
+  autoCollectorNumber: '780'
+  collectorNumber: '780'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: etched
+notes: cmm/780
+tags: []
+sequence: 264

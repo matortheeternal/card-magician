@@ -1,0 +1,43 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Lydia Frye
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2{U/B}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Assassin
+  rulesText: |-
+    Lydia Frye can't be blocked by creatures with power 3 or greater.
+    At the beginning of your end step, surveil X, where X is the number of tapped Assassins you control.
+  flavorText: |-
+    "I would settle for the right to vote."
+    —Lydia, to Winston Churchill
+  watermark: null
+  power: '3'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: Mandy Jurgens
+  autoCollectorNumber: '241'
+  collectorNumber: '241'
+  setCode: ACR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: etched
+  ubStyle: standard
+notes: acr/241
+tags: []
+sequence: 275

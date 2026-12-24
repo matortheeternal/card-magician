@@ -1,0 +1,48 @@
+front:
+  template: magic/M15/Main
+  colorOverride:
+  - w
+  - u
+  - b
+  - r
+  - g
+  name: Brotherhood Headquarters
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {C}.
+    {T}: Add one mana of any color. Spend this mana only to cast an Assassin spell or a spell that has freerunning, or to activate an ability of an Assassin source.
+  flavorText: |-
+    "Monteriggioni will outlast her enemies."
+    —Mario Auditore
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Narendra Bintara Adi
+  autoCollectorNumber: '266'
+  collectorNumber: '266'
+  setCode: ACR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: etched
+  ubStyle: standard
+notes: acr/266
+tags: []
+sequence: 266

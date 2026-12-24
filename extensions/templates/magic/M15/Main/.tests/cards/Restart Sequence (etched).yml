@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Restart Sequence
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Freerunning {1}{B}
+    Return target creature card from your graveyard to the battlefield.
+  flavorText: In the Animus, death is only a temporary setback.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Lie Setiawan
+  autoCollectorNumber: '211'
+  collectorNumber: '211'
+  setCode: ACR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: etched
+  ubStyle: standard
+notes: acr/211
+tags: []
+sequence: 277

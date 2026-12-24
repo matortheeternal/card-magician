@@ -1,0 +1,44 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Jackdaw
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: Vehicle
+  rulesText: |-
+    Whenever Jackdaw deals combat damage to a player, you may discard your hand. If you do, draw a card for each artifact you control.
+    Crew 3
+  flavorText: |-
+    "Now you're ready to sail for the Horn,
+    Weigh, hey, roll and go!"
+    —"Randy Dandy Oh"
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Evan Shipard
+  autoCollectorNumber: '239'
+  collectorNumber: '239'
+  setCode: ACR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: etched
+  ubStyle: standard
+notes: acr/239
+tags: []
+sequence: 271

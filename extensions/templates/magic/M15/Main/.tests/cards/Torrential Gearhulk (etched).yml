@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Torrential Gearhulk
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Construct
+  rulesText: |-
+    Flash
+    When Torrential Gearhulk enters the battlefield, you may cast target instant card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '6'
+  showPT: true
+  rarity: rare
+  illustrator: Svetlin Velinov
+  autoCollectorNumber: '501'
+  collectorNumber: '501'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: etched
+notes: cmm/501
+tags: []
+sequence: 279

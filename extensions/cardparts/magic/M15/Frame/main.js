@@ -9,6 +9,7 @@ import PlaneshiftedFrame from './src/PlaneshiftedFrame.js';
 import DKAFrame from './src/DKAFrame.js';
 import BorderlessDarkFrame from './src/BorderlessDarkFrame.js';
 import BorderlessTintedFrame from './src/BorderlessTintedFrame.js';
+import EtchedFrame from './src/EtchedFrame.js';
 import UniversesBeyondFrame from './src/UniversesBeyondFrame.js';
 
 export default class FrameModule extends CardMagicianModule {
@@ -26,6 +27,7 @@ export default class FrameModule extends CardMagicianModule {
             DKAFrame,
             BorderlessDarkFrame,
             BorderlessTintedFrame,
+            EtchedFrame,
             UniversesBeyondFrame,
             StandardFrame
         ];

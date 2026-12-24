@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Kozilek, the Great Distortion
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 8CC
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Eldrazi
+  rulesText: |-
+    When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.
+    Menace
+    Discard a card with mana value X: Counter target spell with mana value X.
+  flavorText: A void as cryptic as reality itself.
+  watermark: null
+  power: '12'
+  toughness: '12'
+  showPT: true
+  rarity: mythic
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: '452'
+  collectorNumber: '452'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: etched
+notes: cmm/452
+tags: []
+sequence: 274

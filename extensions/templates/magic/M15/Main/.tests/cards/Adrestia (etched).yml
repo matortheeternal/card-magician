@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Adrestia
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: Vehicle
+  rulesText: |-
+    Islandwalk
+    Whenever Adrestia attacks, if an Assassin crewed it this turn, draw a card. Adrestia becomes an Assassin in addition to its other types until end of turn.
+    Crew 1
+  flavorText: 'The eagle: good luck to those who bear it, bad luck to those who see it.'
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Mintautas Šukys
+  autoCollectorNumber: '252'
+  collectorNumber: '252'
+  setCode: ACR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: etched
+  ubStyle: standard
+notes: acr/252
+tags: []
+sequence: 263

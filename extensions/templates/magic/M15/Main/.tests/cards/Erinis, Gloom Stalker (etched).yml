@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Erinis, Gloom Stalker
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Halfling Ranger
+  rulesText: |-
+    Deathtouch
+    Whenever Erinis attacks, return target land card from your graveyard to the battlefield.
+    Choose a Background
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Ioannis Fiore
+  autoCollectorNumber: '515'
+  collectorNumber: '515'
+  setCode: CLB
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: etched
+notes: clb/515
+tags: []
+sequence: 268
