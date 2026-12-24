@@ -57,16 +57,12 @@ export default class WalkerFrame extends CardFrame.with(
         return this.resolveWalkerAssetPath(`frame/${subfolder}`);
     }
 
-    get stampNotchSubfolder() {
-        return this.stampNotchShape;
-    }
-
     resolveStampNotchAssetPath(path) {
         return this.resolveWalkerAssetPath(path);
     }
 
     get stampNotchFill() {
         const fill = `fill/${this.frameHeight}/${this.frameMaskFilename}`;
-        return `${this.stampNotchFolder}/${fill}`;
+        return `${this.stampNotchShapeFolder}/${fill}`;
     }
 }

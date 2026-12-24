@@ -14,6 +14,7 @@ import NyxTrim from './mixins/NyxTrim.js';
 import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
+import StampNotchFaces from './mixins/StampNotchFaces.js';
 import ART_SIZES from './artSizes.js';
 
 const CLEAR_ART_SIZES = {
@@ -38,6 +39,7 @@ export default class ClearFrame extends CardFrame.with(
     Alias,
     PT,
     StampNotch,
+    StampNotchFaces,
 ) {
     static matches(card) {
         return card.frame === 'clear';

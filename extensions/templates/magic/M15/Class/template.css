@@ -27,10 +27,6 @@ module-container[module="Stamp"] {
     width: 46px;
     height: 43px;
 
-    &:has(.triangle) {
-        top: 475px;
-    }
-
     .stamp {
         left: 1px;
         top: 0;

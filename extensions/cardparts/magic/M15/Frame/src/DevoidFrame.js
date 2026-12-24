@@ -74,4 +74,9 @@ export default class DevoidFrame extends CardFrame.with(
         if (!this.card.otherFrameOptions.avoidCoveringDevoid) return maskedImg;
         return this.ctx.maskImage(maskedImg, this.devoidTrimMaskUrl);
     }
+
+    /* --- STAMP NOTCH --- */
+    get stampNotchVariant() {
+        return 'devoid';
+    }
 }

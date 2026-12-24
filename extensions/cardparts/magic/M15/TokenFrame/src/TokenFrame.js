@@ -80,4 +80,14 @@ export default class TokenFrame extends CardFrame.with(
         const image = this.resolveTokenAssetPath(`element/crown/base.png`);
         return this.background('crown', image);
     }
+
+    // --- STAMP ---
+    get stampBackingFolder() {
+        const path = `element/stamp/${this.stampBackingSubfolder}/${this.frameHeight}`;
+        return this.resolveTokenAssetPath(path);
+    }
+
+    get stampBackingHasLandTemplates() {
+        return false;
+    }
 }

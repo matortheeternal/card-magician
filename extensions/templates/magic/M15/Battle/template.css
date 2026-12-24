@@ -122,14 +122,14 @@
 
 module-container[module="Stamp"] {
     left: 165px;
-    top: 477px;
+    top: 473px;
     width: 46px;
-    height: 44px;
+    height: 43px;
     z-index: 4;
 
     .stamp {
         left: 1px;
-        top: 1px;
+        top: 0;
     }
 }
 

@@ -50,4 +50,9 @@ export default class InvertedFrame extends CardFrame.with(
     get frameId() {
         return 'inverted';
     }
+
+    /* --- STAMP NOTCH --- */
+    get stampNotchVariant() {
+        return 'inverted';
+    }
 }

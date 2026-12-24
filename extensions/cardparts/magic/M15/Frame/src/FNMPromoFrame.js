@@ -69,4 +69,9 @@ export default class FNMPromoFrame extends CardFrame.with(
     get ptSubfolder() {
         return 'fnm';
     }
+
+    // --- STAMP NOTCH ---
+    get stampNotchVariant() {
+        return 'fnm';
+    }
 }

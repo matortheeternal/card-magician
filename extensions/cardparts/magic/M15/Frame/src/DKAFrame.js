@@ -14,6 +14,7 @@ import NyxTrim from './mixins/NyxTrim.js';
 import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
+import STAMP_FACE_VARIANTS from './mixins/stampFaceVariants.js';
 
 const UNSUPPORTED_ART_SIZES = new Set(['mutate', 'pumaMutate', 'spacecraft']);
 
@@ -90,8 +91,13 @@ export default class DKAFrame extends CardFrame.with(
         return 'fullart.webp';
     }
 
+    get stampNotchVariant() {
+        const face = STAMP_FACE_VARIANTS[this.frameSubfolder];
+        return face ? `dka/${face}` : 'dka';
+    }
+
     get stampNotchFill() {
-        return `${this.stampNotchFolder}/fill.png`;
+        return `${this.stampNotchShapeFolder}/fill.png`;
     }
 
     get crownMasks() {

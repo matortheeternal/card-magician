@@ -3,7 +3,9 @@ import Border from '../../Frame/src/mixins/Border.js';
 import PT from '../../Frame/src/mixins/PT.js';
 import TopFrame from './mixins/TopFrame.js';
 import BottomFrame from './mixins/BottomFrame.js';
-import StampBacking from '../../Frame/src/mixins/StampBacking.js';
+import StampBacking, {
+    SECOND_COLOR_COORDS
+} from '../../Frame/src/mixins/StampBacking.js';
 
 export default class AftermathFrame extends CardFrame.with(
     TopFrame,
@@ -33,6 +35,15 @@ export default class AftermathFrame extends CardFrame.with(
 
     get borderMaskUrl() {
         return this.resolveAftermathAssetPath('mask/border/base.webp');
+    }
+
+    get stampBackingFolder() {
+        const path = `element/stamp/${this.stampBackingSubfolder}`;
+        return this.resolveAftermathAssetPath(path);
+    }
+
+    get stampBackingBlendCoords() {
+        return SECOND_COLOR_COORDS;
     }
 
     resolveHalfFrame(side, half) {

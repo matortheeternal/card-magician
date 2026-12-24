@@ -16,6 +16,9 @@ import RightPage from './mixins/RightPage.js';
 import NyxTrim from '../../Frame/src/mixins/NyxTrim.js';
 import PathTrim from '../../Frame/src/mixins/PathTrim.js';
 import StampBacking from '../../Frame/src/mixins/StampBacking.js';
+import STAMP_FACE_VARIANTS from '../../Frame/src/mixins/stampFaceVariants.js';
+
+const OPEN_PAGE_STYLES = /flat|omen/;
 
 export default class AdventureFrame extends CardFrame.with(
     Frame,
@@ -49,5 +52,21 @@ export default class AdventureFrame extends CardFrame.with(
         return this.card.frame === 'reversed'
             ? 'reversed'
             : 'adventure';
+    }
+
+    /* --- STAMP --- */
+    get pagesCoverPinline() {
+        return !OPEN_PAGE_STYLES.test(this.card.pageStyle ?? '');
+    }
+
+    get stampBackingRoot() {
+        if (!this.pagesCoverPinline) return super.stampBackingFolder;
+        const path = `element/stamp/${this.stampBackingSubfolder}/page`;
+        return this.resolveAdventureAssetPath(path);
+    }
+
+    get stampBackingFolder() {
+        const variant = STAMP_FACE_VARIANTS[this.frameSubfolder];
+        return variant ? `${this.stampBackingRoot}/${variant}` : this.stampBackingRoot;
     }
 }

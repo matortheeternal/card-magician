@@ -1,4 +1,7 @@
-const HYBRID_BLEND_COORDS = [-0.3, 0, 1.3, 0];
+const BACKING_LEFT = 318;
+const BACKING_WIDTH = 112;
+const PINLINE_BLEND_COORDS = [300, 450].map(x => (x - BACKING_LEFT) / BACKING_WIDTH);
+export const SECOND_COLOR_COORDS = [-2, 0, -1, 0];
 
 const StampBackingMixin = {
     get stampBackingSubfolder() {
@@ -13,6 +16,12 @@ const StampBackingMixin = {
         return true;
     },
 
+    get stampBackingBlendCoords() {
+        if (this.isVerticalHybrid) return SECOND_COLOR_COORDS;
+        const [start, end] = PINLINE_BLEND_COORDS;
+        return [start, 0, end, 0];
+    },
+
     get stampBackingColorSplitMaskUrl() {
         return null;
     },
@@ -22,7 +31,7 @@ const StampBackingMixin = {
         const image = this.coloredBlend(this.stampBackingFolder, card, {
             ext: '.webp',
             hasLandTemplates: this.stampBackingHasLandTemplates,
-            blendCoords: HYBRID_BLEND_COORDS,
+            blendCoords: this.stampBackingBlendCoords,
             colorSplitMask: this.stampBackingColorSplitMaskUrl,
             hasClearVariant: true
         });

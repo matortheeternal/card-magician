@@ -94,5 +94,15 @@ export default class M20TokenFrame extends CardFrame.with(
         return this.resolveAssetPath('element/crown/borderless');
     }
 
+    // --- STAMP ---
+    get stampBackingFolder() {
+        const path = `element/stamp/${this.stampBackingSubfolder}/${this.frameHeight}`;
+        return this.resolveTokenAssetPath(path);
+    }
+
+    get stampBackingHasLandTemplates() {
+        return false;
+    }
+
     // TODO: snowbox, snowtype
 }

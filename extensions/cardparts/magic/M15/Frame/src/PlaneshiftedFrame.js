@@ -134,7 +134,7 @@ export default class PlaneshiftedFrame extends CardFrame.with(
     }
 
     /* --- STAMP NOTCH --- */
-    get stampNotchSubfolder() {
-        return `${this.stampNotchShape}/shifted`;
+    get stampNotchVariant() {
+        return 'shifted';
     }
 }

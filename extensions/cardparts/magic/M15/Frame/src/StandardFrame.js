@@ -19,6 +19,7 @@ import NyxTrim from './mixins/NyxTrim.js';
 import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
+import StampNotchFaces from './mixins/StampNotchFaces.js';
 
 export default class StandardFrame extends CardFrame.with(
     Frame,
@@ -41,6 +42,7 @@ export default class StandardFrame extends CardFrame.with(
     PT,
     LevelPTs,
     StampNotch,
+    StampNotchFaces,
 ) {
     static matches() {
         return true;

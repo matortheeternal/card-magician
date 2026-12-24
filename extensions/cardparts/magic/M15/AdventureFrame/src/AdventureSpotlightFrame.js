@@ -59,4 +59,14 @@ export default class AdventureSpotlightFrame extends CardFrame.with(
     get leftPageUrl() {
         return this.resolveAdventureAssetPath('page/spotlight');
     }
+
+    /* --- STAMP --- */
+    get stampBackingFolder() {
+        const path = `element/stamp/${this.stampBackingSubfolder}`;
+        return this.resolveAdventureAssetPath(path);
+    }
+
+    get stampBackingHasLandTemplates() {
+        return false;
+    }
 }

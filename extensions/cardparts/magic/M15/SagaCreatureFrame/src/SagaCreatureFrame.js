@@ -60,4 +60,14 @@ export default class SagaCreatureFrame extends CardFrame.with(
     get frameFolder() {
         return this.resolveSagaAssetPath(`frame/${this.frameSubfolder}`);
     }
+
+    // --- STAMP ---
+    get stampBackingFolder() {
+        const path = `element/stamp/${this.stampBackingSubfolder}/${this.frameSubfolder}`;
+        return this.resolveSagaAssetPath(path);
+    }
+
+    get stampBackingHasLandTemplates() {
+        return false;
+    }
 }

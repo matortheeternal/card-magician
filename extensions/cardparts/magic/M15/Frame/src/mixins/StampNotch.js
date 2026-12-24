@@ -7,13 +7,22 @@ const StampNotchMixin = {
         return this.stampNotchShape;
     },
 
+    get stampNotchVariant() {
+        return null;
+    },
+
     resolveStampNotchAssetPath(path) {
         return this.resolveAssetPath(path);
     },
 
-    get stampNotchFolder() {
+    get stampNotchShapeFolder() {
         const path = `element/stamp notch/${this.stampNotchSubfolder}`;
         return this.resolveStampNotchAssetPath(path);
+    },
+
+    get stampNotchFolder() {
+        const folder = this.stampNotchShapeFolder;
+        return this.stampNotchVariant ? `${folder}/${this.stampNotchVariant}` : folder;
     },
 
     get stampNotchMaskUrl() {
@@ -22,7 +31,9 @@ const StampNotchMixin = {
     },
 
     get stampNotchFill() {
-        return this.ctx.maskImage(`${this.stampNotchFolder}/fill.png`, this.frameMaskUrl);
+        return this.ctx.maskImage(
+            `${this.stampNotchShapeFolder}/fill.png`, this.frameMaskUrl
+        );
     },
 
     get frameCutMasks() {

@@ -37,12 +37,7 @@ export default class UniversesBeyondFrame extends StandardFrame {
         return super.getPtPath(card);
     }
 
-    get stampNotchSubfolder() {
-        return `${this.stampNotchShape}/beyond`;
-    }
-
-    get stampNotchMaskUrl() {
-        const path = `mask/stamp notch/${this.stampNotchShape}.webp`;
-        return this.resolveStampNotchAssetPath(path);
+    get stampNotchVariant() {
+        return 'beyond';
     }
 }
