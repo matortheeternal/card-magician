@@ -1,5 +1,9 @@
 import { Query } from 'oracle-of-pie';
 import { colorKeys, isColorKey } from './colors/colorOrder.js';
+import {
+    ANY_COLOR_MANA_PATTERN,
+    ANY_TYPE_MANA_PATTERN
+} from './anyColorMana.js';
 
 const addMana = Query.compile({
     kind: 'AddManaEffect',
@@ -8,8 +12,6 @@ const addMana = Query.compile({
 });
 const manaSymbol = /\{([^{}]+)\}/g;
 const COLORLESS_MANA = 'C';
-const anyColor = /\b(?:any (?:one )?color|any combination of colors|chosen color)\b/i;
-const anyType = /\b(?:any (?:one )?type|any combination of (?:mana )?types)\b/i;
 const basicLandMana = new Map([
     ['Plains', 'W'], ['Island', 'U'], ['Swamp', 'B'], ['Mountain', 'R'], ['Forest', 'G']
 ]);
@@ -24,11 +26,11 @@ function isProducedSymbol(symbol) {
 
 function effectMana(effect) {
     const { mana } = effect;
-    if (anyType.test(mana)) return [...colorSymbols(), COLORLESS_MANA];
+    if (ANY_TYPE_MANA_PATTERN.test(mana)) return [...colorSymbols(), COLORLESS_MANA];
     const matches = mana.matchAll(manaSymbol);
     const symbols = Array.from(matches, match => match[1].toUpperCase())
         .filter(isProducedSymbol);
-    if (anyColor.test(mana)) symbols.push(...colorSymbols());
+    if (ANY_COLOR_MANA_PATTERN.test(mana)) symbols.push(...colorSymbols());
     return symbols;
 }
 

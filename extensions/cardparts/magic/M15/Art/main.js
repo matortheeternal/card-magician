@@ -29,6 +29,8 @@ export default class ArtModule extends CardMagicianModule {
     }
 
     getDefaultColorImage(card, colorCount) {
+        if (card.colorIdentity?.hasAnyColorSource?.())
+            return this.defaultImage('m');
         const colors = card.colorIdentity?.colors || [];
         if (colorCount === 0)
             return this.defaultImage(card.isLand?.() ? 'l' : 'c');

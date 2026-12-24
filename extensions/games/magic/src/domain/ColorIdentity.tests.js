@@ -93,3 +93,99 @@ describe('custom colors', () => {
         expect(hybrid.colors.map(color => color.char)).toEqual(['w', 'o']);
     });
 });
+
+describe('any-color lands', () => {
+    function land(rulesText, extra = {}) {
+        const face = { superType: 'Land', rulesText, ...extra };
+        return { face, identity: ColorIdentity.fromCardFace(face) };
+    }
+
+    const goldWordings = [
+        '{T}: Add one mana of any color.',
+        '{T}: Add three mana of any one color.',
+        '{5}, {T}: Add five mana in any combination of colors.',
+        '{T}: Add one mana of the chosen color.',
+        '{T}: Add {B} or one mana of the chosen color.',
+        '{T}: Add one mana of any color that a land an opponent controls could produce.',
+        '{T}: Add one mana of any type that a land you control could produce.',
+    ];
+
+    for (const rulesText of goldWordings) {
+        it(`treats "${rulesText}" as a gold land without an indicator`, () => {
+            const { face, identity } = land(rulesText);
+            expect(identity.isMulticolor()).toBeTrue();
+            expect(identity.colorKey(face)).toBe('m');
+            expect(identity.isHybrid()).toBeFalse();
+            expect(identity.indicatorColors).toEqual([]);
+        });
+    }
+
+    it('keeps commander color identity colorless for any-color lands', () => {
+        const city = { superType: 'Land', rulesText: '{T}: Add one mana of any color.' };
+        expect(ColorIdentity.commanderColors(city)).toEqual([]);
+        const gate = {
+            superType: 'Land',
+            rulesText: '{T}: Add {B} or one mana of the chosen color.'
+        };
+        expect(ColorIdentity.commanderColors(gate)).toEqual(['b']);
+    });
+
+    it('does not mark nonlands as multicolor from any-color mana abilities', () => {
+        const rock = {
+            superType: 'Artifact',
+            rulesText: '{T}: Add one mana of any color.'
+        };
+        const identity = ColorIdentity.fromCardFace(rock);
+        expect(identity.isMulticolor()).toBeFalse();
+        expect(identity.colorKey(rock)).toBe('a');
+    });
+
+    const nonGoldLandWordings = [
+        '{T}: Create a Treasure token. (It\'s an artifact with '
+            + '"{T}, Sacrifice this token: Add one mana of any color.")',
+        'You may spend mana as though it were mana of any color.',
+        '{T}: Add {C}. You may spend mana as though it were mana of any color.',
+        '{T}: Add {C}, and you may spend it as though it were mana of any color.',
+        'As this land enters, choose a color.\n'
+            + 'Creatures you control have protection from the chosen color.',
+        '{T}: Create a 0/1 token with "{T}: Add one mana of any color."',
+        'Permanents you control have “{T}: Add two mana of any one color.”',
+        '{T}: Add {C}.',
+        '{T}, Pay 1 life, Sacrifice this land: Search your library for a Plains '
+            + 'or Island card, put it onto the battlefield, then shuffle.',
+    ];
+
+    for (const rulesText of nonGoldLandWordings) {
+        it(`keeps non-any-color land wording colorless: "${rulesText}"`, () => {
+            const { face, identity } = land(rulesText);
+            expect(identity.isMulticolor()).toBeFalse();
+            expect(identity.colorKey(face)).toBe('c');
+            expect(identity.hasAnyColorSource()).toBeFalse();
+        });
+    }
+
+    it('keeps named-color and basic lands unchanged', () => {
+        const dual = land('{T}: Add {W} or {U}.');
+        expect(dual.identity.colors.map(c => c.char)).toEqual(['w', 'u']);
+        expect(dual.identity.hasAnyColorSource()).toBeFalse();
+        const forest = land('', { superType: 'Basic Land', subType: 'Forest' });
+        expect(forest.identity.colorKey(forest.face)).toBe('g');
+        expect(forest.identity.isMulticolor()).toBeFalse();
+    });
+
+    it('lets an explicit color override win over any-color detection', () => {
+        const colorless = land('{T}: Add one mana of any color.', {
+            colorOverride: ['c']
+        });
+        expect(colorless.identity.isMulticolor()).toBeFalse();
+        expect(colorless.identity.isColorless()).toBeTrue();
+        expect(colorless.identity.colorKey(colorless.face)).toBe('c');
+
+        const green = land('{T}: Add one mana of any color.', {
+            colorOverride: ['g']
+        });
+        expect(green.identity.isMulticolor()).toBeFalse();
+        expect(green.identity.colorKey(green.face)).toBe('g');
+        expect(green.identity.indicatorColors.map(c => c.char)).toEqual(['g']);
+    });
+});

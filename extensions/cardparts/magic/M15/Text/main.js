@@ -13,6 +13,12 @@ const L = localize('module-M15-text');
 const SENTENCE_PUNCTUATION = /[.;:!?]/;
 const MAX_SHORT_LINES = 2;
 
+function colorIdentitySignature(identity) {
+    if (!identity) return '';
+    const colors = identity.colors.map(color => color.char).join('');
+    return `${colors}:${identity.isMulticolor()}:${identity.isHybrid()}`;
+}
+
 function computeMutateStyle(card) {
     const usesMutateLayout = card.isMutate?.() || card.isPathbound?.();
     return usesMutateLayout ? 'standard' : 'disabled';
@@ -108,10 +114,13 @@ export default class TextModule extends CardMagicianModule {
             structureConverters: this.structureConverters,
             lineConverters: this.lineConverters
         });
-        const oldColors = card.colorIdentity?.colors || [];
-        card.colorIdentity?.addColorSource('text', textSymbols, !card.isLand());
-        const newColors = card.colorIdentity?.colors || [];
-        const colorIdentityChanged = oldColors.join('') !== newColors.join('');
+        const oldIdentity = colorIdentitySignature(card.colorIdentity);
+        const anyColor = activeGame.ColorIdentity.addsAnyColorMana(card.rulesText);
+        card.colorIdentity?.addColorSource(
+            'text', textSymbols, !card.isLand(), anyColor
+        );
+        const newIdentity = colorIdentitySignature(card.colorIdentity);
+        const colorIdentityChanged = oldIdentity !== newIdentity;
         changed(card, [
             'rulesHTML',
             ...(colorIdentityChanged ? ['colorIdentity'] : [])

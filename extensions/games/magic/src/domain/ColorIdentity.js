@@ -1,6 +1,7 @@
 import { isArtifact, isLand, getImplicitLandSymbols } from './cardTraits/cardTypes.js';
 import { ActivationCost, ManaCost } from 'mana-scribe';
 import { colorKeys, isColorKey } from './colors/colorOrder.js';
+import { addsAnyColorMana } from './anyColorMana.js';
 
 const MANA_SYMBOL_PATTERN = /{[^{}]+}/g;
 const REMINDER_TEXT_PATTERN = /\([^()]*\)/g;
@@ -30,14 +31,24 @@ export default class ColorIdentity {
         this.colors = [];
     }
 
+    static addsAnyColorMana(rulesText) {
+        return addsAnyColorMana(rulesText);
+    }
+
     static fromCardFace(cardFace, { includeOverride = true } = {}) {
         const identity = new this();
         const manaSymbols = getManaCostSymbols(cardFace.manaCost);
         if (manaSymbols.length)
             identity.addColorSource('card', manaSymbols);
         identity.addColorSource('type', getImplicitLandSymbols(cardFace));
-        if (cardFace.rulesText && isLand(cardFace))
-            identity.addColorSource('text', getTextSymbols(cardFace.rulesText));
+        if (cardFace.rulesText && isLand(cardFace)) {
+            identity.addColorSource(
+                'text',
+                getTextSymbols(cardFace.rulesText),
+                false,
+                addsAnyColorMana(cardFace.rulesText)
+            );
+        }
         if (includeOverride && cardFace.colorOverride)
             identity.setOverride(cardFace.colorOverride.join(''));
         return identity;
@@ -93,12 +104,20 @@ export default class ColorIdentity {
         }, []);
     }
 
-    addColorSource(key, symbols, commanderOnly = false) {
+    addColorSource(key, symbols, commanderOnly = false, anyColor = false) {
         this.colorSources[key] = {
             commanderOnly,
-            symbols
+            symbols,
+            anyColor: !commanderOnly && Boolean(anyColor)
         };
         this.colors = this.getColors();
+    }
+
+    hasAnyColorSource() {
+        if (this.override) return false;
+        return Object.values(this.colorSources).some(
+            src => !src.commanderOnly && src.anyColor
+        );
     }
 
     setOverride(str) {
@@ -108,11 +127,13 @@ export default class ColorIdentity {
 
     isColorless() {
         if (this.override && this.override.includes('c')) return true;
+        if (this.isMulticolor()) return false;
         return this.colors.length === 0;
     }
 
     isMulticolor() {
         if (this.override && this.override.includes('m')) return true;
+        if (this.hasAnyColorSource()) return true;
         return (this.colors.length > 2) || (
             (this.colors.length === 2)
             && !this.isHybrid()
@@ -121,6 +142,7 @@ export default class ColorIdentity {
 
     isHybrid() {
         if (this.override && this.override.includes('h')) return true;
+        if (this.hasAnyColorSource()) return false;
         return (this.colors.length === 2)
             && this.colors.every(c => c.sources.hybrid && !c.sources.normal);
     }

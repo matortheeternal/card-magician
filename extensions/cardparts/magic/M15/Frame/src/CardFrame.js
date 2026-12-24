@@ -175,10 +175,14 @@ export default class CardFrame {
         );
     }
 
+    isTwoColor(card) {
+        return card.colorIdentity?.colors?.length === 2
+            && !card.colorIdentity?.hasAnyColorSource?.();
+    }
+
     resolveColored(folder, card, options = {}) {
         options = {...defaultColoredOptions, ...options};
-        const colors = card.colorIdentity.colors;
-        return colors.length === 2
+        return this.isTwoColor(card)
             ? this.resolveHybridColored(folder, card, options)
             : this.resolveColorKey(folder, card.getCardColorKey(), options);
     }
@@ -194,7 +198,7 @@ export default class CardFrame {
         return Boolean(this.blendMaskFolder)
             && this.isLand
             && this.card.hybridBlendStyle !== 'hybrid'
-            && this.card.colorIdentity?.colors?.length === 2;
+            && this.isTwoColor(this.card);
     }
 
     get hybridBlendKey() {

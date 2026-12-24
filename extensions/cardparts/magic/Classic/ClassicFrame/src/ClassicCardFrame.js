@@ -18,7 +18,7 @@ export default class ClassicCardFrame extends CardFrame {
     get useAlphaBlend() {
         return this.card.dualLandBlend === 'alpha'
             && this.isLand
-            && this.card.colorIdentity.colors.length === 2;
+            && this.isTwoColor(this.card);
     }
 
     get alphaBlendMaskUrl() {
