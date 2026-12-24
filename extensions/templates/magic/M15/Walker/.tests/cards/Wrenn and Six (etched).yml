@@ -1,0 +1,26 @@
+front:
+  template: magic/M15/Walker
+  name: Wrenn and Six
+  manaCost:
+    __type: ManaCost
+    symbols: RG
+  superType: Legendary Planeswalker
+  subType: Wrenn
+  rulesText: |-
+    +1: Return up to one target land card from your graveyard to your hand.
+    −1: Wrenn and Six deals 1 damage to any target.
+    −7: You get an emblem with "Instant and sorcery cards in your graveyard have retrace."
+  rarity: mythic
+  illustrator: Chase Stone
+  autoCollectorNumber: '553'
+  collectorNumber: '553'
+  setCode: 2X2
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  frame: etched
+notes: 2x2/553
+tags: []
+sequence: 306

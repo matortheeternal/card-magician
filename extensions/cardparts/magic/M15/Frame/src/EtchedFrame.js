@@ -8,9 +8,9 @@ import SnowTrim from './mixins/SnowTrim.js';
 import NyxTrim from './mixins/NyxTrim.js';
 import Alias from './mixins/Alias.js';
 import PT from './mixins/PT.js';
+import EtchedLook from './mixins/EtchedLook.js';
 import hasSpecialLayout from './hasSpecialLayout.js';
 
-const STAMP_SHAPES = new Set(['round', 'triangle']);
 const INNER_CROWN_STYLES = new Set(['nyx', 'companion']);
 
 export default class EtchedFrame extends CardFrame.with(
@@ -23,6 +23,7 @@ export default class EtchedFrame extends CardFrame.with(
     NyxTrim,
     Alias,
     PT,
+    EtchedLook,
 ) {
     static matches(card) {
         return card.frame === 'etched' && !hasSpecialLayout(card);
@@ -38,11 +39,6 @@ export default class EtchedFrame extends CardFrame.with(
 
     get isBeyond() {
         return this.card.ubStyle === 'standard';
-    }
-
-    get stampShape() {
-        const shape = this.card.resolvedStamp?.backing;
-        return STAMP_SHAPES.has(shape) ? shape : 'standard';
     }
 
     /* --- COLORS --- */
@@ -72,20 +68,12 @@ export default class EtchedFrame extends CardFrame.with(
     }
 
     /* --- BORDER --- */
-    get footerOverBorder() {
-        return true;
-    }
-
     get borderMaskFilename() {
         const suffix = this.showCrown ? '_crown' : '';
         return `etched_${this.stampShape}${suffix}.webp`;
     }
 
     /* --- FRAME --- */
-    get frameId() {
-        return 'etched';
-    }
-
     get frameSubfolder() {
         const look = this.isBeyond ? 'etched beyond' : 'etched';
         return `${look}/${this.stampShape}`;

@@ -186,3 +186,142 @@ module-container[module="Stamp"] {
 .frame-borderlessDarkBox :is(.header, .type-line, .text) {
     color: white;
 }
+
+.frame-etched {
+    .header, .type-line, .text {
+        color: white;
+    }
+
+    .header {
+        height: 34px;
+        padding-top: 3px;
+        padding-bottom: 4px;
+    }
+
+    .type-line {
+        margin: 0 3px 4px;
+    }
+
+    module-container[module="Art"] {
+        min-height: 0;
+        margin: 0;
+        border: none;
+        overflow: visible;
+
+        crop-image, img {
+            display: block;
+            position: absolute;
+            left: 11px;
+            top: 2px;
+            width: 324px;
+            height: 240px;
+        }
+    }
+
+    &.walker-tall module-container[module="Art"] :is(crop-image, img) {
+        height: 204px;
+    }
+
+    module-container[module="Text"] {
+        z-index: 1;
+        background-color: transparent;
+    }
+
+    &.walker-normal module-container[module="Text"] {
+        height: 150px;
+        margin-top: 1.7px;
+    }
+
+    &.walker-tall module-container[module="Text"] {
+        height: 185px;
+        margin-top: 2.5px;
+    }
+
+    module-container[module="Name"] {
+        position: relative;
+        top: 0.6px;
+    }
+
+    module-container[module="Cost"] {
+        position: relative;
+        top: 1.2px;
+        gap: 1.5px;
+    }
+
+    module-container[module="Loyalty"] {
+        transform: scale(1.09);
+        transform-origin: 57% 43%;
+    }
+
+    .text:not(.flag-padding) {
+        --text-bottom-inset: 12px;
+        --loyalty-cutout-height: 11px;
+    }
+
+    &.walker-normal .text:not(.flag-padding) {
+        --text-bottom-inset: 10px;
+        --loyalty-cutout-height: 11px;
+    }
+
+    .rules-text > div:first-of-type {
+        padding-top: var(--chop-top);
+        border-top-right-radius: 4px;
+        background-image:
+            var(--walker-ability-bottom-bg),
+            var(--walker-ability-base-bg),
+            var(--walker-ability-base-bg);
+        background-position:
+            31px calc(100% + 8px),
+            33px 0,
+            31px 2px;
+        background-size:
+            var(--walker-stripe-width) 20px,
+            calc(var(--walker-stripe-width) - 2px) calc(100% - 12px),
+            2px calc(100% - 14px);
+    }
+
+    .rules-text:has(> div:last-of-type:nth-of-type(odd)) > div {
+        &:nth-of-type(odd) {
+            margin-top: -6px;
+            background: none;
+
+            &:not(:last-of-type) {
+                margin-bottom: -10px;
+                padding-bottom: 0;
+            }
+
+            &:not(:first-of-type) {
+                padding-top: 0;
+            }
+
+            &:first-of-type {
+                margin-top: 0;
+            }
+        }
+
+        &:nth-of-type(even) {
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-top: 6px;
+            padding-bottom: 4px;
+            background-image:
+                var(--walker-ability-top-bg),
+                var(--walker-ability-bottom-bg),
+                var(--walker-ability-base-bg);
+            background-position:
+                31px -7px,
+                31px calc(100% + 8px),
+                31px 11px;
+            background-repeat: no-repeat;
+            background-size:
+                var(--walker-stripe-width) 18px,
+                var(--walker-stripe-width) 20px,
+                var(--walker-stripe-width) calc(100% - 23px);
+        }
+    }
+
+    .footer {
+        left: -1px;
+        top: -1px;
+    }
+}

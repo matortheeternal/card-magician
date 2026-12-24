@@ -1,0 +1,26 @@
+front:
+  template: magic/M15/Walker
+  name: Liliana, the Last Hope
+  manaCost:
+    __type: ManaCost
+    symbols: 1BB
+  superType: Legendary Planeswalker
+  subType: Liliana
+  rulesText: |-
+    +1: Up to one target creature gets -2/-1 until your next turn.
+    −2: Mill two cards, then you may return a creature card from your graveyard to your hand.
+    −7: You get an emblem with "At the beginning of your end step, create X 2/2 black Zombie creature tokens, where X is two plus the number of Zombies you control."
+  rarity: mythic
+  illustrator: Jaime Jones
+  autoCollectorNumber: '440'
+  collectorNumber: '440'
+  setCode: 2X2
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '3'
+  frame: etched
+notes: 2x2/440
+tags: []
+sequence: 305

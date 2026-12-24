@@ -1,0 +1,29 @@
+front:
+  template: magic/M15/Walker
+  name: Commodore Guff
+  manaCost:
+    __type: ManaCost
+    symbols: 1URW
+  superType: Legendary Planeswalker
+  subType: Guff
+  rulesText: |-
+    At the beginning of your end step, put a loyalty counter on another target planeswalker you control.
+    +1: Create a 1/1 red Wizard creature token with "{T}: Add {R}. Spend this mana only to cast a planeswalker spell."
+    −3: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.
+    Commodore Guff can be your commander.
+  rarity: mythic
+  illustrator: Matt Stewart
+  autoCollectorNumber: '781'
+  collectorNumber: '0781'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '5'
+  frame: etched
+  otherFrameOptions:
+    tall: true
+notes: cmm/781
+tags: []
+sequence: 304

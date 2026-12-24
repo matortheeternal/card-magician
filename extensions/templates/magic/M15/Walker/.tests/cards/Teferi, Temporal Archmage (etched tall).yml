@@ -1,0 +1,29 @@
+front:
+  template: magic/M15/Walker
+  name: Teferi, Temporal Archmage
+  manaCost:
+    __type: ManaCost
+    symbols: 4UU
+  superType: Legendary Planeswalker
+  subType: Teferi
+  rulesText: |-
+    +1: Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.
+    −1: Untap up to four target permanents.
+    −10: You get an emblem with "You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant."
+    Teferi, Temporal Archmage can be your commander.
+  rarity: rare
+  illustrator: Tyler Jacobson
+  autoCollectorNumber: '500'
+  collectorNumber: '0500'
+  setCode: CMM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '5'
+  frame: etched
+  otherFrameOptions:
+    tall: true
+notes: cmm/500
+tags: []
+sequence: 303

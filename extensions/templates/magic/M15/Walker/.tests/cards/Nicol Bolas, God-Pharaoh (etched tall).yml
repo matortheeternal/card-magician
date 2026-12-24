@@ -1,0 +1,29 @@
+front:
+  template: magic/M15/Walker
+  name: Nicol Bolas, God-Pharaoh
+  manaCost:
+    __type: ManaCost
+    symbols: 4UBR
+  superType: Legendary Planeswalker
+  subType: Bolas
+  rulesText: |-
+    +2: Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.
+    +1: Each opponent exiles two cards from their hand.
+    −4: Nicol Bolas, God-Pharaoh deals 7 damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.
+    −12: Exile each nonland permanent your opponents control.
+  rarity: mythic
+  illustrator: Raymond Swanland
+  autoCollectorNumber: '530'
+  collectorNumber: '530'
+  setCode: 2X2
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  loyalty: '7'
+  frame: etched
+  otherFrameOptions:
+    tall: true
+notes: 2x2/530
+tags: []
+sequence: 307

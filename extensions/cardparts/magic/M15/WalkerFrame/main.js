@@ -4,12 +4,21 @@ import isNotched from '../Frame/src/isNotched.js';
 import WalkerFrame from './src/WalkerFrame.js';
 import BorderlessWalkerFrame from './src/BorderlessWalkerFrame.js';
 import DarkBoxWalkerFrame from './src/DarkBoxWalkerFrame.js';
+import EtchedWalkerFrame from './src/EtchedWalkerFrame.js';
 
 const L = localize('module-M15-walker-frame');
 
 export default class WalkerFrameModule extends FrameModule {
     static createOptions() {
         return [{
+            id: 'frame',
+            type: 'select',
+            label: L`Frame`,
+            options: [
+                autoOption(() => 'standard'),
+                { id: 'etched', name: L`Etched` },
+            ]
+        }, {
             id: 'artSize',
             type: 'select',
             label: L`Art Size`,
@@ -33,7 +42,12 @@ export default class WalkerFrameModule extends FrameModule {
     async init(card) {
         await super.init(card);
         card.isTall = () => card.otherFrameOptions?.tall;
-        card.frames = [BorderlessWalkerFrame, DarkBoxWalkerFrame, WalkerFrame];
+        card.frames = [
+            EtchedWalkerFrame,
+            BorderlessWalkerFrame,
+            DarkBoxWalkerFrame,
+            WalkerFrame,
+        ];
     }
 
     get cardClasses() {
