@@ -115,7 +115,9 @@ A geometry file pairs renders with scans of the same card, and lists landmarks.
 Include landmarks for: all four frame edges; top and bottom of the name bar, art window,
 type bar and text box; left and right of the art window and text box; cap top, baseline
 and left edge of the name and type line; the left edge of the rules text; the
-power/toughness box; and the first line of the collector info.
+power/toughness box; top, bottom and right edge of the casting cost; top and bottom of the
+security stamp; and every footer line, including the copyright line on a card with a
+power/toughness box. What has no landmark is what ends up wrong.
 
 Rules that earlier work learned the hard way:
 
@@ -208,6 +210,10 @@ Rules:
 - **Join images along frame lines with a shaped mask**, never with a rectangular crop. A
   crop leaves a visible seam where the two shades meet.
 - A cutout has edges about one pixel wide. Only a deliberate fade is soft.
+- **Look at how print changes from one color to the other** on two-color cards. Many
+  spotlights use a splatter, tear or brush edge instead of a fade. Card Conjurer packs often
+  ship that edge as `rightHalf.png` or `maskRightHalf.png`; use its alpha for the frame, the
+  crown and the stamp notch.
 - Two layers that meet should share one mask, so no gap or double edge can appear.
 
 ### Check them
@@ -295,7 +301,8 @@ look at the **whole edge** of every bar, not only at the measured positions:
 | Card | Look for |
 |---|---|
 | Two-color gold | Slivers of gold or grey beside colored pinlines; bars and text box in the right color |
-| Hybrid | A clean transition; correct color order |
+| Hybrid | A clean transition; correct color order; bars and power/toughness box in the color print uses, which can be artifact grey or land beige |
+| Longest casting cost printed | Symbols clear of the name or masthead |
 | Artifact and colored artifact | Grey only where print has it |
 | Land, and land with a color | Land files used; no jump in size or texture |
 | Enchantment, snow or vehicle, if trims are offered | Shapes from another frame in the trim; doubled lines |
@@ -338,7 +345,8 @@ name, version and option mapping in the hand-off instead.
 
 Each template has a `.tests` project with real cards. Copy `Tests.cmproj` and one card from
 the closest template. Every card needs a fixed `collectorNumber` and should use the
-template's current `id`. Use a printed card with its printed text wherever one exists.
+template's current `id`. Use a printed card wherever one exists, with the wording and
+italics on the scan. Current rules text often differs, and then wraps differently.
 
 Include one card for each code path, not for each color. A typical spotlight template needs:
 
