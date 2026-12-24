@@ -1,12 +1,17 @@
-import stampKinds from './stampKinds.js';
+import stampKinds, { stampKindsWithDesigns } from './stampKinds.js';
 import stampBehaviors from './stampBehaviors.js';
 import stampMasks from './masks/stampMasks.js';
 
+const L = localize('game-magic-stamps');
 const RARE_RARITIES = new Set(['rare', 'mythic', 'special']);
 const DEFAULT_KIND_ID = 'standard';
 
 function artKey(stamp) {
     return `${stamp.image?.imageUrl}|${stamp.mask}`;
+}
+
+function finishedKindId(kind, finish) {
+    return finish === 'flat' ? kind.canonId ?? kind.id : kind.id;
 }
 
 export default class CardStamps {
@@ -82,7 +87,19 @@ export default class CardStamps {
     }
 
     get kinds() {
-        return [...stampKinds, ...this.customKinds];
+        return [...stampKindsWithDesigns, ...this.customKinds];
+    }
+
+    menuOption(kind, toOption) {
+        if (!kind.designs) return toOption(kind);
+        return {
+            id: `${kind.id}-designs`,
+            name: kind.name,
+            items: [
+                { ...toOption(kind), name: L`Canon` },
+                ...kind.designs.map(toOption)
+            ]
+        };
     }
 
     findKind(id) {
@@ -105,6 +122,6 @@ export default class CardStamps {
         const behavior = this.findBehavior(project.stampBehavior);
         const finish = behavior.finishFor(RARE_RARITIES.has(rarity));
         if (!finish) return null;
-        return this.stampId(this.defaultKind(project).id, finish);
+        return this.stampId(finishedKindId(this.defaultKind(project), finish), finish);
     }
 }
