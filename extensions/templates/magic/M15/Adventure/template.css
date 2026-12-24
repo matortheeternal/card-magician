@@ -129,6 +129,15 @@ div .type-line {
     padding-right: 8px;
 }
 
+.frame-book-edges .left {
+    margin-top: -0.5px;
+}
+
+.frame-book-edges .right {
+    margin-top: 2px;
+    padding-left: 13px;
+}
+
 .left .header {
     padding: 0;
     height: 22px;

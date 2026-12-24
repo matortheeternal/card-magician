@@ -30,6 +30,7 @@ async function loadFrames() {
         import('./DevoidFrame.js'),
         import('../../WalkerFrame/src/WalkerFrame.js'),
         import('../../AdventureFrame/src/AdventureFrame.js'),
+        import('../../AdventureFrame/src/AdventureFlatFrame.js'),
         import('../../AftermathFrame/src/AftermathFrame.js'),
         import('../../TokenFrame/src/TokenFrame.js'),
     ]);
@@ -47,6 +48,7 @@ describe('stamp arches', () => {
     let DevoidFrame;
     let WalkerFrame;
     let AdventureFrame;
+    let AdventureFlatFrame;
     let AftermathFrame;
     let TokenFrame;
 
@@ -63,6 +65,7 @@ describe('stamp arches', () => {
             DevoidFrame,
             WalkerFrame,
             AdventureFrame,
+            AdventureFlatFrame,
             AftermathFrame,
             TokenFrame,
         ] = await loadFrames();
@@ -102,8 +105,8 @@ describe('stamp arches', () => {
         const shared = 'Frame/assets/element/stamp/round';
         expect(backingFolder(AdventureFrame)).toBe(own);
         expect(backingFolder(AdventureFrame, FACES.back)).toBe(`${own}/back`);
-        expect(backingFolder(AdventureFrame, { pageStyle: 'name_flat' })).toBe(shared);
-        expect(backingFolder(AdventureFrame, { pageStyle: 'name_omen', ...FACES.front }))
+        expect(backingFolder(AdventureFlatFrame)).toBe(shared);
+        expect(backingFolder(AdventureFlatFrame, FACES.front))
             .toBe(`${shared}/front`);
     });
 

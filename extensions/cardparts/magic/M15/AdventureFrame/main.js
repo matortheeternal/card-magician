@@ -1,5 +1,6 @@
 import FrameModule from '../Frame/main.js';
 import AdventureFrame from './src/AdventureFrame.js';
+import AdventureFlatFrame from './src/AdventureFlatFrame.js';
 import AdventureSpotlightFrame from './src/AdventureSpotlightFrame.js';
 import AdventureBorderlessFrame from './src/AdventureBorderlessFrame.js';
 import AdventureBorderlessDarkFrame from './src/AdventureBorderlessDarkFrame.js';
@@ -46,6 +47,7 @@ export default class AdventureFrameModule extends FrameModule {
             AdventureSpotlightFrame,
             AdventureBorderlessDarkFrame,
             AdventureBorderlessFrame,
+            AdventureFlatFrame,
             AdventureFrame
         ];
     }
