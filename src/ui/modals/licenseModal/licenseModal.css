@@ -9,7 +9,7 @@ cm-license-modal {
         padding: 0;
     }
 
-    sl-tab-group::part(nav) {
+    sl-tab-group::part(tabs) {
         padding-inline: var(--sl-spacing-x-large);
     }
 
