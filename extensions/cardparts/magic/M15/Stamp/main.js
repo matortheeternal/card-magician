@@ -9,7 +9,8 @@ export default class StampModule extends CardMagicianModule {
             type: 'nested-menu',
             label: L`Stamp`,
             options: makeStampOptions(),
-            default: 'autodetect'
+            default: 'autodetect',
+            load: ({ cardStamp }) => activeGame.stamps.replaceRetired(cardStamp)
         }];
     }
 

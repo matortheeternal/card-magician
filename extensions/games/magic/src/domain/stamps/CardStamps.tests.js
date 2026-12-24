@@ -13,9 +13,8 @@ describe('Card stamps', () => {
     });
 
     it('holostamps only rares by default', () => {
-        expect(defaultStamp({}, 'common', 'uncommon')).toEqual([null, null]);
-        expect(defaultStamp({}, 'rare', 'mythic', 'special'))
-            .toEqual(Array(3).fill('standard-rabbit'));
+        expect(defaultStamp({}, 'common', 'uncommon', 'rare', 'mythic', 'special'))
+            .toEqual([null, null, 'standard', 'standard', 'standard']);
     });
 
     it('applies the project stamp behavior and default stamp', () => {
@@ -27,26 +26,14 @@ describe('Card stamps', () => {
         expect(defaultStamp({ stampBehavior: 'none' }, 'rare')).toEqual([null]);
     });
 
-    it('uses a design for holostamps and its canon stamp for flatstamps', () => {
-        const project = {
-            stampBehavior: 'raresHoloOthersFlat', defaultStamp: 'universes-beyond-rabbit'
-        };
-        expect(defaultStamp(project, 'common', 'rare'))
-            .toEqual(['flat/universes-beyond', 'universes-beyond-rabbit']);
-    });
-
-    it('groups a stamp with its designs in menus', () => {
-        const toOption = ({ id, name }) => ({ id, name });
-        const [standard, , acorn] = stamps.builtInKinds
-            .map(kind => stamps.menuOption(kind, toOption));
-        expect(standard.name).toBe('Standard');
-        expect(standard.items.map(({ id, name }) => [id, name])).toEqual([
-            ['standard-rabbit', 'Rabbit'],
-            ['standard', 'Canon'],
-            ['standard-top-hat', 'Top Hat'],
-            ['standard-cm', 'CM']
-        ]);
-        expect(acorn).toEqual({ id: 'acorn', name: 'Acorn' });
+    it('replaces retired stamps with the standard stamp', () => {
+        const ids = [
+            'alchemy', 'flat/alchemy-old', 'universes-beyond-cm', 'heart', undefined
+        ];
+        expect(ids.map(id => stamps.replaceRetired(id)))
+            .toEqual([
+                'standard', 'flat/standard', 'universes-beyond', 'heart', undefined
+            ]);
     });
 
     function redImageUrl() {
@@ -94,8 +81,8 @@ describe('Card stamps', () => {
             .toEqual(['custom_owl']);
     });
 
-    it('falls back to the rabbit stamp when the default stamp is missing', () => {
+    it('falls back to the standard stamp when the default stamp is missing', () => {
         expect(defaultStamp({ defaultStamp: 'custom_deleted' }, 'rare'))
-            .toEqual(['standard-rabbit']);
+            .toEqual(['standard']);
     });
 });

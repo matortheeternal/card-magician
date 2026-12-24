@@ -3,7 +3,8 @@ import CustomManaSymbols from './symbols/custom/CustomManaSymbols.js';
 import loadDataUrl from './symbols/art/loadDataUrl.js';
 import CardStamps from './stamps/CardStamps.js';
 import BorderColors from './borders/BorderColors.js';
-import { stampKindsWithDesigns } from './stamps/stampKinds.js';
+import stampKinds from './stamps/stampKinds.js';
+import { retiredStampIds } from './stamps/retiredStamps.js';
 import { collectionReferences } from './references/referenceRegistry.js';
 import { updateCustomColorStyles } from '../ui/customColorStyles.js';
 
@@ -63,7 +64,9 @@ export default class MagicProjectCollections {
             next: tryCount => `Custom Stamp`
                 + (tryCount <= 1 ? '' : ` ${tryCount}`),
             create: name => ({ name, mask: 'oval', backing: 'round' }),
-            reservedNames: () => stampKindsWithDesigns.map(kind => kind.id),
+            reservedNames: () => [
+                ...stampKinds.map(kind => kind.id), ...retiredStampIds
+            ],
             onRename: this.referenceRenamer('stamps')
         });
         this.game.customStampManager = manager;

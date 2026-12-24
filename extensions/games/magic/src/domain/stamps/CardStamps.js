@@ -1,17 +1,13 @@
-import stampKinds, {
-    DEFAULT_STAMP_KIND_ID, stampKindsWithDesigns
-} from './stampKinds.js';
+import stampKinds from './stampKinds.js';
+import { replaceRetiredStamp } from './retiredStamps.js';
 import stampBehaviors from './stampBehaviors.js';
 import stampMasks from './masks/stampMasks.js';
 
 const RARE_RARITIES = new Set(['rare', 'mythic', 'special']);
+const DEFAULT_KIND_ID = 'standard';
 
 function artKey(stamp) {
     return `${stamp.image?.imageUrl}|${stamp.mask}`;
-}
-
-function finishedKindId(kind, finish) {
-    return finish === 'flat' ? kind.canonId ?? kind.id : kind.id;
 }
 
 export default class CardStamps {
@@ -87,16 +83,7 @@ export default class CardStamps {
     }
 
     get kinds() {
-        return [...stampKindsWithDesigns, ...this.customKinds];
-    }
-
-    menuOption(kind, toOption) {
-        if (!kind.designs) return toOption(kind);
-        return {
-            id: `${kind.id}-designs`,
-            name: kind.name,
-            items: kind.designs.map(toOption)
-        };
+        return [...stampKinds, ...this.customKinds];
     }
 
     findKind(id) {
@@ -111,15 +98,18 @@ export default class CardStamps {
         return finish === 'flat' ? `flat/${kindId}` : kindId;
     }
 
+    replaceRetired(id) {
+        return replaceRetiredStamp(id);
+    }
+
     defaultKind(project) {
-        return this.findKind(project.defaultStamp)
-            ?? this.findKind(DEFAULT_STAMP_KIND_ID);
+        return this.findKind(project.defaultStamp) ?? this.findKind(DEFAULT_KIND_ID);
     }
 
     defaultStampId(project, rarity) {
         const behavior = this.findBehavior(project.stampBehavior);
         const finish = behavior.finishFor(RARE_RARITIES.has(rarity));
         if (!finish) return null;
-        return this.stampId(finishedKindId(this.defaultKind(project), finish), finish);
+        return this.stampId(this.defaultKind(project).id, finish);
     }
 }
