@@ -86,6 +86,7 @@ export class TestApplication {
         const { binary, args } = this.launchConfiguration;
         this.child = spawn(binary, args, {
             cwd: root, detached: process.platform !== 'win32',
+            env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined },
             stdio: ['ignore', 'pipe', 'pipe']
         });
         this.closed = new Promise(resolve => { this.child.once('close', resolve); });
