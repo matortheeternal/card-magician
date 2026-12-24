@@ -39,7 +39,9 @@ export default class FaceSymbolModule extends CardMagicianModule {
         watch(card, ['colorIdentity', 'superType', 'parent'],
               () => changed(this.faceSymbolField, '')
         );
-        watch(card, ['faceSymbol', 'parent'], () => this.updateFaceSymbol(card));
+        watch(card, ['faceSymbol', 'colorIdentity', 'superType', 'parent'],
+              () => this.updateFaceSymbol(card)
+        );
     }
 
     render(card) {
