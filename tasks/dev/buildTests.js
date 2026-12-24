@@ -4,6 +4,7 @@ import path from 'path';
 import { getSourceFiles, getPlatformAliases } from './buildHelpers.js';
 import { getApplicationEntry } from './buildApp.js';
 import { findGameTests } from './findGameTests.js';
+import { emptyNoticesPlugin } from './thirdPartyNoticesPlugin.js';
 
 const jasmineFiles = [
     'jasmine.js',
@@ -35,6 +36,7 @@ async function buildJs(filename, bundle, { minify, target }) {
             sourcefile: `bundle-${filename}`
         },
         alias: getPlatformAliases(target),
+        plugins: [emptyNoticesPlugin],
         bundle: true,
         keepNames: true,
         outfile: `resources/tests/${filename}`,
