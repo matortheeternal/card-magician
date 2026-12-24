@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'path';
 import { getSourceFiles, getPlatformAliases } from './buildHelpers.js';
 import { shoelaceIcons } from './shoelaceIcons.js';
+import { thirdPartyNoticesPlugin } from './thirdPartyNoticesPlugin.js';
 
 function isApplicationCode(file) {
     return file.endsWith('.js')
@@ -38,6 +39,7 @@ async function buildJs({ minify, sourcemap, target, outdir }) {
             sourcefile: 'main.js'
         },
         alias: getPlatformAliases(target),
+        plugins: [thirdPartyNoticesPlugin(target)],
         bundle: true,
         outfile: path.join(outdir, 'js/main.js'),
         keepNames: true,
