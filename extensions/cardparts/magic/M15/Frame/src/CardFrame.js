@@ -175,9 +175,16 @@ export default class CardFrame {
         );
     }
 
+    addsAnyColor(card) {
+        return Boolean(card.colorIdentity?.hasAnyColorSource?.());
+    }
+
     isTwoColor(card) {
-        return card.colorIdentity?.colors?.length === 2
-            && !card.colorIdentity?.hasAnyColorSource?.();
+        return card.colorIdentity?.colors?.length === 2 && !this.addsAnyColor(card);
+    }
+
+    get isWithoutColor() {
+        return !this.card.colorIdentity?.colors?.length && !this.addsAnyColor(this.card);
     }
 
     resolveColored(folder, card, options = {}) {

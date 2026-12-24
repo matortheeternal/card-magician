@@ -100,4 +100,17 @@ describe('CardFrame two-color edge', () => {
         expect(coordinates).toEqual([0, 0.4, 0, 0.6]);
         expect(splitMasks(context)).toEqual([]);
     });
+
+    it('takes cards that add any color for neither colorless nor two-color', () => {
+        const frameFor = (colors, addsAnyColor) => new CardFrame({
+            colorIdentity: { colors, hasAnyColorSource: () => addsAnyColor }
+        });
+        const pair = [{ char: 'w' }, { char: 'u' }];
+        expect(frameFor([], false).isWithoutColor).toBeTrue();
+        expect(frameFor([], true).isWithoutColor).toBeFalse();
+        for (const addsAnyColor of [true, false]) {
+            const frame = frameFor(pair, addsAnyColor);
+            expect(frame.isTwoColor(frame.card)).toBe(!addsAnyColor);
+        }
+    });
 });

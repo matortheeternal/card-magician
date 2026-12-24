@@ -1,7 +1,6 @@
 const BookmarkStripeMixin = {
     get showBookmarkStripe() {
-        const colors = this.card.colorIdentity.colors;
-        return colors.length === 2;
+        return this.isTwoColor(this.card);
     },
 
     async resolveBookmarkStripe() {

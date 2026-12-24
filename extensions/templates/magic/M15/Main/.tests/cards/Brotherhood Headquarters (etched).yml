@@ -1,11 +1,5 @@
 front:
   template: magic/M15/Main
-  colorOverride:
-  - w
-  - u
-  - b
-  - r
-  - g
   name: Brotherhood Headquarters
   alias: ''
   manaCost:

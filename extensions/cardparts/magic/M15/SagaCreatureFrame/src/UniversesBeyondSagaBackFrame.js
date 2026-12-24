@@ -27,7 +27,7 @@ export default class UniversesBeyondSagaBackFrame extends SagaCreatureFrame.with
     coloredBlend(folder, card, options) {
         const image = super.coloredBlend(folder, card, options);
         const { colors } = card.colorIdentity;
-        if (folder !== this.frameFolder || colors.length !== 2) return image;
+        if (folder !== this.frameFolder || !this.isTwoColor(card)) return image;
         const [, second] = this.getHybridOrder(card, colors[0].char, colors[1].char);
         const secondFrame = this.resolveColorKey(folder, second, options);
         return this.ctx.maskedBlend(image, secondFrame, this.bannerRightMaskUrl);

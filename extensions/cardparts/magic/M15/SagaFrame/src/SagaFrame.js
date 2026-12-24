@@ -79,7 +79,7 @@ export default class SagaFrame extends CardFrame.with(
             hasClearVariant: true
         });
         const colors = card.colorIdentity.colors;
-        if (colors.length === 2) {
+        if (this.isTwoColor(card)) {
             const [, c2] = this.getHybridOrder(card, colors[0].char, colors[1].char);
             const c2Frame = this.resolveColorKey(this.frameFolder, c2, {
                 ext: this.frameExt,

@@ -16,7 +16,7 @@ export default class BorderlessDarkFrame extends BorderlessFrame {
 
     get isDualLand() {
         if (!this.isLand || this.isArtifact) return false;
-        return this.card.colorIdentity?.colors?.length === 2;
+        return this.isTwoColor(this.card);
     }
 
     get frameLookFolder() {

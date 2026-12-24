@@ -51,12 +51,13 @@ export default class EtchedFrame extends CardFrame.with(
     }
 
     get isColorlessLand() {
-        return this.isLand && !this.colorCount;
+        return this.isLand && this.isWithoutColor;
     }
 
     get useLandHybridBlend() {
         return Boolean(this.blendMaskFolder)
             && this.isLand
+            && !this.addsAnyColor(this.card)
             && this.card.hybridBlendStyle !== 'hybrid'
             && [1, 2].includes(this.colorCount);
     }

@@ -99,7 +99,7 @@ export default class BorderlessFrame extends CardFrame.with(
     }
 
     get frameHasLandTemplates() {
-        return !this.card.colorIdentity?.colors?.length;
+        return this.isWithoutColor;
     }
 
     maskFrame(image) {

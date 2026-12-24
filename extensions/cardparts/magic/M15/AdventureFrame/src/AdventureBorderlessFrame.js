@@ -46,7 +46,7 @@ export default class AdventureBorderlessFrame extends BorderlessFrame.with(BookP
     }
 
     get isColorlessLand() {
-        return this.isLand && !this.card.colorIdentity?.colors?.length;
+        return this.isLand && this.isWithoutColor;
     }
 
     get frameHasLandTemplates() {
