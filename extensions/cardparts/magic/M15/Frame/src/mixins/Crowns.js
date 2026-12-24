@@ -35,11 +35,16 @@ const CrownMixin = {
         return this.resolveAssetPath(`mask/crown/${this.crownBlendMaskSubfolder}`);
     },
 
+    get crownColorSplitMaskUrl() {
+        return this.colorSplitMaskUrl;
+    },
+
     async resolveCrown(card) {
         if (!this.showCrown) return null;
         const image = this.topElementBlend('crown', this.crownFolder, card, {
             ext: '.webp',
             blendMaskFolder: this.crownBlendMaskFolder,
+            colorSplitMask: this.crownColorSplitMaskUrl,
             hasClearVariant: true
         });
         const maskedImg = this.applyMasks(image, this.crownMasks);

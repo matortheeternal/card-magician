@@ -138,20 +138,39 @@ export default class CardFrame {
         return null;
     }
 
+    get isVerticalHybrid() {
+        return Boolean(this.card.hybridStyle?.includes('vertical'));
+    }
+
+    get colorSplitMaskUrl() {
+        return null;
+    }
+
+    getColorSplitMask(options) {
+        if (this.isVerticalHybrid) return null;
+        return options.colorSplitMask === undefined
+            ? this.colorSplitMaskUrl
+            : options.colorSplitMask;
+    }
+
+    blendColorPair(first, second, options) {
+        const splitMask = this.getColorSplitMask(options);
+        if (splitMask) return this.ctx.maskedBlend(first, second, splitMask);
+        const blendCoords = options.blendCoords || (
+            this.isVerticalHybrid ? [0, 0.4, 0, 0.6] : [0.4, 0, 0.6, 0]
+        );
+        return this.ctx.linearBlend(first, second, ...blendCoords);
+    }
+
     resolveHybridColored(folder, card, options) {
         const color = this.getHybridColor(card, options);
         if (color) return this.resolveColorKey(folder, color, options);
         const colors = card.colorIdentity.colors;
         const [c1, c2] = this.getHybridOrder(card, colors[0].char, colors[1].char);
-        const blendCoords = options.blendCoords || (
-            this.card.hybridStyle?.includes('vertical')
-                ? [0, 0.4, 0, 0.6]
-                : [0.4, 0, 0.6, 0]
-        );
-        return this.ctx.linearBlend(
+        return this.blendColorPair(
             this.resolveColorKey(folder, c1, options),
             this.resolveColorKey(folder, c2, options),
-            ...blendCoords
+            options
         );
     }
 

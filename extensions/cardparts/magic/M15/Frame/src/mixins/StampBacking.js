@@ -9,12 +9,21 @@ const StampBackingMixin = {
         return this.resolveAssetPath(`element/stamp/${this.stampBackingSubfolder}`);
     },
 
+    get stampBackingHasLandTemplates() {
+        return true;
+    },
+
+    get stampBackingColorSplitMaskUrl() {
+        return null;
+    },
+
     async resolveStampBacking(card) {
         if (!card.resolvedStamp?.backing) return null;
         const image = this.coloredBlend(this.stampBackingFolder, card, {
             ext: '.webp',
-            hasLandTemplates: true,
+            hasLandTemplates: this.stampBackingHasLandTemplates,
             blendCoords: HYBRID_BLEND_COORDS,
+            colorSplitMask: this.stampBackingColorSplitMaskUrl,
             hasClearVariant: true
         });
         const imageUrl = typeof image === 'string' ? image : await image.publish();
