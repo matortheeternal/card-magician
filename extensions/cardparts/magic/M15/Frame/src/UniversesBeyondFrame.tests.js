@@ -68,6 +68,22 @@ function makeCard(overrides = {}) {
     };
 }
 
+const transformingFront = {
+    faceSymbol: 'front_triangle',
+    hasFaceSymbol: () => true,
+    isDFC: () => true,
+    isFrontDFC: () => true,
+    isTransform: () => true,
+};
+
+const transformingBack = {
+    faceSymbol: 'back_triangle',
+    hasFaceSymbol: () => true,
+    isDFC: () => true,
+    isBackDFC: () => true,
+    isTransform: () => true,
+};
+
 async function resolveFrameAssets(FrameClass, cardOverrides) {
     const urls = [];
     const card = makeCard(cardOverrides);
@@ -105,9 +121,64 @@ describe('UniversesBeyondFrame', () => {
         expect(UniversesBeyondFrame.matches({ ubStyle: 'auto' })).toBeFalse();
     });
 
-    it('leaves double-faced cards to the standard frame', () => {
-        const card = makeCard({ isDFC: () => true });
-        expect(UniversesBeyondFrame.matches(card)).toBeFalse();
+    it('draws a transforming front with the point and a left symbol', async () => {
+        const { urls, frame } = await resolveFrameAssets(UniversesBeyondFrame, {
+            crownStyle: 'standard',
+            ...transformingFront,
+        });
+
+        expect(urls.some(u => u.endsWith('/frame/beyond_notched/g.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/element/node/beyond/g.png'))).toBeTrue();
+        expect(urls.some(u => u.endsWith('/mask/crown/beyond_symbol.webp'))).toBeTrue();
+        expect(frame.nodeId).toBe('beyond-node');
+    });
+
+    it('draws a back with its own frame, PT box and a right symbol', async () => {
+        const { urls, frame, card } = await resolveFrameAssets(UniversesBeyondFrame, {
+            crownStyle: 'standard',
+            ...transformingBack,
+        });
+
+        const node = '/element/node/beyond_right/g.png';
+        const crownMask = '/mask/crown/beyond_right_symbol.webp';
+        expect(urls.some(u => u.endsWith('/frame/beyond_back/g.webp'))).toBeTrue();
+        expect(urls.some(u => u.endsWith(node))).toBeTrue();
+        expect(urls.some(u => u.endsWith(crownMask))).toBeTrue();
+        expect(frame.nodeId).toBe('beyond-node-right');
+        expect(frame.getPtPath(card)).toMatch(/\/element\/pt\/beyond_back\/g\.png$/);
+    });
+
+    it('leaves the ring out around pointed symbols', async () => {
+        const { urls } = await resolveFrameAssets(UniversesBeyondFrame, {
+            faceSymbol: 'modal_front/green',
+            hasFaceSymbol: () => true,
+        });
+
+        const node = '/element/node/beyond_ringless/g.png';
+        expect(urls.some(u => u.endsWith(node))).toBeTrue();
+    });
+
+    it('gives meld fronts the point', async () => {
+        const { urls } = await resolveFrameAssets(UniversesBeyondFrame, {
+            faceSymbol: 'meld',
+            hasFaceSymbol: () => true,
+        });
+
+        expect(urls.some(u => u.endsWith('/frame/beyond_notched/g.webp'))).toBeTrue();
+    });
+
+    it('uses the starry crown for legendary enchantments', async () => {
+        const { urls } = await resolveFrameAssets(UniversesBeyondFrame, {
+            crownStyle: 'nyx',
+        });
+        const { urls: expandedUrls } = await resolveFrameAssets(UniversesBeyondFrame, {
+            artSize: 'puma',
+            crownStyle: 'nyx',
+        });
+
+        const expandedCrown = '/element/crown/beyond_borderless_nyx/g.webp';
+        expect(urls.some(u => u.endsWith('/element/crown/beyond_nyx/g.webp'))).toBeTrue();
+        expect(expandedUrls.some(u => u.endsWith(expandedCrown))).toBeTrue();
     });
 
     it('resolves UB frame, crown, PT, and triangle stamp notch assets', async () => {

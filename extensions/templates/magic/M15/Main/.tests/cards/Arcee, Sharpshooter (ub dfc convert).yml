@@ -1,0 +1,82 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Arcee, Sharpshooter
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1RW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact Creature
+  subType: Robot
+  rulesText: |-
+    More Than Meets the Eye {R}{W} (You may cast this card converted for {R}{W}.)
+    First strike
+    {1}, Remove one or more +1/+1 counters from Arcee: It deals that much damage to target creature. Convert Arcee.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Volta Creation
+  autoCollectorNumber: '7'
+  collectorNumber: '7'
+  setCode: BOT
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - w
+  - r
+  name: Arcee, Acrobatic Coupe
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: Vehicle
+  rulesText: |-
+    Living metal (During your turn, Arcee, Acrobatic Coupe is also a creature.)
+    Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on Arcee. Convert Arcee.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Volta Creation
+  autoCollectorNumber: '7'
+  collectorNumber: '7'
+  setCode: BOT
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: bot/7
+tags: []
+sequence: 259

@@ -4,8 +4,48 @@ module-container[module="Frame"] {
     z-index: 1;
 }
 
-.bg.frame-node {
+.bg.frame-node, .bg.frame-beyond-node, .bg.frame-beyond-node-right {
     height: 63px;
+}
+
+.frame-beyond-node {
+    .header {
+        padding-left: 41.25px;
+    }
+
+    module-container[module="FaceSymbol"] {
+        top: 9.8px;
+        left: 2.5px;
+    }
+
+    module-container[module="FaceSymbol"]:has(.modal-front, .modal-back) {
+        left: 0.5px;
+    }
+
+    .front-triangle {
+        display: none;
+    }
+
+    module-container[render="renderNotchPT"] {
+        bottom: 65.5px;
+        color: #707173;
+    }
+}
+
+.frame-beyond-node-right {
+    .header {
+        padding-right: 41.5px;
+    }
+
+    module-container[module="FaceSymbol"] {
+        top: 9.8px;
+        left: auto;
+        right: 6.5px;
+    }
+
+    .back-triangle {
+        display: none;
+    }
 }
 
 .bg.frame-alias {

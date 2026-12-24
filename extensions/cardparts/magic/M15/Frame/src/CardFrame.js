@@ -201,6 +201,10 @@ export default class CardFrame {
         return (this.card.hybridBlendStyle === 'gold') ? 'm' : 'c';
     }
 
+    getLandBlendKey() {
+        return this.hybridBlendKey;
+    }
+
     get landBlendMaskUrl() {
         return this.hybridBlendMaskUrl;
     }
@@ -240,7 +244,7 @@ export default class CardFrame {
         return this.applyMaskedBlends(
             base,
             this.useLandHybridBlend && [
-                `${folder}/${this.hybridBlendKey}${options.ext}`,
+                `${folder}/${this.getLandBlendKey(options)}${options.ext}`,
                 this.landBlendMaskUrl
             ],
             this.useMulticolorBlend && [

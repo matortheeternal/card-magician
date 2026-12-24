@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Eye of Nidhogg
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment
+  subType: Aura
+  rulesText: |-
+    Enchant creature
+    Enchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+    When Eye of Nidhogg is put into a graveyard from the battlefield, return it to its owner's hand.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Erion Makuo
+  autoCollectorNumber: '44'
+  collectorNumber: '44'
+  setCode: FIC
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: null
+  ubStyle: standard
+notes: fic/44
+tags: []
+sequence: 257

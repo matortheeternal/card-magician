@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Fang, Fearless l'Cie
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Warrior
+  rulesText: |-
+    Whenever one or more cards leave your graveyard, you draw a card and you lose 1 life. This ability triggers only once each turn.
+    (Melds with Vanille, Cheerful l'Cie.)
+  flavorText: '"If I don''t figure out our Focus soon... Vanille''s gonna be a Cieʼth. I''ll tear down the sky if it''ll save her."'
+  watermark: null
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Simon Dominic
+  autoCollectorNumber: '99'
+  collectorNumber: '99'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: meld
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - b
+  - g
+  name: Ragnarok, Divine Deliverance
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Beast Avatar
+  rulesText: |-
+    Reach, vigilance, menace, trample, haste
+    When Ragnarok dies, destroy target permanent and return target nonlegendary permanent card from your graveyard to the battlefield.
+  flavorText: When prayers turn to promises, not even fate can stand in their way.
+  watermark: null
+  power: '7'
+  toughness: '6'
+  showPT: true
+  rarity: uncommon
+  illustrator: Simon Dominic
+  autoCollectorNumber: 99b
+  collectorNumber: 99b
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: null
+  ubStyle: standard
+notes: fin/99
+tags: []
+sequence: 258

@@ -1,0 +1,83 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Esika, God of the Tree
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1GG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: God
+  rulesText: |-
+    Vigilance
+    {T}: Add one mana of any color.
+    Other legendary creatures you control have vigilance and "{T}: Add one mana of any color."
+  flavorText: '"I know this world, from canopy to roots."'
+  watermark: null
+  power: '1'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Johannes Voss
+  autoCollectorNumber: '168'
+  collectorNumber: '168'
+  setCode: KHM
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: modal_front/autodetect
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - w
+  - u
+  - b
+  - r
+  - g
+  name: The Prismatic Bridge
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WUBRG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment
+  subType: ''
+  rulesText: At the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+  flavorText: Starnheim awaits.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Johannes Voss
+  autoCollectorNumber: '168'
+  collectorNumber: '168'
+  setCode: KHM
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: modal_back/autodetect
+  ubStyle: standard
+notes: khm/168
+tags: []
+sequence: 256

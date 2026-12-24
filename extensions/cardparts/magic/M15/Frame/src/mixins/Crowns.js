@@ -19,10 +19,14 @@ const CrownMixin = {
         return this.resolveAssetPath(`element/crown/${this.crownSubfolder}`);
     },
 
+    get crownSymbolMaskUrl() {
+        return this.resolveAssetPath('mask/crown/face_symbol.webp');
+    },
+
     get crownMasks() {
         const masks = [];
         if (this.card.hasFaceSymbol?.())
-            masks.push(this.resolveAssetPath('mask/crown/face_symbol.webp'));
+            masks.push(this.crownSymbolMaskUrl);
         return masks;
     },
 

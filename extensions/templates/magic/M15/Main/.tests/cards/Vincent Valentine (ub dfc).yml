@@ -1,0 +1,80 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Vincent Valentine
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Assassin
+  rulesText: |-
+    Whenever a creature an opponent controls dies, put a number of +1/+1 counters on Vincent Valentine equal to that creature's power.
+    Whenever Vincent Valentine attacks, you may transform it.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Norikatsu Miyoshi
+  autoCollectorNumber: '125'
+  collectorNumber: '125'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - b
+  name: Galian Beast
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Werewolf Beast
+  rulesText: |-
+    Trample, lifelink
+    When Galian Beast dies, return it to the battlefield tapped (front face up).
+  flavorText: '"This body is... the punishment that''s been given to me..."'
+  watermark: null
+  power: '3'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Norikatsu Miyoshi
+  autoCollectorNumber: '125'
+  collectorNumber: '125'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/125
+tags: []
+sequence: 249

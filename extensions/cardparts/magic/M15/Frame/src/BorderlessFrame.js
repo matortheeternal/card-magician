@@ -133,10 +133,8 @@ export default class BorderlessFrame extends CardFrame.with(
         return this.resolveAssetPath(`mask/${this.lookFolder}/${this.nodeSubfolder}`);
     }
 
-    async resolveNode(card) {
-        const node = await super.resolveNode(card);
-        if (node && this.isSymbolOnRight) node.id = 'node-right';
-        return node;
+    get nodeId() {
+        return this.isSymbolOnRight ? 'node-right' : 'node';
     }
 
     /* --- FLAG --- */

@@ -1,23 +1,37 @@
 import StandardFrame from './StandardFrame.js';
+import BeyondSymbol from './mixins/BeyondSymbol.js';
+import isNotched from './isNotched.js';
 
 const UB_CROWN_STYLES = new Set(['standard', 'nyx']);
 
-export default class UniversesBeyondFrame extends StandardFrame {
+export default class UniversesBeyondFrame extends StandardFrame.with(BeyondSymbol) {
     static matches(card) {
-        if (card.isDFC?.()) return false;
         return card.ubStyle === 'standard';
     }
 
+    get hasNotchedFrame() {
+        return isNotched(this.card);
+    }
+
     get frameSubfolder() {
-        return 'beyond';
+        if (this.card.isBackDFC?.()) return 'beyond_back';
+        return this.hasNotchedFrame ? 'beyond_notched' : 'beyond';
+    }
+
+    getLandBlendKey({ hasLandTemplates }) {
+        const key = this.hybridBlendKey;
+        return key === 'c' && hasLandTemplates ? 'cl' : key;
+    }
+
+    get beyondCrownSubfolder() {
+        const crown = this.isExpanded ? 'beyond_borderless' : 'beyond';
+        return this.card.crownStyle === 'nyx' ? `${crown}_nyx` : crown;
     }
 
     get crownFolder() {
-        if (this.isExpanded)
-            return this.resolveAssetPath('element/crown/beyond_borderless');
-        if (!UB_CROWN_STYLES.has(this.card.crownStyle))
+        if (!this.isExpanded && !UB_CROWN_STYLES.has(this.card.crownStyle))
             return super.crownFolder;
-        return this.resolveAssetPath('element/crown/beyond');
+        return this.resolveAssetPath(`element/crown/${this.beyondCrownSubfolder}`);
     }
 
     get crownBlendMaskSubfolder() {
@@ -28,7 +42,7 @@ export default class UniversesBeyondFrame extends StandardFrame {
 
     get ptSubfolder() {
         if (this.card.isStation?.()) return super.ptSubfolder;
-        return 'beyond';
+        return this.card.isBackDFC?.() ? 'beyond_back' : 'beyond';
     }
 
     getPtPath(card) {

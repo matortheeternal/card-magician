@@ -1,0 +1,79 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: 'Sidequest: Catch a Fish'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: ''
+  rulesText: At the beginning of your upkeep, look at the top card of your library. If it's an artifact or creature card, you may reveal it and put it into your hand. If you put a card into your hand this way, create a Food token and transform this enchantment.
+  flavorText: '"I am Noctis, Prince of Lucis and King of Fishing!"'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Gal Or
+  autoCollectorNumber: '31'
+  collectorNumber: '31'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Cooking Campsite
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {W}.
+    {3}, {T}, Sacrifice an artifact: Put a +1/+1 counter on each creature you control. Activate only as a sorcery.
+  flavorText: |-
+    "Seeing how you enjoy fishing, you should learn how to prepare your catch."
+    —Ignis Scientia
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Gal Or
+  autoCollectorNumber: '31'
+  collectorNumber: '31'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/31
+tags: []
+sequence: 251

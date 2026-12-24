@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Hybrid Serah
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1{G/W}{G/W}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Citizen
+  rulesText: |-
+    The first legendary creature spell you cast each turn costs {2} less to cast.
+    At the beginning of combat on your turn, if you control two or more other legendary creatures, you may transform Serah Farron.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Carissa Susilo
+  autoCollectorNumber: '240'
+  collectorNumber: '240'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - w
+  - g
+  name: Crystallized Serah
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: ''
+  rulesText: |-
+    The first legendary creature spell you cast each turn costs {2} less to cast.
+    Legendary creatures you control get +2/+2.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Carissa Susilo
+  autoCollectorNumber: '240'
+  collectorNumber: '240'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: ''
+tags: []
+sequence: 260

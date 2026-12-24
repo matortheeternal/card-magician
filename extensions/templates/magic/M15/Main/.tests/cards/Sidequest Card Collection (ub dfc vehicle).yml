@@ -1,0 +1,80 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: 'Sidequest: Card Collection'
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: ''
+  rulesText: |-
+    When this enchantment enters, draw three cards, then discard two cards.
+    At the beginning of your end step, if eight or more cards are in your graveyard, transform this enchantment.
+  flavorText: The glory of the tourney awaits!
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Erikas Perl
+  autoCollectorNumber: '73'
+  collectorNumber: '73'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - u
+  name: Magicked Card
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Vehicle
+  rulesText: |-
+    Flying
+    Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: uncommon
+  illustrator: Jurijus Chitrovas
+  autoCollectorNumber: '73'
+  collectorNumber: '73'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/73
+tags: []
+sequence: 250

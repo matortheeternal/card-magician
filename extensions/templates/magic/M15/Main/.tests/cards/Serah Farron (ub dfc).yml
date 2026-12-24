@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Serah Farron
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1GW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Citizen
+  rulesText: |-
+    The first legendary creature spell you cast each turn costs {2} less to cast.
+    At the beginning of combat on your turn, if you control two or more other legendary creatures, you may transform Serah Farron.
+  flavorText: '"Our own private heaven."'
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Carissa Susilo
+  autoCollectorNumber: '240'
+  collectorNumber: '240'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - w
+  - g
+  name: Crystallized Serah
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: ''
+  rulesText: |-
+    The first legendary creature spell you cast each turn costs {2} less to cast.
+    Legendary creatures you control get +2/+2.
+  flavorText: L'Cie who fulfill their Focus for their fal'Cie master are transformed into crystal and granted life eternal.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Carissa Susilo
+  autoCollectorNumber: '240'
+  collectorNumber: '240'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/240
+tags: []
+sequence: 254

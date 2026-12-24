@@ -7,6 +7,10 @@ const NodeMixin = {
         return 'standard';
     },
 
+    get nodeId() {
+        return 'node';
+    },
+
     get nodeFolder() {
         return this.resolveAssetPath(`element/node/${this.nodeSubfolder}`);
     },
@@ -22,7 +26,7 @@ const NodeMixin = {
             blendMaskFolder: this.nodeBlendMaskFolder,
             hasClearVariant: true
         });
-        return this.background('node', image);
+        return this.background(this.nodeId, image);
     },
 };
 

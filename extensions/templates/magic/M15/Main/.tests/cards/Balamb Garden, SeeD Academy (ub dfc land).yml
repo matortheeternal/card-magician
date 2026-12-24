@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Balamb Garden, SeeD Academy
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: Town
+  rulesText: |-
+    This land enters tapped.
+    {T}: Add {G} or {U}.
+    {5}{G}{U}, {T}: Transform this land. This ability costs {1} less to activate for each other Town you control.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Jonas De Ro
+  autoCollectorNumber: '272'
+  collectorNumber: '272'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  faceSymbol: front_triangle
+  ubStyle: standard
+back:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Balamb Garden, Airborne
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: Vehicle
+  rulesText: |-
+    Flying
+    Whenever Balamb Garden attacks, draw a card.
+    Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Jonas De Ro
+  autoCollectorNumber: '272'
+  collectorNumber: '272'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: back_triangle
+  ubStyle: standard
+notes: fin/272
+tags: []
+sequence: 252
