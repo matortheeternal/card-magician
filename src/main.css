@@ -170,6 +170,11 @@ small {
     font-size: var(--sl-font-size-small);
 }
 
+:where(sl-button > sl-icon:is([slot="prefix"], [slot="suffix"])) {
+    font-size: 1.25em;
+    margin-inline: -0.1em;
+}
+
 .text-emphasis {
     color: var(--sl-color-neutral-1000);
 }

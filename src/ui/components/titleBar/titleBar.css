@@ -29,6 +29,10 @@ cm-title-bar {
         justify-content: end;
     }
 
+    sl-button {
+        --sl-input-border-width: 0px;
+    }
+
     sl-button::part(base) {
         border: none;
         border-radius: 0;
@@ -51,6 +55,7 @@ cm-title-bar {
 
     sl-icon {
         font-size: 1.5em;
+        margin-inline: 0;
 
         &[name="discord"] {
             color: var(--sl-color-blue-500);
