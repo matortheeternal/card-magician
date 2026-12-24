@@ -1,8 +1,18 @@
-import { CardReaderPool } from 'mtgrr';
-
 const READER_WORKERS = 2;
 
-function loadPool(options) {
+async function importReader() {
+    try {
+        return await import('mtgrr');
+    } catch (error) {
+        if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+        throw new Error('Importing card images is not available in this build.', {
+            cause: error
+        });
+    }
+}
+
+async function loadPool(options) {
+    const { CardReaderPool } = await importReader();
     return CardReaderPool.load({ ...options, workers: READER_WORKERS });
 }
 
