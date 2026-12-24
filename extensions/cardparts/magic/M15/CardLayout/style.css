@@ -50,8 +50,7 @@ auto-fit-line {
     justify-content: space-between;
     position: relative;
     z-index: 2;
-    padding: 12px;
-    padding-bottom: 2px;
+    padding: 12px 10.5px 2px 12px;
     height: 40px;
     color: #181818;
 }

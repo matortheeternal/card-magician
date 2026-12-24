@@ -19,7 +19,8 @@ const imagePathAdapters = [{
         return sym.type === 'colorlessPhyrexianMana'
             || sym.type === 'coloredPhyrexianMana';
     },
-    resolve: (sym, size) => `${size}/phyrexian/${getKey(sym)}.webp`
+    resolve: (sym, size) => `${size}/phyrexian/${getKey(sym)}.webp`,
+    oversized: true,
 }, {
     match: sym => sym.type === 'colorlessHybridMana',
     resolve: (sym, size) => `${size}/hybrid2/c${getKey(sym)}.webp`,
