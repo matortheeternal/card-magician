@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "render": "Dazzling Theater + Prop Room (borderless dark)",
+      "scans": ["dsk/334"],
+      "turn": -90
+    },
+    {
+      "render": "Central Elevator + Promising Stairs (borderless dark)",
+      "scans": ["dsk/336"],
+      "turn": -90
+    },
+    {
+      "render": "Mirror Room + Fractured Realm (borderless dark)",
+      "scans": ["dsk/337"],
+      "turn": -90,
+      "landmarks": {
+        "strip edge": {"axis": "x", "band": [200, 300], "near": 76.4, "direction": "rise", "window": 3},
+        "stamp arch": {"axis": "x", "band": [368, 380], "near": 94.4, "direction": "rise", "window": 3},
+        "stamp start": {"axis": "x", "band": [368, 380], "near": 56.8, "direction": "rise", "window": 4},
+        "stamp end": {"axis": "x", "band": [368, 380], "near": 88.8, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Restricted Office + Lecture Hall (borderless dark)",
+      "scans": ["dsk/342"],
+      "turn": -90
+    }
+  ],
+  "landmarks": {
+    "name bar top": {"axis": "y", "band": [150, 480], "near": 30.2, "direction": "rise", "window": 3, "anchor": true},
+    "name bar bottom": {"axis": "y", "band": [150, 480], "near": 101.85, "direction": "fall", "window": 3, "anchor": true},
+    "type bar top": {"axis": "y", "band": [150, 480], "near": 399.2, "direction": "rise", "window": 3, "anchor": true},
+    "reminder bottom": {"axis": "y", "band": [150, 480], "near": 519, "direction": "rise", "window": 3, "anchor": true},
+    "text box bottom": {"axis": "y", "band": [150, 480], "near": 719.8, "direction": "fall", "window": 3, "anchor": true},
+    "left name bar start": {"axis": "x", "band": [60, 75], "near": 84.5, "direction": "rise", "window": 3, "anchor": true},
+    "left name bar end": {"axis": "x", "band": [60, 75], "near": 528, "direction": "fall", "window": 3, "anchor": true},
+    "right name bar start": {"axis": "x", "band": [60, 75], "near": 564.2, "direction": "rise", "window": 3},
+    "right name bar end": {"axis": "x", "band": [60, 75], "near": 1007.8, "direction": "fall", "window": 3, "anchor": true},
+    "type bar start": {"axis": "x", "band": [418, 430], "near": 87.5, "direction": "rise", "window": 3},
+    "type bar end": {"axis": "x", "band": [418, 430], "near": 1004.8, "direction": "fall", "window": 3},
+    "left text box start": {"axis": "x", "band": [560, 690], "near": 96.6, "direction": "rise", "window": 3, "anchor": true},
+    "left text box end": {"axis": "x", "band": [560, 690], "near": 517, "direction": "fall", "window": 3, "anchor": true},
+    "right text box start": {"axis": "x", "band": [560, 690], "near": 575.3, "direction": "rise", "window": 3, "anchor": true},
+    "right text box end": {"axis": "x", "band": [560, 690], "near": 995.7, "direction": "fall", "window": 3, "anchor": true},
+    "name left": {"kind": "ink-left", "box": [104, 48, 200, 84], "contrast": 65},
+    "name cap top": {"kind": "ink-top", "box": [110, 43, 130, 84], "contrast": 65},
+    "right name left": {"kind": "ink-left", "box": [580, 48, 680, 84], "contrast": 65},
+    "type left": {"kind": "ink-left", "box": [104, 415, 180, 438], "contrast": 90},
+    "type baseline": {"kind": "ink-bottom", "box": [110, 415, 124, 438], "contrast": 90},
+    "reminder left": {"kind": "ink-left", "box": [112, 462, 250, 486], "contrast": 100, "tolerance": 3},
+    "reminder bottom line": {"kind": "ink-bottom", "box": [180, 492, 760, 514], "contrast": 100, "tolerance": 2.5},
+    "left text start": {"kind": "ink-left", "box": [104, 560, 200, 680], "contrast": 100, "tolerance": 2.5},
+    "right text start": {"kind": "ink-left", "box": [584, 600, 700, 650], "contrast": 100, "tolerance": 2.5}
+  }
+}

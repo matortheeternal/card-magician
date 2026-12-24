@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: mythic
+  illustrator: Cacho Rubione
+  autoCollectorNumber: '337'
+  collectorNumber: '0337'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Mirror Room
+    manaCost:
+      __type: ManaCost
+      symbols: 2U
+    superType: Enchantment
+    subType: Room
+    rulesText: When you unlock this door, create a token that's a copy of target creature you control, except it's a Reflection in addition to its other creature types.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Fractured Realm
+    manaCost:
+      __type: ManaCost
+      symbols: 5UU
+    rulesText: If a triggered ability of a permanent you control triggers, that ability triggers an additional time.
+    centerText: never
+notes: ''
+tags: []
+sequence: 4

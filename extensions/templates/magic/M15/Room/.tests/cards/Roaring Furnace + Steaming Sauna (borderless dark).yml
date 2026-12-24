@@ -1,0 +1,43 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: rare
+  illustrator: Toni Infante
+  autoCollectorNumber: '343'
+  collectorNumber: '0343'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Roaring Furnace
+    manaCost:
+      __type: ManaCost
+      symbols: 1R
+    superType: Enchantment
+    subType: Room
+    rulesText: When you unlock this door, this Room deals damage equal to the number of cards in your hand to target creature an opponent controls.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Steaming Sauna
+    manaCost:
+      __type: ManaCost
+      symbols: 3UU
+    rulesText: |-
+      You have no maximum hand size.
+      At the beginning of your end step, draw a card.
+    centerText: never
+notes: ''
+tags: []
+sequence: 10

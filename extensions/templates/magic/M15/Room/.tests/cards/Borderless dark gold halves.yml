@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: rare
+  illustrator: Scott Buoncristiano
+  autoCollectorNumber: '342'
+  collectorNumber: '0342'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Restricted Office
+    manaCost:
+      __type: ManaCost
+      symbols: 1WU
+    superType: Enchantment
+    subType: Room
+    rulesText: When you unlock this door, destroy all creatures with power 3 or greater.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Lecture Hall
+    manaCost:
+      __type: ManaCost
+      symbols: 2BG
+    rulesText: Other permanents you control have hexproof.
+    centerText: never
+notes: ''
+tags: []
+sequence: 11

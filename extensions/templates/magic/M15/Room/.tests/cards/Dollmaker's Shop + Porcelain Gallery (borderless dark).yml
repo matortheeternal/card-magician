@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: mythic
+  illustrator: Cacho Rubione
+  autoCollectorNumber: '335'
+  collectorNumber: '0335'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Dollmaker's Shop
+    manaCost:
+      __type: ManaCost
+      symbols: 1W
+    superType: Enchantment
+    subType: Room
+    rulesText: Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Porcelain Gallery
+    manaCost:
+      __type: ManaCost
+      symbols: 4WW
+    rulesText: Creatures you control have base power and toughness each equal to the number of creatures you control.
+    centerText: never
+notes: ''
+tags: []
+sequence: 2

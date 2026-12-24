@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: mythic
+  illustrator: Oliver Barrett
+  autoCollectorNumber: '340'
+  collectorNumber: '0340'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  borderColor: white
+  bottom:
+    colorOverride: []
+    name: Charred Foyer
+    manaCost:
+      __type: ManaCost
+      symbols: 3R
+    superType: Enchantment
+    subType: Room
+    rulesText: At the beginning of your upkeep, exile the top card of your library. You may play it this turn.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Warped Space
+    manaCost:
+      __type: ManaCost
+      symbols: 4RR
+    rulesText: Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast from exile.
+    centerText: never
+notes: ''
+tags: []
+sequence: 18

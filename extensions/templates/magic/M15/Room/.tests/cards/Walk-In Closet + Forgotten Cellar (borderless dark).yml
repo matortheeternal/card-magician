@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: mythic
+  illustrator: Bastien Grivet
+  autoCollectorNumber: '341'
+  collectorNumber: '0341'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Walk-In Closet
+    manaCost:
+      __type: ManaCost
+      symbols: 2G
+    superType: Enchantment
+    subType: Room
+    rulesText: You may play lands from your graveyard.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Forgotten Cellar
+    manaCost:
+      __type: ManaCost
+      symbols: 3GG
+    rulesText: When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into your graveyard from anywhere this turn, exile it instead.
+    centerText: never
+notes: ''
+tags: []
+sequence: 8

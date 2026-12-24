@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: rare
+  illustrator: Ivan Shavrin
+  autoCollectorNumber: '334'
+  collectorNumber: '0334'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Dazzling Theater
+    manaCost:
+      __type: ManaCost
+      symbols: 3W
+    superType: Enchantment
+    subType: Room
+    rulesText: Creature spells you cast have convoke.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Prop Room
+    manaCost:
+      __type: ManaCost
+      symbols: 2W
+    rulesText: Untap each creature you control during each other player's untap step.
+    centerText: never
+notes: ''
+tags: []
+sequence: 1

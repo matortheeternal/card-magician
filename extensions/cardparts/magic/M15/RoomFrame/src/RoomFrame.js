@@ -5,6 +5,10 @@ import Border from '../../Frame/src/mixins/Border.js';
 const SEAM_BLEND = 0.058;
 
 export default class RoomFrame extends CardFrame.with(Frame, Border) {
+    static matches() {
+        return true;
+    }
+
     get artDimensions() {
         return { width: 448, height: 214 };
     }

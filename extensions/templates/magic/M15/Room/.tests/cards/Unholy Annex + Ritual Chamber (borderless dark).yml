@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Room
+  frame: borderlessDark
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rarity: rare
+  illustrator: Alexis Ziritt
+  autoCollectorNumber: '339'
+  collectorNumber: '0339'
+  setCode: DSK
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  bottom:
+    colorOverride: []
+    name: Unholy Annex
+    manaCost:
+      __type: ManaCost
+      symbols: 2B
+    superType: Enchantment
+    subType: Room
+    rulesText: At the beginning of your end step, draw a card. If you control a Demon, each opponent loses 2 life and you gain 2 life. Otherwise, you lose 2 life.
+    centerText: never
+  top:
+    colorOverride: []
+    name: Ritual Chamber
+    manaCost:
+      __type: ManaCost
+      symbols: 3BB
+    rulesText: When you unlock this door, create a 6/6 black Demon creature token with flying.
+    centerText: never
+notes: ''
+tags: []
+sequence: 6
