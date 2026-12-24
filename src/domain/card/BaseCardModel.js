@@ -22,7 +22,7 @@ export default class BaseCardModel {
 
     async saveField(field) {
         if (Object.hasOwn(field, 'save'))
-            return field.save(this[field.id]);
+            return field.save(this[field.id], this);
         return this[field.id];
     }
 

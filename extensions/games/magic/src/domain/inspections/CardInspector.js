@@ -18,7 +18,7 @@ import { mergePieOverrides } from './customColorPie.js';
 const PIE_INSPECTIONS = DEFAULT_PIE_INSPECTIONS.map(withPieDefaults);
 
 function pieFace(face, card) {
-    const manaCost = face.manaCost?.toString() ?? '';
+    const manaCost = face.manaCost?.toString(true) ?? '';
     const colors = new CardColors({ colors: getPrintedColors(face), manaCost });
     return { parsed: parsedRules(face, card), colors };
 }

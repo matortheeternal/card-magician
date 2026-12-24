@@ -28,6 +28,37 @@ describe('MagicCard colors', () => {
     });
 });
 
+describe('MagicCard mana cost order', () => {
+    useGame('magic');
+
+    async function editedFace(front, edit) {
+        const editor = await buildCard(new activeGame.Card({ front }));
+        try {
+            await editor.front.pendingWork.settled();
+            edit(editor.front);
+            return await editor.front.save();
+        } finally {
+            editor.front.dispose();
+        }
+    }
+
+    async function reopenedText(symbolOrder) {
+        const template = 'magic/M15/Main';
+        const saved = await editedFace({ template }, face => {
+            face.manaCost = 'G2W';
+            face.symbolOrder = symbolOrder;
+        });
+        let text;
+        await editedFace({ ...saved, template }, face => { text = face.manaCost; });
+        return text;
+    }
+
+    it('survives closing and reopening a card only when it is custom', async () => {
+        expect(await reopenedText('custom')).toBe('G2W');
+        expect(await reopenedText('standard')).toBe('2GW');
+    });
+});
+
 describe('MagicCard.resolve', () => {
     useGame('magic');
 
