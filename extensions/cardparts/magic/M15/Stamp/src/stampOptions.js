@@ -47,7 +47,8 @@ export default () => {
         autodetectOption,
         { id: 'none', name: L`None` },
         separator(),
-        ...kinds.builtInKinds.map(builtInOption('holo')),
+        ...kinds.builtInKinds
+            .map(kind => kinds.menuOption(kind, builtInOption('holo'))),
         ...customGroup(kinds),
         {
             id: 'flat',

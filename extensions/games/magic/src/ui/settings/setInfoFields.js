@@ -79,10 +79,13 @@ export const footnoteField = {
 export const defaultStampField = {
     id: 'defaultStamp',
     label: L`Default Stamp`,
-    type: 'select',
+    type: 'nested-menu',
     default: 'standard',
     get options() {
-        return activeGame.stamps.kinds.map(({ id, name }) => ({ id, name }));
+        const { stamps } = activeGame;
+        const toOption = ({ id, name }) => ({ id, name });
+        return [...stamps.builtInKinds, ...stamps.customKinds]
+            .map(kind => stamps.menuOption(kind, toOption));
     }
 };
 

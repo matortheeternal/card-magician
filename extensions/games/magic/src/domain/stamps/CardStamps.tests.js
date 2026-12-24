@@ -26,6 +26,28 @@ describe('Card stamps', () => {
         expect(defaultStamp({ stampBehavior: 'none' }, 'rare')).toEqual([null]);
     });
 
+    it('uses a design for holostamps and its canon stamp for flatstamps', () => {
+        const project = {
+            stampBehavior: 'raresHoloOthersFlat', defaultStamp: 'universes-beyond-rabbit'
+        };
+        expect(defaultStamp(project, 'common', 'rare'))
+            .toEqual(['flat/universes-beyond', 'universes-beyond-rabbit']);
+    });
+
+    it('groups a stamp with its designs in menus', () => {
+        const toOption = ({ id, name }) => ({ id, name });
+        const [standard, , acorn] = stamps.builtInKinds
+            .map(kind => stamps.menuOption(kind, toOption));
+        expect(standard.name).toBe('Standard');
+        expect(standard.items.map(({ id, name }) => [id, name])).toEqual([
+            ['standard', 'Canon'],
+            ['standard-top-hat', 'Top Hat'],
+            ['standard-rabbit', 'Rabbit'],
+            ['standard-cm', 'CM']
+        ]);
+        expect(acorn).toEqual({ id: 'acorn', name: 'Acorn' });
+    });
+
     function redImageUrl() {
         const canvas = document.createElement('canvas');
         canvas.width = 20;
