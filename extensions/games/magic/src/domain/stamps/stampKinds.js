@@ -7,8 +7,9 @@ function withDesigns(kind) {
     return {
         ...kind,
         designs: [
-            design('top-hat', L`Top Hat`),
             design('rabbit', L`Rabbit`),
+            { ...kind, name: L`Canon` },
+            design('top-hat', L`Top Hat`),
             design('cm', L`CM`)
         ]
     };
@@ -25,7 +26,9 @@ const stampKinds = [
     { id: 'alchemy-old',      name: L`Alchemy (Old)`,    backing: 'round' },
 ];
 
+export const DEFAULT_STAMP_KIND_ID = 'standard-rabbit';
+
 export const stampKindsWithDesigns = stampKinds
-    .flatMap(kind => [kind, ...(kind.designs ?? [])]);
+    .flatMap(kind => kind.designs ?? [kind]);
 
 export default stampKinds;

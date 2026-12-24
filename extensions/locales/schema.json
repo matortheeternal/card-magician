@@ -322,8 +322,9 @@
   "game-magic-stamps": {
     "Standard": 1,
     "Universes Beyond": 1,
-    "Top Hat": 1,
     "Rabbit": 1,
+    "Canon": 1,
+    "Top Hat": 1,
     "CM": 1,
     "Acorn": 1,
     "Heart": 1,
@@ -333,8 +334,7 @@
     "Rares holostamped, others flatstamped": 1,
     "All holostamped": 1,
     "All flatstamped": 1,
-    "All unstamped": 1,
-    "Canon": 1
+    "All unstamped": 1
   },
   "module-M15-stamp": {
     "Stamp": 1,
