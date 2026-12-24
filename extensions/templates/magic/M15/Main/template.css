@@ -261,6 +261,56 @@
     }
 }
 
+.frame-borderlessDark, .frame-borderlessTinted {
+    .header, .type-line, .text-box,
+    module-container[render="renderPT"] {
+        color: white;
+    }
+
+    &.frame-conspiracy-scrolls {
+        .header, .type-line {
+            color: #181818;
+        }
+    }
+
+    .bg.frame-border {
+        display: block;
+    }
+
+    .bg.frame-alias {
+        top: 56px;
+        left: 30px;
+        width: 315px;
+        height: 20px;
+    }
+
+    .type-line {
+        --type-line-right: 10px;
+    }
+
+    .pt-text {
+        height: 37px;
+        margin-top: -2px;
+        padding-top: 6px;
+        background-size: 70px 37px;
+    }
+
+    module-container[module="Type"] {
+        position: relative;
+        top: 1px;
+    }
+
+    module-container[render="renderLegal"] {
+        margin-top: 1px;
+    }
+
+    @container style(--footer-corner-clearance) {
+        module-container[render="renderLegal"] {
+            margin-bottom: 5.5px;
+        }
+    }
+}
+
 .text-box {
     position: relative;
 }

@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Flickerwisp
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Elemental
+  rulesText: |-
+    Flying
+    When Flickerwisp enters the battlefield, exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Thomas M. Baxa
+  autoCollectorNumber: '339'
+  collectorNumber: '339'
+  setCode: 2X2
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessTinted
+notes: 2x2/339
+tags: []
+sequence: 220

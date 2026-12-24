@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Shardless Agent
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1GU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Human Rogue
+  rulesText: Cascade
+  flavorText: '"The left blade for a swift, painless death. The right blade for a long, lingering one. The choice is mine."'
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Mila Pesic
+  autoCollectorNumber: '321'
+  collectorNumber: '321'
+  setCode: MH2
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessTinted
+notes: mh2/321
+tags: []
+sequence: 224

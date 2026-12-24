@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Burning-Tree Emissary
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{R/G}{R/G}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Shaman
+  rulesText: When Burning-Tree Emissary enters the battlefield, add {R}{G}.
+  flavorText: The lawmage served her a warrant as long as Niv Mizzet's tail. She thanked him, then used it as kindling to burn down his house.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Scott M. Fischer
+  autoCollectorNumber: '374'
+  collectorNumber: '374'
+  setCode: 2X2
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessTinted
+notes: 2x2/374
+tags: []
+sequence: 227

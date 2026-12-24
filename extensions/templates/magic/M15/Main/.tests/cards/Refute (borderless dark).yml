@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Refute
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Counter target spell. Draw a card, then discard a card.
+  flavorText: '"What arrives uninvited, overstays its welcome, and is blown away with a single breath?"'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Monztre
+  autoCollectorNumber: '313'
+  collectorNumber: '313'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+notes: fdn/313
+tags: []
+sequence: 207

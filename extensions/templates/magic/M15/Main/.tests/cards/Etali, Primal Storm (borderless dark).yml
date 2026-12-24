@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Etali, Primal Storm
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Elder Dinosaur
+  rulesText: Whenever Etali attacks, exile the top card of each player's library, then you may cast any number of spells from among those cards without paying their mana costs.
+  flavorText: He is the roaring hurricane, the earthquake's sundering fury, the embodiment of wild, untamable power.
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: rare
+  illustrator: Raymond Swanland
+  autoCollectorNumber: '391'
+  collectorNumber: '391'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: fdn/391
+tags: []
+sequence: 209

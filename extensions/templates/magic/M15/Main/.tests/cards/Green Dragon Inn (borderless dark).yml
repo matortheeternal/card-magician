@@ -1,0 +1,45 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Green Dragon Inn
+  alias: Homeward Path
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {C}.
+    {T}: Each player gains control of all creatures they own.
+  flavorText: |-
+    "Let others a journey new begin,
+    But I at last with weary feet
+    Will turn towards the lighted inn,
+    My evening-rest and sleep to meet."
+    —Bilbo's song
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Erikas Perl
+  autoCollectorNumber: '365'
+  collectorNumber: '365'
+  setCode: LTC
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: borderlessDark
+notes: ltc/365
+tags: []
+sequence: 218

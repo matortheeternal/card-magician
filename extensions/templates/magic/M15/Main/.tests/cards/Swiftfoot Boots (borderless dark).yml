@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Swiftfoot Boots
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '2'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Equipment
+  rulesText: |-
+    Equipped creature has hexproof and haste.
+    Equip {1}
+  flavorText: |-
+    "Start with small, careful steps. I've had customers accidentally jog themselves halfway across the continent in these things."
+    —Norris, arcane cobbler
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Gabor Szikszai
+  autoCollectorNumber: '355'
+  collectorNumber: '355'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessDark
+notes: fdn/355
+tags: []
+sequence: 214
