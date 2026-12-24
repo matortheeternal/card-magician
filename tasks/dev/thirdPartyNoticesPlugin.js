@@ -1,4 +1,5 @@
 import { collectThirdPartyNotices } from '../licenses/thirdPartyNotices.js';
+import { compressNotices } from '../licenses/compressNotices.js';
 import {
     platformPackageDirs, rendererPackageDirs
 } from '../licenses/platformPackages.js';
@@ -19,7 +20,7 @@ function emptyNotices() {
         setup(build) {
             resolveNotices(build);
             build.onLoad({ filter: ANY_PATH, namespace: NAMESPACE }, () => ({
-                contents: '[]', loader: 'json'
+                contents: JSON.stringify(compressNotices([])), loader: 'json'
             }));
         }
     };
@@ -42,7 +43,8 @@ export function thirdPartyNoticesPlugin(target) {
             resolveNotices(build);
             build.onLoad({ filter: ANY_PATH, namespace: NAMESPACE }, async () => {
                 const notices = await collectNotices(build.initialOptions, target);
-                return { contents: JSON.stringify(notices), loader: 'json' };
+                const contents = JSON.stringify(compressNotices(notices));
+                return { contents, loader: 'json' };
             });
         }
     };
