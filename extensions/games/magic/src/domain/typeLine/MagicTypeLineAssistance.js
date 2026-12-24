@@ -67,14 +67,30 @@ function buildContextSections(options) {
 
 export default class MagicTypeLineAssistance {
     watchFields = ['superType', 'subType', 'colorIdentity', 'manaCost', 'colorOverride'];
+    #cachedProject = null;
+    #cachedProjectSubtypes = null;
 
     format(superType, subType) { return formatTypeLine(superType, subType); }
     normalizeInput(raw) { return normalizeTypeLineInput(raw); }
     parse(raw) { return parseTypeLine(raw); }
     extractQuery(raw) { return extractFilterQuery(raw); }
 
+    invalidateProjectCache() {
+        this.#cachedProject = null;
+        this.#cachedProjectSubtypes = null;
+    }
+
+    getProjectSubtypes(project) {
+        if (project && project === this.#cachedProject && this.#cachedProjectSubtypes)
+            return this.#cachedProjectSubtypes;
+        const subtypes = collectProjectSubtypes(project);
+        this.#cachedProject = project ?? null;
+        this.#cachedProjectSubtypes = subtypes;
+        return subtypes;
+    }
+
     applyChoice(superType, subType, choice, { query = '', project } = {}) {
-        const projectSubtypes = collectProjectSubtypes(project);
+        const projectSubtypes = this.getProjectSubtypes(project);
         return applyTypeChoice(superType, subType, choice, {
             query,
             projectParentMap: projectSubtypes.parentMap
@@ -83,7 +99,7 @@ export default class MagicTypeLineAssistance {
 
     getSuggestions(options) {
         const { superType, subType, query = '', project } = options;
-        const projectSubtypes = collectProjectSubtypes(project);
+        const projectSubtypes = this.getProjectSubtypes(project);
         if (query) {
             const bases = activeBaseTypes(superType);
             const sections = buildFilteredSection(

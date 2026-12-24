@@ -5,6 +5,7 @@ import { emit, esc } from '../../../shared/htmlUtils.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 const L = localize('type-line');
+const BAR_UPDATE_DEBOUNCE = 120;
 
 function fallbackFormat(superType, subType) {
     const left = String(superType ?? '').trim();
@@ -31,33 +32,20 @@ export default class TypeLineField extends FieldComponent {
     #query = '';
     #sections = [];
     #editingText = false;
+    #renderBarTimer = null;
 
     static matches(field) {
         return field.type === 'typeLine';
     }
 
-    get assistance() {
-        return window.activeGame?.typeLineAssistance ?? null;
-    }
-
-    get superTypeField() {
-        return this.field?.superTypeField ?? 'superType';
-    }
-
-    get subTypeField() {
-        return this.field?.subTypeField ?? 'subType';
-    }
+    get assistance() { return window.activeGame?.typeLineAssistance ?? null; }
+    get superTypeField() { return this.field?.superTypeField ?? 'superType'; }
+    get subTypeField() { return this.field?.subTypeField ?? 'subType'; }
+    get input() { return this.querySelector('sl-input'); }
+    get bar() { return this.querySelector('.type-line-bar'); }
 
     get fieldIds() {
         return [this.field?.id, this.superTypeField, this.subTypeField].filter(Boolean);
-    }
-
-    get input() {
-        return this.querySelector('sl-input');
-    }
-
-    get bar() {
-        return this.querySelector('.type-line-bar');
     }
 
     get inspectionButton() {
@@ -76,10 +64,17 @@ export default class TypeLineField extends FieldComponent {
         if (!this.model) return;
         const superType = next?.superType ?? '';
         const subType = next?.subType ?? '';
+        const superChanged = this.model[this.superTypeField] !== superType;
+        const subChanged = this.model[this.subTypeField] !== subType;
         this.model[this.superTypeField] = superType;
         this.model[this.subTypeField] = subType;
-        changed(this.model, this.superTypeField);
-        changed(this.model, this.subTypeField);
+        if (superChanged) changed(this.model, this.superTypeField);
+        if (subChanged) changed(this.model, this.subTypeField);
+    }
+
+    disconnectedCallback() {
+        this.cancelScheduledBarRender();
+        super.disconnectedCallback();
     }
 
     setModelAndField(model, field) {
@@ -87,8 +82,9 @@ export default class TypeLineField extends FieldComponent {
         const watchKeys = this.assistance?.watchFields
             ?? [this.superTypeField, this.subTypeField];
         this.watch('type-line-model', this.model, watchKeys, () => {
-            if (!this.#editingText) this.loadValue();
-            if (this.#open) this.renderBar();
+            if (this.#editingText) return;
+            this.loadValue();
+            if (this.#open) this.scheduleRenderBar();
         });
     }
 
@@ -165,6 +161,7 @@ export default class TypeLineField extends FieldComponent {
     openBar() {
         if (this.#open) return;
         this.#open = true;
+        this.assistance?.invalidateProjectCache?.();
         this.renderBar();
     }
 
@@ -238,7 +235,7 @@ export default class TypeLineField extends FieldComponent {
         this.commitChange({ superType: parsed.superType, subType: parsed.subType });
         this.#editingText = false;
         this.#open = true;
-        this.renderBar();
+        this.scheduleRenderBar();
     }
 
     handleClear() {
@@ -267,12 +264,27 @@ export default class TypeLineField extends FieldComponent {
         emit(this, 'cm-field-changed', detail);
     }
 
+    cancelScheduledBarRender() {
+        if (!this.#renderBarTimer) return;
+        clearTimeout(this.#renderBarTimer);
+        this.#renderBarTimer = null;
+    }
+
+    scheduleRenderBar() {
+        this.cancelScheduledBarRender();
+        this.#renderBarTimer = setTimeout(() => {
+            this.#renderBarTimer = null;
+            this.renderBar();
+        }, BAR_UPDATE_DEBOUNCE);
+    }
+
     hideBar() {
         this.bar.hidden = true;
         this.bar.innerHTML = '';
     }
 
     renderBar() {
+        this.cancelScheduledBarRender();
         if (!this.bar) return;
         if (!this.#open || !this.assistance) return this.hideBar();
         const current = this.value;
