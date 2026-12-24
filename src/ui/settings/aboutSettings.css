@@ -1,0 +1,64 @@
+cm-settings-workspace .content-container > cm-about-settings {
+    width: min(100%, 44rem);
+}
+
+cm-about-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-large);
+    margin-top: var(--sl-spacing-medium);
+
+    > header {
+        display: grid;
+        grid-template-columns: 4rem minmax(0, 1fr);
+        column-gap: var(--sl-spacing-medium);
+        align-items: center;
+
+        > img {
+            grid-row: span 2;
+            width: 100%;
+        }
+
+        > strong {
+            align-self: end;
+            font-size: var(--sl-font-size-x-large);
+        }
+
+        > small {
+            align-self: start;
+        }
+    }
+
+    p, h3 {
+        margin: 0;
+    }
+
+    > dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: var(--sl-spacing-2x-small) var(--sl-spacing-large);
+        margin: 0;
+
+        > dt {
+            color: var(--sl-color-neutral-600);
+        }
+
+        > dd {
+            margin: 0;
+            font-family: var(--sl-font-mono);
+        }
+    }
+
+    > section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--sl-spacing-small);
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sl-spacing-x-small);
+    }
+}
