@@ -17,6 +17,7 @@ module-container[module="Footer"][render="renderInfo"] {
 
 module-container[module="Footer"][render="renderLegal"] {
     height: 12px;
+    margin-bottom: 0;
     color: var(--footer-color);
     font-family: 'MPlantin', serif;
 }
