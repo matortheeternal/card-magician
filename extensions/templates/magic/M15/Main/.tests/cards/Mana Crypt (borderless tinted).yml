@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Mana Crypt
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '0'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: |-
+    At the beginning of your upkeep, flip a coin. If you lose the flip, Mana Crypt deals 3 damage to you.
+    {T}: Add {C}{C}.
+  flavorText: At first they thought the vault was empty. Then the walls began to glow.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Ron Spencer
+  autoCollectorNumber: '361'
+  collectorNumber: '361'
+  setCode: 2XM
+  language: EN
+  legalText: ™ & © 2020 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessTinted
+notes: 2xm/361
+tags: []
+sequence: 225

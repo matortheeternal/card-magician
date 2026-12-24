@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Salvation Engine
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Vehicle
+  rulesText: |-
+    Other artifact creatures you control get +2/+2.
+    Whenever this Vehicle attacks, return up to one target artifact card from your graveyard to the battlefield.
+    Crew 6
+  flavorText: 01010011 01000001 01010110 01000101
+  watermark: null
+  power: '6'
+  toughness: '10'
+  showPT: true
+  rarity: mythic
+  illustrator: Adam Volker
+  autoCollectorNumber: '295'
+  collectorNumber: '295'
+  setCode: DFT
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: dft/295
+tags: []
+sequence: 215

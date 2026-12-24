@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Orcish Bowmasters
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Orc Archer
+  rulesText: |-
+    Flash
+    When Orcish Bowmasters enters the battlefield and whenever an opponent draws a card except the first one they draw in each of their draw steps, Orcish Bowmasters deals 1 damage to any target. Then amass Orcs 1.
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: rare
+  illustrator: Tyler Jacobson
+  autoCollectorNumber: '433'
+  collectorNumber: '433'
+  setCode: LTR
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  frame: borderlessDark
+notes: ltr/433
+tags: []
+sequence: 208

@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Monastery Swiftspear
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Monk
+  rulesText: |-
+    Haste
+    Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  flavorText: |-
+    "No sign of movement. Looks like we've got the element of sur—"
+    —Gaiza, Mardu raider
+  watermark: null
+  power: '1'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Eric Velhagen
+  autoCollectorNumber: '362'
+  collectorNumber: '362'
+  setCode: 2X2
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: borderlessTinted
+notes: 2x2/362
+tags: []
+sequence: 222

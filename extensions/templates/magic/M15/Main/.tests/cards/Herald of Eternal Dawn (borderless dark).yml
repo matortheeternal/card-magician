@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Herald of Eternal Dawn
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4WWW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Angel
+  rulesText: |-
+    Flash
+    Flying
+    You can't lose the game and your opponents can't win the game.
+  flavorText: '"Have patience, brave one. Just as the sun returns each morning, I will be there to drive back the terrors of night."'
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: mythic
+  illustrator: PINDURSKI
+  autoCollectorNumber: '299'
+  collectorNumber: '299'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: fdn/299
+tags: []
+sequence: 206

@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "render": "Herald of Eternal Dawn (borderless dark)",
+      "scans": ["fdn/299", "fdn/368"],
+      "landmarks": {
+        "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [60, 600, 120, 634], "contrast": 90}
+      }
+    },
+    {
+      "render": "Salvation Engine (borderless dark)",
+      "scans": ["dft/295"],
+      "landmarks": {
+        "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [60, 600, 120, 634], "contrast": 90},
+        "vehicle box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
+        "vehicle box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Refute (borderless dark)",
+      "scans": ["fdn/313"],
+      "landmarks": {
+        "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [60, 600, 120, 634], "contrast": 90},
+        "copyright right": {"kind": "ink-right", "box": [600, 975, 720, 1005], "contrast": 90},
+        "copyright bottom": {"kind": "ink-bottom", "box": [640, 975, 690, 1005], "contrast": 90},
+        "name cap top": {"kind": "ink-top", "box": [58, 60, 76, 102], "contrast": 100},
+        "name baseline": {"kind": "ink-bottom", "box": [58, 60, 72, 102], "contrast": 100},
+        "name left": {"kind": "ink-left", "box": [56, 64, 120, 100], "contrast": 100}
+      }
+    },
+    {
+      "render": "Etali, Primal Storm (borderless dark)",
+      "scans": ["fdn/391", "fdn/329"],
+      "landmarks": {
+        "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
+        "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 90},
+        "type left": {"kind": "ink-left", "box": [60, 600, 120, 634], "contrast": 90},
+        "power box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
+        "power box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Legolas, Master Archer (borderless dark)",
+      "scans": ["ltr/435"],
+      "landmarks": {
+        "triangle arch bottom": {"axis": "y", "band": [360, 390], "near": 951.4, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Linda, Kandarian Queen (borderless dark)",
+      "scans": ["sld/1355"],
+      "landmarks": {
+        "alias bar bottom": {"axis": "y", "band": [150, 600], "near": 148, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Billiard Room (borderless tinted)",
+      "scans": ["clu/13"],
+      "landmarks": {
+        "copyright bottom": {"kind": "ink-bottom", "box": [600, 975, 680, 1005], "contrast": 90}
+      }
+    }
+  ],
+  "landmarks": {
+    "name bar bottom": {"axis": "y", "band": [250, 500], "near": 105, "direction": "fall", "window": 4, "anchor": true},
+    "type bar top": {"axis": "y", "band": [250, 500], "near": 588.4, "direction": "fall", "window": 4, "anchor": true},
+    "type bar bottom": {"axis": "y", "band": [250, 500], "near": 654.9, "direction": "fall", "window": 4, "anchor": true},
+    "text box bottom": {"axis": "y", "band": [150, 300], "near": 970.6, "direction": "fall", "window": 4, "anchor": true},
+    "text box left": {"axis": "x", "band": [670, 750], "near": 55.4, "direction": "fall", "window": 4, "anchor": true},
+    "text box right": {"axis": "x", "band": [670, 750], "near": 693.6, "direction": "rise", "window": 4, "anchor": true},
+    "text box right edge": {"axis": "x", "band": [670, 750], "near": 700.3, "direction": "fall", "window": 4, "anchor": true}
+  }
+}

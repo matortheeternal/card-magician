@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Wistfulness
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3{G/U}{G/U}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Elemental Incarnation
+  rulesText: |-
+    When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.
+    When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.
+    Evoke {G/U}{G/U}
+  flavorText: ''
+  watermark: null
+  power: '6'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Paolo Parente
+  autoCollectorNumber: '296'
+  collectorNumber: '296'
+  setCode: ECL
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+notes: ecl/296
+tags: []
+sequence: 213

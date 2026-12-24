@@ -1,0 +1,45 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Sire of Seven Deaths
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '7'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Eldrazi
+  rulesText: |-
+    First strike
+    Vigilance
+    Menace
+    Trample
+    Reach
+    Lifelink
+    Ward—Pay 7 life.
+  flavorText: ''
+  watermark: null
+  power: '7'
+  toughness: '7'
+  showPT: true
+  rarity: mythic
+  illustrator: Alexander Mokhov
+  autoCollectorNumber: '362'
+  collectorNumber: '362'
+  setCode: FDN
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: always
+  frame: borderlessDark
+notes: fdn/362
+tags: []
+sequence: 216

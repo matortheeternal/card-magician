@@ -2,6 +2,7 @@ import autoOption from './autoOption.js';
 import borderColorOptions from './borderColorOptions.js';
 
 const DEVOID_PATTERN = /\bdevoid\b/i;
+const BORDERLESS_FRAMES = new Set(['borderlessDark', 'borderlessTinted']);
 const L = localize('module-M15-frame');
 
 function isColorlessSpell(card) {
@@ -21,6 +22,7 @@ function computeArtSize(card) {
     if (card.frame === 'devoid' || card.frame === 'clear')
         return 'frameless';
     if (card.mutateStyle === 'standard') return 'mutate';
+    if (BORDERLESS_FRAMES.has(card.frame)) return 'borderless';
     return 'standard';
 }
 
@@ -73,6 +75,8 @@ function defaultFrameChoices() {
         { id: 'dka',             name: L`DKA` },
         { id: 'inverted',        name: L`Inverted` },
         { id: 'planeshifted',    name: L`Planeshifted` },
+        { id: 'borderlessDark',  name: L`Borderless Dark` },
+        { id: 'borderlessTinted', name: L`Borderless Tinted` },
     ];
 }
 

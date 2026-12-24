@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Kaalia of the Vast
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1RWB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Cleric
+  rulesText: |-
+    Flying
+    Whenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.
+  flavorText: '"I''ll have my revenge if I have to call on every force from above and below."'
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Scott M. Fischer
+  autoCollectorNumber: '354'
+  collectorNumber: '354'
+  setCode: 2XM
+  language: EN
+  legalText: ™ & © 2020 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessTinted
+notes: 2xm/354
+tags: []
+sequence: 223

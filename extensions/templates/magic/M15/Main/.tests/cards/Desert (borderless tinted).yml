@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Desert
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: Desert
+  rulesText: |-
+    {T}: Add {C}.
+    {T}: Desert deals 1 damage to target attacking creature. Activate only during the end of combat step.
+  flavorText: |-
+    "Only a fool goes out there unprepared. If the heat doesn't get you, the time alone with your thoughts likely will."
+    —Ertha Jo, frontier mentor
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Lucas Graciano
+  autoCollectorNumber: '37'
+  collectorNumber: '37'
+  setCode: SPG
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessTinted
+notes: spg/37
+tags: []
+sequence: 228
