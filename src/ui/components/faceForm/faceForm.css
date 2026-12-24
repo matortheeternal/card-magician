@@ -80,6 +80,8 @@ form-field {
 sl-button.add-btn sl-icon {
     width: 1.6em;
     height: 1.6em;
+    font-size: inherit;
+    margin-inline: 0;
 }
 
 sl-input[type="file"]::part(input) {
