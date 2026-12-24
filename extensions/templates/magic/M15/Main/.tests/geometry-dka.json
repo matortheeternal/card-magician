@@ -18,7 +18,7 @@
     "name left": {"kind": "ink-left", "box": [59, 64, 120, 100], "contrast": 100},
     "type cap top": {"kind": "ink-top", "box": [60, 658, 80, 698], "contrast": 90},
     "type baseline": {"kind": "ink-bottom", "box": [60, 658, 80, 698], "contrast": 90},
-    "type left": {"kind": "ink-left", "box": [59, 660, 110, 696], "contrast": 90},
+    "type left": {"kind": "ink-left", "box": [54, 660, 110, 696], "contrast": 90},
     "rules left": {"kind": "ink-left", "box": [60, 740, 120, 920], "contrast": 90}
   }
 }
