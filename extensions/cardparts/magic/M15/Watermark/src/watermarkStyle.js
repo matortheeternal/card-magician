@@ -55,7 +55,9 @@ function isLand(card) {
  * @returns {string|null}
  */
 export function watermarkColorKey(card) {
-    if (card.colorIdentity?.colors?.length === 2) return null;
+    const isTwoColor = card.colorIdentity?.colors?.length === 2
+        && !card.colorIdentity?.hasAnyColorSource?.();
+    if (isTwoColor) return null;
     const key = card.getCardColorKey?.() || 'c';
     return isLand(card) ? `${key}l` : key;
 }

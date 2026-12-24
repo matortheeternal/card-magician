@@ -11,7 +11,8 @@ export default class Watermark {
     resolveWatermarkColors() {
         if (this.style.color) return [this.style.color];
         const colors = this.card.colorIdentity?.colors || [];
-        if (colors.length !== 2) return [this.card.getCardColorKey?.() || 'c'];
+        if (colors.length !== 2 || this.card.colorIdentity?.hasAnyColorSource?.())
+            return [this.card.getCardColorKey?.() || 'c'];
 
         const firstColor = colors[0].char;
         const secondColor = colors[1].char;

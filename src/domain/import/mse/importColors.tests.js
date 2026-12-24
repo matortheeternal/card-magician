@@ -41,6 +41,11 @@ const cases = [
             rule_text: '<sym>T</sym>: Add <sym>C</sym>.' }, colors: [],
     },
     {
+        label: 'a land adding mana of any color',
+        source: { card_color: 'multicolor, land', super_type: 'Land',
+            rule_text: '<sym>T</sym>: Add one mana of any color.' }, colors: [],
+    },
+    {
         label: 'a land combining subtype and rules-text colors',
         source: { card_color: 'green, blue, land', super_type: 'Land',
             sub_type: 'Forest', rule_text: '<sym>T</sym>: Add <sym>U</sym>.' },
