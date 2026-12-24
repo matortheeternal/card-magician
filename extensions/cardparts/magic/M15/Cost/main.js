@@ -24,6 +24,10 @@ export default class CostModule extends CardMagicianModule {
         }];
     }
 
+    createSymbolsHTML(card, symbols) {
+        return card.symbolsToHTML(symbols, true);
+    }
+
     async updateManaCost(card) {
         const manaCost = ManaCost.parse(card.manaCost);
         const symbols = card.symbolOrder === 'custom'
@@ -31,7 +35,7 @@ export default class CostModule extends CardMagicianModule {
             : manaCost.orderedSymbols;
         card.colorIdentity.addColorSource('cost', symbols);
         changed(card, 'colorIdentity');
-        this.manaCostHTML = await card.symbolsToHTML(symbols, true);
+        this.manaCostHTML = await this.createSymbolsHTML(card, symbols);
         this.requestRender();
     }
 
