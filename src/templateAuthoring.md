@@ -332,6 +332,11 @@ First estimates: Magic Set Editor's `style` file gives positions in card pixels,
 `form.html` and `options.html` list only fields the template uses. Start from the closest
 existing template and keep its field order.
 
+**What exports can draw.** Card images are painted by `cardToCanvas`, not by the browser, so a style can look right in
+the editor and be missing from the saved card. It draws one `text-shadow` and no text stroke. To outline text and mana
+symbols, put a chain of small `drop-shadow` filters on the part's container; pixel lengths add up along the chain. Judge
+the result from `tools/check.sh` renders, never from the editor alone.
+
 ## 6. Combinations
 
 ```sh
