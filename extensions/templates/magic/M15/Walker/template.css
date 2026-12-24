@@ -30,12 +30,33 @@ module-container[module="FaceSymbol"] {
     }
 }
 
+.frame-standard.walker-notched {
+    --walker-stripe-width: 311px;
+
+    module-container[module="Text"] {
+        padding-right: 2px;
+    }
+
+    .rules-text > div {
+        padding-right: 18px;
+    }
+
+    module-container[module="Art"] :is(crop-image, img) {
+        width: calc(100% + 11px);
+        height: 191.5%;
+    }
+}
+
 .walker-tall module-container[module="Text"] {
     height: 187.5px;
 }
 
 .walker-tall module-container[module="Art"] :is(crop-image, img) {
     height: 210%;
+}
+
+.frame-standard.walker-notched.walker-tall module-container[module="Art"] :is(crop-image, img) {
+    height: 217.3%;
 }
 
 module-container[module="Stamp"] {
@@ -140,14 +161,8 @@ module-container[module="Stamp"] {
         border-bottom-right-radius: 15px;
     }
 
-    .loyalty-text {
-        padding: 9.5px 12px 4px 20.5px;
-        background-image: var(--walker-loyalty-bg) !important;
-        background-size: 70px 44px;
-
-        &:has(> div:empty) {
-            display: none;
-        }
+    .loyalty-text:has(> div:empty) {
+        display: none;
     }
 
     module-container[module="Flag"] {

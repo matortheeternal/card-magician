@@ -91,14 +91,6 @@ export default class BorderlessWalkerFrame extends BaseWalkerFrame.with(
         const { id, style } = await super.resolveAbilities(card);
         const boxPath = `box/${this.boxLook}/${this.panelShape}.webp`;
         const box = this.resolveBorderlessPath(boxPath);
-        const loyalty = this.resolveBorderlessPath('loyalty/box.webp');
-        return {
-            id,
-            style: {
-                ...style,
-                '--walker-box-bg': `url("${box}")`,
-                '--walker-loyalty-bg': `url("${loyalty}")`,
-            }
-        };
+        return { id, style: { ...style, '--walker-box-bg': `url("${box}")` } };
     }
 }

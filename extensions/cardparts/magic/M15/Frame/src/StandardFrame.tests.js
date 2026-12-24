@@ -79,6 +79,10 @@ async function resolveFrameAssets(FrameClass, cardOverrides) {
     return urls;
 }
 
+function hasAsset(urls, ending) {
+    return urls.some(url => decodeURIComponent(url).endsWith(ending));
+}
+
 describe('StandardFrame mask resolution', () => {
     let previousGame;
     let StandardFrame;
@@ -228,6 +232,23 @@ describe('StandardFrame mask resolution', () => {
             expect(urls.some(u => u.endsWith('/frame/standard/x.webp'))).toBeTrue();
             expect(urls.some(u => u.endsWith('/crown/standard/x.webp'))).toBeTrue();
             expect(urls.some(u => u.endsWith('/crown_fnm.webp'))).toBeFalse();
+        }
+    });
+
+    it('makes room for the point on transforming fronts that have one', async () => {
+        const front = {
+            isDFC: () => true,
+            isFrontDFC: () => true,
+            isTransform: () => true,
+            isArtifact: () => true,
+        };
+        const { default: InvertedFrame } = await import('./InvertedFrame.js');
+        const standardUrls = await resolveFrameAssets(StandardFrame, front);
+        const invertedUrls = await resolveFrameAssets(InvertedFrame, front);
+        const masks = ['/border cut/notched.webp', '/mask/notched/blend_artifact.webp'];
+        for (const mask of masks) {
+            expect(hasAsset(standardUrls, mask)).toBeTrue();
+            expect(hasAsset(invertedUrls, mask)).toBeFalse();
         }
     });
 });

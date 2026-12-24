@@ -1,5 +1,6 @@
 import FrameModule from '../Frame/main.js';
 import autoOption from '../Frame/src/autoOption.js';
+import isNotched from '../Frame/src/isNotched.js';
 import WalkerFrame from './src/WalkerFrame.js';
 import BorderlessWalkerFrame from './src/BorderlessWalkerFrame.js';
 import DarkBoxWalkerFrame from './src/DarkBoxWalkerFrame.js';
@@ -38,8 +39,9 @@ export default class WalkerFrameModule extends FrameModule {
     get cardClasses() {
         return [
             `walker-${this.activeFrame.frameHeight}`,
+            isNotched(this.card) && 'walker-notched',
             ...super.cardClasses
-        ];
+        ].filter(Boolean);
     }
 
     bind(card, watch) {

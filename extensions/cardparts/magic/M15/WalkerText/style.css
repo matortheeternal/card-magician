@@ -6,6 +6,7 @@
     --walker-ability-bottom-bg: 'none';
     --walker-ability-base-bg: 'none';
     --walker-ability-middle-offset: 5px;
+    --walker-stripe-width: 300px;
 }
 
 module-container[module="Text"] {
@@ -81,9 +82,9 @@ module-container[module="Text"] {
                 31px 11px;
             background-repeat: no-repeat;
             background-size:
-                300px 18px,
-                300px 20px,
-                300px calc(100% - 23px);
+                var(--walker-stripe-width) 18px,
+                var(--walker-stripe-width) 20px,
+                var(--walker-stripe-width) calc(100% - 23px);
         }
 
         &:nth-of-type(even) {
@@ -111,8 +112,8 @@ module-container[module="Text"] {
                 31px calc(100% + 8px),
                 31px 0;
             background-size:
-                300px 20px,
-                300px calc(100% - 12px);
+                var(--walker-stripe-width) 20px,
+                var(--walker-stripe-width) calc(100% - 12px);
 
             .border-top {
                 display: none;
@@ -144,14 +145,14 @@ module-container[module="Text"] {
                 31px -7px,
                 31px 11px;
             background-size:
-                300px 18px,
-                300px calc(100% - 11px);
+                var(--walker-stripe-width) 18px,
+                var(--walker-stripe-width) calc(100% - 11px);
         }
 
         &:first-of-type:last-of-type {
             background-image: var(--walker-ability-base-bg);
             background-position: 31px 0;
-            background-size: 300px 100%;
+            background-size: var(--walker-stripe-width) 100%;
         }
     }
 
@@ -166,7 +167,7 @@ module-container[module="Text"] {
             left: 31px;
             top: calc(var(--walker-ability-middle-offset) - 13px);
             height: 13px;
-            width: 300px;
+            width: var(--walker-stripe-width);
             background: var(--walker-ability-top-bg);
         }
 
@@ -175,7 +176,7 @@ module-container[module="Text"] {
             left: 31px;
             top: var(--walker-ability-middle-offset);
             height: calc(100% - 2 * var(--walker-ability-middle-offset));
-            width: 300px;
+            width: var(--walker-stripe-width);
             background: var(--walker-ability-base-bg);
         }
 
@@ -184,7 +185,7 @@ module-container[module="Text"] {
             left: 31px;
             bottom: calc(var(--walker-ability-middle-offset) - 20px);
             height: 20px;
-            width: 300px;
+            width: var(--walker-stripe-width);
             background: var(--walker-ability-bottom-bg);
         }
 

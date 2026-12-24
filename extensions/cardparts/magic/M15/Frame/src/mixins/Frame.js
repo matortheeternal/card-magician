@@ -13,6 +13,10 @@ const FrameMixin = {
         return 'standard';
     },
 
+    get hasNotchedFrame() {
+        return this.frameFolder.endsWith('/notched');
+    },
+
     get frameFolder() {
         return this.resolveAssetPath(`frame/${this.frameSubfolder}`);
     },
@@ -26,7 +30,8 @@ const FrameMixin = {
     },
 
     get frameBlendMaskFolder() {
-        return this.resolveAssetPath('mask/standard');
+        const variant = this.hasNotchedFrame ? 'notched' : 'standard';
+        return this.resolveAssetPath(`mask/${variant}`);
     },
 
     get frameMaskUrl() {

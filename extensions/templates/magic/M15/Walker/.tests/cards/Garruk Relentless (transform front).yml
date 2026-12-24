@@ -1,0 +1,30 @@
+front:
+  template: magic/M15/Walker
+  name: Garruk Relentless
+  manaCost:
+    __type: ManaCost
+    symbols: '3G'
+  superType: Legendary Planeswalker
+  subType: Garruk
+  rulesText: |-
+    When Garruk Relentless has two or fewer loyalty counters on him, transform him.
+    0: Garruk Relentless deals 3 damage to target creature. That creature deals damage equal to its power to him.
+    0: Create a 2/2 green Wolf creature token.
+  loyalty: "3"
+  rarity: mythic
+  faceSymbol: front_triangle
+  collectorNumber: "PW01"
+  cardStamp: standard
+  otherFrameOptions:
+    tall: false
+back:
+  template: magic/M15/Walker
+  name: Back
+  superType: Legendary Planeswalker
+  subType: Garruk
+  rulesText: "0: Draw a card."
+  loyalty: "3"
+  colorOverride: [b]
+notes: ""
+tags: []
+sequence: 300

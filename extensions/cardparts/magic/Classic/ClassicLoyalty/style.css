@@ -7,6 +7,7 @@ module-container[module="Loyalty"] {
 
 .loyalty-text {
     align-items: center;
+    padding: 12px 12px 4px;
     background-size: 100% 100%;
     font-family: 'MPlantin', serif;
     font-size: 21px;
