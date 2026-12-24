@@ -3,6 +3,7 @@ import { drawText } from './drawText.js';
 import { drawBackground } from './drawBackground.js';
 import { drawBorder } from './drawBorder.js';
 import drawListMarker from './drawListMarker.js';
+import { drawFiltered, hasFilter } from './drawFiltered.js';
 
 /**
  * Paints card faces onto a canvas from their DOM and computed styles.
@@ -21,6 +22,10 @@ import drawListMarker from './drawListMarker.js';
  * `overflow: hidden` on any other element is not honored: content that
  * overflows it is painted. Templates must size or wrap their content so that
  * it fits, or use the ellipsis rule above for text.
+ *
+ * `filter` is honored on any HTML element and applies to everything inside it.
+ * Only the first `text-shadow` is painted, and text strokes are not painted.
+ * Outline text and symbols with a chain of `drop-shadow` filters instead.
  */
 
 function isHidden(node, style) {
@@ -71,6 +76,21 @@ function resolveChildNodes(parent) {
     return childNodes;
 }
 
+async function paintContent(transforms, { node, style }, ctx, rootRect) {
+    await paintNode(node, style, ctx, rootRect);
+    if (node.children.length && createsStackingContext(transforms, node, style))
+        await paintChildren(transforms, node, ctx, rootRect);
+}
+
+async function paintElement(transforms, element, ctx, rootRect) {
+    if (!hasFilter(element.style))
+        return paintContent(transforms, element, ctx, rootRect);
+    await drawFiltered(
+        ctx, element.style,
+        layer => paintContent(transforms, element, layer, rootRect)
+    );
+}
+
 async function paintElements(transforms, groupedNodes, ctx, rootRect) {
     const nodes = Array.from(groupedNodes.keys())
         .sort((a, b) => a - b)
@@ -90,10 +110,7 @@ async function paintElements(transforms, groupedNodes, ctx, rootRect) {
             ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.e, mtx.f);
         }
 
-        await paintNode(node, style, ctx, rootRect);
-        if (node.children.length && createsStackingContext(transforms, node, style))
-            await paintChildren(transforms, node, ctx, rootRect);
-
+        await paintElement(transforms, { node, style }, ctx, rootRect);
         ctx.restore();
     }
 }
@@ -102,6 +119,7 @@ function createsStackingContext(transforms, node, style) {
     const transform = transforms.get(node)?.transform || 'none';
     return (style.position !== 'static' && style.zIndex !== 'auto')
         || parseFloat(style.opacity) < 1
+        || hasFilter(style)
         || transform !== 'none';
 }
 
