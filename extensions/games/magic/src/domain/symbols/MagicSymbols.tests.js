@@ -44,12 +44,16 @@ describe('Magic game symbols', () => {
     });
 
     it('renders cost and ability symbols from game assets in both sizes', () => {
-        const parsed = symbols.parseSymbols('{2}{W/U}{T}{Q}');
+        const parsed = symbols.parseSymbols('{2}{W/U}{H/U}{T}{Q}');
         for (const [useTall, size] of [[false, 'flat'], [true, 'tall']]) {
             const html = symbols.symbolsToHTML(parsed, useTall);
-            for (const path of ['num/2', 'hybrid2/wu', 'tap/t', 'tap/q'])
+            for (const path of ['num/2', 'hybrid2/wu', 'phyrexian/u', 'tap/t', 'tap/q'])
                 expect(html).toContain(`games/magic/assets/symbols/${size}/${path}.webp`);
             expect(html).toContain('class="sym oversized"');
+            const phyrexianUrl = `games/magic/assets/symbols/${size}/phyrexian/u.webp`;
+            expect(html).toContain(
+                `class="sym oversized" style="background-image: url('${phyrexianUrl}')"`
+            );
         }
     });
 
