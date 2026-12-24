@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createPackageNotice } from './packageNotice.js';
-import { groupNotices } from './groupNotices.js';
+import { copyrightLines } from './copyrightLines.js';
 
 const assetNotices = [{
     name: 'Bootstrap Icons',
@@ -23,6 +23,16 @@ function readPackage(dir) {
     return { dir, manifest };
 }
 
+function toEntry({ name, version, license, files }) {
+    return {
+        name,
+        version,
+        license,
+        copyrights: [...new Set(files.flatMap(file => copyrightLines(file.text)))],
+        text: files.map(file => file.text.trim()).join('\n\n')
+    };
+}
+
 function byName(a, b) {
     return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
 }
@@ -32,5 +42,5 @@ export function collectThirdPartyNotices(rootDir, packageDirs) {
         ...[...new Set(packageDirs)].map(readPackage).map(createPackageNotice),
         ...assetNotices.map(source => createAssetNotice(rootDir, source))
     ];
-    return groupNotices(notices.sort(byName));
+    return notices.sort(byName).map(toEntry);
 }

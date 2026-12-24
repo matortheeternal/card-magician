@@ -10,31 +10,20 @@ function renderCopyright(line) {
     return `<small class="text-muted">${escapeHTML(line)}</small>`;
 }
 
-function renderPackage({ name, version, copyrights }) {
+function renderPackage({ name, version, copyrights, text }) {
     return (
         `<li>
-            <strong>${escapeHTML(name)}</strong>
-            <small class="text-muted">${escapeHTML(version ?? '')}</small>
-            ${copyrights.map(renderCopyright).join('')}
+            <div>
+                <strong>${escapeHTML(name)}</strong>
+                <small class="text-muted">${escapeHTML(version ?? '')}</small>
+                ${copyrights.map(renderCopyright).join('')}
+            </div>
+            <sl-button size="small" data-click-action="toggleLicense">
+                <sl-icon slot="prefix" name="file-text"></sl-icon>
+                ${L`License`}
+            </sl-button>
+            <pre hidden>${escapeHTML(text)}</pre>
         </li>`
-    );
-}
-
-function packageCount(count) {
-    return count === 1 ? L`1 package` : L`${count} packages`;
-}
-
-function renderGroup({ license, text, packages }) {
-    const count = packageCount(packages.length);
-    return (
-        `<details>
-            <summary>
-                <strong>${escapeHTML(license)}</strong>
-                <small class="text-muted">${escapeHTML(count)}</small>
-            </summary>
-            <ul>${packages.map(renderPackage).join('')}</ul>
-            <pre>${escapeHTML(text)}</pre>
-        </details>`
     );
 }
 
@@ -53,10 +42,22 @@ export default class LicenseModal extends Modal {
                 <sl-tab-panel name="third-party">
                     <p class="text-muted">${escapeHTML(L`Card Magician includes the
                         following open source software.`)}</p>
-                    ${thirdPartyNotices.map(renderGroup).join('')}
+                    <ul>${thirdPartyNotices.map(renderPackage).join('')}</ul>
                 </sl-tab-panel>
             </sl-tab-group>`
         );
+    }
+
+    get onClickHandlers() {
+        return {
+            ...super.onClickHandlers,
+            toggleLicense: event => this.toggleLicense(event.target.closest('li'))
+        };
+    }
+
+    toggleLicense(item) {
+        const text = item.querySelector('pre');
+        text.hidden = !text.hidden;
     }
 
     renderActions() {

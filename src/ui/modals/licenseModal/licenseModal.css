@@ -1,5 +1,5 @@
 cm-license-modal {
-    width: min(46rem, 100%);
+    width: min(50rem, 100%);
 
     .modal {
         min-width: 0;
@@ -35,21 +35,20 @@ cm-license-modal {
         overflow-wrap: anywhere;
     }
 
-    summary {
-        padding: var(--sl-spacing-2x-small) 0;
-        cursor: pointer;
-    }
-
-    details {
-        margin-bottom: var(--sl-spacing-x-small);
-    }
-
     ul {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-x-small);
-        margin: var(--sl-spacing-x-small) 0 var(--sl-spacing-medium);
-        padding-inline-start: var(--sl-spacing-large);
+        gap: var(--sl-spacing-small);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: var(--sl-spacing-x-small) var(--sl-spacing-medium);
     }
 
     li small {
@@ -60,7 +59,10 @@ cm-license-modal {
         display: inline;
     }
 
-    details > pre {
-        margin-bottom: var(--sl-spacing-medium);
+    li pre {
+        grid-column: 1 / -1;
+        padding: var(--sl-spacing-small);
+        border-radius: var(--sl-border-radius-medium);
+        background: var(--sl-color-neutral-50);
     }
 }
