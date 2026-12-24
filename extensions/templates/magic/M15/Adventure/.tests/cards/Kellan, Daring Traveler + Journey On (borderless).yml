@@ -1,0 +1,45 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Kellan, Daring Traveler
+  manaCost:
+    __type: ManaCost
+    symbols: 1W
+  superType: Legendary Creature
+  subType: Human Faerie Scout
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: Whenever Kellan attacks, reveal the top card of your library. If it's a creature card with mana value 3 or less, put it into your hand. Otherwise, you may put it into your graveyard.
+  flavorText: ''
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Jorge Gutierrez Garcia
+  autoCollectorNumber: '341'
+  collectorNumber: '0341'
+  setCode: LCI
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Journey On
+    manaCost:
+      __type: ManaCost
+      symbols: G
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Create X Map tokens, where X is one plus the number of opponents who control an artifact.
+notes: ''
+tags: []
+sequence: 2

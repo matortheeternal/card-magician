@@ -1,0 +1,44 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Lindblum, Industrial Regency
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Land
+  subType: Town
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    This land enters tapped.
+    {T}: Add {R}.
+  flavorText: A city encircled by the ramparts of a massive castle.
+  rarity: rare
+  illustrator: Enora Mercier
+  autoCollectorNumber: '312'
+  collectorNumber: '0312'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Mage Siege
+    manaCost:
+      __type: ManaCost
+      symbols: 2R
+    superType: Instant
+    subType: Adventure
+    rulesText: Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
+notes: ''
+tags: []
+sequence: 10

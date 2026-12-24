@@ -1,0 +1,46 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Jidoor, Aristocratic Capital
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Land
+  subType: Town
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    This land enters tapped.
+    {T}: Add {U}.
+  flavorText: |-
+    "You're the spitting image of Maria!"
+    —Jidoor resident
+  rarity: rare
+  illustrator: Craig Elliott
+  autoCollectorNumber: '311'
+  collectorNumber: '0311'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Overture
+    manaCost:
+      __type: ManaCost
+      symbols: 4UU
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Target opponent mills half their library, rounded down.
+notes: ''
+tags: []
+sequence: 9

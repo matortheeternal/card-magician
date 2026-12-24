@@ -1,6 +1,8 @@
 import FrameModule from '../Frame/main.js';
 import AdventureFrame from './src/AdventureFrame.js';
 import AdventureSpotlightFrame from './src/AdventureSpotlightFrame.js';
+import AdventureBorderlessFrame from './src/AdventureBorderlessFrame.js';
+import AdventureBorderlessDarkFrame from './src/AdventureBorderlessDarkFrame.js';
 
 const L = localize('module-M15-adventure-frame');
 const UNSUPPORTED_ART_SIZES = ['clearTops'];
@@ -18,6 +20,7 @@ export default class AdventureFrameModule extends FrameModule {
         { id: 'normal',     name: L`Adventure` },
         { id: 'spotlight',  name: L`Spotlight Adventure` },
         { id: 'reversed',   name: L`Reversed Adventure` },
+        { id: 'borderlessDark', name: L`Borderless Dark` },
     ];
 
     static createOptions() {
@@ -39,12 +42,19 @@ export default class AdventureFrameModule extends FrameModule {
 
     async init(card) {
         await super.init(card);
-        card.frames = [AdventureSpotlightFrame, AdventureFrame];
+        card.frames = [
+            AdventureSpotlightFrame,
+            AdventureBorderlessDarkFrame,
+            AdventureBorderlessFrame,
+            AdventureFrame
+        ];
     }
 
     get cardClasses() {
+        const barLook = this.activeFrame.barLook;
         return [
             `page-style-${this.card.pageStyle}`,
+            ...(barLook ? [`bars-${barLook}`] : []),
             ...super.cardClasses
         ];
     }
@@ -62,6 +72,8 @@ export default class AdventureFrameModule extends FrameModule {
     bind(card, watch) {
         super.bind(card, watch);
         watch(card, 'frame', () => this.updateShowFrameExtras(card));
+        watch(card, 'pageStyle', () => this.updateFrame(card));
+        watch(card.adventure, 'colorIdentity', () => this.updateFrame(card));
         watch(card, ['colorIdentity', 'pageStyle', 'activeFrame'],
               () => this.updatePages(card)
         );

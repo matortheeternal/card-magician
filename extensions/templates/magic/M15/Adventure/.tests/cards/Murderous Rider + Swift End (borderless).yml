@@ -1,0 +1,47 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Murderous Rider
+  manaCost:
+    __type: ManaCost
+    symbols: 1BB
+  superType: Creature
+  subType: Zombie Knight
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    Lifelink
+    When this creature dies, put it on the bottom of its owner's library.
+  flavorText: ''
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Frank Frazetta
+  autoCollectorNumber: '1981'
+  collectorNumber: '1981'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Swift End
+    manaCost:
+      __type: ManaCost
+      symbols: 1BB
+    superType: Instant
+    subType: Adventure
+    rulesText: Destroy target creature or planeswalker. You lose 2 life.
+notes: ''
+tags: []
+sequence: 6

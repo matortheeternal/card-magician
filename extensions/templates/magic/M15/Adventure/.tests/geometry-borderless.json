@@ -1,0 +1,116 @@
+{
+  "cards": [
+    {
+      "render": "Kellan, the Fae-Blooded + Birthright Boon (borderless)",
+      "scans": ["woe/298"],
+      "landmarks": {
+        "stamp left": {"axis": "x", "band": [971, 976], "near": 342.6, "direction": "rise", "window": 5},
+        "stamp right": {"axis": "x", "band": [971, 976], "near": 407.4, "direction": "fall", "window": 5},
+        "stamp bottom": {"axis": "y", "band": [368, 382], "near": 990.5, "direction": "fall", "window": 5},
+        "arch left": {"axis": "x", "band": [964, 968], "near": 338, "direction": "fall", "window": 5, "tolerance": 3},
+        "arch right": {"axis": "x", "band": [964, 968], "near": 412, "direction": "rise", "window": 5, "tolerance": 3},
+        "power box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
+        "power box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4},
+        "copyright bottom": {"kind": "ink-bottom", "box": [600, 985, 680, 1018], "contrast": 90}
+      }
+    },
+    {
+      "render": "Kellan, Daring Traveler + Journey On (borderless)",
+      "scans": ["lci/341"],
+      "landmarks": {
+        "power box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
+        "power box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Kellan, Inquisitive Prodigy + Tail the Suspect (borderless)",
+      "scans": ["mkm/334"],
+      "landmarks": {
+        "power box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
+        "power box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4}
+      }
+    },
+    {
+      "render": "Brazen Borrower + Petty Theft (borderless)",
+      "scans": ["spg/30"]
+    },
+    {
+      "render": "Monster Manual + Zoological Study (borderless)",
+      "scans": ["sld/1782"]
+    },
+    {
+      "render": "Murderous Rider + Swift End (borderless)",
+      "scans": ["sld/1981"]
+    },
+    {
+      "render": "Virtue of Persistence + Locthwain Scorn (borderless)",
+      "scans": ["sch/35"]
+    },
+    {
+      "render": "Ishgard, the Holy See + Faith & Grief (borderless)",
+      "scans": ["fin/310"],
+      "landmarks": {
+        "arch top": {"axis": "y", "band": [350, 400], "near": 952, "direction": "fall", "window": 4},
+        "stamp bottom": {"axis": "y", "band": [373, 377], "near": 992.5, "direction": "fall", "window": 5}
+      }
+    },
+    {
+      "render": "Jidoor, Aristocratic Capital + Overture (borderless)",
+      "scans": ["fin/311"],
+      "landmarks": {
+        "arch top": {"axis": "y", "band": [350, 400], "near": 952, "direction": "fall", "window": 4},
+        "stamp bottom": {"axis": "y", "band": [373, 377], "near": 992.5, "direction": "fall", "window": 5}
+      }
+    },
+    {
+      "render": "Lindblum, Industrial Regency + Mage Siege (borderless)",
+      "scans": ["fin/312"]
+    },
+    {
+      "render": "Midgar, City of Mako + Reactor Raid (borderless)",
+      "scans": ["fin/313"],
+      "landmarks": {
+        "right text top": {"kind": "ink-top", "box": [430, 660, 650, 720], "contrast": 90},
+        "right text bottom": {"kind": "ink-bottom", "box": [430, 780, 520, 945], "contrast": 90, "tolerance": 3}
+      }
+    },
+    {
+      "render": "Zanarkand, Ancient Metropolis + Lasting Fayth (borderless)",
+      "scans": ["fin/314"]
+    },
+    {
+      "render": "Glamdring, Foe-hammer + Gleam of Death (borderless dark)",
+      "scans": ["hob/204"],
+      "landmarks": {
+        "divider": {"axis": "x", "band": [780, 860], "near": 374, "direction": "rise", "window": 3},
+        "first line": {"axis": "y", "band": [180, 300], "near": 706, "direction": "rise", "window": 3},
+        "second line": {"axis": "y", "band": [120, 300], "near": 747, "direction": "rise", "window": 3},
+        "book bottom": {"axis": "y", "band": [150, 300], "near": 970.6, "direction": "fall", "window": 4, "anchor": true},
+        "page left": {"axis": "x", "band": [670, 750], "near": 55.4, "direction": "fall", "window": 4, "anchor": true},
+        "spine": {"axis": "x", "band": [670, 750], "near": 693.6, "direction": "rise", "window": 4, "anchor": true},
+        "page right": {"axis": "x", "band": [670, 750], "near": 700.3, "direction": "fall", "window": 4, "anchor": true},
+        "right text left": {"kind": "ink-left", "box": [380, 690, 460, 890], "contrast": 90},
+        "text left": {"kind": "ink-left", "box": [61, 770, 130, 920], "contrast": 120, "tolerance": 3}
+      }
+    }
+  ],
+  "landmarks": {
+    "name bar bottom": {"axis": "y", "band": [250, 500], "near": 109.5, "direction": "fall", "window": 2, "anchor": true},
+    "type bar top": {"axis": "y", "band": [250, 500], "near": 588.4, "direction": "fall", "window": 4, "anchor": true},
+    "book bottom": {"axis": "y", "band": [150, 300], "near": 970.6, "direction": "fall", "window": 4, "anchor": true},
+    "page left": {"axis": "x", "band": [850, 890], "near": 50, "direction": "rise", "window": 3, "anchor": true},
+    "spine": {"axis": "x", "band": [850, 890], "near": 372.8, "direction": "fall", "window": 3, "anchor": true},
+    "page right": {"axis": "x", "band": [850, 890], "near": 699.5, "direction": "fall", "window": 3, "anchor": true},
+    "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
+    "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 90},
+    "type left": {"kind": "ink-left", "box": [56, 602, 120, 632], "contrast": 90},
+    "adventure type cap top": {"kind": "ink-top", "box": [60, 711, 80, 742], "contrast": 60},
+    "adventure type baseline": {"kind": "ink-bottom", "box": [60, 711, 80, 742], "contrast": 60, "tolerance": 2.5},
+    "adventure type left": {"kind": "ink-left", "box": [56, 714, 120, 740], "contrast": 60},
+    "adventure name cap top": {"kind": "ink-top", "box": [60, 661, 80, 700], "contrast": 45},
+    "adventure name baseline": {"kind": "ink-bottom", "box": [60, 661, 80, 700], "contrast": 45},
+    "adventure name left": {"kind": "ink-left", "box": [56, 664, 120, 698], "contrast": 45},
+    "text left": {"kind": "ink-left", "box": [52, 770, 130, 920], "contrast": 90, "tolerance": 3},
+    "right text left": {"kind": "ink-left", "box": [390, 690, 460, 890], "contrast": 90}
+  }
+}

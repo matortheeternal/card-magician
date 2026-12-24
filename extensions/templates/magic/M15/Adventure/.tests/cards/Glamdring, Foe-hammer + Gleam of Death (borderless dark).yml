@@ -1,0 +1,44 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Glamdring, Foe-hammer
+  manaCost:
+    __type: ManaCost
+    symbols: '2'
+  superType: Legendary Artifact
+  subType: Equipment
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    Instant and sorcery spells you cast cost {X} less to cast, where X is equipped creature's power.
+    Equip {2}
+  flavorText: ''
+  rarity: rare
+  illustrator: Ted Nasmith
+  autoCollectorNumber: '204'
+  collectorNumber: '0204'
+  setCode: HOB
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  adventure:
+    colorOverride: []
+    name: Gleam of Death
+    manaCost:
+      __type: ManaCost
+      symbols: 3U
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Mill six cards, then put all instant and sorcery cards from among them into your hand.
+notes: ''
+tags: []
+sequence: 13

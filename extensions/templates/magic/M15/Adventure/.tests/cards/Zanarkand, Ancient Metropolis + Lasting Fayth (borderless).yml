@@ -1,0 +1,44 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Zanarkand, Ancient Metropolis
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Land
+  subType: Town
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    This land enters tapped.
+    {T}: Add {G}.
+  flavorText: A city dead for a thousand years. The end of Yuna's journey.
+  rarity: rare
+  illustrator: Jonas De Ro
+  autoCollectorNumber: '314'
+  collectorNumber: '0314'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Lasting Fayth
+    manaCost:
+      __type: ManaCost
+      symbols: 4GG
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control.
+notes: ''
+tags: []
+sequence: 12

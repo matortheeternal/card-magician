@@ -1,0 +1,48 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Kellan, the Fae-Blooded
+  manaCost:
+    __type: ManaCost
+    symbols: 2R
+  superType: Legendary Creature
+  subType: Human Faerie
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    Double strike
+    Other creatures you control get +1/+0 for each Aura and Equipment attached to Kellan.
+  flavorText: ''
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Andreas Zafiratos
+  autoCollectorNumber: '298'
+  collectorNumber: '0298'
+  setCode: WOE
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  borderColor: white
+  adventure:
+    colorOverride: []
+    name: Birthright Boon
+    manaCost:
+      __type: ManaCost
+      symbols: 1W
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.
+notes: ''
+tags: []
+sequence: 27

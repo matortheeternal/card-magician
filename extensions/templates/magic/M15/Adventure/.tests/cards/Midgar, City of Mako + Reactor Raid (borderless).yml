@@ -1,0 +1,44 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Midgar, City of Mako
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Land
+  subType: Town
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    This land enters tapped.
+    {T}: Add {B}.
+  flavorText: A triumph of technology and testament to man's potential.
+  rarity: rare
+  illustrator: Josu Solano
+  autoCollectorNumber: '313'
+  collectorNumber: '0313'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Reactor Raid
+    manaCost:
+      __type: ManaCost
+      symbols: 2B
+    superType: Sorcery
+    subType: Adventure
+    rulesText: You may sacrifice an artifact or creature. If you do, draw two cards.
+notes: ''
+tags: []
+sequence: 11

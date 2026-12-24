@@ -1,0 +1,44 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Ishgard, the Holy See
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  superType: Land
+  subType: Town
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    This land enters tapped.
+    {T}: Add {W}.
+  flavorText: A great and proud nation devoted to Halone, the Fury.
+  rarity: rare
+  illustrator: David Frasheski
+  autoCollectorNumber: '310'
+  collectorNumber: '0310'
+  setCode: FIN
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: universes-beyond
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Faith & Grief
+    manaCost:
+      __type: ManaCost
+      symbols: 3WW
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Return up to two target artifact and/or enchantment cards from your graveyard to your hand.
+notes: ''
+tags: []
+sequence: 8

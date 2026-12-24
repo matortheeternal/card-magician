@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Virtue of Persistence
+  manaCost:
+    __type: ManaCost
+    symbols: 5BB
+  superType: Enchantment
+  subType: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.
+  flavorText: ''
+  rarity: mythic
+  illustrator: Lorenzo Lanfranconi
+  autoCollectorNumber: '35'
+  collectorNumber: '0035'
+  setCode: SCH
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Locthwain Scorn
+    manaCost:
+      __type: ManaCost
+      symbols: 1B
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Target creature gets -3/-3 until end of turn. You gain 2 life.
+notes: ''
+tags: []
+sequence: 7

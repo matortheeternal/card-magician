@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Monster Manual
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  superType: Artifact
+  subType: Book
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: '{1}{G}, {T}: You may put a creature card from your hand onto the battlefield.'
+  flavorText: Monster Manual, 3rd Edition (2000)
+  rarity: rare
+  illustrator: Henry G. Higginbotham
+  autoCollectorNumber: '1782'
+  collectorNumber: '1782'
+  setCode: SLD
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Zoological Study
+    manaCost:
+      __type: ManaCost
+      symbols: 2G
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Mill five cards, then return a creature card milled this way to your hand.
+notes: ''
+tags: []
+sequence: 5

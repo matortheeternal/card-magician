@@ -1,0 +1,47 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Kellan, Inquisitive Prodigy
+  manaCost:
+    __type: ManaCost
+    symbols: 2GU
+  superType: Legendary Creature
+  subType: Human Faerie Detective
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    Flying, vigilance
+    Whenever Kellan attacks, destroy up to one target artifact. If you controlled that permanent, draw a card.
+  flavorText: ''
+  power: '3'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: David Robert Hovey
+  autoCollectorNumber: '334'
+  collectorNumber: '0334'
+  setCode: MKM
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: borderlessDark
+  adventure:
+    colorOverride: []
+    name: Tail the Suspect
+    manaCost:
+      __type: ManaCost
+      symbols: GU
+    superType: Sorcery
+    subType: Adventure
+    rulesText: Investigate. You may play an additional land this turn.
+notes: ''
+tags: []
+sequence: 28

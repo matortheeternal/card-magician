@@ -1,0 +1,48 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Brazen Borrower
+  manaCost:
+    __type: ManaCost
+    symbols: '7'
+  superType: Creature
+  subType: Faerie Rogue
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: |-
+    Flash
+    Flying
+    This creature can block only creatures with flying.
+  flavorText: ''
+  power: '3'
+  toughness: '1'
+  showPT: true
+  rarity: mythic
+  illustrator: Jesper Ejsing
+  autoCollectorNumber: '30'
+  collectorNumber: '0030'
+  setCode: SPG
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: borderless
+  adventure:
+    colorOverride: []
+    name: Petty Theft
+    manaCost:
+      __type: ManaCost
+      symbols: '2'
+    superType: Instant
+    subType: Adventure
+    rulesText: Return target nonland permanent an opponent controls to its owner's hand.
+notes: ''
+tags: []
+sequence: 15
