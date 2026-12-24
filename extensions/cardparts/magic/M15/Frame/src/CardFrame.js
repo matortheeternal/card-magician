@@ -153,6 +153,7 @@ export default class CardFrame {
             : options.colorSplitMask;
     }
 
+    // TODO: hybrid frame texture blends more narrowly in print (45-57%), maybe crowns too
     blendColorPair(first, second, options) {
         const splitMask = this.getColorSplitMask(options);
         if (splitMask) return this.ctx.maskedBlend(first, second, splitMask);
