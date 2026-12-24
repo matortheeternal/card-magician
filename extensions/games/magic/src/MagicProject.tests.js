@@ -69,6 +69,15 @@ describe('Magic project stamp defaults', () => {
         const chosen = new activeGame.Project({ version: 1, stampBehavior: 'allHolo' });
         expect(chosen.stampBehavior).toBe('allHolo');
     });
+
+    it('replaces a retired default stamp', () => {
+        const defaultStamp = data => new activeGame.Project(data).defaultStamp;
+        expect(defaultStamp({ defaultStamp: 'alchemy' })).toBe('standard');
+        expect(defaultStamp({ defaultStamp: 'universes-beyond-rabbit' }))
+            .toBe('universes-beyond');
+        expect(defaultStamp({ defaultStamp: 'heart' })).toBe('heart');
+        expect(defaultStamp({})).toBe('standard');
+    });
 });
 
 describe('Magic project collections', () => {

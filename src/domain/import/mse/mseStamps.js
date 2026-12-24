@@ -7,8 +7,6 @@ const kindIds = {
     'universes beyond': 'universes-beyond',
     acorn: 'acorn',
     heart: 'heart',
-    alchemy: 'alchemy',
-    'alchemy old': 'alchemy-old',
 };
 
 const behaviorIds = {

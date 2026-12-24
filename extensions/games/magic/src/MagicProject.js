@@ -2,6 +2,7 @@ import setInfoFields from './ui/settings/setInfoFields.js';
 import MagicCard from './MagicCard.js';
 import ProjectKeywordIndex from './domain/ProjectKeywordIndex.js';
 import { autoNumberCards } from './domain/autoNumber.js';
+import { replaceRetiredStamp } from './domain/stamps/retiredStamps.js';
 import defaultPackStructure from './domain/defaultPackStructure.js';
 
 const SET_FILE_VERSION = 2;
@@ -27,6 +28,7 @@ export default class MagicProject extends CardMagicianProject {
             ...data,
             version: SET_FILE_VERSION
         });
+        this.defaultStamp = replaceRetiredStamp(this.defaultStamp);
     }
 
     async prepareForCards() {

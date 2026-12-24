@@ -1,6 +1,5 @@
 import defaultSetSymbol from './defaultSymbol.svg.js';
 import stampBehaviors from '../../domain/stamps/stampBehaviors.js';
-import { DEFAULT_STAMP_KIND_ID } from '../../domain/stamps/stampKinds.js';
 import {
     DEFAULT_COMMON_REMINDER_POLICY,
     DEFAULT_RARE_REMINDER_POLICY,
@@ -80,13 +79,10 @@ export const footnoteField = {
 export const defaultStampField = {
     id: 'defaultStamp',
     label: L`Default Stamp`,
-    type: 'nested-menu',
-    default: DEFAULT_STAMP_KIND_ID,
+    type: 'select',
+    default: 'standard',
     get options() {
-        const { stamps } = activeGame;
-        const toOption = ({ id, name }) => ({ id, name });
-        return [...stamps.builtInKinds, ...stamps.customKinds]
-            .map(kind => stamps.menuOption(kind, toOption));
+        return activeGame.stamps.kinds.map(({ id, name }) => ({ id, name }));
     }
 };
 

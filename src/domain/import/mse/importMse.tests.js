@@ -262,7 +262,8 @@ describe('MSE security stamp import', () => {
     it('imports the stamp each card chose', async () => {
         const project = await importSet({}, [
             { name: 'Holo', card_stamp: 'universes beyond' },
-            { name: 'Flat', card_stamp: 'flatstamped alchemy old' },
+            { name: 'Flat', card_stamp: 'flatstamped heart' },
+            { name: 'Retired', card_stamp: 'flatstamped alchemy old' },
             { name: 'Bare', card_stamp: 'none' },
             { name: 'Odd', card_stamp: 'iderp classicshifted teal' },
             { name: 'Default' }
@@ -271,7 +272,8 @@ describe('MSE security stamp import', () => {
             return [card.front.name, card.front.cardStamp];
         }));
         expect(stamps).toEqual({
-            Holo: 'universes-beyond', Flat: 'flat/alchemy-old', Bare: 'none',
+            Holo: 'universes-beyond', Flat: 'flat/heart',
+            Retired: 'flat/standard', Bare: 'none',
             Odd: 'standard', Default: undefined
         });
     });
