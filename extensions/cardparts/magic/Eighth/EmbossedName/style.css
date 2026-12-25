@@ -1,0 +1,36 @@
+.embossed-line {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.06em;
+    max-width: 100%;
+    line-height: 1;
+}
+
+.embossed-glyph {
+    flex: none;
+    height: 1em;
+    width: auto;
+    display: block;
+}
+
+.embossed-glyph-tall {
+    height: 1.196em;
+}
+
+.embossed-space {
+    flex: none;
+    display: inline-block;
+    width: 0.34em;
+    height: 1em;
+}
+
+.embossed-fallback {
+    flex: none;
+    font-family: 'Matrix', serif;
+    font-size: 1.25em;
+    line-height: 0.85;
+    text-transform: uppercase;
+    color: #e4d278;
+    text-shadow: 0 1px 1px #000;
+}

@@ -32,7 +32,7 @@ export default class EighthTokenFrame extends EighthCardFrame {
     }
 
     get hybridBlendKey() {
-        return 'c';
+        return this.card.hybridBlendStyle === 'gold' ? 'm' : 'c';
     }
 
     getPtKey(card) {

@@ -1,0 +1,14 @@
+{
+  "id": "magic/Eighth/EmbossedName",
+  "gameId": "magic",
+  "gameVersion": "^1.3",
+  "description": "Renders embossed metallic gold lettering for 2003 token and emblem name plates.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": {
+    "cardMagician": ">=1.3.0"
+  },
+  "dependencies": {
+    "magic/M15/Name": "^1.0"
+  }
+}

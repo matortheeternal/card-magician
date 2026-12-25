@@ -23,7 +23,7 @@ div.header {
     position: relative;
     z-index: 1;
     flex: none;
-    width: 17px;
+    width: 18px;
     height: 50.5px;
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -44,36 +44,34 @@ div.header {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 2.5px;
     flex: 0 1 auto;
+    min-width: 0;
     height: 50.5px;
-    padding: 0 2px 4px;
+    padding: 0 5px 6px;
     background-image: var(--emblem-plate-mid);
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
 
-.emblem-title {
-    font-family: 'Matrix', serif;
-    font-size: 18px;
-    line-height: 1;
-    letter-spacing: 1px;
-    color: #e4d278;
-    text-shadow: 0 1px 1px #000;
+module-container[module="EmbossedName"][render="renderEmblemTitle"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    max-width: 100%;
+    font-size: 13.5px;
 }
 
-module-container[module="Name"] {
+module-container[module="EmbossedName"] {
     display: flex;
     align-items: center;
     justify-content: center;
     flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
     padding: 0;
-    font-family: 'Matrix', serif;
-    font-size: 18px;
-    line-height: 1;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #e4d278;
-    text-shadow: 0 1px 1px #000;
+    font-size: 12.5px;
 }
 
 module-container[module="Art"] {

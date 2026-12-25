@@ -6,8 +6,8 @@ div.header {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 32.5px;
-    margin: 0;
+    height: 39px;
+    margin: 0.5px 0 -7px;
     padding: 0 22px;
 }
 
@@ -15,7 +15,7 @@ div.header {
     display: inline-flex;
     align-items: center;
     max-width: 100%;
-    height: 32.5px;
+    height: 39px;
 }
 
 .plate-left,
@@ -23,8 +23,8 @@ div.header {
     position: relative;
     z-index: 1;
     flex: none;
-    width: 14.5px;
-    height: 32.5px;
+    width: 17px;
+    height: 39px;
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
@@ -39,22 +39,18 @@ div.header {
     background-image: var(--name-plate-right);
 }
 
-module-container[module="Name"] {
+module-container[module="EmbossedName"] {
     display: flex;
     align-items: center;
     justify-content: center;
     flex: 0 1 auto;
-    height: 32.5px;
-    padding: 0 3px 3.5px;
+    min-width: 0;
+    height: 39px;
+    padding: 0 5px 5px;
     background-image: var(--name-plate-mid);
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    font-family: 'Matrix', serif;
-    font-size: 24px;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: #e4d278;
-    text-shadow: 0 1px 1px #000;
+    font-size: 21px;
 }
 
 module-container[module="Art"] {
