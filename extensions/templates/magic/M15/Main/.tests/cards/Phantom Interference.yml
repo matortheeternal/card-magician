@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Phantom Interference
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    Spree (Choose one or more additional costs.)
+    + {3} — Create a 2/2 white Spirit creature token with flying.
+    + {1} — Counter target spell unless its controller pays {2}.
+  flavorText: To his enemies' chagrin, Winston was every bit as meddlesome dead as he had been alive.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Ruxing Gao
+  autoCollectorNumber: '61'
+  collectorNumber: '61'
+  setCode: OTJ
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 142

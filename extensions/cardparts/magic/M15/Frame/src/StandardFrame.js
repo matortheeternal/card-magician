@@ -10,6 +10,7 @@ import SnowTrim from './mixins/SnowTrim.js';
 import Border from './mixins/Border.js';
 import Scrolls from './mixins/Scrolls.js';
 import MiracleTrim from './mixins/MiracleTrim.js';
+import SpreeCorner from './mixins/SpreeCorner.js';
 import Node from './mixins/Node.js';
 import Levels from './mixins/Levels.js';
 import Prototype from './mixins/Prototype.js';
@@ -35,6 +36,7 @@ export default class StandardFrame extends CardFrame.with(
     Scrolls,
     Node,
     Crowns,
+    SpreeCorner,
     MiracleTrim,
     Levels,
     Prototype,

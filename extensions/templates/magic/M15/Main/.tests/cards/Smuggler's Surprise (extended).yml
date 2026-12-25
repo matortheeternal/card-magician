@@ -1,0 +1,42 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Smuggler's Surprise
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    Spree (Choose one or more additional costs.)
+    + {2} — Mill four cards. You may put up to two creature and/or land cards from among the milled cards into your hand.
+    + {4}{G} — You may put up to two creature cards from your hand onto the battlefield.
+    + {1} — Creatures you control with power 4 or greater gain hexproof and indestructible until end of turn.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Jonas De Ro
+  autoCollectorNumber: '345'
+  collectorNumber: '345'
+  setCode: OTJ
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  artSize: puma
+notes: ''
+tags: []
+sequence: 144

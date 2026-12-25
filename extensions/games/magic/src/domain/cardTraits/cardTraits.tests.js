@@ -47,6 +47,9 @@ describe('Magic card face traits', () => {
             ['isMiracle', 'rulesText', 'Miracle {W}'],
             ['isMutate', 'rulesText', 'Mutate {G}'],
             ['isPathbound', 'rulesText', 'Pathbound — {1}, Exile a card.'],
+            ['isSpree', 'rulesText', 'Spree (Choose one or more additional costs.)'],
+            ['isPrepared', 'rulesText', 'This creature enters prepared.'],
+            ['isCase', 'subType', 'Case'],
             ['isPrototype', 'rulesText', 'Prototype {1}{B}{B} — 3/3']
         ];
         for (const [method, field, value] of cases) {

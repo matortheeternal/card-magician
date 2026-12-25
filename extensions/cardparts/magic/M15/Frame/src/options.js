@@ -63,6 +63,10 @@ function computeMiracleStyle(card) {
     return card.isMiracle?.() ? 'standard' : 'disabled';
 }
 
+function computeSpreeStyle(card) {
+    return card.isSpree?.() ? 'standard' : 'disabled';
+}
+
 function frameChoices(choices) {
     if (!choices?.length) return defaultFrameChoices();
     const automatic = choices.find(choice => choice.id === 'auto')
@@ -179,6 +183,15 @@ export default (frameOptions) => ([{
     label: L`Miracle`,
     options: [
         { id: 'auto',       name: L`Auto`, compute: computeMiracleStyle },
+        { id: 'standard',   name: L`Standard` },
+        { id: 'disabled',   name: L`Disabled` },
+    ]
+}, {
+    id: 'spreeStyle',
+    type: 'select',
+    label: L`Spree`,
+    options: [
+        { id: 'auto',       name: L`Auto`, compute: computeSpreeStyle },
         { id: 'standard',   name: L`Standard` },
         { id: 'disabled',   name: L`Disabled` },
     ]

@@ -4,6 +4,8 @@ import {
 
 const COMPANION_PATTERN = /^companion\b/i;
 const MIRACLE_PATTERN = /\bmiracle\b/i;
+const SPREE_PATTERN = /^spree\b/im;
+const PREPARED_PATTERN = /\bprepared\b/i;
 const PATHBOUND_PATTERN = /^[^\n]*\bpathbound\b/i;
 const TRANSFORM_PATTERN = /\bTransform(ed)?\b/i;
 const DAYBOUND_PATTERN = /\bDaybound\b/i;
@@ -16,6 +18,14 @@ export function isCompanion(face) {
 
 export function isMiracle(face) {
     return MIRACLE_PATTERN.test(face.rulesText ?? '');
+}
+
+export function isSpree(face) {
+    return SPREE_PATTERN.test(face.rulesText ?? '');
+}
+
+export function isPrepared(face) {
+    return PREPARED_PATTERN.test(face.rulesText ?? '');
 }
 
 export function isMutate(face) {

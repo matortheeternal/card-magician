@@ -251,4 +251,16 @@ describe('StandardFrame mask resolution', () => {
             expect(hasAsset(invertedUrls, mask)).toBeFalse();
         }
     });
+
+    it('draws the spree corner where the name bar sits on the frame', async () => {
+        const hasCorner = async overrides => {
+            const card = { spreeStyle: 'standard', ...overrides };
+            const urls = await resolveFrameAssets(StandardFrame, card);
+            return hasAsset(urls, '/element/spree/w.webp');
+        };
+        expect(await hasCorner({})).toBeTrue();
+        expect(await hasCorner({ artSize: 'puma' })).toBeTrue();
+        expect(await hasCorner({ artSize: 'borderless' })).toBeFalse();
+        expect(await hasCorner({ spreeStyle: 'disabled' })).toBeFalse();
+    });
 });

@@ -78,8 +78,8 @@ export default class FrameModule extends CardMagicianModule {
             'colorIdentity', 'faceSymbol', 'alias', 'superType', 'subType', 'rulesHTML',
             'parent', 'frame', 'artSize', 'hybridStyle', 'hybridBlendStyle', 'crownStyle',
             'nyxStyle', 'pathStyle', 'vehicleStyle', 'snowStyle', 'scrollsStyle',
-            'draftStyle', 'miracleStyle', 'ubStyle', 'meldStyle', 'otherFrameOptions',
-            'borderColor', 'resolvedFaceSymbol', 'resolvedStamp'
+            'draftStyle', 'miracleStyle', 'spreeStyle', 'ubStyle', 'meldStyle',
+            'otherFrameOptions', 'borderColor', 'resolvedFaceSymbol', 'resolvedStamp'
         ], () => this.updateFrame(card));
         watch(activeGame.borderColors, 'presets', () => this.borderColorsChanged(card));
         watch(activeProject, 'defaultBorderColor', () => this.updateFrame(card));
