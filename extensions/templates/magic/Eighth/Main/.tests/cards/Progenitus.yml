@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Progenitus
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WWUUBBRRGG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Hydra Avatar
+  rulesText: |-
+    Protection from everything
+    If Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead.
+  flavorText: The Soul of the World has returned.
+  watermark: null
+  power: '10'
+  toughness: '10'
+  showPT: true
+  rarity: mythic
+  illustrator: Jaime Jones
+  autoCollectorNumber: '121'
+  collectorNumber: 121/145
+  setCode: CON
+  language: EN
+  legalText: ™ & © 1993–2009 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 11

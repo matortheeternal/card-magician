@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Air Servant
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Elemental
+  rulesText: |-
+    Flying
+    {2}{U}: Tap target creature with flying.
+  flavorText: |-
+    "Wind is forceful, yet ephemeral. It can knock a dragon out of the sky, yet pass through the smallest crack unhindered."
+    —Jestus Dreya, *Of Elements and Eternity*
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Lars Grant-West
+  autoCollectorNumber: '42'
+  collectorNumber: 42/249
+  setCode: M14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 1

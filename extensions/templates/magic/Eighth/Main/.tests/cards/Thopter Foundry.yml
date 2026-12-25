@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Thopter Foundry
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{W/B}U'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: '{1}, Sacrifice a nontoken artifact: Put a 1/1 blue Thopter artifact creature token with flying into play. You gain 1 life.'
+  flavorText: |-
+    "Etherium is limited. Innovation is not."
+    —Tezzeret
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Ralph Horsley
+  autoCollectorNumber: '133'
+  collectorNumber: 133/145
+  setCode: ARB
+  language: EN
+  legalText: ™ & © 1993–2009 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 18

@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Giant Spider
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Spider
+  rulesText: Reach (This creature can block creatures with flying.)
+  flavorText: |-
+    "It has a quickness about it that seems unnatural for its large size, yet its hunger is about right."
+    —Endril, Kalonian naturalist
+  watermark: null
+  power: '2'
+  toughness: '4'
+  showPT: true
+  rarity: common
+  illustrator: Randy Gallegos
+  autoCollectorNumber: '175'
+  collectorNumber: 175/249
+  setCode: M14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 5

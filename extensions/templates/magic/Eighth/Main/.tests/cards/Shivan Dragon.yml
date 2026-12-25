@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Shivan Dragon
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Dragon
+  rulesText: |-
+    Flying
+    {R}: Shivan Dragon gets +1/+0 until end of turn.
+  flavorText: The undisputed master of the mountains of Shiv.
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: rare
+  illustrator: Donato Giancola
+  autoCollectorNumber: '154'
+  collectorNumber: 154/249
+  setCode: M14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 4

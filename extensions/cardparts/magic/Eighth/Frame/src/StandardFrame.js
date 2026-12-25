@@ -1,0 +1,27 @@
+import EighthCardFrame from './EighthCardFrame.js';
+import NyxTrim from '../../../M15/Frame/src/mixins/NyxTrim.js';
+
+export default class StandardFrame extends EighthCardFrame.with(NyxTrim) {
+    static matches() {
+        return true;
+    }
+
+    /* --- FRAME --- */
+    get frameId() {
+        return 'standard';
+    }
+
+    /* --- NYX TRIM --- */
+    nyxImage(card) {
+        const options = { ext: '.webp' };
+        if (card.colorIdentity.isHybrid())
+            return this.resolveColored(this.nyxFolder, card, options);
+        const key = this.isArtifact || this.isWithoutColor ? 'a' : card.getCardColorKey();
+        return this.resolveColorKey(this.nyxFolder, key, options);
+    }
+
+    async resolveNyxTrim(card) {
+        if (!this.showNyxTrim) return null;
+        return this.background('nyx-trim', this.nyxImage(card));
+    }
+}

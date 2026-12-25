@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Kederekt Creeper
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: UBR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Horror
+  rulesText: |-
+    Deathtouch (Whenever this creature deals damage to a creature, destroy that creature.)
+    Kederekt Creeper can't be blocked except by two or more creatures.
+  flavorText: Bloated with venom, it crawls Grixis looking for victims to ooze onto.
+  watermark: null
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: common
+  illustrator: Mark Hyzer
+  autoCollectorNumber: '176'
+  collectorNumber: 176/249
+  setCode: ALA
+  language: EN
+  legalText: ™ & © 1993–2008 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 10

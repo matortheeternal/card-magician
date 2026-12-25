@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Ephara, God of the Polis
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2WU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: God
+  rulesText: |-
+    Indestructible
+    As long as your devotion to white and blue is less than seven, Ephara isn't a creature.
+    At the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.
+  flavorText: ''
+  watermark: null
+  power: '6'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '145'
+  collectorNumber: 145/165
+  setCode: BNG
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 34

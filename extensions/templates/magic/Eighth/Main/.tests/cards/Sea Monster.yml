@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Sea Monster
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Serpent
+  rulesText: Sea Monster can't attack unless defending player controls an Island.
+  flavorText: It's easy to believe the monster is a myth—until you feel three hundred thousand pounds of myth crashing down on your ship.
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: common
+  illustrator: Daniel Gelon
+  autoCollectorNumber: '99'
+  collectorNumber: 99/350
+  setCode: 8ED
+  language: EN
+  legalText: ™ & © 1993–2003 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  borderColor: white
+notes: ''
+tags: []
+sequence: 8

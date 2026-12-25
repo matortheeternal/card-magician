@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Diamond Faerie
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2GWU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Snow Creature
+  subType: Faerie
+  rulesText: |-
+    Flying
+    {1}{S}: Snow creatures you control get +1/+1 until end of turn. ({S} can be paid with one mana from a snow permanent.)
+  flavorText: |-
+    "That such delicate creatures could become so powerful in the embrace of winter is yet more proof that I am right."
+    —Heidar, Rimewind master
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Heather Hudson
+  autoCollectorNumber: '128'
+  collectorNumber: 128/155
+  setCode: CSP
+  language: EN
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 30

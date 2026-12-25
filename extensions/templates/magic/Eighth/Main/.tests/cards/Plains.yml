@@ -1,0 +1,36 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Plains
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Basic Land
+  subType: Plains
+  rulesText: ''
+  flavorText: ''
+  watermark: autodetect
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: John Avon
+  autoCollectorNumber: '250'
+  collectorNumber: 250/274
+  setCode: RTR
+  language: EN
+  legalText: ™ & © 2012 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 25

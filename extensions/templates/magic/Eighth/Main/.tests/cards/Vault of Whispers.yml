@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Vault of Whispers
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Land
+  subType: ''
+  rulesText: |-
+    (Vault of Whispers isn't a spell.)
+    {T}: Add {B} to your mana pool.
+  flavorText: Ish Sah, den of the warlord Geth, commander of countless nim.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Rob Alexander
+  autoCollectorNumber: '286'
+  collectorNumber: 286/306
+  setCode: MRD
+  language: EN
+  legalText: ™ & © 1993–2003 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 24

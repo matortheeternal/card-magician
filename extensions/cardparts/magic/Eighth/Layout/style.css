@@ -1,0 +1,73 @@
+:host > div {
+    padding: 28px 18px 0;
+}
+
+div.header {
+    height: 26.5px;
+    margin: 0;
+    padding: 0 14px 0 15px;
+}
+
+module-container[module="Name"] {
+    padding: 0;
+    font-family: 'Matrix', serif;
+    font-size: 22.5px;
+    font-kerning: auto;
+}
+
+module-container[module="Art"] {
+    flex: none;
+    width: 314px;
+    height: 230.5px;
+    margin: 6px 0 0 12.5px;
+    border: none;
+}
+
+div.type-line {
+    height: 24px;
+    margin: 5px 0 0;
+    padding: 0 16px 0 15px;
+}
+
+module-container[module="Type"] {
+    font-family: 'Matrix', serif;
+    font-size: 19px;
+    font-kerning: auto;
+}
+
+div.text-box {
+    position: relative;
+    height: 151px;
+    margin: 3px 14px 0 10px;
+}
+
+module-container[module="Text"] {
+    height: 100%;
+    margin: 0;
+    padding: 4px 8px 4px 5px;
+}
+
+.text .flavor-bar {
+    visibility: hidden;
+}
+
+module-container[render="renderPT"] {
+    right: 22.5px;
+    bottom: 17.5px;
+    width: 81.5px;
+    height: 44px;
+}
+
+module-container[module="PT"] .pt-text {
+    align-items: center;
+    padding: 0;
+    background-size: 100% 100%;
+    font-family: 'ModMatrix', serif;
+    font-size: 23px;
+}
+
+footer {
+    position: relative;
+    z-index: 2;
+    margin: 6px 0 0 11px;
+}

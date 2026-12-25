@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Serra Angel
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Angel
+  rulesText: |-
+    Flying
+    Vigilance (Attacking doesn't cause this creature to tap.)
+  flavorText: Follow the light. In its absence, follow her.
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: uncommon
+  illustrator: Greg Staples
+  autoCollectorNumber: '32'
+  collectorNumber: 32/249
+  setCode: M14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 2

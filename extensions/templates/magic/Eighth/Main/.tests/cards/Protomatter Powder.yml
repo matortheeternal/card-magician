@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Protomatter Powder
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: '{4}{W}, {T}, Sacrifice Protomatter Powder: Return target artifact card from your graveyard to play.'
+  flavorText: |-
+    "There is no such thing as scrap metal. All such material can be repaired with the proper bonding agent."
+    —Quennus, metallurgeon
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Francis Tsai
+  autoCollectorNumber: '53'
+  collectorNumber: 53/249
+  setCode: ALA
+  language: EN
+  legalText: ™ & © 1993–2008 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 16

@@ -1,0 +1,36 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Liar's Pendulum
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '1'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: '{2}, {T}: Name a card. Target opponent guesses whether a card with that name is in your hand. You may reveal your hand. If you do and your opponent guessed wrong, draw a card.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Christopher Moeller
+  autoCollectorNumber: '196'
+  collectorNumber: 196/306
+  setCode: MRD
+  language: EN
+  legalText: ™ & © 1993–2003 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 14

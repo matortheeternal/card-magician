@@ -1,0 +1,36 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Maw of the Obzedat
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3WB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Thrull
+  rulesText: 'Sacrifice a creature: Creatures you control get +1/+1 until end of turn.'
+  flavorText: The devout sacrifice themselves to it hoping for escape from their debts to the guild, but many end up owing in the afterlife.
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Randy Gallegos
+  autoCollectorNumber: '83'
+  collectorNumber: 83/156
+  setCode: DGM
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 9

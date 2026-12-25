@@ -1,0 +1,42 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Highland Weald
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Snow Land
+  subType: ''
+  rulesText: |-
+    Highland Weald comes into play tapped.
+    {T}: Add {R} or {G} to your mana pool.
+  flavorText: |-
+    "Our noble land, enslaved by Rime,
+    Is it our fate to freeze through time?
+    If this be true, oh wicked crime."
+    —*The Dynasty of Winter Kings*
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: John Avon
+  autoCollectorNumber: '147'
+  collectorNumber: 147/155
+  setCode: CSP
+  language: EN
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 31

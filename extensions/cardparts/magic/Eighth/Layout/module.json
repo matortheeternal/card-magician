@@ -1,0 +1,10 @@
+{
+  "id": "magic/Eighth/Layout",
+  "gameId": "magic",
+  "description": "Defines the fonts and layout of 2003 frame cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": {
+    "cardMagician": ">=1.3.0"
+  }
+}

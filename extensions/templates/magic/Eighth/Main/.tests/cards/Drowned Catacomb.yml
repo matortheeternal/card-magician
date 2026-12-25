@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Drowned Catacomb
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    Drowned Catacomb enters the battlefield tapped unless you control an Island or a Swamp.
+    {T}: Add {U} or {B} to your mana pool.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Dave Kendall
+  autoCollectorNumber: '226'
+  collectorNumber: 226/249
+  setCode: M12
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 20

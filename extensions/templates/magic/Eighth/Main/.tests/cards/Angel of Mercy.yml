@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Angel of Mercy
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Angel
+  rulesText: |-
+    Flying (This creature can't be blocked except by creatures with flying.)
+    When Angel of Mercy comes into play, you gain 3 life.
+  flavorText: A song of life soars over fields of blood.
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Melissa A. Benson
+  autoCollectorNumber: '1'
+  collectorNumber: 1/350
+  setCode: 8ED
+  language: EN
+  legalText: ™ & © 1993–2003 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  borderColor: white
+notes: ''
+tags: []
+sequence: 7

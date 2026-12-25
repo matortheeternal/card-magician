@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Nylea, God of the Hunt
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: God
+  rulesText: |-
+    Indestructible
+    As long as your devotion to green is less than five, Nylea isn't a creature. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)
+    Other creatures you control have trample.
+    {3}{G}: Target creature gets +2/+2 until end of turn.
+  flavorText: ''
+  watermark: null
+  power: '6'
+  toughness: '6'
+  showPT: true
+  rarity: mythic
+  illustrator: Chris Rahn
+  autoCollectorNumber: '166'
+  collectorNumber: 166/249
+  setCode: THS
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 32

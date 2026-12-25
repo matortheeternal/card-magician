@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Emrakul, the Aeons Torn
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{15}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Eldrazi
+  rulesText: |-
+    Emrakul, the Aeons Torn can't be countered.
+    When you cast Emrakul, take an extra turn after this one.
+    Flying, protection from colored spells, annihilator 6
+    When Emrakul is put into a graveyard from anywhere, its owner shuffles his or her graveyard into his or her library.
+  flavorText: ''
+  watermark: null
+  power: '15'
+  toughness: '15'
+  showPT: true
+  rarity: mythic
+  illustrator: Mark Tedin
+  autoCollectorNumber: '4'
+  collectorNumber: 4/248
+  setCode: ROE
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 19

@@ -1,0 +1,11 @@
+.frame-clear module-container[module="Art"] {
+    overflow: visible;
+
+    crop-image, img {
+        position: absolute;
+        top: -43px;
+        left: -13px;
+        width: 340px;
+        height: 488px;
+    }
+}

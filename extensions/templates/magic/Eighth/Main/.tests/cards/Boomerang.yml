@@ -1,0 +1,36 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Boomerang
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Return target permanent to its owner's hand.
+  flavorText: Early Jamuraan hunters devised a weapon that would return to its source. Tolarian Aethermancers developed a spell that skipped the weapon entirely.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Arnie Swekel
+  autoCollectorNumber: '70'
+  collectorNumber: 70/383
+  setCode: 10E
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 6
