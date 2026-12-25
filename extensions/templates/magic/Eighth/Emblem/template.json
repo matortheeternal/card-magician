@@ -1,0 +1,22 @@
+{
+  "id": "magic/Eighth/Emblem",
+  "gameId": "magic",
+  "gameVersion": "^1.3",
+  "label": "8th Edition Emblem",
+  "description": "Template for emblems in the 2003 frame, used from 8th Edition until Magic 2015.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "fieldValues": { "rarity": "emblem", "centerText": "always" },
+  "card": [
+    "magic/M15/CardLayout",
+    "magic/Eighth/EmblemFrame",
+    "magic/M15/Name",
+    "magic/M15/Art",
+    "magic/M15/Text",
+    "magic/M15/Rarity",
+    "magic/Eighth/Footer",
+    "magic/M15/AutoNumber",
+    "magic/Eighth/Layout"
+  ]
+}

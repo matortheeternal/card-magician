@@ -1,0 +1,29 @@
+front:
+  template: magic/Eighth/Emblem
+  name: Kiora, the Crashing Wave
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: At the beginning of your end step, put a 9/9 blue Kraken creature token
+    onto the battlefield.
+  flavorText: ''
+  watermark: null
+  rarity: common
+  illustrator: Scott M. Fischer
+  autoCollectorNumber: '11'
+  collectorNumber: '11'
+  setCode: TBNG
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: always
+notes: ''
+tags: []
+sequence: 4

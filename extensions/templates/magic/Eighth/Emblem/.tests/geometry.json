@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "render": "Tamiyo, the Moon Sage",
+      "scans": ["tavr/8"],
+      "landmarks": {
+        "artist left": {"kind": "ink-left", "box": [114, 964, 134, 978], "contrast": 90},
+        "artist cap top": {"kind": "ink-top", "box": [116, 954, 134, 988], "contrast": 90},
+        "artist baseline": {"kind": "ink-bottom", "box": [116, 954, 134, 988], "contrast": 90},
+        "copyright baseline": {"kind": "ink-bottom", "box": [160, 988, 220, 1008], "contrast": 80}
+      }
+    },
+    {"render": "Garruk, Caller of Beasts", "scans": ["tm14/13"]},
+    {"render": "Elspeth, Knight-Errant", "scans": ["tmma/16"]},
+    {"render": "Kiora, the Crashing Wave", "scans": ["tbng/11"]}
+  ],
+  "landmarks": {
+    "frame top": {"axis": "y", "band": [60, 100], "near": 35.5, "direction": "rise", "window": 4, "anchor": true},
+    "frame bottom": {"axis": "y", "band": [450, 560], "near": 1010.5, "direction": "fall", "window": 4, "anchor": true},
+    "frame left": {"axis": "x", "band": [180, 600], "near": 35.5, "direction": "rise", "window": 4, "anchor": true},
+    "text box left": {"axis": "x", "band": [780, 920], "near": 54.5, "direction": "rise", "window": 4, "anchor": true},
+    "text box right": {"axis": "x", "band": [780, 920], "near": 695.5, "direction": "fall", "window": 4, "anchor": true},
+    "frame right": {"axis": "x", "band": [180, 600], "near": 714.3, "direction": "fall", "window": 4, "anchor": true},
+    "name bar top": {"axis": "y", "band": [330, 420], "near": 56, "direction": "fall", "window": 5},
+    "name bar bottom": {"axis": "y", "band": [330, 420], "near": 150, "direction": "rise", "window": 5},
+    "text box top": {"axis": "y", "band": [150, 550], "near": 762, "direction": "rise", "window": 4, "anchor": true},
+    "text box bottom": {"axis": "y", "band": [150, 550], "near": 943, "direction": "fall", "window": 4, "anchor": true}
+  }
+}

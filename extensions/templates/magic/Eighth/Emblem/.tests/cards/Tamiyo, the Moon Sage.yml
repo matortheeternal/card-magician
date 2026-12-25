@@ -1,0 +1,31 @@
+front:
+  template: magic/Eighth/Emblem
+  name: Tamiyo, the Moon Sage
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: 'You have no maximum hand size.
+
+    Whenever a card is put into your graveyard from anywhere, you may return it to
+    your hand.'
+  flavorText: ''
+  watermark: null
+  rarity: common
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '8'
+  collectorNumber: '8'
+  setCode: TAVR
+  language: EN
+  legalText: ™ & © 2012 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: always
+notes: ''
+tags: []
+sequence: 1

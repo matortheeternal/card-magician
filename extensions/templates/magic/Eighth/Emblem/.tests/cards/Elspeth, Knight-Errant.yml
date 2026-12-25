@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Emblem
+  name: Elspeth, Knight-Errant
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: Artifacts, creatures, enchantments, and lands you control are indestructible.
+  flavorText: ''
+  watermark: null
+  rarity: common
+  illustrator: Volkan Baǵa
+  autoCollectorNumber: '16'
+  collectorNumber: '16'
+  setCode: TMMA
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: always
+notes: ''
+tags: []
+sequence: 3

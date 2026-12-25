@@ -1,0 +1,29 @@
+front:
+  template: magic/Eighth/Emblem
+  name: Garruk, Caller of Beasts
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  rulesText: Whenever you cast a creature spell, you may search your library for a
+    creature card, put it onto the battlefield, then shuffle your library.
+  flavorText: ''
+  watermark: null
+  rarity: common
+  illustrator: Karl Kopinski
+  autoCollectorNumber: '13'
+  collectorNumber: '13'
+  setCode: TM14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: always
+notes: ''
+tags: []
+sequence: 2
