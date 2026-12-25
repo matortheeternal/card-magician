@@ -44,8 +44,8 @@
         "power box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
         "power box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4},
         "arch top": {"axis": "y", "band": [371, 379], "near": 954.9, "direction": "fall", "window": 3},
-        "arch left": {"axis": "x", "band": [964, 968], "near": 338, "direction": "fall", "window": 5, "tolerance": 3},
-        "arch right": {"axis": "x", "band": [964, 968], "near": 412, "direction": "rise", "window": 5, "tolerance": 3},
+        "arch left": {"axis": "x", "band": [964, 968], "near": 338, "direction": "fall", "window": 5},
+        "arch right": {"axis": "x", "band": [964, 968], "near": 412, "direction": "rise", "window": 5},
         "stamp left": {"axis": "x", "band": [971, 976], "near": 342.6, "direction": "rise", "window": 5},
         "stamp right": {"axis": "x", "band": [971, 976], "near": 407.4, "direction": "fall", "window": 5},
         "stamp bottom": {"axis": "y", "band": [368, 382], "near": 990.5, "direction": "fall", "window": 5}
@@ -56,10 +56,10 @@
       "scans": ["ltr/435"],
       "landmarks": {
         "arch top": {"axis": "y", "band": [350, 400], "near": 952, "direction": "fall", "window": 4},
-        "arch left": {"axis": "x", "band": [959, 962], "near": 336.5, "direction": "fall", "window": 5, "tolerance": 3},
-        "arch right": {"axis": "x", "band": [959, 962], "near": 413.5, "direction": "rise", "window": 5, "tolerance": 3},
-        "stamp left": {"axis": "x", "band": [963, 966], "near": 347, "direction": "rise", "window": 6, "tolerance": 3},
-        "stamp right": {"axis": "x", "band": [963, 966], "near": 403, "direction": "fall", "window": 6, "tolerance": 3},
+        "arch left": {"axis": "x", "band": [959, 962], "near": 336.5, "direction": "fall", "window": 5, "tolerance": 3, "why": "The notch of this one print sits 1.5 px further right than on other prints"},
+        "arch right": {"axis": "x", "band": [959, 962], "near": 413.5, "direction": "rise", "window": 5},
+        "stamp left": {"axis": "x", "band": [963, 966], "near": 347, "direction": "rise", "window": 6},
+        "stamp right": {"axis": "x", "band": [963, 966], "near": 403, "direction": "fall", "window": 6},
         "stamp bottom": {"axis": "y", "band": [373, 377], "near": 992.5, "direction": "fall", "window": 5}
       }
     },

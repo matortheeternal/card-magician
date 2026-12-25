@@ -87,14 +87,14 @@
         "panel line left": {"axis": "x", "band": [534, 542], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
         "type cap top": {"kind": "ink-top", "box": [60, 524, 82, 566], "contrast": 90},
         "type baseline": {"kind": "ink-bottom", "box": [60, 524, 74, 566], "contrast": 90},
-        "type left": {"kind": "ink-left", "box": [54, 526, 120, 562], "contrast": 90, "tolerance": 3.5},
+        "type left": {"kind": "ink-left", "box": [54, 526, 120, 562], "contrast": 90, "tolerance": 3.5, "why": "The text layer of this scan sits 2 to 3 px left of its frame, on both sides of the card"},
         "type line top": {"axis": "y", "band": [560, 620], "near": 518.4, "direction": "fall", "window": 8, "anchor": true},
         "type line bottom": {"axis": "y", "band": [560, 620], "near": 580.6, "direction": "rise", "window": 8},
         "box line top": {"axis": "y", "band": [400, 560], "near": 586.5, "direction": "fall", "window": 7},
-        "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100, "tolerance": 3.5},
-        "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90, "tolerance": 3.5},
-        "set code left": {"kind": "ink-left", "box": [36, 996, 100, 1018], "contrast": 90, "tolerance": 3.5},
-        "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90, "tolerance": 3.5}
+        "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100, "tolerance": 3.5, "why": "The text layer of this scan sits 2 to 3 px left of its frame, on both sides of the card"},
+        "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90, "tolerance": 3.5, "why": "The text layer of this scan sits 2 to 3 px left of its frame, on both sides of the card"},
+        "set code left": {"kind": "ink-left", "box": [36, 996, 100, 1018], "contrast": 90, "tolerance": 3.5, "why": "The text layer of this scan sits 2 to 3 px left of its frame, on both sides of the card"},
+        "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90, "tolerance": 3.5, "why": "The text layer of this scan is shifted against its frame, here 3 px up"}
       }
     },
     {
@@ -105,10 +105,10 @@
         "type line top": {"axis": "y", "band": [560, 620], "near": 588.8, "direction": "fall", "window": 8, "anchor": true},
         "type line bottom": {"axis": "y", "band": [560, 620], "near": 650.6, "direction": "rise", "window": 8},
         "box line top": {"axis": "y", "band": [400, 560], "near": 656.6, "direction": "fall", "window": 7},
-        "type left": {"kind": "ink-left", "box": [54, 596, 120, 632], "contrast": 90, "tolerance": 3.5},
-        "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100, "tolerance": 3.5},
-        "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90, "tolerance": 3.5},
-        "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90, "tolerance": 3.5}
+        "type left": {"kind": "ink-left", "box": [54, 596, 120, 632], "contrast": 90, "tolerance": 3.5, "why": "The text layer of this scan sits 2 to 3 px left of its frame, on both sides of the card"},
+        "name left": {"kind": "ink-left", "box": [52, 50, 120, 78], "contrast": 100, "tolerance": 3.5, "why": "The text layer of this scan sits 2 to 3 px left of its frame, on both sides of the card"},
+        "copyright right": {"kind": "ink-right", "box": [600, 990, 730, 1015], "contrast": 90},
+        "copyright bottom": {"kind": "ink-bottom", "box": [640, 990, 700, 1018], "contrast": 90}
       }
     },
     {

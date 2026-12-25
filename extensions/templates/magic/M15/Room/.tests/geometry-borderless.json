@@ -48,9 +48,9 @@
     "right name left": {"kind": "ink-left", "box": [580, 48, 680, 84], "contrast": 65},
     "type left": {"kind": "ink-left", "box": [104, 415, 180, 438], "contrast": 90},
     "type baseline": {"kind": "ink-bottom", "box": [110, 415, 124, 438], "contrast": 90},
-    "reminder left": {"kind": "ink-left", "box": [112, 462, 250, 486], "contrast": 100, "tolerance": 3},
-    "reminder bottom line": {"kind": "ink-bottom", "box": [180, 492, 760, 514], "contrast": 100, "tolerance": 2.5},
-    "left text start": {"kind": "ink-left", "box": [104, 560, 200, 680], "contrast": 100, "tolerance": 2.5},
-    "right text start": {"kind": "ink-left", "box": [584, 600, 700, 650], "contrast": 100, "tolerance": 2.5}
+    "reminder left": {"kind": "ink-left", "box": [112, 462, 250, 486], "contrast": 100},
+    "reminder bottom line": {"kind": "ink-bottom", "box": [180, 492, 760, 514], "contrast": 100},
+    "left text start": {"kind": "ink-left", "box": [104, 560, 200, 680], "contrast": 100},
+    "right text start": {"kind": "ink-left", "box": [584, 600, 700, 650], "contrast": 100}
   }
 }

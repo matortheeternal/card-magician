@@ -147,9 +147,13 @@ Rules that earlier work learned the hard way:
 - The test card must use the printed card's name, cost, type and text. Otherwise text
   landmarks mean nothing.
 
-The tolerance is 2 export pixels (1 CSS pixel). Raise it for one landmark only with a
-reason in the hand-off, such as a typeface that is wider than the printed one. Never raise
-it or move `near` to make a failing measurement pass.
+The tolerance is 2 export pixels (1 CSS pixel). Raise it for one landmark only, with the cause
+beside it: `"tolerance": 3, "why": "The printed typeface is wider"`. `compare` fails without
+the reason. Never raise it or move `near` to make a failing measurement pass.
+
+After a change to a card part that several templates use, measure all of them again with
+`tools/measure_all.sh <card-magician checkout>`. Recorded test images only show that a render
+changed, not that it moved away from print.
 
 **When a measurement is off, find the cause before moving anything.** If the text looks
 low in its bar, the bar may be what is wrong. Compare edges first, then text: a wrong

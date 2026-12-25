@@ -7,8 +7,8 @@
         "stamp left": {"axis": "x", "band": [971, 976], "near": 342.6, "direction": "rise", "window": 5},
         "stamp right": {"axis": "x", "band": [971, 976], "near": 407.4, "direction": "fall", "window": 5},
         "stamp bottom": {"axis": "y", "band": [368, 382], "near": 990.5, "direction": "fall", "window": 5},
-        "arch left": {"axis": "x", "band": [964, 968], "near": 338, "direction": "fall", "window": 5, "tolerance": 3},
-        "arch right": {"axis": "x", "band": [964, 968], "near": 412, "direction": "rise", "window": 5, "tolerance": 3},
+        "arch left": {"axis": "x", "band": [964, 968], "near": 338, "direction": "fall", "window": 5, "tolerance": 3, "why": "Print draws the arch line thicker here, which narrows the opening"},
+        "arch right": {"axis": "x", "band": [964, 968], "near": 412, "direction": "rise", "window": 5, "tolerance": 3, "why": "Print draws the arch line thicker here, which narrows the opening"},
         "power box top": {"axis": "y", "band": [610, 680], "near": 935, "direction": "fall", "window": 4},
         "power box bottom": {"axis": "y", "band": [610, 680], "near": 989.7, "direction": "fall", "window": 4},
         "copyright bottom": {"kind": "ink-bottom", "box": [600, 985, 680, 1018], "contrast": 90}
@@ -71,7 +71,7 @@
       "scans": ["fin/313"],
       "landmarks": {
         "right text top": {"kind": "ink-top", "box": [430, 660, 650, 720], "contrast": 90},
-        "right text bottom": {"kind": "ink-bottom", "box": [430, 780, 520, 945], "contrast": 90, "tolerance": 3}
+        "right text bottom": {"kind": "ink-bottom", "box": [430, 780, 520, 945], "contrast": 90}
       }
     },
     {
@@ -90,7 +90,7 @@
         "spine": {"axis": "x", "band": [670, 750], "near": 693.6, "direction": "rise", "window": 4, "anchor": true},
         "page right": {"axis": "x", "band": [670, 750], "near": 700.3, "direction": "fall", "window": 4, "anchor": true},
         "right text left": {"kind": "ink-left", "box": [380, 690, 460, 890], "contrast": 90},
-        "text left": {"kind": "ink-left", "box": [61, 770, 130, 920], "contrast": 120, "tolerance": 3}
+        "text left": {"kind": "ink-left", "box": [61, 770, 130, 920], "contrast": 120, "tolerance": 3, "why": "Print starts the text between 62.5 and 66 depending on the card, ours stays between"}
       }
     }
   ],
@@ -105,12 +105,12 @@
     "type baseline": {"kind": "ink-bottom", "box": [60, 598, 80, 636], "contrast": 90},
     "type left": {"kind": "ink-left", "box": [56, 602, 120, 632], "contrast": 90},
     "adventure type cap top": {"kind": "ink-top", "box": [60, 711, 80, 742], "contrast": 60},
-    "adventure type baseline": {"kind": "ink-bottom", "box": [60, 711, 80, 742], "contrast": 60, "tolerance": 2.5},
+    "adventure type baseline": {"kind": "ink-bottom", "box": [60, 711, 80, 742], "contrast": 60, "tolerance": 2.5, "why": "The foot of the printed I in Instant reaches 2 px lower than ours, while the cap tops match"},
     "adventure type left": {"kind": "ink-left", "box": [56, 714, 120, 740], "contrast": 60},
     "adventure name cap top": {"kind": "ink-top", "box": [60, 661, 80, 700], "contrast": 45},
     "adventure name baseline": {"kind": "ink-bottom", "box": [60, 661, 80, 700], "contrast": 45},
     "adventure name left": {"kind": "ink-left", "box": [56, 664, 120, 698], "contrast": 45},
-    "text left": {"kind": "ink-left", "box": [52, 770, 130, 920], "contrast": 90, "tolerance": 3},
+    "text left": {"kind": "ink-left", "box": [52, 770, 130, 920], "contrast": 90, "tolerance": 3, "why": "Print starts the text between 62.5 and 66 depending on the card, ours stays between"},
     "right text left": {"kind": "ink-left", "box": [390, 690, 460, 890], "contrast": 90}
   }
 }
