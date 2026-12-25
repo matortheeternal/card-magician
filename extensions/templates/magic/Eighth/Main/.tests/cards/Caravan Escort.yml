@@ -1,0 +1,23 @@
+front:
+  template: magic/Eighth/Main
+  name: Caravan Escort
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  superType: Creature
+  subType: Human Knight
+  rulesText: |-
+    Level up {2} ({2}: Put a level counter on this. Level up only as a sorcery.)
+    LEVEL 1-4
+    2/2
+    LEVEL 5+
+    5/5
+    First strike
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Goran Josic
+  collectorNumber: 15/248
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  centerText: never

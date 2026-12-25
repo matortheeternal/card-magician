@@ -65,6 +65,13 @@ async function footerColor(FrameClass, fields) {
     return style['--footer-color'];
 }
 
+async function levelAssets(fields) {
+    const frame = new StandardFrame(makeCard(fields), makeContext([]));
+    const levels = await frame.resolveLevels(makeCard(fields));
+    return levels && Object.entries(levels.style)
+        .map(([name, url]) => [name, assetName(url.slice(5, -2))]);
+}
+
 describe('EighthCardFrame', () => {
     let previousGame;
 
@@ -123,5 +130,19 @@ describe('EighthCardFrame', () => {
         ]);
 
         expect(colors).toEqual(['white', 'white', 'white', 'black', 'black']);
+    });
+
+    it('darkens the bands of a leveler with each level', async () => {
+        const assets = await levelAssets({ colors: ['r'], hasLevels: () => true });
+
+        expect(assets).toContain(['--level-1-bg', 'element/band/level_1/r']);
+        expect(assets).toContain(['--level-2-arrow', 'element/arrow/level_2/r']);
+        expect(assets).toContain(['--level-3-pt', 'element/pt/level_2/r']);
+    });
+
+    it('sets no level artwork on cards without levels', async () => {
+        const assets = await levelAssets({ hasLevels: () => false });
+
+        expect(assets).toBeUndefined();
     });
 });

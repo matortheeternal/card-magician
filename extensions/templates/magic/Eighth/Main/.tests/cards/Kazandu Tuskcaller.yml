@@ -1,0 +1,24 @@
+front:
+  template: magic/Eighth/Main
+  name: Kazandu Tuskcaller
+  manaCost:
+    __type: ManaCost
+    symbols: 1G
+  superType: Creature
+  subType: Human Shaman
+  rulesText: |-
+    Level up {1}{G} ({1}{G}: Put a level counter on this. Level up only as a sorcery.)
+    LEVEL 2-5
+    1/1
+    {T}: Put a 3/3 green Elephant creature token onto the battlefield.
+    LEVEL 6+
+    1/1
+    {T}: Put two 3/3 green Elephant creature tokens onto the battlefield.
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: rare
+  illustrator: Mike Bierek
+  collectorNumber: 191/248
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  centerText: never

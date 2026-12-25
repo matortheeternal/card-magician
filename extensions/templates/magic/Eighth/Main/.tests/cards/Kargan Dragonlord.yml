@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Main
+  name: Kargan Dragonlord
+  manaCost:
+    __type: ManaCost
+    symbols: RR
+  superType: Creature
+  subType: Human Warrior
+  rulesText: |-
+    Level up {R} ({R}: Put a level counter on this. Level up only as a sorcery.)
+    LEVEL 4-7
+    4/4
+    Flying
+    LEVEL 8+
+    8/8
+    Flying, trample
+    {R}: Kargan Dragonlord gets +1/+0 until end of turn.
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Jason Chan
+  collectorNumber: 152/248
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  centerText: never

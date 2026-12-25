@@ -9,3 +9,85 @@
         height: 488px;
     }
 }
+
+:host:has(.creature-level) module-container[render="renderPT"] {
+    right: 22.2px;
+    bottom: 146.5px;
+}
+
+module-container[module="Text"]:has(.creature-level) {
+    padding: 0 0 3px 3px;
+    overflow: visible;
+
+    .text {
+        margin-right: 0;
+        overflow: visible;
+    }
+}
+
+.level-start {
+    flex: 1 1 52.2px;
+    box-sizing: border-box;
+    max-width: 240px;
+    max-height: none;
+    margin-left: 6.5px;
+    padding: 9px 0 3px;
+}
+
+.creature-level {
+    flex: 1 1 46.8px;
+    grid-template-columns: 62.5px 1fr 65px;
+    width: 311.5px;
+    height: auto;
+    min-height: 0;
+    background-position: 0 0;
+    background-size: 100% 100%;
+
+    &:last-child {
+        flex-basis: 49px;
+        height: auto;
+    }
+
+    .level-arrow {
+        justify-content: flex-start;
+        height: 45px;
+        margin-top: 1.5px;
+        padding: 8.1px 19.5px 0 3.5px;
+        background-position: 0 0;
+        background-size: 64px 45px;
+        font-family: 'Matrix', serif;
+        text-shadow: 0 0 1.5px white;
+
+        .level-label {
+            margin: 0;
+            font-size: 9.3px;
+        }
+
+        .level-range {
+            font-family: 'ModMatrix', serif;
+            font-size: 21.5px;
+            line-height: 0.7;
+        }
+    }
+
+    .level-content {
+        padding: 3px 0 0;
+        font-size: 15px;
+    }
+
+    .level-stats {
+        top: 3.4px;
+        right: -10.7px;
+        bottom: auto;
+
+        .pt-text {
+            align-items: center;
+            width: 81px;
+            height: 44px;
+            padding: 0 0 7px 5px;
+            background-size: 100% 100%;
+            font-family: 'ModMatrix', serif;
+            font-size: 23.6px;
+        }
+    }
+}

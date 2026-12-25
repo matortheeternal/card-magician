@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Main
+  name: Coralhelm Commander
+  manaCost:
+    __type: ManaCost
+    symbols: UU
+  superType: Creature
+  subType: Merfolk Soldier
+  rulesText: |-
+    Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)
+    LEVEL 2-3
+    3/3
+    Flying
+    LEVEL 4+
+    4/4
+    Flying
+    Other Merfolk creatures you control get +1/+1.
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Jaime Jones
+  collectorNumber: 57/248
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  centerText: never

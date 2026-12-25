@@ -1,0 +1,24 @@
+front:
+  template: magic/Eighth/Main
+  name: Echo Mage
+  manaCost:
+    __type: ManaCost
+    symbols: 1UU
+  superType: Creature
+  subType: Human Wizard
+  rulesText: |-
+    Level up {1}{U} ({1}{U}: Put a level counter on this. Level up only as a sorcery.)
+    LEVEL 2-3
+    2/4
+    {U}{U}, {T}: Copy target instant or sorcery spell. You may choose new targets for the copy.
+    LEVEL 4+
+    2/5
+    {U}{U}, {T}: Copy target instant or sorcery spell twice. You may choose new targets for the copies.
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Matt Stewart
+  collectorNumber: 43/356
+  legalText: ™ & © 2013 Wizards of the Coast
+  centerText: never
