@@ -11,6 +11,12 @@ export default class StandardFrame extends EighthCardFrame.with(NyxTrim) {
         return 'standard';
     }
 
+    resolveColored(folder, card, options) {
+        return this.isWithoutColor && !this.isLand
+            ? this.resolveColorKey(folder, 'a', options)
+            : super.resolveColored(folder, card, options);
+    }
+
     /* --- NYX TRIM --- */
     nyxImage(card) {
         const options = { ext: '.webp' };

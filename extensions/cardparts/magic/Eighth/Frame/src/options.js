@@ -12,8 +12,8 @@ function computeFrame(card) {
 }
 
 function computeNyxStyle(card) {
-    const hasStarfield = card.isEnchantment?.() && (card.isCreature?.() || card.isArtifact?.());
-    return hasStarfield ? 'standard' : 'disabled';
+    if (!card.isEnchantment?.()) return 'disabled';
+    return card.isCreature?.() || card.isArtifact?.() ? 'standard' : 'disabled';
 }
 
 export default () => [{
