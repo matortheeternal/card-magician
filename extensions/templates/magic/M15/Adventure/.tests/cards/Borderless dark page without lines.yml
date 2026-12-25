@@ -34,6 +34,7 @@ front:
   cardStamp: standard
   centerText: never
   frame: borderlessDark
+  pageLayout: custom
   pageStyle: blank
   adventure:
     colorOverride: []

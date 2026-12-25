@@ -48,8 +48,20 @@ describe('MSE styling import', () => {
         const spotlight = await importAdventure({ frames: 'Spotlight' });
         expect([dark.frame, dark.artSize]).toEqual(['borderlessDark', 'borderless']);
         expect([paper.frame, paper.artSize]).toEqual(['normal', 'borderless']);
-        expect(paper.pageStyle).toBe('name');
+        expect([paper.pageLayout, paper.pageStyle]).toEqual(['custom', 'name']);
         expect(spotlight.frame).toBe('spotlight');
+    });
+
+    it('imports the layouts of omens and reversed adventures', async () => {
+        const importAdventure = styling => importStyled('m15-adventure', styling);
+        const omen = await importAdventure({ left_style: 'name and type omen page' });
+        const reversed = await importAdventure({
+            frames: 'Reversed', right_style: 'name flat page'
+        });
+        expect(omen.pageLayout).toBe('omen');
+        expect(reversed.frame).toBe('normal');
+        expect([reversed.pageLayout, reversed.pageStyle, reversed.reversePages])
+            .toEqual(['custom', 'name_flat', true]);
     });
 
     it('imports classic frame options from the old style', async () => {

@@ -1,6 +1,8 @@
+import { resolvePageLayout } from '../pageLayout.js';
+
 const LeftPageMixin = {
     get leftPageUrl() {
-        const leftPagePath = `page/${this.card.pageStyle || 'name_and_type'}`;
+        const leftPagePath = `page/${resolvePageLayout(this.card).pageStyle}`;
         return this.resolveAdventureAssetPath(leftPagePath);
     },
 

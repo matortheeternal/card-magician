@@ -62,3 +62,11 @@ module-container[module="AdventureFrame"]:not([render]) {
     transform: scaleX(-1);
     transform-origin: 187px 0;
 }
+
+.frame-adventure :is(
+    .bg.frame-prepared-text,
+    .bg.frame-prepared-strip,
+    .bg.frame-prepared-page
+) {
+    transform: scaleX(-1);
+}

@@ -1,0 +1,47 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Fatehold Chronologist
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1{W/U}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Bird Wizard
+  rulesText: |-
+    Flying
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Alexander Mokhov
+  autoCollectorNumber: '133'
+  collectorNumber: '133'
+  setCode: FRA
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  adventure:
+    name: Peer Review
+    manaCost:
+      __type: ManaCost
+      symbols: 2{W/U}
+    superType: Sorcery
+    subType: ''
+    rulesText: Create a 2/2 colorless Wizard Soldier creature token named Cadet. Surveil 1.
+notes: ''
+tags: []
+sequence: 41

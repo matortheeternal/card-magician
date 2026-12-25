@@ -272,3 +272,45 @@ div .type-line {
         padding-left: 15px;
     }
 }
+
+.page-style-prepared:not(.frame-spotlight) {
+    .text-box {
+        margin: 0;
+        padding: 0 7px 0 14px;
+    }
+
+    .left {
+        flex: 0 0 165px;
+        margin: 0;
+        padding: 3px 4px 25px 6px;
+    }
+
+    .right {
+        flex: 1;
+        margin: 0;
+        padding: 4px 5px 4px 2px;
+    }
+
+    .left .header {
+        height: 24px;
+    }
+
+    .left .type-line {
+        height: 25px;
+        margin-bottom: 4px;
+    }
+}
+
+.page-style-prepared.frame-adventure:not(.frame-spotlight) {
+    .text-box {
+        padding: 0 14px 0 1px;
+    }
+
+    .left {
+        padding-left: 14px;
+    }
+
+    .right {
+        padding: 4px 2px 4px 11px;
+    }
+}

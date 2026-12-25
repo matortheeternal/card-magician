@@ -21,6 +21,11 @@ const pageStyleMap = [
     [value]: value.replaceAll(' ', '_')
 }), {});
 
+const layoutsByPageStyle = {
+    name_and_type: 'adventure',
+    name_and_type_omen: 'omen'
+};
+
 export default class M15AdventureImporter extends M15AlteredImporter {
     static expectedStylesheet = 'm15-adventure';
     static expectedVersion = '2026-09-06';
@@ -48,8 +53,12 @@ export default class M15AdventureImporter extends M15AlteredImporter {
         return pageStyleMap[key?.replace(PAGE_SUFFIX, '')];
     }
 
+    get pageLayout() {
+        if (this.isReversed) return 'custom';
+        return layoutsByPageStyle[this.pageStyle] ?? 'custom';
+    }
+
     get frame() {
-        if (this.isReversed) return 'reversed';
         if (this.mseFrames.includes('Spotlight')) return 'spotlight';
         if (this.isBorderless && !this.usesPagesOnBorderless) return 'borderlessDark';
         return 'normal';
@@ -68,13 +77,20 @@ export default class M15AdventureImporter extends M15AlteredImporter {
         return this.isBorderless ? 'borderless' : super.artSize;
     }
 
+    importPages(face) {
+        if (!this.pageStyle && !this.isReversed) return;
+        face.pageLayout = this.pageLayout;
+        face.pageStyle = this.pageStyle;
+        face.reversePages = this.isReversed;
+    }
+
     async import() {
         this.cmCard.front.template = this.template;
         const { base, front, adventure } = this.faceFields;
         await this.importProps(base, this.cmCard);
         await this.importProps(front, this.cmCard.front);
         await this.importOptions(this.cmCard.front);
-        this.cmCard.front.pageStyle = this.pageStyle;
+        this.importPages(this.cmCard.front);
         this.finalizeFace(this.cmCard.front);
 
         const adventureFace = {};

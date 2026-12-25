@@ -88,7 +88,7 @@ describe('AdventureBorderlessFrame', () => {
     it('takes the borderless art size, except on the spotlight frame', () => {
         const matches = card => AdventureBorderlessFrame.matches(makeCard(card));
         expect(matches({})).toBeTrue();
-        expect(matches({ frame: 'reversed' })).toBeTrue();
+        expect(matches({ reversePages: true })).toBeTrue();
         expect(matches({ frame: 'spotlight' })).toBeFalse();
         expect(matches({ artSize: 'standard' })).toBeFalse();
     });
@@ -134,7 +134,7 @@ describe('AdventureBorderlessFrame', () => {
         expect(normal.coords).toEqual([0.672, 0, 0.759, 0]);
         const reversed = pageBlend(await build(AdventureBorderlessFrame, {
             ...twoColors,
-            frame: 'reversed',
+            reversePages: true,
         }));
         expect(reversed.coords).toEqual([0.759, 0, 0.672, 0]);
     });

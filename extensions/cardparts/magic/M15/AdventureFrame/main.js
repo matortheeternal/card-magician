@@ -1,11 +1,15 @@
 import FrameModule from '../Frame/main.js';
 import AdventureFrame from './src/AdventureFrame.js';
+import AdventurePreparedFrame from './src/AdventurePreparedFrame.js';
 import AdventureFlatFrame from './src/AdventureFlatFrame.js';
 import AdventureSpotlightFrame from './src/AdventureSpotlightFrame.js';
 import AdventureBorderlessFrame from './src/AdventureBorderlessFrame.js';
 import AdventureBorderlessDarkFrame from './src/AdventureBorderlessDarkFrame.js';
+import pageOptions from './src/options.js';
+import { resolvePageLayout } from './src/pageLayout.js';
 
 const L = localize('module-M15-adventure-frame');
+const PAGE_OPTIONS = pageOptions.map(({ id }) => id);
 const PRINTED_ART_SIZES = ['auto', 'standard', 'borderless', 'puma'];
 
 function withPrintedChoices(option) {
@@ -18,27 +22,13 @@ function withPrintedChoices(option) {
 
 export default class AdventureFrameModule extends FrameModule {
     static frameOptions = [
-        { id: 'normal',     name: L`Adventure` },
-        { id: 'spotlight',  name: L`Spotlight Adventure` },
-        { id: 'reversed',   name: L`Reversed Adventure` },
+        { id: 'normal',     name: L`Standard` },
+        { id: 'spotlight',  name: L`Spotlight` },
         { id: 'borderlessDark', name: L`Borderless Dark` },
     ];
 
     static createOptions() {
-        return [...super.createOptions().map(withPrintedChoices), {
-            id: 'pageStyle',
-            label: L`Page Style`,
-            type: 'select',
-            options: [
-                { id: 'name_and_type', name: L`Name and Type` },
-                { id: 'name_and_type_omen', name: L`Omen Name and Type` },
-                { id: 'name_and_type_flat', name: L`Flat Name and Type` },
-                { id: 'name', name: L`Name` },
-                { id: 'name_omen', name: L`Omen Name` },
-                { id: 'name_flat', name: L`Flat Name` },
-                { id: 'blank', name: L`Blank` },
-            ]
-        }];
+        return [...super.createOptions().map(withPrintedChoices), ...pageOptions];
     }
 
     async init(card) {
@@ -47,6 +37,7 @@ export default class AdventureFrameModule extends FrameModule {
             AdventureSpotlightFrame,
             AdventureBorderlessDarkFrame,
             AdventureBorderlessFrame,
+            AdventurePreparedFrame,
             AdventureFlatFrame,
             AdventureFrame
         ];
@@ -55,7 +46,7 @@ export default class AdventureFrameModule extends FrameModule {
     get cardClasses() {
         const barLook = this.activeFrame.barLook;
         return [
-            `page-style-${this.card.pageStyle}`,
+            `page-style-${resolvePageLayout(this.card.resolved).pageStyle}`,
             ...(barLook ? [`bars-${barLook}`] : []),
             ...super.cardClasses
         ];
@@ -67,6 +58,10 @@ export default class AdventureFrameModule extends FrameModule {
         this.requestRender({ render: 'renderPages' });
     }
 
+    updateShowPageOptions(card) {
+        card.showPageOptions = card.pageLayout === 'custom';
+    }
+
     updateShowFrameExtras(card) {
         card.showFrameExtras = card.frame !== 'spotlight';
     }
@@ -74,9 +69,11 @@ export default class AdventureFrameModule extends FrameModule {
     bind(card, watch) {
         super.bind(card, watch);
         watch(card, 'frame', () => this.updateShowFrameExtras(card));
-        watch(card, 'pageStyle', () => this.updateFrame(card));
+        watch(card, 'pageLayout', () => this.updateShowPageOptions(card));
+        watch(card, PAGE_OPTIONS, () => this.updateFrame(card));
+        watch(card.adventure, 'subType', () => this.updateFrame(card));
         watch(card.adventure, 'colorIdentity', () => this.updateFrame(card));
-        watch(card, ['colorIdentity', 'pageStyle', 'activeFrame'],
+        watch(card, ['colorIdentity', 'activeFrame'],
               () => this.updatePages(card)
         );
         watch(card.adventure, 'colorIdentity', () => this.updatePages(card));

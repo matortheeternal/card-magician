@@ -1,0 +1,48 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Emeritus of Ideation
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Wizard
+  rulesText: |-
+    Flying, ward {2}
+    This creature enters prepared.
+    Whenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared.
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Evyn Fong
+  autoCollectorNumber: '45'
+  collectorNumber: '45'
+  setCode: SOS
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  adventure:
+    name: Ancestral Recall
+    manaCost:
+      __type: ManaCost
+      symbols: U
+    superType: Instant
+    subType: ''
+    rulesText: Target player draws three cards.
+notes: ''
+tags: []
+sequence: 43

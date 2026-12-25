@@ -51,7 +51,7 @@ front:
   otherFrameOptions:
     avoidCoveringDevoid: true
   borderColor: null
-  pageStyle: name_and_type_omen
+  pageLayout: omen
   symbolOrder: standard
   chopTop: ""
   chopBottom: ""

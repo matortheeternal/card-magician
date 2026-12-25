@@ -1,0 +1,45 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Scathing Shadelock
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Snake Warlock
+  rulesText: At the beginning of your first main phase, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '6'
+  showPT: true
+  rarity: uncommon
+  illustrator: Loïc Canavaggia
+  autoCollectorNumber: '98'
+  collectorNumber: '98'
+  setCode: SOS
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  adventure:
+    name: Venomous Words
+    manaCost:
+      __type: ManaCost
+      symbols: B
+    superType: Sorcery
+    subType: ''
+    rulesText: Target creature you control gets +2/+0 and gains deathtouch until end of turn.
+notes: ''
+tags: []
+sequence: 39

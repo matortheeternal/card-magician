@@ -16,6 +16,7 @@ import PathTrim from '../../Frame/src/mixins/PathTrim.js';
 import StampBacking from '../../Frame/src/mixins/StampBacking.js';
 import STAMP_FACE_VARIANTS from '../../Frame/src/mixins/stampFaceVariants.js';
 import ART_SIZES from '../../Frame/src/artSizes.js';
+import { resolvePageLayout } from './pageLayout.js';
 
 const ADVENTURE_ART_SIZES = { standard: ART_SIZES.standard, puma: ART_SIZES.puma };
 
@@ -45,10 +46,12 @@ export default class BaseAdventureFrame extends CardFrame.with(
     }
 
     /* --- FRAME --- */
+    get isReversed() {
+        return resolvePageLayout(this.card).isReversed;
+    }
+
     get frameId() {
-        return this.card.frame === 'reversed'
-            ? 'reversed'
-            : 'adventure';
+        return this.isReversed ? 'reversed' : 'adventure';
     }
 
     /* --- STAMP --- */

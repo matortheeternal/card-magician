@@ -51,6 +51,7 @@ front:
   otherFrameOptions:
     avoidCoveringDevoid: true
   borderColor: null
+  pageLayout: custom
   pageStyle: name_and_type_flat
   symbolOrder: standard
   chopTop: ""

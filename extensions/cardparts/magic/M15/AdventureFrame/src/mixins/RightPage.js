@@ -1,6 +1,8 @@
+import { resolvePageLayout } from '../pageLayout.js';
+
 const RightPageMixin = {
     get showRightPage() {
-        return !this.card.pageStyle?.includes?.('omen');
+        return !resolvePageLayout(this.card).pageStyle.includes('omen');
     },
 
     get rightPageUrl() {

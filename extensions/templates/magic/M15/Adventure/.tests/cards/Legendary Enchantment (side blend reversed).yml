@@ -35,7 +35,9 @@ front:
   language: ""
   legalText: ""
   showFooterOverrides: false
-  frame: reversed
+  frame: normal
+  pageLayout: custom
+  reversePages: true
   artSize: puma
   crownStyle: auto
   nyxStyle: auto

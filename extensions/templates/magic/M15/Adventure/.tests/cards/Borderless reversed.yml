@@ -33,7 +33,9 @@ front:
   cardStamp: standard
   centerText: never
   artSize: borderless
-  frame: reversed
+  frame: normal
+  pageLayout: custom
+  reversePages: true
   adventure:
     colorOverride: []
     name: Tail the Suspect

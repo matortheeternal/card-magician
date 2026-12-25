@@ -1,0 +1,47 @@
+front:
+  template: magic/M15/Adventure
+  colorOverride: []
+  name: Sanar, Unfinished Genius
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: UR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Goblin Sorcerer
+  rulesText: |-
+    Sanar enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    {T}: Create a Treasure token. Activate only if you've cast an instant or sorcery spell this turn.
+  flavorText: ''
+  watermark: null
+  power: '0'
+  toughness: '4'
+  showPT: true
+  rarity: uncommon
+  illustrator: Justin Gerard
+  autoCollectorNumber: '223'
+  collectorNumber: '223'
+  setCode: SOS
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  adventure:
+    name: Wild Idea
+    manaCost:
+      __type: ManaCost
+      symbols: 3UR
+    superType: Sorcery
+    subType: ''
+    rulesText: Search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle.
+notes: ''
+tags: []
+sequence: 40
