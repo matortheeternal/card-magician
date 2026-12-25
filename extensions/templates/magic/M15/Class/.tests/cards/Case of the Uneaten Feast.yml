@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Class
+  colorOverride: []
+  name: Case of the Uneaten Feast
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Case
+  rulesText: |-
+    Whenever a creature enters the battlefield under your control, you gain 1 life.
+    To solve — You've gained 5 or more life this turn. (If unsolved, solve at the beginning of your end step.)
+    Solved — Sacrifice this Case: Creature cards in your graveyard gain "You may cast this card from your graveyard" until end of turn.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Titus Lunter
+  autoCollectorNumber: '10'
+  collectorNumber: '10'
+  setCode: MKM
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  nyxStyle: disabled
+  cardStamp: standard
+  centerText: never
+notes: ''
+tags: []
+sequence: 3

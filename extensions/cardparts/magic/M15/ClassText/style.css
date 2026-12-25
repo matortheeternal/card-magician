@@ -28,6 +28,10 @@ module-container[module="ClassText"] {
         width: 100%;
     }
 
+    auto-fit-text:has(.case-section) {
+        font-size: 18px;
+    }
+
     i {
         font-family: "MPlantin-Italic", serif;
         font-style: normal;

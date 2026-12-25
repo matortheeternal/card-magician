@@ -1,6 +1,7 @@
 const LEGENDARY_PATTERN = /\blegendary\b/i;
 const VEHICLE_PATTERN = /\bvehicle\b/i;
 const SNOW_PATTERN = /\bsnow\b/i;
+const CASE_PATTERN = /\bcase\b/i;
 const CONSPIRACY_PATTERN = /\bconspiracy\b/i;
 const TOKEN_PATTERN = /\btoken\b/i;
 const EMBLEM_PATTERN = /\bemblem\b/i;
@@ -31,6 +32,10 @@ function hasCardType(face, type) {
 
 export function isLegendary(face) {
     return LEGENDARY_PATTERN.test(face.superType ?? '');
+}
+
+export function isCase(face) {
+    return CASE_PATTERN.test(face.subType ?? '');
 }
 
 export function isLand(face) {

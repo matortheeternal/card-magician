@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Class
+  colorOverride: []
+  name: Case of the Gateway Express
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Case
+  rulesText: |-
+    When this Case enters the battlefield, choose target creature you don't control. Each creature you control deals 1 damage to that creature.
+    To solve — Three or more creatures attacked this turn. (If unsolved, solve at the beginning of your end step.)
+    Solved — Creatures you control get +1/+0.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Edgar Sánchez Hidalgo
+  autoCollectorNumber: '8'
+  collectorNumber: '8'
+  setCode: MKM
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  nyxStyle: disabled
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 4

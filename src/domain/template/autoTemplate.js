@@ -11,7 +11,7 @@ function getWords(value) {
     return new Set(String(value ?? '').toLowerCase().split(whitespace));
 }
 
-function getMatchScore(rule, face) {
+function getRuleScore(rule, face) {
     if (!rule || Object.keys(rule).some(key => !matchFields.includes(key))) return 0;
     let score = 0;
     for (const [field, required] of Object.entries(rule)) {
@@ -22,6 +22,11 @@ function getMatchScore(rule, face) {
         score += terms.size;
     }
     return score;
+}
+
+function getMatchScore(autoMatch, face) {
+    const scores = [autoMatch].flat().map(rule => getRuleScore(rule, face));
+    return Math.max(0, ...scores);
 }
 
 export function matchAutoTemplate(templates, face) {

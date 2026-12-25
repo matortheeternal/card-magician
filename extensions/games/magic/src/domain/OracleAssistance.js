@@ -92,6 +92,8 @@ function oracleDefinitionsFor(project) {
     };
 }
 
+const CASE_KEYWORDS = new Set(['to solve', 'solved']);
+
 export default class OracleAssistance {
     eligibilityFields = eligibilityFields;
     faceFields = [
@@ -124,6 +126,7 @@ export default class OracleAssistance {
     }
 
     isKeyword(name, project) {
+        if (CASE_KEYWORDS.has(name.toLowerCase())) return true;
         return this.oracleFor(project).isKeyword(name);
     }
 

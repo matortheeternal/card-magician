@@ -30,6 +30,22 @@ describe('Auto template rules', () => {
         expect(matchAutoTemplate([classic, saga], face)).toBe(classic);
     });
 
+    it('accepts any one of several rules', () => {
+        const classOrCase = {
+            id: 'magic/M15/Class',
+            autoMatch: [
+                { superType: ['Enchantment'], subType: ['Class'] },
+                { superType: ['Enchantment'], subType: ['Case'] }
+            ]
+        };
+        const match = subType => matchAutoTemplate(
+            [saga, classOrCase], { superType: 'Enchantment', subType }
+        );
+        expect(match('Class')).toBe(classOrCase);
+        expect(match('Case')).toBe(classOrCase);
+        expect(match('Shrine')).toBeUndefined();
+    });
+
     it('skips templates with absent, empty or unknown match rules', () => {
         const templates = [
             { id: 'No rule' },

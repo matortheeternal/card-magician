@@ -9,6 +9,7 @@ const methods = {
     isArtifact: types.isArtifact,
     isEnchantment: types.isEnchantment,
     isVehicle: types.isVehicle,
+    isCase: types.isCase,
     isSnow: types.isSnow,
     isConspiracy: types.isConspiracy,
     isToken: types.isToken,

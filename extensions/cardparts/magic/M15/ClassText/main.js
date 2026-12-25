@@ -2,6 +2,7 @@ import TextModule from '../Text/main.js';
 import { ListConverter } from '../Text/src/ListConverter.js';
 import { modalList, structureCommand } from '../Text/src/rulesTextToolbar.js';
 import { ClassLevelConverter } from './src/ClassLevelConverter.js';
+import { CaseConverter } from './src/CaseConverter.js';
 
 const L = localize('module-M15-classtext');
 const DEFAULT_PRE_TEXT = '(Gain the next level as a sorcery to add its ability.)';
@@ -13,9 +14,16 @@ const classLevels = structureCommand(
     'First level ability.'
 );
 
+const caseSections = structureCommand(
+    'case-sections', () => L`Case`,
+    'First ability.\nTo solve — Condition. (If unsolved, solve at the beginning of your '
+        + 'end step.)\nSolved — Solved ability.',
+    'First ability.'
+);
+
 export default class ClassText extends TextModule {
     static get rulesTextToolbar() {
-        const structures = [classLevels, modalList('\n')];
+        const structures = [classLevels, caseSections, modalList('\n')];
         return { ...super.rulesTextToolbar, structures };
     }
 
@@ -27,22 +35,28 @@ export default class ClassText extends TextModule {
     }
 
     get structureConverters() {
-        return [ClassLevelConverter, ListConverter];
+        return [CaseConverter, ClassLevelConverter, ListConverter];
     }
 
     isShortText(card) {
         return (card.rulesText?.length ?? 0) < 15;
     }
 
+    preText(card) {
+        if (card.preText) return card.preText;
+        return card.isCase() ? '' : DEFAULT_PRE_TEXT;
+    }
+
     async renderPreHTML(card) {
-        this.preHTML = card.textToHTML(card.preText || DEFAULT_PRE_TEXT);
+        this.preHTML = card.textToHTML(this.preText(card));
         changed(card, ['preHTML']);
         this.requestRender();
     }
 
     bind(card, watch) {
         super.bind(card, watch);
-        watch(card, ['preText', 'symbolOrder'], () => this.renderPreHTML(card));
+        watch(card, ['preText', 'subType', 'symbolOrder'],
+              () => this.renderPreHTML(card));
     }
 
     getTextStyle(card) {
@@ -53,15 +67,19 @@ export default class ClassText extends TextModule {
         ].filter(Boolean).join('; ');
     }
 
-    render(card) {
+    renderPreText(card) {
+        if (!this.preHTML) return '';
         const line = card.rulesText ? '<div class="class-line"></div>' : '';
+        return `<div class="pre-text">${this.preHTML}</div>${line}`;
+    }
+
+    render(card) {
         return (
             `<auto-fit-text
                ${card.maxFontSize ? `max="${card.maxFontSize}"` : ''}
                style="${this.getTextStyle(card)}"
            >
-                <div class="pre-text">${this.preHTML}</div>
-                ${line}
+                ${this.renderPreText(card)}
                 <div class="rules-text">${card.rulesHTML}</div>
             </auto-fit-text>`
         );
