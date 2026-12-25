@@ -1,0 +1,24 @@
+front:
+  template: magic/Eighth/Split
+  rarity: uncommon
+  illustrator: Darrell Riche
+  collectorNumber: 152/180
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  bottom:
+    name: Hit
+    manaCost:
+      __type: ManaCost
+      symbols: 1BR
+    superType: Instant
+    subType: ''
+    rulesText: Target player sacrifices an artifact or creature. Hit deals damage to that player equal to that permanent's converted mana cost.
+    watermark: og-ravnica/br
+  top:
+    name: Run
+    manaCost:
+      __type: ManaCost
+      symbols: 3RG
+    superType: Instant
+    subType: ''
+    rulesText: Attacking creatures you control get +1/+0 until end of turn for each other attacking creature.
+    watermark: og-ravnica/rg

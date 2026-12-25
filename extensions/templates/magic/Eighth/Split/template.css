@@ -1,0 +1,155 @@
+:host > div {
+    padding: 0;
+}
+
+.split-top, .split-bottom {
+    position: absolute;
+    left: 0;
+    width: 375px;
+    height: 261.5px;
+}
+
+.split-top {
+    bottom: 251.9px;
+}
+
+.split-bottom {
+    bottom: 0;
+}
+
+.inner-card, .split-fuse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.inner-card {
+    display: flex;
+    flex-direction: column;
+    width: 261.5px;
+    height: 375px;
+    padding: 24px 19px 0 25px;
+
+    .header {
+        height: 26.5px;
+        padding: 0 0.5px 0 4.4px;
+    }
+
+    module-container[module="Name"] {
+        padding: 0;
+    }
+
+    module-container[module="Cost"] {
+        padding: 5.8px 0 0;
+
+        abbr.sym:not(.oversized) {
+            width: 16.8px;
+            height: 17.6px;
+        }
+    }
+
+    module-container[module="Art"] {
+        width: 215px;
+        height: 151.5px;
+        margin: 5.5px 0 0 2.7px;
+    }
+
+    .type-line {
+        height: 17px;
+        margin: 3.7px 0 0;
+        padding: 0 5px 0 4.5px;
+        --rarity-size: 14px;
+    }
+
+    module-container[module="Type"] {
+        padding-bottom: 3.2px;
+        font-size: 17px;
+    }
+
+    .text-box {
+        height: 99px;
+        margin: 6px 0 0 2.5px;
+        width: 215px;
+    }
+
+    module-container[module="Text"] {
+        padding: 4.4px 0 1.6px 0.2px;
+    }
+
+    .text {
+        padding: 0 2px;
+    }
+
+    module-container[render="renderPT"] {
+        right: 14px;
+        bottom: 30px;
+        width: 56px;
+        height: 30.4px;
+    }
+
+    module-container[module="PT"] .pt-text {
+        padding: 0 0 7px 4px;
+        font-size: 17px;
+    }
+
+    footer {
+        margin: 3.2px 0 0 1.8px;
+    }
+
+    module-container[module="Footer"][render="renderInfo"] {
+        gap: 0.8px;
+        height: 13px;
+        font-size: 11.8px;
+
+        svg {
+            width: 20px;
+            height: 4.2px;
+            margin-top: 1.5px;
+        }
+    }
+
+    module-container[module="Footer"][render="renderLegal"] {
+        margin: -0.4px 0 0 0.8px;
+        font-size: 7.6px;
+    }
+}
+
+.split-fuse {
+    display: none;
+
+    .text {
+        padding: 0 2px;
+    }
+}
+
+.frame-fused .inner-card {
+    .text-box {
+        height: 74px;
+        margin-bottom: 25px;
+    }
+
+    module-container[render="renderPT"] {
+        bottom: 61px;
+    }
+}
+
+.frame-fused {
+    .split-fuse {
+        display: block;
+        width: 523px;
+        height: 375px;
+        pointer-events: none;
+
+        module-container[module="SplitFrame"] {
+            inset: 300px 0 30px;
+        }
+    }
+
+    module-container[module="FuseText"] {
+        display: flex;
+        position: absolute;
+        align-items: center;
+        inset: 312.4px 28px 40.6px 28px;
+    }
+}

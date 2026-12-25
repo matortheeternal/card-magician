@@ -1,0 +1,22 @@
+front:
+  template: magic/Eighth/Split
+  rarity: uncommon
+  illustrator: Tim Hildebrandt
+  collectorNumber: 104/169
+  legalText: ™ & © 1993–2009 Wizards of the Coast LLC
+  bottom:
+    name: Order
+    manaCost:
+      __type: ManaCost
+      symbols: 3W
+    superType: Instant
+    subType: ''
+    rulesText: Exile target attacking creature.
+  top:
+    name: Chaos
+    manaCost:
+      __type: ManaCost
+      symbols: 2R
+    superType: Instant
+    subType: ''
+    rulesText: Creatures can't block this turn.

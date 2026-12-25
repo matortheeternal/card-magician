@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {"render": "Fire + Ice", "scans": ["ddj/32"], "turn": -90, "landmarks": {
+      "text box bottom": {"axis": "y", "band": [150, 400], "near": 666.1, "direction": "fall", "window": 3, "anchor": true}
+    }},
+    {"render": "Hit + Run", "scans": ["dis/152"], "turn": -90, "landmarks": {
+      "text box bottom": {"axis": "y", "band": [150, 400], "near": 666.1, "direction": "fall", "window": 3, "anchor": true}
+    }},
+    {"render": "Bound + Determined", "scans": ["dis/149"], "turn": -90, "landmarks": {
+      "text box bottom": {"axis": "y", "band": [150, 400], "near": 666.1, "direction": "fall", "window": 3, "anchor": true}
+    }},
+    {"render": "Turn + Burn", "scans": ["dgm/134"], "turn": -90, "landmarks": {
+      "fuse bar top": {"axis": "y", "band": [600, 900], "near": 621.7, "direction": "rise", "window": 2.5, "anchor": true},
+      "fuse bar bottom": {"axis": "y", "band": [600, 900], "near": 662.4, "direction": "fall", "window": 3},
+      "fuse pinline": {"axis": "y", "band": [620, 900], "near": 671.1, "direction": "fall", "window": 3},
+      "fuse bar left": {"axis": "x", "band": [634, 650], "near": 50.6, "direction": "rise", "window": 4},
+      "fuse bar right": {"axis": "x", "band": [634, 650], "near": 996, "direction": "fall", "window": 4},
+      "name point": {"axis": "x", "band": [63, 65], "near": 510, "direction": "fall", "window": 5},
+      "type point": {"axis": "x", "band": [430, 432], "near": 508, "direction": "fall", "window": 5},
+      "fuse text left": {"kind": "ink-left", "box": [58, 628, 90, 655], "contrast": 100},
+      "fuse cap top": {"kind": "ink-top", "box": [58, 626, 72, 658], "contrast": 100},
+      "fuse baseline": {"kind": "ink-bottom", "box": [58, 626, 72, 658], "contrast": 100}
+    }},
+    {"render": "Alive + Well", "scans": ["dgm/121"], "turn": -90, "landmarks": {
+      "fuse bar top": {"axis": "y", "band": [600, 900], "near": 621.7, "direction": "rise", "window": 2.5, "anchor": true},
+      "fuse bar bottom": {"axis": "y", "band": [600, 900], "near": 662.4, "direction": "fall", "window": 3},
+      "fuse pinline": {"axis": "y", "band": [620, 900], "near": 671.1, "direction": "fall", "window": 3},
+      "fuse bar left": {"axis": "x", "band": [634, 650], "near": 50.6, "direction": "rise", "window": 4},
+      "fuse bar right": {"axis": "x", "band": [634, 650], "near": 996, "direction": "fall", "window": 4},
+      "name point": {"axis": "x", "band": [63, 65], "near": 510, "direction": "fall", "window": 5},
+      "type point": {"axis": "x", "band": [430, 432], "near": 508, "direction": "fall", "window": 5, "tolerance": 4.5, "why": "the type bar of this print sits 2 px lower between its halves"},
+      "fuse text left": {"kind": "ink-left", "box": [58, 628, 90, 655], "contrast": 100},
+      "fuse cap top": {"kind": "ink-top", "box": [58, 626, 72, 658], "contrast": 100},
+      "fuse baseline": {"kind": "ink-bottom", "box": [58, 626, 72, 658], "contrast": 100},
+      "second brush left": {"kind": "ink-left", "box": [551, 682, 584, 692], "contrast": 100},
+      "second artist left": {"kind": "ink-left", "box": [597, 683, 634, 694], "contrast": 130},
+      "second artist cap top": {"kind": "ink-top", "box": [601, 677, 615, 698], "contrast": 100},
+      "second artist baseline": {"kind": "ink-bottom", "box": [601, 677, 611, 699], "contrast": 100},
+      "second copyright left": {"kind": "ink-left", "box": [552, 704, 574, 710], "contrast": 90},
+      "second copyright baseline": {"kind": "ink-bottom", "box": [620, 699, 660, 713], "contrast": 90}
+    }},
+    {"render": "Profit + Loss", "scans": ["dgm/130"], "turn": -90, "landmarks": {
+      "fuse bar top": {"axis": "y", "band": [600, 900], "near": 621.7, "direction": "rise", "window": 2.5, "anchor": true},
+      "fuse bar bottom": {"axis": "y", "band": [600, 900], "near": 662.4, "direction": "fall", "window": 3},
+      "fuse pinline": {"axis": "y", "band": [620, 900], "near": 671.1, "direction": "fall", "window": 3},
+      "fuse bar left": {"axis": "x", "band": [634, 650], "near": 50.6, "direction": "rise", "window": 4},
+      "fuse bar right": {"axis": "x", "band": [634, 650], "near": 996, "direction": "fall", "window": 4},
+      "name point": {"axis": "x", "band": [63, 65], "near": 510, "direction": "fall", "window": 5},
+      "type point": {"axis": "x", "band": [430, 432], "near": 508, "direction": "fall", "window": 5},
+      "fuse text left": {"kind": "ink-left", "box": [58, 628, 90, 655], "contrast": 100},
+      "fuse cap top": {"kind": "ink-top", "box": [58, 626, 72, 658], "contrast": 100},
+      "fuse baseline": {"kind": "ink-bottom", "box": [58, 626, 72, 658], "contrast": 100},
+      "brush left": {"kind": "ink-left", "box": [47, 682, 80, 692], "contrast": 100},
+      "artist left": {"kind": "ink-left", "box": [93, 683, 130, 694], "contrast": 130},
+      "artist cap top": {"kind": "ink-top", "box": [97, 677, 111, 698], "contrast": 100},
+      "artist baseline": {"kind": "ink-bottom", "box": [97, 677, 107, 699], "contrast": 100},
+      "copyright left": {"kind": "ink-left", "box": [48, 704, 70, 710], "contrast": 90},
+      "copyright baseline": {"kind": "ink-bottom", "box": [116, 699, 156, 713], "contrast": 90},
+      "text box left": {"axis": "x", "band": [474, 490], "near": 49, "direction": "rise", "window": 3}
+    }}
+  ],
+  "landmarks": {
+    "frame top": {"axis": "y", "band": [130, 320], "near": 35.6, "direction": "rise", "window": 3},
+    "name bar top": {"axis": "y", "band": [130, 320], "near": 49.4, "direction": "rise", "window": 2.6, "anchor": true},
+    "name bar bottom": {"axis": "y", "band": [130, 320], "near": 101.8, "direction": "fall", "window": 3, "anchor": true},
+    "art bottom": {"axis": "y", "band": [170, 400], "near": 416, "direction": "rise", "window": 2},
+    "type bar top": {"axis": "y", "band": [170, 400], "near": 422.5, "direction": "rise", "window": 2, "anchor": true},
+    "type bar bottom": {"axis": "y", "band": [170, 400], "near": 455.8, "direction": "fall", "window": 3, "anchor": true},
+    "frame bottom": {"axis": "y", "band": [300, 480], "near": 714.3, "direction": "fall", "window": 3, "anchor": true},
+    "frame left": {"axis": "x", "band": [150, 380], "near": 35.6, "direction": "rise", "window": 3, "anchor": true},
+    "frame middle left": {"axis": "x", "band": [150, 380], "near": 506.4, "direction": "fall", "window": 3, "anchor": true},
+    "frame middle right": {"axis": "x", "band": [150, 380], "near": 539.4, "direction": "rise", "window": 3, "anchor": true},
+    "frame right": {"axis": "x", "band": [150, 380], "near": 1010.3, "direction": "fall", "window": 3, "anchor": true},
+    "text box left": {"axis": "x", "band": [474, 490], "near": 53.3, "direction": "rise", "window": 3},
+    "text box right": {"axis": "x", "band": [474, 490], "near": 485.4, "direction": "fall", "window": 3},
+    "second text box left": {"axis": "x", "band": [474, 490], "near": 557.1, "direction": "rise", "window": 3},
+    "second text box right": {"axis": "x", "band": [474, 490], "near": 989.2, "direction": "fall", "window": 3},
+    "name cap top": {"kind": "ink-top", "box": [58, 58, 78, 96], "contrast": 100},
+    "name baseline": {"kind": "ink-bottom", "box": [58, 58, 78, 100], "contrast": 100},
+    "name left": {"kind": "ink-left", "box": [54, 62, 90, 96], "contrast": 100},
+    "type cap top": {"kind": "ink-top", "box": [57, 426, 64, 452], "contrast": 100},
+    "type baseline": {"kind": "ink-bottom", "box": [57, 426, 64, 454], "contrast": 100},
+    "type left": {"kind": "ink-left", "box": [55, 430, 90, 450], "contrast": 100},
+    "text left": {"kind": "ink-left", "box": [57, 490, 150, 600], "contrast": 100},
+    "cost top": {"kind": "ink-top", "box": [400, 54, 480, 99], "contrast": 100},
+    "cost bottom": {"kind": "ink-bottom", "box": [400, 54, 480, 99], "contrast": 100},
+    "cost right": {"kind": "ink-right", "box": [400, 60, 492, 96], "contrast": 100},
+    "second name cap top": {"kind": "ink-top", "box": [562, 58, 582, 96], "contrast": 100},
+    "second name baseline": {"kind": "ink-bottom", "box": [562, 58, 582, 100], "contrast": 100},
+    "second name left": {"kind": "ink-left", "box": [558, 62, 594, 96], "contrast": 100},
+    "second type cap top": {"kind": "ink-top", "box": [561, 426, 568, 452], "contrast": 100},
+    "second type baseline": {"kind": "ink-bottom", "box": [561, 426, 568, 454], "contrast": 100},
+    "second type left": {"kind": "ink-left", "box": [559, 430, 594, 450], "contrast": 100},
+    "second text left": {"kind": "ink-left", "box": [561, 490, 654, 600], "contrast": 100},
+    "second cost top": {"kind": "ink-top", "box": [904, 54, 984, 99], "contrast": 100},
+    "second cost bottom": {"kind": "ink-bottom", "box": [904, 54, 984, 99], "contrast": 100},
+    "second cost right": {"kind": "ink-right", "box": [904, 60, 996, 96], "contrast": 100}
+  }
+}

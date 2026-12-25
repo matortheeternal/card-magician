@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Split
+  rarity: uncommon
+  illustrator: Ryan Barger
+  collectorNumber: 134/156
+  legalText: ™ & © 2013 Wizards of the Coast
+  fuseText: Fuse (You may cast one or both halves of this card from your hand.)
+  bottom:
+    name: Turn
+    manaCost:
+      __type: ManaCost
+      symbols: 2U
+    superType: Instant
+    subType: ''
+    rulesText: Target creature loses all abilities and becomes a 0/1 red Weird until end of turn.
+    watermark: ravnica/ur
+  top:
+    name: Burn
+    manaCost:
+      __type: ManaCost
+      symbols: 1R
+    superType: Instant
+    subType: ''
+    rulesText: Burn deals 2 damage to target creature or player.
+    watermark: ravnica/ur

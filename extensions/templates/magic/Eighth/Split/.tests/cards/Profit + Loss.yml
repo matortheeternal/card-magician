@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Split
+  rarity: uncommon
+  illustrator: Kev Walker
+  collectorNumber: 130/156
+  legalText: ™ & © 2013 Wizards of the Coast
+  fuseText: Fuse (You may cast one or both halves of this card from your hand.)
+  bottom:
+    name: Profit
+    manaCost:
+      __type: ManaCost
+      symbols: 1W
+    superType: Instant
+    subType: ''
+    rulesText: Creatures you control get +1/+1 until end of turn.
+    watermark: ravnica/wb
+  top:
+    name: Loss
+    manaCost:
+      __type: ManaCost
+      symbols: 2B
+    superType: Instant
+    subType: ''
+    rulesText: Creatures your opponents control get -1/-1 until end of turn.
+    watermark: ravnica/wb

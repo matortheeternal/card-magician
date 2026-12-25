@@ -1,0 +1,24 @@
+front:
+  template: magic/Eighth/Split
+  rarity: uncommon
+  illustrator: Dan Scott
+  collectorNumber: 32/90
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  bottom:
+    name: Fire
+    manaCost:
+      __type: ManaCost
+      symbols: 1R
+    superType: Instant
+    subType: ''
+    rulesText: Fire deals 2 damage divided as you choose among one or two target creatures and/or players.
+  top:
+    name: Ice
+    manaCost:
+      __type: ManaCost
+      symbols: 1U
+    superType: Instant
+    subType: ''
+    rulesText: |-
+      Tap target permanent.
+      Draw a card.

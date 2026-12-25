@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Split
+  rarity: rare
+  illustrator: Lucas Graciano
+  collectorNumber: 128/156
+  legalText: ™ & © 2013 Wizards of the Coast
+  fuseText: Fuse (You may cast one or both halves of this card from your hand.)
+  bottom:
+    name: Flesh
+    manaCost:
+      __type: ManaCost
+      symbols: 3BG
+    superType: Sorcery
+    subType: ''
+    rulesText: Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled.
+    watermark: ravnica/bg
+  top:
+    name: Blood
+    manaCost:
+      __type: ManaCost
+      symbols: RG
+    superType: Sorcery
+    subType: ''
+    rulesText: Target creature you control deals damage equal to its power to any target.
+    watermark: ravnica/rg

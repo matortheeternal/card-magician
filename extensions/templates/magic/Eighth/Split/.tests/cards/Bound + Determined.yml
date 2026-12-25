@@ -1,0 +1,26 @@
+front:
+  template: magic/Eighth/Split
+  rarity: rare
+  illustrator: Jim Nelson
+  collectorNumber: 149/180
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  bottom:
+    name: Bound
+    manaCost:
+      __type: ManaCost
+      symbols: 3BG
+    superType: Instant
+    subType: ''
+    rulesText: Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Then remove this card from the game.
+    watermark: og-ravnica/bg
+  top:
+    name: Determined
+    manaCost:
+      __type: ManaCost
+      symbols: GU
+    superType: Instant
+    subType: ''
+    rulesText: |-
+      Other spells you control can't be countered by spells or abilities this turn.
+      Draw a card.
+    watermark: og-ravnica/ug
