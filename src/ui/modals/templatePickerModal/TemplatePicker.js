@@ -19,7 +19,8 @@ function compareFamilies([a], [b]) {
 }
 
 function matchesQuery(option, query) {
-    const text = `${option.label} ${option.family} ${option.id}`.toLowerCase();
+    const { label, family, id, description } = option;
+    const text = [label, family, id, description].join(' ').toLowerCase();
     return query.every(word => text.includes(word));
 }
 
@@ -83,6 +84,7 @@ export default class TemplatePicker extends ReactiveComponent {
                 id: template.id,
                 family: getTemplateFamily(template) || L`Other templates`,
                 label: templateLabel(template),
+                description: template.description,
                 version: template.version,
                 iconUrl: template.iconUrl
             }))
