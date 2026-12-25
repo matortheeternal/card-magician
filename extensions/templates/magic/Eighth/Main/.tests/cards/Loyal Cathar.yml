@@ -1,0 +1,78 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Loyal Cathar
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Soldier
+  rulesText: |-
+    Vigilance
+    When Loyal Cathar dies, return it to the battlefield transformed under your control at the beginning of the next end step.
+  flavorText: |-
+    "I trust myself to do my duty, even unto death. It's what comes after that I'm afraid of."
+    —Constable Visil, to Thalia
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Ryan Pancoast
+  autoCollectorNumber: '13'
+  collectorNumber: 13a/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - b
+  name: Unhallowed Cathar
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Zombie Soldier
+  rulesText: Unhallowed Cathar can't block.
+  flavorText: |-
+    "Just fight without fear. Your soul is protected by the hand of Avacyn and will never submit to evil."
+    —Thalia, to Constable Visil
+  watermark: null
+  power: '2'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Ryan Pancoast
+  autoCollectorNumber: '13'
+  collectorNumber: 13b/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 54

@@ -25,8 +25,12 @@ export default class EighthCardFrame extends CardFrame.with(
     }
 
     /* --- FRAME --- */
-    get frameSubfolder() {
-        return 'standard';
+    get hasRing() {
+        return this.frameSubfolder !== 'standard';
+    }
+
+    get frameBlendMaskFolder() {
+        return this.resolveAssetPath(`mask/${this.frameSubfolder}`);
     }
 
     maskFrame(image) {
@@ -42,9 +46,13 @@ export default class EighthCardFrame extends CardFrame.with(
         return 'standard.webp';
     }
 
+    get borderCutMasks() {
+        return [];
+    }
+
     /* --- PT --- */
     get ptSubfolder() {
-        return 'standard';
+        return this.card.isBackDFC?.() ? 'back' : 'standard';
     }
 
     getPtPath(card) {

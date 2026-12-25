@@ -91,3 +91,31 @@ module-container[module="Text"]:has(.creature-level) {
         }
     }
 }
+
+.frame-ring .header {
+    padding-left: 44.7px;
+}
+
+module-container[module="FaceSymbol"] {
+    top: -0.6px;
+    left: 4.4px;
+    width: 34.3px;
+    height: 31.3px;
+
+    img, img.modal-front, img.modal-back {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+module-container[render="renderNotchPT"] {
+    right: 33.7px;
+    bottom: 60px;
+}
+
+.notch-pt-text {
+    color: #3c3c3c;
+    font-family: 'ModMatrix', serif;
+    font-size: 17px;
+    line-height: 1;
+}

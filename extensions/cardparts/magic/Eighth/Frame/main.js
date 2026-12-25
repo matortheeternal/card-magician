@@ -16,4 +16,10 @@ export default class EighthFrameModule extends FrameModule {
         await super.init(card);
         card.frames = [ClearFrame, StandardFrame];
     }
+
+    get cardClasses() {
+        return this.activeFrame.hasRing
+            ? ['frame-ring', ...super.cardClasses]
+            : super.cardClasses;
+    }
 }

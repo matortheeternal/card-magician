@@ -1,0 +1,78 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Bloodline Keeper
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Vampire
+  rulesText: |-
+    Flying
+    {T}: Put a 2/2 black Vampire creature token with flying onto the battlefield.
+    {B}: Transform Bloodline Keeper. Activate this ability only if you control five or more Vampires.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Jason Chan
+  autoCollectorNumber: '90'
+  collectorNumber: 90a/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - b
+  name: Lord of Lineage
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Vampire
+  rulesText: |-
+    Flying
+    Other Vampires you control get +2/+2.
+    {T}: Put a 2/2 black Vampire creature token with flying onto the battlefield.
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: rare
+  illustrator: Jason Chan
+  autoCollectorNumber: '90'
+  collectorNumber: 90b/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 46

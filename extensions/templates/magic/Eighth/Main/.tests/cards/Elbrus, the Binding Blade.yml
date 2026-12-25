@@ -1,0 +1,77 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Elbrus, the Binding Blade
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '7'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact
+  subType: Equipment
+  rulesText: |-
+    Equipped creature gets +1/+0.
+    When equipped creature deals combat damage to a player, unattach Elbrus, the Binding Blade, then transform it.
+    Equip {1}
+  flavorText: Those who grasp its hilt soon hear the demon's call.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '147'
+  collectorNumber: 147a/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - b
+  name: Withengar Unbound
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Demon
+  rulesText: |-
+    Flying, intimidate, trample
+    Whenever a player loses the game, put thirteen +1/+1 counters on Withengar Unbound.
+  flavorText: There are not enough lives on Innistrad to satisfy his thirst for retribution.
+  watermark: null
+  power: '13'
+  toughness: '13'
+  showPT: true
+  rarity: mythic
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '147'
+  collectorNumber: 147b/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 51

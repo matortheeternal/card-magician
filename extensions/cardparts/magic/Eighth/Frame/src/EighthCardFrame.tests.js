@@ -132,6 +132,48 @@ describe('EighthCardFrame', () => {
         expect(colors).toEqual(['white', 'white', 'white', 'black', 'black']);
     });
 
+    it('draws the ring and the point on the front of a transforming card', async () => {
+        const urls = await resolveAssets(StandardFrame, 'frame', {
+            colors: ['r', 'g'],
+            isFrontDFC: () => true,
+            isTransform: () => true,
+        });
+
+        expect(urls).toContain('frame/notched/r');
+        expect(urls).toContain('mask/notched/blend_multicolor');
+        expect(urls).toContain('mask/border/standard');
+    });
+
+    it('draws only the ring on the front of other double-faced cards', async () => {
+        const urls = await resolveAssets(StandardFrame, 'frame', {
+            colors: ['r'],
+            isFrontDFC: () => true,
+            isTransform: () => false,
+        });
+
+        expect(urls).toContain('frame/front/r');
+    });
+
+    it('uses the dark frame and power box on back faces', async () => {
+        const fields = { colors: ['u'], isBackDFC: () => true };
+        const frame = await resolveAssets(StandardFrame, 'frame', fields);
+        const style = await new StandardFrame(makeCard(fields), makeContext([]))
+            .resolvePt(makeCard(fields));
+
+        expect(frame).toContain('frame/back/u');
+        expect(style.style['--pt-background']).toContain('element/pt/back/u');
+    });
+
+    it('keeps the star field out of the ring', async () => {
+        const urls = await resolveAssets(StandardFrame, 'frame', {
+            colors: ['w'],
+            nyxStyle: 'standard',
+            isBackDFC: () => true,
+        });
+
+        expect(urls).toContain('mask/back/frame');
+    });
+
     it('darkens the bands of a leveler with each level', async () => {
         const assets = await levelAssets({ colors: ['r'], hasLevels: () => true });
 

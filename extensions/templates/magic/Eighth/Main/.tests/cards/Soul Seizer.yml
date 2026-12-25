@@ -1,0 +1,76 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Soul Seizer
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Spirit
+  rulesText: |-
+    Flying
+    When Soul Seizer deals combat damage to a player, you may transform it. If you do, attach it to target creature that player controls.
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Lucas Graciano
+  autoCollectorNumber: '50'
+  collectorNumber: 50a/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - u
+  name: Ghastly Haunting
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Aura
+  rulesText: |-
+    Enchant creature
+    You control enchanted creature.
+  flavorText: The body often twists and flails spasmodically as the spirit explores its new home.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Lucas Graciano
+  autoCollectorNumber: '50'
+  collectorNumber: 50b/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 52

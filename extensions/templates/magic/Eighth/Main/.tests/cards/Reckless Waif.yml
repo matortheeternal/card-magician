@@ -1,0 +1,72 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Reckless Waif
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Rogue Werewolf
+  rulesText: At the beginning of each upkeep, if no spells were cast last turn, transform Reckless Waif.
+  flavorText: '"Yes, I''m alone. No, I''m not worried."'
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Michael C. Hayes
+  autoCollectorNumber: '159'
+  collectorNumber: 159a/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - r
+  name: Merciless Predator
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Werewolf
+  rulesText: At the beginning of each upkeep, if a player cast two or more spells last turn, transform Merciless Predator.
+  flavorText: Before she just wanted to snatch your purse; now she'll take the whole arm.
+  watermark: null
+  power: '3'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: Michael C. Hayes
+  autoCollectorNumber: '159'
+  collectorNumber: 159b/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 47

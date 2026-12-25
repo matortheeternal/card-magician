@@ -26,8 +26,13 @@ export default class StandardFrame extends EighthCardFrame.with(NyxTrim) {
         return this.resolveColorKey(this.nyxFolder, key, options);
     }
 
+    get nyxShapeMasks() {
+        return this.hasRing ? [`${this.frameBlendMaskFolder}/frame.webp`] : [];
+    }
+
     async resolveNyxTrim(card) {
         if (!this.showNyxTrim) return null;
-        return this.background('nyx-trim', this.nyxImage(card));
+        const image = this.applyMasks(this.nyxImage(card), this.nyxShapeMasks);
+        return this.background('nyx-trim', image);
     }
 }

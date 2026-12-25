@@ -1,0 +1,78 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Huntmaster of the Fells
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2RG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Werewolf
+  rulesText: |-
+    Whenever this creature enters the battlefield or transforms into Huntmaster of the Fells, put a 2/2 green Wolf creature token onto the battlefield and you gain 2 life.
+    At the beginning of each upkeep, if no spells were cast last turn, transform Huntmaster of the Fells.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Chris Rahn
+  autoCollectorNumber: '140'
+  collectorNumber: 140a/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - r
+  - g
+  name: Ravager of the Fells
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Werewolf
+  rulesText: |-
+    Trample
+    Whenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent and 2 damage to up to one target creature that player controls.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform Ravager of the Fells.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Chris Rahn
+  autoCollectorNumber: '140'
+  collectorNumber: 140b/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 49

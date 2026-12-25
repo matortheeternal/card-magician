@@ -1,0 +1,76 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Daybreak Ranger
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Archer Werewolf
+  rulesText: |-
+    {T}: Daybreak Ranger deals 2 damage to target creature with flying.
+    At the beginning of each upkeep, if no spells were cast last turn, transform Daybreak Ranger.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Steve Prescott
+  autoCollectorNumber: '176'
+  collectorNumber: 176a/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride:
+  - g
+  name: Nightfall Predator
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Werewolf
+  rulesText: |-
+    {R}, {T}: Nightfall Predator fights target creature. (Each deals damage equal to its power to the other.)
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform Nightfall Predator.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Steve Prescott
+  autoCollectorNumber: '176'
+  collectorNumber: 176b/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 48

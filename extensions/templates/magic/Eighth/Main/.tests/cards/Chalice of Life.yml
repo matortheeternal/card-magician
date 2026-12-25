@@ -1,0 +1,71 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Chalice of Life
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: '{T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform Chalice of Life.'
+  flavorText: The sweet taste of hope's promise.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Ryan Yee
+  autoCollectorNumber: '146'
+  collectorNumber: 146a/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: day
+back:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Chalice of Death
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: '{T}: Target player loses 5 life.'
+  flavorText: The bitter taste of life's only certainty.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Ryan Yee
+  autoCollectorNumber: '146'
+  collectorNumber: 146b/158
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 50
