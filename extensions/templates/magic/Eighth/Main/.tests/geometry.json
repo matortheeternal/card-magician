@@ -1,6 +1,10 @@
 {
   "cards": [
-    {"render": "Air Servant", "scans": ["m14/42"]},
+    {"render": "Air Servant", "scans": ["m14/42"], "landmarks": {
+      "artist left": {"kind": "ink-left", "box": [115, 966, 200, 978], "contrast": 90},
+      "artist cap top": {"kind": "ink-top", "box": [118, 956, 134, 988], "contrast": 90},
+      "artist baseline": {"kind": "ink-bottom", "box": [118, 956, 134, 988], "contrast": 90}
+    }},
     {"render": "Shivan Dragon", "scans": ["m14/154", "m10/156", "10e/230"]},
     {"render": "Sengir Vampire", "scans": ["m14/113", "10e/176"]},
     {"render": "Giant Spider", "scans": ["m14/175", "10e/267"]}
@@ -22,12 +26,12 @@
     "frame right": {"axis": "x", "band": [150, 550], "near": 714.3, "direction": "fall", "window": 4, "anchor": true},
     "name cap top": {"kind": "ink-top", "box": [64, 60, 84, 105], "contrast": 100},
     "name baseline": {"kind": "ink-bottom", "box": [64, 60, 84, 105], "contrast": 100},
-    "name left": {"kind": "ink-left", "box": [57, 68, 120, 98], "contrast": 100},
+    "name left": {"kind": "ink-left", "box": [62, 72, 120, 98], "contrast": 100},
     "type cap top": {"kind": "ink-top", "box": [64, 598, 84, 635], "contrast": 100},
     "type baseline": {"kind": "ink-bottom", "box": [64, 598, 84, 635], "contrast": 100},
-    "type left": {"kind": "ink-left", "box": [56, 604, 120, 628], "contrast": 100},
+    "type left": {"kind": "ink-left", "box": [64, 607, 120, 628], "contrast": 100},
     "text left": {"kind": "ink-left", "box": [66, 660, 200, 900], "contrast": 100},
-    "power box left": {"axis": "x", "band": [950, 980], "near": 562, "direction": "rise", "window": 4},
+    "power box left": {"axis": "x", "band": [950, 980], "near": 562, "direction": "rise", "window": 4, "tolerance": 3.5, "why": "the rim has two edges 5 px apart, and the halftone of print merges them into one between"},
     "power box right": {"axis": "x", "band": [950, 980], "near": 685, "direction": "fall", "window": 4},
     "power box top": {"axis": "y", "band": [600, 660], "near": 939.5, "direction": "rise", "window": 4},
     "power box bottom": {"axis": "y", "band": [600, 660], "near": 990, "direction": "fall", "window": 4},
@@ -36,11 +40,8 @@
     "power left": {"kind": "ink-left", "box": [575, 945, 680, 980], "contrast": 100},
     "power right": {"kind": "ink-right", "box": [575, 945, 680, 980], "contrast": 100},
     "cost bottom": {"kind": "ink-bottom", "box": [560, 62, 690, 107], "contrast": 100},
-    "cost top": {"kind": "ink-top", "box": [560, 58, 690, 106], "contrast": 100},
+    "cost top": {"kind": "ink-top", "box": [560, 63, 680, 106], "contrast": 100},
     "cost right": {"kind": "ink-right", "box": [560, 70, 692, 98], "contrast": 100},
-    "artist left": {"kind": "ink-left", "box": [113, 963, 200, 982], "contrast": 60},
-    "artist cap top": {"kind": "ink-top", "box": [118, 956, 134, 988], "contrast": 90},
-    "artist baseline": {"kind": "ink-bottom", "box": [118, 956, 134, 988], "contrast": 90},
-    "copyright baseline": {"kind": "ink-bottom", "box": [205, 986, 290, 1008], "contrast": 90}
+    "copyright baseline": {"kind": "ink-bottom", "box": [160, 990, 190, 1008], "contrast": 80}
   }
 }

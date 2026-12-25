@@ -1,22 +1,27 @@
 module-container[module="Footer"][render="renderInfo"] {
     display: flex;
     align-items: center;
-    gap: 2.5px;
+    gap: 1.8px;
     height: 15px;
     color: var(--footer-color);
     font-family: 'Matrix', serif;
-    font-size: 14px;
+    font-size: 13.6px;
     letter-spacing: normal;
 
     svg {
         flex-shrink: 0;
         width: 27px;
         height: 5.7px;
+        margin-top: 2.4px;
     }
 }
 
 module-container[module="Footer"][render="renderLegal"] {
     color: var(--footer-color);
-    font-size: 9px;
+    display: block;
+    height: 10px;
+    margin: 2.3px 0 0 1.6px;
+    font-size: 8.6px;
+    line-height: 10px;
     white-space: nowrap;
 }

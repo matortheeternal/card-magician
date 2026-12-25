@@ -22,6 +22,11 @@ export default class ClearFrame extends EighthCardFrame {
         return `${folder}/x.webp`;
     }
 
+    /* --- PT --- */
+    getPtPath() {
+        return `${this.ptFolder}/x.webp`;
+    }
+
     /* --- FOOTER --- */
     get hasLightFooter() {
         return true;
