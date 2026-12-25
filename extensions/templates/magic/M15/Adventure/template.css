@@ -299,6 +299,10 @@ div .type-line {
         height: 25px;
         margin-bottom: 4px;
     }
+
+    .left .text {
+        padding-right: 4px;
+    }
 }
 
 .page-style-prepared.frame-adventure:not(.frame-spotlight) {
