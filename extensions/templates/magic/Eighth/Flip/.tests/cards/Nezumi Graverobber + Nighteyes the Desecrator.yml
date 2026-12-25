@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: uncommon
+  illustrator: Jim Nelson
+  collectorNumber: 92/318
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  top:
+    name: Nezumi Graverobber
+    manaCost:
+      __type: ManaCost
+      symbols: 1B
+    superType: Creature
+    subType: Rat Rogue
+    rulesText: '{1}{B}: Exile target card from an opponent''s graveyard. If no cards are in that graveyard, flip Nezumi Graverobber.'
+    power: '2'
+    toughness: '1'
+    showPT: true
+  bottom:
+    name: Nighteyes the Desecrator
+    superType: Legendary Creature
+    subType: Rat Wizard
+    rulesText: '{4}{B}: Put target creature card from a graveyard onto the battlefield under your control.'
+    power: '4'
+    toughness: '2'
+    showPT: true

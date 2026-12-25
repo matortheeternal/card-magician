@@ -1,0 +1,118 @@
+:host > div {
+    padding: 0;
+}
+
+.flip-top, .flip-bottom {
+    position: absolute;
+    left: 0;
+    width: 375px;
+    height: 254px;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+
+    .header {
+        position: absolute;
+        top: 31px;
+        left: 18px;
+        width: 339px;
+    }
+
+    .text-box {
+        position: absolute;
+        top: 64px;
+        left: 28px;
+        width: 315px;
+        height: 66px;
+        margin: 0;
+    }
+
+    .type-line {
+        position: absolute;
+        top: 132px;
+        left: 18px;
+        width: 339px;
+        margin: 0;
+        padding-left: 15.2px;
+    }
+
+    .type-line:has(+ module-container .pt-text) {
+        padding-right: 62px;
+    }
+
+    module-container[module="Text"] {
+        padding: 5px 3px 2px 5px;
+    }
+
+    .text {
+        font-size: 17.8px;
+
+        p {
+            margin: 0.1em 0;
+        }
+    }
+
+    module-container[module="PT"] .pt-text {
+        padding: 0 0 10px 2.5px;
+    }
+
+    module-container[render="renderPT"] {
+        top: 126px;
+        right: 19.5px;
+        bottom: auto;
+        width: 63px;
+        height: 44px;
+    }
+}
+
+.flip-top {
+    top: 0;
+}
+
+.flip-bottom {
+    bottom: 17px;
+    transform: rotate(180deg);
+
+    .text-box {
+        top: 63px;
+        height: 64px;
+    }
+
+    .type-line {
+        top: 130px;
+    }
+
+    module-container[module="PT"] .pt-text {
+        padding: 0 0 8px 2.5px;
+    }
+
+    module-container[render="renderPT"] {
+        top: 123px;
+    }
+}
+
+module-container[module="Art"] {
+    position: absolute;
+    top: 163px;
+    left: 31px;
+    width: 313px;
+    height: 181.5px;
+    margin: 0;
+}
+
+footer {
+    position: absolute;
+    top: 479px;
+    left: 0;
+    margin: 0 0 0 29.7px;
+}
+
+module-container[module="Rarity"] {
+    position: absolute;
+    z-index: 2;
+    right: 31.5px;
+    bottom: 20px;
+    --rarity-size: 19px;
+}

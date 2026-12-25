@@ -1,0 +1,27 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: uncommon
+  illustrator: Paolo Parente
+  collectorNumber: 99/165
+  legalText: ™ & © 1993–2005 Wizards of the Coast, Inc.
+  top:
+    name: Cunning Bandit
+    manaCost:
+      __type: ManaCost
+      symbols: 1RR
+    superType: Creature
+    subType: Human Warrior
+    rulesText: |-
+      Whenever you play a Spirit or Arcane spell, you may put a ki counter on Cunning Bandit.
+      At end of turn, if there are two or more ki counters on Cunning Bandit, you may flip it.
+    power: '2'
+    toughness: '2'
+    showPT: true
+  bottom:
+    name: Azamuki, Treachery Incarnate
+    superType: Legendary Creature
+    subType: Spirit
+    rulesText: 'Remove a ki counter from Azamuki, Treachery Incarnate: Gain control of target creature until end of turn.'
+    power: '5'
+    toughness: '2'
+    showPT: true

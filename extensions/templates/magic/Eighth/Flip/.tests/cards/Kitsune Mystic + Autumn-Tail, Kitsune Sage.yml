@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: rare
+  illustrator: Jim Murray
+  collectorNumber: 28/306
+  legalText: ™ & © 1993–2004 Wizards of the Coast, Inc.
+  top:
+    name: Kitsune Mystic
+    manaCost:
+      __type: ManaCost
+      symbols: 3W
+    superType: Creature
+    subType: Fox Wizard
+    rulesText: At end of turn, if Kitsune Mystic is enchanted by two or more enchantments, flip it.
+    power: '2'
+    toughness: '3'
+    showPT: true
+  bottom:
+    name: Autumn-Tail, Kitsune Sage
+    superType: Legendary Creature
+    subType: Fox Wizard
+    rulesText: '{1}: Move target enchantment enchanting a creature to another creature.'
+    power: '4'
+    toughness: '5'
+    showPT: true

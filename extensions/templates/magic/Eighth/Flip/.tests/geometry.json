@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {"render": "Kitsune Mystic + Autumn-Tail, Kitsune Sage", "scans": ["chk/28"], "landmarks": {
+      "cost bottom": {"kind": "ink-bottom", "box": [645, 64, 688, 113], "contrast": 100},
+      "lower power box right": {"axis": "x", "band": [718, 734], "near": 145.5, "direction": "fall", "window": 3},
+      "lower power box left": {"axis": "x", "band": [718, 734], "near": 57, "direction": "rise", "window": 3},
+      "lower power top": {"kind": "ink-top", "box": [66, 707, 135, 741], "contrast": 100},
+      "lower power left": {"kind": "ink-left", "box": [62, 712, 140, 738], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+      "lower power right": {"kind": "ink-right", "box": [62, 712, 140, 738], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+      "brush left": {"kind": "ink-left", "box": [55, 965, 120, 984], "contrast": 100}
+    }},
+    {"render": "Akki Lavarunner + Tok-Tok, Volcano Born", "scans": ["chk/153"], "landmarks": {
+      "cost bottom": {"kind": "ink-bottom", "box": [645, 64, 688, 113], "contrast": 100},
+      "lower power box right": {"axis": "x", "band": [718, 734], "near": 145.5, "direction": "fall", "window": 3},
+      "lower power box left": {"axis": "x", "band": [718, 734], "near": 57, "direction": "rise", "window": 3},
+      "lower power top": {"kind": "ink-top", "box": [66, 707, 135, 741], "contrast": 100},
+      "lower power left": {"kind": "ink-left", "box": [62, 712, 140, 738], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+      "lower power right": {"kind": "ink-right", "box": [62, 712, 140, 738], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"}
+    }},
+    {"render": "Jushi Apprentice + Tomoya the Revealer", "scans": ["chk/70"], "landmarks": {
+      "cost bottom": {"kind": "ink-bottom", "box": [645, 64, 688, 113], "contrast": 100},
+      "lower power box right": {"axis": "x", "band": [718, 734], "near": 145.5, "direction": "fall", "window": 3},
+      "lower power box left": {"axis": "x", "band": [718, 734], "near": 57, "direction": "rise", "window": 3},
+      "lower power top": {"kind": "ink-top", "box": [66, 707, 135, 741], "contrast": 100},
+      "lower power left": {"kind": "ink-left", "box": [62, 712, 140, 738], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+      "lower power right": {"kind": "ink-right", "box": [62, 712, 140, 738], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+      "name baseline": {"kind": "ink-bottom", "box": [95, 66, 130, 107], "contrast": 100}
+    }},
+    {"render": "Erayo, Soratami Ascendant + Erayo's Essence", "scans": ["sok/35"]},
+    {"render": "Sasaya, Orochi Ascendant + Sasaya's Essence", "scans": ["sok/145"]}
+  ],
+  "landmarks": {
+    "frame top": {"axis": "y", "band": [430, 560], "near": 35.8, "direction": "rise", "window": 3, "anchor": true},
+    "name bar top": {"axis": "y", "band": [430, 560], "near": 63, "direction": "rise", "window": 2.6, "anchor": true},
+    "name bar bottom": {"axis": "y", "band": [430, 560], "near": 114.8, "direction": "fall", "window": 3},
+    "text box top": {"axis": "y", "band": [430, 560], "near": 131.6, "direction": "rise", "window": 3},
+    "type bar top": {"axis": "y", "band": [570, 590], "near": 261.7, "direction": "rise", "window": 2.5, "anchor": true},
+    "type bar bottom": {"axis": "y", "band": [570, 590], "near": 314.6, "direction": "fall", "window": 3},
+    "lower type bar top": {"axis": "y", "band": [190, 220], "near": 703.3, "direction": "rise", "window": 3},
+    "lower type bar bottom": {"axis": "y", "band": [190, 220], "near": 755.5, "direction": "fall", "window": 2.5, "anchor": true},
+    "lower text box bottom": {"axis": "y", "band": [70, 95], "near": 884.7, "direction": "fall", "window": 3},
+    "lower name bar top": {"axis": "y", "band": [120, 240], "near": 896.2, "direction": "rise", "window": 3, "anchor": true},
+    "lower name bar bottom": {"axis": "y", "band": [120, 240], "near": 948.7, "direction": "fall", "window": 3, "anchor": true},
+    "frame bottom": {"axis": "y", "band": [400, 600], "near": 1010.2, "direction": "fall", "window": 3, "anchor": true},
+    "frame left": {"axis": "x", "band": [350, 640], "near": 35.8, "direction": "rise", "window": 3, "anchor": true},
+    "frame right": {"axis": "x", "band": [350, 640], "near": 714.3, "direction": "fall", "window": 3, "anchor": true},
+    "pinline left": {"axis": "x", "band": [350, 640], "near": 55.3, "direction": "rise", "window": 2.5, "anchor": true},
+    "text box left": {"axis": "x", "band": [134, 144], "near": 62, "direction": "rise", "window": 4},
+    "text box right": {"axis": "x", "band": [134, 144], "near": 685, "direction": "fall", "window": 4},
+    "name cap top": {"kind": "ink-top", "box": [62, 66, 84, 107], "contrast": 100},
+    "name baseline": {"kind": "ink-bottom", "box": [62, 66, 84, 107], "contrast": 100},
+    "name left": {"kind": "ink-left", "box": [61, 68, 120, 106], "contrast": 100, "tolerance": 5.5, "why": "the prints set this text up to 6 px apart"},
+    "cost top": {"kind": "ink-top", "box": [610, 64, 688, 113], "contrast": 100},
+    "cost right": {"kind": "ink-right", "box": [610, 72, 692, 108], "contrast": 100},
+    "type cap top": {"kind": "ink-top", "box": [62, 266, 82, 308], "contrast": 100},
+    "type baseline": {"kind": "ink-bottom", "box": [62, 266, 82, 308], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+    "type left": {"kind": "ink-left", "box": [61, 270, 120, 306], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+    "lower type cap top": {"kind": "ink-bottom", "box": [664, 711, 686, 748], "contrast": 100},
+    "lower type baseline": {"kind": "ink-top", "box": [664, 711, 686, 748], "contrast": 100},
+    "lower type left": {"kind": "ink-right", "box": [640, 712, 688, 744], "contrast": 100},
+    "lower name cap top": {"kind": "ink-bottom", "box": [666, 906, 686, 944], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+    "lower name baseline": {"kind": "ink-top", "box": [666, 906, 686, 944], "contrast": 100},
+    "lower name left": {"kind": "ink-right", "box": [640, 904, 688, 940], "contrast": 100, "tolerance": 3.5, "why": "the prints set this text up to 5 px apart"},
+    "power box left": {"axis": "x", "band": [280, 300], "near": 603.9, "direction": "rise", "window": 3},
+    "power box right": {"axis": "x", "band": [280, 300], "near": 692.5, "direction": "fall", "window": 3},
+    "power box top": {"axis": "y", "band": [640, 660], "near": 263.3, "direction": "fall", "window": 3},
+    "power top": {"kind": "ink-top", "box": [620, 274, 690, 310], "contrast": 100},
+    "power bottom": {"kind": "ink-bottom", "box": [620, 274, 660, 314], "contrast": 100},
+    "power left": {"kind": "ink-left", "box": [614, 276, 686, 308], "contrast": 100, "tolerance": 5.5, "why": "the prints set this text up to 6 px apart"},
+    "power right": {"kind": "ink-right", "box": [614, 276, 686, 308], "contrast": 100, "tolerance": 5.5, "why": "the prints set this text up to 6 px apart"},
+    "copyright baseline": {"kind": "ink-bottom", "box": [160, 990, 240, 1008], "contrast": 90}
+  }
+}

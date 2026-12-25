@@ -1,0 +1,25 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: rare
+  illustrator: Glen Angus
+  collectorNumber: 70/306
+  legalText: ™ & © 1993–2004 Wizards of the Coast, Inc.
+  top:
+    name: Jushi Apprentice
+    manaCost:
+      __type: ManaCost
+      symbols: 1U
+    superType: Creature
+    subType: Human Wizard
+    rulesText: '{2}{U}, {T}: Draw a card. If you have nine or more cards in hand, flip Jushi Apprentice.'
+    power: '1'
+    toughness: '2'
+    showPT: true
+  bottom:
+    name: Tomoya the Revealer
+    superType: Legendary Creature
+    subType: Human Wizard
+    rulesText: '{3}{U}{U}, {T}: Target player draws X cards, where X is the number of cards in your hand.'
+    power: '2'
+    toughness: '3'
+    showPT: true

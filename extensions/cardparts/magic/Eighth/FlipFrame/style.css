@@ -1,0 +1,27 @@
+module-container[module="FlipFrame"] {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    --flip-middle: 254px;
+
+    &[render="renderTop"] {
+        bottom: auto;
+        height: var(--flip-middle);
+    }
+
+    &[render="renderBottom"] {
+        top: var(--flip-middle);
+    }
+}
+
+.flip-top {
+    --pt-background: var(--top-pt-background);
+}
+
+.flip-bottom {
+    --pt-background: var(--bottom-pt-background);
+}
+
+:host > div > footer {
+    --footer-color: var(--bottom-footer-color);
+}

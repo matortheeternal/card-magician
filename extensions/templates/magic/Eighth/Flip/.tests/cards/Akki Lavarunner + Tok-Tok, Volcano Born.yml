@@ -1,0 +1,29 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: rare
+  illustrator: Matt Cavotta
+  collectorNumber: 153/306
+  legalText: ™ & © 1993–2004 Wizards of the Coast, Inc.
+  top:
+    name: Akki Lavarunner
+    manaCost:
+      __type: ManaCost
+      symbols: 3R
+    superType: Creature
+    subType: Goblin Warrior
+    rulesText: |-
+      Haste
+      Whenever Akki Lavarunner deals damage to an opponent, flip it.
+    power: '1'
+    toughness: '1'
+    showPT: true
+  bottom:
+    name: Tok-Tok, Volcano Born
+    superType: Legendary Creature
+    subType: Goblin Shaman
+    rulesText: |-
+      Protection from red
+      If a red source would deal damage to a player, it deals that much damage plus 1 to that player instead.
+    power: '2'
+    toughness: '2'
+    showPT: true

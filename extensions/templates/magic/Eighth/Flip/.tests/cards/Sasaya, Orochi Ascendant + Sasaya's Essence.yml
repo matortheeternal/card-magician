@@ -1,0 +1,22 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: rare
+  illustrator: Christopher Moeller
+  collectorNumber: 145/165
+  legalText: ™ & © 1993–2005 Wizards of the Coast, Inc.
+  top:
+    name: Sasaya, Orochi Ascendant
+    manaCost:
+      __type: ManaCost
+      symbols: 1GG
+    superType: Legendary Creature
+    subType: Snake Monk
+    rulesText: 'Reveal your hand: If you have seven or more land cards in your hand, flip Sasaya, Orochi Ascendant.'
+    power: '2'
+    toughness: '3'
+    showPT: true
+  bottom:
+    name: Sasaya's Essence
+    superType: Legendary Enchantment
+    subType: ''
+    rulesText: Whenever a land you control is tapped for mana, add one mana of that type to your mana pool for each other land you control with the same name.

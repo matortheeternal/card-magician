@@ -1,0 +1,27 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: uncommon
+  illustrator: Arnie Swekel
+  collectorNumber: 69/165
+  legalText: ™ & © 1993–2005 Wizards of the Coast, Inc.
+  top:
+    name: Hired Muscle
+    manaCost:
+      __type: ManaCost
+      symbols: 1BB
+    superType: Creature
+    subType: Human Warrior
+    rulesText: |-
+      Whenever you play a Spirit or Arcane spell, you may put a ki counter on Hired Muscle.
+      At end of turn, if there are two or more ki counters on Hired Muscle, you may flip it.
+    power: '2'
+    toughness: '2'
+    showPT: true
+  bottom:
+    name: Scarmaker
+    superType: Legendary Creature
+    subType: Spirit
+    rulesText: 'Remove a ki counter from Scarmaker: Target creature gains fear until end of turn.'
+    power: '4'
+    toughness: '4'
+    showPT: true

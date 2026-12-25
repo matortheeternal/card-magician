@@ -1,0 +1,24 @@
+front:
+  template: magic/Eighth/Flip
+  rarity: rare
+  illustrator: Matt Cavotta
+  collectorNumber: 35/165
+  legalText: ™ & © 1993–2005 Wizards of the Coast, Inc.
+  top:
+    name: Erayo, Soratami Ascendant
+    manaCost:
+      __type: ManaCost
+      symbols: 1U
+    superType: Legendary Creature
+    subType: Moonfolk Monk
+    rulesText: |-
+      Flying
+      Whenever the fourth spell of a turn is played, flip Erayo, Soratami Ascendant.
+    power: '1'
+    toughness: '1'
+    showPT: true
+  bottom:
+    name: Erayo's Essence
+    superType: Legendary Enchantment
+    subType: ''
+    rulesText: Counter the first spell played by each opponent each turn.
