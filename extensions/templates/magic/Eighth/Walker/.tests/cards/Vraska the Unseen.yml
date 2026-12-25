@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Vraska the Unseen
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3BG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Vraska
+  rulesText: |-
+    +1: Until your next turn, whenever a creature deals combat damage to Vraska the Unseen, destroy that creature.
+    -3: Destroy target nonland permanent.
+    -7: Put three 1/1 black Assassin creature tokens onto the battlefield with "Whenever this creature deals combat damage to a player, that player loses the game."
+  rarity: mythic
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: '208'
+  collectorNumber: 208/274
+  setCode: RTR
+  language: EN
+  legalText: ™ & © 2012 Wizards of the Coast
+  showFooterOverrides: true
+  loyalty: '5'
+notes: ''
+tags: []
+sequence: 6

@@ -1,0 +1,69 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Garruk Relentless
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Garruk
+  rulesText: |-
+    When Garruk Relentless has two or fewer loyalty counters on him, transform him.
+    0: Garruk Relentless deals 3 damage to target creature. That creature deals damage equal to its power to him.
+    0: Put a 2/2 green Wolf creature token onto the battlefield.
+  rarity: mythic
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '181'
+  collectorNumber: 181a/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  loyalty: '3'
+  faceSymbol: day
+back:
+  template: magic/Eighth/Walker
+  colorOverride:
+  - b
+  - g
+  name: Garruk, the Veil-Cursed
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Garruk
+  rulesText: |-
+    +1: Put a 1/1 black Wolf creature token with deathtouch onto the battlefield.
+    -1: Sacrifice a creature. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle your library.
+    -3: Creatures you control gain trample and get +X/+X until end of turn, where X is the number of creature cards in your graveyard.
+  rarity: mythic
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '181'
+  collectorNumber: 181b/264
+  setCode: ISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  loyalty: ''
+  faceSymbol: night
+notes: ''
+tags: []
+sequence: 11

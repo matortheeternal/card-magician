@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Kiora, Tide Shaper
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2{G/U}{G/U}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Kiora
+  rulesText: |-
+    +1: Untap target permanent.
+    -2: Draw a card, then you may put a land card from your hand onto the battlefield.
+    -7: Put a 9/9 blue Kraken creature token onto the battlefield.
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: ''
+  collectorNumber: ''
+  setCode: ''
+  language: EN
+  legalText: ''
+  showFooterOverrides: true
+  loyalty: '4'
+notes: ''
+tags: []
+sequence: 14

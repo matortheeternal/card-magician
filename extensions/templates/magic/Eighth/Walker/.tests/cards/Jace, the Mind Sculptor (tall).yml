@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Jace, the Mind Sculptor
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Jace
+  rulesText: |-
+    +2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.
+    0: Draw three cards, then put two cards from your hand on top of your library in any order.
+    -1: Return target creature to its owner's hand.
+    -12: Exile all cards from target player's library, then that player shuffles his or her hand into his or her library.
+  rarity: mythic
+  illustrator: Jason Chan
+  autoCollectorNumber: '31'
+  collectorNumber: 31/145
+  setCode: WWK
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  loyalty: '3'
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 10

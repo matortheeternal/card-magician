@@ -1,0 +1,30 @@
+{
+  "id": "magic/Eighth/Walker",
+  "gameId": "magic",
+  "gameVersion": "^1.3",
+  "label": "8th Edition Walker",
+  "description": "Template for planeswalkers in the 2003 frame, used from Lorwyn until Magic 2015.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "autoMatch": {
+    "superType": ["Planeswalker"]
+  },
+  "card": [
+    "magic/M15/CardLayout",
+    "magic/Eighth/WalkerFrame",
+    "magic/M15/Color",
+    "magic/M15/FaceSymbol",
+    "magic/M15/Name",
+    "magic/M15/Cost",
+    "magic/M15/Art",
+    "magic/M15/ColorIndicator",
+    "magic/M15/Type",
+    "magic/M15/WalkerText",
+    "magic/M15/Loyalty",
+    "magic/M15/Rarity",
+    "magic/Eighth/Footer",
+    "magic/M15/AutoNumber",
+    "magic/Eighth/Layout"
+  ]
+}

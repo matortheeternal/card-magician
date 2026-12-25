@@ -1,0 +1,74 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Daretti, Living Forge
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact Planeswalker
+  subType: Daretti
+  rulesText: |-
+    Whenever an artifact enters the battlefield under your control, you may discard a card. If you do, draw a card.
+    +1: Put a 1/1 colorless Servo artifact creature token onto the battlefield.
+    -2: Daretti deals 3 damage to any target.
+    -6: Transform Daretti, Living Forge.
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: ''
+  collectorNumber: ''
+  setCode: ''
+  language: EN
+  legalText: ''
+  showFooterOverrides: true
+  loyalty: '3'
+  faceSymbol: day
+  otherFrameOptions:
+    tall: true
+back:
+  template: magic/Eighth/Walker
+  colorOverride:
+  - r
+  name: Daretti, Broken Engine
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact Planeswalker
+  subType: Daretti
+  rulesText: |-
+    +1: Return target artifact card from your graveyard to your hand.
+    0: Draw a card.
+    -3: Destroy target artifact.
+    -8: You get an emblem with "Artifacts you control have haste."
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: ''
+  collectorNumber: ''
+  setCode: ''
+  language: EN
+  legalText: ''
+  showFooterOverrides: true
+  loyalty: '5'
+  faceSymbol: night
+  otherFrameOptions:
+    tall: true
+notes: ''
+tags: []
+sequence: 15

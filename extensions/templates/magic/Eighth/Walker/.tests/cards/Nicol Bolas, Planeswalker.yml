@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Nicol Bolas, Planeswalker
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4UBBR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Bolas
+  rulesText: |-
+    +3: Destroy target noncreature permanent.
+    -2: Gain control of target creature.
+    -9: Nicol Bolas, Planeswalker deals 7 damage to target player. That player discards seven cards, then sacrifices seven permanents.
+  rarity: mythic
+  illustrator: D. Alexander Gregory
+  autoCollectorNumber: '120'
+  collectorNumber: 120/145
+  setCode: CON
+  language: EN
+  legalText: ™ & © 1993–2009 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  loyalty: '5'
+notes: ''
+tags: []
+sequence: 8

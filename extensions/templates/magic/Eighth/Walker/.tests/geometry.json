@@ -1,0 +1,2734 @@
+{
+  "landmarks": {
+    "frame left": {
+      "axis": "x",
+      "band": [
+        700,
+        850
+      ],
+      "near": 35.5,
+      "direction": "rise",
+      "window": 4,
+      "anchor": true
+    },
+    "frame right": {
+      "axis": "x",
+      "band": [
+        560,
+        850
+      ],
+      "near": 714.8,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    }
+  },
+  "cards": [
+    {
+      "render": "Gideon Jura",
+      "scans": [
+        "m12/16"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608.4,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 658.7,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 668.7,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            672,
+            700
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number left": {
+          "kind": "ink-left",
+          "box": [
+            638,
+            950,
+            685,
+            980
+          ],
+          "contrast": 100
+        },
+        "loyalty shield bottom": {
+          "axis": "y",
+          "band": [
+            654,
+            660
+          ],
+          "near": 994,
+          "direction": "fall",
+          "window": 5
+        },
+        "loyalty shield left": {
+          "axis": "x",
+          "band": [
+            953,
+            957
+          ],
+          "near": 607,
+          "direction": "rise",
+          "window": 6
+        },
+        "loyalty shield right": {
+          "axis": "x",
+          "band": [
+            950,
+            953
+          ],
+          "near": 707,
+          "direction": "fall",
+          "window": 6
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 3 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 3 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Jace, Memory Adept",
+      "scans": [
+        "m14/60"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608.4,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 658.7,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 668.7,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            672,
+            700
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number left": {
+          "kind": "ink-left",
+          "box": [
+            638,
+            950,
+            685,
+            980
+          ],
+          "contrast": 100
+        },
+        "loyalty shield bottom": {
+          "axis": "y",
+          "band": [
+            654,
+            660
+          ],
+          "near": 994,
+          "direction": "fall",
+          "window": 5
+        },
+        "loyalty shield left": {
+          "axis": "x",
+          "band": [
+            953,
+            957
+          ],
+          "near": 607,
+          "direction": "rise",
+          "window": 6
+        },
+        "loyalty shield right": {
+          "axis": "x",
+          "band": [
+            950,
+            953
+          ],
+          "near": 707,
+          "direction": "fall",
+          "window": 6
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 3 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 3 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Garruk Wildspeaker",
+      "scans": [
+        "m11/175"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608.4,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 658.7,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 668.7,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            672,
+            700
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number left": {
+          "kind": "ink-left",
+          "box": [
+            638,
+            950,
+            685,
+            980
+          ],
+          "contrast": 100
+        },
+        "loyalty shield bottom": {
+          "axis": "y",
+          "band": [
+            654,
+            660
+          ],
+          "near": 994,
+          "direction": "fall",
+          "window": 5
+        },
+        "loyalty shield left": {
+          "axis": "x",
+          "band": [
+            953,
+            957
+          ],
+          "near": 607,
+          "direction": "rise",
+          "window": 6
+        },
+        "loyalty shield right": {
+          "axis": "x",
+          "band": [
+            950,
+            953
+          ],
+          "near": 707,
+          "direction": "fall",
+          "window": 6
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 3 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 3 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Karn Liberated",
+      "scans": [
+        "nph/1"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608.4,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 658.7,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 668.7,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            672,
+            700
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number left": {
+          "kind": "ink-left",
+          "box": [
+            638,
+            950,
+            685,
+            980
+          ],
+          "contrast": 100
+        },
+        "loyalty shield bottom": {
+          "axis": "y",
+          "band": [
+            654,
+            660
+          ],
+          "near": 994,
+          "direction": "fall",
+          "window": 5
+        },
+        "loyalty shield left": {
+          "axis": "x",
+          "band": [
+            953,
+            957
+          ],
+          "near": 607,
+          "direction": "rise",
+          "window": 6
+        },
+        "loyalty shield right": {
+          "axis": "x",
+          "band": [
+            950,
+            953
+          ],
+          "near": 707,
+          "direction": "fall",
+          "window": 6
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 3 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 3 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Jace, the Mind Sculptor (tall)",
+      "scans": [
+        "wwk/31"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 518,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 568.8,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 580,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            590,
+            620
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            718,
+            738
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            521,
+            90,
+            562
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            521,
+            90,
+            562
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            525,
+            132,
+            556
+          ],
+          "contrast": 100
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number left": {
+          "kind": "ink-left",
+          "box": [
+            638,
+            950,
+            685,
+            980
+          ],
+          "contrast": 100
+        },
+        "loyalty shield bottom": {
+          "axis": "y",
+          "band": [
+            654,
+            660
+          ],
+          "near": 994,
+          "direction": "fall",
+          "window": 5
+        },
+        "loyalty shield left": {
+          "axis": "x",
+          "band": [
+            953,
+            957
+          ],
+          "near": 607,
+          "direction": "rise",
+          "window": 6
+        },
+        "loyalty shield right": {
+          "axis": "x",
+          "band": [
+            950,
+            953
+          ],
+          "near": 707,
+          "direction": "fall",
+          "window": 6
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            618,
+            96,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            618,
+            96,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 3 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 3 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 4 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 4 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Garruk Relentless - front",
+      "scans": [
+        "isd/181"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608.4,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 658.7,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 668.7,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            672,
+            700
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            121,
+            44,
+            146,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            121,
+            44,
+            146,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            114,
+            54,
+            180,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 100
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 100
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 100
+        },
+        "loyalty number left": {
+          "kind": "ink-left",
+          "box": [
+            638,
+            950,
+            685,
+            980
+          ],
+          "contrast": 100
+        },
+        "loyalty shield bottom": {
+          "axis": "y",
+          "band": [
+            654,
+            660
+          ],
+          "near": 994,
+          "direction": "fall",
+          "window": 5
+        },
+        "loyalty shield left": {
+          "axis": "x",
+          "band": [
+            953,
+            957
+          ],
+          "near": 607,
+          "direction": "rise",
+          "window": 6
+        },
+        "loyalty shield right": {
+          "axis": "x",
+          "band": [
+            950,
+            953
+          ],
+          "near": 707,
+          "direction": "fall",
+          "window": 6
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "symbol left": {
+          "axis": "x",
+          "band": [
+            68,
+            75
+          ],
+          "near": 46.8,
+          "direction": "rise",
+          "window": 4
+        },
+        "symbol right": {
+          "axis": "x",
+          "band": [
+            68,
+            75
+          ],
+          "near": 105.8,
+          "direction": "fall",
+          "window": 4
+        },
+        "symbol top": {
+          "axis": "y",
+          "band": [
+            73,
+            80
+          ],
+          "near": 41.7,
+          "direction": "rise",
+          "window": 4
+        },
+        "symbol bottom": {
+          "axis": "y",
+          "band": [
+            73,
+            80
+          ],
+          "near": 100.7,
+          "direction": "fall",
+          "window": 4
+        },
+        "point tip": {
+          "axis": "x",
+          "band": [
+            893,
+            898
+          ],
+          "near": 718.4,
+          "direction": "fall",
+          "window": 4
+        },
+        "point inner tip": {
+          "axis": "x",
+          "band": [
+            893,
+            898
+          ],
+          "near": 704.5,
+          "direction": "fall",
+          "window": 4
+        }
+      }
+    },
+    {
+      "render": "Garruk Relentless - back",
+      "scans": [
+        "isd/181/back"
+      ],
+      "landmarks": {
+        "name bar top": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 42.3,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 95,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608.4,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "type bar bottom": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 658.7,
+          "direction": "fall",
+          "window": 3,
+          "anchor": true
+        },
+        "text box top": {
+          "axis": "y",
+          "band": [
+            480,
+            600
+          ],
+          "near": 668.7,
+          "direction": "rise",
+          "window": 3,
+          "anchor": true
+        },
+        "text box bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            560
+          ],
+          "near": 952.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box right": {
+          "axis": "x",
+          "band": [
+            672,
+            700
+          ],
+          "near": 687,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box left": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 96.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            121,
+            44,
+            146,
+            90
+          ],
+          "contrast": 100
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            121,
+            44,
+            146,
+            90
+          ],
+          "contrast": 100
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            114,
+            54,
+            180,
+            86
+          ],
+          "contrast": 100
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            98,
+            612,
+            118,
+            652
+          ],
+          "contrast": 100
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            98,
+            612,
+            118,
+            652
+          ],
+          "contrast": 100
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            92,
+            616,
+            158,
+            646
+          ],
+          "contrast": 100
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 80
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 80
+        },
+        "copyright right": {
+          "kind": "ink-right",
+          "box": [
+            420,
+            988,
+            620,
+            1004
+          ],
+          "contrast": 80
+        },
+        "cost number 1 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 1 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            711,
+            96,
+            739
+          ],
+          "contrast": 100
+        },
+        "cost number 2 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 2 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            805,
+            96,
+            833
+          ],
+          "contrast": 100
+        },
+        "cost number 3 top": {
+          "kind": "ink-top",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "cost number 3 bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            56,
+            898,
+            96,
+            926
+          ],
+          "contrast": 100
+        },
+        "symbol left": {
+          "axis": "x",
+          "band": [
+            68,
+            75
+          ],
+          "near": 46.8,
+          "direction": "rise",
+          "window": 4
+        },
+        "symbol right": {
+          "axis": "x",
+          "band": [
+            68,
+            75
+          ],
+          "near": 105.8,
+          "direction": "fall",
+          "window": 4
+        },
+        "symbol top": {
+          "axis": "y",
+          "band": [
+            73,
+            80
+          ],
+          "near": 41.7,
+          "direction": "rise",
+          "window": 4
+        },
+        "symbol bottom": {
+          "axis": "y",
+          "band": [
+            73,
+            80
+          ],
+          "near": 100.7,
+          "direction": "fall",
+          "window": 4
+        }
+      }
+    },
+    {
+      "render": "Jace, Memory Adept (black promo)",
+      "scans": [
+        "psdc/60★"
+      ],
+      "landmarks": {
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 70
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 70
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 70
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 70
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 70
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 70
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 70
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 70
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 70
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            210,
+            988,
+            330,
+            1006
+          ],
+          "contrast": 50
+        },
+        "copyright left": {
+          "kind": "ink-left",
+          "box": [
+            120,
+            988,
+            330,
+            1004
+          ],
+          "contrast": 50
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 70
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 70
+        },
+        "type bar top line": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "text box top line": {
+          "axis": "y",
+          "band": [
+            480,
+            540
+          ],
+          "near": 666.5,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "name bar top line": {
+          "axis": "y",
+          "band": [
+            400,
+            540
+          ],
+          "near": 41.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "left line": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 54,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "right line": {
+          "axis": "x",
+          "band": [
+            790,
+            840
+          ],
+          "near": 688,
+          "direction": "rise",
+          "window": 5,
+          "anchor": true
+        }
+      }
+    },
+    {
+      "render": "Liliana of the Dark Realms (black promo)",
+      "scans": [
+        "psdc/102★"
+      ],
+      "landmarks": {
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 70
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            66,
+            44,
+            88,
+            90
+          ],
+          "contrast": 70
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            58,
+            54,
+            130,
+            86
+          ],
+          "contrast": 70
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 70
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            72,
+            612,
+            90,
+            652
+          ],
+          "contrast": 70
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            616,
+            132,
+            646
+          ],
+          "contrast": 70
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 70
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            46,
+            690,
+            92
+          ],
+          "contrast": 70
+        },
+        "cost right": {
+          "kind": "ink-right",
+          "box": [
+            560,
+            56,
+            692,
+            84
+          ],
+          "contrast": 70
+        },
+        "loyalty number top": {
+          "kind": "ink-top",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 70
+        },
+        "loyalty number bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            640,
+            942,
+            685,
+            984
+          ],
+          "contrast": 70
+        },
+        "left line": {
+          "axis": "x",
+          "band": [
+            752,
+            788
+          ],
+          "near": 54,
+          "direction": "rise",
+          "window": 4,
+          "anchor": true
+        },
+        "type bar top line": {
+          "axis": "y",
+          "band": [
+            420,
+            600
+          ],
+          "near": 608,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        },
+        "name bar top line": {
+          "axis": "y",
+          "band": [
+            560,
+            570
+          ],
+          "near": 41.5,
+          "direction": "fall",
+          "window": 4,
+          "anchor": true
+        }
+      }
+    }
+  ]
+}

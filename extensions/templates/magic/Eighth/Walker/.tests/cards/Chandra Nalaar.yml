@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Chandra Nalaar
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Chandra
+  rulesText: |-
+    +1: Chandra Nalaar deals 1 damage to target player.
+    -X: Chandra Nalaar deals X damage to target creature.
+    -8: Chandra Nalaar deals 10 damage to target player and each creature he or she controls.
+  rarity: rare
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: '159'
+  collectorNumber: 159/301
+  setCode: LRW
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  loyalty: '6'
+notes: ''
+tags: []
+sequence: 4

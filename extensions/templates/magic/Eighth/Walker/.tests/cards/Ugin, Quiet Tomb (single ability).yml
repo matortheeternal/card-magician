@@ -1,0 +1,31 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Ugin, Quiet Tomb
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '8'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Artifact Planeswalker
+  subType: Ugin
+  rulesText: '-3: Exile each permanent that is one or more colors.'
+  rarity: mythic
+  illustrator: ''
+  autoCollectorNumber: ''
+  collectorNumber: ''
+  setCode: ''
+  language: EN
+  legalText: ''
+  showFooterOverrides: true
+  loyalty: '7'
+notes: ''
+tags: []
+sequence: 17

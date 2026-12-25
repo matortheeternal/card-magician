@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Liliana of the Dark Realms
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Planeswalker
+  subType: Liliana
+  rulesText: |-
+    +1: Search your library for a Swamp card, reveal it, and put it into your hand. Then shuffle your library.
+    -3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.
+    -6: You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B} to your mana pool.'"
+  rarity: mythic
+  illustrator: D. Alexander Gregory
+  autoCollectorNumber: '102'
+  collectorNumber: 102/249
+  setCode: M14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  loyalty: '3'
+notes: ''
+tags: []
+sequence: 3

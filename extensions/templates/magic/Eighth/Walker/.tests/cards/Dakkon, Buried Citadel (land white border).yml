@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Walker
+  colorOverride: []
+  name: Dakkon, Buried Citadel
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Land Planeswalker
+  subType: Dakkon
+  rulesText: |-
+    {T}: Add {W} or {B} to your mana pool.
+    +1: Look at the top card of your library.
+    -6: Return target creature card from your graveyard to the battlefield.
+  rarity: mythic
+  illustrator: Test Artist
+  autoCollectorNumber: ''
+  collectorNumber: ''
+  setCode: ''
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  loyalty: '4'
+  borderColor: white
+notes: ''
+tags: []
+sequence: 16
