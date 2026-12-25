@@ -7,9 +7,9 @@ import BlackPromoFrame from './src/BlackPromoFrame.js';
 const L = localize('module-eighth-walker-frame');
 
 const PLANTIN_METRICS = {
-    ascentOverride: '80%',
-    descentOverride: '20%',
-    lineGapOverride: '0%'
+    ascentOverride: '76.1%',
+    descentOverride: '23.8%',
+    lineGapOverride: '15%'
 };
 
 const INHERITED_OPTIONS = ['hybridStyle', 'hybridBlendStyle', 'borderColor'];

@@ -8,7 +8,11 @@ div.header {
 }
 
 module-container[module="Name"] {
-    padding: 0 0 2px;
+    padding: 0 0 5px;
+}
+
+module-container[module="Cost"] {
+    padding: 5.3px 0 0;
 }
 
 module-container[module="Art"] {
@@ -51,6 +55,14 @@ div.type-line {
     padding: 0 15px 0 21.4px;
 }
 
+module-container[module="ColorIndicator"] {
+    margin-left: -7.4px;
+}
+
+module-container[module="Type"] {
+    margin-bottom: 1.8px;
+}
+
 module-container[module="Text"] {
     flex: none;
     width: 328.6px;
@@ -71,14 +83,8 @@ module-container[module="Text"] {
     --loyalty-cutout-height: 16px;
 }
 
-.rules-text p {
-    &:first-of-type {
-        margin-top: 0.15em;
-    }
-
-    &:last-of-type {
-        margin-bottom: 0.15em;
-    }
+.text .rules-text p:nth-of-type(n) {
+    margin: 0.1em 0;
 }
 
 .rules-text > div:nth-of-type(n) {
@@ -125,6 +131,10 @@ module-container[module="Text"] {
         font-family: 'MPlantin-Bold', serif;
         font-size: 15.4px;
         line-height: 38px;
+
+        &:is(.walker-ability-minus, .walker-ability-zero) {
+            line-height: 37px;
+        }
     }
 
     div.colon {
@@ -133,19 +143,23 @@ module-container[module="Text"] {
     }
 }
 
+.walker-ability:first-of-type:not(:last-of-type) .walker-ability-cost {
+    margin-top: 2px;
+}
+
 module-container[module="Loyalty"] {
     right: 17.9px;
     bottom: 18.6px;
-    width: 68.5px;
+    width: 67px;
     height: 43px;
 }
 
 .loyalty-text {
     align-items: center;
-    padding: 0 0 7.4px 11.6px;
+    padding: 0 0 6.4px 10.6px;
     background-size: 100% 100%;
     font-family: 'ModMatrix', serif;
-    font-size: 22px;
+    font-size: 23.3px;
 }
 
 .loyalty-text:has(> div:empty) {
@@ -167,6 +181,10 @@ module-container[module="Footer"][render="renderLegal"] {
     text-align: center;
 }
 
+module-container[module="Footer"][render="renderLegal"] {
+    margin-top: 0.6px;
+}
+
 .frame-ring .header {
     padding-left: 45.3px;
 }
@@ -184,7 +202,8 @@ module-container[module="FaceSymbol"] {
 }
 
 .frame-black-promo {
-    :is(.header, .type-line, .text, footer, .loyalty-text) {
+    :is(.header, .type-line, .text, .loyalty-text),
+    :is(.header, .type-line) module-container:is([module="Name"], [module="Type"]) {
         color: #a9a89f;
     }
 
