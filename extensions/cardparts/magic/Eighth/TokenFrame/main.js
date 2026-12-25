@@ -17,6 +17,15 @@ export default class EighthTokenFrameModule extends FrameModule {
         card.frames = [ClearTokenFrame, StandardTokenFrame];
     }
 
+    async styles() {
+        const left = this.resolveAsset('element/name/left.webp');
+        const mid = this.resolveAsset('element/name/mid.webp');
+        const right = this.resolveAsset('element/name/right.webp');
+        return [
+            `:host { --name-plate-left: url('${left}'); --name-plate-mid: url('${mid}'); --name-plate-right: url('${right}'); }`,
+        ];
+    }
+
     get cardClasses() {
         return [
             `token-${this.activeFrame.frameHeight}`,

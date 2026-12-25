@@ -28,7 +28,7 @@ front:
   legalText: ™ & © 2010 Wizards of the Coast
   showFooterOverrides: true
   cardStamp: none
-  centerText: never
+  centerText: short
 notes: ''
 tags: []
 sequence: 10

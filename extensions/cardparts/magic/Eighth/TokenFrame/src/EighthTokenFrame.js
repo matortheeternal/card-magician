@@ -1,25 +1,18 @@
 import EighthCardFrame from '../../Frame/src/EighthCardFrame.js';
 
-const TOKEN_ART_SIZES = {
-    short: { width: 320, height: 374 },
-    normal: { width: 320, height: 288 },
-};
+const ART_HEIGHTS = { short: 369, normal: 284 };
 
 export default class EighthTokenFrame extends EighthCardFrame {
     resolveTokenAssetPath(path) {
         return new URL(`../assets/${path}`, import.meta.url).pathname;
     }
 
-    get artSizes() {
-        return TOKEN_ART_SIZES;
+    get artDimensions() {
+        return { width: 318, height: ART_HEIGHTS[this.frameHeight] };
     }
 
     get frameHeight() {
         return this.card.hasNoText?.() ? 'short' : 'normal';
-    }
-
-    get artSizeKey() {
-        return this.frameHeight;
     }
 
     get frameId() {

@@ -13,7 +13,7 @@ front:
     yOffset: 0
   superType: Creature
   subType: Shapeshifter
-  rulesText: Changeling <i>(This token is every creature type.)</i>
+  rulesText: Changeling (This token is every creature type.)
   flavorText: ''
   watermark: null
   power: '1'
@@ -28,7 +28,7 @@ front:
   legalText: ™ & © 2007 Wizards of the Coast
   showFooterOverrides: true
   cardStamp: none
-  centerText: never
+  centerText: short
   frame: standard
 notes: ''
 tags: []

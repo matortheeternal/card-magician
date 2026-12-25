@@ -29,7 +29,7 @@ front:
   legalText: ™ & © 2013 Wizards of the Coast
   showFooterOverrides: true
   cardStamp: none
-  centerText: never
+  centerText: short
 notes: ''
 tags: []
 sequence: 1

@@ -12,7 +12,7 @@ front:
     xOffset: 0
     yOffset: 0
   superType: Artifact
-  subType: Gold
+  subType: ''
   rulesText: 'Sacrifice this artifact: Add one mana of any color to your mana pool.'
   flavorText: ''
   watermark: null
@@ -28,7 +28,7 @@ front:
   legalText: ™ & © 2014 Wizards of the Coast
   showFooterOverrides: true
   cardStamp: none
-  centerText: never
+  centerText: short
 notes: ''
 tags: []
 sequence: 8
