@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {"render": "Nezumi Graverobber + Nighteyes the Desecrator", "scans": ["cm2/71"], "landmarks": {
+      "text left": {"kind": "ink-left", "box": [62, 150, 120, 214], "contrast": 100}
+    }},
+    {"render": "Budoka Gardener + Dokai, Weaver of Life", "scans": ["c18/134"], "landmarks": {
+      "text left": {"kind": "ink-left", "box": [62, 140, 120, 214], "contrast": 100},
+      "stamp arch": {"axis": "y", "band": [366, 386], "near": 943, "direction": "rise", "window": 5}
+    }}
+  ],
+  "landmarks": {
+    "frame top": {"axis": "y", "band": [430, 600], "near": 30, "direction": "rise", "window": 2.5, "anchor": true},
+    "name bar top": {"axis": "y", "band": [450, 600], "near": 37, "direction": "rise", "window": 3, "anchor": true},
+    "name bar bottom": {"axis": "y", "band": [450, 600], "near": 93, "direction": "fall", "window": 3},
+    "text box top": {"axis": "y", "band": [430, 560], "near": 101, "direction": "rise", "window": 4},
+    "type bar top": {"axis": "y", "band": [420, 500], "near": 244, "direction": "rise", "window": 3, "anchor": true},
+    "type bar bottom": {"axis": "y", "band": [420, 500], "near": 301.5, "direction": "fall", "window": 3},
+    "art top": {"axis": "y", "band": [420, 500], "near": 308.5, "direction": "fall", "window": 2.5},
+    "lower type bar top": {"axis": "y", "band": [230, 300], "near": 667, "direction": "rise", "window": 4},
+    "lower type bar bottom": {"axis": "y", "band": [215, 230], "near": 721, "direction": "fall", "window": 4},
+    "lower name bar top": {"axis": "y", "band": [70, 200], "near": 876, "direction": "rise", "window": 3},
+    "lower name bar bottom": {"axis": "y", "band": [70, 200], "near": 929, "direction": "fall", "window": 3, "anchor": true},
+    "lower text box top": {"axis": "y", "band": [64, 69], "near": 727, "direction": "rise", "window": 3.5},
+    "lower text box bottom": {"axis": "y", "band": [64, 69], "near": 865, "direction": "fall", "window": 3},
+    "strip top": {"axis": "y", "band": [70, 300], "near": 941, "direction": "rise", "window": 4},
+    "frame bottom": {"axis": "y", "band": [70, 280], "near": 965, "direction": "fall", "window": 3, "anchor": true},
+    "frame left": {"axis": "x", "band": [125, 220], "near": 30, "direction": "rise", "window": 2.5, "anchor": true},
+    "text box left": {"axis": "x", "band": [108, 118], "near": 56, "direction": "rise", "window": 4, "tolerance": 3, "why": "the artwork draws the shaded edge of the box 2 px wider than these prints"},
+    "text box right": {"axis": "x", "band": [108, 118], "near": 695, "direction": "fall", "window": 3, "anchor": true},
+    "frame right": {"axis": "x", "band": [125, 220], "near": 720, "direction": "fall", "window": 3, "anchor": true},
+    "power box left": {"axis": "x", "band": [262, 282], "near": 608, "direction": "rise", "window": 3},
+    "power box right": {"axis": "x", "band": [262, 282], "near": 707.5, "direction": "fall", "window": 3},
+    "lower power box right": {"axis": "x", "band": [685, 705], "near": 142, "direction": "rise", "window": 3},
+    "power top": {"kind": "ink-top", "box": [620, 255, 692, 292], "contrast": 100},
+    "power bottom": {"kind": "ink-bottom", "box": [620, 255, 650, 292], "contrast": 100},
+    "power left": {"kind": "ink-left", "box": [615, 256, 690, 290], "contrast": 100},
+    "power right": {"kind": "ink-right", "box": [615, 256, 690, 290], "contrast": 100},
+    "lower power top": {"kind": "ink-top", "box": [58, 670, 130, 707], "contrast": 100},
+    "lower power bottom": {"kind": "ink-bottom", "box": [58, 670, 130, 711], "contrast": 100},
+    "lower power left": {"kind": "ink-left", "box": [58, 672, 130, 705], "contrast": 100},
+    "lower power right": {"kind": "ink-right", "box": [58, 672, 130, 705], "contrast": 100},
+    "type cap top": {"kind": "ink-top", "box": [58, 250, 80, 292], "contrast": 100},
+    "type baseline": {"kind": "ink-bottom", "box": [58, 250, 80, 292], "contrast": 100},
+    "type left": {"kind": "ink-left", "box": [58, 255, 120, 290], "contrast": 100},
+    "lower type baseline": {"kind": "ink-top", "box": [655, 668, 690, 712], "contrast": 100},
+    "lower type left": {"kind": "ink-right", "box": [640, 672, 696, 708], "contrast": 100},
+    "name cap top": {"kind": "ink-top", "box": [60, 42, 84, 88], "contrast": 100},
+    "name baseline": {"kind": "ink-bottom", "box": [60, 42, 84, 88], "contrast": 100},
+    "name left": {"kind": "ink-left", "box": [58, 46, 120, 84], "contrast": 100},
+    "lower name baseline": {"kind": "ink-top", "box": [662, 884, 690, 922], "contrast": 100, "tolerance": 3, "why": "the ink of these prints ends 2 px apart"},
+    "lower name left": {"kind": "ink-right", "box": [640, 886, 692, 916], "contrast": 100},
+    "cost top": {"kind": "ink-top", "box": [610, 43, 688, 88], "contrast": 100},
+    "cost bottom": {"kind": "ink-bottom", "box": [610, 43, 688, 88], "contrast": 100},
+    "cost right": {"kind": "ink-right", "box": [610, 46, 695, 84], "contrast": 100}
+  }
+}

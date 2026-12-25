@@ -1,0 +1,28 @@
+front:
+  template: magic/M15/Flip
+  rarity: rare
+  illustrator: Kev Walker
+  collectorNumber: 134/307
+  setCode: C18
+  language: EN
+  legalText: ™ & © 2018 Wizards of the Coast
+  cardStamp: standard
+  top:
+    name: Budoka Gardener
+    manaCost:
+      __type: ManaCost
+      symbols: 1G
+    superType: Creature
+    subType: Human Monk
+    rulesText: '{T}: You may put a land card from your hand onto the battlefield. If you control ten or more lands, flip Budoka Gardener.'
+    power: '2'
+    toughness: '1'
+    showPT: true
+  bottom:
+    name: Dokai, Weaver of Life
+    superType: Legendary Creature
+    subType: Human Monk
+    rulesText: '{4}{G}{G}, {T}: Create an X/X green Elemental creature token, where X is the number of lands you control.'
+    power: '3'
+    toughness: '3'
+    showPT: true

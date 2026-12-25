@@ -1,0 +1,7 @@
+.flip-top {
+    --pt-background: var(--top-pt-background);
+}
+
+.flip-bottom {
+    --pt-background: var(--bottom-pt-background);
+}

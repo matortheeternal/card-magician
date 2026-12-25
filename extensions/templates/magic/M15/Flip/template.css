@@ -1,0 +1,122 @@
+.flip-top, .flip-bottom {
+    position: absolute;
+    left: 0;
+    width: 375px;
+    height: 241.5px;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+
+    .header {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        width: 345px;
+        height: 33px;
+        padding: 4.3px 10.5px 2px 12px;
+    }
+
+    module-container[module="Cost"] {
+        padding: 2.3px 3px 4px 2px;
+    }
+
+    .text-box {
+        position: absolute;
+        top: 50px;
+        left: 15px;
+        width: 345px;
+        height: 67.5px;
+    }
+
+    .type-line {
+        position: absolute;
+        top: 122.5px;
+        left: 18px;
+        width: 339px;
+        margin: 0;
+    }
+
+    .type-line:has(+ module-container .pt-text) {
+        --type-line-right: 65px;
+    }
+
+    module-container[module="Text"] {
+        height: 100%;
+        margin: 0;
+        padding: 4px 15px 4px 13px;
+    }
+
+    .text {
+        font-size: 17.5px;
+    }
+
+    module-container[render="renderPT"] {
+        top: 114.8px;
+        right: 15.6px;
+        bottom: auto;
+        width: 63.8px;
+        height: 42.8px;
+    }
+
+    .pt-text {
+        align-items: center;
+        padding: 2.8px 0 0;
+        background-size: 100% 100%;
+        font-size: 18.5px;
+    }
+}
+
+.flip-top {
+    top: 0;
+}
+
+.flip-bottom {
+    bottom: 40px;
+    transform: rotate(180deg);
+
+    module-container[render="renderPT"] {
+        right: 14px;
+        width: 66.6px;
+    }
+
+    .pt-text {
+        padding: 5px 3.5px 0 0;
+        font-size: 19.3px;
+    }
+}
+
+module-container[module="FlipFrame"] {
+    position: absolute;
+    inset: 0;
+
+    &[render="renderTop"] {
+        bottom: auto;
+        height: 241.6px;
+    }
+
+    &[render="renderBottom"] {
+        top: 241.6px;
+    }
+}
+
+module-container[module="Art"] {
+    position: absolute;
+    top: 154px;
+    left: 28px;
+    width: 319px;
+    height: 174.5px;
+    margin: 0;
+    border: none;
+}
+
+module-container[module="Stamp"] {
+    .stamp-backing {
+        background-image: var(--bottom-stamp-backing);
+    }
+}
+
+.footer {
+    margin-top: auto;
+}

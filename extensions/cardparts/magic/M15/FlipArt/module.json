@@ -1,0 +1,11 @@
+{
+  "id": "magic/M15/FlipArt",
+  "gameId": "magic",
+  "description": "Renders the shared card art of flip cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": {
+    "magic/M15/Art": "^1.0"
+  }
+}

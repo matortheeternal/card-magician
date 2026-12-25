@@ -1,0 +1,45 @@
+<module-container module="Art"></module-container>
+<module-container module="FlipFrame" render="renderTop"></module-container>
+<module-container module="FlipFrame" render="renderBottom"></module-container>
+<module-container module="FlipFrame"></module-container>
+<div class="flip-top">
+    <div class="header">
+        <module-container subcard="top" module="Name"></module-container>
+        <module-container subcard="top" module="Cost"></module-container>
+    </div>
+
+    <div class="text-box">
+        <module-container subcard="top" module="Text"></module-container>
+        <module-container subcard="top" module="Watermark"></module-container>
+    </div>
+
+    <div class="type-line">
+        <module-container subcard="top" module="ColorIndicator"></module-container>
+        <module-container subcard="top" module="Type"></module-container>
+        <module-container module="Rarity"></module-container>
+    </div>
+
+    <module-container subcard="top" module="PT" render="renderPT"></module-container>
+</div>
+<div class="flip-bottom">
+    <div class="header">
+        <module-container subcard="bottom" module="Name"></module-container>
+    </div>
+
+    <div class="text-box">
+        <module-container subcard="bottom" module="Text"></module-container>
+        <module-container subcard="bottom" module="Watermark"></module-container>
+    </div>
+
+    <div class="type-line">
+        <module-container subcard="bottom" module="ColorIndicator"></module-container>
+        <module-container subcard="bottom" module="Type"></module-container>
+    </div>
+
+    <module-container subcard="bottom" module="PT" render="renderPT"></module-container>
+</div>
+<module-container module="Stamp"></module-container>
+<div class="footer">
+    <module-container module="Footer" render="renderInfo"></module-container>
+    <module-container module="Footer" render="renderLegal"></module-container>
+</div>
