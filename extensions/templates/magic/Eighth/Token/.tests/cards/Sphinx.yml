@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - u
+  name: Sphinx
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Sphinx
+  rulesText: Flying
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: common
+  illustrator: Jesper Ejsing
+  autoCollectorNumber: '1'
+  collectorNumber: '1'
+  setCode: TJOU
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 2

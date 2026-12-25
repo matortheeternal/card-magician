@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - r
+  - g
+  - w
+  - m
+  name: Beast
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Beast
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '8'
+  toughness: '8'
+  showPT: true
+  rarity: common
+  illustrator: Paolo Parente
+  autoCollectorNumber: '10'
+  collectorNumber: '10'
+  setCode: TALA
+  language: EN
+  legalText: ™ & © 2008 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 6

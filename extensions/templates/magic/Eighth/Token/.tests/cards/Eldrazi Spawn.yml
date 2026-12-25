@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride: []
+  name: Eldrazi Spawn
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Eldrazi Spawn
+  rulesText: 'Sacrifice this creature: Add {1} to your mana pool.'
+  flavorText: ''
+  watermark: null
+  power: '0'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: 1a
+  collectorNumber: 1a
+  setCode: TROE
+  language: EN
+  legalText: ™ & © 2010 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 10

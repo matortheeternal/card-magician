@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - b
+  name: Zombie
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Zombie
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Lucas Graciano
+  autoCollectorNumber: '5'
+  collectorNumber: '5'
+  setCode: TM14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 3

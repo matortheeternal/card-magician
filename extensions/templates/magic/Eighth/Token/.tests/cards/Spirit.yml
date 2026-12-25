@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - w
+  - b
+  - h
+  name: Spirit
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Spirit
+  rulesText: Flying
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Cliff Childs
+  autoCollectorNumber: '7'
+  collectorNumber: '7'
+  setCode: TGTC
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 7

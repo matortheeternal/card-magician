@@ -1,0 +1,7 @@
+form-group[group-id="type"] {
+    flex-wrap: wrap;
+}
+
+form-group[group-id="type"] form-field[field-id="rarity"] {
+    flex: 1 0 110px;
+}

@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - r
+  name: Dragon
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Dragon
+  rulesText: 'Flying
+
+    {R}: This creature gets +1/+0 until end of turn.'
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Jack Wang
+  autoCollectorNumber: '6'
+  collectorNumber: '6'
+  setCode: TM14
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 4

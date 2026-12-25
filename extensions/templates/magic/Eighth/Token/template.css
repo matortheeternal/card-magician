@@ -1,0 +1,59 @@
+:host > div {
+    padding: 25px 18px 0;
+}
+
+div.header {
+    height: 29px;
+    margin: 0;
+    padding: 0 22px;
+}
+
+module-container[module="Art"] {
+    width: 318px;
+    margin: 3px 0 0 11px;
+}
+
+.token-short module-container[module="Art"] {
+    height: 369px;
+}
+
+.token-normal module-container[module="Art"] {
+    height: 284px;
+}
+
+.frame-token-clear module-container[module="Art"] {
+    overflow: visible;
+
+    crop-image, img {
+        position: absolute;
+        top: -40px;
+        left: -12px;
+        width: 340px;
+        height: 488px;
+    }
+}
+
+div.type-line {
+    height: 26px;
+    margin: 3.5px 0 0;
+    padding: 0 16px 0 18.9px;
+}
+
+.token-short div.text-box {
+    height: 15px;
+    margin: 0;
+    overflow: hidden;
+}
+
+.token-normal div.text-box {
+    height: 87.5px;
+    margin: 6.5px 14px 0 10px;
+}
+
+.token-normal module-container[module="Text"] {
+    padding: 6px 8px 4px;
+}
+
+footer {
+    margin: 3px 0 0 11.7px;
+}

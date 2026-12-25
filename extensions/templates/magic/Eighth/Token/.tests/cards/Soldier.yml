@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - w
+  name: Soldier
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment Creature
+  subType: Soldier
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: David Palumbo
+  autoCollectorNumber: '3'
+  collectorNumber: '3'
+  setCode: TBNG
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 12

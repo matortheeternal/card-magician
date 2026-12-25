@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - g
+  name: Rhino
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Rhino
+  rulesText: Trample
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: common
+  illustrator: Tomasz Jedruszek
+  autoCollectorNumber: '9'
+  collectorNumber: '9'
+  setCode: TRTR
+  language: EN
+  legalText: ™ & © 2012 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 5

@@ -1,0 +1,78 @@
+{
+  "cards": [
+    {
+      "render": "Cat",
+      "scans": ["tm14/3"],
+      "landmarks": {
+        "type bar top": {"axis": "y", "band": [380, 560], "near": 861, "direction": "fall", "window": 4, "anchor": true},
+        "type bar bottom": {"axis": "y", "band": [380, 560], "near": 914, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [64, 868, 90, 908], "contrast": 100},
+        "type baseline": {"kind": "ink-bottom", "box": [64, 868, 90, 908], "contrast": 100},
+        "type left": {"kind": "ink-left", "box": [62, 875, 120, 904], "contrast": 100},
+        "artist left": {"kind": "ink-left", "box": [105, 962, 180, 982], "contrast": 90},
+        "artist cap top": {"kind": "ink-top", "box": [110, 954, 150, 984], "contrast": 90},
+        "artist baseline": {"kind": "ink-bottom", "box": [110, 954, 150, 984], "contrast": 90},
+        "copyright baseline": {"kind": "ink-bottom", "box": [160, 988, 220, 1008], "contrast": 80}
+      }
+    },
+    {
+      "render": "Sphinx",
+      "scans": ["tjou/1"],
+      "landmarks": {
+        "type bar top": {"axis": "y", "band": [380, 560], "near": 690, "direction": "fall", "window": 4, "anchor": true},
+        "type bar bottom": {"axis": "y", "band": [380, 560], "near": 743, "direction": "fall", "window": 4, "anchor": true},
+        "text box top": {"axis": "y", "band": [150, 500], "near": 760, "direction": "rise", "window": 4, "anchor": true},
+        "text box bottom": {"axis": "y", "band": [150, 500], "near": 934, "direction": "fall", "window": 4, "anchor": true},
+        "text box left": {"axis": "x", "band": [780, 910], "near": 61, "direction": "rise", "window": 4, "anchor": true},
+        "text box right": {"axis": "x", "band": [780, 910], "near": 687, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [64, 698, 90, 738], "contrast": 100},
+        "type baseline": {"kind": "ink-bottom", "box": [64, 698, 90, 738], "contrast": 100},
+        "type left": {"kind": "ink-left", "box": [62, 704, 120, 734], "contrast": 100}
+      }
+    },
+    {
+      "render": "Rhino",
+      "scans": ["trtr/9"],
+      "landmarks": {
+        "type bar top": {"axis": "y", "band": [380, 560], "near": 690, "direction": "fall", "window": 4, "anchor": true},
+        "type bar bottom": {"axis": "y", "band": [380, 560], "near": 743, "direction": "fall", "window": 4, "anchor": true},
+        "text box top": {"axis": "y", "band": [150, 500], "near": 760, "direction": "rise", "window": 4, "anchor": true},
+        "text box bottom": {"axis": "y", "band": [150, 500], "near": 934, "direction": "fall", "window": 4, "anchor": true},
+        "text box left": {"axis": "x", "band": [780, 910], "near": 61, "direction": "rise", "window": 4, "anchor": true},
+        "text box right": {"axis": "x", "band": [780, 910], "near": 687, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [64, 698, 90, 738], "contrast": 100},
+        "type baseline": {"kind": "ink-bottom", "box": [64, 698, 90, 738], "contrast": 100},
+        "type left": {"kind": "ink-left", "box": [62, 704, 120, 734], "contrast": 100}
+      }
+    },
+    {
+      "render": "Dragon",
+      "scans": ["tm14/6"],
+      "landmarks": {
+        "type bar top": {"axis": "y", "band": [380, 560], "near": 690, "direction": "fall", "window": 4, "anchor": true},
+        "type bar bottom": {"axis": "y", "band": [380, 560], "near": 743, "direction": "fall", "window": 4, "anchor": true},
+        "text box top": {"axis": "y", "band": [150, 500], "near": 760, "direction": "rise", "window": 4, "anchor": true},
+        "text box bottom": {"axis": "y", "band": [150, 500], "near": 934, "direction": "fall", "window": 4, "anchor": true},
+        "type cap top": {"kind": "ink-top", "box": [64, 698, 90, 738], "contrast": 100},
+        "type baseline": {"kind": "ink-bottom", "box": [64, 698, 90, 738], "contrast": 100},
+        "type left": {"kind": "ink-left", "box": [62, 704, 120, 734], "contrast": 100}
+      }
+    }
+  ],
+  "landmarks": {
+    "frame top": {"axis": "y", "band": [60, 140], "near": 35.5, "direction": "rise", "window": 4},
+    "frame bottom": {"axis": "y", "band": [450, 535], "near": 1010.5, "direction": "fall", "window": 4},
+    "frame left": {"axis": "x", "band": [150, 550], "near": 35.5, "direction": "rise", "window": 4, "anchor": true},
+    "frame right": {"axis": "x", "band": [150, 550], "near": 714.3, "direction": "fall", "window": 4, "anchor": true},
+    "name bar top": {"axis": "y", "band": [345, 405], "near": 56, "direction": "fall", "window": 5, "anchor": true},
+    "name bar bottom": {"axis": "y", "band": [345, 405], "near": 108, "direction": "rise", "window": 5, "anchor": true},
+    "power box left": {"axis": "x", "band": [950, 980], "near": 562, "direction": "rise", "window": 4, "tolerance": 3.5, "why": "the rim has two edges 5 px apart, and the halftone of print merges them into one between"},
+    "power box right": {"axis": "x", "band": [950, 980], "near": 685, "direction": "fall", "window": 4},
+    "power box top": {"axis": "y", "band": [600, 660], "near": 939.5, "direction": "rise", "window": 4},
+    "power box bottom": {"axis": "y", "band": [600, 660], "near": 990, "direction": "fall", "window": 4},
+    "power top": {"kind": "ink-top", "box": [575, 941, 680, 986], "contrast": 100},
+    "power bottom": {"kind": "ink-bottom", "box": [575, 941, 630, 986], "contrast": 100},
+    "power left": {"kind": "ink-left", "box": [575, 945, 680, 980], "contrast": 100},
+    "power right": {"kind": "ink-right", "box": [575, 945, 680, 980], "contrast": 100}
+  }
+}

@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride: []
+  name: Shapeshifter
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Shapeshifter
+  rulesText: Changeling <i>(This token is every creature type.)</i>
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Franz Vohwinkel
+  autoCollectorNumber: '11'
+  collectorNumber: '11'
+  setCode: TLRW
+  language: EN
+  legalText: ™ & © 2007 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: standard
+notes: ''
+tags: []
+sequence: 11

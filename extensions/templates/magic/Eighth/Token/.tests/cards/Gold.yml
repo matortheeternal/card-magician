@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride: []
+  name: Gold
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Gold
+  rulesText: 'Sacrifice this artifact: Add one mana of any color to your mana pool.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Richard Wright
+  autoCollectorNumber: '10'
+  collectorNumber: '10'
+  setCode: TBNG
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 8

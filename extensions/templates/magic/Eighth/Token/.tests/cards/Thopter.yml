@@ -1,0 +1,35 @@
+front:
+  template: magic/Eighth/Token
+  colorOverride:
+  - u
+  name: Thopter
+  alias: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Thopter
+  rulesText: Flying
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Andrew Murray
+  autoCollectorNumber: '3'
+  collectorNumber: '3'
+  setCode: TALA
+  language: EN
+  legalText: ™ & © 2008 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 9
