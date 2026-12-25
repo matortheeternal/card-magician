@@ -26,8 +26,10 @@ export default class EighthEmblemFrameModule extends FrameModule {
         const left = this.resolveAsset('element/name/left.webp');
         const mid = this.resolveAsset('element/name/mid.webp');
         const right = this.resolveAsset('element/name/right.webp');
-        return [
-            `:host { --emblem-plate-left: url('${left}'); --emblem-plate-mid: url('${mid}'); --emblem-plate-right: url('${right}'); }`,
-        ];
+        return [`:host {
+            --emblem-plate-left: url('${left}');
+            --emblem-plate-mid: url('${mid}');
+            --emblem-plate-right: url('${right}');
+        }`];
     }
 }
