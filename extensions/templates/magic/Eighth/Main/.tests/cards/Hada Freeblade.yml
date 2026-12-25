@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Hada Freeblade
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Soldier Ally
+  rulesText: Whenever Hada Freeblade or another Ally enters the battlefield under
+    your control, you may put a +1/+1 counter on Hada Freeblade.
+  flavorText: ''
+  watermark: null
+  power: '0'
+  toughness: '1'
+  showPT: true
+  rarity: rare
+  illustrator: Cyril Van Der Haegen
+  autoCollectorNumber: '38'
+  collectorNumber: '38'
+  setCode: DCI
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: promo
+notes: ''
+tags: []
+sequence: 75

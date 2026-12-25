@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Magmaquake
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: XRR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Magmaquake deals X damage to each creature without flying and each planeswalker.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Sam Burley
+  autoCollectorNumber: 140★
+  collectorNumber: 140★
+  setCode: PM13
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+notes: ''
+tags: []
+sequence: 82

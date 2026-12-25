@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Strangleroot Geist
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: GG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Spirit
+  rulesText: |-
+    Haste
+    Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Erica Yang
+  autoCollectorNumber: '127'
+  collectorNumber: '127'
+  setCode: PDKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+notes: ''
+tags: []
+sequence: 80

@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: DKA Nyx
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: ''
+  rulesText: |-
+    Flash
+    At the beginning of each player's draw step, that player draws an additional card.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Ryan Barger
+  autoCollectorNumber: '37'
+  collectorNumber: '37'
+  setCode: PJOU
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+  nyxStyle: standard
+notes: ''
+tags: []
+sequence: 91

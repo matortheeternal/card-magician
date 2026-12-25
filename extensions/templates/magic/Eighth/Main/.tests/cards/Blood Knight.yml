@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Blood Knight
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Knight
+  rulesText: First strike, protection from white
+  flavorText: His is the fury of the wildfire, the boiling blood of the volcano. He
+    fights you not because you've wronged him, but because you're there.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: Matt Cavotta
+  autoCollectorNumber: '115'
+  collectorNumber: 115/165
+  setCode: PLC
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  frame: planeshifted
+notes: ''
+tags: []
+sequence: 63

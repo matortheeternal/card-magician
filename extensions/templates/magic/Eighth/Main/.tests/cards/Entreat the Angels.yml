@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Entreat the Angels
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: XXWWW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Put X 4/4 white Angel creature tokens with flying onto the battlefield.
+    Miracle {X}{W}{W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Todd Lockwood
+  autoCollectorNumber: '20'
+  collectorNumber: 20/244
+  setCode: AVR
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 65

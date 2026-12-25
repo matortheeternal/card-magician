@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Thunderous Wrath
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    Thunderous Wrath deals 5 damage to target creature or player.
+    Miracle {R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Adam Paquette
+  autoCollectorNumber: '160'
+  collectorNumber: 160/244
+  setCode: AVR
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 67

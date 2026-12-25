@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Serendib Sorcerer
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Wizard
+  rulesText: '{T}: Target creature other than Serendib Sorcerer becomes 0/2 until
+    end of turn.'
+  flavorText: '"Even a dragon is humble as a kitten if it thinks itself a slave."'
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: rare
+  illustrator: Dan Scott
+  autoCollectorNumber: '61'
+  collectorNumber: 61/165
+  setCode: PLC
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  frame: planeshifted
+notes: ''
+tags: []
+sequence: 61

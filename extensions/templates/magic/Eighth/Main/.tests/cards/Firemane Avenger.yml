@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Firemane Avenger
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2RW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Angel
+  rulesText: |-
+    Flying
+    Battalion — Whenever Firemane Avenger and at least two other creatures attack, Firemane Avenger deals 3 damage to target creature or player and you gain 3 life.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Ryan Barger
+  autoCollectorNumber: '163'
+  collectorNumber: '163'
+  setCode: PGTC
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+notes: ''
+tags: []
+sequence: 84

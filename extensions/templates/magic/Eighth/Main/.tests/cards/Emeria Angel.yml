@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Emeria Angel
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Angel
+  rulesText: |-
+    Flying
+    Landfall — Whenever a land enters the battlefield under your control, you may put a 1/1 white Bird creature token with flying onto the battlefield.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Steve Argyle
+  autoCollectorNumber: '35'
+  collectorNumber: '35'
+  setCode: DCI
+  language: EN
+  legalText: ™ & © 1993–2009 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: promo
+notes: ''
+tags: []
+sequence: 74

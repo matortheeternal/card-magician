@@ -1,4 +1,7 @@
 import ClearFrame from './ClearFrame.js';
+import DKAFrame from './DKAFrame.js';
+import PlaneshiftedFrame from './PlaneshiftedFrame.js';
+import PromoFrame from './PromoFrame.js';
 import StandardFrame from './StandardFrame.js';
 
 const FILE_EXTENSION = /\.[^./]+$/;
@@ -186,5 +189,93 @@ describe('EighthCardFrame', () => {
         const assets = await levelAssets({ hasLevels: () => false });
 
         expect(assets).toBeUndefined();
+    });
+
+    it('uses the colorshifted artwork for planeshifted cards', async () => {
+        const fields = { frame: 'planeshifted', colors: ['g'] };
+        const urls = await resolveAssets(PlaneshiftedFrame, 'frame', fields);
+        const { style } = await new PlaneshiftedFrame(makeCard(fields), makeContext([]))
+            .resolvePt(makeCard(fields));
+
+        expect(urls).toContain('frame/planeshifted/g');
+        expect(style['--pt-background']).toContain('element/pt/planeshifted/g');
+    });
+
+    it('leaves cards without colorshifted artwork to the standard frame', () => {
+        const matches = fields =>
+            PlaneshiftedFrame.matches(makeCard({ frame: 'planeshifted', ...fields }));
+
+        expect(matches({ colors: ['w'] })).toBeTrue();
+        expect(matches({ artifact: true })).toBeTrue();
+        expect(matches({ colors: ['w', 'u'] })).toBeFalse();
+        expect(matches({ colors: ['w'], land: true })).toBeFalse();
+        expect(matches({})).toBeFalse();
+        expect(matches({ colors: ['w'], isBackDFC: () => true })).toBeFalse();
+    });
+
+    it('draws the miracle rays only when they are turned on', async () => {
+        const card = { colors: ['u'] };
+        const without = await resolveAssets(StandardFrame, 'frame', card);
+        const withRays = await resolveAssets(StandardFrame, 'frame', {
+            ...card,
+            miracleStyle: 'standard',
+        });
+
+        expect(without).not.toContain('element/miracle/standard/u');
+        expect(withRays).toContain('element/miracle/standard/u');
+    });
+
+    it('keeps the miracle rays out of the ring', async () => {
+        const urls = await resolveAssets(StandardFrame, 'frame', {
+            colors: ['u'],
+            miracleStyle: 'standard',
+            isBackDFC: () => true,
+        });
+
+        expect(urls).toContain('element/miracle/back/u');
+        expect(urls).toContain('mask/miracle/ring');
+    });
+
+    it('draws the tombstone, except where the ring sits', async () => {
+        const card = { colors: ['b'], tombstone: true };
+        const plain = await resolveAssets(StandardFrame, 'frame', card);
+        const transforming = await resolveAssets(StandardFrame, 'frame', {
+            ...card,
+            isBackDFC: () => true,
+        });
+
+        expect(plain).toContain('element/tombstone');
+        expect(transforming).not.toContain('element/tombstone');
+    });
+
+    it('cuts the boxes out of the promo frame', async () => {
+        const urls = await resolveAssets(PromoFrame, 'frame', { colors: ['w'] });
+
+        expect(urls).toContain('frame/standard/w');
+        expect(urls).toContain('mask/promo/frame');
+        expect(urls).toContain('mask/promo/sides');
+        expect(urls).toContain('element/promo/outline');
+    });
+
+    it('lowers the type bar of DKA cards together with its stars', async () => {
+        const urls = await resolveAssets(DKAFrame, 'frame', {
+            colors: ['u'],
+            nyxStyle: 'standard',
+        });
+
+        expect(urls).toContain('mask/dka/type_bar');
+        expect(urls).toContain('mask/dka/nyx_type_bar');
+        expect(urls).toContain('element/dka/film');
+    });
+
+    it('uses full-art frames only on cards with one text box and one face', () => {
+        const matches = (FrameClass, fields) =>
+            FrameClass.matches(makeCard(fields));
+
+        expect(matches(DKAFrame, { frame: 'dka' })).toBeTrue();
+        expect(matches(DKAFrame, { frame: 'dka', hasLevels: () => true })).toBeFalse();
+        expect(matches(PromoFrame, { frame: 'promo' })).toBeTrue();
+        expect(matches(PromoFrame, { frame: 'promo', isFrontDFC: () => true }))
+            .toBeFalse();
     });
 });

@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Latch Seeker
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Spirit
+  rulesText: Latch Seeker is unblockable.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Eytan Zana
+  autoCollectorNumber: '63'
+  collectorNumber: '63'
+  setCode: PAVR
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+notes: ''
+tags: []
+sequence: 81

@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Melek, Izzet Paragon
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 4UR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Weird Wizard
+  rulesText: |-
+    Play with the top card of your library revealed.
+    You may cast the top card of your library if it's an instant or sorcery card.
+    Whenever you cast an instant or sorcery spell from your library, copy it. You may choose new targets for the copy.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Johann Bodin
+  autoCollectorNumber: '84'
+  collectorNumber: '84'
+  setCode: PDGM
+  language: EN
+  legalText: ™ & © 2013 Wizards of the Coast
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+notes: ''
+tags: []
+sequence: 85

@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Temporal Mastery
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 5UU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Take an extra turn after this one. Exile Temporal Mastery.
+    Miracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  flavorText: Time is a marvelous plaything.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Franz Vohwinkel
+  autoCollectorNumber: '81'
+  collectorNumber: 81/244
+  setCode: AVR
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+notes: ''
+tags: []
+sequence: 66

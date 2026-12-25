@@ -1,10 +1,12 @@
 import EighthCardFrame from './EighthCardFrame.js';
+import MiracleTrim from './mixins/MiracleTrim.js';
+import Tombstone from './mixins/Tombstone.js';
 
 const CLEAR_ART_SIZES = {
     standard: { width: 340, height: 488 },
 };
 
-export default class ClearFrame extends EighthCardFrame {
+export default class ClearFrame extends EighthCardFrame.with(MiracleTrim, Tombstone) {
     static matches(card) {
         return card.frame === 'clear';
     }

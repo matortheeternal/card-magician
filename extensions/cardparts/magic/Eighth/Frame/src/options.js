@@ -16,6 +16,10 @@ function computeNyxStyle(card) {
     return card.isCreature?.() || card.isArtifact?.() ? 'standard' : 'disabled';
 }
 
+function computeMiracleStyle(card) {
+    return card.isMiracle?.() ? 'standard' : 'disabled';
+}
+
 export default () => [{
     id: 'frame',
     type: 'select',
@@ -24,6 +28,9 @@ export default () => [{
         autoOption(computeFrame),
         { id: 'standard',   name: L`Standard` },
         { id: 'clear',      name: L`Clear` },
+        { id: 'planeshifted', name: L`Planeshifted` },
+        { id: 'promo',      name: L`Full-Art Promo` },
+        { id: 'dka',        name: L`DKA` },
     ]
 }, {
     id: 'nyxStyle',
@@ -34,4 +41,18 @@ export default () => [{
         { id: 'standard',   name: L`Standard` },
         { id: 'disabled',   name: L`Disabled` },
     ]
+}, {
+    id: 'miracleStyle',
+    type: 'select',
+    label: L`Miracle`,
+    options: [
+        autoOption(computeMiracleStyle),
+        { id: 'standard',   name: L`Standard` },
+        { id: 'disabled',   name: L`Disabled` },
+    ]
+}, {
+    id: 'tombstone',
+    type: 'switch',
+    label: L`Tombstone`,
+    default: false
 }];

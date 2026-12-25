@@ -10,6 +10,80 @@
     }
 }
 
+.frame-planeshifted {
+    .header, .type-line, .pt-text {
+        color: #f3f0f6;
+        text-shadow: -0.9px 0.8px 0.4px black;
+    }
+
+    module-container[module="Type"] {
+        padding-bottom: 3px;
+    }
+
+    .pt-text {
+        padding-bottom: 12.6px;
+    }
+}
+
+.frame-tombstone .header {
+    padding-left: 34px;
+}
+
+.frame-promo, .frame-dka {
+    module-container[module="Art"] {
+        overflow: visible;
+
+        crop-image, img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 314px;
+            height: 411px;
+        }
+    }
+
+    .type-line {
+        margin-top: 37px;
+    }
+
+    module-container[module="Type"] {
+        position: relative;
+        left: -1.2px;
+    }
+
+    .text-box {
+        height: 119px;
+    }
+
+    .type-line, .text-box {
+        color: white;
+        text-shadow: 1px 1px 0.6px black;
+    }
+}
+
+.frame-dka {
+    module-container[module="Art"] {
+        crop-image, img {
+            left: -4.5px;
+            width: 323px;
+        }
+    }
+
+    module-container[module="Type"] {
+        padding-bottom: 3.8px;
+    }
+}
+
+.frame-promo {
+    module-container[module="Type"] {
+        padding: 3.4px 0 0;
+    }
+
+    module-container[module="Rarity"] {
+        display: none;
+    }
+}
+
 :host:has(.creature-level) module-container[render="renderPT"] {
     right: 22.2px;
     bottom: 146.5px;

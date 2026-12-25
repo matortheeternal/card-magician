@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Mesa Enchantress
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Druid
+  rulesText: Whenever you play an enchantment spell, you may draw a card.
+  flavorText: She shepherds mysteries and dust as others would a flock of sheep.
+  watermark: null
+  power: '0'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Randy Gallegos
+  autoCollectorNumber: '26'
+  collectorNumber: 26/165
+  setCode: PLC
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  frame: planeshifted
+notes: ''
+tags: []
+sequence: 60

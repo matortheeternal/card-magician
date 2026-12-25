@@ -1,0 +1,41 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Wonder
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Incarnation
+  rulesText: |-
+    Flying
+    As long as Wonder is in your graveyard and you control an Island, creatures you control have flying.
+  flavorText: |-
+    "The awestruck birds gazed at Wonder. Slowly, timidly, they rose into the air."
+    —*Scroll of Beginnings*
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Rebecca Guay
+  autoCollectorNumber: '5'
+  collectorNumber: '5'
+  setCode: F07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  tombstone: true
+notes: ''
+tags: []
+sequence: 70

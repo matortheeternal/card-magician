@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Diregraf Ghoul
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Zombie
+  rulesText: Diregraf Ghoul enters the battlefield tapped.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: Austin Hsu
+  autoCollectorNumber: '97'
+  collectorNumber: '97'
+  setCode: PISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: promo
+notes: ''
+tags: []
+sequence: 78

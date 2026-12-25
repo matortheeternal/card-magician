@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Planeshifted Artifact
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Snow Artifact Creature
+  subType: Construct
+  rulesText: |-
+    Phyrexian Ironfoot doesn't untap during your untap step.
+    {1}{S}: Untap Phyrexian Ironfoot. ({S} can be paid with one mana from a snow permanent.)
+  flavorText: It took the Rimewind cultists days to realize they had successfully activated the creature—it just wasn't interested in moving.
+  watermark: null
+  power: '3'
+  toughness: '4'
+  showPT: true
+  rarity: uncommon
+  illustrator: Stephan Martiniere
+  autoCollectorNumber: '139'
+  collectorNumber: 139/155
+  setCode: CSP
+  language: EN
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  frame: planeshifted
+notes: ''
+tags: []
+sequence: 88

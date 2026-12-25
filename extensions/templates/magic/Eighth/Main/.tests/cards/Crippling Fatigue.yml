@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Crippling Fatigue
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Target creature gets -2/-2 until end of turn.
+    Flashback—{1}{B}, Pay 3 life. (You may play this card from your graveyard for its flashback cost. Then remove it from the game.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Heather Hudson
+  autoCollectorNumber: '6'
+  collectorNumber: '6'
+  setCode: PHUK
+  language: EN
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  tombstone: true
+  borderColor: white
+notes: ''
+tags: []
+sequence: 73

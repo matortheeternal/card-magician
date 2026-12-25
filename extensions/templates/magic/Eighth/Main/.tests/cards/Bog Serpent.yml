@@ -1,0 +1,41 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Bog Serpent
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 5B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Serpent
+  rulesText: |-
+    Bog Serpent can't attack unless defending player controls a Swamp.
+    When you control no Swamps, sacrifice Bog Serpent.
+  flavorText: |-
+    "We thought it was a fallen tree trunk. Then it ate Snod."
+    —Sneed, goblin barkwright
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: common
+  illustrator: Thomas M. Baxa
+  autoCollectorNumber: '84'
+  collectorNumber: 84/165
+  setCode: PLC
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  frame: planeshifted
+notes: ''
+tags: []
+sequence: 62

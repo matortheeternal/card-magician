@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Zombie Apocalypse
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3BBB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: Return all Zombie creature cards from your graveyard to the battlefield
+    tapped, then destroy all Humans.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Volkan Baga
+  autoCollectorNumber: '80'
+  collectorNumber: '80'
+  setCode: PDKA
+  language: EN
+  legalText: ™ & © 1993–2012 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: dka
+notes: ''
+tags: []
+sequence: 79

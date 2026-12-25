@@ -1,0 +1,40 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Hedge Troll
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Troll Cleric
+  rulesText: |-
+    Hedge Troll gets +1/+1 as long as you control a Plains.
+    {W}: Regenerate Hedge Troll.
+  flavorText: His abode was clean and bare, not a morsel in sight. I asked him what
+    he ate, fearing the answer. He smiled and said his faith alone sustained him.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: Parente
+  autoCollectorNumber: '151'
+  collectorNumber: 151/165
+  setCode: PLC
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  frame: planeshifted
+notes: ''
+tags: []
+sequence: 64

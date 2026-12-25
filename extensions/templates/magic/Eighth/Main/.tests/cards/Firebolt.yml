@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Firebolt
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Firebolt deals 2 damage to target creature or player.
+    Flashback {4}{R} (You may play this card from your graveyard for its flashback cost. Then remove it from the game.)
+  flavorText: Reach out and torch someone.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Ron Spencer
+  autoCollectorNumber: '1'
+  collectorNumber: '1'
+  setCode: F07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  tombstone: true
+notes: ''
+tags: []
+sequence: 71

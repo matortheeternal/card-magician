@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Roar of the Wurm
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 6G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Put a 6/6 green Wurm creature token into play.
+    Flashback {3}{G} (You may play this card from your graveyard for its flashback cost. Then remove it from the game.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Kev Walker
+  autoCollectorNumber: '11'
+  collectorNumber: '11'
+  setCode: F07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  tombstone: true
+notes: ''
+tags: []
+sequence: 72

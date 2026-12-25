@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Miracle Gold
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2{G/W}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Centaur Warrior
+  rulesText: |-
+    ({G/W} can be paid with either {G} or {W}.)
+    When Centaur Safeguard is put into a graveyard from play, you may gain 3 life.
+  flavorText: Swift, strong, and selfless, the centaurs are the shields of the Conclave.
+  watermark: null
+  power: '3'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Glenn Fabry
+  autoCollectorNumber: '244'
+  collectorNumber: 244/306
+  setCode: RAV
+  language: EN
+  legalText: ™ & © 1993–2005 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  miracleStyle: standard
+notes: ''
+tags: []
+sequence: 90

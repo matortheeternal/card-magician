@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Deep Analysis
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Target player draws two cards.
+    Flashback—{1}{U}, Pay 3 life. (You may play this card from your graveyard for its flashback cost. Then remove it from the game.)
+  flavorText: '"The specimen seems to be broken."'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Daren Bader
+  autoCollectorNumber: '2'
+  collectorNumber: '2'
+  setCode: F07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  centerText: never
+  tombstone: true
+notes: ''
+tags: []
+sequence: 69

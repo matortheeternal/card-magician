@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Main
+  colorOverride: []
+  name: Elite Inquisitor
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Soldier
+  rulesText: |-
+    First strike, vigilance
+    Protection from Vampires, from Werewolves, and from Zombies
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Igor Kieryluk
+  autoCollectorNumber: '13'
+  collectorNumber: '13'
+  setCode: PISD
+  language: EN
+  legalText: ™ & © 1993–2011 Wizards of the Coast LLC
+  showFooterOverrides: true
+  centerText: never
+  frame: promo
+notes: ''
+tags: []
+sequence: 77

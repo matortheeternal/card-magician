@@ -1,7 +1,13 @@
 import EighthCardFrame from './EighthCardFrame.js';
 import NyxTrim from '../../../M15/Frame/src/mixins/NyxTrim.js';
+import MiracleTrim from './mixins/MiracleTrim.js';
+import Tombstone from './mixins/Tombstone.js';
 
-export default class StandardFrame extends EighthCardFrame.with(NyxTrim) {
+export default class StandardFrame extends EighthCardFrame.with(
+    NyxTrim,
+    MiracleTrim,
+    Tombstone,
+) {
     static matches() {
         return true;
     }
