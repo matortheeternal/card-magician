@@ -1,0 +1,42 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Karakas
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {W} to your mana pool
+    {T}: Return target legend to owner's hand; enchantments on target legend are destroyed.
+  flavorText: '"To make a prairie it takes a clover and one bee,/ One clover, and a bee,/ And revery."  —Emily Dickinson'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: 1994 Nicola Leonard
+  autoCollectorNumber: '16'
+  setCode: LEG
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  copyrightLine: disabled
+  symbolStyle: original
+  landColoring: legends
+  frame: fourthEdition
+  collectorNumber: '303'
+notes: ''
+tags: []
+sequence: 16

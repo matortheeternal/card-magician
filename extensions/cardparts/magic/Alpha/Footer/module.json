@@ -1,0 +1,13 @@
+{
+  "id": "magic/Alpha/Footer",
+  "gameId": "magic",
+  "description": "Displays the illustrator and copyright lines of 1993 frame cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": {
+    "cardMagician": ">=1.3.0"
+  },
+  "dependencies": {
+    "magic/Classic/ClassicFooter": "^1.0"
+  }
+}

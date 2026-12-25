@@ -1,0 +1,38 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Amrou Kithkin
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Kithkin
+  subType: ''
+  rulesText: No creature with power greater than 2 may be assigned to block Kithkin.
+  flavorText: Quick and agile, Amrou Kithkin can usually escape from even the most fearsome opponents.
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Quinton Hoover
+  autoCollectorNumber: '18'
+  setCode: 4ED
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  borderColor: white
+  collectorNumber: '2'
+notes: ''
+tags: []
+sequence: 18

@@ -1,0 +1,37 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Animate Wall
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchant Wall
+  subType: ''
+  rulesText: Target wall can now attack.  Target wall's power and toughness are unchanged, even if its power is 0.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Dan Frazier
+  autoCollectorNumber: '5'
+  setCode: LEA
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: always
+  maxFontSize: 25
+  collectorNumber: '1'
+notes: ''
+tags: []
+sequence: 5

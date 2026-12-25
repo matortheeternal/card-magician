@@ -1,0 +1,29 @@
+{
+  "id": "magic/Alpha/Main",
+  "gameId": "magic",
+  "gameVersion": "^1.3",
+  "label": "Alpha",
+  "description": "Template for cards in the 1993 frame, used from Alpha until Alliances.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "familyDefault": true,
+  "card": [
+    "magic/M15/CardLayout",
+    "magic/Alpha/Symbols",
+    "magic/Classic/ClassicLayout",
+    "magic/Alpha/Frame",
+    "magic/M15/Color",
+    "magic/Classic/ClassicName",
+    "magic/M15/Cost",
+    "magic/Classic/ClassicArt",
+    "magic/Classic/ClassicType",
+    "magic/Classic/ClassicText",
+    "magic/M15/Watermark",
+    "magic/Classic/ClassicPT",
+    "magic/M15/Rarity",
+    "magic/Alpha/Footer",
+    "magic/M15/AutoNumber",
+    "magic/Alpha/Layout"
+  ]
+}

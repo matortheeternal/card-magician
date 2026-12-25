@@ -1,0 +1,38 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Gray Ogre
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Ogre
+  subType: ''
+  rulesText: ''
+  flavorText: The Ogre philosopher Gnerdel believed the purpose of life was to live as high on the food chain as possible.  She refused to eat vegetarians, preferring to live entirely on creatures that preyed on sentient beings.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Dan Frazier
+  autoCollectorNumber: '19'
+  setCode: 4ED
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  borderColor: white
+  collectorNumber: '200'
+notes: ''
+tags: []
+sequence: 19

@@ -1,0 +1,37 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Flooded Woodlands
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2UB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: ''
+  rulesText: No green creature can attack unless its controller sacrifices a land whenever that creature attacks.
+  flavorText: Freyalise's tears bring life and renewal, though they also bring trouble.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Kaja Foglio
+  autoCollectorNumber: '23'
+  setCode: ICE
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  collectorNumber: '290'
+notes: ''
+tags: []
+sequence: 23

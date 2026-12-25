@@ -1,0 +1,42 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Volcanic Island
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add either {U} or {R} to your mana pool.
+    Counts as both islands and mountains and is affected by spells that affect either.  If a spell destroys one of these land types, this card is destroyed; if a spell alters one of these land types, the other land type is unaffected.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Brian Snõddy
+  autoCollectorNumber: '13'
+  setCode: 3ED
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  copyrightLine: disabled
+  symbolStyle: original
+  frame: fourthEdition
+  borderColor: white
+  collectorNumber: '291'
+notes: ''
+tags: []
+sequence: 13

@@ -1,0 +1,39 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Lord of Tresserhorn
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UBR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Legend
+  subType: ''
+  rulesText: |-
+    When Lord of Tresserhorn comes into play, pay 2 life and sacrifice two creatures, and target opponent draws two cards.  Effects that prevent or redirect damage cannot be used to counter this loss of life.
+    {B}: Regenerate
+  flavorText: ''
+  watermark: null
+  power: '10'
+  toughness: '4'
+  showPT: true
+  rarity: common
+  illustrator: Anson Maddocks
+  autoCollectorNumber: '27'
+  setCode: ALL
+  language: EN
+  legalText: © 1996 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  collectorNumber: '112'
+notes: ''
+tags: []
+sequence: 27

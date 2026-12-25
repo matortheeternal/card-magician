@@ -1,0 +1,38 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Boggart Ram-Gang
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{R/G}{R/G}{R/G}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Goblins
+  subType: ''
+  rulesText: |-
+    Haste
+    Wither
+  flavorText: Goblins that ride with the gang leave nothing standing.
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: common
+  illustrator: Dave Allsop
+  autoCollectorNumber: '29'
+  setCode: CMT
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  collectorNumber: '29'
+notes: ''
+tags: []
+sequence: 29

@@ -1,0 +1,39 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Kozilek, Butcher of Truth
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{10}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Legend
+  subType: ''
+  rulesText: |-
+    When you cast Kozilek, draw four cards.
+    Annihilator 4
+  flavorText: ''
+  watermark: null
+  power: '12'
+  toughness: '12'
+  showPT: true
+  rarity: common
+  illustrator: Michael Komarck
+  autoCollectorNumber: '31'
+  setCode: CMT
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  collectorNumber: '31'
+notes: ''
+tags: []
+sequence: 31

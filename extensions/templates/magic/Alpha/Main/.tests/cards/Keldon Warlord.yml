@@ -1,0 +1,37 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Keldon Warlord
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Lord
+  subType: ''
+  rulesText: The Xs below are the number of non-wall creatures on your side, including Warlord.  Thus if you have 2 other non-wall creatures, Warlord is 3/3.  If one of those creatures is killed during the turn, Warlord immediately becomes 2/2.
+  flavorText: ''
+  watermark: null
+  power: X
+  toughness: X
+  showPT: true
+  rarity: common
+  illustrator: Kev Brockschmidt
+  autoCollectorNumber: '10'
+  setCode: 2ED
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  borderColor: white
+  collectorNumber: '161'
+notes: ''
+tags: []
+sequence: 10

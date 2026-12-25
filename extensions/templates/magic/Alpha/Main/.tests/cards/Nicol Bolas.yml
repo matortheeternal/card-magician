@@ -1,0 +1,41 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Nicol Bolas
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2UUBBRR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Elder Dragon Legend
+  subType: ''
+  rulesText: |-
+    Flying
+    Whenever Nicol Bolas damages an opponent, that opponent discards his or her entire hand.  Ignore this ability if that opponent has no cards left in hand.
+    During your upkeep, pay {U}{B}{R} or bury Nicol Bolas.
+  flavorText: ''
+  watermark: null
+  power: '7'
+  toughness: '7'
+  showPT: true
+  rarity: common
+  illustrator: Edward Beard, Jr.
+  autoCollectorNumber: '28'
+  setCode: CHR
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  borderColor: white
+  collectorNumber: '81'
+notes: ''
+tags: []
+sequence: 28

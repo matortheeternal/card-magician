@@ -1,0 +1,36 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Black Knight
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Knight
+  subType: ''
+  rulesText: Protection from white, first strike
+  flavorText: Battle doesn't need a purpose; the battle is its own purpose.  You don't ask why a plague spreads or a field burns.  Don't ask why I fight.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Jeff A. Menges
+  autoCollectorNumber: '2'
+  setCode: LEA
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  collectorNumber: '94'
+notes: ''
+tags: []
+sequence: 2

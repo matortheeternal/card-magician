@@ -1,0 +1,36 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Black Lotus
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '0'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Mono Artifact
+  subType: ''
+  rulesText: Adds 3 mana of any single color of your choice to your mana pool, then is discarded.  Tapping this artifact can be played as an interrupt.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Christopher Rush
+  autoCollectorNumber: '6'
+  setCode: LEA
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  collectorNumber: '232'
+notes: ''
+tags: []
+sequence: 6

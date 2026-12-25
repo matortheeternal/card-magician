@@ -1,0 +1,36 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Underground Sea
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: Counts as both swamp and islands and is affected by spells that affect either.  Tap to add either {B} or {U} to your mana pool.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Rob Alexander
+  autoCollectorNumber: '8'
+  setCode: LEA
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  collectorNumber: '285'
+notes: ''
+tags: []
+sequence: 8

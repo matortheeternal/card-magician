@@ -1,0 +1,37 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Mountain
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: Tap to add {R} to your mana pool.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Douglas Shuler
+  autoCollectorNumber: '9'
+  setCode: LEA
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: always
+  maxFontSize: 25
+  collectorNumber: '293'
+notes: ''
+tags: []
+sequence: 9

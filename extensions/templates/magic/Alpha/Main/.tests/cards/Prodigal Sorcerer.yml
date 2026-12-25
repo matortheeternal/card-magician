@@ -1,0 +1,38 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Prodigal Sorcerer
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Wizard
+  subType: ''
+  rulesText: '{T}: Prodigal Sorcerer deals 1 damage to target creature or player.'
+  flavorText: Occasionally a member of the Institute of Arcane Study acquires a taste for worldly pleasures.  Seldom do they have trouble finding employment.
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Douglas Shuler
+  autoCollectorNumber: '17'
+  setCode: 4ED
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  borderColor: white
+  collectorNumber: '94'
+notes: ''
+tags: []
+sequence: 17

@@ -1,0 +1,38 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Terminate
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: BR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Destroy target creature.  It can't be regenerated.
+  flavorText: Like his mother before him, Darigaaz had a way with fire.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: DiTerlizzi
+  autoCollectorNumber: '32'
+  setCode: CMT
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  multicolorGradient: trim
+  frame: fourthEdition
+  collectorNumber: '32'
+notes: ''
+tags: []
+sequence: 32

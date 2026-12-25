@@ -1,0 +1,39 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Karplusan Yeti
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Yeti
+  subType: ''
+  rulesText: '{T}: Karplusan Yeti deals an amount of damage equal to its power to target creature.  That creature deals an amount of damage equal to its power to Karplusan Yeti.'
+  flavorText: |-
+    "What's that smell?"
+    —Perena Deepcutter, Dwarven Armorer
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: common
+  illustrator: Quinton Hoover
+  autoCollectorNumber: '25'
+  setCode: ICE
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  collectorNumber: '197'
+notes: ''
+tags: []
+sequence: 25

@@ -1,0 +1,41 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Elephant Graveyard
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: Tap to add 1 colorless mana to your mana pool _or_ regenerate an Elephant or Mammoth.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Rob Alexander
+  autoCollectorNumber: '11'
+  setCode: ARN
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: always
+  maxFontSize: 22
+  landColoring: arabianNights
+  copyrightLine: disabled
+  symbolStyle: original
+  frame: fourthEdition
+  collectorNumber: '74'
+notes: ''
+tags: []
+sequence: 11

@@ -1,0 +1,40 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Blue Mana Battery
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '4'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: |-
+    {2}, {T}: Put one charge counter on Blue Mana Battery.
+    {T}: Add {U} to your mana pool and remove as many charge counters as you wish.  For each charge counter removed from Blue Mana Battery, add {U} to your mana pool.  Play this ability as an interrupt.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Amy Weber
+  autoCollectorNumber: '20'
+  setCode: 4ED
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  borderColor: white
+  collectorNumber: '300'
+notes: ''
+tags: []
+sequence: 20

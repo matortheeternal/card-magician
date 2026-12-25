@@ -1,0 +1,41 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Ayesha Tanaka
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WWUU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Legend
+  subType: ''
+  rulesText: |-
+    Banding
+    {T}: Artifact effect which requires an activation cost is countered unless its controller spends {W}.  This ability is played as an interrupt.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: 1994 Bryon Wackwitz
+  autoCollectorNumber: '14'
+  setCode: LEG
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  copyrightLine: disabled
+  symbolStyle: original
+  frame: fourthEdition
+  collectorNumber: '220'
+notes: ''
+tags: []
+sequence: 14

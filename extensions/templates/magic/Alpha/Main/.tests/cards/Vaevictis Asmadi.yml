@@ -1,0 +1,44 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Vaevictis Asmadi
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BBRRGG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Elder Dragon Legend
+  subType: ''
+  rulesText: |-
+    Flying
+    {B}: Gain +1/+0 until end of turn.
+    {R}: Gain +1/+0 until end of turn.
+    {G}: Gain +1/+0 until end of turn.
+    Pay {B}{R}{G} during your upkeep or Vaevictis Asmadi is buried.
+  flavorText: ''
+  watermark: null
+  power: '7'
+  toughness: '7'
+  showPT: true
+  rarity: common
+  illustrator: 1994 Andi Rusu
+  autoCollectorNumber: '15'
+  setCode: LEG
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  copyrightLine: disabled
+  symbolStyle: original
+  frame: fourthEdition
+  collectorNumber: '269'
+notes: ''
+tags: []
+sequence: 15

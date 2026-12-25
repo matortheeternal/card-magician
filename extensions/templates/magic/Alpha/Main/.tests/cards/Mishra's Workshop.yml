@@ -1,0 +1,40 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Mishra's Workshop
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: Tap to add 3 colorless mana to your mana pool.  This mana may only be used to cast artifacts.
+  flavorText: Though he eventually came to despise Tocasia, Mishra listened well to her lessons on clarity of purpose.  Unlike his brother, he focused his mind on a single goal.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Kaja Foglio
+  autoCollectorNumber: '12'
+  setCode: ATQ
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  landColoring: antiquities
+  copyrightLine: disabled
+  symbolStyle: original
+  frame: fourthEdition
+  collectorNumber: '81'
+notes: ''
+tags: []
+sequence: 12

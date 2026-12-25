@@ -1,0 +1,36 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Animate Artifact
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchant Non-Creature Artifact
+  subType: ''
+  rulesText: Target artifact is now a creature with both power and toughness equal to its casting cost; target retains all its original abilities as well.  This will destroy artifacts with 0 casting cost.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Douglas Schuler
+  autoCollectorNumber: '1'
+  setCode: LEA
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  collectorNumber: '48'
+notes: ''
+tags: []
+sequence: 1

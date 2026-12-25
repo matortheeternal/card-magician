@@ -1,0 +1,137 @@
+:host > div {
+    padding: 0;
+    color: black;
+}
+
+div.header {
+    height: 28px;
+    margin: 21.5px 32px 0 28px;
+}
+
+module-container[module="Name"] {
+    letter-spacing: 0.2px;
+}
+
+module-container[module="Cost"] {
+    gap: 3px;
+    margin-top: 1px;
+
+    abbr.sym {
+        width: 17.5px;
+        height: 18px;
+    }
+}
+
+module-container[module="Art"] {
+    flex: none;
+    width: 288px;
+    height: 231px;
+    margin: 4px 0 0 44px;
+}
+
+div.type-line {
+    height: 23px;
+    margin: 0 41px 0 37.5px;
+}
+
+module-container[module="Type"] {
+    padding-top: 9px;
+}
+
+module-container[module="Rarity"] {
+    --rarity-size: 17px;
+    margin-top: 6px;
+}
+
+div.text-box {
+    height: 150px;
+    margin: 4px 47px 0 48px;
+}
+
+module-container[module="Text"] {
+    padding: 6px 2px 24px 10px;
+}
+
+.text {
+    padding: 0 2px 0 3px;
+    font-size: 17.75px;
+    line-height: 0.944;
+
+    p {
+        margin: 0;
+    }
+
+    abbr.sym {
+        width: 0.74em;
+        height: 0.72em;
+        margin: 0.04em 1px 0;
+    }
+
+    .flavor-bar {
+        height: 0;
+        margin: 0;
+    }
+
+    .flavor-text {
+        q, p, cite {
+            margin: 0;
+        }
+    }
+}
+
+module-container[render="renderPT"] {
+    right: 30px;
+    bottom: 28px;
+}
+
+module-container[module="PT"] .pt-text {
+    font-family: 'MPlantin', serif;
+    font-size: 20.5px;
+}
+
+footer {
+    margin: 11px 40px 0 38px;
+}
+
+.frame-fourth-edition {
+    .header {
+        height: 26px;
+        margin: 16px 29px 0 28px;
+    }
+
+    module-container[module="Cost"] {
+        margin-top: 1.5px;
+    }
+
+    module-container[module="Art"] {
+        width: 297px;
+        height: 238px;
+        margin: 5.5px 0 0 39px;
+    }
+
+    .type-line {
+        margin: 0 33px 0 32px;
+    }
+
+    .text-box {
+        height: 154px;
+        margin: 5px 42px 0 43px;
+    }
+
+    module-container[module="Text"] {
+        padding: 6px 4px 19px 8.5px;
+    }
+
+    module-container[render="renderPT"] {
+        right: 27.5px;
+        bottom: 25px;
+    }
+
+    footer {
+        margin: 4px 36px 0 32px;
+    }
+
+    footer:has(.only-credit) {
+        margin: 11.5px 36px 0 38px;
+    }
+}

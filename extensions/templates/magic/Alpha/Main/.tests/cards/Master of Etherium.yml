@@ -1,0 +1,36 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Master of Etherium
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: ''
+  rulesText: Master of Etherium's power and toughness are each equal to the number of artifacts you control.
+  flavorText: '"Only a mind unfettered with the concerns of the flesh can see the world as it truly is."'
+  watermark: null
+  power: '*'
+  toughness: '*'
+  showPT: true
+  rarity: common
+  illustrator: Matt Cavotta
+  autoCollectorNumber: '30'
+  setCode: CMT
+  language: EN
+  legalText: ''
+  showFooterOverrides: false
+  centerText: never
+  collectorNumber: '30'
+notes: ''
+tags: []
+sequence: 30

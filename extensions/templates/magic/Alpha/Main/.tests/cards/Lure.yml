@@ -1,0 +1,37 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Lure
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1GG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchant Creature
+  subType: ''
+  rulesText: All creatures able to block target creature must do so.  Lure does not prevent a creature from blocking more than one creature if blocker has that ability.  If blocker is forced to block more creatures than it is allowed to, defender chooses which of these creatures to block, but must block as many creatures as allowed.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Phil Foglio
+  autoCollectorNumber: '22'
+  setCode: ICE
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  collectorNumber: '253'
+notes: ''
+tags: []
+sequence: 22

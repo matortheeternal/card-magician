@@ -1,0 +1,16 @@
+module-container[module="Footer"] {
+    text-align: start;
+}
+
+module-container[module="Footer"][render="renderInfo"] {
+    font-size: 14.65px;
+
+    .only-credit {
+        font-size: 17.5px;
+        line-height: 1;
+    }
+}
+
+module-container[module="Footer"][render="renderLegal"] {
+    margin-top: -1px;
+}

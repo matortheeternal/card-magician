@@ -1,0 +1,42 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Koskun Keep
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add one colorless mana to your mana pool.
+    {1}, {T}: Add {R} to your mana pool.
+    {2}, {T}: Add {B} to your mana pool.
+    {2}, {T}: Add {G} to your mana pool.
+  flavorText: Treachery and anarchy make poor partners.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Pat Morrissey
+  autoCollectorNumber: '26'
+  setCode: HML
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  landColoring: homelands
+  frame: fourthEdition
+  collectorNumber: '114'
+notes: ''
+tags: []
+sequence: 26

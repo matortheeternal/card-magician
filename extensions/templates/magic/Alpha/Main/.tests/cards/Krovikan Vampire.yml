@@ -1,0 +1,37 @@
+front:
+  template: magic/Alpha/Main
+  colorOverride: []
+  name: Krovikan Vampire
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Summon Vampire
+  subType: ''
+  rulesText: At the end of a turn in which any creature is damaged by Krovikan Vampire and put into any graveyard, put that creature directly into play under your control.  Treat the creature as though it were just summoned.  If you lose control of Krovikan Vampire or Krovikan Vampire leaves play, bury the creature.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: common
+  illustrator: Quinton Hoover
+  autoCollectorNumber: '21'
+  setCode: ICE
+  language: EN
+  legalText: © 1995 Wizards of the Coast, Inc.  All rights reserved.
+  showFooterOverrides: true
+  centerText: never
+  frame: fourthEdition
+  collectorNumber: '141'
+notes: ''
+tags: []
+sequence: 21
