@@ -138,6 +138,10 @@ small {
     margin-inline: -0.1em;
 }
 
+:where(ltc-button[variant="icon"]) {
+    color: var(--ltc-color-neutral-600);
+}
+
 .text-emphasis {
     color: var(--ltc-color-neutral-1000);
 }

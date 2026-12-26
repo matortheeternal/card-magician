@@ -58,8 +58,7 @@ body[data-appearance-theme][data-appearance-scheme] {
     --ltc-color-primary-950: color-mix(in srgb, var(--cm-accent) 35%, var(--cm-text));
 
     --ltc-focus-ring-color: var(--cm-focus-ring);
-    --ltc-focus-shadow: 0 0 0 var(--ltc-focus-ring-width)
-        color-mix(in srgb, var(--cm-focus-ring) 40%, transparent);
+    --ltc-focus-shadow: 0 0 0 var(--ltc-focus-ring-width) var(--cm-focus-ring);
 }
 
 body[data-appearance-theme][data-appearance-scheme] :is(

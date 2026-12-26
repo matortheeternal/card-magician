@@ -1,6 +1,5 @@
 cm-image-select {
     font-family: var(--ltc-font-sans);
-    color: var(--ltc-color-neutral-700);
     margin-top: var(--ltc-spacing-3x-small);
     display: flex;
     flex-direction: column;

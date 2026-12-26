@@ -10,7 +10,6 @@
         padding: 0;
         margin-bottom: var(--ltc-spacing-3x-small);
         font-size: var(--ltc-font-size-small);
-        color: var(--ltc-color-neutral-700);
     }
 
     .field-box {

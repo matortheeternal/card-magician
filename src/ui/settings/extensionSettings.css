@@ -23,12 +23,13 @@ cm-extension-settings {
             flex: 0 1 10rem;
         }
 
-        ltc-button > button {
-            gap: var(--ltc-spacing-x-small);
+        ltc-button > button:has(> [data-slot="prefix"]) {
+            --ltc-button-gap: var(--ltc-spacing-x-small);
+            padding-inline-start: var(--ltc-spacing-small);
         }
 
         ltc-button > button > [data-slot="prefix"] {
-            font-size: var(--ltc-font-size-large);
+            font-size: calc(1.25 * var(--ltc-font-size-large));
         }
     }
 
@@ -94,16 +95,16 @@ cm-extension-settings {
                 flex-basis: 100%;
             }
 
-            ltc-button > button {
+            ltc-button > button:has(> [data-slot="prefix"]) {
                 width: 2.5rem;
                 height: 2.5rem;
                 padding: 0;
-                gap: 0;
+                --ltc-button-gap: 0px;
                 justify-content: center;
             }
 
             ltc-button > button > [data-slot="prefix"] {
-                font-size: var(--ltc-font-size-x-large);
+                font-size: calc(1.25 * var(--ltc-font-size-x-large));
             }
 
             .button-label {

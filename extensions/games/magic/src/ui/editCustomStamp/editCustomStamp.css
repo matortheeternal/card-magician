@@ -57,7 +57,6 @@ cm-edit-custom-stamp {
     .stamp-preview > small {
         flex-basis: 100%;
         font-weight: var(--ltc-font-weight-semibold);
-        color: var(--ltc-color-neutral-700);
     }
 
     .stamp-preview > img {

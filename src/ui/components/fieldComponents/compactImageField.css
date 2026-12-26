@@ -7,7 +7,6 @@ cm-compact-image-field {
         font-family: var(--ltc-font-sans);
         font-size: var(--ltc-font-size-small);
         line-height: normal;
-        color: var(--ltc-color-neutral-700);
     }
 
     > div {

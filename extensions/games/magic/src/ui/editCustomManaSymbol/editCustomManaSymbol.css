@@ -51,7 +51,6 @@
 
     .symbol-preview > small {
         font-weight: var(--ltc-font-weight-semibold);
-        color: var(--ltc-color-neutral-700);
     }
 
     :is(.registration-error, .symbol-preview)[hidden] {
