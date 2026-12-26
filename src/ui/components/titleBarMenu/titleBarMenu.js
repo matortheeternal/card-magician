@@ -33,7 +33,6 @@ export default class TitleBarMenu extends ReactiveComponent {
             badgeEl.pill = true;
             badgeEl.color = badge.color || badge.variant || 'primary';
             badgeEl.textContent = String(badge.text);
-            badgeEl.style.marginInlineStart = '0.35rem';
             trigger.appendChild(badgeEl);
         }
         dropdown.appendChild(trigger);

@@ -34,6 +34,11 @@ cm-title-bar {
         border-radius: 0;
     }
 
+    ltc-button > button > [data-slot="body"] > ltc-badge {
+        position: static;
+        translate: none;
+    }
+
     .menu-item {
         display: flex;
         justify-content: space-between;
