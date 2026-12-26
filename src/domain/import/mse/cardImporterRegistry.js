@@ -18,6 +18,8 @@ import M15SagaImporter from './cardImporters/M15SagaImporter.js';
 import M15FullArtBasicLandImporter from './cardImporters/M15FullArtBasicLandImporter.js';
 import M15EmblemImporter from './cardImporters/M15EmblemImporter.js';
 import M20EmblemImporter from './cardImporters/M20EmblemImporter.js';
+import M15FlipImporter from './cardImporters/M15FlipImporter.js';
+import eighthImporters from './cardImporters/eighth/eighthImporters.js';
 
 const cardImporters = [
     ClassicImporter,
@@ -27,6 +29,7 @@ const cardImporters = [
     ClassicClearImporter,
     ClassicTokenImporter,
     ClassicSagaImporter,
+    ...eighthImporters,
     M15MainframeTokensImporter,
     M15EmblemImporter,
     M20EmblemImporter,
@@ -34,6 +37,7 @@ const cardImporters = [
     M15AlteredImporter,
     M15AdventureImporter,
     M15AftermathImporter,
+    M15FlipImporter,
     M15BattleImporter,
     M15SplitImporter,
     M15ClassImporter,
@@ -41,6 +45,12 @@ const cardImporters = [
     M15FullArtBasicLandImporter,
     M15FallbackImporter
 ];
+
+export function importerForStylesheet(stylesheet) {
+    return cardImporters.find(({ expectedStylesheet }) => {
+        return expectedStylesheet === stylesheet;
+    });
+}
 
 export function createImporter(mseSet, mseCard, cmCard, adapter) {
     for (const CardImporter of cardImporters) {

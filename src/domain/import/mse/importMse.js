@@ -1,6 +1,5 @@
 import platform from '../../../shared/platformAdapter.js';
-import { createImporter } from './cardImporterRegistry.js';
-import M15SplitImporter from './cardImporters/M15SplitImporter.js';
+import { createImporter, importerForStylesheet } from './cardImporterRegistry.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import MseFileAdapter from './MseFileAdapter.js';
 import { getStructure } from './cardStructureRegistry.js';
@@ -13,8 +12,6 @@ const report = createReporter({ unit: 'ImportMSE', label: 'MSE Set Importer' });
 const TESTED_MSE_VERSION = '2.6.0';
 export const MSE_GAME = 'magic';
 const TESTED_MSE_GAME_VERSION = '2026-09-06';
-const TESTED_STYLESHEET = 'm15-altered';
-const TESTED_STYLESHEET_VERSION = '2026-09-06';
 
 function checkVersion(mseVersion) {
     if (mseVersion !== TESTED_MSE_VERSION)
@@ -29,12 +26,10 @@ function checkGame(mseGame, mseGameVersion) {
 }
 
 function checkStylesheet(mseStylesheet, mseStylesheetVersion) {
-    if (mseStylesheet === M15SplitImporter.expectedStylesheet)
-        return M15SplitImporter.checkStylesheet(mseStylesheetVersion);
-    if (mseStylesheet !== TESTED_STYLESHEET)
+    const CardImporter = importerForStylesheet(mseStylesheet);
+    if (!CardImporter)
         return L`Set has unrecognized base stylesheet ${mseStylesheet}`;
-    if (mseStylesheetVersion !== TESTED_STYLESHEET_VERSION)
-        return L`Untested m15-altered stylesheet version ${mseStylesheetVersion}`;
+    return CardImporter.checkStylesheet(mseStylesheetVersion);
 }
 
 async function verifySet(mseSet) {

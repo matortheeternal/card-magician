@@ -8,12 +8,13 @@ const FACE_SYMBOLS = {
 };
 const RARITIES = new Set(['common', 'uncommon', 'rare', 'mythic', 'special']);
 const TOKEN_TEMPLATES = new Set([
-    'magic/Classic/Token', 'magic/M15/Token', 'magic/M20/Token'
+    'magic/Classic/Token', 'magic/Eighth/Token', 'magic/M15/Token', 'magic/M20/Token'
 ]);
 const HALVES_TEMPLATES = new Set([
-    'magic/Classic/Split', 'magic/M15/Split', 'magic/M15/Aftermath', 'magic/M15/Room'
+    'magic/Classic/Split', 'magic/Eighth/Split', 'magic/M15/Split',
+    'magic/M15/Aftermath', 'magic/M15/Room', 'magic/M15/Flip', 'magic/Eighth/Flip'
 ]);
-const WALKER_TEMPLATE = 'magic/M15/Walker';
+const TALL_WALKER_TEMPLATES = new Set(['magic/M15/Walker', 'magic/Eighth/Walker']);
 const DEFAULT_TEMPLATE = 'magic/M15/Main';
 const PART_TEXT_KEYS = [
     'name', 'rulesText', 'flavorText', 'power', 'toughness', 'loyalty', 'defense'
@@ -83,7 +84,7 @@ function applyFrameOptions(face, record) {
     const faceSymbol = FACE_SYMBOLS[record.faceSymbol];
     if (faceSymbol) face.faceSymbol = faceSymbol;
     if (record.meldStyle) face.meldStyle = record.meldStyle;
-    if (face.template === WALKER_TEMPLATE && isTallWalker(face.rulesText))
+    if (TALL_WALKER_TEMPLATES.has(face.template) && isTallWalker(face.rulesText))
         face.otherFrameOptions = { tall: true };
 }
 

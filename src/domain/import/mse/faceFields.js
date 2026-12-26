@@ -17,3 +17,8 @@ export function onFace(face, keys) {
 export function skipped(keys) {
     return Object.fromEntries(keys.map(key => [key, null]));
 }
+
+export const DOUBLE_FACED_FIELD_LOCATIONS = {
+    ...onFace('front', ['additional_credit_2', 'additional_credit_brush_2']),
+    ...BACK_CREDIT_FIELDS
+};

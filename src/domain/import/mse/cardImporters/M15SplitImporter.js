@@ -62,6 +62,10 @@ export default class M15SplitImporter extends M15HalvesImporter {
         return this.hasRoomSubtype && (autoFrames?.includes('room') ?? true);
     }
 
+    get halfAspectRatio() {
+        return this.isRoom ? ROOM_HALF_ASPECT_RATIO : undefined;
+    }
+
     importSplitText(face) {
         if (this.isRoom) {
             const text = this.mseCard.rule_text_4
@@ -84,7 +88,7 @@ export default class M15SplitImporter extends M15HalvesImporter {
         const rightImage = await this.loadImage(this.mseCard.image_2);
         const centerImage = await this.loadCenterImage();
         if (!leftImage && !rightImage && !centerImage) return null;
-        const halfAspectRatio = this.isRoom ? ROOM_HALF_ASPECT_RATIO : undefined;
+        const { halfAspectRatio } = this;
         return composeSplitArt(leftImage, rightImage, { halfAspectRatio, centerImage });
     }
 

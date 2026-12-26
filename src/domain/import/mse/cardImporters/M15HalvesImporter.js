@@ -29,6 +29,10 @@ export default class M15HalvesImporter extends M15AlteredImporter {
         throw new Error('Not implemented');
     }
 
+    get centerTextKeys() {
+        return ['center_text_1', 'center_text_2'];
+    }
+
     async importHalf(halfFields, centerTextKey) {
         const half = {};
         await this.importProps(halfFields, half);
@@ -39,13 +43,14 @@ export default class M15HalvesImporter extends M15AlteredImporter {
 
     async importFace(face) {
         const faces = this.faceFields;
+        const [firstKey, secondKey] = this.centerTextKeys;
         await this.importProps(faces.front, face);
         face.commonSymbolStyle = this.commonSymbolStyle;
         face[this.firstHalf] = await this.importHalf(
-            faces[this.firstHalf], 'center_text_1'
+            faces[this.firstHalf], firstKey
         );
         face[this.secondHalf] = await this.importHalf(
-            faces[this.secondHalf], 'center_text_2'
+            faces[this.secondHalf], secondKey
         );
     }
 

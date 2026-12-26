@@ -61,6 +61,31 @@ describe('Scryfall card conversion', () => {
         expect(result.name).toBe('Driven // Despair');
     });
 
+    it('reads flip cards from top to bottom in the template of their frame', () => {
+        const flip = {
+            layout: 'flip', rarity: 'uncommon', card_faces: [
+                face('Nezumi Graverobber', '{1}{B}', 'Creature — Rat Rogue', {
+                    power: '2', toughness: '1'
+                }),
+                face('Nighteyes the Desecrator', '', 'Legendary Creature — Rat Wizard', {
+                    power: '4', toughness: '2'
+                })
+            ]
+        };
+        const { front } = scryfallCardData({ ...flip, frame: '2003' });
+        expect(front.template).toBe('magic/Eighth/Flip');
+        expect([front.top.name, front.bottom.name])
+            .toEqual(['Nezumi Graverobber', 'Nighteyes the Desecrator']);
+        expect(scryfallCardData({ ...flip, frame: '2015' }).front.template)
+            .toBe('magic/M15/Flip');
+        const result = record({ ...flip, frame: '2003' });
+        expect(result.name).toBe('Nezumi Graverobber // Nighteyes the Desecrator');
+        expect(result.manaValue).toBe(2);
+        expect(result.color).toBe('b');
+        expect(result.power).toBe(2);
+        expect(result.rarity).toBe('uncommon');
+    });
+
     it('treats an adventure as part of its creature card', () => {
         const result = record({
             layout: 'adventure', rarity: 'rare', card_faces: [

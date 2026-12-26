@@ -3,7 +3,9 @@ export function getCardFaces(card) {
 }
 
 const subcardFields = new Set(['bottom', 'top', 'adventure']);
-const TOP_FIRST_TEMPLATES = new Set(['magic/M15/Aftermath']);
+const TOP_FIRST_TEMPLATES = new Set([
+    'magic/M15/Aftermath', 'magic/M15/Flip', 'magic/Eighth/Flip'
+]);
 
 export function getReadingOrderHalves(face) {
     if (TOP_FIRST_TEMPLATES.has(face.template)) return [face.top, face.bottom];

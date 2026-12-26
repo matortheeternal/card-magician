@@ -1,25 +1,9 @@
 import { encodeCanvas } from '../../../shared/canvasEncoding.js';
 import { newCanvas } from '../../../shared/imageUtils.js';
+import { drawRegion, loadBitmaps } from './artRegions.js';
 
 const HALF_ASPECT_RATIO = 404 / 280;
 const CENTER_ART_FRACTION = 50 / 454;
-
-function drawRegion(ctx, bitmap, left, width, height) {
-    const scale = Math.max(width / bitmap.width, height / bitmap.height);
-    const drawWidth = bitmap.width * scale;
-    const drawHeight = bitmap.height * scale;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(left, 0, width, height);
-    ctx.clip();
-    ctx.drawImage(bitmap, left + (width - drawWidth) / 2, (height - drawHeight) / 2,
-                  drawWidth, drawHeight);
-    ctx.restore();
-}
-
-async function loadBitmaps(images) {
-    return Promise.all(images.map(image => image && createImageBitmap(image)));
-}
 
 export default async function composeSplitArt(leftImage, rightImage, {
     halfAspectRatio = HALF_ASPECT_RATIO, centerImage

@@ -1,10 +1,5 @@
 import M15AlteredImporter from './M15AlteredImporter.js';
-import { BACK_CREDIT_FIELDS, onFace } from '../faceFields.js';
-
-const dfcFieldLocations = {
-    ...onFace('front', ['additional_credit_2', 'additional_credit_brush_2']),
-    ...BACK_CREDIT_FIELDS
-};
+import { DOUBLE_FACED_FIELD_LOCATIONS } from '../faceFields.js';
 
 export default class M15MainframeDFCImporter extends M15AlteredImporter {
     static expectedVersion = '2024-09-06';
@@ -15,7 +10,7 @@ export default class M15MainframeDFCImporter extends M15AlteredImporter {
     }
 
     get fieldLocations() {
-        return dfcFieldLocations;
+        return DOUBLE_FACED_FIELD_LOCATIONS;
     }
 
     async import() {

@@ -111,6 +111,26 @@ describe('card image records', () => {
         expect(mapOne(record('Bear', { art: boxes })).images).toBeUndefined();
     });
 
+    it('maps both halves of split and flip templates', () => {
+        const parts = { top: { name: 'Upper' }, bottom: { name: 'Lower' } };
+        const templates = ['magic/Eighth/Split', 'magic/Eighth/Flip', 'magic/M15/Flip'];
+        for (const template of templates) {
+            const { front } = mapOne(record(null, { template, parts }));
+            expect([front.top.name, front.bottom.name])
+                .withContext(template).toEqual(['Upper', 'Lower']);
+        }
+    });
+
+    it('leaves rarity off 2003 tokens and widens tall 2003 planeswalkers', () => {
+        const token = mapOne(record('Soldier', { template: 'magic/Eighth/Token' }));
+        const rulesText = ['+1: A', '0: B', '-1: C', '-2: D', '-3: E'].join('\n');
+        const walker = mapOne(record('Walker', {
+            template: 'magic/Eighth/Walker', fields: { rulesText }
+        }));
+        expect(token.front.rarity).toBeUndefined();
+        expect(walker.front.otherFrameOptions).toEqual({ tall: true });
+    });
+
     it('leaves rarity off tokens', () => {
         const { front } = mapOne(record('Soldier', { template: 'magic/M15/Token' }));
         expect(front.rarity).toBeUndefined();
