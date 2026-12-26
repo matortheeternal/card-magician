@@ -52,7 +52,8 @@ export default class PublishingSettings extends CardMagicianSettings {
     async loadState() {
         this.encryptionAvailable = await platform.isCredentialEncryptionAvailable();
         this.accounts = await platform.listConnectedAccounts();
-        this.hubs = (await platform.getStoredData(HUBS_STORAGE_KEY)) || [];
+        const storedHubs = await platform.getStoredData(HUBS_STORAGE_KEY);
+        this.hubs = Array.isArray(storedHubs) ? storedHubs : [];
         this.render();
     }
 
