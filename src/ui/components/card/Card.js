@@ -9,6 +9,7 @@ class Card extends HTMLElement {
     constructor() {
         super();
         this.finishInitializing = this.finishInitializing.bind(this);
+        this.finishRotating = this.finishRotating.bind(this);
     }
 
     connectedCallback() {
@@ -74,6 +75,7 @@ class Card extends HTMLElement {
 
     flip() {
         if (!this.canFlip) return;
+        this.clearRotation();
         if (this.classList.contains('flipping')) {
             this.classList.toggle('flipped');
             return;
@@ -101,17 +103,21 @@ class Card extends HTMLElement {
         }
 
         this.classList.add('rotating');
-
-        const onEnd = e => {
-            if (!(e.target instanceof Element) || e.propertyName !== 'transform') return;
-            this.classList.remove('rotating');
-            this.classList.toggle('rotated');
-            this.dispatchEvent(new CustomEvent('card-rotate-end', { bubbles: true }));
-            this.removeEventListener('transitionend', onEnd);
-        };
-
         this.dispatchEvent(new CustomEvent('card-rotate-start', { bubbles: true }));
-        this.addEventListener('transitionend', onEnd);
+        this.addEventListener('transitionend', this.finishRotating);
+    }
+
+    finishRotating(e) {
+        if (!(e.target instanceof Element) || e.propertyName !== 'transform') return;
+        this.classList.remove('rotating');
+        this.classList.toggle('rotated');
+        this.dispatchEvent(new CustomEvent('card-rotate-end', { bubbles: true }));
+        this.removeEventListener('transitionend', this.finishRotating);
+    }
+
+    clearRotation() {
+        this.removeEventListener('transitionend', this.finishRotating);
+        this.classList.remove('rotating', 'rotated');
     }
 }
 
