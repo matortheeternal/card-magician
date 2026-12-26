@@ -99,29 +99,29 @@ export default class ProjectPublishingSettings extends CardMagicianSettings {
         }, {
             id: 'netlifySiteName',
             label: L`Netlify Site Name`,
-            type: 'text',
+            type: 'input',
             hint: L`Published to https://<name>.netlify.app`
         }, {
             id: 'cfProjectName',
             label: L`Cloudflare Pages Project Name`,
-            type: 'text',
+            type: 'input',
             hint: L`Published to https://<name>.pages.dev`
         }, {
             id: 'ghOwner',
             label: L`GitHub Owner`,
-            type: 'text'
+            type: 'input'
         }, {
             id: 'ghRepo',
             label: L`GitHub Repository`,
-            type: 'text'
+            type: 'input'
         }, {
             id: 'ghSubpath',
             label: L`Dist Subpath`,
-            type: 'text'
+            type: 'input'
         }, {
             id: 'customBaseUrl',
             label: L`Base URL`,
-            type: 'text'
+            type: 'input'
         }, {
             id: 'hubType',
             label: L`Showcase Hub`,
@@ -135,15 +135,15 @@ export default class ProjectPublishingSettings extends CardMagicianSettings {
         }, {
             id: 'hubOwner',
             label: L`Hub GitHub Owner`,
-            type: 'text'
+            type: 'input'
         }, {
             id: 'hubRepo',
             label: L`Hub GitHub Repository`,
-            type: 'text'
+            type: 'input'
         }, {
             id: 'eggHubLocalPath',
             label: L`Local EggHub Repo Folder`,
-            type: 'text'
+            type: 'input'
         }];
     }
 

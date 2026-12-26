@@ -42,17 +42,17 @@ export default class VersionControlSettings extends CardMagicianSettings {
         return [{
             id: 'authorName',
             label: L`Author Name`,
-            type: 'text',
+            type: 'input',
             hint: L`Name recorded on saved checkpoints.`
         }, {
             id: 'authorEmail',
             label: L`Author Email`,
-            type: 'text',
+            type: 'input',
             hint: L`Email recorded on saved checkpoints.`
         }, {
             id: 'terminalPath',
             label: L`Terminal Executable (Optional)`,
-            type: 'text',
+            type: 'input',
             hint: L`Leave blank to use the system default terminal.`
         }, {
             id: 'ignoreDistByDefault',
