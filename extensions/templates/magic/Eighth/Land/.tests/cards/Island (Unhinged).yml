@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride: []
+  name: 'Island'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Basic Land'
+  subType: 'Island'
+  rulesText: ''
+  flavorText: ''
+  rarity: land
+  illustrator: 'John Avon'
+  autoCollectorNumber: '7'
+  collectorNumber: '137/140 Bad'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2004 Wizards of the Coast, Inc.'
+  showFooterOverrides: true
+  frame: unhinged
+notes: ''
+tags: []
+sequence: 7

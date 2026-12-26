@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride: []
+  name: 'Breeding Pool'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Land'
+  subType: 'Forest Island'
+  rulesText: ''
+  flavorText: ''
+  rarity: rare
+  illustrator: 'Rob Alexander'
+  autoCollectorNumber: '15'
+  collectorNumber: '4/12'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2004 Wizards of the Coast, Inc.'
+  showFooterOverrides: true
+  frame: unhinged
+notes: ''
+tags: []
+sequence: 15

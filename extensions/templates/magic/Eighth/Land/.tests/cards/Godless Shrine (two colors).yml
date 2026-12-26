@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride: []
+  name: 'Godless Shrine'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Land'
+  subType: 'Plains Swamp'
+  rulesText: ''
+  flavorText: ''
+  rarity: rare
+  illustrator: 'Rob Alexander'
+  autoCollectorNumber: '12'
+  collectorNumber: '1/12'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2009 Wizards of the Coast LLC'
+  showFooterOverrides: true
+  frame: zendikar
+notes: ''
+tags: []
+sequence: 12

@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride: []
+  name: 'Island'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Basic Land'
+  subType: 'Island'
+  rulesText: ''
+  flavorText: ''
+  rarity: land
+  illustrator: 'Jung Park'
+  autoCollectorNumber: '2'
+  collectorNumber: '235/249'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2009 Wizards of the Coast LLC'
+  showFooterOverrides: true
+  frame: zendikar
+notes: ''
+tags: []
+sequence: 2

@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride: []
+  name: 'Wastes'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Basic Land'
+  subType: ''
+  rulesText: ''
+  flavorText: ''
+  rarity: land
+  illustrator: 'Jason Felix'
+  autoCollectorNumber: '11'
+  collectorNumber: '12/12'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2009 Wizards of the Coast LLC'
+  showFooterOverrides: true
+  frame: zendikar
+notes: ''
+tags: []
+sequence: 11

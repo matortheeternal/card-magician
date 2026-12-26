@@ -1,0 +1,14 @@
+{
+  "id": "magic/Eighth/LandType",
+  "gameId": "magic",
+  "gameVersion": "^1.4",
+  "description": "Shows the supertype and subtype apart, for full-art lands with a symbol between them.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": {
+    "cardMagician": ">=1.3.0"
+  },
+  "dependencies": {
+    "magic/M15/Type": "^1.0"
+  }
+}

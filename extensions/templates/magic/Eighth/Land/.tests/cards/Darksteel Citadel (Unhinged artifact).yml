@@ -1,0 +1,28 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride: []
+  name: 'Darksteel Citadel'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Artifact Land'
+  subType: ''
+  rulesText: ''
+  flavorText: ''
+  rarity: common
+  illustrator: 'John Avon'
+  autoCollectorNumber: '16'
+  collectorNumber: '5/12'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2004 Wizards of the Coast, Inc.'
+  showFooterOverrides: true
+  frame: unhinged
+notes: ''
+tags: []
+sequence: 16

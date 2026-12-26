@@ -1,0 +1,34 @@
+front:
+  template: magic/Eighth/Land
+  colorOverride:
+    - w
+    - u
+    - b
+    - r
+    - g
+  name: 'City of Brass'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: 'Land'
+  subType: ''
+  rulesText: ''
+  flavorText: ''
+  rarity: rare
+  illustrator: 'Mark Tedin'
+  autoCollectorNumber: '13'
+  collectorNumber: '2/12'
+  setCode: ''
+  language: EN
+  legalText: '™ & © 1993–2009 Wizards of the Coast LLC'
+  showFooterOverrides: true
+  frame: zendikar
+  borderColor: white
+notes: ''
+tags: []
+sequence: 13

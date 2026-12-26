@@ -1,0 +1,87 @@
+module-container[module="Art"] {
+    width: 323px;
+    height: 377px;
+    margin: 5px 0 0 8.5px;
+}
+
+div.type-line {
+    height: 28px;
+    margin: 0;
+    padding: 0 16px 1px 18.9px;
+}
+
+module-container[render="renderSuperType"] {
+    flex: none;
+    width: 114px;
+}
+
+module-container[render="renderSubType"] {
+    position: absolute;
+    left: 216.6px;
+    width: 83px;
+
+    auto-fit-line {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+module-container[module="Rarity"] {
+    margin-left: auto;
+}
+
+footer {
+    margin-top: 16px;
+}
+
+module-container[module="Footer"][render="renderLegal"] {
+    margin-top: 1.5px;
+}
+
+.frame-unhinged {
+    .header {
+        height: 26.5px;
+        margin-top: -19.9px;
+        padding: 0 126.5px 0 121.5px;
+    }
+
+    module-container[module="Name"] {
+        padding: 0;
+        font-size: 23.1px;
+    }
+
+    module-container[module="Name"] auto-fit-line {
+        width: 100%;
+        text-align: center;
+    }
+
+    module-container[module="Art"] {
+        position: absolute;
+        top: 26px;
+        left: 26.5px;
+        width: 322px;
+        height: 442px;
+        margin: 0;
+    }
+
+    .type-line {
+        position: absolute;
+        top: 477.5px;
+        right: 30px;
+        height: 22px;
+        margin: 0;
+        padding: 0;
+    }
+
+    module-container[module="Type"] {
+        display: none;
+    }
+
+    footer {
+        margin-top: 442px;
+    }
+
+    module-container[module="Footer"][render="renderLegal"] {
+        margin-top: 1.9px;
+    }
+}
