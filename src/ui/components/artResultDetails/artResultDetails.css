@@ -43,7 +43,7 @@ cm-art-result-details {
         margin-inline-start: var(--sl-spacing-2x-small);
     }
 
-    footer {
+    > footer {
         display: flex;
         flex-wrap: wrap;
         gap: var(--sl-spacing-x-small);

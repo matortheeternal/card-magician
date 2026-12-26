@@ -1,17 +1,17 @@
 :is(cm-edit-project-color, cm-edit-cardskin-color) {
     display: block;
 
-    header {
+    > header {
         display: flex;
         align-items: center;
         gap: var(--sl-spacing-small);
     }
 
-    header .symbol-preview {
+    > header .symbol-preview {
         margin: 0 0 0 auto;
     }
 
-    header .preview-symbols {
+    > header .preview-symbols {
         margin-top: 0;
 
         abbr.sym {

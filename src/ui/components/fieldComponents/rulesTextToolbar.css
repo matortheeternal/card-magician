@@ -15,7 +15,7 @@ cm-rules-text-toolbar {
         }
     }
 
-    :is(button, select) {
+    > div > :is(button, select) {
         min-height: var(--sl-spacing-large);
         padding: 0 var(--sl-spacing-3x-small);
         color: var(--sl-color-neutral-0);
@@ -24,13 +24,13 @@ cm-rules-text-toolbar {
         cursor: pointer;
     }
 
-    select {
+    > div > select {
         border: 1px solid var(--sl-input-border-color);
         border-radius: var(--sl-input-border-radius-small);
         background: var(--sl-color-neutral-400);
     }
 
-    button {
+    > div > button {
         display: inline-grid;
         min-width: var(--sl-spacing-large);
         place-items: center;
@@ -38,22 +38,22 @@ cm-rules-text-toolbar {
         background: transparent;
     }
 
-    button:is(:hover, :focus-visible) {
+    > div > button:is(:hover, :focus-visible) {
         z-index: 1;
         scale: 1.15;
         filter: brightness(1.15);
     }
 
-    button > .short-label {
+    > div > button > .short-label {
         display: none;
     }
 
     @container (width < 28rem) {
-        button:has(> .short-label) > span {
+        > div > button:has(> .short-label) > span {
             display: none;
         }
 
-        button:has(> .short-label) > .short-label {
+        > div > button:has(> .short-label) > .short-label {
             display: inline;
         }
     }

@@ -44,7 +44,7 @@ cm-project-select {
         list-style: none;
     }
 
-    button {
+    > ul button {
         display: grid;
         grid-template-columns: 4rem minmax(0, 1fr);
         column-gap: var(--sl-spacing-medium);

@@ -31,7 +31,7 @@ cm-inspection-tiers {
         position: relative;
     }
 
-    header {
+    section > header {
         display: flex;
         align-items: center;
         min-height: calc(var(--sl-font-size-small) + 2 * var(--sl-spacing-x-small));
@@ -47,15 +47,15 @@ cm-inspection-tiers {
         min-width: max-content;
     }
 
-    header img {
+    section > header img {
         width: 1rem;
     }
 
-    header strong {
+    section > header strong {
         margin-right: auto;
     }
 
-    header sl-icon-button {
+    section > header sl-icon-button {
         font-size: var(--sl-font-size-small);
     }
 

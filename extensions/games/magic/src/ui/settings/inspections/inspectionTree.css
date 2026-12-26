@@ -30,7 +30,7 @@ cm-inspection-tree {
         font-size: var(--sl-font-size-small);
     }
 
-    sl-tree-item span {
+    sl-tree-item > span {
         flex: 1;
         min-width: 0;
         overflow: hidden;

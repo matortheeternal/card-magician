@@ -67,6 +67,6 @@ cm-loader .actions-container {
     justify-content: center;
 }
 
-cm-loader button {
+cm-loader .actions-container button {
     cursor: pointer;
 }

@@ -68,7 +68,7 @@ cm-tag-style-board {
         cursor: grab;
     }
 
-    button {
+    .tag-style-chip > button {
         border: 0;
         background: transparent;
         padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
@@ -78,7 +78,7 @@ cm-tag-style-board {
         cursor: pointer;
     }
 
-    button[aria-pressed="true"] {
+    .tag-style-chip > button[aria-pressed="true"] {
         text-decoration: underline;
         font-weight: var(--sl-font-weight-bold);
     }

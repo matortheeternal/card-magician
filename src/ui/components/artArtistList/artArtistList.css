@@ -12,14 +12,14 @@ cm-art-artist-list {
         list-style: none;
     }
 
-    header {
+    > ol > li > header {
         display: flex;
         align-items: baseline;
         gap: var(--sl-spacing-small);
         margin-block-end: var(--sl-spacing-x-small);
     }
 
-    header > small {
+    > ol > li > header > small {
         flex: 1;
     }
 

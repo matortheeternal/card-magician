@@ -65,7 +65,7 @@ cm-hotkey-settings {
         font-size: var(--sl-font-size-large);
     }
 
-    button {
+    :is(.shortcut-list, td:last-child) button {
         padding: var(--sl-spacing-2x-small);
         font: inherit;
         color: var(--sl-color-neutral-700);
@@ -76,12 +76,12 @@ cm-hotkey-settings {
     }
 
     [slot="trigger"][aria-expanded="true"],
-    button:hover,
-    button[aria-pressed="true"] {
+    :is(.shortcut-list, td:last-child) button:hover,
+    :is(.shortcut-list, td:last-child) button[aria-pressed="true"] {
         background: var(--sl-color-neutral-200);
     }
 
-    button[data-click-action="edit"] {
+    .shortcut-list > button[data-click-action="edit"] {
         display: inline-flex;
         gap: var(--sl-spacing-2x-small);
     }

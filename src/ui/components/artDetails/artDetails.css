@@ -36,18 +36,18 @@ cm-art-details {
         overflow-wrap: anywhere;
     }
 
-    footer,
-    footer > span {
+    > footer,
+    > footer > span {
         display: flex;
         flex-wrap: wrap;
         gap: var(--sl-spacing-x-small);
     }
 
-    footer {
+    > footer {
         margin-block: var(--sl-spacing-small);
     }
 
-    footer > span {
+    > footer > span {
         margin-inline-start: auto;
     }
 }

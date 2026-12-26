@@ -14,7 +14,7 @@ cm-statistics-cards {
         background: inherit;
     }
 
-    header {
+    > aside > header {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -25,7 +25,7 @@ cm-statistics-cards {
         background: inherit;
     }
 
-    header > div { min-width: 0; }
+    > aside > header > div { min-width: 0; }
 
     .no-content-message {
         display: flex;

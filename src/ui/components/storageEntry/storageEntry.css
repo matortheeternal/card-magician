@@ -8,7 +8,7 @@ cm-storage-entry {
     background: var(--sl-color-neutral-50);
     border-radius: var(--sl-border-radius-medium);
 
-    header {
+    > header {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;

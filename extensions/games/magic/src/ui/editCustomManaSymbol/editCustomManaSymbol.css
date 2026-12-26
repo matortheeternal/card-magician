@@ -7,17 +7,17 @@
     background: var(--sl-color-neutral-100);
     box-shadow: var(--sl-shadow-large);
 
-    header {
+    > header {
         padding-right: var(--sl-spacing-x-large);
     }
 
-    header sl-icon-button {
+    > header sl-icon-button {
         position: absolute;
         top: var(--sl-spacing-3x-small);
         right: var(--sl-spacing-3x-small);
     }
 
-    header sl-icon-button::part(base) {
+    > header sl-icon-button::part(base) {
         color: var(--sl-color-danger-600);
     }
 

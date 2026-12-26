@@ -1,7 +1,7 @@
 cm-card-picker {
     display: block;
 
-    label {
+    > label {
         display: block;
         margin-bottom: var(--sl-spacing-3x-small);
         font-size: var(--sl-font-size-small);

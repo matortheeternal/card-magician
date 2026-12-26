@@ -74,7 +74,7 @@ cm-appearance-settings {
         }
     }
 
-    footer {
+    form > footer {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
@@ -82,7 +82,7 @@ cm-appearance-settings {
         margin-top: var(--sl-spacing-small);
     }
 
-    output {
+    form > footer > output {
         color: var(--sl-color-danger-700);
     }
 }

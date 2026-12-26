@@ -132,7 +132,7 @@ cm-project-inspections:not([hidden]) {
     background: var(--cm-card-list-surface);
     font-size: var(--sl-font-size-small);
 
-    header {
+    > header {
         display: flex;
         align-items: center;
         gap: var(--sl-spacing-x-small);
@@ -145,7 +145,7 @@ cm-project-inspections:not([hidden]) {
         }
     }
 
-    output {
+    > header > output {
         flex: 1;
         color: var(--sl-color-neutral-600);
     }

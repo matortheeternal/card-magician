@@ -2,7 +2,7 @@ cm-template-field {
     display: grid;
     justify-items: start;
 
-    div {
+    > div {
         font-size: var(--sl-input-label-font-size-small);
     }
 

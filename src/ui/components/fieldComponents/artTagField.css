@@ -28,7 +28,7 @@ cm-art-tags {
             flex-basis: 100%;
         }
 
-        span {
+        > span {
             display: contents;
         }
     }

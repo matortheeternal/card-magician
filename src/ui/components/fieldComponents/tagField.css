@@ -109,7 +109,7 @@ cm-art-tags {
             display: contents;
         }
 
-        input {
+        > input {
             flex: 1 1 auto;
             font-family: inherit;
             font-size: inherit;

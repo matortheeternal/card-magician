@@ -68,7 +68,7 @@ cm-chart {
         flex-wrap: wrap;
     }
 
-    button {
+    :is(.stats-switch, .stats-legend, .stats-curve-controls) button {
         font: inherit;
         font-size: var(--sl-font-size-small);
         color: var(--sl-color-neutral-700);
@@ -79,13 +79,14 @@ cm-chart {
         cursor: pointer;
     }
 
-    button[aria-pressed="true"] {
+    :is(.stats-switch, .stats-legend, .stats-curve-controls) button[aria-pressed="true"] {
         background: var(--sl-color-primary-50);
         border-color: var(--sl-color-primary-500);
         color: var(--sl-color-neutral-1000);
     }
 
-    button:focus-visible, summary:focus-visible {
+    :is(.stats-switch, .stats-legend, .stats-curve-controls) button:focus-visible,
+    .stats-data > summary:focus-visible {
         outline: 2px solid var(--sl-color-primary-500);
         outline-offset: 3px;
     }
@@ -199,7 +200,7 @@ cm-chart {
         font-size: var(--sl-font-size-small);
     }
 
-    summary {
+    .stats-data > summary {
         cursor: pointer;
     }
 
