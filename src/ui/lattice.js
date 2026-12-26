@@ -33,16 +33,11 @@ import {
     register,
     registerIconLibrary,
     UrlIconLibrary
-} from 'lattice';
+} from '@lattice-elements/lattice';
 
 registerIconLibrary(
     'default',
     new UrlIconLibrary(name => `/assets/icons/${name}.svg`)
-);
-
-registerIconLibrary(
-    'app',
-    new UrlIconLibrary(name => `/icons/${name}.svg`)
 );
 
 register(

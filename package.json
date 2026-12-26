@@ -45,6 +45,7 @@
     "server": "node server/main.js"
   },
   "dependencies": {
+    "@lattice-elements/lattice": "file:../lattice",
     "codejar": "^4.3.0",
     "d3-array": "^3.2.5",
     "d3-scale": "^4.0.3",
@@ -55,7 +56,6 @@
     "fuzzysort": "^3.1.0",
     "highlight.js": "^11.11.1",
     "js-yaml": "^4.3.2",
-    "lattice": "file:../lattice",
     "lean-qr": "^2.7.4",
     "mtgrr": "^0.2.0",
     "notepack.io": "^3.0.1",

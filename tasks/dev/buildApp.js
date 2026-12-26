@@ -72,8 +72,8 @@ async function copyIcons({ outdir }) {
 
 async function buildCss({ minify, outdir }) {
     const main = [
-        'lattice/theme/lattice-light.css',
-        'lattice/theme/lattice-dark.css',
+        '@lattice-elements/lattice/theme/lattice-light.css',
+        '@lattice-elements/lattice/theme/lattice-dark.css',
         ...(await getSourceFiles(file => {
             return file.endsWith('.css') && file !== 'main.css';
         })).sort(),
