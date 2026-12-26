@@ -238,7 +238,7 @@ describe('Statistics', () => {
         activeProject.pack[0].count = 4;
         changed(activeProject, 'pack');
         await eventually(() => chart('creature-as-fan').data.total === 4);
-        statistics().querySelector('cm-pack-scale ltc-radio[value="6"] label').click();
+        statistics().querySelector('cm-pack-scale ltc-radio[value="6"]').click();
         await eventually(() => chart('creature-as-fan').data.total === 24);
         const scales = [
             ...statistics().querySelectorAll('cm-pack-scale ltc-radio-group')

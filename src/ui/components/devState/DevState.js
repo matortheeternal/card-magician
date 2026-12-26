@@ -103,10 +103,7 @@ export default class DevState extends ReactiveComponent {
         this.primaryButton.disabled = false;
         this.primaryButton.color = 'success';
         this.dismissButton.hidden = false;
-        const body = this.primaryButton
-            .querySelector(':scope > button > [data-slot="body"]')
-            ?? this.primaryButton;
-        body.textContent = 'Retry';
+        this.primaryButton.text = 'Retry';
     }
 
     async onWebSocketMessage(event) {

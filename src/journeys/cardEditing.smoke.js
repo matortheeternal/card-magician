@@ -366,7 +366,7 @@ describe('Card editing', () => {
                .toBe(field.tagsContainer.parentElement);
 
            const inherited = field.inheritedTagItems.querySelector('ltc-tag');
-           expect(inherited.textContent.trim()).toBe('draw');
+           expect(inherited.text).toBe('draw');
            await cmTest.click(inherited.querySelector('[data-slot="remove"]'));
            const dismiss = suggestion('modal').querySelector('[name="x-lg"]');
            await cmTest.click(dismiss);
@@ -822,7 +822,7 @@ describe('Card editing', () => {
         await setCardFields({ tags: ['gains-climbing'] }, { mode: CARD_PROPERTIES });
         const field = new FieldInteractor('tags', { mode: CARD_PROPERTIES }).fieldElement;
         const chip = () => [...field.tagsContainer.children]
-            .find(tag => tag.textContent.trim() === 'gains-climbing');
+            .find(tag => tag.text === 'gains-climbing');
         expect(chip().dataset.tagStyle).toBe('red');
 
         setClimbingTiers({ U: 'primary' });

@@ -34,8 +34,7 @@ function ownCheckbox(item) {
 }
 
 function expandAncestors(item) {
-    for (let parent = item.parentElement?.closest('ltc-tree-item'); parent;
-        parent = parent.parentElement?.closest('ltc-tree-item'))
+    for (let parent = item.parentTreeItem; parent; parent = parent.parentTreeItem)
         parent.expanded = true;
 }
 

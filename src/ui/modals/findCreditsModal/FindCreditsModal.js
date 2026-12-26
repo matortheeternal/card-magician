@@ -231,10 +231,7 @@ export default class FindCreditsModal extends Modal {
         this.summary.textContent = lines.join(' ');
         const count = this.chosen.length;
         this.applyButton.disabled = !count;
-        const body = this.applyButton
-            .querySelector(':scope > button > [data-slot="body"]')
-            ?? this.applyButton;
-        body.textContent = L`Apply to ${imageCountLabel(count)}`;
+        this.applyButton.text = L`Apply to ${imageCountLabel(count)}`;
     }
 
     apply() {

@@ -2,8 +2,7 @@ import { eventually } from '../testUtils.js';
 
 async function expandTreeItems(item) {
     const ancestors = [];
-    for (let parent = item.parentElement.closest('ltc-tree-item'); parent;
-        parent = parent.parentElement.closest('ltc-tree-item'))
+    for (let parent = item.parentTreeItem; parent; parent = parent.parentTreeItem)
         ancestors.unshift(parent);
     for (const ancestor of ancestors) {
         if (ancestor.expanded) continue;

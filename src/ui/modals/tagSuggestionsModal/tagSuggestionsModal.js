@@ -77,18 +77,11 @@ export default class TagSuggestionsModal extends Modal {
         this.updateApplyButton();
     }
 
-    setApplyLabel(text) {
-        const body = this.applyButton
-            .querySelector(':scope > button > [data-slot="body"]')
-            ?? this.applyButton;
-        body.textContent = text;
-    }
-
     showProgress(done, total) {
         this.progress.hidden = false;
         this.tree.hidden = true;
         this.applyButton.disabled = true;
-        this.setApplyLabel(L`Apply`);
+        this.applyButton.text = L`Apply`;
         this.progressBar.value = total ? (done / total) * 100 : 0;
         this.progressMessage.textContent = L`Reading ${done} of ${total} cards…`;
     }
@@ -101,7 +94,7 @@ export default class TagSuggestionsModal extends Modal {
     updateApplyButton() {
         const count = countAccepted(this.tree.decisions);
         this.applyButton.disabled = !count;
-        this.setApplyLabel(applyLabel(count));
+        this.applyButton.text = applyLabel(count);
     }
 
     async apply() {

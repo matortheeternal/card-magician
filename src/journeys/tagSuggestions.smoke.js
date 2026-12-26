@@ -66,7 +66,7 @@ describe('Tag suggestions', () => {
         await cmTest.eventually(() =>
             tagItem(modal, skipped).getAttribute('aria-selected') === 'false');
         const total = counts.reduce((sum, count) => sum + count, 0);
-        expect(modal.applyButton.textContent.trim()).toBe(`Add ${total - 1} tags`);
+        expect(modal.applyButton.text).toBe(`Add ${total - 1} tags`);
         await cmTest.click(modal.dismissCheckbox);
         await cmTest.click(modal.applyButton);
         await cmTest.eventually(() => !getActiveModal());

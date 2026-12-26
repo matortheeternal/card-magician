@@ -136,16 +136,10 @@ class CardForm extends ReactiveComponent {
     }
 
     renderFaceToggleLabels() {
-        const frontBody = this.toggleFrontButton.querySelector(
-            ':scope > button > [data-slot="body"]'
-        ) ?? this.toggleFrontButton;
-        const backBody = this.toggleBackButton.querySelector(
-            ':scope > button > [data-slot="body"]'
-        ) ?? this.toggleBackButton;
-        frontBody.textContent = Object.hasOwn(this.editorCard, 'front')
+        this.toggleFrontButton.text = Object.hasOwn(this.editorCard, 'front')
             ? L`Front`
             : L`Add front face`;
-        backBody.textContent = Object.hasOwn(this.editorCard, 'back')
+        this.toggleBackButton.text = Object.hasOwn(this.editorCard, 'back')
             ? L`Back`
             : L`Add back face`;
     }

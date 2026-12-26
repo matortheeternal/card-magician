@@ -32,11 +32,6 @@ const FORM_OPTIONS = {
 };
 let showDifferences = true;
 
-function setButtonLabel(button, label) {
-    const body = button.querySelector(':scope > button > [data-slot="body"]') ?? button;
-    body.textContent = label;
-}
-
 export default class ReminderTextsField extends FieldComponent {
     static tagName = 'cm-reminder-texts';
     eventKey = 'cm-reminders-change';
@@ -190,9 +185,9 @@ export default class ReminderTextsField extends FieldComponent {
     refreshHighlights() {
         const rows = [...this.list.children];
         this.diffButton.hidden = rows.length < 2;
-        setButtonLabel(
-            this.diffButton, showDifferences ? L`Hide differences` : L`Show differences`
-        );
+        this.diffButton.text = showDifferences
+            ? L`Hide differences`
+            : L`Show differences`;
         this.diffButton.setAttribute('aria-pressed', String(showDifferences));
         const seen = [];
         for (const row of rows) {
@@ -284,7 +279,7 @@ export default class ReminderTextsField extends FieldComponent {
         const replacing = mode === 'replace';
         const label = replacing ? L`Replace reminder` : L`Remove reminder`;
         this.dialog.label = label;
-        setButtonLabel(this.applyButton, label);
+        this.applyButton.text = label;
         this.applyButton.color = replacing ? 'primary' : 'danger';
         this.operation.label = replacing ? L`Replacement reminder`
             : L`Matching reminder text on cards`;

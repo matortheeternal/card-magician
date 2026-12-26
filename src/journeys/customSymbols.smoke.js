@@ -73,7 +73,7 @@ describe('Custom symbols', () => {
             .toEqual(['Type', 'Symbol']);
         expect(errorOf(typed).textContent).toContain('single character');
         const symbolInput = typed.querySelector('[field-id="symbol"] ltc-input');
-        expect(symbolInput.control.maxLength).toBe(1);
+        expect(symbolInput.maxlength).toBe(1);
     });
 
     it('registers symbols as they are edited and reports conflicts', async () => {

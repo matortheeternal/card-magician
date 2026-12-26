@@ -124,9 +124,7 @@ export default class TagField extends FieldComponent {
         const overflow = suggestions.length - INITIAL_SUGGESTION_LIMIT;
         toggle.hidden = overflow <= 0;
         toggle.setAttribute('aria-expanded', String(this.suggestionsExpanded));
-        const toggleBody = toggle.querySelector(':scope > button > [data-slot="body"]')
-            ?? toggle;
-        toggleBody.textContent = this.suggestionsExpanded
+        toggle.text = this.suggestionsExpanded
             ? L`Show fewer`
             : L`Show ${overflow} more`;
     }

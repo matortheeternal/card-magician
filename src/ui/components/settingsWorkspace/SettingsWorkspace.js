@@ -115,11 +115,9 @@ export default class SettingsWorkspace extends ReactiveComponent {
         this.activeNavItem?.deselect();
         this.activeNavItem = navItem;
         navItem.select();
-        for (let parent = navItem.parentElement.closest('ltc-tree-item');
-            parent;
-            parent = parent.parentElement.closest('ltc-tree-item'))
+        for (let parent = navItem.parentTreeItem; parent; parent = parent.parentTreeItem)
             parent.expanded = true;
-        this.title.textContent = navItem.getTextLabel();
+        this.title.textContent = navItem.text;
         this.contentContainer.replaceChildren(document.createElement(id));
         this.contentContainer.scrollTop = 0;
         window.activeGame?.config.set('lastSettingsTab', id);

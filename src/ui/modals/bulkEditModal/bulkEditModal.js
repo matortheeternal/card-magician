@@ -24,11 +24,6 @@ function affectedCards(changes) {
     return [...new Set(changes.map(change => change.card))];
 }
 
-function setButtonLabel(button, label) {
-    const body = button.querySelector(':scope > button > [data-slot="body"]') ?? button;
-    body.textContent = label;
-}
-
 export default class BulkEditModal extends Modal {
     static id = 'cm-bulk-edit-modal';
     title = L`Bulk Edit`;
@@ -173,7 +168,7 @@ export default class BulkEditModal extends Modal {
         this.form.hidden = true;
         this.review.hidden = false;
         this.backButton.hidden = false;
-        setButtonLabel(this.primaryButton, L`Apply changes`);
+        this.primaryButton.text = L`Apply changes`;
         const list = document.createDocumentFragment();
         for (const card of affected) {
             const row = document.createElement('li');
@@ -194,7 +189,7 @@ export default class BulkEditModal extends Modal {
         this.review.hidden = true;
         this.form.hidden = false;
         this.backButton.hidden = true;
-        setButtonLabel(this.primaryButton, L`Preview changes`);
+        this.primaryButton.text = L`Preview changes`;
         this.status.textContent = '';
         this.updateControls();
         if (focus) this.primaryButton.focus();

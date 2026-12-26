@@ -137,7 +137,7 @@ describe('Extensions browser', () => {
         expect([...roots].map(root => root.dataset.nodeKey))
             .toEqual(['template', 'cardpart']);
         const frame = results.querySelector('[data-extension-id="magic/frame"]');
-        const parentGroup = frame.parentElement.closest('ltc-tree-item');
+        const parentGroup = frame.parentTreeItem;
         expect(parentGroup.dataset.nodeKey).toBe('cardpart/magic');
         expect(frame.dataset.nodeKey).toBe('cardpart/magic/frame');
         expect(parentGroup.hasAttribute('expanded')).toBeTrue();

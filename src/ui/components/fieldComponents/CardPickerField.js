@@ -39,10 +39,7 @@ export default class CardPickerField extends FieldComponent {
 
     loadValue() {
         const name = this.value ?? '';
-        const body = this.chooseButton
-            .querySelector(':scope > button > [data-slot="body"]')
-            ?? this.chooseButton;
-        body.textContent = name || L`None`;
+        this.chooseButton.text = name || L`None`;
         this.chooseButton.classList.toggle('is-empty', !name);
         this.clearButton.hidden = !name;
     }

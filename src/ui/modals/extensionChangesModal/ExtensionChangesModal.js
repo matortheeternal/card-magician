@@ -76,10 +76,7 @@ export default class ExtensionChangesModal extends Modal {
 
     updateSelection() {
         const count = this.selectedChanges.length;
-        const body = this.applyButton
-            .querySelector(':scope > button > [data-slot="body"]')
-            ?? this.applyButton;
-        body.textContent = this.selectionLabel(count);
+        this.applyButton.text = this.selectionLabel(count);
         this.applyButton.disabled = this.applying || !count;
         this.updateSummary();
     }

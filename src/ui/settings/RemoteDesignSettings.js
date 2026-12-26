@@ -104,9 +104,7 @@ export default class RemoteDesignSettings extends CardMagicianSettings {
     syncStatus() {
         const running = Boolean(this.#status?.running);
         this.statusBadge.color = running ? 'success' : 'neutral';
-        const badgeBody = this.statusBadge.querySelector('[data-slot="body"]')
-            ?? this.statusBadge;
-        badgeBody.textContent = running ? L`Running` : L`Stopped`;
+        this.statusBadge.text = running ? L`Running` : L`Stopped`;
         this.serverUrlText.textContent = running
             ? L`Listening at ${this.#status.url}`
             : L`Start the server to open Card Magician from a phone or tablet.`;
