@@ -24,14 +24,6 @@ export function renderImageField() {
                         data-click-action="clearImage"
                     ><ltc-icon name="x-lg"></ltc-icon></ltc-button>
                 </ltc-tooltip>
-                <ltc-tooltip content="${esc(L`Edit popout`)}">
-                    <ltc-button
-                        variant="icon"
-                        class="popout-btn"
-                        aria-label="${esc(L`Edit popout`)}"
-                        data-click-action="editPopout"
-                    ><ltc-icon name="layers"></ltc-icon></ltc-button>
-                </ltc-tooltip>
                 <ltc-tooltip content="${esc(L`Crop image`)}">
                     <ltc-button
                         variant="icon"
@@ -39,14 +31,6 @@ export function renderImageField() {
                         aria-label="${esc(L`Crop image`)}"
                         data-click-action="cropImage"
                     ><ltc-icon name="scissors"></ltc-icon></ltc-button>
-                </ltc-tooltip>
-                <ltc-tooltip content="${esc(L`Discover art`)}">
-                    <ltc-button
-                        variant="icon"
-                        aria-label="${esc(L`Discover art`)}"
-                        data-click-action="discoverArt"
-                        hidden
-                    ><ltc-icon name="search"></ltc-icon></ltc-button>
                 </ltc-tooltip>
             </div>
             <ltc-tooltip content="${esc(L`Click to change image`)}">

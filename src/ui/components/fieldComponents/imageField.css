@@ -122,7 +122,3 @@ cm-image-select img.popout-preview {
     mask-repeat: no-repeat;
     mask-mode: luminance;
 }
-
-cm-image-select .popout-btn > button {
-    color: var(--ltc-color-primary-600);
-}

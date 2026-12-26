@@ -66,8 +66,7 @@ export default class ImageField extends FieldComponent {
             },
             selectImage: this.selectImage,
             cropImage: this.cropImage,
-            discoverArt: this.discoverArt,
-            editPopout: this.editPopout
+            discoverArt: this.discoverArt
         });
     }
 
@@ -95,16 +94,10 @@ export default class ImageField extends FieldComponent {
         if (!this.field || !this.model) return;
         this.innerHTML = `<label>${this.field.label}</label>\n` + renderImageField();
         this.cropButton.hidden = Boolean(this.field.disableCrop);
-        this.popoutButton.hidden = !this.supportsPopout;
         requestAnimationFrame(() => {
-            this.showDiscoverActions();
+            this.discoverButton.hidden = !this.usesArtLibrary;
             this.loadValue();
         });
-    }
-
-    showDiscoverActions() {
-        for (const action of this.discoverActions)
-            action.hidden = !this.usesArtLibrary;
     }
 
     inputValue(value) {
@@ -131,8 +124,8 @@ export default class ImageField extends FieldComponent {
         updatePopoutPreview(this.value, preview.querySelector('img.popout-preview'));
     }
 
-    get discoverActions() {
-        return this.querySelectorAll('[data-click-action="discoverArt"]');
+    get discoverButton() {
+        return this.querySelector('[data-click-action="discoverArt"]');
     }
 
     get artWorkspace() {
@@ -141,14 +134,6 @@ export default class ImageField extends FieldComponent {
 
     get cropButton() {
         return this.querySelector('.crop-btn');
-    }
-
-    get popoutButton() {
-        return this.querySelector('.popout-btn');
-    }
-
-    get supportsPopout() {
-        return this.field.role === 'art' && !this.field.disableCrop;
     }
 
     get aspectRatio() {
@@ -236,25 +221,15 @@ export default class ImageField extends FieldComponent {
         this.replaceImage(newValue);
     }
 
-    openArtEditor(event, tab) {
+    cropImage(event) {
+        if (this.field.disableCrop) return;
         event.stopPropagation();
         openModal('cm-crop-image-modal', {
             value: this.value.clone(),
             aspectRatio: this.field.aspectRatio,
-            tab,
             callback: edit => this.applyArtEdit(edit)
         });
         return true;
-    }
-
-    cropImage(event) {
-        if (this.field.disableCrop) return;
-        return this.openArtEditor(event, 'edit');
-    }
-
-    editPopout(event) {
-        if (!this.supportsPopout) return;
-        return this.openArtEditor(event, 'popout');
     }
 
     canDrop(event) {
