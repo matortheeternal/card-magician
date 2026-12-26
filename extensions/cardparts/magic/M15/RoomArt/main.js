@@ -8,7 +8,8 @@ export default class RoomArtModule extends ArtModule {
     bind(card, watch) {
         watch(card.bottom, ['colorIdentity', 'superType'],
               () => this.updateDefaultImage(card.bottom));
-        watch(card, ['artImage', 'activeFrame'], () => this.requestRender({ render: '*' }));
+        watch(card, ['artImage', 'activeFrame'],
+              () => this.requestRender({ render: '*' }));
     }
 
     fitCrop(crop, dimensions) {

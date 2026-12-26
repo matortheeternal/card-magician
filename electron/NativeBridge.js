@@ -16,7 +16,7 @@ import CredentialStore from './CredentialStore.js';
 import AuthService from './auth/AuthService.js';
 import GitService from './git/GitService.js';
 import PublishService from './publishing/PublishService.js';
-import { launchTerminal } from './git/launchTerminal.js';
+import { createDesktopOperations } from './desktopOperations.js';
 import { origin } from './ResourceServer.js';
 
 const fileOperations = [
@@ -183,47 +183,8 @@ export default class NativeBridge {
             updateRemoteServerConfig: changes => this.remoteServer.updateConfig(changes),
             startRemoteServer: () => this.remoteServer.start(),
             stopRemoteServer: () => this.remoteServer.stop(),
-            createRemotePairingCode: () => this.remoteServer.createPairingCode(),
-            isCredentialEncryptionAvailable: () => this.auth.isEncryptionAvailable(),
-            listConnectedAccounts: () => this.auth.listAccounts(),
-            connectAccountWithToken: (provider, token) =>
-                this.auth.connectWithToken(provider, token),
-            disconnectAccount: provider => this.auth.disconnect(provider),
-            startGitHubDeviceFlow: clientId => this.auth.startGitHubDeviceFlow(clientId),
-            pollGitHubDeviceFlow: (deviceCode, clientId) =>
-                this.auth.pollGitHubDeviceFlow(deviceCode, clientId),
-            startNetlifyLogin: clientId => this.auth.startNetlifyLogin(clientId),
-            getCloudflareTokenUrl: () => this.auth.getCloudflareTokenUrl(),
-            gitCheckAvailable: executable => this.git.checkAvailability(executable),
-            gitStatus: dir => this.git.getStatus(this.files.absolute(dir)),
-            gitInit: (dir, options) => this.git.init(this.files.absolute(dir), options),
-            gitSetRemote: (dir, url) => this.git.setRemote(this.files.absolute(dir), url),
-            gitCommit: (dir, options) =>
-                this.git.commit(this.files.absolute(dir), options),
-            gitFetch: dir => this.git.fetch(this.files.absolute(dir)),
-            gitSync: (dir, options) =>
-                this.git.sync(this.files.absolute(dir), options),
-            gitHistory: (dir, limit) =>
-                this.git.getHistory(this.files.absolute(dir), limit),
-            gitRestoreFile: (dir, hash, file) =>
-                this.git.restoreFile(this.files.absolute(dir), hash, file),
-            gitRestoreCheckpoint: (dir, hash) =>
-                this.git.restoreCheckpoint(this.files.absolute(dir), hash),
-            gitConflictVersions: (dir, file) =>
-                this.git.getConflictVersions(this.files.absolute(dir), file),
-            gitResolveConflict: (dir, file, choice) =>
-                this.git.resolveConflict(this.files.absolute(dir), file, choice),
-            gitUpdateIgnore: (dir, options) =>
-                this.git.updateGitIgnore(this.files.absolute(dir), options),
-            openTerminal: (dir, executable) =>
-                launchTerminal(this.files.absolute(dir), executable),
-            publishProject: options => this.publishing.publish({
-                ...options,
-                projectDir: this.files.absolute(options.projectDir)
-            }),
-            createCardYard: options => this.publishing.createCardYard(options),
-            getHubBuildStatus: options => this.publishing.getHubBuildStatus(options)
-        }, this.renderWorkerOperations());
+            createRemotePairingCode: () => this.remoteServer.createPairingCode()
+        }, createDesktopOperations(this), this.renderWorkerOperations());
 
         this.addTestOperations(operations);
         return operations;
