@@ -87,9 +87,7 @@ function isUserEditing() {
     const el = document.activeElement;
     if (!el) return false;
 
-    return el.tagName === 'SL-INPUT'
-        || el.tagName === 'SL-TEXTAREA'
-        || el.tagName === 'INPUT'
+    return el.tagName === 'INPUT'
         || el.tagName === 'TEXTAREA'
         || el.isContentEditable
         || userHasTextSelected();

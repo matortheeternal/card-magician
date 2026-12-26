@@ -27,9 +27,9 @@ Overlay clicks never dismiss dialogs. Escape and the close button still work.
 Titles and button labels have localized defaults and can be overridden.
 Messages are plain text and preserve line breaks.
 
-Requests display in order, one at a time. The service appends Shoelace dialogs
+Requests display in order, one at a time. The service appends Lattice dialogs
 to the document body above the modal manager's container, leaving its active
-modal intact. Shoelace handles focus trapping and restoration. Application
+modal intact. Lattice handles focus trapping and restoration. Application
 hotkeys pause while a service dialog is visible.
 
 `dialog.show(instance)` queues any `Dialog` subclass instance and resolves with

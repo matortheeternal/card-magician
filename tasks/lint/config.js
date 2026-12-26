@@ -50,7 +50,7 @@ export default [
             'src/**/*.js', 'extensions/games/magic/src/**/*.js',
             'extensions/cardparts/**/*.js', 'extensions/exporters/**/*.js'
         ],
-        rules: { 'agent/shoelace-icon-names': 'error' }
+        rules: { 'agent/icon-names': 'error' }
     },
     {
         files: ['**/*.test.js', '**/*.tests.js', '**/*.smoke.js'],

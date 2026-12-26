@@ -1,7 +1,7 @@
 const sortPriorityIcons = [1, 2, 3, 4, 5, 6, 7, 8, 9]
     .map(priority => `${priority}-circle-fill`);
 
-export const shoelaceIcons = [
+export const appIcons = [
     ...sortPriorityIcons,
     'align-center', 'align-middle', 'arrow-clockwise',
     'arrow-counterclockwise', 'arrow-down', 'arrow-left', 'arrow-left-right',

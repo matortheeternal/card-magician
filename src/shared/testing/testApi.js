@@ -2,7 +2,7 @@ import { eventually } from './testUtils.js';
 import { useGame } from './gameFixture.js';
 
 /**
- * Include the mouse events Shoelace uses to distinguish clicks from drags.
+ * Include the mouse events components use to distinguish clicks from drags.
  *
  * @param {HTMLElement | null} element
  * @return Promise<void>

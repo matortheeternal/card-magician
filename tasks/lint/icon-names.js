@@ -1,6 +1,6 @@
-import { shoelaceIcons } from '../dev/shoelaceIcons.js';
+import { appIcons } from '../dev/appIcons.js';
 
-const copiedIcons = new Set(shoelaceIcons);
+const copiedIcons = new Set(appIcons);
 const iconMarkupPattern = new RegExp(
     '<ltc-icon\\b(?![^>]*\\blibrary="(?!default")[^"]*")[^>]*?\\bname="([^"]*)"',
     'g'
@@ -99,7 +99,7 @@ export default {
         schema: [],
         messages: {
             missing: 'Icon "{{name}}" is not copied by the build. '
-                + 'Add it to tasks/dev/shoelaceIcons.js.'
+                + 'Add it to tasks/dev/appIcons.js.'
         }
     },
     create(context) {

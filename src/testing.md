@@ -105,7 +105,7 @@ would stop a user from making or keeping their work.
 ## What not to test
 - Presentation details such as pixel sizes, computed styles, and DOM structure, unless
   that detail is the bug being guarded.
-- Third-party components (Shoelace, D3) or the browser.
+- Third-party components (Lattice, D3) or the browser.
 - Internal call sequences through spies when the outcome itself can be observed.
 
 ## Reliability

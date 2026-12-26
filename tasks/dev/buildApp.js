@@ -2,7 +2,7 @@ import esbuild from 'esbuild';
 import fs from 'node:fs/promises';
 import path from 'path';
 import { getSourceFiles, getPlatformAliases } from './buildHelpers.js';
-import { shoelaceIcons } from './shoelaceIcons.js';
+import { appIcons } from './appIcons.js';
 import { thirdPartyNoticesPlugin } from './thirdPartyNoticesPlugin.js';
 
 function isApplicationCode(file) {
@@ -62,7 +62,7 @@ async function copyIcons({ outdir }) {
     await fs.rm(path.join(outdir, 'shoelace'), { recursive: true, force: true });
     await fs.rm(targetDir, { recursive: true, force: true });
     await fs.mkdir(targetDir, { recursive: true });
-    await Promise.all(shoelaceIcons.map(icon => {
+    await Promise.all(appIcons.map(icon => {
         return fs.copyFile(
             path.join(sourceDir, `${icon}.svg`),
             path.join(targetDir, `${icon}.svg`)
