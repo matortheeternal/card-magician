@@ -1,4 +1,5 @@
 import spotlightColor from './spotlightColor.js';
+import { hasLandColors, watermarkColors } from './watermarkColors.js';
 import { parseWatermarkStyle } from './watermarkStyle.js';
 
 export default class Watermark {
@@ -10,21 +11,11 @@ export default class Watermark {
 
     resolveWatermarkColors() {
         if (this.style.color) return [this.style.color];
-        const colors = this.card.colorIdentity?.colors || [];
-        if (colors.length !== 2 || this.card.colorIdentity?.hasAnyColorSource?.())
-            return [this.card.getCardColorKey?.() || 'c'];
-
-        const firstColor = colors[0].char;
-        const secondColor = colors[1].char;
-        const frame = this.card.activeFrame?.();
-        return frame?.getHybridOrder
-            ? frame.getHybridOrder(this.card, firstColor, secondColor)
-            : [firstColor, secondColor];
+        return watermarkColors(this.card);
     }
 
     resolveSpotlightColor(color) {
-        const land = Boolean(this.card.isLand?.() || this.card.colorIdentity?.isLand?.());
-        const options = { land, style: this.style.style };
+        const options = { land: hasLandColors(this.card), style: this.style.style };
         return spotlightColor(color, options);
     }
 

@@ -13,6 +13,7 @@
 import { symbolColors } from '../../FaceSymbol/src/symbolColors.js';
 import spotlightColor from './spotlightColor.js';
 import { DARK, LIGHT, NORMAL } from './styleIds.js';
+import { hasLandColors, watermarkColors } from './watermarkColors.js';
 
 export { DARK, LIGHT, NORMAL };
 
@@ -43,10 +44,6 @@ const CLASSIC_STYLES = {
 const DARK_M15_COLORS = new Set(['c']);
 const DARK_STANDARD_COLORS = new Set(['bl']);
 
-function isLand(card) {
-    return Boolean(card.isLand?.() || card.colorIdentity?.isLand?.());
-}
-
 /**
  * The color key of a watermark with a single color, including its
  * land suffix, or null for a hybrid watermark, which blends two colors.
@@ -59,7 +56,7 @@ export function watermarkColorKey(card) {
         && !card.colorIdentity?.hasAnyColorSource?.();
     if (isTwoColor) return null;
     const key = card.getCardColorKey?.() || 'c';
-    return isLand(card) ? `${key}l` : key;
+    return hasLandColors(card) ? `${key}l` : key;
 }
 
 /**
@@ -99,11 +96,15 @@ export function parseWatermarkStyle(value) {
     return { style: [DARK, LIGHT].includes(style) ? style : NORMAL, color };
 }
 
+const cardSwatch = style => card => watermarkColors(card).map(
+    color => spotlightColor(color, { land: hasLandColors(card), style })
+);
+
 const styleGroup = (style, name) => ({
     id: style,
     name,
     items: [
-        { id: `${style}/${AUTO}`, name: L`Auto` },
+        { id: `${style}/${AUTO}`, name: L`Auto`, swatchColor: cardSwatch(style) },
         ...symbolColors.map(({ id, c }) => ({
             id: `${style}/${id}`,
             name: id.toTitleCase(),

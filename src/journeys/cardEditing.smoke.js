@@ -194,6 +194,34 @@ describe('Card editing', () => {
            expectCardData((await readCardData(card)).front, { rulesText: expected });
        });
 
+    it('shows the icons automatic options compute and updates them', async () => {
+        const card = await createCard();
+        await setCardFields({ name: 'Test', manaCost: 'W' });
+        for (const fieldId of ['watermark', 'faceSymbol'])
+            new FieldInteractor(fieldId, { faceKey: 'front' }).addIfMissing();
+
+        const element = fieldId =>
+            new FieldInteractor(fieldId, { faceKey: 'front' }).fieldElement;
+        const showsIconOf = (fieldId, optionId) => {
+            const { imageUrl } = element(fieldId).field.options
+                .flatMap(option => option.items ?? option)
+                .find(option => option.id === optionId);
+            const icon = element(fieldId).querySelector('.ltc-select-display > img');
+            return icon?.getAttribute('src') === imageUrl;
+        };
+
+        await cmTest.eventually(() => showsIconOf('watermark', 'mana/w'));
+        expect(showsIconOf('faceSymbol', 'front_triangle')).toBeTrue();
+        await setCardFields({ manaCost: 'U' });
+        await cmTest.eventually(() => showsIconOf('watermark', 'mana/u'));
+
+        await toggleFace('back');
+        await setCardFields({ faceSymbol: 'night' }, { faceKey: 'back' });
+        await cmTest.eventually(() => showsIconOf('faceSymbol', 'day'));
+        await flushCard();
+        expect(card.front.faceSymbol).toBe('autodetect');
+    });
+
     it('auto-adds project reminders and configures multiline, existing, and stock text',
        async () => {
            const card = await createCard();

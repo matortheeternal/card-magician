@@ -111,9 +111,19 @@ describe('watermarkStyleOption', () => {
 
     it('shows a swatch of the tint of each color', () => {
         const [dark] = watermarkStyleOption().options.slice(1);
-        const [auto, white] = dark.items;
-        expect(auto.swatchColor).toBeUndefined();
+        const white = dark.items[1];
         expect(white.swatchColor).toBe(spotlightColor('w', { style: 'dark' }));
         expect(white.swatchColor).toMatch(/^#[0-9a-f]{6}$/);
+    });
+
+    it('shows a swatch of the colors the card tints its watermark with', () => {
+        const [auto] = watermarkStyleOption().options[1].items;
+        const tint = color => spotlightColor(color, { land: false, style: 'dark' });
+        const makeColored = (...colors) => ({
+            colorIdentity: { colors: colors.map(char => ({ char })) },
+            getCardColorKey: () => colors[0]
+        });
+        expect(auto.swatchColor(makeColored('u'))).toEqual([tint('u')]);
+        expect(auto.swatchColor(makeColored('w', 'b'))).toEqual([tint('w'), tint('b')]);
     });
 });

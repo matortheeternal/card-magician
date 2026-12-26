@@ -61,9 +61,14 @@ export default class StampModule extends CardMagicianModule {
     bind(card, watch) {
         watch(card, ['cardStamp', 'rarity'], () => this.updateStamp(card));
         watch(activeProject, ['defaultStamp', 'stampBehavior'],
-              () => this.updateStamp(card)
+              () => this.defaultStampChanged(card)
         );
         watch(activeGame.stamps, 'customKinds', () => this.stampsChanged(card));
+    }
+
+    async defaultStampChanged(card) {
+        changed(this.stampField);
+        await this.updateStamp(card);
     }
 
     async stampsChanged(card) {

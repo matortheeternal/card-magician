@@ -21,6 +21,11 @@ export function resolveOption(options, symbolId) {
         : findOption(options, symbolId, true);
 }
 
+export function getOtherFace(card) {
+    if (card.id === 'front') return card.parent().back;
+    if (card.id === 'back') return card.parent().front;
+}
+
 export function getFaceSymbolClass(option) {
     if (!option) return '';
     const id = option.res ? option.res.id : option.id;

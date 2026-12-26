@@ -1,5 +1,5 @@
 import makeSymbolOptions from './src/symbolOptions.js';
-import { getFaceSymbolClass, resolveOption } from './src/helpers.js';
+import { getFaceSymbolClass, getOtherFace, resolveOption } from './src/helpers.js';
 
 const L = localize('module-M15-face-symbol');
 
@@ -35,7 +35,16 @@ export default class FaceSymbolModule extends CardMagicianModule {
         this.requestRender();
     }
 
+    watchOtherFace(card, watch) {
+        const otherFace = getOtherFace(card);
+        if (!otherFace) return;
+        watch(otherFace, 'faceSymbol', ({ paths }) => {
+            if (paths) changed(card, 'parent');
+        });
+    }
+
     bind(card, watch) {
+        this.watchOtherFace(card, watch);
         watch(card, ['colorIdentity', 'superType', 'parent'],
               () => changed(this.faceSymbolField, '')
         );
