@@ -4,19 +4,21 @@ const L = localize('popout-editor');
 
 function toolButton(Tool) {
     return (
-        `<sl-tooltip content="${Tool.label}" placement="left">
-            <sl-icon-button name="${Tool.icon}" data-tool="${Tool.id}"
-                            label="${Tool.label}"></sl-icon-button>
-        </sl-tooltip>`
+        `<ltc-tooltip content="${Tool.label}" placement="left">
+            <ltc-button variant="icon" data-tool="${Tool.id}" aria-label="${Tool.label}">
+                <ltc-icon name="${Tool.icon}"></ltc-icon>
+            </ltc-button>
+        </ltc-tooltip>`
     );
 }
 
 function actionButton(action, icon, label) {
     return (
-        `<sl-tooltip content="${label}" placement="left">
-            <sl-icon-button name="${icon}" data-action="${action}"
-                            label="${label}"></sl-icon-button>
-        </sl-tooltip>`
+        `<ltc-tooltip content="${label}" placement="left">
+            <ltc-button variant="icon" data-action="${action}" aria-label="${label}">
+                <ltc-icon name="${icon}"></ltc-icon>
+            </ltc-button>
+        </ltc-tooltip>`
     );
 }
 

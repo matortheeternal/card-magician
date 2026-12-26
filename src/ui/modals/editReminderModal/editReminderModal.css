@@ -6,34 +6,34 @@ cm-edit-reminder-modal {
     }
 
     .modal-body {
-        gap: var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-medium);
     }
 
     .reminder-previews {
         h3 {
-            margin: 0 0 var(--sl-spacing-x-small);
-            font-size: var(--sl-font-size-small);
+            margin: 0 0 var(--ltc-spacing-x-small);
+            font-size: var(--ltc-font-size-small);
         }
 
         dl {
             display: grid;
-            gap: var(--sl-spacing-x-small);
+            gap: var(--ltc-spacing-x-small);
             margin: 0;
-            padding: var(--sl-spacing-small);
-            border: var(--sl-input-border-width) solid var(--sl-input-border-color);
-            border-radius: var(--sl-input-border-radius-small);
-            background: var(--sl-input-background-color);
+            padding: var(--ltc-spacing-small);
+            border: 1px solid var(--cm-field-border);
+            border-radius: var(--ltc-border-radius-small);
+            background: var(--cm-field-surface);
         }
 
         dt {
-            font-size: var(--sl-font-size-x-small);
-            font-weight: var(--sl-font-weight-semibold);
-            color: var(--sl-color-neutral-600);
+            font-size: var(--ltc-font-size-x-small);
+            font-weight: var(--ltc-font-weight-semibold);
+            color: var(--ltc-color-neutral-600);
         }
 
         dd {
-            margin: 0 0 var(--sl-spacing-2x-small);
-            font-size: var(--sl-input-font-size-small);
+            margin: 0 0 var(--ltc-spacing-2x-small);
+            font-size: var(--ltc-font-size-small);
             font-style: italic;
             white-space: pre-wrap;
 
@@ -43,8 +43,8 @@ cm-edit-reminder-modal {
 
             mark {
                 padding: 0 2px;
-                border-radius: var(--sl-border-radius-small);
-                background: var(--sl-color-primary-100);
+                border-radius: var(--ltc-border-radius-small);
+                background: var(--ltc-color-primary-100);
                 color: inherit;
             }
         }

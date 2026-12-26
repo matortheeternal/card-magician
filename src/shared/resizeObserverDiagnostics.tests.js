@@ -51,7 +51,7 @@ describe('ResizeObserver diagnostics', () => {
     it('identifies faces and fields inside shadow roots and measures recency', () => {
         const face = document.createElement('section');
         face.dataset.faceId = 'back';
-        const host = document.createElement('sl-textarea');
+        const host = document.createElement('cm-test-host');
         face.append(host);
         const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
         const input = document.createElement('textarea');
@@ -62,7 +62,7 @@ describe('ResizeObserver diagnostics', () => {
         receive(values, traced);
         scope.performance.now = () => 100;
         expect(diagnostics.snapshot().recent[0].targets)
-            .toBe('back / sl-textarea / textarea / flavorText: 365 × 0');
+            .toBe('back / cm-test-host / textarea / flavorText: 365 × 0');
         expect(diagnostics.snapshot().recent[0].ageMs).toBe(58);
     });
 

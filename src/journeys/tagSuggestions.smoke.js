@@ -101,7 +101,7 @@ describe('Tag suggestions', () => {
         expect([...shownCards]).toEqual([insight]);
 
         modal.scopeSelect.value = 'all';
-        modal.scopeSelect.dispatchEvent(new Event('sl-change', { bubbles: true }));
+        modal.scopeSelect.dispatchEvent(new Event('change', { bubbles: true }));
         expect(modal.isLoading).toBeTrue();
         await cmTest.eventually(() => !modal.isLoading);
         const allCards = new Set(modal.tree.groups.flatMap(group => group.cards));

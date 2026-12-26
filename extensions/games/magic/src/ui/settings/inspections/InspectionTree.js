@@ -16,10 +16,10 @@ function stopClick(event) {
 }
 
 function treeItem(title) {
-    const item = element('sl-tree-item');
+    const item = element('ltc-tree-item');
     const label = element('span', title);
     label.title = title;
-    const checkbox = element('sl-checkbox');
+    const checkbox = element('ltc-checkbox');
     checkbox.size = 'small';
     checkbox.setAttribute('aria-label', L`Enable ${title}`);
     checkbox.addEventListener('click', stopClick);
@@ -28,12 +28,14 @@ function treeItem(title) {
 }
 
 function ownCheckbox(item) {
-    return item.querySelector(':scope > sl-checkbox');
+    return item.querySelector(
+        ':scope > [data-slot="body"] > ltc-checkbox, :scope > ltc-checkbox'
+    );
 }
 
 function expandAncestors(item) {
-    for (let parent = item.parentElement; parent.tagName === 'SL-TREE-ITEM';
-        parent = parent.parentElement)
+    for (let parent = item.parentElement?.closest('ltc-tree-item'); parent;
+        parent = parent.parentElement?.closest('ltc-tree-item'))
         parent.expanded = true;
 }
 
@@ -48,28 +50,31 @@ export default class InspectionTree extends ReactiveComponent {
     }
 
     get filter() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get tree() {
-        return this.querySelector('sl-tree');
+        return this.querySelector('ltc-tree');
     }
 
     get leafItems() {
-        return this.tree.querySelectorAll('sl-tree-item[data-inspection-id]');
+        return this.tree.querySelectorAll('ltc-tree-item[data-inspection-id]');
     }
 
     get groupItems() {
-        return this.tree.querySelectorAll('sl-tree-item[data-group]');
+        return this.tree.querySelectorAll('ltc-tree-item[data-group]');
     }
 
     bind() {
-        this.filter.addEventListener('sl-input', () => this.filterChanged());
-        this.tree.addEventListener('sl-selection-change', event => {
+        this.filter.addEventListener('input', () => this.filterChanged());
+        this.tree.addEventListener('ltc-selection-change', event => {
             event.stopPropagation();
-            this.select(event.detail.selection[0]?.dataset.inspectionId);
+            this.select(event.detail.selection[0]);
         });
-        this.tree.addEventListener('sl-change', event => this.toggle(event.target));
+        this.tree.addEventListener('change', event => {
+            const checkbox = event.target.closest('ltc-checkbox');
+            if (checkbox) this.toggle(checkbox);
+        });
     }
 
     filterChanged() {
@@ -84,7 +89,7 @@ export default class InspectionTree extends ReactiveComponent {
     }
 
     toggle(checkbox) {
-        const ids = this.inspectionIdsIn(checkbox.closest('sl-tree-item'));
+        const ids = this.inspectionIdsIn(checkbox.closest('ltc-tree-item'));
         this.setEnabled(ids, checkbox.checked);
         this.emit('inspections-toggle', { ids, enabled: checkbox.checked });
     }
@@ -97,7 +102,7 @@ export default class InspectionTree extends ReactiveComponent {
 
     inspectionIdsIn(item) {
         if (item.dataset.inspectionId) return [item.dataset.inspectionId];
-        const leaves = item.querySelectorAll('sl-tree-item[data-inspection-id]');
+        const leaves = item.querySelectorAll('ltc-tree-item[data-inspection-id]');
         return Array.from(leaves, leaf => leaf.dataset.inspectionId);
     }
 
@@ -117,14 +122,14 @@ export default class InspectionTree extends ReactiveComponent {
 
     render() {
         const search = element('search');
-        const filter = element('sl-input');
+        const filter = element('ltc-input');
         filter.type = 'search';
         filter.size = 'small';
         filter.placeholder = L`Filter inspections`;
         filter.setAttribute('aria-label', L`Filter inspections`);
         search.append(filter);
-        const tree = element('sl-tree');
-        tree.selection = 'leaf';
+        const tree = element('ltc-tree');
+        tree.selectionMode = 'leaf';
         tree.setAttribute('aria-label', L`Inspections`);
         this.replaceChildren(search, tree);
         this.renderTree();
@@ -149,6 +154,7 @@ export default class InspectionTree extends ReactiveComponent {
         for (const title of groupPath(inspection))
             parent = this.groupItem(groups, title, parent);
         const leaf = treeItem(inspection.title);
+        leaf.value = inspection.id;
         leaf.dataset.inspectionId = inspection.id;
         leaf.selected = inspection.id === this.selectedId;
         parent.append(leaf);

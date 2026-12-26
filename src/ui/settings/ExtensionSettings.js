@@ -44,8 +44,8 @@ export default class ExtensionSettings extends CardMagicianSettings {
     loading = false;
 
     bind() {
-        this.on('sl-input', () => this.filterResults());
-        this.on('sl-change', () => this.filterResults());
+        this.on('input', () => this.filterResults());
+        this.on('change', () => this.filterResults());
         this.on('extension-selection-changed', () => this.showSelectedExtension());
         this.on('extension-results-changed', event => {
             this.showResultCount(event.detail);
@@ -267,33 +267,33 @@ export default class ExtensionSettings extends CardMagicianSettings {
     render() {
         this.innerHTML = `<div class="search-and-filters">
             <div class="extension-toolbar">
-                <sl-select class="extension-source" label="${L`Source`}" value="remote">
-                    <sl-option value="remote">${L`Remote`}</sl-option>
-                    <sl-option value="installed">${L`Installed`}</sl-option>
-                </sl-select>
-                <sl-input class="extension-search" clearable
+                <ltc-select class="extension-source" label="${L`Source`}" value="remote">
+                    <ltc-option value="remote">${L`Remote`}</ltc-option>
+                    <ltc-option value="installed">${L`Installed`}</ltc-option>
+                </ltc-select>
+                <ltc-input class="extension-search" clearable
                     label="${L`Search extensions`}"
                     placeholder="${L`Search ID, name, or author`}">
-                </sl-input>
-                <sl-select class="extension-state" label="${L`Show`}" value="all">
-                    <sl-option value="all">${L`All`}</sl-option>
-                    <sl-option value="out-of-date">${L`Out of date`}</sl-option>
-                    <sl-option value="not-installed">${L`Not installed`}</sl-option>
-                </sl-select>
-                <sl-button data-click-action="refresh" title="${L`Refresh`}">
-                    <sl-icon slot="prefix" name="arrow-clockwise"></sl-icon>
+                </ltc-input>
+                <ltc-select class="extension-state" label="${L`Show`}" value="all">
+                    <ltc-option value="all">${L`All`}</ltc-option>
+                    <ltc-option value="out-of-date">${L`Out of date`}</ltc-option>
+                    <ltc-option value="not-installed">${L`Not installed`}</ltc-option>
+                </ltc-select>
+                <ltc-button data-click-action="refresh" title="${L`Refresh`}">
+                    <ltc-icon data-slot="prefix" name="arrow-clockwise"></ltc-icon>
                     <span class="button-label">${L`Refresh`}</span>
-                </sl-button>
-                <sl-button data-click-action="install-package"
+                </ltc-button>
+                <ltc-button data-click-action="install-package"
                     title="${L`Install from file`}">
-                    <sl-icon slot="prefix" name="box-arrow-up"></sl-icon>
+                    <ltc-icon data-slot="prefix" name="box-arrow-up"></ltc-icon>
                     <span class="button-label">${L`Install from file`}</span>
-                </sl-button>
-                <sl-button data-click-action="review-updates" disabled
+                </ltc-button>
+                <ltc-button data-click-action="review-updates" disabled
                     title="${L`Update all`}">
-                    <sl-icon slot="prefix" name="download"></sl-icon>
+                    <ltc-icon data-slot="prefix" name="download"></ltc-icon>
                     <span class="button-label">${L`Update all`}</span>
-                </sl-button>
+                </ltc-button>
             </div>
         </div>
         <div class="extension-browser">
@@ -307,11 +307,11 @@ export default class ExtensionSettings extends CardMagicianSettings {
                 </footer>
             </section>
             <section class="extension-detail-pane">
-                <sl-button class="extension-back" variant="text" size="small"
+                <ltc-button class="extension-back" variant="text" size="small"
                     data-click-action="back">
-                    <sl-icon slot="prefix" name="arrow-left"></sl-icon>
+                    <ltc-icon data-slot="prefix" name="arrow-left"></ltc-icon>
                     ${L`Back`}
-                </sl-button>
+                </ltc-button>
                 <cm-extension-details aria-label="${L`Extension details`}">
                 </cm-extension-details>
             </section>

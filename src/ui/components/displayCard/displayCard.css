@@ -15,18 +15,18 @@ cm-display-card {
 
 cm-display-card {
     background-color: var(--cm-preview-surface);
-    padding: var(--sl-spacing-x-small);
+    padding: var(--ltc-spacing-x-small);
     overflow-y: auto;
-    min-width: calc(var(--card-width) + 2 * var(--sl-spacing-x-small));
+    min-width: calc(var(--card-width) + 2 * var(--ltc-spacing-x-small));
     flex: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
 }
 
 body.layout-desktop cm-display-card {
-    padding-right: calc(var(--sl-spacing-x-small) - var(--sl-spacing-2x-small));
-    min-width: calc(var(--card-width) + 2 * var(--sl-spacing-x-small) - var(--sl-spacing-2x-small));
+    padding-right: calc(var(--ltc-spacing-x-small) - var(--ltc-spacing-2x-small));
+    min-width: calc(var(--card-width) + 2 * var(--ltc-spacing-x-small) - var(--ltc-spacing-2x-small));
 }
 
 cm-display-card cm-card-properties,
@@ -39,7 +39,7 @@ cm-display-card .buttons-container {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: var(--sl-spacing-3x-small);
+    gap: var(--ltc-spacing-3x-small);
 }
 
 cm-display-card .card-viewport {

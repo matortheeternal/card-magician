@@ -61,10 +61,10 @@ export default class CustomWatermarkSettings extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Create and manage custom watermarks.`}
                 </p>
-                <sl-button data-click-action="addWatermark" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addWatermark" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Watermark`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class="items-container"></div>
             <div class="no-content-prompt">

@@ -14,7 +14,7 @@ export default class ColorAffinityField extends FieldComponent {
 
     static matches(field) { return field.type === 'color-affinity'; }
 
-    get buttons() { return this.querySelectorAll('sl-button[data-color]'); }
+    get buttons() { return this.querySelectorAll('ltc-button[data-color]'); }
 
     bind() {
         super.bind();
@@ -49,10 +49,10 @@ export default class ColorAffinityField extends FieldComponent {
 
     render() {
         const buttons = this.field.options.map(({ id, name, icon }) => `
-            <sl-button size="small" data-click-action="cycle" data-color="${esc(id)}"
+            <ltc-button size="small" data-click-action="cycle" data-color="${esc(id)}"
                        data-name="${esc(name)}">
                 <img src="${esc(icon)}" alt="" />
-            </sl-button>`).join('');
+            </ltc-button>`).join('');
         this.innerHTML = `
             <fieldset>
                 <legend>${this.field.label}</legend>

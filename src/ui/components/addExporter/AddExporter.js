@@ -32,7 +32,7 @@ export default class AddExporter extends ReactiveComponent {
     }
 
     async addExporter(event) {
-        const menuItem = event.target.closest('sl-menu-item');
+        const menuItem = event.target.closest('ltc-menu-item');
         const exporterId = menuItem?.value;
         if (!exporterId || Object.hasOwn(this.model, exporterId)) return;
 
@@ -56,7 +56,7 @@ export default class AddExporter extends ReactiveComponent {
 
     renderMenu() {
         return this.availableExporters.map(exporter => (
-            `<sl-menu-item
+            `<ltc-menu-item
                 value="${esc(exporter.id)}"
                 data-click-action="addExporter">
                 <div>
@@ -67,7 +67,7 @@ export default class AddExporter extends ReactiveComponent {
                         ${escapeHTML(exporter.description || '')}
                     </small>
                 </div>
-            </sl-menu-item>`
+            </ltc-menu-item>`
         )).join('');
     }
 
@@ -77,18 +77,18 @@ export default class AddExporter extends ReactiveComponent {
             ? L`All available exporters have been added.`
             : '';
         this.innerHTML = (
-            `<sl-dropdown placement="bottom-end" hoist>
-                <sl-button
-                    slot="trigger"
-                    variant="primary"
+            `<ltc-dropdown placement="bottom-end">
+                <ltc-button
+                    data-slot="trigger"
+                    color="primary"
                     caret
                     ${disabled ? 'disabled' : ''}
                     title="${esc(title)}">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add exporter`}
-                </sl-button>
-                <sl-menu>${this.renderMenu()}</sl-menu>
-            </sl-dropdown>
+                </ltc-button>
+                <ltc-menu>${this.renderMenu()}</ltc-menu>
+            </ltc-dropdown>
             ${this.error ? `<p role="alert">${escapeHTML(this.error)}</p>` : ''}`
         );
     }

@@ -31,8 +31,10 @@ function cardRecord(imagePath, png) {
 
 async function chooseDestination(label) {
     const button = await eventually(() => {
-        const buttons = document.querySelectorAll('sl-dialog.service-dialog sl-button');
-        return [...buttons].find(button => button.textContent === label);
+        const buttons = document.querySelectorAll(
+            'ltc-dialog.service-dialog [data-slot="footer"] ltc-button'
+        );
+        return [...buttons].find(button => button.textContent.trim() === label);
     });
     button.click();
 }

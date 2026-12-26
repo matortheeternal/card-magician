@@ -2,7 +2,7 @@ cm-inspection-exceptions {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
 
     ul {
         width: 45em;
@@ -10,8 +10,8 @@ cm-inspection-exceptions {
         margin: 0;
         padding: 0;
         list-style: none;
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-border-radius-medium);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
     }
 
     ul:empty {
@@ -21,9 +21,9 @@ cm-inspection-exceptions {
     li {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-small);
-        padding: var(--sl-spacing-2x-small) var(--sl-spacing-small);
-        background: var(--sl-color-neutral-100);
+        gap: var(--ltc-spacing-small);
+        padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
+        background: var(--ltc-color-neutral-100);
     }
 
     li:first-child {
@@ -37,49 +37,49 @@ cm-inspection-exceptions {
     }
 
     li + li {
-        border-top: 1px solid var(--sl-input-border-color);
+        border-top: 1px solid var(--cm-field-border);
     }
 
-    sl-select {
+    ltc-select {
         flex: 1;
         min-width: 0;
     }
 
-    sl-input {
+    ltc-input {
         width: 9rem;
     }
 
-    sl-icon-button {
-        color: var(--sl-color-danger-600);
+    > ul > li > ltc-button[variant="icon"] {
+        color: var(--ltc-color-danger-600);
     }
 
     > ul > li > [role="group"] {
         display: flex;
         flex-shrink: 0;
-        gap: var(--sl-spacing-3x-small);
+        gap: var(--ltc-spacing-3x-small);
     }
 
     > ul > li > [role="group"] > button {
         display: flex;
-        padding: var(--sl-spacing-3x-small);
+        padding: var(--ltc-spacing-3x-small);
         border: 1px solid transparent;
-        border-radius: var(--sl-border-radius-medium);
+        border-radius: var(--ltc-border-radius-medium);
         background: transparent;
         cursor: pointer;
     }
 
     > ul > li > [role="group"] > button:hover {
-        background: var(--sl-color-neutral-200);
+        background: var(--ltc-color-neutral-200);
     }
 
     > ul > li > [role="group"] > button:focus-visible {
-        outline: var(--sl-focus-ring);
-        outline-offset: var(--sl-focus-ring-offset);
+        outline: var(--ltc-focus-ring);
+        outline-offset: var(--ltc-focus-ring-offset);
     }
 
     > ul > li > [role="group"] > button[aria-pressed="true"] {
-        border-color: var(--sl-input-border-color);
-        background: var(--sl-color-neutral-0);
+        border-color: var(--cm-field-border);
+        background: var(--ltc-color-neutral-0);
     }
 
     > ul > li > [role="group"] > button[aria-pressed="false"] img {

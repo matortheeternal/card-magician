@@ -26,7 +26,7 @@ function offeredGames(driver) {
         startScreen.querySelector('[data-click-action="newProject"]')?.click();
         const select = startScreen.querySelector('cm-game-select');
         if (!select) return null;
-        return [...select.querySelectorAll('sl-option')].map(option => option.value);
+        return [...select.querySelectorAll('ltc-option')].map(option => option.value);
     })()`);
 }
 
@@ -34,7 +34,6 @@ function installFromModal(driver) {
     return driver.evaluate(`(async () => {
         const modal = document.querySelector('cm-install-package-modal');
         if (!modal) return false;
-        await modal.applyButton.updateComplete;
         if (modal.applyButton.disabled) return false;
         modal.applyButton.click();
         return true;

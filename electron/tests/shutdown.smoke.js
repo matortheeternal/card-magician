@@ -56,7 +56,7 @@ async function requestClose(driver, menu) {
     await driver.evaluate(`(() => {
         const file = [...document.querySelectorAll('title-bar-menu')]
             .find(element => element.menu.id === 'file');
-        [...file.querySelectorAll('sl-menu-item')]
+        [...file.querySelectorAll('ltc-menu-item')]
             .find(item => item.value === 'Exit').click();
     })()`);
 }

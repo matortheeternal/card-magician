@@ -74,7 +74,7 @@ describe('ProjectStats drawer', () => {
 
     it('defers refresh while its tab panel is inactive and refreshes on activate',
        async () => {
-           const panel = document.createElement('sl-tab-panel');
+           const panel = document.createElement('ltc-view');
            panel.active = false;
            const stats = document.createElement('cm-project-stats');
            panel.append(stats);

@@ -30,8 +30,10 @@ export default class EditCustomWatermark extends window.ReactiveComponent {
 
     render() {
         this.innerHTML = (
-            `<sl-icon-button name="x-lg" label="${L`Delete watermark`}"
-                data-click-action="deleteWatermark"></sl-icon-button>
+            `<ltc-button variant="icon" aria-label="${L`Delete watermark`}"
+                data-click-action="deleteWatermark">
+                <ltc-icon name="x-lg"></ltc-icon>
+            </ltc-button>
             <form-field field-id="image"></form-field>
             <section class="watermark-settings">
                 <form-field field-id="name"></form-field>

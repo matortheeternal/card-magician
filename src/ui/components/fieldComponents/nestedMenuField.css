@@ -1,41 +1,46 @@
 cm-nested-menu {
-    sl-button[slot="trigger"]::part(base) {
-        border: var(--sl-input-border-width) solid var(--sl-input-border-color);
-        background: var(--sl-input-background-color);
-        color: var(--sl-input-color);
-        font-size: var(--sl-input-font-size-small);
+    .nested-menu-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    sl-button[slot="trigger"]:hover::part(base) {
-        border-color: var(--sl-input-border-color-hover);
-        background: var(--sl-input-background-color-hover);
-        color: var(--sl-input-color-hover);
+    .nested-menu-icon[hidden] {
+        display: none;
     }
 
-    sl-button[slot="trigger"]:focus-within::part(base),
-    sl-dropdown[open] > sl-button[slot="trigger"]::part(base) {
-        border-color: var(--sl-input-border-color-focus);
-        background: var(--sl-input-background-color-focus);
-        color: var(--sl-input-color-focus);
-        outline: none;
-        box-shadow: 0 0 0 var(--sl-focus-ring-width) var(--sl-input-focus-ring-color);
+    .nested-menu-icon img.icon {
+        max-height: 20px;
+        max-width: 28px;
     }
-}
 
-.has-icons > sl-dropdown.select-like sl-menu-item::part(prefix) {
-    width: 32px;
-    justify-content: center;
-}
+    ltc-select.has-icons ltc-menu-item > img[data-slot="prefix"],
+    ltc-select.has-icons ltc-option > img[data-slot="prefix"] {
+        width: 32px;
+        object-fit: contain;
+    }
 
-sl-dropdown.select-like img.icon {
-    max-height: 24px;
-    max-width: 32px;
-}
+    ltc-select.has-icons ltc-menu-item > .swatch[data-slot="prefix"],
+    ltc-select.has-icons ltc-option > .swatch[data-slot="prefix"] {
+        margin-inline: 7px;
+    }
 
-sl-dropdown.select-like .icon.swatch {
-    box-sizing: border-box;
-    width: 18px;
-    height: 18px;
-    border: 2px solid var(--sl-color-neutral-300);
-    border-radius: var(--sl-border-radius-small);
+    ltc-select.has-icons ltc-menu-item:not(:has(> [data-slot="prefix"])) > [data-slot="body"],
+    ltc-select.has-icons ltc-option:not(:has(> [data-slot="prefix"])) > [data-slot="body"] {
+        padding-inline-start: calc(32px + var(--ltc-spacing-x-small));
+    }
+
+    img.icon {
+        max-height: 24px;
+        max-width: 32px;
+    }
+
+    .icon.swatch {
+        display: inline-block;
+        box-sizing: border-box;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--ltc-color-neutral-300);
+        border-radius: var(--ltc-border-radius-small);
+    }
 }

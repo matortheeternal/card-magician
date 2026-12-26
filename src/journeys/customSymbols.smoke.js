@@ -6,9 +6,9 @@ import {
 const SETTINGS_ID = 'cm-custom-symbol-settings';
 
 function typeInto(editor, fieldId, value) {
-    const input = editor.querySelector(`form-field[field-id="${fieldId}"] sl-input`);
+    const input = editor.querySelector(`form-field[field-id="${fieldId}"] ltc-input`);
     input.value = value;
-    input.dispatchEvent(new CustomEvent('sl-input', { bubbles: true }));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 function errorOf(editor) {
@@ -26,9 +26,9 @@ function editorsIn(settings) {
 async function addSymbol(settings, kind) {
     const count = editorsIn(settings).length;
     const dropdown = settings.querySelector('.add-symbol');
-    await cmTest.click(dropdown.querySelector('sl-button'));
+    await cmTest.click(dropdown.querySelector('ltc-button'));
     await eventually(() => dropdown.open);
-    await cmTest.click(dropdown.querySelector(`sl-menu-item[value="${kind}"]`));
+    await cmTest.click(dropdown.querySelector(`ltc-menu-item[value="${kind}"]`));
     const editor = await eventually(() => editorsIn(settings)[count]);
     await eventually(() => !errorOf(editor).hidden);
     return editor;
@@ -62,7 +62,7 @@ describe('Custom symbols', () => {
     });
 
     it('adds each kind from the menu with its own editor', async () => {
-        const menuItems = settings.querySelectorAll('.add-symbol sl-menu-item');
+        const menuItems = settings.querySelectorAll('.add-symbol ltc-menu-item');
         expect([...menuItems].map(item => item.value)).toEqual(['manaType', 'nonMana']);
         const typed = await addSymbol(settings, 'manaType');
         const nonMana = await addSymbol(settings, 'nonMana');
@@ -72,8 +72,8 @@ describe('Custom symbols', () => {
         expect([typed, nonMana].map(editor => editor.symbol.name))
             .toEqual(['Type', 'Symbol']);
         expect(errorOf(typed).textContent).toContain('single character');
-        const symbolInput = typed.querySelector('[field-id="symbol"] sl-input');
-        expect(symbolInput.maxlength).toBe(1);
+        const symbolInput = typed.querySelector('[field-id="symbol"] ltc-input');
+        expect(symbolInput.control.maxLength).toBe(1);
     });
 
     it('registers symbols as they are edited and reports conflicts', async () => {

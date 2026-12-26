@@ -63,9 +63,9 @@ export default class EditSlot extends ReactiveComponent {
 
     render() {
         this.innerHTML = (
-            `<sl-tooltip content="${L`Remove Slot`}">
-                <sl-icon name="x-lg" data-click-action="removeSlot"></sl-icon>
-            </sl-tooltip>
+            `<ltc-tooltip content="${L`Remove Slot`}">
+                <ltc-icon name="x-lg" data-click-action="removeSlot"></ltc-icon>
+            </ltc-tooltip>
             <form-group>
                 <form-field field-id="label"></form-field>
                 <form-field field-id="count"></form-field>

@@ -13,7 +13,7 @@ export default class InstallPackageModal extends ExtensionChangesModal {
 
     bind() {
         super.bind();
-        this.availabilityFilter?.addEventListener('sl-change', () => {
+        this.availabilityFilter?.addEventListener('change', () => {
             this.updateAvailabilityFilter();
         });
         this.updateAvailabilityFilter();
@@ -60,10 +60,10 @@ export default class InstallPackageModal extends ExtensionChangesModal {
     renderHeader() {
         return (
             `<div class="summary-counts" aria-live="polite"></div>
-            <sl-checkbox data-hide-unavailable
+            <ltc-checkbox data-hide-unavailable
                 ${this.hideUnavailable ? 'checked' : ''}>
                 ${L`Hide unavailable`}
-            </sl-checkbox>`
+            </ltc-checkbox>`
         );
     }
 

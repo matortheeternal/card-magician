@@ -19,16 +19,16 @@ export default class InputField extends FieldComponent {
     }
 
     setModelAndField(model, field) {
-        this.eventKey = field.eventKey ?? 'sl-input';
+        this.eventKey = field.eventKey ?? 'input';
         super.setModelAndField(model, field);
     }
 
     get input() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get inspectionButton() {
-        return this.input.querySelector('sl-icon-button[slot="suffix"]');
+        return this.input.querySelector('ltc-button[data-slot="suffix"]');
     }
 
     setInspectionFindings(findings) {
@@ -37,13 +37,18 @@ export default class InputField extends FieldComponent {
     }
 
     createInspectionButton() {
-        const icon = document.createElement('sl-icon-button');
-        icon.slot = 'suffix';
+        const button = document.createElement('ltc-button');
+        button.variant = 'icon';
+        button.dataset.slot = 'suffix';
+        button.setAttribute('aria-label', L`Inspection warning`);
+        button.setAttribute('aria-haspopup', 'dialog');
+        const icon = document.createElement('ltc-icon');
         icon.name = 'exclamation-triangle';
-        icon.label = L`Inspection warning`;
-        icon.setAttribute('aria-haspopup', 'dialog');
-        this.input.append(icon);
-        return icon;
+        button.append(icon);
+        const container = this.input.querySelector(':scope > .ltc-input-box')
+            ?? this.input;
+        container.append(button);
+        return button;
     }
 
     renderInspectionWarning() {
@@ -53,13 +58,13 @@ export default class InputField extends FieldComponent {
             this.inspectionButton?.remove();
             return;
         }
-        const icon = this.inspectionButton ?? this.createInspectionButton();
-        markInspectionTarget(icon, findings);
+        const button = this.inspectionButton ?? this.createInspectionButton();
+        markInspectionTarget(button, findings);
     }
 
     render() {
         this.innerHTML = (
-            `<sl-input
+            `<ltc-input
               size="small"
               name="${esc(this.field.id)}"
               label="${esc(this.field.label)}"
@@ -67,7 +72,7 @@ export default class InputField extends FieldComponent {
               autocomplete="off"
               type="${this.field.inputType || 'text'}"
               ${maxLengthAttribute(this.field)}
-            ></sl-input>`
+            ></ltc-input>`
         );
         this.loadValue();
         this.renderInspectionWarning();

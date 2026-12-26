@@ -16,19 +16,21 @@ const SEVERITIES = {
 };
 
 function tierOption([value, label]) {
-    const option = element('sl-option', label);
+    const option = element('ltc-option', label);
     option.value = value;
     return option;
 }
 
 function searchButton(label) {
-    const button = element('sl-icon-button');
-    button.name = 'search';
-    button.label = label;
+    const button = element('ltc-button');
+    button.variant = 'icon';
+    button.setAttribute('aria-label', label);
     button.dataset.clickAction = 'search';
-    const tooltip = element('sl-tooltip');
+    const icon = element('ltc-icon');
+    icon.name = 'search';
+    button.append(icon);
+    const tooltip = element('ltc-tooltip');
     tooltip.content = label;
-    tooltip.hoist = true;
     tooltip.append(button);
     return tooltip;
 }
@@ -44,7 +46,10 @@ export default class InspectionTiers extends ReactiveComponent {
     }
 
     bind() {
-        this.on('sl-change', event => this.changeTier(event.target));
+        this.on('change', event => {
+            const select = event.target.closest('ltc-select');
+            if (select) this.changeTier(select);
+        });
         this.handleEvents('click', {
             search: event => this.emit('inspection-search', {
                 color: event.target.closest('[data-color]').dataset.color
@@ -77,9 +82,8 @@ export default class InspectionTiers extends ReactiveComponent {
         heading.append(colorIcon(color), element('strong', name));
         if (!isCustom)
             heading.append(searchButton(L`Search Scryfall for ${name} ${this.cards}`));
-        const select = element('sl-select');
+        const select = element('ltc-select');
         select.size = 'small';
-        select.hoist = true;
         select.setAttribute('aria-label', L`${name} tier`);
         select.append(...Object.entries(TIERS).map(tierOption));
         select.value = this.tierOf(color);

@@ -45,8 +45,8 @@ export default class FloatingStatus extends ReactiveComponent {
         this.classList.remove('hidden');
         this.innerHTML = [
             (this.state.icon === 'spinner'
-                ? `<sl-spinner></sl-spinner>`
-                : `<sl-icon name="${esc(this.state.icon)}"></sl-icon>`),
+                ? `<ltc-icon library="core" name="spinner"></ltc-icon>`
+                : `<ltc-icon name="${esc(this.state.icon)}"></ltc-icon>`),
             `<span>${escapeHTML(this.state.message)}</span>`
         ].join('\n');
         if (this.state.complete)

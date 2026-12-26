@@ -18,24 +18,26 @@ export default class FilterGroup extends ReactiveComponent {
     bind() {
         this.handleEvents('click', {
             selectPreset: event => {
-                const query = event.target.dataset.query;
+                const button = event.target.closest('ltc-button');
+                if (!button) return;
+                const query = button.dataset.query;
                 const oldSelected = this.selected.slice();
-                if (event.target.hasAttribute('outline')) {
-                    const targetVariant = event.target.getAttribute('variant');
-                    const queryToRemove = targetVariant === 'danger'
+                if (button.getAttribute('variant') === 'outline') {
+                    const targetColor = button.getAttribute('color');
+                    const queryToRemove = targetColor === 'danger'
                         ? negate(query)
                         : query;
                     this.selected.remove(queryToRemove);
-                    event.target.removeAttribute('outline');
-                    event.target.removeAttribute('variant');
+                    button.removeAttribute('variant');
+                    button.removeAttribute('color');
                     this.emit('cm-select-preset', oldSelected);
                     return;
                 }
                 if (!this.model.allowMultiple) this.clear();
                 this.selected.push(event.ctrlKey ? negate(query) : query);
-                event.target.setAttribute('outline', '');
-                const variant = event.ctrlKey ? 'danger' : 'success';
-                event.target.setAttribute('variant', variant);
+                button.setAttribute('variant', 'outline');
+                const color = event.ctrlKey ? 'danger' : 'success';
+                button.setAttribute('color', color);
                 this.emit('cm-select-preset', oldSelected);
             }
         });
@@ -69,7 +71,7 @@ export default class FilterGroup extends ReactiveComponent {
 
     renderOptions() {
         for (const option of this.options) {
-            const btn = document.createElement('sl-button');
+            const btn = document.createElement('ltc-button');
             btn.setAttribute('size', 'small');
             btn.setAttribute('pill', '');
             btn.textContent = option.label || option.symbol;
@@ -90,10 +92,10 @@ export default class FilterGroup extends ReactiveComponent {
 
     clear() {
         this.selected = [];
-        const buttons = this.querySelectorAll('sl-button[data-query]');
+        const buttons = this.querySelectorAll('ltc-button[data-query]');
         for (const button of buttons) {
-            button.removeAttribute('outline');
             button.removeAttribute('variant');
+            button.removeAttribute('color');
         }
     }
 }

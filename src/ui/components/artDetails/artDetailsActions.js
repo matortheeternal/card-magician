@@ -6,15 +6,17 @@ import { createCardsLabel } from '../artLibraryView/artMenus.js';
 const L = localize('art-details');
 
 function renderIconButton(action, icon, label) {
-    return `<sl-tooltip content="${esc(label)}">
-        <sl-icon-button name="${icon}" label="${esc(label)}"
-            data-click-action="${action}"></sl-icon-button>
-    </sl-tooltip>`;
+    return `<ltc-tooltip content="${esc(label)}">
+        <ltc-button variant="icon" aria-label="${esc(label)}"
+            data-click-action="${action}">
+            <ltc-icon name="${icon}"></ltc-icon>
+        </ltc-button>
+    </ltc-tooltip>`;
 }
 
 function renderButton(action, label, variant) {
-    return `<sl-button size="medium" outline variant="${variant}"
-        data-click-action="${action}">${label}</sl-button>`;
+    return `<ltc-button size="medium" variant="outline" color="${variant}"
+        data-click-action="${action}">${label}</ltc-button>`;
 }
 
 function imageToolButtons(asset) {

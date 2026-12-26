@@ -2,35 +2,29 @@ cm-inspection-tree {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    border-inline-end: 1px solid var(--sl-input-border-color);
+    border-inline-end: 1px solid var(--cm-field-border);
     background: var(--cm-workspace);
 
     search {
-        padding: var(--sl-spacing-small);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        padding: var(--ltc-spacing-small);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
-    sl-tree {
+    ltc-tree {
         overflow: auto;
-        padding-block: var(--sl-spacing-2x-small);
-        --indent-size: var(--sl-spacing-small);
+        padding-block: var(--ltc-spacing-2x-small);
+        --tree-indent: var(--ltc-spacing-small);
     }
 
-    sl-tree-item::part(expand-button) {
-        width: var(--sl-spacing-small);
-        height: var(--sl-spacing-small);
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
+    ltc-tree-item > [data-slot="body"] {
+        display: flex;
+        align-items: center;
+        gap: var(--ltc-spacing-x-small);
+        padding-inline-end: var(--ltc-spacing-small);
+        font-size: var(--ltc-font-size-small);
     }
 
-    sl-tree-item::part(label) {
-        flex: 1;
-        min-width: 0;
-        gap: var(--sl-spacing-x-small);
-        padding-inline-end: var(--sl-spacing-small);
-        font-size: var(--sl-font-size-small);
-    }
-
-    sl-tree-item > span {
+    ltc-tree-item > [data-slot="body"] > span {
         flex: 1;
         min-width: 0;
         overflow: hidden;
@@ -38,17 +32,17 @@ cm-inspection-tree {
         white-space: nowrap;
     }
 
-    sl-checkbox::part(label) {
-        display: none;
+    ltc-tree-item > [data-slot="body"] > ltc-checkbox > label {
+        gap: 0;
     }
 }
 
 @media (max-width: 780px) {
     cm-inspection-tree {
         border-inline-end: 0;
-        border-bottom: 1px solid var(--sl-input-border-color);
+        border-bottom: 1px solid var(--cm-field-border);
 
-        sl-tree {
+        ltc-tree {
             max-height: 15rem;
         }
     }

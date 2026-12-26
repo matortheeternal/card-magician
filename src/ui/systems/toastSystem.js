@@ -34,9 +34,11 @@ function createToast(message, variant, duration) {
     toast.dataset.variant = variant;
     toast.setAttribute('role', variant === 'danger' ? 'alert' : 'status');
     toast.innerHTML = `
-        <sl-icon name="${esc(icon)}" aria-hidden="true"></sl-icon>
+        <ltc-icon name="${esc(icon)}" aria-hidden="true"></ltc-icon>
         <span>${escapeHTML(String(message))}</span>
-        <sl-icon-button name="x-lg" label="${esc(L`Dismiss`)}"></sl-icon-button>`;
+        <ltc-button variant="icon" aria-label="${esc(L`Dismiss`)}">
+            <ltc-icon name="x-lg"></ltc-icon>
+        </ltc-button>`;
 
     let timer = null;
     const dismiss = () => {
@@ -46,7 +48,7 @@ function createToast(message, variant, duration) {
     const schedule = () => {
         if (duration > 0) timer = setTimeout(dismiss, duration);
     };
-    toast.querySelector('sl-icon-button').addEventListener('click', dismiss);
+    toast.querySelector('ltc-button[variant="icon"]').addEventListener('click', dismiss);
     toast.addEventListener('mouseenter', () => clearTimeout(timer));
     toast.addEventListener('mouseleave', schedule);
     schedule();

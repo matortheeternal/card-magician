@@ -2,6 +2,6 @@ form-group[group-id="frame-options"] {
     grid-template-columns: 1fr;
 }
 
-sl-input::part(input) {
+ltc-input > .ltc-input-box > input {
     width: 20px;
 }

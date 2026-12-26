@@ -1,43 +1,46 @@
 const L = localize('errors-dropdown');
 
 export default (
-    `<sl-dropdown skidding="-5" placement="bottom-start" hoist>
-        <sl-button
-            slot="trigger"
+    `<ltc-dropdown skidding="-5" placement="bottom-start">
+        <ltc-button
+            data-slot="trigger"
             size="small"
             class="errors-button"
             title="${L`No issues`}"
             data-click-action="showErrors"
         >
-            <sl-icon slot="prefix" name="check-circle"></sl-icon>
+            <ltc-icon data-slot="prefix" name="check-circle"></ltc-icon>
             <span class="button-label">${L`No issues`}</span>
-        </sl-button>
-        <div class="dropdown">
-            <sl-tab-group>
-                <sl-tab slot="nav" panel="errors">${L`Errors`}</sl-tab>
-                <sl-tab slot="nav" panel="warnings">${L`Warnings`}</sl-tab>
-                <div slot="nav" class="actions">
-                    <sl-button
+        </ltc-button>
+        <div class="dropdown" ltc-scope>
+            <div class="dropdown-header">
+                <ltc-tabs publish="errors-dropdown">
+                    <ltc-tab value="errors" active>${L`Errors`}</ltc-tab>
+                    <ltc-tab value="warnings">${L`Warnings`}</ltc-tab>
+                </ltc-tabs>
+                <div class="actions">
+                    <ltc-button
                         size="small"
                         data-click-action="copyAll"
-                    >Copy</sl-button>
-                    <sl-button
+                    >Copy</ltc-button>
+                    <ltc-button
                         size="small"
                         data-click-action="clearAll"
-                    >Clear</sl-button>
+                    >Clear</ltc-button>
                 </div>
-
-                <sl-tab-panel name="errors">
+            </div>
+            <ltc-router subscribe="errors-dropdown">
+                <ltc-view value="errors" active>
                     <div class="no-content-prompt">
                         <h2>${L`No errors reported.`}</h2>
                     </div>
-                </sl-tab-panel>
-                <sl-tab-panel name="warnings">
+                </ltc-view>
+                <ltc-view value="warnings">
                     <div class="no-content-prompt">
                         <h2>${L`No warnings reported.`}</h2>
                     </div>
-                </sl-tab-panel>
-            </sl-tab-group>
+                </ltc-view>
+            </ltc-router>
         </div>
-    </sl-dropdown>`
+    </ltc-dropdown>`
 );

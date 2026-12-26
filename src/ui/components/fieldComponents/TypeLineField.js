@@ -41,7 +41,7 @@ export default class TypeLineField extends FieldComponent {
     get assistance() { return window.activeGame?.typeLineAssistance ?? null; }
     get superTypeField() { return this.field?.superTypeField ?? 'superType'; }
     get subTypeField() { return this.field?.subTypeField ?? 'subType'; }
-    get input() { return this.querySelector('sl-input'); }
+    get input() { return this.querySelector('ltc-input'); }
     get bar() { return this.querySelector('.type-line-bar'); }
 
     get fieldIds() {
@@ -49,7 +49,7 @@ export default class TypeLineField extends FieldComponent {
     }
 
     get inspectionButton() {
-        return this.input?.querySelector('sl-icon-button[slot="suffix"]');
+        return this.input?.querySelector('ltc-button[data-slot="suffix"]');
     }
 
     get value() {
@@ -89,8 +89,8 @@ export default class TypeLineField extends FieldComponent {
     }
 
     bind() {
-        this.on('sl-input', () => this.handleInput());
-        this.on('sl-clear', () => this.handleClear());
+        this.on('input', () => this.handleInput());
+        this.on('ltc-clear', () => this.handleClear());
         this.addEventListener('focusin', () => this.openBar());
         this.addEventListener('focusout', () => this.scheduleClose());
         this.addEventListener('keydown', event => this.handleKeyDown(event));
@@ -104,13 +104,17 @@ export default class TypeLineField extends FieldComponent {
     }
 
     createInspectionButton() {
-        const icon = document.createElement('sl-icon-button');
-        icon.slot = 'suffix';
+        const button = document.createElement('ltc-button');
+        button.variant = 'icon';
+        button.dataset.slot = 'suffix';
+        button.setAttribute('aria-label', L`Inspection warning`);
+        button.setAttribute('aria-haspopup', 'dialog');
+        const icon = document.createElement('ltc-icon');
         icon.name = 'exclamation-triangle';
-        icon.label = L`Inspection warning`;
-        icon.setAttribute('aria-haspopup', 'dialog');
-        this.input.append(icon);
-        return icon;
+        button.append(icon);
+        (this.input.querySelector(':scope > .ltc-input-box') ?? this.input)
+            .append(button);
+        return button;
     }
 
     renderInspectionWarning() {
@@ -121,8 +125,8 @@ export default class TypeLineField extends FieldComponent {
             this.inspectionButton?.remove();
             return;
         }
-        const icon = this.inspectionButton ?? this.createInspectionButton();
-        markInspectionTarget(icon, findings);
+        const button = this.inspectionButton ?? this.createInspectionButton();
+        markInspectionTarget(button, findings);
     }
 
     formatValue({ superType, subType }) {
@@ -138,14 +142,14 @@ export default class TypeLineField extends FieldComponent {
     render() {
         if (!this.model || !this.field) return;
         this.innerHTML = (
-            `<sl-input
+            `<ltc-input
                 size="small"
                 clearable
                 name="${esc(this.field.id)}"
                 label="${esc(this.field.label)}"
                 placeholder="${esc(this.field.placeholder || '')}"
                 autocomplete="off"
-            ></sl-input>
+            ></ltc-input>
             <div class="type-line-bar" hidden></div>`
         );
         this.loadValue();

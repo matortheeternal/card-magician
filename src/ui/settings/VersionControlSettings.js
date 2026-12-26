@@ -102,12 +102,12 @@ export default class VersionControlSettings extends CardMagicianSettings {
             <h3>${L`Git Engine`}</h3>
             <p class="text-muted">${L`Git is required for version control features.`}</p>
             <div style="display:flex;gap:0.5rem">
-                <sl-button variant="primary" size="small" data-click-action="installGit">
+                <ltc-button color="primary" size="small" data-click-action="installGit">
                     ${L`Install Git`}
-                </sl-button>
-                <sl-button size="small" outline data-click-action="recheckGit">
+                </ltc-button>
+                <ltc-button size="small" variant="outline" data-click-action="recheckGit">
                     ${L`Check Again`}
-                </sl-button>
+                </ltc-button>
             </div>
         </section>`;
     }

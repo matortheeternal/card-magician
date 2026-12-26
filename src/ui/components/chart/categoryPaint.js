@@ -2,7 +2,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const percentage = offset => `${Number((offset * 100).toFixed(6))}%`;
 
 export function seriesColor(color) {
-    if (!color) return 'var(--sl-color-primary-600)';
+    if (!color) return 'var(--ltc-color-primary-600)';
     return `color-mix(in srgb, ${color}, black var(--cm-chart-shade))`;
 }
 

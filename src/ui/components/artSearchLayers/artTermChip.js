@@ -37,13 +37,13 @@ function renderImage(url) {
 }
 
 export function renderTermChip(term) {
-    return `<sl-tag size="small" pill variant="${termVariant(term)}"
+    return `<ltc-tag size="small" pill color="${termVariant(term)}"
         title="${esc(term.query)}">
         ${term.images.map(renderImage).join('')}
         <span>${escapeHTML(termLabel(term))}</span>
-    </sl-tag>`;
+    </ltc-tag>`;
 }
 
 export function renderPlainChip(query) {
-    return `<sl-tag size="small" pill>${escapeHTML(query)}</sl-tag>`;
+    return `<ltc-tag size="small" pill>${escapeHTML(query)}</ltc-tag>`;
 }

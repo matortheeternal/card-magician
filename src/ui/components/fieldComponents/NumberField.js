@@ -1,5 +1,5 @@
 import FieldComponent from './FieldComponent.js';
-import { esc } from '../../../shared/htmlUtils.js';
+import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 export default class NumberField extends FieldComponent {
@@ -10,12 +10,15 @@ export default class NumberField extends FieldComponent {
     }
 
     get input() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     render() {
+        const helpText = this.field.description
+            ? `<span data-slot="help-text">${escapeHTML(this.field.description)}</span>`
+            : '';
         this.innerHTML = `
-            <sl-input
+            <ltc-input
                 size="small"
                 type="number"
                 value="${esc(this.value ?? '')}"
@@ -24,8 +27,7 @@ export default class NumberField extends FieldComponent {
                 step="${esc(this.field.step ?? '1')}"
                 placeholder="${esc(this.field.placeholder || '')}"
                 label="${esc(this.field.label || '')}"
-                help-text="${esc(this.field.description || '')}"
-            ></sl-input>
+            >${helpText}</ltc-input>
         `;
         this.loadValue();
     }

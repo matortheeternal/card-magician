@@ -18,10 +18,10 @@ function renderPackage({ name, version, copyrights }, index) {
                 <small class="text-muted">${escapeHTML(version ?? '')}</small>
                 ${copyrights.map(renderCopyright).join('')}
             </div>
-            <sl-button size="small" data-click-action="toggleLicense">
-                <sl-icon slot="prefix" name="file-text"></sl-icon>
+            <ltc-button size="small" data-click-action="toggleLicense">
+                <ltc-icon data-slot="prefix" name="file-text"></ltc-icon>
                 ${L`License`}
-            </sl-button>
+            </ltc-button>
             <pre hidden></pre>
         </li>`
     );
@@ -33,18 +33,22 @@ export default class LicenseModal extends Modal {
 
     renderBody() {
         return (
-            `<sl-tab-group>
-                <sl-tab slot="nav" panel="card-magician">Card Magician</sl-tab>
-                <sl-tab slot="nav" panel="third-party">${L`Third-party software`}</sl-tab>
-                <sl-tab-panel name="card-magician">
-                    <pre>${escapeHTML(licenseText)}</pre>
-                </sl-tab-panel>
-                <sl-tab-panel name="third-party">
-                    <p class="text-muted">${escapeHTML(L`Card Magician includes the
-                        following open source software.`)}</p>
-                    <ul>${thirdPartyPackages.map(renderPackage).join('')}</ul>
-                </sl-tab-panel>
-            </sl-tab-group>`
+            `<div ltc-scope>
+                <ltc-tabs publish="license-tabs">
+                    <ltc-tab value="card-magician" active>Card Magician</ltc-tab>
+                    <ltc-tab value="third-party">${L`Third-party software`}</ltc-tab>
+                </ltc-tabs>
+                <ltc-router subscribe="license-tabs">
+                    <ltc-view value="card-magician" active>
+                        <pre>${escapeHTML(licenseText)}</pre>
+                    </ltc-view>
+                    <ltc-view value="third-party">
+                        <p class="text-muted">${escapeHTML(L`Card Magician includes the
+                            following open source software.`)}</p>
+                        <ul>${thirdPartyPackages.map(renderPackage).join('')}</ul>
+                    </ltc-view>
+                </ltc-router>
+            </div>`
         );
     }
 
@@ -62,7 +66,7 @@ export default class LicenseModal extends Modal {
     }
 
     renderActions() {
-        return `<sl-button data-click-action="close">${L`Close`}</sl-button>`;
+        return `<ltc-button data-click-action="close">${L`Close`}</ltc-button>`;
     }
 }
 

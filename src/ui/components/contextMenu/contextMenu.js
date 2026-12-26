@@ -24,26 +24,31 @@ export default class ContextMenu extends ReactiveComponent {
     }
 
     get popup() {
-        return this.querySelector('sl-popup');
+        return this.querySelector('ltc-popup');
+    }
+
+    get popupBody() {
+        return this.popup.querySelector(':scope > [popover] > [data-slot="body"]')
+            ?? this.popup;
     }
 
     get firstMenuItem() {
-        return this.popup.querySelector('sl-menu-item');
+        return this.popup.querySelector('ltc-menu-item');
     }
 
     bind() {
-        this.on('sl-select', event => this.onSelect(event));
+        this.on('ltc-select', event => this.onSelect(event));
         this.on('keydown', event => this.onKeyDown(event));
         this.on('contextmenu', event => event.preventDefault());
     }
 
     async open(menu, x, y) {
         this.close();
-        this.popup.replaceChildren(this.#renderer.render(menu));
+        this.popupBody.replaceChildren(this.#renderer.render(menu));
         this.popup.anchor = pointAnchor(x, y);
         this.popup.active = true;
         document.addEventListener('pointerdown', this.onDocumentPointerDown, true);
-        await this.popup.updateComplete;
+        await Promise.resolve();
         this.firstMenuItem?.focus();
     }
 
@@ -51,7 +56,7 @@ export default class ContextMenu extends ReactiveComponent {
         document.removeEventListener('pointerdown', this.onDocumentPointerDown, true);
         if (!this.popup?.active) return;
         this.popup.active = false;
-        this.popup.replaceChildren();
+        this.popupBody.replaceChildren();
     }
 
     onSelect(event) {
@@ -72,8 +77,8 @@ export default class ContextMenu extends ReactiveComponent {
 
     render() {
         this.innerHTML = (
-            `<sl-popup placement="bottom-start" strategy="fixed" flip shift
-                shift-padding="8"></sl-popup>`
+            `<ltc-popup placement="bottom-start" flip shift
+                shift-padding="8"></ltc-popup>`
         );
     }
 }

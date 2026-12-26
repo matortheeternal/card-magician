@@ -27,8 +27,9 @@ export function hasMenuIcon(option) {
  */
 export function menuPrefixIcon(option) {
     if (option?.imageUrl)
-        return `<img class="icon" slot="prefix" src="${option.imageUrl}" />`;
+        return `<img class="icon" data-slot="prefix" src="${option.imageUrl}" />`;
     const color = swatchColor(option);
     if (!color) return '';
-    return `<span class="icon swatch" slot="prefix" style="background: ${color}"></span>`;
+    return `<span class="icon swatch" data-slot="prefix" `
+        + `style="background: ${color}"></span>`;
 }

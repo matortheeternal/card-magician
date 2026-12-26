@@ -136,10 +136,16 @@ class CardForm extends ReactiveComponent {
     }
 
     renderFaceToggleLabels() {
-        this.toggleFrontButton.textContent = Object.hasOwn(this.editorCard, 'front')
+        const frontBody = this.toggleFrontButton.querySelector(
+            ':scope > button > [data-slot="body"]'
+        ) ?? this.toggleFrontButton;
+        const backBody = this.toggleBackButton.querySelector(
+            ':scope > button > [data-slot="body"]'
+        ) ?? this.toggleBackButton;
+        frontBody.textContent = Object.hasOwn(this.editorCard, 'front')
             ? L`Front`
             : L`Add front face`;
-        this.toggleBackButton.textContent = Object.hasOwn(this.editorCard, 'back')
+        backBody.textContent = Object.hasOwn(this.editorCard, 'back')
             ? L`Back`
             : L`Add back face`;
     }
@@ -205,8 +211,8 @@ class CardForm extends ReactiveComponent {
         const backSection = this.querySelector(`div.face-back`);
         frontSection.hidden = faceId !== 'front';
         backSection.hidden = faceId === 'front';
-        this.toggleFrontButton.variant = faceId === 'front' ? 'primary' : 'default';
-        this.toggleBackButton.variant = faceId === 'front' ? 'default' : 'primary';
+        this.toggleFrontButton.color = faceId === 'front' ? 'primary' : 'default';
+        this.toggleBackButton.color = faceId === 'front' ? 'default' : 'primary';
     }
 
     isEditing(card) {
@@ -221,20 +227,20 @@ class CardForm extends ReactiveComponent {
     }
 
     get focusedTypeInput() {
-        const input = document.activeElement;
-        if (!this.contains(input) || input?.localName !== 'sl-input') return null;
+        const input = document.activeElement?.closest?.('ltc-input');
+        if (!input || !this.contains(input)) return null;
         return isAutoTemplateField(input.name) ? input : null;
     }
 
     async restoreTypeFocus(previous) {
         const input = this.activeFaceElement.querySelector(
-            `cm-face-form sl-input[name="${previous.name}"]`
+            `cm-face-form ltc-input[name="${previous.name}"]`
         );
         if (!input) return;
-        await input.updateComplete;
+        await Promise.resolve();
         if (!input.isConnected || document.activeElement !== document.body) return;
         input.focus();
-        const { selectionStart, selectionEnd } = previous.input;
+        const { selectionStart, selectionEnd } = previous.control;
         input.setSelectionRange(selectionStart, selectionEnd);
     }
 
@@ -242,7 +248,7 @@ class CardForm extends ReactiveComponent {
         if (!this.isEditing(card)) return;
         const button = this.getTemplateField(faceId)?.button;
         if (!button) return;
-        await button.updateComplete;
+        await Promise.resolve();
         if (button.isConnected) button.focus();
     }
 

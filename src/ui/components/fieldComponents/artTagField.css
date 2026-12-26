@@ -8,12 +8,12 @@ cm-art-tags {
         width: 3em;
     }
 
-    sl-tag.partial-tag::part(base) {
+    ltc-tag.partial-tag {
         border-style: dashed;
     }
 
     .partial-tag small {
-        margin-inline-start: var(--sl-spacing-2x-small);
+        margin-inline-start: var(--ltc-spacing-2x-small);
         opacity: 0.7;
     }
 
@@ -21,8 +21,8 @@ cm-art-tags {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--sl-spacing-2x-small);
-        margin-top: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-2x-small);
+        margin-top: var(--ltc-spacing-x-small);
 
         small {
             flex-basis: 100%;

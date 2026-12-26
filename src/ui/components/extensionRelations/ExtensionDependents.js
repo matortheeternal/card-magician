@@ -9,7 +9,7 @@ export default class ExtensionDependents extends ExtensionRelationList {
 
     renderStatus(item) {
         if (!item.row.installed) return '';
-        return `<sl-badge variant="neutral">${L`Installed`}</sl-badge>`;
+        return `<ltc-badge color="neutral">${L`Installed`}</ltc-badge>`;
     }
 }
 

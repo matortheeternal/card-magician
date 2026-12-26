@@ -13,40 +13,40 @@ cm-reminder-text-modal {
     }
 
     .modal-body > * {
-        padding: var(--sl-spacing-small) var(--sl-spacing-x-large)
-            var(--sl-spacing-x-large);
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-x-large)
+            var(--ltc-spacing-x-large);
     }
 
     .reminder-choices {
         display: grid;
         align-self: stretch;
         align-content: start;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     @media (width > 40rem) {
         .reminder-choices {
-            border-inline-end: var(--sl-input-border-width) solid
-                var(--sl-input-border-color);
+            border-inline-end: 1px solid
+                var(--cm-field-border);
         }
     }
 
     .rules-text-preview {
         position: sticky;
-        top: var(--sl-spacing-small);
+        top: var(--ltc-spacing-small);
 
         h3 {
-            margin: 0 0 var(--sl-spacing-x-small);
-            font-size: var(--sl-font-size-small);
+            margin: 0 0 var(--ltc-spacing-x-small);
+            font-size: var(--ltc-font-size-small);
         }
 
         pre {
             margin: 0;
-            padding: var(--sl-spacing-small);
-            border: var(--sl-input-border-width) solid var(--sl-input-border-color);
-            border-radius: var(--sl-input-border-radius-small);
-            background: var(--sl-input-background-color);
-            font: var(--sl-font-size-small) var(--sl-font-mono);
+            padding: var(--ltc-spacing-small);
+            border: 1px solid var(--cm-field-border);
+            border-radius: var(--ltc-border-radius-medium);
+            background: var(--cm-field-surface);
+            font: var(--ltc-font-size-small) var(--ltc-font-mono);
             white-space: pre-wrap;
             overflow-wrap: anywhere;
         }

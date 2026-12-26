@@ -30,7 +30,7 @@ export default class EditFaceSymbol extends window.ReactiveComponent {
     render() {
         this.innerHTML = (
             `<div class="delete-item">
-                <sl-icon name="x-lg" data-click-action="deleteSymbol"></sl-icon>
+                <ltc-icon name="x-lg" data-click-action="deleteSymbol"></ltc-icon>
             </div>
             <form-field field-id="name"></form-field>
             <form-field field-id="image"></form-field>`

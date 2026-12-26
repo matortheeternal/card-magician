@@ -68,7 +68,7 @@ function chart(report) {
 }
 
 async function openStatistics() {
-    workspaceTabs().show('statistics');
+    workspaceTabs().value = 'statistics';
     await eventually(() => statistics().checkVisibility()
         && chart('mana-curve').viewport?.firstElementChild);
     return statistics().cardsPanel;
@@ -95,7 +95,7 @@ describe('Statistics', () => {
 
     afterEach(async () => {
         await cmTest.closeSettings();
-        workspaceTabs().show('cards');
+        workspaceTabs().value = 'cards';
         await deleteTestProject();
     });
 
@@ -153,7 +153,7 @@ describe('Statistics', () => {
         await eventually(() => selectedProjectCard === target
             && activeEditorCard?.front.name === target.front.name
             && String(activeEditorCard.front.manaCost) === String(target.front.manaCost));
-        expect(workspaceTabs().activeTab.panel).toBe('cards');
+        expect(workspaceTabs().value).toBe('cards');
         expect(selectedCards()).toEqual([target]);
     }
 
@@ -180,7 +180,7 @@ describe('Statistics', () => {
     }
 
     async function followNewCards() {
-        workspaceTabs().show('cards');
+        workspaceTabs().value = 'cards';
         await addCard({ name: 'Another', manaCost: 'G', superType: 'Creature' });
         await openStatistics();
         await eventually(() => missingCredits() === '2 of 3');
@@ -189,7 +189,7 @@ describe('Statistics', () => {
     async function clearStaleSelection(panel) {
         chart('color-rarity').viewport.querySelector('tfoot td:last-child').click();
         expect(panel.list.children.length).toBe(3);
-        workspaceTabs().show('cards');
+        workspaceTabs().value = 'cards';
         selectCards(activeProject.cards);
         await deleteSelectedCards();
         await openStatistics();
@@ -223,7 +223,7 @@ describe('Statistics', () => {
         pageButton('as-fan').click();
         expect(page('as-fan').hidden).toBeFalse();
         expect(page('project').hidden).toBeTrue();
-        expect(pageButton('as-fan').variant).toBe('primary');
+        expect(pageButton('as-fan').color).toBe('primary');
         const creatures = chart('creature-as-fan');
         await eventually(() => creatures.data?.cardCount === 2);
         return creatures;
@@ -238,9 +238,11 @@ describe('Statistics', () => {
         activeProject.pack[0].count = 4;
         changed(activeProject, 'pack');
         await eventually(() => chart('creature-as-fan').data.total === 4);
-        statistics().querySelector('cm-pack-scale sl-radio-button[value="6"]').click();
+        statistics().querySelector('cm-pack-scale ltc-radio[value="6"] label').click();
         await eventually(() => chart('creature-as-fan').data.total === 24);
-        const scales = [...statistics().querySelectorAll('cm-pack-scale sl-radio-group')];
+        const scales = [
+            ...statistics().querySelectorAll('cm-pack-scale ltc-radio-group')
+        ];
         expect(scales.map(scale => scale.value)).toEqual(['6', '6']);
         pageButton('project').click();
         expect(page('project').hidden).toBeFalse();
@@ -327,7 +329,7 @@ describe('Statistics', () => {
     async function openPowerPoint(point, target) {
         point.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await eventually(() => selectedProjectCard === target);
-        expect(workspaceTabs().activeTab.panel).toBe('cards');
+        expect(workspaceTabs().value).toBe('cards');
     }
 
     it('scores creatures and their power outliers on the power page', async () => {
@@ -351,10 +353,10 @@ describe('Statistics', () => {
         pageButton('compare').click();
         const picker = page('compare').querySelector('cm-canon-set-picker');
         await eventually(() => !picker.select.disabled);
-        const options = [...picker.select.querySelectorAll('sl-option')];
+        const options = [...picker.select.querySelectorAll('ltc-option')];
         expect(options.map(option => option.textContent)).toEqual(['Test Set (TST)']);
         picker.select.value = 'tst';
-        picker.select.dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+        picker.select.dispatchEvent(new Event('change', { bubbles: true }));
         const colors = chart('compare-colors');
         await eventually(() => colors.data?.rows.length === 2);
         expect(colors.data.rows.map(row => row.label)).toEqual(['Your set', 'Test Set']);
@@ -370,7 +372,7 @@ describe('Statistics', () => {
         expect(listedNames(panel)).toEqual(['Canon Murder']);
         panel.list.children[0].click();
         expect(activeGame.platform.openUrl).toHaveBeenCalledWith(CANON_MURDER_URL);
-        expect(workspaceTabs().activeTab.panel).toBe('statistics');
+        expect(workspaceTabs().value).toBe('statistics');
     }
 
     async function clearCanonSetCache() {

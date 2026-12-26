@@ -50,7 +50,7 @@ export default class EditLocalesModal extends Modal {
 
     get openLocalesFolderControl() {
         return this.querySelector('[data-click-action="openLocalesFolder"]')
-            .closest('sl-tooltip');
+            .closest('ltc-tooltip');
     }
 
     removeUnavailableControls() {
@@ -136,9 +136,9 @@ export default class EditLocalesModal extends Modal {
 
     renderActions() {
         return (
-            `<sl-button data-click-action="activate">${L`Activate`}</sl-button>
-             <sl-button data-click-action="share">${L`Share`}</sl-button>
-             <sl-button data-click-action="close">${L`Close`}</sl-button>`
+            `<ltc-button data-click-action="activate">${L`Activate`}</ltc-button>
+             <ltc-button data-click-action="share">${L`Share`}</ltc-button>
+             <ltc-button data-click-action="close">${L`Close`}</ltc-button>`
         );
     }
 

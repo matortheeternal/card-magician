@@ -1,0 +1,80 @@
+import {
+    LatticeAlert,
+    LatticeBadge,
+    LatticeButton,
+    LatticeButtonGroup,
+    LatticeCard,
+    LatticeCheckbox,
+    LatticeDetails,
+    LatticeDialog,
+    LatticeDivider,
+    LatticeDropdown,
+    LatticeIcon,
+    LatticeInput,
+    LatticeMenu,
+    LatticeMenuItem,
+    LatticeOption,
+    LatticePopup,
+    LatticeProgressBar,
+    LatticeRadio,
+    LatticeRadioGroup,
+    LatticeRange,
+    LatticeRouter,
+    LatticeSelect,
+    LatticeSplitPanel,
+    LatticeTab,
+    LatticeTabs,
+    LatticeTag,
+    LatticeTextarea,
+    LatticeTooltip,
+    LatticeTree,
+    LatticeTreeItem,
+    LatticeView,
+    register,
+    registerIconLibrary,
+    UrlIconLibrary
+} from 'lattice';
+
+registerIconLibrary(
+    'default',
+    new UrlIconLibrary(name => `/assets/icons/${name}.svg`)
+);
+
+registerIconLibrary(
+    'app',
+    new UrlIconLibrary(name => `/icons/${name}.svg`)
+);
+
+register(
+    LatticeAlert,
+    LatticeBadge,
+    LatticeButton,
+    LatticeButtonGroup,
+    LatticeCard,
+    LatticeCheckbox,
+    LatticeDetails,
+    LatticeDialog,
+    LatticeDivider,
+    LatticeDropdown,
+    LatticeIcon,
+    LatticeInput,
+    LatticeMenu,
+    LatticeMenuItem,
+    LatticeOption,
+    LatticePopup,
+    LatticeProgressBar,
+    LatticeRadio,
+    LatticeRadioGroup,
+    LatticeRange,
+    LatticeRouter,
+    LatticeSelect,
+    LatticeSplitPanel,
+    LatticeTab,
+    LatticeTabs,
+    LatticeTag,
+    LatticeTextarea,
+    LatticeTooltip,
+    LatticeTree,
+    LatticeTreeItem,
+    LatticeView
+);

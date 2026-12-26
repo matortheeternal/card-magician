@@ -28,11 +28,11 @@ export default class TagStyleBoard extends ReactiveComponent {
     }
 
     get searchInput() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get styleSelect() {
-        return this.querySelector('sl-select');
+        return this.querySelector('ltc-select');
     }
 
     get selectionLabel() {
@@ -44,8 +44,8 @@ export default class TagStyleBoard extends ReactiveComponent {
             selectTag: event => this.selectTag(this.tagNameFrom(event)),
             removeTag: event => this.emit('remove-tag', this.tagNameFrom(event))
         });
-        this.on('sl-input', () => this.renderGroups());
-        this.on('sl-change', event => {
+        this.on('input', () => this.renderGroups());
+        this.on('change', event => {
             if (event.target !== this.styleSelect || !this.#selectedTag) return;
             this.moveTag(this.#selectedTag, this.styleSelect.value);
         });
@@ -154,18 +154,18 @@ export default class TagStyleBoard extends ReactiveComponent {
 
     renderStyleOptions() {
         return tagStyles.map(({ id, label }) =>
-            `<sl-option value="${id}">${label}</sl-option>`).join('');
+            `<ltc-option value="${id}">${label}</ltc-option>`).join('');
     }
 
     render() {
         this.innerHTML = `
             <div class="tag-style-controls">
-                <sl-input size="small" clearable
-                          label="${esc(L`Filter tags`)}"></sl-input>
-                <sl-select size="small">
-                    <span slot="label" class="tag-style-selection"></span>
+                <ltc-input size="small" clearable
+                          label="${esc(L`Filter tags`)}"></ltc-input>
+                <ltc-select size="small">
+                    <span data-slot="label" class="tag-style-selection"></span>
                     ${this.renderStyleOptions()}
-                </sl-select>
+                </ltc-select>
             </div>
             <div class="tag-style-groups"></div>`;
         this.renderGroups();

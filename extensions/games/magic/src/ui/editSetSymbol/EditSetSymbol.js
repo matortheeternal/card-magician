@@ -43,18 +43,18 @@ export default class EditSetSymbol extends ReactiveComponent {
     renderEditButton() {
         if (!activeProject.canEditSetSymbol) return '';
         return (
-            `<sl-button size="small" data-click-action="edit" variant="primary">
+            `<ltc-button size="small" data-click-action="edit" color="primary">
                 ${L`Edit`}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 
     renderSetupButton() {
         if (!this.offersSetIconEditorSetup) return '';
         return (
-            `<sl-button size="small" data-click-action="setupSIE">
+            `<ltc-button size="small" data-click-action="setupSIE">
                 ${L`Use Set Icon Editor`}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 

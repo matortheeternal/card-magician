@@ -84,9 +84,10 @@ export default class CardListSettings extends CardMagicianSettings {
             <form>
                 ${fieldsHTML}
                 <footer>
-                    <sl-button variant="warning" outline data-click-action="reset">
+                    <ltc-button color="warning" variant="outline"
+                        data-click-action="reset">
                         ${L`Reset to defaults`}
-                    </sl-button>
+                    </ltc-button>
                 </footer>
             </form>
         `;

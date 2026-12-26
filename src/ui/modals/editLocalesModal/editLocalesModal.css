@@ -1,7 +1,7 @@
 cm-edit-locales-modal .modal {
     width: 800px;
-    font-family: var(--sl-font-sans);
-    font-size: var(--sl-font-size-large);
+    font-family: var(--ltc-font-sans);
+    font-size: var(--ltc-font-size-large);
 }
 
 cm-edit-locales-modal .modal-body {
@@ -22,7 +22,7 @@ cm-edit-locales-modal form-field[field-id="selectedLocaleId"] {
 cm-edit-locales-modal .input-fields {
     display: grid;
     grid-template-columns: 1fr 1fr 2fr;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
 }
 
 .layout-mobile cm-edit-locales-modal .input-fields {
@@ -31,11 +31,11 @@ cm-edit-locales-modal .input-fields {
 }
 
 cm-edit-locales-modal form-field[field-id="text"] {
-    margin-top: var(--sl-spacing-medium);
+    margin-top: var(--ltc-spacing-medium);
 }
 
 cm-edit-locales-modal .editor-status-bar {
     display: flex;
     justify-content: space-between;
-    font-size: var(--sl-font-size-medium);
+    font-size: var(--ltc-font-size-medium);
 }

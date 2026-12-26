@@ -3,9 +3,9 @@ cm-bulk-action-row {
     box-sizing: border-box;
     display: grid;
     width: 100%;
-    padding: var(--sl-spacing-small);
-    border: 1px solid var(--sl-input-border-color);
-    border-radius: var(--sl-border-radius-medium);
+    padding: var(--ltc-spacing-small);
+    border: 1px solid var(--cm-field-border);
+    border-radius: var(--ltc-border-radius-medium);
 
     > header {
         > form-field {
@@ -17,19 +17,19 @@ cm-bulk-action-row {
         display: flex;
         align-items: end;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         min-width: 0;
     }
 
-    > header > sl-icon-button {
+    > header > ltc-button[variant="icon"] {
         position: absolute;
-        top: var(--sl-spacing-3x-small);
-        right: var(--sl-spacing-3x-small);
-        color: var(--sl-color-danger-700);
+        top: var(--ltc-spacing-3x-small);
+        right: var(--ltc-spacing-3x-small);
+        color: var(--ltc-color-danger-700);
     }
 
     &:first-of-type {
-        > header > sl-icon-button {
+        > header > ltc-button[variant="icon"] {
             display: none;
         }
     }

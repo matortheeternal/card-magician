@@ -29,9 +29,9 @@ function searchSyntax() {
 
 function renderExample({ query, hint }) {
     return `<li>
-        <sl-button pill data-click-action="example" data-query="${esc(query)}">
+        <ltc-button pill data-click-action="example" data-query="${esc(query)}">
             ${escapeHTML(query)}
-        </sl-button>
+        </ltc-button>
         <small class="text-muted">${hint}</small>
     </li>`;
 }
@@ -61,9 +61,9 @@ export default class ArtDiscoverIntro extends ReactiveComponent {
             <h1>${L`Find art for your cards`}</h1>
             <p class="text-muted">${description}</p>
             <ul>${searchExamples().map(renderExample).join('')}</ul>
-            <sl-details summary="${esc(L`Search syntax`)}">
+            <ltc-details summary="${esc(L`Search syntax`)}">
                 <dl>${searchSyntax().map(renderSyntax).join('')}</dl>
-            </sl-details>`;
+            </ltc-details>`;
     }
 }
 

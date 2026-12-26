@@ -31,7 +31,7 @@ function createPage(page) {
 }
 
 function createPageButton(page) {
-    const button = document.createElement('sl-button');
+    const button = document.createElement('ltc-button');
     button.dataset.pageId = page.id;
     button.dataset.clickAction = 'showPage';
     button.textContent = page.label;
@@ -62,7 +62,7 @@ export default class ProjectStats extends ReactiveComponent {
     get scrollRegion() { return this.querySelector('.stats-main'); }
     get pageContainer() { return this.querySelector('.stats-page'); }
     get pageToggle() { return this.querySelector('.stats-page-toggle'); }
-    get pageButtons() { return this.pageToggle.querySelectorAll('sl-button'); }
+    get pageButtons() { return this.pageToggle.querySelectorAll('ltc-button'); }
     get pages() { return this.pageContainer.querySelectorAll('[data-page-id]'); }
     get activePage() {
         return this.pageContainer.querySelector('[data-page-id]:not([hidden])');
@@ -77,7 +77,7 @@ export default class ProjectStats extends ReactiveComponent {
     get isMobileLayout() { return document.body.classList.contains('layout-mobile'); }
     get isDrawerMode() { return this.isMobileLayout || this.drawerMedia.matches; }
     get isPanelHidden() {
-        const panel = this.closest('sl-tab-panel');
+        const panel = this.closest('ltc-view');
         return Boolean(panel && !panel.active);
     }
 
@@ -92,8 +92,8 @@ export default class ProjectStats extends ReactiveComponent {
                 <header class="stats-header">
                     <div><h1>${L`Project statistics`}</h1>
                         <p class="stats-summary"></p></div>
-                    <sl-button-group class="stats-page-toggle"
-                        label="${L`Statistics page`}" hidden></sl-button-group>
+                    <ltc-button-group class="stats-page-toggle"
+                        label="${L`Statistics page`}" hidden></ltc-button-group>
                 </header>
                 <p class="stats-scope" hidden></p>
                 <p class="stats-empty" hidden>
@@ -177,7 +177,7 @@ export default class ProjectStats extends ReactiveComponent {
             return;
         }
         this.closeDrawer();
-        this.workspaceTabs.show('cards');
+        this.workspaceTabs.value = 'cards';
         executeAction('reveal-card', card)
             .catch(error => report('openCard', error, [card]));
     }
@@ -205,7 +205,7 @@ export default class ProjectStats extends ReactiveComponent {
     showPage(pageId) {
         for (const page of this.pages) page.hidden = page.dataset.pageId !== pageId;
         for (const button of this.pageButtons)
-            button.variant = button.dataset.pageId === pageId ? 'primary' : 'default';
+            button.color = button.dataset.pageId === pageId ? 'primary' : 'default';
         this.cardsPanel.clear();
         this.closeDrawer();
         this.updateActivePage();
@@ -229,7 +229,9 @@ export default class ProjectStats extends ReactiveComponent {
 
     observeProject(project) {
         this.project = project;
+        this.context = null;
         this.updateGame(window.activeGame);
+        for (const chart of this.charts) chart.clear();
         this.watch('project-statistics', project, this.game.statistics.projectProperties,
                    () => this.refresh());
         this.refresh();

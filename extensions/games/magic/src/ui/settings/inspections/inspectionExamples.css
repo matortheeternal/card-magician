@@ -1,7 +1,7 @@
 cm-inspection-examples {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sl-spacing-medium);
+    gap: var(--ltc-spacing-medium);
 
     figure {
         margin: 0;
@@ -9,17 +9,17 @@ cm-inspection-examples {
 
     cm-card-preview {
         zoom: 0.667;
-        border-radius: var(--sl-border-radius-large);
-        box-shadow: var(--sl-shadow-medium);
+        border-radius: var(--ltc-border-radius-large);
+        box-shadow: var(--ltc-shadow-medium);
     }
 
     figcaption {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: var(--sl-spacing-2x-small);
-        margin-top: var(--sl-spacing-x-small);
-        font-size: var(--sl-font-size-small);
+        gap: var(--ltc-spacing-2x-small);
+        margin-top: var(--ltc-spacing-x-small);
+        font-size: var(--ltc-font-size-small);
     }
 
     figcaption img {
@@ -27,10 +27,10 @@ cm-inspection-examples {
     }
 
     [data-severity="bend"] figcaption {
-        color: var(--sl-color-warning-600);
+        color: var(--ltc-color-warning-600);
     }
 
     [data-severity="break"] figcaption {
-        color: var(--sl-color-danger-600);
+        color: var(--ltc-color-danger-600);
     }
 }

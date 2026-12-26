@@ -61,10 +61,10 @@ export default class FaceSymbolSettings extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Create and manage custom face symbols.`}
                 </p>
-                <sl-button data-click-action="addSymbol" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addSymbol" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Face Symbol`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class="items-container"></div>
             <div class="no-content-prompt">

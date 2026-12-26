@@ -2,117 +2,76 @@ import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import { hasMenuIcon, menuPrefixIcon } from './menuIcons.js';
 
-const menuDividerSpacing = '--spacing: var(--sl-spacing-3x-small)';
-
-function submenu(option) {
-    return `<sl-menu-item data-id="${option.id}" data-has-submenu>
-    ${menuPrefixIcon(option.items[0])}
-    ${option.name}
-    <sl-menu slot="submenu">
-      ${option.items.map(sub => menuItem(sub)).join('')}
-    </sl-menu>
-  </sl-menu-item>`;
-}
-
-function menuItem(option) {
-    return `<sl-menu-item value="${option.id}" data-id="${option.id}">
-        ${menuPrefixIcon(option)}
-        ${option.name}
-    </sl-menu-item>`;
-}
-
-function buildMenuHTML(label, options) {
-    const optionsHTML = (options || []).map(option => {
-        if (option.separator)
-            return `<sl-divider style="${menuDividerSpacing}"></sl-divider>`;
-
-        if (option.items)
-            return submenu(option);
-
-        return menuItem(option);
-    }).join('');
-
-    const optionsHaveIcons = options.some(hasMenuIcon);
-    const className = [
-        'sl-select-field',
-        optionsHaveIcons ? ['has-icons'] : []
-    ].flat().join(' ');
-    return(
-        `<div class="${className}">
-             <div class="sl-field__label">${label ?? ''}</div>
-             <sl-dropdown class="select-like" hoist sync="width">
-                 <sl-button slot="trigger" size="small" caret></sl-button>
-                 <sl-menu>${optionsHTML}</sl-menu>
-             </sl-dropdown>
-         </div>`
-    );
-}
-
-function resolveOptionAndParent(selectedOption, options) {
-    if (!selectedOption || !Array.isArray(options)) return [null, null];
-
+function resolveOption(selectedId, options) {
+    if (!selectedId || !Array.isArray(options)) return null;
     for (const option of options) {
-        if (option.id === selectedOption) return [option, null];
+        if (option.id === selectedId) return option;
         if (!option.items) continue;
-        const item = option.items.find(item => item.id === selectedOption);
-        if (item) return [item, option];
+        const found = resolveOption(selectedId, option.items);
+        if (found) return found;
     }
-    return [null, null];
+    return null;
 }
 
-function buildTriggerHTML(option, parent, rawValue) {
-    if (!option) {
-        return rawValue
-            ? `<span class="unknown-value">ERROR: ${rawValue}</span>`
-            : `<span class="no-selection">No Selection</span>`;
-    }
-    let html = menuPrefixIcon(option);
-    if (parent) html += parent.name + ' / ';
-    return html + option.name;
+function renderItem(element, option) {
+    element.value = option.id ?? '';
+    if (element.localName === 'ltc-menu-item' && !option.items)
+        element.type = 'radio';
+    const iconOption = option.items ? option.items[0] : option;
+    element.innerHTML = `${menuPrefixIcon(iconOption)}${option.name}`;
 }
 
 export default class NestedMenuField extends FieldComponent {
     static tagName = 'cm-nested-menu';
-    eventKey = 'sl-select';
+    eventKey = 'change';
 
     static matches(field) {
         return field.type === 'nested-menu';
     }
 
+    get select() {
+        return this.querySelector('ltc-select');
+    }
+
+    get prefixIcon() {
+        return this.querySelector('.nested-menu-icon');
+    }
+
     render() {
-        this.innerHTML = buildMenuHTML(this.field.label, this.field.options);
+        const options = this.field.options ?? [];
+        const select = document.createElement('ltc-select');
+        select.size = 'small';
+        select.label = this.field.label ?? '';
+        select.placeholder = 'No Selection';
+        select.classList.toggle('has-icons', options.some(hasMenuIcon));
+        const prefix = document.createElement('span');
+        prefix.className = 'nested-menu-icon';
+        prefix.dataset.slot = 'prefix';
+        prefix.hidden = true;
+        select.append(prefix);
+        select.provision({
+            items: options,
+            render: renderItem,
+            isDivider: option => Boolean(option.separator)
+        });
+        this.replaceChildren(select);
         this.loadValue();
     }
 
-    isSelected(el, groupId) {
-        const itemId = el.getAttribute('data-id');
-        return itemId === this.value
-            || itemId === groupId;
-    }
-
-    updateSelectedClasses(groupId) {
-        this.querySelectorAll('sl-menu-item').forEach(el => {
-            el.classList.toggle('selected', this.isSelected(el, groupId));
-        });
-    }
-
-    renderTriggerButton(option, parent) {
-        const triggerButton = this.querySelector(`sl-button[slot="trigger"]`);
-        if (!triggerButton) return;
-        triggerButton.innerHTML = buildTriggerHTML(option, parent, this.value);
+    inputValue(value) {
+        this.select.value = value;
+        this.select.dispatchEvent(new Event(this.eventKey, { bubbles: true }));
     }
 
     loadValue() {
-        const [option, parent] = resolveOptionAndParent(
-            this.value?.id || this.value,
-            this.field.options
-        );
-        this.renderTriggerButton(option, parent);
-        this.updateSelectedClasses(parent?.id);
-    }
-
-    async getChangedValue(event) {
-        return event.detail?.item?.value || this.value;
+        if (!this.select) return;
+        const value = this.value?.id || this.value || '';
+        this.select.value = value;
+        const selected = resolveOption(value, this.field.options);
+        const icon = menuPrefixIcon(selected);
+        if (!this.prefixIcon) return;
+        this.prefixIcon.innerHTML = icon;
+        this.prefixIcon.hidden = !icon;
     }
 }
 

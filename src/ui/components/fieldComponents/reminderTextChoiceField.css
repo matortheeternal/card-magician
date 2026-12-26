@@ -1,30 +1,33 @@
 cm-reminder-text-choice {
     .source-line {
         display: block;
-        margin-top: var(--sl-spacing-3x-small);
-        color: var(--sl-input-help-text-color);
-        font-size: var(--sl-input-help-text-font-size-medium);
+        margin-top: var(--ltc-spacing-3x-small);
+        color: var(--ltc-color-neutral-500);
+        font-size: var(--ltc-font-size-small);
         overflow-wrap: anywhere;
     }
 
-    sl-textarea {
-        margin-top: var(--sl-spacing-x-small);
+    ltc-textarea {
+        margin-top: var(--ltc-spacing-x-small);
     }
 
-    sl-textarea[hidden] {
+    ltc-textarea[hidden] {
         display: none;
     }
 
-    sl-button::part(base) {
+    ltc-button > button {
         height: auto;
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-small);
     }
 
-    sl-dropdown.select-like sl-menu-item::part(base) {
-        padding: var(--sl-spacing-small);
+    ltc-dropdown.select-like ltc-menu-item {
+        padding: var(--ltc-spacing-small);
     }
 
-    :is(sl-button, sl-menu-item)::part(label) {
+    ltc-button > button > [data-slot="body"],
+    ltc-menu-item > [data-slot="body"] {
+        display: block;
+        flex: 1 1 auto;
         align-self: center;
         padding: 0;
         min-width: 0;

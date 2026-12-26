@@ -16,7 +16,7 @@ function fields() {
         id: 'aetherIndexUrl',
         label: L`aether-index address`,
         placeholder: 'http://localhost:8080',
-        eventKey: 'sl-change'
+        eventKey: 'change'
     }];
 }
 
@@ -105,16 +105,17 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
         this.innerHTML = `<form>
             <form-field field-id="aetherIndexUrl"></form-field>
             <p class="text-muted"><small>${esc(hint)}</small></p>
-            <sl-button size="small" outline data-click-action="testConnection">
+            <ltc-button size="small" variant="outline" data-click-action="testConnection">
                 ${L`Test connection`}
-            </sl-button>
+            </ltc-button>
         </form>
         <section class="art-library-sharing">
             <h3>${L`Duplicate art`}</h3>
             <p class="text-muted"><small>${esc(shareHint)}</small></p>
-            <sl-button size="small" outline data-click-action="shareDuplicates">
+            <ltc-button size="small" variant="outline"
+                data-click-action="shareDuplicates">
                 ${L`Share duplicate art…`}
-            </sl-button>
+            </ltc-button>
         </section>`;
     }
 }

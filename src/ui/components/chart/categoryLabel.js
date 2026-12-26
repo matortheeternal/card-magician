@@ -19,7 +19,7 @@ export function categorySymbol(category) {
 
 export function categoryLabel(category) {
     if (!category.icon) return document.createTextNode(category.label);
-    const tooltip = document.createElement('sl-tooltip');
+    const tooltip = document.createElement('ltc-tooltip');
     tooltip.content = category.label;
     const symbol = categorySymbol(category);
     symbol.tabIndex = 0;

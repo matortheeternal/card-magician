@@ -2,7 +2,7 @@ cm-find-credits-modal {
     .modal-body {
         display: grid;
         grid-template-columns: 18rem minmax(0, 1fr);
-        gap: var(--sl-spacing-large);
+        gap: var(--ltc-spacing-large);
         width: min(72rem, 92vw);
         height: min(40rem, 75vh);
     }
@@ -10,7 +10,7 @@ cm-find-credits-modal {
     .credit-options {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         min-height: 0;
         overflow: auto;
     }
@@ -23,7 +23,7 @@ cm-find-credits-modal {
         li {
             display: flex;
             align-items: flex-start;
-            padding-block: var(--sl-spacing-2x-small);
+            padding-block: var(--ltc-spacing-2x-small);
         }
 
         li > div {
@@ -40,7 +40,7 @@ cm-find-credits-modal {
     .credit-pattern {
         display: flex;
         align-items: flex-end;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
 
         form-field {
             flex: 1;
@@ -55,14 +55,14 @@ cm-find-credits-modal {
 
     .credit-summary,
     .credit-assign-hint {
-        margin: 0 0 var(--sl-spacing-small);
+        margin: 0 0 var(--ltc-spacing-small);
     }
 
     .credit-assign {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-small);
-        margin-bottom: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
+        margin-bottom: var(--ltc-spacing-small);
 
         strong {
             flex: 1;
@@ -77,21 +77,21 @@ cm-find-credits-modal {
         flex: 1;
         min-height: 0;
         overflow: auto;
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-input-border-radius-small);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-small);
     }
 
     table {
         width: 100%;
         table-layout: fixed;
         border-collapse: collapse;
-        font-size: var(--sl-font-size-small);
+        font-size: var(--ltc-font-size-small);
     }
 
     th {
         position: sticky;
         top: 0;
-        background: var(--sl-color-neutral-50);
+        background: var(--ltc-color-neutral-50);
         text-align: start;
     }
 
@@ -102,7 +102,7 @@ cm-find-credits-modal {
     th,
     td {
         overflow: hidden;
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-x-small);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-x-small);
         text-overflow: ellipsis;
         white-space: nowrap;
     }
@@ -116,26 +116,26 @@ cm-find-credits-modal {
     }
 
     .credit-word {
-        margin: 0 var(--sl-spacing-3x-small) var(--sl-spacing-3x-small) 0;
-        padding: 0 var(--sl-spacing-2x-small);
+        margin: 0 var(--ltc-spacing-3x-small) var(--ltc-spacing-3x-small) 0;
+        padding: 0 var(--ltc-spacing-2x-small);
         border: 1px solid transparent;
-        border-radius: var(--sl-border-radius-small);
-        background: var(--sl-color-neutral-50);
+        border-radius: var(--ltc-border-radius-small);
+        background: var(--ltc-color-neutral-50);
         color: inherit;
         font: inherit;
         cursor: pointer;
 
         &:hover {
-            border-color: var(--sl-input-border-color);
+            border-color: var(--cm-field-border);
         }
 
         &[aria-pressed="true"] {
-            border-color: var(--sl-color-primary-600);
-            background: var(--sl-color-primary-100);
+            border-color: var(--ltc-color-primary-600);
+            background: var(--ltc-color-primary-100);
         }
     }
 
     td.credit-replaces {
-        color: var(--sl-color-warning-700);
+        color: var(--ltc-color-warning-700);
     }
 }

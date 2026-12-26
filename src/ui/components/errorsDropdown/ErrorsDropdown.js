@@ -26,11 +26,11 @@ export default class ErrorsDropdown extends ReactiveComponent {
     }
 
     get triggerButton() {
-        return this.querySelector('sl-button[slot="trigger"]');
+        return this.querySelector('ltc-button[data-slot="trigger"]');
     }
 
     get triggerIcon() {
-        return this.triggerButton.querySelector('sl-icon');
+        return this.triggerButton.querySelector('ltc-icon');
     }
 
     get triggerLabel() {
@@ -38,11 +38,11 @@ export default class ErrorsDropdown extends ReactiveComponent {
     }
 
     get errorsContainer() {
-        return this.querySelector('sl-tab-panel[name="errors"]');
+        return this.querySelector('ltc-view[value="errors"]');
     }
 
     get warningsContainer() {
-        return this.querySelector('sl-tab-panel[name="warnings"]');
+        return this.querySelector('ltc-view[value="warnings"]');
     }
 
     get errorCount() {
@@ -89,7 +89,7 @@ export default class ErrorsDropdown extends ReactiveComponent {
     }
 
     clearAll() {
-        const activePanel = [...this.querySelectorAll('sl-tab-panel')]
+        const activePanel = [...this.querySelectorAll('ltc-view')]
             .find(panel => panel.active);
         if (!activePanel) throw new Error('Could not resolve active panel.');
         const items = activePanel.querySelectorAll('cm-error-item');

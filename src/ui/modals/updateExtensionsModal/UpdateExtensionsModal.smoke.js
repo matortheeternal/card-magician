@@ -48,9 +48,9 @@ describe('Extension update modal', () => {
         return [...modal.querySelectorAll('article')].map(article => [
             article.querySelector('strong').textContent,
             article.querySelector('small').textContent,
-            [...article.querySelectorAll('sl-badge')].map(badge => badge.textContent),
-            article.querySelector('sl-checkbox').checked,
-            article.querySelector('sl-checkbox').disabled
+            [...article.querySelectorAll('ltc-badge')].map(badge => badge.textContent),
+            article.querySelector('ltc-checkbox').checked,
+            article.querySelector('ltc-checkbox').disabled
         ]);
     }
 
@@ -88,7 +88,7 @@ describe('Extension update modal', () => {
             requested: true
         });
         modal.changeList.changes = [new ExtensionUpdateChange(update)];
-        expect(modal.querySelector('article sl-badge[variant="warning"]').textContent)
+        expect(modal.querySelector('article ltc-badge[color="warning"]').textContent)
             .toBe('Major update');
     });
 
@@ -98,7 +98,6 @@ describe('Extension update modal', () => {
         const toggle = () => modal.querySelector('[data-click-action="toggle-ignored"]');
         expect(modal.querySelectorAll('[data-click-action="toggle-ignored"]').length)
             .toBe(1);
-        await toggle().updateComplete;
         toggle().click();
         await Promise.resolve();
         expect(ignore).toHaveBeenCalledWith('magic/frame', '1.1.0');
@@ -106,7 +105,6 @@ describe('Extension update modal', () => {
             ['magic/frame', '1.0.0 → 1.1.0', ['Ignored'], false, false]
         );
         expect(modal.applyButton.disabled).toBeTrue();
-        await toggle().updateComplete;
         toggle().click();
         await Promise.resolve();
         expect(stop).toHaveBeenCalledWith('magic/frame');

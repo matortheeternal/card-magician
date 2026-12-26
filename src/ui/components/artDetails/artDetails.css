@@ -1,7 +1,7 @@
 cm-art-details {
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-medium);
+    gap: var(--ltc-spacing-medium);
 
     > p {
         margin: 0;
@@ -21,8 +21,8 @@ cm-art-details {
         width: 100%;
         max-height: 16rem;
         object-fit: contain;
-        border-radius: var(--sl-border-radius-medium);
-        background: var(--sl-color-neutral-100);
+        border-radius: var(--ltc-border-radius-medium);
+        background: var(--ltc-color-neutral-100);
     }
 
     .art-facts,
@@ -32,7 +32,7 @@ cm-art-details {
     }
 
     .art-facts {
-        gap: var(--sl-spacing-3x-small);
+        gap: var(--ltc-spacing-3x-small);
         overflow-wrap: anywhere;
     }
 
@@ -40,11 +40,11 @@ cm-art-details {
     > footer > span {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     > footer {
-        margin-block: var(--sl-spacing-small);
+        margin-block: var(--ltc-spacing-small);
     }
 
     > footer > span {

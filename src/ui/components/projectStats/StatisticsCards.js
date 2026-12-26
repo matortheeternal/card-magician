@@ -25,7 +25,7 @@ export default class StatisticsCards extends ReactiveComponent {
     get group() { return this.querySelector('.stats-card-group'); }
     get summary() { return this.querySelector('[role="status"]'); }
     get list() { return this.querySelector('ul'); }
-    get clearButton() { return this.querySelector('sl-icon-button'); }
+    get clearButton() { return this.querySelector('ltc-button[variant="icon"]'); }
 
     connectedCallback() {
         this.render();
@@ -42,10 +42,11 @@ export default class StatisticsCards extends ReactiveComponent {
                         <p class="stats-card-group"></p>
                         <p role="status"></p>
                     </div>
-                    <sl-tooltip content="${L`Clear Selection`}" hoist>
-                        <sl-icon-button name="x-lg" label="${L`Clear Selection`}">
-                        </sl-icon-button>
-                    </sl-tooltip>
+                    <ltc-tooltip content="${L`Clear Selection`}">
+                        <ltc-button variant="icon" aria-label="${L`Clear Selection`}">
+                            <ltc-icon name="x-lg"></ltc-icon>
+                        </ltc-button>
+                    </ltc-tooltip>
                 </header>
                 <p class="no-content-message" role="status">${L([
                     'Select a chart row, column, or cell to view its corresponding cards.'
@@ -56,7 +57,7 @@ export default class StatisticsCards extends ReactiveComponent {
 
     bind() {
         this.on('click', event => {
-            if (event.target !== this.clearButton) return;
+            if (!this.clearButton.contains(event.target)) return;
             this.clear();
             this.emit('selection-cleared');
         });

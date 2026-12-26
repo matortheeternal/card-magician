@@ -4,8 +4,8 @@ cm-card-list {
     position: relative;
     min-width: 0;
     flex: 1;
-    border-left: 1px solid var(--sl-color-neutral-400);
-    border-right: 1px solid var(--sl-color-neutral-400);
+    border-left: 1px solid var(--ltc-color-neutral-400);
+    border-right: 1px solid var(--ltc-color-neutral-400);
 }
 
 cm-list-view {
@@ -29,19 +29,19 @@ cm-list-view {
         text-align: center;
         padding: 0 1em;
         margin: 0;
-        font-size: var(--sl-font-size-2x-large);
-        font-family: var(--sl-font-sans);
+        font-size: var(--ltc-font-size-2x-large);
+        font-family: var(--ltc-font-sans);
     }
 
     > .buttons-container {
-        padding: var(--sl-spacing-small);
+        padding: var(--ltc-spacing-small);
 
-        > sl-button {
-            padding: var(--sl-spacing-2x-small);
+        > ltc-button {
+            padding: var(--ltc-spacing-2x-small);
         }
 
-        > sl-button::part(base) {
-            font-size: var(--sl-font-size-large);
+        > ltc-button > button {
+            font-size: var(--ltc-font-size-large);
         }
     }
 }
@@ -51,14 +51,14 @@ cm-list-view {
     position: relative;
     z-index: 1;
     gap: 2px;
-    background: var(--sl-input-border-color);
+    background: var(--cm-field-border);
 
-    sl-input {
+    ltc-input {
         flex: 1;
     }
 
-    sl-input::part(base),
-    sl-button::part(base) {
+    ltc-input > .ltc-input-box,
+    ltc-button > button {
         border-radius: 0;
         box-shadow: none;
         border-left: none;
@@ -72,28 +72,28 @@ cm-card-list .status-bar {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    border-top: 1px solid var(--sl-input-border-color);
-    font-size: var(--sl-font-size-small);
-    font-family: var(--sl-font-sans);
-    padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
+    border-top: 1px solid var(--cm-field-border);
+    font-size: var(--ltc-font-size-small);
+    font-family: var(--ltc-font-sans);
+    padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-2x-small);
 }
 
 cm-card-list .problems-split {
     grid-template-columns: minmax(0, 1fr);
     flex: 1;
     min-height: 0;
-    --max: calc(100% - 5rem);
-    --min: min(8rem, 45%);
+    --ltc-split-panel-max: calc(100% - 5rem);
+    --ltc-split-panel-min: min(8rem, 45%);
 
     &[disabled] {
-        --divider-width: 0px;
-        --divider-hit-area: 0px;
-        --max: 100%;
-        --min: 0px;
+        --ltc-split-panel-divider-width: 0px;
+        --ltc-split-panel-divider-hit-area: 0px;
+        --ltc-split-panel-max: 100%;
+        --ltc-split-panel-min: 0px;
     }
 
-    &::part(divider) {
-        background-color: var(--sl-color-neutral-300);
+    > [role="separator"] {
+        background-color: var(--ltc-color-neutral-300);
     }
 }
 
@@ -112,15 +112,15 @@ cm-card-list .problems-split {
 
 cm-card-list .status-bar {
     align-items: center;
-    gap: var(--sl-spacing-x-small);
+    gap: var(--ltc-spacing-x-small);
 
     .card-list-status {
         flex: 1;
     }
 
-    sl-icon-button::part(base) {
-        color: var(--sl-color-warning-600);
-        padding: var(--sl-spacing-3x-small);
+    ltc-button[variant="icon"] > button {
+        color: var(--ltc-color-warning-600);
+        padding: var(--ltc-spacing-3x-small);
     }
 }
 
@@ -130,24 +130,24 @@ cm-project-inspections:not([hidden]) {
     height: 100%;
     min-height: 0;
     background: var(--cm-card-list-surface);
-    font-size: var(--sl-font-size-small);
+    font-size: var(--ltc-font-size-small);
 
     > header {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-x-small);
-        padding: var(--sl-spacing-2x-small) var(--sl-spacing-x-small);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        gap: var(--ltc-spacing-x-small);
+        padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
+        border-bottom: 1px solid var(--cm-field-border);
         background: var(--cm-card-list-header);
 
-        sl-icon-button::part(base) {
-            padding: var(--sl-spacing-3x-small);
+        ltc-button[variant="icon"] > button {
+            padding: var(--ltc-spacing-3x-small);
         }
     }
 
     > header > output {
         flex: 1;
-        color: var(--sl-color-neutral-600);
+        color: var(--ltc-color-neutral-600);
     }
 
     .problem-results {
@@ -159,7 +159,7 @@ cm-project-inspections:not([hidden]) {
 
     [role="tree"] {
         position: relative;
-        font-size: var(--sl-font-size-x-small);
+        font-size: var(--ltc-font-size-x-small);
     }
 
     .problem-row {
@@ -169,9 +169,9 @@ cm-project-inspections:not([hidden]) {
         align-items: center;
         box-sizing: border-box;
         height: 24px;
-        padding-inline: calc(var(--sl-spacing-x-small) + var(--problem-depth) * 14px)
-            var(--sl-spacing-x-small);
-        color: var(--sl-color-neutral-900);
+        padding-inline: calc(var(--ltc-spacing-x-small) + var(--problem-depth) * 14px)
+            var(--ltc-spacing-x-small);
+        color: var(--ltc-color-neutral-900);
         cursor: pointer;
     }
 
@@ -199,28 +199,28 @@ cm-project-inspections:not([hidden]) {
     }
 
     .problem-branch, .problem-section {
-        font-weight: var(--sl-font-weight-bold);
+        font-weight: var(--ltc-font-weight-bold);
 
         .text-muted {
-            font-weight: var(--sl-font-weight-normal);
+            font-weight: var(--ltc-font-weight-normal);
         }
     }
 
     .problem-card img {
         height: 1em;
-        margin-inline-end: var(--sl-spacing-3x-small);
+        margin-inline-end: var(--ltc-spacing-3x-small);
         vertical-align: middle;
     }
 
     .problem-finding {
-        color: var(--sl-color-neutral-700);
+        color: var(--ltc-color-neutral-700);
     }
 
     .problem-row:hover, .problem-row[aria-selected="true"] {
-        background: var(--sl-color-neutral-100);
+        background: var(--ltc-color-neutral-100);
     }
 
     [role="tree"]:focus-visible .problem-row.focused {
-        box-shadow: inset 0 0 0 2px var(--sl-focus-ring-color);
+        box-shadow: inset 0 0 0 2px var(--ltc-focus-ring-color);
     }
 }

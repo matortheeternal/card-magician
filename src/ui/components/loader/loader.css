@@ -3,14 +3,14 @@ cm-loader {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-family: var(--sl-font-serif);
+    font-family: var(--ltc-font-serif);
     flex: 1;
 }
 
 cm-loader .square-spinner {
     width: 4em;
     height: 4em;
-    background: var(--sl-color-primary-500);
+    background: var(--ltc-color-primary-500);
     animation: rotate-square 1.66s ease-in-out infinite;
 }
 
@@ -21,7 +21,7 @@ cm-loader .square-spinner {
 }
 
 cm-loader.error .square-spinner {
-    background: var(--sl-color-neutral-300);
+    background: var(--ltc-color-neutral-300);
     animation: error-pulse 2.5s ease-in-out infinite;
 }
 
@@ -50,20 +50,20 @@ cm-loader .loading-message {
 cm-loader .error-log {
     max-width: 40rem;
     max-height: 12rem;
-    padding: var(--sl-spacing-small);
+    padding: var(--ltc-spacing-small);
     margin-top: 0;
     overflow: auto;
-    background: var(--sl-input-background-color);
-    border: 1px solid var(--sl-input-border-color);
+    background: var(--cm-field-surface);
+    border: 1px solid var(--cm-field-border);
     border-radius: 4px;
     font-family: monospace;
-    font-size: var(--sl-font-size-x-small);
+    font-size: var(--ltc-font-size-x-small);
     white-space: pre-wrap;
 }
 
 cm-loader .actions-container {
     display: flex;
-    gap: var(--sl-spacing-x-small);
+    gap: var(--ltc-spacing-x-small);
     justify-content: center;
 }
 

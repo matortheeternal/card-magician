@@ -52,9 +52,10 @@ describe('Remote design settings', () => {
         element.querySelector('[data-click-action="start"]').click();
         await new Promise(resolve => { setTimeout(resolve); });
 
-        const qrCode = element.querySelector('sl-qr-code');
+        const qrCode = element.querySelector('canvas.pairing-qr');
         expect(qrCode).not.toBeNull();
-        expect(qrCode.getAttribute('value')).toBe(pairingUrl);
+        expect(qrCode.dataset.value).toBe(pairingUrl);
+        expect(qrCode.width).toBeGreaterThan(0);
         expect(element.querySelector('[data-click-action="stop"]').hidden).toBeFalse();
     });
 

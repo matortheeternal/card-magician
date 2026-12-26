@@ -4,14 +4,14 @@ import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 export default class SwitchField extends FieldComponent {
     static tagName = 'cm-switch-field';
-    eventKey = 'sl-change';
+    eventKey = 'change';
 
     static matches(field) {
         return field.type === 'switch';
     }
 
     get switch() {
-        return this.querySelector('sl-switch');
+        return this.querySelector('ltc-checkbox');
     }
 
     get size() {
@@ -20,7 +20,9 @@ export default class SwitchField extends FieldComponent {
 
     render() {
         const label = escapeHTML(this.field.label || '');
-        this.innerHTML = `<sl-switch size="${esc(this.size)}">${label}</sl-switch>`;
+        this.innerHTML = `<ltc-checkbox variant="switch" size="${esc(this.size)}">
+            ${label}
+        </ltc-checkbox>`;
         this.loadValue();
     }
 

@@ -58,8 +58,10 @@ export default class EditCustomManaSymbol extends window.ReactiveComponent {
         this.innerHTML = (
             `<header>
                 <strong>${this.constructor.kind.label}</strong>
-                <sl-icon-button name="x-lg" label="${L`Delete symbol`}"
-                    data-click-action="deleteSymbol"></sl-icon-button>
+                <ltc-button variant="icon" aria-label="${L`Delete symbol`}"
+                    data-click-action="deleteSymbol">
+                    <ltc-icon name="x-lg"></ltc-icon>
+                </ltc-button>
             </header>
             <div class="identity-fields">${this.renderFields(this.identityFields)}</div>
             <small class="registration-error" role="alert" hidden></small>

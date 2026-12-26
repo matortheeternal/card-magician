@@ -4,21 +4,24 @@ cm-extension-results {
     overflow-y: auto;
     flex: 1;
     min-height: 0;
-    padding: var(--sl-spacing-x-small) 0;
+    padding: var(--ltc-spacing-x-small) 0;
 
-    sl-tree-item {
+    ltc-tree-item {
         overflow-wrap: anywhere;
 
-        &::part(label) {
-            gap: var(--sl-spacing-x-small);
+        > [data-slot="body"] {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--ltc-spacing-x-small);
         }
     }
 
-    sl-tree-item small {
-        font-size: var(--sl-font-size-x-small);
+    ltc-tree-item small {
+        font-size: var(--ltc-font-size-x-small);
     }
 
-    sl-badge::part(base) {
-        font-weight: var(--sl-font-weight-normal);
+    ltc-badge {
+        font-weight: var(--ltc-font-weight-normal);
     }
 }

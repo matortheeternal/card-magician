@@ -1,12 +1,12 @@
 cm-context-menu {
     display: contents;
 
-    sl-popup::part(popup) {
-        z-index: var(--sl-z-index-dropdown);
+    ltc-popup > [popover] {
+        z-index: var(--ltc-z-index-dropdown);
     }
 
-    sl-menu {
-        box-shadow: var(--sl-shadow-large);
+    ltc-menu {
+        box-shadow: var(--ltc-shadow-large);
     }
 
     .menu-item {

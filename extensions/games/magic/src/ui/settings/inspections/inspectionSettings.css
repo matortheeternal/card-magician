@@ -8,8 +8,8 @@ cm-magic-inspection-settings {
 
     .inspection-detail {
         overflow: auto;
-        background: var(--sl-color-neutral-0);
-        padding: var(--sl-spacing-large);
+        background: var(--ltc-color-neutral-0);
+        padding: var(--ltc-spacing-large);
     }
 
     form-field[field-id="display"] {
@@ -21,25 +21,25 @@ cm-magic-inspection-settings {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 
-    .inspection-heading div {
+    .inspection-heading > div {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     h2 {
         margin: 0;
-        font-size: var(--sl-font-size-large);
+        font-size: var(--ltc-font-size-large);
     }
 
     h3 {
-        margin: var(--sl-spacing-large) 0 var(--sl-spacing-small);
-        font-size: var(--sl-font-size-small);
-        font-weight: var(--sl-font-weight-semibold);
-        color: var(--sl-color-neutral-700);
+        margin: var(--ltc-spacing-large) 0 var(--ltc-spacing-small);
+        font-size: var(--ltc-font-size-small);
+        font-weight: var(--ltc-font-weight-semibold);
+        color: var(--ltc-color-neutral-700);
     }
 }
 
@@ -51,7 +51,7 @@ cm-magic-inspection-settings {
 
         .inspection-detail {
             overflow: visible;
-            padding: var(--sl-spacing-medium);
+            padding: var(--ltc-spacing-medium);
         }
     }
 }

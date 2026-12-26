@@ -20,7 +20,7 @@ export default class RecentProjects extends ReactiveComponent {
     }
 
     renderRecentProject(project) {
-        const button = document.createElement('sl-button');
+        const button = document.createElement('ltc-button');
         button.variant = 'text';
         button.size = 'small';
         button.classList.add('recent-project');

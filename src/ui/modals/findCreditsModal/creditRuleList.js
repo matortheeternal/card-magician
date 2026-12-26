@@ -3,8 +3,10 @@ import { esc } from '../../../shared/htmlUtils.js';
 const L = localize('find-credits-modal');
 
 function renderIconButton(name, label, action, ruleId) {
-    return `<sl-icon-button name="${name}" label="${esc(label)}"
-        data-click-action="${action}" data-rule-id="${esc(ruleId)}"></sl-icon-button>`;
+    return `<ltc-button variant="icon" aria-label="${esc(label)}"
+        data-click-action="${action}" data-rule-id="${esc(ruleId)}">
+        <ltc-icon name="${name}"></ltc-icon>
+    </ltc-button>`;
 }
 
 function renderRule({ rule }) {

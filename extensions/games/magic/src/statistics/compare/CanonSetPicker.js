@@ -2,15 +2,13 @@ import { listCanonSets } from '../../domain/canonSets/canonSetSource.js';
 
 const L = localize('game-magic-statistics');
 
-function setOption(set) {
-    const option = document.createElement('sl-option');
+function renderSetOption(option, set) {
     option.value = set.code;
     option.textContent = L`${set.name} (${set.code.toUpperCase()})`;
-    return option;
 }
 
 export default class CanonSetPicker extends window.ReactiveComponent {
-    get select() { return this.querySelector('sl-select'); }
+    get select() { return this.querySelector('ltc-select'); }
 
     get value() { return this.select.value; }
     set value(code) { this.select.value = code ?? ''; }
@@ -22,12 +20,12 @@ export default class CanonSetPicker extends window.ReactiveComponent {
 
     render() {
         this.innerHTML = `
-            <sl-select size="small" hoist label="${L`Compare with`}"
-                placeholder="${L`Loading canon sets…`}" disabled></sl-select>`;
+            <ltc-select size="small" label="${L`Compare with`}"
+                placeholder="${L`Loading canon sets…`}" disabled></ltc-select>`;
     }
 
     bind() {
-        this.on('sl-change', event => {
+        this.on('change', event => {
             if (event.target !== this.select) return;
             event.stopPropagation();
             this.emit('canon-set-change', { code: this.select.value });
@@ -51,7 +49,7 @@ export default class CanonSetPicker extends window.ReactiveComponent {
 
     showSets(sets) {
         this.sets = sets;
-        this.select.replaceChildren(...sets.map(setOption));
+        this.select.provision({ items: sets, render: renderSetOption });
         this.select.placeholder = L`Choose a canon set`;
         this.select.disabled = false;
     }

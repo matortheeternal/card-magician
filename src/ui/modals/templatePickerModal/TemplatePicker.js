@@ -32,7 +32,7 @@ export default class TemplatePicker extends ReactiveComponent {
         return this.results.querySelectorAll('details');
     }
     get search() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get results() {
@@ -49,7 +49,7 @@ export default class TemplatePicker extends ReactiveComponent {
     }
 
     bind() {
-        this.on('sl-input', () => this.renderResults());
+        this.on('input', () => this.renderResults());
         this.on('keydown', event => this.onKeyDown(event));
         this.on('click', event => {
             const button = event.target.closest('[data-option-index]');
@@ -58,7 +58,7 @@ export default class TemplatePicker extends ReactiveComponent {
     }
 
     onKeyDown(event) {
-        if (event.target !== this.search || event.isComposing) return;
+        if (!this.search.contains(event.target) || event.isComposing) return;
         if (event.key !== 'Enter' || !this.search.value.trim() || !this.firstResult)
             return;
         event.preventDefault();
@@ -95,8 +95,8 @@ export default class TemplatePicker extends ReactiveComponent {
     render() {
         this.innerHTML = (
             `<header>
-                <sl-input type="search" label="${L`Search templates`}"
-                    autocomplete="off" clearable></sl-input>
+                <ltc-input type="search" label="${L`Search templates`}"
+                    autocomplete="off" clearable></ltc-input>
             </header>
             <div data-template-results></div>`
         );

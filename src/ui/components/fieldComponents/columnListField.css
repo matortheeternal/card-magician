@@ -1,10 +1,10 @@
 cm-column-list-field {
     display: grid;
-    gap: var(--sl-spacing-2x-small);
-    margin-bottom: var(--sl-spacing-medium);
+    gap: var(--ltc-spacing-2x-small);
+    margin-bottom: var(--ltc-spacing-medium);
 
     strong {
-        font-weight: var(--sl-font-weight-semibold);
+        font-weight: var(--ltc-font-weight-semibold);
     }
 
     small {
@@ -16,15 +16,15 @@ cm-column-list-field {
         margin: 0;
         padding: 0;
         border: 1px solid var(--cm-field-border);
-        border-radius: var(--sl-border-radius-medium);
+        border-radius: var(--ltc-border-radius-medium);
         background: var(--cm-field-surface);
     }
 
     li {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-x-small);
-        padding-inline: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
+        padding-inline: var(--ltc-spacing-x-small);
         cursor: grab;
     }
 
@@ -36,11 +36,11 @@ cm-column-list-field {
         background: var(--cm-selection);
     }
 
-    sl-icon {
+    ltc-icon {
         color: var(--cm-muted-text);
     }
 
-    sl-checkbox {
+    ltc-checkbox {
         flex: 1;
     }
 }

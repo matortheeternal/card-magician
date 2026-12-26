@@ -7,13 +7,13 @@ export default
     </div>
 </div>
 <div class="buttons-container" hidden>
-    <sl-button data-click-action="flip" hidden>
-        <sl-icon name="arrow-repeat"></sl-icon>
+    <ltc-button data-click-action="flip" hidden>
+        <ltc-icon name="arrow-repeat"></ltc-icon>
         <span>${L`Turn over`}</span>
-    </sl-button>
-    <sl-button data-click-action="rotate" hidden>
-        <sl-icon name="arrow-clockwise"></sl-icon>
+    </ltc-button>
+    <ltc-button data-click-action="rotate" hidden>
+        <ltc-icon name="arrow-clockwise"></ltc-icon>
         <span>${L`Rotate`}</span>
-    </sl-button>
+    </ltc-button>
 </div>
 <cm-card-properties></cm-card-properties>`;

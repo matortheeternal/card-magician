@@ -7,7 +7,7 @@ function cardRowElement(card) {
 }
 
 function contextMenuItems() {
-    return [...document.querySelectorAll('cm-context-menu sl-menu-item')];
+    return [...document.querySelectorAll('cm-context-menu ltc-menu-item')];
 }
 
 function itemLabel(item) {
@@ -20,7 +20,7 @@ export async function openCardContextMenu(card) {
     row.dispatchEvent(new MouseEvent('contextmenu', {
         bubbles: true, cancelable: true, clientX: left + 5, clientY: top + 5
     }));
-    await eventually(() => document.querySelector('cm-context-menu sl-popup[active]'));
+    await eventually(() => document.querySelector('cm-context-menu ltc-popup[active]'));
 }
 
 export function clickContextMenuItem(label) {
@@ -34,8 +34,7 @@ export async function submitProjectChooser(filePath) {
         return document.querySelector('cm-choose-project-modal');
     });
     modal.pathInput.value = filePath;
-    modal.pathInput.dispatchEvent(new Event('sl-input', { bubbles: true }));
-    await modal.confirmButton.updateComplete;
+    modal.pathInput.dispatchEvent(new Event('input', { bubbles: true }));
     modal.confirmButton.click();
     await waitForCardUpdates();
 }

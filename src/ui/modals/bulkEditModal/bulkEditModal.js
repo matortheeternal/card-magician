@@ -24,6 +24,11 @@ function affectedCards(changes) {
     return [...new Set(changes.map(change => change.card))];
 }
 
+function setButtonLabel(button, label) {
+    const body = button.querySelector(':scope > button > [data-slot="body"]') ?? button;
+    body.textContent = label;
+}
+
 export default class BulkEditModal extends Modal {
     static id = 'cm-bulk-edit-modal';
     title = L`Bulk Edit`;
@@ -61,10 +66,10 @@ export default class BulkEditModal extends Modal {
             <div class="bulk-form">
                 <form-field field-id="scope"></form-field>
                 <div class="bulk-rows"></div>
-                <sl-button size="small" variant="success" outline
+                <ltc-button size="small" variant="outline" color="success"
                     data-click-action="addRow">
                     ${L`Add action`}
-                </sl-button>
+                </ltc-button>
             </div>
             <section class="bulk-review" aria-labelledby="bulk-review-heading" hidden>
                 <h2 id="bulk-review-heading" tabindex="-1">${L`Review changes`}</h2>
@@ -77,11 +82,11 @@ export default class BulkEditModal extends Modal {
 
     renderActions() {
         return `
-            <sl-button data-click-action="back" hidden>${L`Back`}</sl-button>
-            <sl-button data-click-action="close">${L`Close`}</sl-button>
-            <sl-button variant="primary" data-click-action="primary">
+            <ltc-button data-click-action="back" hidden>${L`Back`}</ltc-button>
+            <ltc-button data-click-action="close">${L`Close`}</ltc-button>
+            <ltc-button color="primary" data-click-action="primary">
                 ${L`Preview changes`}
-            </sl-button>
+            </ltc-button>
         `;
     }
 
@@ -168,7 +173,7 @@ export default class BulkEditModal extends Modal {
         this.form.hidden = true;
         this.review.hidden = false;
         this.backButton.hidden = false;
-        this.primaryButton.textContent = L`Apply changes`;
+        setButtonLabel(this.primaryButton, L`Apply changes`);
         const list = document.createDocumentFragment();
         for (const card of affected) {
             const row = document.createElement('li');
@@ -189,7 +194,7 @@ export default class BulkEditModal extends Modal {
         this.review.hidden = true;
         this.form.hidden = false;
         this.backButton.hidden = true;
-        this.primaryButton.textContent = L`Preview changes`;
+        setButtonLabel(this.primaryButton, L`Preview changes`);
         this.status.textContent = '';
         this.updateControls();
         if (focus) this.primaryButton.focus();

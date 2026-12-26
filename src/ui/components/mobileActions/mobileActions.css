@@ -3,13 +3,13 @@ cm-mobile-actions {
     flex-direction: row;
     justify-content: stretch;
     font-size: 30px;
-    border-top: 1px solid var(--sl-input-border-color);
+    border-top: 1px solid var(--cm-field-border);
 
-    sl-icon-button {
+    ltc-button[variant="icon"] {
         flex: 1;
     }
 
-    sl-icon-button::part(base) {
+    ltc-button[variant="icon"] > button {
         width: 100%;
         justify-content: center;
     }
@@ -28,10 +28,10 @@ cm-mobile-menu {
     bottom: calc(47px + env(safe-area-inset-bottom));
     z-index: 200;
     overflow-y: auto;
-    background: var(--sl-panel-background-color);
-    border-top: 1px solid var(--sl-input-border-color);
+    background: var(--cm-panel);
+    border-top: 1px solid var(--cm-field-border);
 
-    > sl-menu {
+    > ltc-menu {
         min-height: 100%;
         border: none;
         border-radius: 0;

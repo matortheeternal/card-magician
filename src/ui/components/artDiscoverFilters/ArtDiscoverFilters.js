@@ -17,21 +17,21 @@ function artistCaps() {
 }
 
 function renderCap({ value, label }) {
-    return `<sl-option value="${value}">${label}</sl-option>`;
+    return `<ltc-option value="${value}">${label}</ltc-option>`;
 }
 
 function renderCategory(id) {
-    return `<sl-menu-item type="checkbox" value="${id}">
+    return `<ltc-menu-item type="checkbox" value="${id}">
         ${artCategoryLabel(id)}
-        <small slot="suffix" class="text-muted"></small>
-    </sl-menu-item>`;
+        <small data-slot="suffix" class="text-muted"></small>
+    </ltc-menu-item>`;
 }
 
 export default class ArtDiscoverFilters extends ReactiveComponent {
-    get capSelect() { return this.querySelector('sl-select'); }
-    get modeGroup() { return this.querySelector('sl-radio-group'); }
+    get capSelect() { return this.querySelector('ltc-select'); }
+    get modeGroup() { return this.querySelector('ltc-radio-group'); }
     get hideLabel() { return this.querySelector('.art-hide-label'); }
-    get categoryItems() { return [...this.querySelectorAll('sl-menu-item')]; }
+    get categoryItems() { return [...this.querySelectorAll('ltc-menu-item')]; }
 
     connectedCallback() {
         this.render();
@@ -40,33 +40,34 @@ export default class ArtDiscoverFilters extends ReactiveComponent {
 
     render() {
         this.innerHTML = `
-            <sl-dropdown stay-open-on-select hoist placement="bottom-end">
-                <sl-button slot="trigger" size="small" caret>
-                    <sl-icon name="eye-slash" slot="prefix"></sl-icon>
+            <ltc-dropdown stay-open-on-select placement="bottom-end">
+                <ltc-button data-slot="trigger" size="small" caret>
+                    <ltc-icon name="eye-slash" data-slot="prefix"></ltc-icon>
                     <span class="art-hide-label"></span>
-                </sl-button>
-                <sl-menu>${FILTERABLE_CATEGORIES.map(renderCategory).join('')}</sl-menu>
-            </sl-dropdown>
-            <sl-select size="small" hoist value="${DEFAULT_ARTIST_CAP}"
+                </ltc-button>
+                <ltc-menu>${FILTERABLE_CATEGORIES.map(renderCategory).join('')}</ltc-menu>
+            </ltc-dropdown>
+            <ltc-select size="small" value="${DEFAULT_ARTIST_CAP}"
                 aria-label="${esc(L`Results per artist`)}">
                 ${artistCaps().map(renderCap).join('')}
-            </sl-select>
-            <sl-radio-group size="small" value="artworks">
-                <sl-radio-button value="artworks">
-                    <sl-icon name="grid-3x3-gap" slot="prefix"></sl-icon>${L`Images`}
-                </sl-radio-button>
-                <sl-radio-button value="artists">
-                    <sl-icon name="people" slot="prefix"></sl-icon>${L`Artists`}
-                </sl-radio-button>
-            </sl-radio-group>`;
+            </ltc-select>
+            <ltc-radio-group size="small" value="artworks">
+                <ltc-radio variant="button" value="artworks">
+                    <ltc-icon name="grid-3x3-gap" data-slot="prefix"></ltc-icon>
+                    ${L`Images`}
+                </ltc-radio>
+                <ltc-radio variant="button" value="artists">
+                    <ltc-icon name="people" data-slot="prefix"></ltc-icon>${L`Artists`}
+                </ltc-radio>
+            </ltc-radio-group>`;
     }
 
     bind() {
-        this.on('sl-select', () => this.emitHiddenCategories());
-        this.capSelect.addEventListener('sl-change', () => {
+        this.on('ltc-select', () => this.emitHiddenCategories());
+        this.capSelect.addEventListener('change', () => {
             this.emit('cm-art-cap-change', { cap: Number(this.capSelect.value) });
         });
-        this.modeGroup.addEventListener('sl-change', () => {
+        this.modeGroup.addEventListener('change', () => {
             this.emit('cm-art-mode-change', { mode: this.modeGroup.value });
         });
     }

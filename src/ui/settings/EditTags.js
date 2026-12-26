@@ -24,7 +24,7 @@ export default class EditTags extends CardMagicianSettings {
     }
 
     get projectOnlyToggle() {
-        return this.querySelector('sl-switch');
+        return this.querySelector('ltc-checkbox');
     }
 
     get noContentPrompt() {
@@ -37,8 +37,8 @@ export default class EditTags extends CardMagicianSettings {
 
     bind() {
         this.handleEvents('click', { addTag: () => this.addTag() });
-        this.on('sl-change', event => {
-            if (event.target === this.projectOnlyToggle) this.refreshTags();
+        this.on('change', event => {
+            if (this.projectOnlyToggle.contains(event.target)) this.refreshTags();
         });
         this.on('move-tag', event => this.moveTag(event.detail));
         this.on('remove-tag', event => this.removeTag(event.detail));
@@ -74,12 +74,14 @@ export default class EditTags extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Drag tags between styles or select a tag and choose a style.`}
                 </p>
-                <sl-button data-click-action="addTag" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addTag" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Tag`}
-                </sl-button>
+                </ltc-button>
             </div>
-            <sl-switch ${filterState}>${L`Used in this project`}</sl-switch>
+            <ltc-checkbox variant="switch" ${filterState}>
+                ${L`Used in this project`}
+            </ltc-checkbox>
             <cm-tag-style-board></cm-tag-style-board>
             <div class="no-content-prompt" hidden><h2></h2></div>`;
         this.refreshTags();

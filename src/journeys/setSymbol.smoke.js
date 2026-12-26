@@ -61,7 +61,7 @@ describe('Set symbol', () => {
 
         pick.and.resolveTo(EDITOR_PATH);
         await cmTest.click(settings.querySelector('[data-click-action="locate"]'));
-        await eventually(() => settings.querySelector('sl-input').value === EDITOR_PATH);
+        await eventually(() => settings.querySelector('ltc-input').value === EDITOR_PATH);
         await activeGame.config.flush();
         const stored = JSON.parse(
             await activeGame.platform.getStoredData('appConfig-magic')
@@ -110,10 +110,11 @@ describe('Set symbol', () => {
 
     async function forgetEditor(modal) {
         const settings = await selectSettingsTab(modal, 'cm-set-icon-editor-settings');
-        const input = settings.querySelector('sl-input.editor-path');
+        const input = settings.querySelector('ltc-input.editor-path');
         expect(input.value).toBe(EDITOR_PATH);
-        await input.updateComplete;
-        await cmTest.click(input.shadowRoot.querySelector('[part="clear-button"]'));
+        await cmTest.click(
+            input.querySelector(':scope > .ltc-input-box > .ltc-input-clear')
+        );
         await eventually(() => activeGame.config.get('setIconEditorPath') === '');
         await selectSettingsTab(modal, 'cm-magic-project-details');
         expect(modal.querySelector('[data-click-action="setupSIE"]')).not.toBeNull();

@@ -10,17 +10,19 @@ export default class ColorField extends FieldComponent {
     }
 
     get input() {
-        return this.querySelector('sl-color-picker');
+        return this.querySelector('input[type="color"]');
     }
 
     render() {
+        const id = `color-${esc(this.field.id)}`;
         this.innerHTML = (
-            `<div class="field-label">${esc(this.field.label)}</div>
-            <sl-color-picker
-              size="small"
+            `<label class="field-label" for="${id}">${esc(this.field.label)}</label>
+            <input
+              id="${id}"
+              type="color"
               name="${esc(this.field.id)}"
-              label="${esc(this.field.label)}"
-            ></sl-color-picker>`
+              aria-label="${esc(this.field.label)}"
+            />`
         );
         this.loadValue();
     }

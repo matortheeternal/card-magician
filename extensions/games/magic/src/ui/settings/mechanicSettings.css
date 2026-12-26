@@ -15,7 +15,7 @@ cm-mechanic-settings {
         display: flex;
         flex-direction: column;
         min-height: 0;
-        border-inline-end: 1px solid var(--sl-input-border-color);
+        border-inline-end: 1px solid var(--cm-field-border);
     }
 
     .mechanic-editor {
@@ -30,16 +30,16 @@ cm-mechanic-settings {
         justify-content: center;
         align-items: center;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-x-small);
-        padding: var(--sl-spacing-x-small);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        gap: var(--ltc-spacing-x-small);
+        padding: var(--ltc-spacing-x-small);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
     .mechanic-form {
         max-inline-size: 44rem;
         min-height: 0;
         overflow: auto;
-        padding: var(--sl-spacing-large);
+        padding: var(--ltc-spacing-large);
     }
 
     cm-list-view {
@@ -53,11 +53,11 @@ cm-mechanic-settings {
     }
 
     .mechanic-list .no-content-prompt {
-        margin-top: var(--sl-spacing-2x-large);
+        margin-top: var(--ltc-spacing-2x-large);
 
         h2 {
-            padding: 0 var(--sl-spacing-large);
-            font-size: var(--sl-font-size-large);
+            padding: 0 var(--ltc-spacing-large);
+            font-size: var(--ltc-font-size-large);
         }
     }
 
@@ -66,7 +66,7 @@ cm-mechanic-settings {
     }
 
     .mechanic-form > div {
-        margin-top: var(--sl-spacing-small);
+        margin-top: var(--ltc-spacing-small);
     }
 
     [data-click-action="remove"][hidden],
@@ -84,6 +84,6 @@ cm-mechanic-settings {
     cm-mechanic-settings .mechanic-list {
         max-height: 12rem;
         border-inline-end: 0;
-        border-bottom: 1px solid var(--sl-input-border-color);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 }

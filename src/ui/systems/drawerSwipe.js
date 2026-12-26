@@ -4,7 +4,7 @@ const MAX_CLOSE_THRESHOLD_PX = 100;
 const CLOSE_THRESHOLD_RATIO = 0.28;
 
 function isIgnoredTarget(target) {
-    return Boolean(target?.closest?.('sl-range, input[type="range"]'));
+    return Boolean(target?.closest?.('ltc-range, input[type="range"]'));
 }
 
 function isClosingDrag(dx, direction) {

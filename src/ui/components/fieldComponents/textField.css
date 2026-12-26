@@ -1,4 +1,4 @@
-cm-text sl-textarea::part(textarea) {
+cm-text ltc-textarea > textarea {
     field-sizing: content;
     min-block-size: calc(2lh + 1em);
 }

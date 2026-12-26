@@ -17,7 +17,7 @@ export default class CustomSymbolSettings extends CardMagicianSettings {
     }
 
     bind() {
-        this.addKindMenu.addEventListener('sl-select', event => {
+        this.addKindMenu.addEventListener('ltc-select', event => {
             this.addSymbol(event.detail.item.value);
         });
         this.addEventListener('cm-field-changed', () => this.symbolsChanged());
@@ -37,7 +37,7 @@ export default class CustomSymbolSettings extends CardMagicianSettings {
     }
 
     get addKindMenu() {
-        return this.querySelector('.add-symbol sl-menu');
+        return this.querySelector('.add-symbol ltc-menu');
     }
 
     get availabilityText() {
@@ -62,7 +62,7 @@ export default class CustomSymbolSettings extends CardMagicianSettings {
 
     renderKindOptions() {
         return customSymbolKinds.map(({ kind, label }) =>
-            `<sl-menu-item value="${kind}">${label}</sl-menu-item>`).join('');
+            `<ltc-menu-item value="${kind}">${label}</ltc-menu-item>`).join('');
     }
 
     renderSymbol(manaSymbol) {
@@ -85,13 +85,13 @@ export default class CustomSymbolSettings extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Add symbols to use in mana costs and rules text.`}
                 </p>
-                <sl-dropdown class="add-symbol">
-                    <sl-button slot="trigger" variant="primary" caret>
-                        <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-dropdown class="add-symbol">
+                    <ltc-button data-slot="trigger" color="primary" caret>
+                        <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                         ${L`Add Symbol`}
-                    </sl-button>
-                    <sl-menu>${this.renderKindOptions()}</sl-menu>
-                </sl-dropdown>
+                    </ltc-button>
+                    <ltc-menu>${this.renderKindOptions()}</ltc-menu>
+                </ltc-dropdown>
             </div>
             <p class="symbol-availability"></p>
             <div class="items-container"></div>

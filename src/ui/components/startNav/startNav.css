@@ -1,13 +1,13 @@
 cm-start-nav > nav {
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-3x-small);
+    gap: var(--ltc-spacing-3x-small);
 
     > button {
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-medium);
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-medium);
 
         &[aria-current="true"] {
-            background: var(--sl-color-primary-100);
+            background: var(--ltc-color-primary-100);
         }
     }
 }

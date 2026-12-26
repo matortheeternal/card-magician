@@ -60,7 +60,7 @@ export default class HotkeySettings extends CardMagicianSettings {
             const binding = hotkeyBindings.get(row.dataset.bindingId);
             const list = row.querySelector('.shortcut-list');
             list.replaceChildren(...shortcutControls(binding));
-            row.querySelector('sl-menu').replaceChildren(...shortcutMenuItems(binding));
+            row.querySelector('ltc-menu').replaceChildren(...shortcutMenuItems(binding));
         }
     }
 
@@ -69,7 +69,7 @@ export default class HotkeySettings extends CardMagicianSettings {
         this.handleEvents('click', {
             edit: event => this.startRecording(event.target.closest('button')),
         });
-        this.on('sl-select', event => this.selectAction(event.detail.item));
+        this.on('ltc-select', event => this.selectAction(event.detail.item));
         this.on('focusout', event => {
             if (event.target === this.recordingButton) this.stopRecording();
         });

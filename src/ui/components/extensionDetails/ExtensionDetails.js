@@ -75,8 +75,9 @@ export default class ExtensionDetails extends ReactiveComponent {
             remove: () => this.emit('extension-action', { action: 'remove' }),
             download: () => this.emit('extension-action', { action: 'download' })
         });
-        this.on('sl-tab-show', event => {
-            this.activeTab = event.detail.name;
+        this.on('ltc-selection-change', event => {
+            if (event.target.localName !== 'ltc-tabs') return;
+            this.activeTab = event.detail.selection[0];
         });
         this.render();
     }
@@ -246,28 +247,28 @@ export default class ExtensionDetails extends ReactiveComponent {
     renderInstallAction() {
         if (!this.canInstall) return '';
         return (
-            `<sl-button variant="primary" data-click-action="install">
+            `<ltc-button color="primary" data-click-action="install">
                 ${this.installLabel}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 
     renderUninstallAction() {
         if (!this.canUninstall) return '';
         return (
-            `<sl-button variant="danger" outline data-click-action="remove">
+            `<ltc-button variant="outline" color="danger" data-click-action="remove">
                 ${L`Uninstall`}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 
     renderDownloadAction() {
         if (!this.release) return '';
         return (
-            `<sl-button data-click-action="download">
-                <sl-icon slot="prefix" name="download"></sl-icon>
+            `<ltc-button data-click-action="download">
+                <ltc-icon data-slot="prefix" name="download"></ltc-icon>
                 ${L`Download`}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 

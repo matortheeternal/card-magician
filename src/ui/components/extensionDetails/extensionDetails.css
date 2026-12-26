@@ -1,11 +1,11 @@
 cm-extension-details {
     display: block;
-    padding: var(--sl-spacing-medium);
-    border: 1px solid var(--sl-panel-border-color);
-    border-radius: var(--sl-border-radius-medium);
+    padding: var(--ltc-spacing-medium);
+    border: 1px solid var(--cm-field-border);
+    border-radius: var(--ltc-border-radius-medium);
     overflow-wrap: anywhere;
     flex: 1;
-    margin: var(--sl-spacing-medium);
+    margin: var(--ltc-spacing-medium);
     user-select: text;
 
     > header {
@@ -13,7 +13,7 @@ cm-extension-details {
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: flex-start;
-        gap: var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-medium);
 
         hgroup {
             margin: 0;
@@ -21,23 +21,23 @@ cm-extension-details {
 
         h3 {
             margin: 0;
-            font-size: var(--sl-font-size-x-large);
+            font-size: var(--ltc-font-size-x-large);
         }
 
         p {
-            margin: var(--sl-spacing-2x-small) 0 0;
-            font-size: var(--sl-font-size-medium);
+            margin: var(--ltc-spacing-2x-small) 0 0;
+            font-size: var(--ltc-font-size-medium);
         }
     }
 
     dl {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: var(--sl-spacing-small) var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-small) var(--ltc-spacing-medium);
     }
 
     dt {
-        color: var(--sl-color-neutral-600);
+        color: var(--ltc-color-neutral-600);
     }
     dd {
         margin: 0;
@@ -46,18 +46,19 @@ cm-extension-details {
     .extension-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 
-    sl-tab-group {
-        margin-top: var(--sl-spacing-medium);
+    cm-extension-tabs {
+        display: block;
+        margin-top: var(--ltc-spacing-medium);
     }
 
-    sl-tab::part(base) {
-        padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+    ltc-tab {
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-medium);
     }
 
-    sl-tab-panel::part(base) {
+    ltc-view {
         padding: 0;
     }
 }

@@ -1,20 +1,20 @@
 cm-remote-design-settings {
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-x-large);
+    gap: var(--ltc-spacing-x-large);
     max-width: 40rem;
     height: fit-content;
-    padding-bottom: var(--sl-spacing-x-large);
+    padding-bottom: var(--ltc-spacing-x-large);
 
     > section {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-medium);
 
         > header {
             display: flex;
             align-items: center;
-            gap: var(--sl-spacing-small);
+            gap: var(--ltc-spacing-small);
         }
 
         h3, p {
@@ -25,13 +25,13 @@ cm-remote-design-settings {
     form {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-medium);
     }
 
     .server-actions, .tailscale-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 }
 
@@ -39,23 +39,30 @@ cm-remote-pairing-card {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--sl-spacing-large);
-    padding: var(--sl-spacing-medium);
-    border: 1px solid var(--sl-input-border-color);
-    border-radius: var(--sl-border-radius-medium);
-    background: var(--sl-color-neutral-50);
+    gap: var(--ltc-spacing-large);
+    padding: var(--ltc-spacing-medium);
+    border: 1px solid var(--cm-field-border);
+    border-radius: var(--ltc-border-radius-medium);
+    background: var(--ltc-color-neutral-50);
 
     .qr-frame {
-        padding: var(--sl-spacing-small);
-        border-radius: var(--sl-border-radius-small);
+        padding: var(--ltc-spacing-small);
+        border-radius: var(--ltc-border-radius-small);
         background: #ffffff;
+
+        canvas.pairing-qr {
+            display: block;
+            width: 192px;
+            height: 192px;
+            image-rendering: pixelated;
+        }
     }
 
     .pairing-details {
         display: flex;
         flex-direction: column;
         flex: 1 1 16rem;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         min-width: 0;
 
         p {
@@ -66,6 +73,6 @@ cm-remote-pairing-card {
     .pairing-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 }

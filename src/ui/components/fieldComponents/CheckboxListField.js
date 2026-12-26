@@ -10,7 +10,7 @@ export default class CheckboxListField extends FieldComponent {
     }
 
     get checkboxes() {
-        return this.querySelectorAll('sl-checkbox');
+        return this.querySelectorAll('ltc-checkbox');
     }
 
     render() {
@@ -18,12 +18,12 @@ export default class CheckboxListField extends FieldComponent {
             `<div class="label">${this.field.label}</div>
             <div class="checkbox-list">
                 ${this.field.options.map(opt => `
-                    <sl-checkbox
+                    <ltc-checkbox
                         data-id="${esc(opt.id)}"
                         size="small"
                         ${opt.disabled ? 'disabled' : ''}>
                         ${opt.label ?? opt.name}
-                    </sl-checkbox>
+                    </ltc-checkbox>
                 `).join('')}
             </div>`
         );
@@ -39,7 +39,8 @@ export default class CheckboxListField extends FieldComponent {
     }
 
     async onChange(e) {
-        const optionId = e.target.dataset?.id;
+        const checkbox = e.target.closest('ltc-checkbox');
+        const optionId = checkbox?.dataset?.id;
         if (!optionId) return;
         const oldValue = this.value;
         const newValue = { ...oldValue, [optionId]: e.target.checked };

@@ -39,7 +39,10 @@ export default class CardPickerField extends FieldComponent {
 
     loadValue() {
         const name = this.value ?? '';
-        this.chooseButton.textContent = name || L`None`;
+        const body = this.chooseButton
+            .querySelector(':scope > button > [data-slot="body"]')
+            ?? this.chooseButton;
+        body.textContent = name || L`None`;
         this.chooseButton.classList.toggle('is-empty', !name);
         this.clearButton.hidden = !name;
     }
@@ -60,10 +63,10 @@ export default class CardPickerField extends FieldComponent {
         this.innerHTML = `
             <label>${escapeHTML(this.field.label)}</label>
             <div class="card-picker-controls">
-                <sl-button size="small" aria-haspopup="dialog"
-                           data-click-action="chooseCard"></sl-button>
-                <sl-button size="small" variant="danger" outline
-                           data-click-action="clearCard">${L`Clear`}</sl-button>
+                <ltc-button size="small" aria-haspopup="dialog"
+                           data-click-action="chooseCard"></ltc-button>
+                <ltc-button size="small" variant="outline" color="danger"
+                           data-click-action="clearCard">${L`Clear`}</ltc-button>
             </div>`;
         this.loadValue();
     }

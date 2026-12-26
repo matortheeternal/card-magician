@@ -10,7 +10,7 @@
 .status-container .status-message {
     display: block;
     background: inherit;
-    padding: var(--sl-spacing-x-small);
+    padding: var(--ltc-spacing-x-small);
     transition: opacity 0.5s ease,
     font-size 0.3s ease 0.2s;
 }

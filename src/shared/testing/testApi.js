@@ -9,7 +9,7 @@ import { useGame } from './gameFixture.js';
  */
 async function click(element) {
     if (!element) throw new Error('Cannot click a missing control');
-    await element.updateComplete;
+    await Promise.resolve();
     element.dispatchEvent(new MouseEvent('mousedown', {
         bubbles: true, composed: true, button: 0
     }));
@@ -25,8 +25,8 @@ async function click(element) {
  * @returns {Promise<HTMLElement>}
  */
 async function openSettings() {
-    await click(document.querySelector('#workspace-tabs sl-tab[panel="settings"]'));
-    const panel = document.querySelector('sl-tab-panel[name="settings"]');
+    await click(document.querySelector('#workspace-tabs ltc-tab[value="settings"]'));
+    const panel = document.querySelector('ltc-view[value="settings"]');
     await eventually(() => panel.active);
     return panel.querySelector('cm-settings-workspace');
 }
@@ -37,9 +37,9 @@ async function openSettings() {
  * @return Promise<void>
  */
 async function closeSettings() {
-    const panel = document.querySelector('sl-tab-panel[name="settings"]');
+    const panel = document.querySelector('ltc-view[value="settings"]');
     if (!panel?.active) return;
-    await click(document.querySelector('#workspace-tabs sl-tab[panel="cards"]'));
+    await click(document.querySelector('#workspace-tabs ltc-tab[value="cards"]'));
     await eventually(() => !panel.active);
 }
 

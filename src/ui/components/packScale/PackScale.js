@@ -4,11 +4,11 @@ import { PACK_SCALES } from '../../../domain/statistics/packStatistics.js';
 const L = localize('statistics');
 
 function scaleButton({ packs, label }) {
-    return `<sl-radio-button value="${packs}">${label()}</sl-radio-button>`;
+    return `<ltc-radio variant="button" value="${packs}">${label()}</ltc-radio>`;
 }
 
 export default class PackScale extends ReactiveComponent {
-    get radioGroup() { return this.querySelector('sl-radio-group'); }
+    get radioGroup() { return this.querySelector('ltc-radio-group'); }
 
     set packs(packs) { this.radioGroup.value = String(packs); }
 
@@ -19,13 +19,13 @@ export default class PackScale extends ReactiveComponent {
 
     render() {
         this.innerHTML = `
-            <sl-radio-group size="small" value="1" label="${L`Expected copies`}">
+            <ltc-radio-group size="small" value="1" label="${L`Expected copies`}">
                 ${PACK_SCALES.map(scaleButton).join('')}
-            </sl-radio-group>`;
+            </ltc-radio-group>`;
     }
 
     bind() {
-        this.on('sl-change', () => {
+        this.on('change', () => {
             this.emit('pack-scale-changed', { packs: Number(this.radioGroup.value) });
         });
     }

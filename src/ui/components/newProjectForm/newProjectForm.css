@@ -1,19 +1,19 @@
 cm-new-project-form {
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-large);
+    gap: var(--ltc-spacing-large);
     min-height: 0;
 
     h2 {
         margin: 0;
-        font-size: var(--sl-font-size-large);
-        font-weight: var(--sl-font-weight-normal);
+        font-size: var(--ltc-font-size-large);
+        font-weight: var(--ltc-font-weight-normal);
     }
 
     > footer {
         display: flex;
         justify-content: flex-end;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 }
 

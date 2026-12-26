@@ -17,7 +17,7 @@ export default class TemplateField extends FieldComponent {
     }
 
     get button() {
-        return this.querySelector('sl-button');
+        return this.querySelector('ltc-button');
     }
 
     get selectedTemplate() {
@@ -35,8 +35,8 @@ export default class TemplateField extends FieldComponent {
     render() {
         this.innerHTML = (
             `<div>${this.field.label}</div>
-            <sl-button size="small" variant="text" aria-haspopup="dialog"
-                data-click-action="chooseTemplate"></sl-button>`
+            <ltc-button size="small" variant="text" aria-haspopup="dialog"
+                data-click-action="chooseTemplate"></ltc-button>`
         );
         this.loadValue();
     }
@@ -46,7 +46,9 @@ export default class TemplateField extends FieldComponent {
         const label = this.value === AUTO_TEMPLATE
             ? L`Auto · ${resolvedName}`
             : templateLabel(getTemplate(this.value) ?? this.model.resolvedTemplate);
-        this.button.innerHTML = label;
+        const body = this.button.querySelector(':scope > button > [data-slot="body"]')
+            ?? this.button;
+        body.innerHTML = label;
     }
 
     get card() {

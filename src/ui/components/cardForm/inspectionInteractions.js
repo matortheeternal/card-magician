@@ -61,7 +61,7 @@ export default function bindInspectionInteractions(form) {
     });
     form.on('click', event => {
         const target = targetFor(event);
-        if (target?.matches('button, sl-icon-button'))
+        if (target?.matches('button, ltc-button'))
             openPopup(form, target, findingsAt(target));
     });
     form.addEventListener('keydown', event => onKey(event, form), { capture: true });

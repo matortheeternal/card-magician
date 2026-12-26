@@ -3,7 +3,7 @@ import { findMaskTool, maskTools } from './tools/maskTools.js';
 import PopmaskDraft from '../../../../domain/graphics/popmask/PopmaskDraft.js';
 import { loadImage } from '../../../../shared/imageUtils.js';
 
-const TINT_COLOR_PROPERTY = '--sl-color-danger-500';
+const TINT_COLOR_PROPERTY = '--ltc-color-danger-500';
 const BRUSH_SIZE_STEP = 4;
 
 function isTyping(event) {
@@ -44,10 +44,11 @@ export default class PopoutEditor extends HTMLElement {
         this.view.addEventListener('pointermove', this.onPointerMove);
         this.view.addEventListener('pointerup', this.onPointerUp);
         this.view.addEventListener('pointerleave', this.onPointerLeave);
-        this.brushSizeInput.addEventListener('sl-input', () => {
+        this.brushSizeInput.addEventListener('input', () => {
             this.updateBrushCursorSize();
         });
-        this.closest('sl-tab-group').addEventListener('sl-tab-show', () => {
+        const tabs = this.modal.querySelector('ltc-tabs');
+        tabs.addEventListener('ltc-selection-change', () => {
             this.updateArtWindow();
         });
         document.addEventListener('keydown', this.onKeyDown);

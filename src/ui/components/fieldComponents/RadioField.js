@@ -4,28 +4,33 @@ import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 
 export default class RadioField extends FieldComponent {
     static tagName = 'cm-radio-field';
-    eventKey = 'sl-change';
+    eventKey = 'change';
 
     static matches(field) {
         return field.type === 'radio';
     }
 
     get group() {
-        return this.querySelector('sl-radio-group');
+        return this.querySelector('ltc-radio-group');
     }
 
     renderOption(option) {
         const content = this.field.renderOption?.(option) ?? escapeHTML(option.name);
-        return `<sl-radio-button value="${esc(option.id)}">${content}</sl-radio-button>`;
+        return `<ltc-radio variant="button" value="${esc(option.id)}">
+            ${content}
+        </ltc-radio>`;
     }
 
     render() {
+        const helpText = this.field.description
+            ? `<span data-slot="help-text">${escapeHTML(this.field.description)}</span>`
+            : '';
         this.innerHTML = `
-            <sl-radio-group size="small" name="${esc(this.field.id)}"
-                label="${esc(this.field.label)}"
-                help-text="${esc(this.field.description)}">
+            <ltc-radio-group size="small" name="${esc(this.field.id)}"
+                label="${esc(this.field.label)}">
+                ${helpText}
                 ${this.field.options.map(option => this.renderOption(option)).join('')}
-            </sl-radio-group>
+            </ltc-radio-group>
         `;
         this.loadValue();
     }

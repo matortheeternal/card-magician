@@ -58,13 +58,13 @@ describe('Hotkey settings', () => {
     }
 
     function trigger(binding) {
-        return row(binding).querySelector('button[slot="trigger"]');
+        return row(binding).querySelector('button[data-slot="trigger"]');
     }
 
     function select(binding, action) {
-        const menu = row(binding).querySelector('sl-menu');
+        const menu = row(binding).querySelector('ltc-menu');
         const item = [...menu.children].find(entry => entry.value === action);
-        menu.dispatchEvent(new CustomEvent('sl-select', {
+        menu.dispatchEvent(new CustomEvent('ltc-select', {
             bubbles: true, detail: { item }
         }));
     }
@@ -87,9 +87,10 @@ describe('Hotkey settings', () => {
     it('shows actions in alphabetical order within their group', () => {
         const group = row(first).parentElement;
         expect(row(second).parentElement).toBe(group);
-        const details = group.closest('sl-details');
+        const details = group.closest('ltc-details');
         expect(details.hasAttribute('open')).toBeTrue();
-        expect(details.querySelector('[slot="summary"]').textContent).toBe('Editing');
+        expect(details.querySelector('[data-slot="summary"]').textContent)
+            .toBe('Editing');
         expect([...group.rows].indexOf(row(first))).toBeLessThan(
             [...group.rows].indexOf(row(second))
         );

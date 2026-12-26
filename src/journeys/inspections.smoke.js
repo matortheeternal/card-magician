@@ -5,12 +5,11 @@ import {
 } from '../shared/testing/testUtils.js';
 
 const SETTINGS_ID = 'cm-magic-inspection-settings';
-const WHITE_TIER = 'cm-inspection-tiers [data-color="W"] sl-select';
+const WHITE_TIER = 'cm-inspection-tiers [data-color="W"] ltc-select';
 
 async function selectInspection(settings, id) {
     const item = settings.querySelector(`[data-inspection-id="${id}"]`);
-    await item.updateComplete;
-    await cmTest.click(item.shadowRoot.querySelector('[part="label"]'));
+    await cmTest.click(item.querySelector(':scope > [data-slot="body"]'));
     const inspection = activeGame.inspections.find(candidate => candidate.id === id);
     await eventually(() => settings.querySelector('h2').textContent === inspection.title);
     return inspection;
@@ -18,7 +17,12 @@ async function selectInspection(settings, id) {
 
 function changeValue(control, value) {
     control.value = value;
-    control.dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function checkboxOf(item) {
+    return item.querySelector(':scope > [data-slot="body"] > ltc-checkbox')
+        ?? item.querySelector(':scope > ltc-checkbox');
 }
 
 describe('Inspections', () => {
@@ -34,22 +38,22 @@ describe('Inspections', () => {
     it('selects a filtered inspection and saves its project overrides', async () => {
         const workspace = await cmTest.openSettings();
         const settings = await selectSettingsTab(workspace, SETTINGS_ID);
-        const filter = settings.querySelector('sl-input');
+        const filter = settings.querySelector('ltc-input');
         filter.value = 'removal';
-        filter.dispatchEvent(new CustomEvent('sl-input'));
+        filter.dispatchEvent(new Event('input', { bubbles: true }));
         expect(settings.querySelector('[data-inspection-id="draw-cards"]')).toBeNull();
         const inspection = await selectInspection(settings, 'destroy-creature');
         const item = settings.querySelector('[data-inspection-id="destroy-creature"]');
         expect(workspace.contentContainer.firstElementChild).toBe(settings);
         expect(settings.querySelector('cm-inspection-examples cm-card-preview'))
             .not.toBeNull();
-        await cmTest.click(item.querySelector(':scope > sl-checkbox'));
+        await cmTest.click(checkboxOf(item));
         const white = settings.querySelector(WHITE_TIER);
         const targetTier = inspection.tiers.W === 'primary' ? 'secondary' : 'primary';
         expect(white.value).toBe(inspection.tiers.W);
         changeValue(white, targetTier);
         const displayField = settings.querySelector('form-field[field-id="display"]');
-        const display = displayField.querySelector('sl-select');
+        const display = displayField.querySelector('ltc-select');
         expect(getComputedStyle(displayField).maxInlineSize).not.toBe('none');
         expect(display.value).toBe('editor-and-scan');
         changeValue(display, 'scan-only');
@@ -59,7 +63,7 @@ describe('Inspections', () => {
             .map(({ condition, colors }) => ({ condition, colors }));
         exceptions[0].colors = ['W', ...exceptions[0].colors];
 
-        expect(item.querySelector(':scope > sl-checkbox').checked).toBeFalse();
+        expect(checkboxOf(item).checked).toBeFalse();
 
         const overrides = await eventually(async () => {
             const saved = await YAMLSerializer.load(activeProject.filePath);
@@ -92,13 +96,13 @@ describe('Inspections', () => {
 
         changeValue(white, inspection.tiers.W === 'none' ? 'primary' : 'none');
         const leaf = settings.querySelector(`[data-inspection-id="${inspection.id}"]`);
-        await cmTest.click(leaf.querySelector(':scope > sl-checkbox'));
+        await cmTest.click(checkboxOf(leaf));
         await eventually(async () => (await savedOverrides())?.[inspection.id]?.disabled);
 
         await cmTest.click(reset);
         const resetWhite = settings.querySelector(WHITE_TIER);
         expect(resetWhite.value).toBe(inspection.tiers.W);
-        expect(leaf.querySelector(':scope > sl-checkbox').checked).toBeTrue();
+        expect(checkboxOf(leaf).checked).toBeTrue();
         await eventually(async () => !(await savedOverrides()));
     });
 
@@ -110,8 +114,8 @@ describe('Inspections', () => {
         await cmTest.click(settings.querySelector('[data-click-action="add"]'));
         const row = await eventually(() =>
             settings.querySelector('cm-inspection-exceptions li[data-index="1"]'));
-        expect(row.querySelector('sl-select').value).toBe('creature-type');
-        changeValue(row.querySelector('sl-input'), 'Dragon');
+        expect(row.querySelector('ltc-select').value).toBe('creature-type');
+        changeValue(row.querySelector('ltc-input'), 'Dragon');
         await cmTest.click(row.querySelector('button[data-color="R"]'));
         const overrides = await eventually(async () => {
             const saved = await YAMLSerializer.load(activeProject.filePath);
@@ -135,7 +139,6 @@ describe('Inspections', () => {
         const selectedId = tree.selectedId;
         const leaf = settings.querySelector('[data-inspection-id="destroy-creature"]');
         const group = leaf.closest('[data-group]');
-        const checkboxOf = item => item.querySelector(':scope > sl-checkbox');
         const groupIds = tree.inspectionIdsIn(group);
         const savedOverrides = async () =>
             (await YAMLSerializer.load(activeProject.filePath)).inspectionOverrides;

@@ -10,19 +10,19 @@ export default class TextField extends FieldComponent {
     }
 
     get textarea() {
-        return this.querySelector('sl-textarea');
+        return this.querySelector('ltc-textarea');
     }
 
     render() {
         this.innerHTML = (
-            `<sl-textarea
+            `<ltc-textarea
               size="small"
               resize="none"
               autocomplete="off"
               name="${esc(this.field.id)}"
               label="${esc(this.field.label)}"
               rows="2"
-            ></sl-textarea>`
+            ></ltc-textarea>`
         );
         this.loadValue();
     }

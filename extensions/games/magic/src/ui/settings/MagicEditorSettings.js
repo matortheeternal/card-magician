@@ -36,7 +36,10 @@ export default class MagicEditorSettings extends CardMagicianSettings {
     }
 
     bind() {
-        this.on('sl-change', event => this.changeSetting(event.target));
+        this.on('change', event => {
+            const control = event.target.closest('ltc-checkbox');
+            if (control) this.changeSetting(control);
+        });
     }
 
     changeSetting(control) {
@@ -50,7 +53,9 @@ export default class MagicEditorSettings extends CardMagicianSettings {
     renderSetting({ id, label, defaultValue }) {
         const enabled = this.model.get(id, defaultValue) ?? defaultValue;
         const checked = enabled ? 'checked' : '';
-        return `<sl-switch data-setting="${id}" ${checked}>${label}</sl-switch>`;
+        return `<ltc-checkbox variant="switch" data-setting="${id}" ${checked}>
+            ${label}
+        </ltc-checkbox>`;
     }
 
     render() {

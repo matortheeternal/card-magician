@@ -64,9 +64,9 @@ describe('Card display', () => {
                 requestAnimationFrame(() => requestAnimationFrame(resolve));
             });
             expect(form.activeFaceId).toBe(face);
-            const textarea = form.activeFaceElement.querySelector('sl-textarea');
+            const textarea = form.activeFaceElement.querySelector('ltc-textarea');
             expect(textarea.value).toBe('');
-            expect(textarea.input.getBoundingClientRect().height).toBeGreaterThan(0);
+            expect(textarea.control.getBoundingClientRect().height).toBeGreaterThan(0);
         }
     });
 
@@ -76,19 +76,16 @@ describe('Card display', () => {
             'cm-face-form[data-face-id="front"] form-field[field-id="flavorText"]'
         );
         field.toggleShow(true);
-        const textarea = field.querySelector('sl-textarea');
+        const textarea = field.querySelector('ltc-textarea');
         textarea.value = 'A short line.';
-        await textarea.updateComplete;
-        const input = textarea.input;
+        const input = textarea.control;
         const initialHeight = input.getBoundingClientRect().height;
         expect(initialHeight).toBeGreaterThan(0);
         expect(parseFloat(getComputedStyle(input).minBlockSize)).toBeGreaterThan(0);
         textarea.value = 'A line of flavor text.\n'.repeat(8);
-        await textarea.updateComplete;
         await eventually(() => input.getBoundingClientRect().height > initialHeight);
         expect(input.scrollHeight).toBeLessThanOrEqual(input.clientHeight + 1);
         textarea.value = '';
-        await textarea.updateComplete;
         await eventually(() => input.getBoundingClientRect().height === initialHeight);
     });
 

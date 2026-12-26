@@ -76,7 +76,7 @@ export default class CardList extends ReactiveComponent {
         this.handleEvents('keydown', {
             filterInputKeyDown: this.filterInputKeyDown
         });
-        this.addEventListener('sl-input', this.updateFilter.debounce(200));
+        this.addEventListener('input', this.updateFilter.debounce(200));
         this.addEventListener('add-row-click', event => this.addCard(event));
         this.addEventListener('sort-updated', () => this.updateStatus());
         this.addEventListener('dragover', event => this.onDragOver(event));
@@ -99,7 +99,7 @@ export default class CardList extends ReactiveComponent {
 
     get filterBar() { return this.querySelector('.filter-bar'); }
 
-    get filterInput() { return this.filterBar.querySelector('sl-input'); }
+    get filterInput() { return this.filterBar.querySelector('ltc-input'); }
 
     get listView() {
         return this.querySelector('cm-list-view');
@@ -122,7 +122,7 @@ export default class CardList extends ReactiveComponent {
     }
 
     get problemsToggle() {
-        return this.statusBar.querySelector('sl-icon-button');
+        return this.statusBar.querySelector('[data-click-action="toggleProblems"]');
     }
 
     setProblemsOpen(open) {
@@ -135,8 +135,8 @@ export default class CardList extends ReactiveComponent {
         split.position = open ? this.#problemsPosition : 100;
         this.problemsToggle.setAttribute('aria-expanded', String(open));
         const label = open ? L`Hide Problems` : L`Show Problems`;
-        this.problemsToggle.label = label;
-        this.problemsToggle.parentElement.content = label;
+        this.problemsToggle.setAttribute('aria-label', label);
+        this.problemsToggle.closest('ltc-tooltip').content = label;
         if (restoreFocus) this.problemsToggle.focus();
     }
 
@@ -180,7 +180,7 @@ export default class CardList extends ReactiveComponent {
         this.filterBar.hidden = !hasCards;
         this.noContentPrompt.hidden = hasCards;
         const canShowProblems = Boolean(hasCards && window.activeGame?.cardInspector);
-        this.problemsToggle.parentElement.hidden = !canShowProblems;
+        this.problemsToggle.closest('ltc-tooltip').hidden = !canShowProblems;
         if (!canShowProblems) this.setProblemsOpen(false);
         this.updateStatus();
     }

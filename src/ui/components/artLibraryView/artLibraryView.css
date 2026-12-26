@@ -3,21 +3,21 @@ cm-art-library-view {
     grid-template-columns: 18rem minmax(0, 1fr) 22rem;
     min-height: 0;
     overflow: hidden;
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
 
     > cm-art-sidebar,
     > cm-art-details {
         min-height: 0;
         overflow: auto;
-        padding: var(--sl-spacing-medium);
+        padding: var(--ltc-spacing-medium);
     }
 
     > cm-art-sidebar {
-        border-inline-end: 1px solid var(--sl-input-border-color);
+        border-inline-end: 1px solid var(--cm-field-border);
     }
 
     > cm-art-details {
-        border-inline-start: 1px solid var(--sl-input-border-color);
+        border-inline-start: 1px solid var(--cm-field-border);
     }
 
     > cm-context-menu {

@@ -3,16 +3,11 @@ cm-template-field {
     justify-items: start;
 
     > div {
-        font-size: var(--sl-input-label-font-size-small);
+        font-size: var(--ltc-font-size-small);
     }
 
-    sl-button {
-        &::part(base) {
-            font-size: var(--sl-font-size-medium);
-        }
-
-        &::part(label) {
-            padding-inline: 0;
-        }
+    ltc-button > button {
+        font-size: var(--ltc-font-size-medium);
+        padding-inline: 0;
     }
 }

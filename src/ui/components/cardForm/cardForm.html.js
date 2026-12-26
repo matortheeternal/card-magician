@@ -2,31 +2,31 @@ const L = localize('card-form');
 
 export default
 `<div class="face-actions">
-    <sl-button-group>
-        <sl-button
+    <ltc-button-group>
+        <ltc-button
             class="toggle-face-front"
-            variant="primary"
+            color="primary"
             data-click-action="toggleFront"
-        ></sl-button>
-        <sl-button
+        ></ltc-button>
+        <ltc-button
             class="toggle-face-back"
-            variant="default"
+            color="default"
             data-click-action="toggleBack"
-        ></sl-button>
-    </sl-button-group>
+        ></ltc-button>
+    </ltc-button-group>
 
-    <sl-button
+    <ltc-button
         class="preview-card"
-        variant="success"
+        color="success"
         data-click-action="showPreview"
-    >${L`Preview`}</sl-button>
+    >${L`Preview`}</ltc-button>
 
-    <sl-icon-button
+    <ltc-button
+        variant="icon"
         class="close-form"
-        name="x-lg"
-        label="${L`Close editor`}"
+        aria-label="${L`Close editor`}"
         data-click-action="closeForm"
-    ></sl-icon-button>
+    ><ltc-icon name="x-lg"></ltc-icon></ltc-button>
 </div>
 
 <ul class="inspection-summary" aria-label="${L`Inspection warnings`}" hidden></ul>
@@ -34,26 +34,26 @@ export default
 <cm-inspection-popup></cm-inspection-popup>
 
 <div class="face-front">
-    <sl-details summary="${L`Fields`}" open>
+    <ltc-details summary="${L`Fields`}" open>
         <cm-face-form data-face-id="front"></cm-face-form>
-    </sl-details>
-    <sl-details summary="${L`Options`}">
+    </ltc-details>
+    <ltc-details summary="${L`Options`}">
         <cm-options-form data-face-id="front"></cm-options-form>
-    </sl-details>
+    </ltc-details>
 </div>
 <div class="face-back" hidden>
-    <sl-details summary="${L`Fields`}" open>
+    <ltc-details summary="${L`Fields`}" open>
         <cm-face-form data-face-id="back"></cm-face-form>
-    </sl-details>
-    <sl-details summary="${L`Options`}">
+    </ltc-details>
+    <ltc-details summary="${L`Options`}">
         <cm-options-form data-face-id="back"></cm-options-form>
-    </sl-details>
-    <sl-button
+    </ltc-details>
+    <ltc-button
         class="remove-back-face"
-        variant="danger"
+        color="danger"
+        variant="outline"
         data-click-action="removeBack"
-        outline
     >
         ${L`Remove Back Face`}
-    </sl-button>
+    </ltc-button>
 </div>`;

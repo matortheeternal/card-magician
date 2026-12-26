@@ -5,10 +5,10 @@ cm-pool-entry {
         margin-top: 0;
     }
 
-    sl-icon {
-        color: var(--sl-color-danger-600);
+    ltc-icon {
+        color: var(--ltc-color-danger-600);
         cursor: pointer;
-        font-size: var(--sl-font-size-large);
+        font-size: var(--ltc-font-size-large);
     }
 
     .filter-container {
@@ -17,13 +17,13 @@ cm-pool-entry {
         align-items: center;
 
         .result-count {
-            padding-left: var(--sl-spacing-small);
+            padding-left: var(--ltc-spacing-small);
             font-style: italic;
-            color: var(--sl-input-color);
-            font-size: var(--sl-font-size-small);
+            color: var(--ltc-color-neutral-700);
+            font-size: var(--ltc-font-size-small);
 
             &.error {
-                color: var(--sl-color-danger-600);
+                color: var(--ltc-color-danger-600);
             }
         }
     }
@@ -34,10 +34,10 @@ cm-pool-entry {
         align-items: center;
 
         .computed-weight {
-            padding-left: var(--sl-spacing-small);
+            padding-left: var(--ltc-spacing-small);
             font-style: italic;
-            color: var(--sl-input-color);
-            font-size: var(--sl-font-size-small);
+            color: var(--ltc-color-neutral-700);
+            font-size: var(--ltc-font-size-small);
         }
     }
 }

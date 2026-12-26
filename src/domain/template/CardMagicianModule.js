@@ -502,7 +502,7 @@ window.CardMagicianModule = CardMagicianModule;
  * @property {Array<FieldOption>} [items]
  *   Nested submenu items (for group selects).
  * @property {boolean} [separator]
- *   If true, renders a <sl-divider> instead of an option.
+ *   If true, renders an <ltc-divider> instead of an option.
  */
 
 /**

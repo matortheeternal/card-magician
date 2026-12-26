@@ -32,7 +32,7 @@ export default class EditReminderModal extends Modal {
     }
 
     get textarea() {
-        return this.querySelector('cm-reminder-template sl-textarea');
+        return this.querySelector('cm-reminder-template ltc-textarea');
     }
 
     get previewSection() {
@@ -44,7 +44,7 @@ export default class EditReminderModal extends Modal {
     }
 
     get saveButton() {
-        return this.querySelector('sl-button[data-click-action="save"]');
+        return this.querySelector('ltc-button[data-click-action="save"]');
     }
 
     get onClickHandlers() {
@@ -75,11 +75,11 @@ export default class EditReminderModal extends Modal {
     async focusTextarea() {
         const area = this.textarea;
         if (!area) return;
-        await area.updateComplete;
+        await Promise.resolve();
         if (getActiveModal() !== this) return;
         area.focus();
         const end = area.value.length;
-        area.input?.setSelectionRange(end, end);
+        area.setSelectionRange(end, end);
     }
 
     onKeyDown(event) {
@@ -139,8 +139,8 @@ export default class EditReminderModal extends Modal {
 
     renderActions() {
         return `
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button data-click-action="save" variant="primary">${L`Save`}</sl-button>`;
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button data-click-action="save" color="primary">${L`Save`}</ltc-button>`;
     }
 }
 

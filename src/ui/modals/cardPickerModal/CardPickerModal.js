@@ -36,7 +36,7 @@ export default class CardPickerModal extends Modal {
     #selectedName = '';
     #confirmed = false;
 
-    get searchInput() { return this.querySelector('sl-input'); }
+    get searchInput() { return this.querySelector('ltc-input'); }
     get list() { return this.querySelector('cm-list-view'); }
     get emptyState() { return this.querySelector('.empty-state'); }
     get selectButton() { return this.querySelector('[data-click-action="confirm"]'); }
@@ -63,7 +63,7 @@ export default class CardPickerModal extends Modal {
 
     bind() {
         super.bind();
-        this.searchInput.addEventListener('sl-input', () => {
+        this.searchInput.addEventListener('input', () => {
             this.applyFilter(this.searchInput.value);
         });
         this.on('row-selected', event => {
@@ -77,7 +77,7 @@ export default class CardPickerModal extends Modal {
     async focusSearch() {
         const input = this.searchInput;
         if (!input) return;
-        await input.updateComplete;
+        await Promise.resolve();
         if (getActiveModal() !== this) return;
         input.focus();
     }
@@ -135,20 +135,20 @@ export default class CardPickerModal extends Modal {
 
     renderBody() {
         return `
-            <sl-input size="small" clearable autocomplete="off"
-                      placeholder="${esc(L`Search cards...`)}">
-                <sl-icon name="search" slot="prefix"></sl-icon>
-            </sl-input>
+            <ltc-input size="small" clearable autocomplete="off"
+                       placeholder="${esc(L`Search cards...`)}">
+                <ltc-icon name="search" data-slot="prefix"></ltc-icon>
+            </ltc-input>
             <cm-list-view tabindex="0" aria-label="${esc(L`Cards`)}"></cm-list-view>
             <p class="text-muted empty-state" hidden>${L`No matching cards.`}</p>`;
     }
 
     renderActions() {
         return `
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button data-click-action="confirm" variant="primary">
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button data-click-action="confirm" color="primary">
                 ${L`Select`}
-            </sl-button>`;
+            </ltc-button>`;
     }
 }
 

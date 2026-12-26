@@ -51,10 +51,10 @@ export default class NewProjectForm extends ReactiveComponent {
             <cm-game-select></cm-game-select>
             <cm-project-location-fields></cm-project-location-fields>
             <footer>
-                <sl-button data-click-action="cancel">${L`Back`}</sl-button>
-                <sl-button variant="primary" data-click-action="create" disabled>
+                <ltc-button data-click-action="cancel">${L`Back`}</ltc-button>
+                <ltc-button color="primary" data-click-action="create" disabled>
                     ${L`Create`}
-                </sl-button>
+                </ltc-button>
             </footer>`
         );
     }

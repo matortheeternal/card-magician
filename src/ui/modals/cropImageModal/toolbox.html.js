@@ -1,30 +1,36 @@
 const L = localize('crop-image-modal');
 
 export default
-`<sl-tooltip placement="left">
-    <sl-icon-button data-click-action="toggleAspectRatioLock"></sl-icon-button>
-</sl-tooltip>
-<sl-tooltip content="${L`Reset crop`}" placement="left">
-    <sl-icon-button
-        name="arrow-counterclockwise"
+`<ltc-tooltip placement="left">
+    <ltc-button variant="icon" data-click-action="toggleAspectRatioLock">
+        <ltc-icon></ltc-icon>
+    </ltc-button>
+</ltc-tooltip>
+<ltc-tooltip content="${L`Reset crop`}" placement="left">
+    <ltc-button
+        variant="icon"
+        aria-label="${L`Reset crop`}"
         data-click-action="resetCrop"
-    ></sl-icon-button>
-</sl-tooltip>
-<sl-tooltip content="${L`Crop to image size`}" placement="left">
-    <sl-icon-button
-        name="arrows-fullscreen"
+    ><ltc-icon name="arrow-counterclockwise"></ltc-icon></ltc-button>
+</ltc-tooltip>
+<ltc-tooltip content="${L`Crop to image size`}" placement="left">
+    <ltc-button
+        variant="icon"
+        aria-label="${L`Crop to image size`}"
         data-click-action="cropToImageSize"
-    ></sl-icon-button>
-</sl-tooltip>
-<sl-tooltip content="${L`Center crop horizontally`}" placement="left">
-    <sl-icon-button
-        name="align-center"
+    ><ltc-icon name="arrows-fullscreen"></ltc-icon></ltc-button>
+</ltc-tooltip>
+<ltc-tooltip content="${L`Center crop horizontally`}" placement="left">
+    <ltc-button
+        variant="icon"
+        aria-label="${L`Center crop horizontally`}"
         data-click-action="centerCropHorizontally"
-    ></sl-icon-button>
-</sl-tooltip>
-<sl-tooltip content="${L`Center crop vertically`}" placement="left">
-    <sl-icon-button
-        name="align-middle"
+    ><ltc-icon name="align-center"></ltc-icon></ltc-button>
+</ltc-tooltip>
+<ltc-tooltip content="${L`Center crop vertically`}" placement="left">
+    <ltc-button
+        variant="icon"
+        aria-label="${L`Center crop vertically`}"
         data-click-action="centerCropVertically"
-    ></sl-icon-button>
-</sl-tooltip>`;
+    ><ltc-icon name="align-middle"></ltc-icon></ltc-button>
+</ltc-tooltip>`;

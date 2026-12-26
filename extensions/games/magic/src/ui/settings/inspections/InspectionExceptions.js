@@ -17,7 +17,7 @@ function colorToggle(color, name, pressed) {
 }
 
 function conditionOption(condition) {
-    const option = element('sl-option', condition.title);
+    const option = element('ltc-option', condition.title);
     option.value = condition.id;
     return option;
 }
@@ -48,9 +48,9 @@ export default class InspectionExceptions extends ReactiveComponent {
             remove: event => this.remove(this.indexOf(event.target)),
             add: () => this.add()
         });
-        this.handleEvents('sl-change', {
-            condition: event => this.changeCondition(event.target),
-            parameter: event => this.changeParameter(event.target)
+        this.handleEvents('change', {
+            condition: event => this.changeCondition(event.target.closest('ltc-select')),
+            parameter: event => this.changeParameter(event.target.closest('ltc-input'))
         });
     }
 
@@ -114,13 +114,13 @@ export default class InspectionExceptions extends ReactiveComponent {
     }
 
     addButton() {
-        const add = element('sl-button', L`Add exception`);
+        const add = element('ltc-button', L`Add exception`);
         add.size = 'small';
-        add.variant = 'success';
-        add.outline = true;
-        const plus = element('sl-icon');
+        add.color = 'success';
+        add.variant = 'outline';
+        const plus = element('ltc-icon');
         plus.name = 'plus-lg';
-        plus.slot = 'prefix';
+        plus.dataset.slot = 'prefix';
         add.prepend(plus);
         add.dataset.clickAction = 'add';
         add.disabled = !this.conditions.length;
@@ -138,10 +138,9 @@ export default class InspectionExceptions extends ReactiveComponent {
     }
 
     conditionSelect(exception) {
-        const select = element('sl-select');
+        const select = element('ltc-select');
         select.size = 'small';
-        select.hoist = true;
-        select.dataset.slChangeAction = 'condition';
+        select.dataset.changeAction = 'condition';
         select.setAttribute('aria-label', L`Condition`);
         select.append(...this.conditions.map(conditionOption));
         select.value = exception.condition;
@@ -149,12 +148,12 @@ export default class InspectionExceptions extends ReactiveComponent {
     }
 
     parameterInput(exception, condition) {
-        const input = element('sl-input');
+        const input = element('ltc-input');
         input.size = 'small';
         const label = PARAMETER_LABELS[condition.parameter];
         input.placeholder = label;
         input.value = exception[condition.parameter];
-        input.dataset.slChangeAction = 'parameter';
+        input.dataset.changeAction = 'parameter';
         input.setAttribute('aria-label', label);
         return input;
     }
@@ -169,10 +168,13 @@ export default class InspectionExceptions extends ReactiveComponent {
     }
 
     removeButton() {
-        const remove = element('sl-icon-button');
-        remove.name = 'trash3';
-        remove.label = L`Remove exception`;
+        const remove = element('ltc-button');
+        remove.variant = 'icon';
+        remove.setAttribute('aria-label', L`Remove exception`);
         remove.dataset.clickAction = 'remove';
+        const icon = element('ltc-icon');
+        icon.name = 'trash3';
+        remove.append(icon);
         return remove;
     }
 }

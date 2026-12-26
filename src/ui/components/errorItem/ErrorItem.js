@@ -28,7 +28,7 @@ export default class ErrorItem extends ReactiveComponent {
         const label = this.model.context?.label || `unit ${this.model.context?.unit}`;
         this.innerHTML = (
             `<div class="icon-container">
-                 <sl-icon name="exclamation-circle"></sl-icon>
+                 <ltc-icon name="exclamation-circle"></ltc-icon>
              </div>
              <div class="error-body">
                  <div>An error occurred in ${label}</div>
@@ -36,10 +36,10 @@ export default class ErrorItem extends ReactiveComponent {
                  <div>${this.model.error?.message}</div>
              </div>
              <div>
-                 <sl-icon-button
-                    name="x-lg"
+                 <ltc-button
+                    variant="icon"
                     data-click-action="clear"
-                ></sl-icon-button>
+                ><ltc-icon name="x-lg"></ltc-icon></ltc-button>
              </div>`
         );
     }

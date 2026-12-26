@@ -15,7 +15,7 @@ export default class CompactImageField extends ImageField {
     }
 
     get placeholderIcon() {
-        return this.querySelector('sl-button sl-icon');
+        return this.querySelector('[data-click-action="selectImage"] ltc-icon');
     }
 
     get clearButton() {
@@ -27,13 +27,15 @@ export default class CompactImageField extends ImageField {
         this.innerHTML = (
             `<label>${this.field.label}</label>
             <div>
-                <sl-button size="small" data-click-action="selectImage">
-                    <sl-icon slot="prefix" name="image"></sl-icon>
-                    <img slot="prefix" alt="" hidden>
+                <ltc-button size="small" data-click-action="selectImage">
+                    <ltc-icon data-slot="prefix" name="image"></ltc-icon>
+                    <img data-slot="prefix" alt="" hidden>
                     ${L`Choose image`}
-                </sl-button>
-                <sl-icon-button name="x-lg" label="${L`Remove image`}"
-                    data-click-action="clearImage" hidden></sl-icon-button>
+                </ltc-button>
+                <ltc-button variant="icon" aria-label="${L`Remove image`}"
+                    data-click-action="clearImage" hidden>
+                    <ltc-icon name="x-lg"></ltc-icon>
+                </ltc-button>
             </div>
             <input type="file" accept="image/*" hidden>`
         );

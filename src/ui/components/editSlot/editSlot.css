@@ -2,10 +2,10 @@ cm-edit-slot {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-small);
-    padding: var(--sl-spacing-medium);
-    border: 1px solid var(--sl-input-border-color);
-    border-radius: var(--sl-border-radius-small);
+    gap: var(--ltc-spacing-small);
+    padding: var(--ltc-spacing-medium);
+    border: 1px solid var(--cm-field-border);
+    border-radius: var(--ltc-border-radius-small);
 
     form-group {
         display: grid;
@@ -13,36 +13,36 @@ cm-edit-slot {
         align-items: end;
     }
 
-    sl-icon[data-click-action="removeSlot"] {
+    ltc-icon[data-click-action="removeSlot"] {
         position: absolute;
-        top: var(--sl-spacing-x-small);
-        right: var(--sl-spacing-x-small);
-        color: var(--sl-color-danger-600);
+        top: var(--ltc-spacing-x-small);
+        right: var(--ltc-spacing-x-small);
+        color: var(--ltc-color-danger-600);
         cursor: pointer;
     }
 
     .pool-container {
         display: grid;
         grid-template-columns: 5fr 2fr 20px;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
         align-items: center;
 
         .header-row {
             display: contents;
-            font-size: var(--sl-font-size-small);
+            font-size: var(--ltc-font-size-small);
         }
     }
 
     .add-pool-entry {
         font-style: italic;
-        color: var(--sl-input-color);
+        color: var(--ltc-color-neutral-700);
         transition: color 0.3s ease-in-out;
         cursor: pointer;
         text-align: center;
-        padding: var(--sl-spacing-small);
+        padding: var(--ltc-spacing-small);
 
         &:hover {
-            color: var(--sl-color-primary-600);
+            color: var(--ltc-color-primary-600);
         }
     }
 }

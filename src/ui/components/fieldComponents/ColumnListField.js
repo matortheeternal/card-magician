@@ -11,7 +11,7 @@ function flag(name, enabled) {
 
 export default class ColumnListField extends FieldComponent {
     static tagName = 'cm-column-list-field';
-    eventKey = 'sl-change';
+    eventKey = 'change';
     #draggedId = null;
     #dropTarget = null;
 
@@ -59,15 +59,19 @@ export default class ColumnListField extends FieldComponent {
         const isLastVisible = column.visible && this.visibleCount === 1;
         return `
             <li draggable="true" data-column-id="${esc(column.id)}">
-                <sl-icon name="grip-vertical"></sl-icon>
-                <sl-checkbox size="small" ${flag('checked', column.visible)}
-                    ${flag('disabled', isLastVisible)}>${label}</sl-checkbox>
-                <sl-icon-button name="arrow-up" data-click-action="moveUp"
-                    label="${esc(L`Move ${column.label} up`)}"
-                    ${flag('disabled', index === 0)}></sl-icon-button>
-                <sl-icon-button name="arrow-down" data-click-action="moveDown"
-                    label="${esc(L`Move ${column.label} down`)}"
-                    ${flag('disabled', index === this.value.length - 1)}></sl-icon-button>
+                <ltc-icon name="grip-vertical"></ltc-icon>
+                <ltc-checkbox size="small" ${flag('checked', column.visible)}
+                    ${flag('disabled', isLastVisible)}>${label}</ltc-checkbox>
+                <ltc-button variant="icon" data-click-action="moveUp"
+                    aria-label="${esc(L`Move ${column.label} up`)}"
+                    ${flag('disabled', index === 0)}>
+                    <ltc-icon name="arrow-up"></ltc-icon>
+                </ltc-button>
+                <ltc-button variant="icon" data-click-action="moveDown"
+                    aria-label="${esc(L`Move ${column.label} down`)}"
+                    ${flag('disabled', index === this.value.length - 1)}>
+                    <ltc-icon name="arrow-down"></ltc-icon>
+                </ltc-button>
             </li>
         `;
     }
@@ -87,7 +91,7 @@ export default class ColumnListField extends FieldComponent {
 
     moveBy(event, offset) {
         const id = this.columnIdFrom(event);
-        const action = event.target.dataset.clickAction;
+        const action = event.target.closest('[data-click-action]').dataset.clickAction;
         this.moveTo(id, this.indexOf(id) + offset);
         this.focusControl(id, action);
     }
@@ -100,7 +104,7 @@ export default class ColumnListField extends FieldComponent {
     focusControl(id, action) {
         const item = this.list.querySelector(`[data-column-id="${CSS.escape(id)}"]`);
         const button = item.querySelector(`[data-click-action="${action}"]`);
-        const target = button.disabled ? item.querySelector('sl-checkbox') : button;
+        const target = button.disabled ? item.querySelector('ltc-checkbox') : button;
         target.focus();
     }
 

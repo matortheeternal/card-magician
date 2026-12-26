@@ -11,13 +11,13 @@ types, create a new `Field Component`, deriving from the base `FieldComponent` c
 
 ## Buttons
 For actions alongside form controls that add, remove, or reset what the user is
-editing, use a Shoelace button with `outline`. Choose the variant by effect.
+editing, use a Lattice button (`ltc-button`) with `variant="outline"`. Choose the `color` by effect.
 Use `success` for adding a card part, `danger` for removing a card face or deleting
 a mechanic, and `warning` for resetting defaults. Match the size to the surrounding
-controls and use Shoelace’s built-in interaction styles.
+controls and use Lattice’s built-in interaction styles.
 
 ## Dialogs
-Only use dialogs (sl-dialog) for extremely simple inputs, like yes/no, and single text
+Only use dialogs (`ltc-dialog`) for extremely simple inputs, like yes/no, and single text
 field prompts.  When you need any greater complexity, use the modalSystem and a
 component that extends the base Modal class.
 

@@ -72,10 +72,10 @@ function setupDevState() {
 function artWorkspaceTab() {
     if (!platform.canManageArtLibrary) return { tab: '', panel: '' };
     return {
-        tab: `<sl-tab slot="nav" panel="art">${L`Art`}</sl-tab>`,
-        panel: `<sl-tab-panel name="art">
+        tab: `<ltc-tab value="art">${L`Art`}</ltc-tab>`,
+        panel: `<ltc-view value="art">
             <cm-art-workspace></cm-art-workspace>
-        </sl-tab-panel>`
+        </ltc-view>`
     };
 }
 
@@ -83,37 +83,39 @@ function showMainUI() {
     const art = artWorkspaceTab();
     document.querySelector('main').innerHTML = (
         `<cm-title-bar></cm-title-bar>
-        <sl-tab-group id="workspace-tabs" no-scroll-controls>
-            <sl-tab slot="nav" panel="cards">${L`Cards`}</sl-tab>
+        <ltc-tabs id="workspace-tabs" publish="workspace" no-scroll-controls>
+            <ltc-tab value="cards" active>${L`Cards`}</ltc-tab>
             ${art.tab}
-            <sl-tab slot="nav" panel="statistics">${L`Statistics`}</sl-tab>
-            <sl-tab slot="nav" panel="settings">${L`Settings`}</sl-tab>
-
-            <sl-tab-panel name="cards">
+            <ltc-tab value="statistics">${L`Statistics`}</ltc-tab>
+            <ltc-tab value="settings">${L`Settings`}</ltc-tab>
+        </ltc-tabs>
+        <ltc-router id="workspace-router" subscribe="workspace">
+            <ltc-view value="cards" active>
                 <cm-display-card class="drawer-left"></cm-display-card>
                 <cm-pane-resizer></cm-pane-resizer>
-                 <cm-card-list></cm-card-list>
-                 <cm-card-form class="drawer-right"></cm-card-form>
-            </sl-tab-panel>
+                <cm-card-list></cm-card-list>
+                <cm-card-form class="drawer-right"></cm-card-form>
+            </ltc-view>
             ${art.panel}
-            <sl-tab-panel name="statistics">
+            <ltc-view value="statistics">
                 <cm-project-stats></cm-project-stats>
-            </sl-tab-panel>
-            <sl-tab-panel name="settings">
+            </ltc-view>
+            <ltc-view value="settings">
                 <cm-settings-workspace></cm-settings-workspace>
-            </sl-tab-panel>
-        </sl-tab-group>`
+            </ltc-view>
+        </ltc-router>`
     );
     const tabs = document.querySelector('#workspace-tabs');
+    const router = document.querySelector('#workspace-router');
     const tabWorkspaces = {
         art: 'cm-art-workspace',
         settings: 'cm-settings-workspace',
         statistics: 'cm-project-stats'
     };
-    tabs.addEventListener('sl-tab-show', event => {
+    tabs.addEventListener('ltc-selection-change', event => {
         if (event.target !== tabs) return;
-        const selector = tabWorkspaces[event.detail.name];
-        if (selector) tabs.querySelector(selector)?.activate();
+        const selector = tabWorkspaces[event.detail.selection[0]];
+        if (selector) router.querySelector(selector)?.activate();
     });
     const mobileActions = document.createElement('cm-mobile-actions');
     document.body.append(mobileActions);

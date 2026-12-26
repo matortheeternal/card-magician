@@ -1,13 +1,13 @@
 cm-pane-resizer {
     flex: none;
-    width: var(--sl-spacing-2x-small);
+    width: var(--ltc-spacing-2x-small);
     cursor: col-resize;
     touch-action: none;
     background-color: var(--cm-preview-surface);
-    transition: background-color var(--sl-transition-fast);
+    transition: background-color var(--ltc-transition-fast);
 
     &:hover, &:focus-visible, body.resizing-pane & {
-        background-color: var(--sl-color-primary-600);
+        background-color: var(--ltc-color-primary-600);
         outline: none;
     }
 }

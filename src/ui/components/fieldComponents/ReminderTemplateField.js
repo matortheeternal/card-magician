@@ -56,14 +56,14 @@ const MARKER_COMMANDS = [
 
 export default class ReminderTemplateField extends FieldComponent {
     static tagName = 'cm-reminder-template';
-    eventKey = 'sl-input';
+    eventKey = 'input';
 
     static matches(field) {
         return field.type === 'reminder-template';
     }
 
     get textarea() {
-        return this.querySelector('sl-textarea');
+        return this.querySelector('ltc-textarea');
     }
 
     get toolbar() {
@@ -83,7 +83,7 @@ export default class ReminderTemplateField extends FieldComponent {
 
     insertToken(token) {
         const area = this.textarea;
-        const native = area.input;
+        const native = area.control;
         const value = area.value ?? '';
         const start = native?.selectionStart ?? value.length;
         const end = native?.selectionEnd ?? value.length;
@@ -97,9 +97,8 @@ export default class ReminderTemplateField extends FieldComponent {
 
     renderToolbarButton(command) {
         const label = command.label();
-        const tooltip = document.createElement('sl-tooltip');
+        const tooltip = document.createElement('ltc-tooltip');
         tooltip.content = command.description();
-        tooltip.hoist = true;
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.token = command.token;
@@ -113,14 +112,14 @@ export default class ReminderTemplateField extends FieldComponent {
         this.innerHTML = `
             <div class="marker-toolbar" role="group"
                  aria-label="${esc(L`Insert template markers`)}"></div>
-            <sl-textarea
+            <ltc-textarea
                 size="small"
                 resize="auto"
                 rows="4"
                 autocomplete="off"
                 name="${esc(this.field.id)}"
                 label="${esc(this.field.label)}"
-            ></sl-textarea>`;
+            ></ltc-textarea>`;
         this.toolbar.append(...MARKER_COMMANDS.map(cmd => this.renderToolbarButton(cmd)));
         this.loadValue();
     }

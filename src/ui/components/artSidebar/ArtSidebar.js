@@ -22,17 +22,20 @@ function renderQueryItem(label, query, count, hint = '') {
 }
 
 function renderIconButton(name, label, action, rootId) {
-    return `<sl-tooltip content="${esc(label)}">
-        <sl-icon-button name="${name}" label="${esc(label)}"
-            data-click-action="${action}" data-root-id="${esc(rootId)}"></sl-icon-button>
-    </sl-tooltip>`;
+    return `<ltc-tooltip content="${esc(label)}">
+        <ltc-button variant="icon" aria-label="${esc(label)}"
+            data-click-action="${action}" data-root-id="${esc(rootId)}">
+            <ltc-icon name="${name}"></ltc-icon>
+        </ltc-button>
+    </ltc-tooltip>`;
 }
 
 function renderOfflineIcon() {
     const label = L`This folder is unavailable. Its images are kept until it returns.`;
-    return `<sl-tooltip content="${esc(label)}">
-        <sl-icon name="exclamation-triangle" label="${esc(label)}"></sl-icon>
-    </sl-tooltip>`;
+    return `<ltc-tooltip content="${esc(label)}">
+        <ltc-icon name="exclamation-triangle" role="img"
+            aria-label="${esc(label)}"></ltc-icon>
+    </ltc-tooltip>`;
 }
 
 function renderPrimaryButton(root, isPrimary) {
@@ -120,7 +123,7 @@ export default class ArtSidebar extends ReactiveComponent {
     }
 
     onMenuButton(event) {
-        const button = event.target.closest('sl-icon-button');
+        const button = event.target.closest('ltc-button');
         this.openRootMenu(event, button.getBoundingClientRect());
     }
 

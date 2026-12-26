@@ -1,7 +1,7 @@
 const sheet = new CSSStyleSheet();
-const NEUTRAL = 'var(--sl-color-neutral-0)';
-const ROW_SHADE = 'var(--sl-color-neutral-900)';
-const TEXT_SHADE = 'var(--sl-color-neutral-1000)';
+const NEUTRAL = 'var(--ltc-color-neutral-0)';
+const ROW_SHADE = 'var(--ltc-color-neutral-900)';
+const TEXT_SHADE = 'var(--ltc-color-neutral-1000)';
 
 function toneRule({ tone, chartColor }) {
     return `cm-list-view tr[data-tone="${CSS.escape(tone)}"] {

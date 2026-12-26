@@ -4,93 +4,93 @@ cm-type-line {
     .type-line-bar {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-2x-small);
-        margin-top: var(--sl-spacing-2x-small);
-        padding: var(--sl-spacing-x-small);
-        background: var(--sl-color-neutral-50);
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-border-radius-medium);
+        gap: var(--ltc-spacing-2x-small);
+        margin-top: var(--ltc-spacing-2x-small);
+        padding: var(--ltc-spacing-x-small);
+        background: var(--ltc-color-neutral-50);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
     }
 
     .type-line-section {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-3x-small);
+        gap: var(--ltc-spacing-3x-small);
     }
 
     .type-line-section + .type-line-section {
-        padding-top: var(--sl-spacing-2x-small);
-        border-top: 1px solid var(--sl-color-neutral-200);
+        padding-top: var(--ltc-spacing-2x-small);
+        border-top: 1px solid var(--ltc-color-neutral-200);
     }
 
     .type-line-section-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--sl-spacing-2x-small);
+        gap: var(--ltc-spacing-2x-small);
     }
 
     .type-line-section-label {
-        font-size: var(--sl-font-size-2x-small);
-        font-weight: var(--sl-font-weight-semibold);
+        font-size: var(--ltc-font-size-2x-small);
+        font-weight: var(--ltc-font-weight-semibold);
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: var(--sl-color-neutral-600);
+        color: var(--ltc-color-neutral-600);
     }
 
     .type-line-chips {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--sl-spacing-3x-small);
+        gap: var(--ltc-spacing-3x-small);
     }
 
     .type-chip {
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-border-radius-small);
-        background: var(--sl-input-background-color);
-        color: var(--sl-color-neutral-900);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-small);
+        background: var(--cm-field-surface);
+        color: var(--ltc-color-neutral-900);
         font-family: inherit;
-        font-size: var(--sl-font-size-x-small);
+        font-size: var(--ltc-font-size-x-small);
         line-height: 1.3;
-        padding: 2px var(--sl-spacing-2x-small);
+        padding: 2px var(--ltc-spacing-2x-small);
         cursor: pointer;
 
         &:hover {
-            background: var(--sl-color-neutral-100);
-            border-color: var(--sl-color-neutral-500);
+            background: var(--ltc-color-neutral-100);
+            border-color: var(--ltc-color-neutral-500);
         }
 
         &:focus-visible {
-            outline: var(--sl-focus-ring);
-            outline-offset: var(--sl-focus-ring-offset);
+            outline: var(--ltc-focus-ring);
+            outline-offset: var(--ltc-focus-ring-offset);
         }
 
         &.in-project {
-            background: var(--sl-color-primary-50);
-            border-color: var(--sl-color-primary-400);
-            color: var(--sl-color-neutral-1000);
+            background: var(--ltc-color-primary-50);
+            border-color: var(--ltc-color-primary-400);
+            color: var(--ltc-color-neutral-1000);
         }
 
         &.modifier {
             border-style: dashed;
-            border-color: var(--sl-color-neutral-400);
+            border-color: var(--ltc-color-neutral-400);
             background: transparent;
-            color: var(--sl-color-neutral-700);
+            color: var(--ltc-color-neutral-700);
         }
 
         &.active {
-            background: var(--sl-color-primary-600);
-            border-color: var(--sl-color-primary-600);
-            color: var(--sl-color-neutral-0);
-            font-weight: var(--sl-font-weight-semibold);
+            background: var(--ltc-color-primary-600);
+            border-color: var(--ltc-color-primary-600);
+            color: var(--ltc-color-neutral-0);
+            font-weight: var(--ltc-font-weight-semibold);
         }
 
         &.suggested {
-            background: var(--sl-color-primary-100);
-            border-color: var(--sl-color-primary-400);
-            color: var(--sl-color-primary-800);
-            font-weight: var(--sl-font-weight-semibold);
+            background: var(--ltc-color-primary-100);
+            border-color: var(--ltc-color-primary-400);
+            color: var(--ltc-color-primary-800);
+            font-weight: var(--ltc-font-weight-semibold);
         }
 
         &.dimmed {
@@ -99,31 +99,31 @@ cm-type-line {
 
         &.subtle {
             border-style: dashed;
-            color: var(--sl-color-neutral-700);
+            color: var(--ltc-color-neutral-700);
         }
     }
 
     .type-expand-btn,
     .type-mode-btn {
         border: none;
-        border-radius: var(--sl-border-radius-small);
+        border-radius: var(--ltc-border-radius-small);
         background: transparent;
-        color: var(--sl-color-primary-600);
+        color: var(--ltc-color-primary-600);
         font-family: inherit;
-        font-size: var(--sl-font-size-x-small);
-        font-weight: var(--sl-font-weight-semibold);
+        font-size: var(--ltc-font-size-x-small);
+        font-weight: var(--ltc-font-weight-semibold);
         line-height: 1.3;
-        padding: 2px var(--sl-spacing-2x-small);
+        padding: 2px var(--ltc-spacing-2x-small);
         cursor: pointer;
 
         &:hover {
-            background: var(--sl-color-primary-50);
+            background: var(--ltc-color-primary-50);
             text-decoration: underline;
         }
 
         &:focus-visible {
-            outline: var(--sl-focus-ring);
-            outline-offset: var(--sl-focus-ring-offset);
+            outline: var(--ltc-focus-ring);
+            outline-offset: var(--ltc-focus-ring-offset);
         }
     }
 }

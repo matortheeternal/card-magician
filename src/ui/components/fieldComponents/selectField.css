@@ -3,12 +3,12 @@ cm-select:has(> .select-sizer) {
     max-inline-size: 100%;
     vertical-align: bottom;
 
-    > sl-select, > .select-sizer {
+    > ltc-select, > .select-sizer {
         grid-area: 1 / 1;
         min-inline-size: 0;
     }
 
-    > sl-select::part(display-input) {
+    > ltc-select .ltc-select-display {
         text-overflow: ellipsis;
     }
 
@@ -17,9 +17,9 @@ cm-select:has(> .select-sizer) {
         display: grid;
         block-size: 0;
         overflow: hidden;
-        padding-inline: calc(2 * var(--sl-input-spacing-small) + 1.25em);
-        font: var(--sl-font-weight-normal) var(--sl-input-font-size-small)
-            / var(--sl-line-height-normal) var(--sl-input-font-family);
+        padding-inline: calc(2 * var(--ltc-spacing-small) + 1.25em);
+        font: var(--ltc-font-weight-normal) var(--ltc-font-size-small)
+            / var(--ltc-line-height-normal) var(--ltc-font-sans);
         pointer-events: none;
 
         span {

@@ -65,14 +65,15 @@ describe('Move cards', () => {
     async function moveToMostRecentTarget(card) {
         await selectCard(card);
         const dropdown = document.querySelector(
-            'title-bar-menu[data-menu-id="edit"] sl-dropdown'
+            'title-bar-menu[data-menu-id="edit"] ltc-dropdown'
         );
         await dropdown.show();
         await dropdown.hide();
         await dropdown.show();
 
-        const moveTo = dropdown.querySelector('sl-menu-item[data-has-submenu]');
-        const [firstTarget] = moveTo.querySelectorAll('sl-menu-item');
+        const moveTo = [...dropdown.querySelectorAll('ltc-menu-item')]
+            .find(item => item.hasSubmenu);
+        const [firstTarget] = moveTo.submenu.querySelectorAll('ltc-menu-item');
         firstTarget.click();
         await eventually(() => !dropdown.open);
         await waitUntilMoved(card);

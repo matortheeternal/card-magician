@@ -1,20 +1,20 @@
 cm-popout-toolbox {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid var(--sl-input-border-color);
+    border-bottom: 1px solid var(--cm-field-border);
     font-size: 1.3em;
 
-    sl-icon-button {
-        border: 1px solid var(--sl-input-border-color);
+    ltc-button[variant="icon"] {
+        border: 1px solid var(--cm-field-border);
         border-bottom: none;
     }
 
-    sl-icon-button.active {
-        background: var(--sl-color-primary-100);
+    ltc-button[variant="icon"].active {
+        background: var(--ltc-color-primary-100);
     }
 
-    sl-icon-button.active::part(base) {
-        color: var(--sl-color-primary-700);
+    ltc-button[variant="icon"].active > button {
+        color: var(--ltc-color-primary-700);
     }
 }
 
@@ -26,7 +26,7 @@ cm-popout-editor {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
     max-width: 600px;
 
     .popout-view {
@@ -71,16 +71,16 @@ cm-popout-editor {
     .tool-options {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-medium);
         align-self: stretch;
 
-        sl-range {
+        ltc-range {
             flex: 1;
         }
     }
 
     p {
         margin: 0;
-        font-size: var(--sl-font-size-small);
+        font-size: var(--ltc-font-size-small);
     }
 }

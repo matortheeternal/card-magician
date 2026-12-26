@@ -64,8 +64,9 @@ export default class RulesTextToolbar extends ReactiveComponent {
         auto.type = 'button';
         auto.title = L`Auto-add reminder text`;
         auto.setAttribute('aria-label', auto.title);
-        const icon = document.createElement('sl-icon');
-        icon.src = '/icons/pencil-sparkles.svg';
+        const icon = document.createElement('ltc-icon');
+        icon.library = 'app';
+        icon.name = 'pencil-sparkles';
         auto.append(icon);
         auto.addEventListener('click', () => this.emit('rules-text-auto-reminders'));
 

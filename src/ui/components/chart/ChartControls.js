@@ -134,7 +134,7 @@ export default class ChartControls extends ReactiveComponent {
             'aria-pressed', String(!this.model.hiddenSeries.has(category.id))
         );
         button.append(...seriesContent(category));
-        const tooltip = document.createElement('sl-tooltip');
+        const tooltip = document.createElement('ltc-tooltip');
         tooltip.content = category.label;
         tooltip.appendChild(button);
         return tooltip;

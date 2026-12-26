@@ -7,20 +7,24 @@ function resolveItems(menu) {
 
 export default class MenuRenderer {
     createDivider() {
-        const divider = document.createElement('sl-divider');
-        divider.style.setProperty('--spacing', '0.5rem');
+        const divider = document.createElement('ltc-divider');
+        divider.style.setProperty('--ltc-divider-spacing', '0.5rem');
         return divider;
     }
 
     createNestedMenu(parent, menu) {
         parent.setAttribute('data-has-submenu', '');
-        const menuElement = this.render(menu);
-        menuElement.setAttribute('slot', 'submenu');
-        parent.appendChild(menuElement);
+        resolveItems(menu).forEach(item => {
+            const itemElement = item.isDivider
+                ? this.createDivider()
+                : this.createMenuItem(item);
+            itemElement.dataset.slot = 'submenu';
+            parent.appendChild(itemElement);
+        });
     }
 
     createMenuItem(item) {
-        const menuItem = document.createElement('sl-menu-item');
+        const menuItem = document.createElement('ltc-menu-item');
         menuItem.value = item.value;
         menuItem.addEventListener('click', item.action);
         menuItem.innerHTML = (
@@ -47,7 +51,7 @@ export default class MenuRenderer {
     }
 
     render(menu) {
-        const menuElement = document.createElement('sl-menu');
+        const menuElement = document.createElement('ltc-menu');
         this.appendChildren(menuElement, resolveItems(menu));
         return menuElement;
     }

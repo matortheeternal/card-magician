@@ -2,6 +2,6 @@ cm-edit-packs {
     .slots-container {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 }

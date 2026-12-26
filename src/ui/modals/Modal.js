@@ -79,7 +79,7 @@ export default class Modal extends ReactiveComponent {
                 <div class="modal-title-bar">
                     <div class="title">${this.title}</div>
                     <div class="close-modal">
-                        <sl-icon name="x-lg" data-click-action="close"></sl-icon>
+                        <ltc-icon name="x-lg" data-click-action="close"></ltc-icon>
                     </div>
                 </div>
                 <div class="modal-body">${this.renderBody()}</div>

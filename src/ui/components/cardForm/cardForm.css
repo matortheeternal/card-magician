@@ -6,7 +6,7 @@ cm-card-form {
     background-color: var(--cm-editor-surface);
     min-height: 0;
     overflow-y: auto;
-    padding: var(--sl-spacing-large);
+    padding: var(--ltc-spacing-large);
 
     .face-actions {
         display: flex;
@@ -29,7 +29,7 @@ body:not(.layout-compact) .face-actions .close-form {
     height: 100%;
     max-width: 100%;
     z-index: 100;
-    box-shadow: var(--sl-shadow-x-large);
+    box-shadow: var(--ltc-shadow-x-large);
     visibility: hidden;
     transform: translateX(100%);
     transition: transform 0.3s ease, visibility 0.3s;
@@ -41,46 +41,46 @@ body:not(.layout-compact) .face-actions .close-form {
 }
 
 cm-face-form section > * {
-    margin-bottom: var(--sl-spacing-x-small);
+    margin-bottom: var(--ltc-spacing-x-small);
 }
 
-sl-details {
-    margin: var(--sl-spacing-small) 0;
+ltc-details {
+    margin: var(--ltc-spacing-small) 0;
 }
 
-sl-details::part(base) {
-    background-color: rgb(from var(--sl-color-neutral-0) r g b / 0.5);
+ltc-details > details {
+    background-color: rgb(from var(--ltc-color-neutral-0) r g b / 0.5);
 }
 
-sl-details::part(content) {
+ltc-details > details > [data-slot="body"] {
     padding-top: 0;
 }
 
-sl-details[open]::part(header) {
-    border-bottom: 1px solid var(--sl-input-border-color);
+ltc-details[open] > details > summary {
+    border-bottom: 1px solid var(--cm-field-border);
 }
 
 cm-card-form[inert] {
     opacity: 0.6;
-    transition: opacity var(--sl-transition-fast) var(--sl-transition-fast);
+    transition: opacity var(--ltc-transition-fast) var(--ltc-transition-fast);
 }
 
-sl-details::part(header) {
-    padding: var(--sl-spacing-small);
+ltc-details > details > summary {
+    padding: var(--ltc-spacing-small);
 }
 
 cm-card-form {
     .inspection-highlight {
-        background-color: color-mix(in srgb, var(--sl-color-yellow-400) 35%, transparent);
+        background-color: color-mix(in srgb, var(--ltc-color-yellow-400) 35%, transparent);
     }
 
     .codejar-editor.inspection-warning,
-    sl-input.inspection-warning::part(base) {
-        border-color: var(--sl-color-yellow-500);
+    ltc-input.inspection-warning > .ltc-input-box {
+        border-color: var(--ltc-color-yellow-500);
     }
 
-    sl-input.inspection-warning sl-icon-button {
-        color: var(--sl-color-yellow-600);
+    ltc-input.inspection-warning ltc-button[variant="icon"] {
+        color: var(--ltc-color-yellow-600);
     }
 
 }
@@ -95,40 +95,37 @@ cm-inspection-popup {
     max-height: min(28rem, calc(100vh - 1rem));
     padding: 0;
     overflow: auto;
-    border: 1px solid var(--sl-color-neutral-300);
-    background: var(--sl-color-neutral-50);
-    color: var(--sl-color-neutral-900);
-    box-shadow: var(--sl-shadow-large);
-    font-size: var(--sl-font-size-small);
+    border: 1px solid var(--ltc-color-neutral-300);
+    background: var(--ltc-color-neutral-50);
+    color: var(--ltc-color-neutral-900);
+    box-shadow: var(--ltc-shadow-large);
+    font-size: var(--ltc-font-size-small);
     overflow-wrap: anywhere;
 
     section > div {
-        padding: var(--sl-spacing-small);
+        padding: var(--ltc-spacing-small);
     }
 
     section + section {
-        border-top: 1px solid var(--sl-color-neutral-300);
+        border-top: 1px solid var(--ltc-color-neutral-300);
     }
 
     p {
-        margin: var(--sl-spacing-2x-small) 0 0;
+        margin: var(--ltc-spacing-2x-small) 0 0;
     }
 
     footer {
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;
-        column-gap: var(--sl-spacing-large);
-        padding: var(--sl-spacing-2x-small) var(--sl-spacing-small);
-        background: var(--sl-color-neutral-0);
+        column-gap: var(--ltc-spacing-large);
+        padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
+        background: var(--ltc-color-neutral-0);
     }
 
-    sl-button::part(base) {
+    ltc-button > button {
         min-height: 0;
-        line-height: var(--sl-line-height-normal);
-    }
-
-    sl-button::part(label) {
         padding: 0;
+        line-height: var(--ltc-line-height-normal);
     }
 }

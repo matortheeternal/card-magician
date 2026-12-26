@@ -118,20 +118,21 @@ export default class PublishingSettings extends CardMagicianSettings {
     renderProviderActions(providerId, account) {
         const pid = esc(providerId);
         if (account) {
-            return `<sl-button size="small" outline variant="danger"
+            return `<ltc-button size="small" variant="outline" color="danger"
                 data-click-action="disconnect" data-provider="${pid}">
                 ${L`Disconnect`}
-            </sl-button>`;
+            </ltc-button>`;
         }
         const extra = providerId === 'cloudflare'
-            ? `<sl-button size="small" outline data-click-action="openCloudflareToken">
+            ? `<ltc-button size="small" variant="outline"
+                data-click-action="openCloudflareToken">
                 ${L`Create Token`}
-            </sl-button>`
+            </ltc-button>`
             : '';
-        return `${extra}<sl-button size="small" variant="primary"
+        return `${extra}<ltc-button size="small" color="primary"
             data-click-action="connect" data-provider="${pid}">
             ${L`Connect`}
-        </sl-button>`;
+        </ltc-button>`;
     }
 
     renderProviderRow(provider) {
@@ -142,7 +143,7 @@ export default class PublishingSettings extends CardMagicianSettings {
         const actions = this.renderProviderActions(provider.id, account);
         return `<div style="display:flex;justify-content:space-between;
             align-items:center;gap:1rem;padding:0.5rem 0;
-            border-bottom:1px solid var(--sl-color-neutral-200)">
+            border-bottom:1px solid var(--ltc-color-neutral-200)">
             <div>
                 <strong>${escapeHTML(provider.label())}</strong>
                 <div><small class="text-muted">${escapeHTML(statusText)}</small></div>
@@ -160,10 +161,10 @@ export default class PublishingSettings extends CardMagicianSettings {
         return `<section class="settings-section">
             <h3>${L`Card Yard Hubs`}</h3>
             <p class="text-muted">${hint}</p>
-            <sl-button size="small" outline variant="success"
+            <ltc-button size="small" variant="outline" color="success"
                 data-click-action="createCardYard">
                 ${L`Create New Card Yard`}
-            </sl-button>
+            </ltc-button>
             ${list ? `<ul>${list}</ul>` : ''}
         </section>`;
     }

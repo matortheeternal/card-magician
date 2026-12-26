@@ -19,13 +19,13 @@ export default class MobileMenu extends ReactiveComponent {
     }
 
     createDivider() {
-        const divider = document.createElement('sl-divider');
-        divider.style.setProperty('--spacing', '0.5rem');
+        const divider = document.createElement('ltc-divider');
+        divider.style.setProperty('--ltc-divider-spacing', '0.5rem');
         return divider;
     }
 
     createMenuItem(item) {
-        const menuItem = document.createElement('sl-menu-item');
+        const menuItem = document.createElement('ltc-menu-item');
         menuItem.value = item.value;
         menuItem.addEventListener('click', () => {
             this.emit('cm-mobile-menu-select');
@@ -37,7 +37,7 @@ export default class MobileMenu extends ReactiveComponent {
 
     render() {
         this.innerHTML = '';
-        const menuElement = document.createElement('sl-menu');
+        const menuElement = document.createElement('ltc-menu');
         this.items.forEach(item => {
             const itemElement = item.isDivider
                 ? this.createDivider()

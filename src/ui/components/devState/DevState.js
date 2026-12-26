@@ -32,11 +32,11 @@ export default class DevState extends ReactiveComponent {
     }
 
     get primaryButton() {
-        return this.querySelector('sl-button:first-of-type');
+        return this.querySelector('ltc-button:first-of-type');
     }
 
     get dismissButton() {
-        return this.querySelector('sl-button[data-click-action="dismiss"]');
+        return this.querySelector('ltc-button[data-click-action="dismiss"]');
     }
 
     get labelContainer() {
@@ -64,12 +64,12 @@ export default class DevState extends ReactiveComponent {
         }
         this.innerHTML ||= (
             `<div class="label">Local changes detected</div>
-            <sl-button variant="primary" data-click-action="rebuild">
+            <ltc-button color="primary" data-click-action="rebuild">
                 Rebuild
-            </sl-button>
-            <sl-button variant="danger" data-click-action="dismiss">
+            </ltc-button>
+            <ltc-button color="danger" data-click-action="dismiss">
                 Dismiss
-            </sl-button>`
+            </ltc-button>`
         );
         this.hidden = false;
     }
@@ -101,9 +101,12 @@ export default class DevState extends ReactiveComponent {
         this.updateError('Build failed. See terminal.');
         this.primaryButton.loading = false;
         this.primaryButton.disabled = false;
-        this.primaryButton.variant = 'success';
+        this.primaryButton.color = 'success';
         this.dismissButton.hidden = false;
-        this.primaryButton.textContent = 'Retry';
+        const body = this.primaryButton
+            .querySelector(':scope > button > [data-slot="body"]')
+            ?? this.primaryButton;
+        body.textContent = 'Retry';
     }
 
     async onWebSocketMessage(event) {

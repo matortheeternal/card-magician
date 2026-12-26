@@ -62,10 +62,10 @@ export default class EditPacks extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Configure the booster pack structure used in certain exports.`}
                 </p>
-                <sl-button data-click-action="addSlot" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addSlot" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Slot`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class=slots-container></div>
             <div class="no-content-prompt">
@@ -73,12 +73,12 @@ export default class EditPacks extends CardMagicianSettings {
                     ${L`No booster pack slots have been configured for this project.`}
                 </h2>
                 <div class="buttons-container">
-                    <sl-button data-click-action="addSlot">
+                    <ltc-button data-click-action="addSlot">
                         ${L`Add a slot`}
-                    </sl-button>
-                    <sl-button data-click-action="addDefaultSlots">
+                    </ltc-button>
+                    <ltc-button data-click-action="addDefaultSlots">
                         ${L`Add default slots`}
-                    </sl-button>
+                    </ltc-button>
                 </div>
             </div>`
         );

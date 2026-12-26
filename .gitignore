@@ -12,7 +12,7 @@
 node_modules/
 /resources/js
 /resources/css
-/resources/shoelace
+/resources/assets
 /resources/tests/*.js
 /resources/tests/jasmine
 !/resources/tests/*.html

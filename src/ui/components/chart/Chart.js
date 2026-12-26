@@ -155,11 +155,18 @@ export default class Chart extends ReactiveComponent {
     }
 
     showError(error) {
-        this.rendererHost.dispose();
-        this.viewport.replaceChildren();
+        this.clear();
         this.dataDetails.hidden = true;
         this.errorMessage.textContent = error.message;
         this.errorMessage.hidden = false;
+    }
+
+    clear() {
+        this.rendererHost?.dispose();
+        this.viewport?.replaceChildren();
+        this.dataTable?.replaceChildren();
+        this.data = null;
+        this.queryCache = null;
     }
 }
 

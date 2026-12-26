@@ -4,7 +4,7 @@ import ReactiveComponent from '../ReactiveComponent.js';
 export default class FieldComponent extends ReactiveComponent {
     #field = null;
     #model = null;
-    eventKey = 'sl-input';
+    eventKey = 'input';
 
     connectedCallback() {
         this.bind();

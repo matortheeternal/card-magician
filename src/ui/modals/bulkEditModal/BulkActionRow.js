@@ -22,7 +22,7 @@ export default class BulkActionRow extends ReactiveComponent {
         this.bind();
     }
 
-    get actionSelect() { return this.querySelector('[field-id="action"] sl-select'); }
+    get actionSelect() { return this.querySelector('[field-id="action"] ltc-select'); }
     get faceControl() { return this.querySelector('[field-id="face"]'); }
     get parameters() { return this.querySelector('.bulk-parameters'); }
     get removeButton() { return this.querySelector('[data-click-action="remove"]'); }
@@ -54,8 +54,10 @@ export default class BulkActionRow extends ReactiveComponent {
             <header>
                 <form-field field-id="action"></form-field>
                 <form-field field-id="face"></form-field>
-                <sl-icon-button name="x-lg" data-click-action="remove"
-                    label="${L`Remove action`}"></sl-icon-button>
+                <ltc-button variant="icon" data-click-action="remove"
+                    aria-label="${L`Remove action`}">
+                    <ltc-icon name="x-lg"></ltc-icon>
+                </ltc-button>
             </header>
             <div class="bulk-parameters"></div>
         `;
@@ -79,7 +81,7 @@ export default class BulkActionRow extends ReactiveComponent {
     }
 
     async focusAction() {
-        await this.actionSelect.updateComplete;
+        await Promise.resolve();
         this.actionSelect.focus();
     }
 

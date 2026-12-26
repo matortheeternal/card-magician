@@ -24,14 +24,14 @@ const DISPLAY_FIELD = {
 };
 
 function searchButton(inspection) {
-    const button = element('sl-button', L`Scryfall`);
+    const button = element('ltc-button', L`Scryfall`);
     button.size = 'small';
     button.dataset.clickAction = 'search-inspection';
-    const icon = element('sl-icon');
+    const icon = element('ltc-icon');
     icon.name = 'search';
-    icon.slot = 'prefix';
+    icon.dataset.slot = 'prefix';
     button.prepend(icon);
-    const tooltip = element('sl-tooltip');
+    const tooltip = element('ltc-tooltip');
     tooltip.content = L`Search Scryfall for ${inspection.cards}`;
     tooltip.append(button);
     return tooltip;
@@ -183,7 +183,7 @@ export default class InspectionSettings extends CardMagicianSettings {
     }
 
     heading(inspection) {
-        const reset = element('sl-button', L`Reset to defaults`);
+        const reset = element('ltc-button', L`Reset to defaults`);
         reset.size = 'small';
         reset.dataset.clickAction = 'reset';
         reset.disabled = !this.overrides.has(inspection.id);

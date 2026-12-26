@@ -5,26 +5,29 @@ const L = localize('form-toggle');
 
 export function removeButtonHTML(label) {
     return (
-        `<sl-tooltip content="${L`Remove ${esc(label)}`}">
-            <sl-icon-button
+        `<ltc-tooltip content="${L`Remove ${esc(label)}`}">
+            <ltc-button
+                variant="icon"
                 class="remove-btn"
-                name="x-lg"
-                data-click-action="onRemoveClick"></sl-icon-button>
-        </sl-tooltip>`
+                aria-label="${L`Remove ${esc(label)}`}"
+                data-click-action="onRemoveClick">
+                <ltc-icon name="x-lg"></ltc-icon>
+            </ltc-button>
+        </ltc-tooltip>`
     );
 }
 
 export function addButtonHTML(label) {
     return (
-        `<sl-button
+        `<ltc-button
             class="add-btn"
             data-click-action="onAddClick"
             size="small"
-            variant="success"
-            outline>
-            <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+            color="success"
+            variant="outline">
+            <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
             ${L`Add ${escapeHTML(label)}`}
-        </sl-button>`
+        </ltc-button>`
     );
 }
 

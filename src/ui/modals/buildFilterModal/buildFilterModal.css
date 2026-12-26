@@ -2,7 +2,7 @@ cm-build-filter-modal {
     max-width: 75%;
 
     .input-container {
-        padding: var(--sl-spacing-x-large) var(--sl-spacing-3x-large);
+        padding: var(--ltc-spacing-x-large) var(--ltc-spacing-3x-large);
     }
 
     .groups-container {

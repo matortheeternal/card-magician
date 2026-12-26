@@ -34,18 +34,18 @@ describe('Extensions browser', () => {
     afterEach(() => element.remove());
 
     function leaves() {
-        return element.querySelectorAll('sl-tree-item[data-extension-id]');
+        return element.querySelectorAll('ltc-tree-item[data-extension-id]');
     }
 
     it('filters by source and search and keeps selection in sync', async () => {
         expect(leaves().length).toBe(2);
         element.sourceControl.value = 'installed';
-        const change = new CustomEvent('sl-change', { bubbles: true });
+        const change = new Event('change', { bubbles: true });
         element.sourceControl.dispatchEvent(change);
         expect(leaves().length).toBe(1);
         const search = element.querySelector('.extension-search');
         search.value = 'nothing';
-        search.dispatchEvent(new CustomEvent('sl-input', { bubbles: true }));
+        search.dispatchEvent(new Event('input', { bubbles: true }));
         expect(leaves().length).toBe(0);
         expect(element.resultsControl.emptyMessage.textContent)
             .toContain('No matching extensions.');
@@ -54,7 +54,7 @@ describe('Extensions browser', () => {
     });
 
     it('keeps filter controls on the settings tab with the source first', () => {
-        expect(element.resultsControl.querySelector('sl-input, sl-select'))
+        expect(element.resultsControl.querySelector('ltc-input, ltc-select'))
             .toBeNull();
         expect(element.searchControl.closest('cm-extension-results')).toBeNull();
         expect(element.querySelector('.extension-toolbar').firstElementChild)
@@ -67,8 +67,8 @@ describe('Extensions browser', () => {
 
     it('labels tree items by update, install and new state', () => {
         const badges = id => [...element.querySelectorAll(
-            `[data-extension-id="${id}"] sl-badge`)]
-            .map(badge => [badge.variant, badge.textContent.trim()]);
+            `[data-extension-id="${id}"] ltc-badge`)]
+            .map(badge => [badge.color, badge.textContent.trim()]);
         expect(badges('magic/frame')).toEqual([]);
         expect(badges('magic/template')).toEqual([['warning', 'Not installed']]);
         const day = 24 * 60 * 60 * 1000;
@@ -81,7 +81,7 @@ describe('Extensions browser', () => {
         expect(badges('magic/frame'))
             .toEqual([['primary', 'Update available'], ['success', 'New']]);
         expect(badges('magic/template')).toEqual([['warning', 'Not installed']]);
-        expect(element.querySelector('sl-badge[pill]')).toBeNull();
+        expect(element.querySelector('ltc-badge[pill]')).toBeNull();
         expect(element.resultsControl.textContent).not.toContain('installed ');
     });
 
@@ -117,7 +117,6 @@ describe('Extensions browser', () => {
        async () => {
            const results = element.resultsControl;
            const item = results.querySelector('[data-extension-id="magic/template"]');
-           await item.updateComplete;
            const changed = new Promise(resolve => {
                results.addEventListener('extension-selection-changed', resolve,
                                         { once: true });
@@ -127,22 +126,22 @@ describe('Extensions browser', () => {
            await changed;
            expect(results.selected.id).toBe('magic/template');
            expect(element.detailsControl.extension.id).toBe('magic/template');
-           await item.updateComplete;
-           const selected = results.querySelectorAll('sl-tree-item[selected]');
+           const selected = results.querySelectorAll('ltc-tree-item[selected]');
            expect([...selected].map(entry => entry.dataset.extensionId))
                .toEqual(['magic/template']);
        });
 
     it('groups results by type and ID segments', () => {
         const results = element.resultsControl;
-        const roots = results.querySelectorAll('sl-tree > sl-tree-item');
+        const roots = results.querySelectorAll('ltc-tree > ltc-tree-item');
         expect([...roots].map(root => root.dataset.nodeKey))
             .toEqual(['template', 'cardpart']);
         const frame = results.querySelector('[data-extension-id="magic/frame"]');
-        expect(frame.parentElement.dataset.nodeKey).toBe('cardpart/magic');
+        const parentGroup = frame.parentElement.closest('ltc-tree-item');
+        expect(parentGroup.dataset.nodeKey).toBe('cardpart/magic');
         expect(frame.dataset.nodeKey).toBe('cardpart/magic/frame');
-        expect(frame.parentElement.hasAttribute('expanded')).toBeTrue();
-        expect(results.querySelector('sl-tree').selection).toBe('leaf');
+        expect(parentGroup.hasAttribute('expanded')).toBeTrue();
+        expect(results.querySelector('ltc-tree').selectionMode).toBe('leaf');
         expect(getComputedStyle(results).overflowY).toBe('auto');
     });
 
@@ -188,7 +187,7 @@ describe('Extensions browser', () => {
             element.style.width = '60rem';
             const label = element.refreshControl.querySelector('.button-label');
             expect(getComputedStyle(label).position).toBe('static');
-            const icon = element.refreshControl.querySelector('sl-icon');
+            const icon = element.refreshControl.querySelector('ltc-icon');
             expect(parseFloat(getComputedStyle(icon).fontSize)).toBeGreaterThan(
                 parseFloat(getComputedStyle(element.refreshControl).fontSize));
             expect(visibility('.extension-results-pane')).toBe('visible');
@@ -386,12 +385,12 @@ describe('Extensions browser', () => {
         }
 
         function tabLabels() {
-            const tabs = element.detailsControl.querySelectorAll('sl-tab');
+            const tabs = element.detailsControl.querySelectorAll('ltc-tab');
             return [...tabs].map(tab => tab.textContent.trim());
         }
 
         function panel(name) {
-            return element.detailsControl.querySelector(`sl-tab-panel[name="${name}"]`);
+            return element.detailsControl.querySelector(`ltc-view[value="${name}"]`);
         }
 
         beforeEach(async () => {
@@ -413,7 +412,7 @@ describe('Extensions browser', () => {
             const rows = panel('dependencies').querySelectorAll('tbody tr');
             const summary = [...rows].map(row => [
                 row.querySelector('td').textContent.trim(),
-                row.querySelector('sl-badge').textContent.trim()
+                row.querySelector('ltc-badge').textContent.trim()
             ]);
             expect(summary).toEqual([
                 ['magic/frame', 'Installed'],
@@ -439,7 +438,8 @@ describe('Extensions browser', () => {
 
         it('downloads a specific published version', () => {
             const perform = spyOn(element, 'perform');
-            const buttons = panel('versions').querySelectorAll('sl-icon-button');
+            const buttons = panel('versions')
+                .querySelectorAll('ltc-button[variant="icon"]');
             const versions = [...buttons].map(button => button.dataset.version);
             expect(versions).toEqual(['1.0.0']);
             buttons[0].click();
@@ -448,11 +448,11 @@ describe('Extensions browser', () => {
         });
 
         it('keeps the active tab when the details re-render', async () => {
-            const tabs = element.detailsControl.querySelector('sl-tab-group');
-            tabs.show('versions');
+            const tabs = element.detailsControl.querySelector('ltc-tabs');
+            tabs.value = 'versions';
             element.detailsControl.render();
-            const active = element.detailsControl.querySelector('sl-tab[active]');
-            expect(active.panel).toBe('versions');
+            const active = element.detailsControl.querySelector('ltc-tab[active]');
+            expect(active.value).toBe('versions');
         });
     });
 

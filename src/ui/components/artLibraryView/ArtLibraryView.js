@@ -167,7 +167,7 @@ export default class ArtLibraryView extends ReactiveComponent {
             toast.warning(L`${imageCountLabel(failed)} could not be made into cards.`);
         if (!cards.length) return;
         await executeAction('create-cards', cards);
-        this.workspaceTabs.show('cards');
+        this.workspaceTabs.value = 'cards';
         await executeAction('reveal-card', cards[0]);
     }
 

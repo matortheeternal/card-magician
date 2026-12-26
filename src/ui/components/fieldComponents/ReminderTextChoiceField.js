@@ -19,18 +19,19 @@ export default class ReminderTextChoiceField extends FieldComponent {
 
     static matches(field) { return field.type === 'reminder-text-choice'; }
 
-    get dropdown() { return this.querySelector('sl-dropdown'); }
-    get trigger() { return this.querySelector('sl-button'); }
-    get customText() { return this.querySelector('sl-textarea'); }
-    get items() { return this.querySelectorAll('sl-menu-item'); }
-    get labelElement() { return this.querySelector('.sl-field__label'); }
+    get dropdown() { return this.querySelector('ltc-dropdown'); }
+    get trigger() { return this.querySelector('ltc-button'); }
+    get customText() { return this.querySelector('ltc-textarea'); }
+    get items() { return this.querySelectorAll('ltc-menu-item'); }
+    get labelElement() { return this.querySelector('.select-like-field-label'); }
     get helpText() { return this.querySelector('small'); }
-    get menu() { return this.querySelector('sl-menu'); }
+    get menu() { return this.querySelector('ltc-menu'); }
 
     bind() {
-        this.on('sl-select', event => this.selectOption(event.detail.item.value));
-        this.on('sl-input', event => {
-            if (event.target === this.customText && this.selected === custom)
+        this.on('ltc-select', event => this.selectOption(event.detail.item.value));
+        this.on('input', event => {
+            if (event.target.closest('ltc-textarea') === this.customText
+                && this.selected === custom)
                 this.applyChange(this.customText.value.trim());
         });
     }
@@ -46,7 +47,9 @@ export default class ReminderTextChoiceField extends FieldComponent {
     updateSelection() {
         this.customText.hidden = this.selected !== custom;
         this.trigger.toggleAttribute('data-no-reminder', this.selected === none);
-        this.trigger.replaceChildren(this.optionContent(this.options[this.selected]));
+        const body = this.trigger.querySelector(':scope > button > [data-slot="body"]')
+            ?? this.trigger;
+        body.replaceChildren(this.optionContent(this.options[this.selected]));
         for (const item of this.items) {
             item.checked = item.value === this.selected;
             item.classList.toggle('selected', item.checked);
@@ -66,7 +69,7 @@ export default class ReminderTextChoiceField extends FieldComponent {
     }
 
     option(value, option) {
-        const item = document.createElement('sl-menu-item');
+        const item = document.createElement('ltc-menu-item');
         item.type = 'checkbox';
         item.setAttribute('value', value);
         item.append(this.optionContent(option));
@@ -107,14 +110,14 @@ export default class ReminderTextChoiceField extends FieldComponent {
         this.selected = Object.keys(this.options).find(key =>
             this.options[key].text === current) ?? none;
         this.innerHTML = `
-            <div class="sl-select-field">
-                <div class="sl-field__label"></div>
-                <sl-dropdown class="select-like" hoist sync="width">
-                    <sl-button slot="trigger" size="medium" caret></sl-button>
-                    <sl-menu></sl-menu>
-                </sl-dropdown>
+            <div class="select-like-field">
+                <div class="select-like-field-label"></div>
+                <ltc-dropdown class="select-like" sync="width">
+                    <ltc-button data-slot="trigger" size="medium" caret></ltc-button>
+                    <ltc-menu></ltc-menu>
+                </ltc-dropdown>
                 <small class="source-line"></small>
-                <sl-textarea rows="3" hidden></sl-textarea>
+                <ltc-textarea rows="3" hidden></ltc-textarea>
             </div>`;
         this.labelElement.textContent = this.field.label;
         this.renderHelpText();

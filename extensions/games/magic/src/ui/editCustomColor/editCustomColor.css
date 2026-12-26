@@ -4,7 +4,7 @@
     > header {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 
     > header .symbol-preview {
@@ -28,7 +28,7 @@
     .kind-fields {
         display: flex;
         align-items: flex-end;
-        gap: var(--sl-spacing-large);
+        gap: var(--ltc-spacing-large);
 
         > form-field[field-id="recolorBase"] {
             width: 12rem;

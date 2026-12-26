@@ -13,10 +13,11 @@ function createText(tagName, text, className = '') {
 }
 
 function createButton(action, label, variant = '') {
-    const button = document.createElement('sl-button');
+    const button = document.createElement('ltc-button');
     Object.assign(button, {
         size: 'small', textContent: label,
-        variant: variant || 'default', outline: !variant
+        color: variant || 'default',
+        variant: variant ? 'solid' : 'outline'
     });
     button.dataset.clickAction = action;
     return button;
@@ -36,10 +37,11 @@ function canonMessage({ cardName, setName }) {
 }
 
 function createCanonWarning(canon) {
-    const alert = document.createElement('sl-alert');
-    Object.assign(alert, { variant: 'warning', open: true });
-    const icon = document.createElement('sl-icon');
-    Object.assign(icon, { name: 'exclamation-triangle', slot: 'icon' });
+    const alert = document.createElement('ltc-alert');
+    Object.assign(alert, { color: 'warning', open: true });
+    const icon = document.createElement('ltc-icon');
+    icon.name = 'exclamation-triangle';
+    icon.dataset.slot = 'icon';
     alert.append(icon, canonMessage(canon));
     return alert;
 }

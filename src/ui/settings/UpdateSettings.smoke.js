@@ -17,12 +17,12 @@ describe('Update settings', () => {
     afterEach(() => element.remove());
 
     function control(fieldId = 'checkExtensionsAtStartup') {
-        return element.querySelector(`[field-id="${fieldId}"] sl-switch`);
+        return element.querySelector(`[field-id="${fieldId}"] ltc-checkbox`);
     }
 
     async function toggleOff(fieldId) {
         control(fieldId).checked = false;
-        control(fieldId).dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+        control(fieldId).dispatchEvent(new Event('change', { bubbles: true }));
         await new Promise(resolve => { setTimeout(resolve); });
     }
 

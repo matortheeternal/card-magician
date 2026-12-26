@@ -12,7 +12,7 @@ export default class ChooseProjectModal extends Modal {
     }
 
     get pathInput() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get confirmButton() {
@@ -33,7 +33,7 @@ export default class ChooseProjectModal extends Modal {
 
     bind() {
         super.bind();
-        this.on('sl-input', () => this.update());
+        this.on('input', () => this.update());
         this.on('keydown', event => this.onKeyDown(event));
     }
 
@@ -63,21 +63,22 @@ export default class ChooseProjectModal extends Modal {
 
     renderBody() {
         return (
-            `<sl-input label="${L`Project file`}">
-                <sl-icon-button slot="suffix" name="folder2-open"
-                    label="${L`Browse`}" data-click-action="browse">
-                </sl-icon-button>
-            </sl-input>`
+            `<ltc-input label="${L`Project file`}">
+                <ltc-button variant="icon" data-slot="suffix"
+                    aria-label="${L`Browse`}" data-click-action="browse">
+                    <ltc-icon name="folder2-open"></ltc-icon>
+                </ltc-button>
+            </ltc-input>`
         );
     }
 
     renderActions() {
         const confirmLabel = this.data.confirmLabel ?? L`Choose`;
         return (
-            `<sl-button variant="primary" data-click-action="confirm" disabled>
+            `<ltc-button color="primary" data-click-action="confirm" disabled>
                 ${confirmLabel}
-            </sl-button>
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>`
+            </ltc-button>
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>`
         );
     }
 }

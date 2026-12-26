@@ -3,18 +3,18 @@ cm-settings-workspace {
     height: 100%;
     min-width: 0;
     min-height: 0;
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
 
     .navigation {
         flex: 0 0 clamp(9rem, 21vw, 18rem);
         min-width: 0;
-        padding: var(--sl-spacing-x-small) 0;
-        border-right: 1px solid var(--sl-input-border-color);
-        background: var(--sl-color-neutral-50);
+        padding: var(--ltc-spacing-x-small) 0;
+        border-right: 1px solid var(--cm-field-border);
+        background: var(--ltc-color-neutral-50);
         overflow-y: auto;
 
-        sl-tree-item > sl-badge {
-            margin-inline-start: var(--sl-spacing-x-small);
+        ltc-tree-item ltc-badge {
+            margin-inline-start: var(--ltc-spacing-x-small);
         }
     }
 
@@ -29,21 +29,21 @@ cm-settings-workspace {
     .settings-title {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
         flex: none;
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-large);
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-large);
         background: var(--cm-workspace);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        border-bottom: 1px solid var(--cm-field-border);
 
         .nav-toggle {
             display: none;
-            font-size: var(--sl-font-size-large);
+            font-size: var(--ltc-font-size-large);
         }
 
         h1 {
             margin: 0;
-            font-size: var(--sl-font-size-medium);
-            font-weight: var(--sl-font-weight-semibold);
+            font-size: var(--ltc-font-size-medium);
+            font-weight: var(--ltc-font-weight-semibold);
             overflow-wrap: anywhere;
         }
     }
@@ -55,8 +55,8 @@ cm-settings-workspace {
         flex: 1;
         min-width: 0;
         min-height: 0;
-        padding: var(--sl-spacing-large);
-        padding-top: var(--sl-spacing-small);
+        padding: var(--ltc-spacing-large);
+        padding-top: var(--ltc-spacing-small);
         overflow-y: auto;
         position: relative;
 
@@ -88,7 +88,7 @@ cm-settings-workspace {
         }
 
         h2 {
-            font-size: var(--sl-font-size-x-large);
+            font-size: var(--ltc-font-size-x-large);
             padding: 0 6em;
         }
     }
@@ -97,20 +97,20 @@ cm-settings-workspace {
         position: relative;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        column-gap: var(--sl-spacing-small);
+        column-gap: var(--ltc-spacing-small);
     }
 
     .header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         flex-wrap: wrap;
-        margin-bottom: var(--sl-spacing-small);
+        margin-bottom: var(--ltc-spacing-small);
     }
 
     .codejar-editor {
-        font-size: var(--sl-font-size-small);
+        font-size: var(--ltc-font-size-small);
     }
 }
 
@@ -118,7 +118,7 @@ cm-settings-workspace {
     position: relative;
 
     .settings-title {
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-medium);
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-medium);
 
         .nav-toggle {
             display: inline-flex;
@@ -127,11 +127,11 @@ cm-settings-workspace {
 
     .content-container {
         align-items: stretch;
-        padding: var(--sl-spacing-medium);
+        padding: var(--ltc-spacing-medium);
     }
 
     .no-content-prompt h2 {
-        padding: 0 var(--sl-spacing-medium);
+        padding: 0 var(--ltc-spacing-medium);
     }
 
     .field-group {

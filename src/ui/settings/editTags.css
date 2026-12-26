@@ -1,5 +1,5 @@
-cm-edit-tags > sl-switch {
-    margin-bottom: var(--sl-spacing-small);
+cm-edit-tags > ltc-checkbox {
+    margin-bottom: var(--ltc-spacing-small);
 }
 
 cm-tag-style-board[hidden] {
@@ -11,57 +11,57 @@ cm-tag-style-board {
 
     .tag-style-controls {
         display: grid;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
         align-items: end;
-        margin-bottom: var(--sl-spacing-medium);
+        margin-bottom: var(--ltc-spacing-medium);
     }
 
     .tag-style-groups {
         columns: 24rem;
-        column-gap: var(--sl-spacing-small);
+        column-gap: var(--ltc-spacing-small);
     }
 
     section {
         break-inside: avoid;
-        margin-bottom: var(--sl-spacing-small);
+        margin-bottom: var(--ltc-spacing-small);
         min-width: 0;
-        border: 1px solid var(--sl-color-neutral-200);
-        border-radius: var(--sl-border-radius-medium);
-        padding: var(--sl-spacing-x-small);
+        border: 1px solid var(--ltc-color-neutral-200);
+        border-radius: var(--ltc-border-radius-medium);
+        padding: var(--ltc-spacing-x-small);
     }
 
     section[data-drag-over] {
-        border-color: var(--sl-color-primary-600);
-        background: var(--sl-color-primary-50);
+        border-color: var(--ltc-color-primary-600);
+        background: var(--ltc-color-primary-50);
     }
 
     h3 {
         margin: 0;
-        font-weight: var(--sl-font-weight-semibold);
+        font-weight: var(--ltc-font-weight-semibold);
     }
 
     .tag-style-items {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-2x-small);
+        gap: var(--ltc-spacing-2x-small);
         align-content: start;
         min-height: 4rem;
-        margin-top: var(--sl-spacing-x-small);
-        padding: var(--sl-spacing-3x-small);
+        margin-top: var(--ltc-spacing-x-small);
+        padding: var(--ltc-spacing-3x-small);
     }
 
     .tag-style-chip {
         display: inline-flex;
         max-width: 100%;
         align-items: center;
-        border-radius: var(--sl-border-radius-medium);
-        font-size: var(--sl-font-size-x-small);
-        line-height: var(--sl-line-height-normal);
+        border-radius: var(--ltc-border-radius-medium);
+        font-size: var(--ltc-font-size-x-small);
+        line-height: var(--ltc-line-height-normal);
     }
 
     .tag-style-chip:not([draggable]) {
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-x-small);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-x-small);
     }
 
     .tag-style-chip[draggable] {
@@ -71,7 +71,7 @@ cm-tag-style-board {
     .tag-style-chip > button {
         border: 0;
         background: transparent;
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-2x-small);
         color: inherit;
         font: inherit;
         overflow-wrap: anywhere;
@@ -80,6 +80,6 @@ cm-tag-style-board {
 
     .tag-style-chip > button[aria-pressed="true"] {
         text-decoration: underline;
-        font-weight: var(--sl-font-weight-bold);
+        font-weight: var(--ltc-font-weight-bold);
     }
 }

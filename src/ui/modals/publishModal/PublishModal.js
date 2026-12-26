@@ -134,14 +134,14 @@ export default class PublishModal extends Modal {
                 <div><small class="text-muted">${escapeHTML(item.url)}</small></div>
             </div>
             <div style="display:flex;gap:0.35rem">
-                <sl-button size="small" outline
+                <ltc-button size="small" variant="outline"
                     data-click-action="copyUrl" data-url="${urlAttr}">
                     ${L`Copy`}
-                </sl-button>
-                <sl-button size="small" variant="primary"
+                </ltc-button>
+                <ltc-button size="small" color="primary"
                     data-click-action="openUrl" data-url="${urlAttr}">
                     ${L`Open`}
-                </sl-button>
+                </ltc-button>
             </div>
         </div>`;
     }
@@ -154,18 +154,18 @@ export default class PublishModal extends Modal {
             return `<p>${L`Publishing complete.`}</p>${rows}`;
         }
         return `<p>${escapeHTML(this.statusText)}</p>
-            <sl-progress-bar indeterminate></sl-progress-bar>`;
+            <ltc-progress-bar indeterminate></ltc-progress-bar>`;
     }
 
     renderActions() {
         if (this.phase === 'uploading' || this.phase === 'rebuilding') {
-            return `<sl-button outline data-click-action="background">
+            return `<ltc-button variant="outline" data-click-action="background">
                 ${L`Run in Background`}
-            </sl-button>`;
+            </ltc-button>`;
         }
-        return `<sl-button variant="primary" data-click-action="close">
+        return `<ltc-button color="primary" data-click-action="close">
             ${L`Close`}
-        </sl-button>`;
+        </ltc-button>`;
     }
 }
 

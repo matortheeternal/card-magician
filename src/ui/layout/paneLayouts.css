@@ -12,8 +12,8 @@ body.layout-desktop:not(.layout-compact) {
         cm-pane-resizer { order: 3; }
         cm-display-card {
             order: 4;
-            padding-left: calc(var(--sl-spacing-x-small) - var(--sl-spacing-2x-small));
-            padding-right: var(--sl-spacing-x-small);
+            padding-left: calc(var(--ltc-spacing-x-small) - var(--ltc-spacing-2x-small));
+            padding-right: var(--ltc-spacing-x-small);
         }
     }
 }

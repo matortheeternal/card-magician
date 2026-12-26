@@ -47,13 +47,15 @@ export default class ExporterConfig extends ReactiveComponent {
                     ${escapeHTML(this.exporter.description || '')}
                 </small>
             </header>
-            <sl-tooltip content="${esc(L`Remove exporter`)}">
-                <sl-icon-button
+            <ltc-tooltip content="${esc(L`Remove exporter`)}">
+                <ltc-button
+                    variant="icon"
                     class="remove-btn"
-                    name="x-lg"
-                    label="${esc(L`Remove exporter`)}"
-                    data-click-action="onRemoveClick"></sl-icon-button>
-            </sl-tooltip>
+                    aria-label="${esc(L`Remove exporter`)}"
+                    data-click-action="onRemoveClick">
+                    <ltc-icon name="x-lg"></ltc-icon>
+                </ltc-button>
+            </ltc-tooltip>
             <div class="form">${this.exporter.form}</div>`
         );
     }

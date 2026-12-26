@@ -5,5 +5,5 @@ cm-settings-workspace .content-container > cm-custom-color-settings {
 cm-custom-color-settings .items-container {
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-medium);
+    gap: var(--ltc-spacing-medium);
 }

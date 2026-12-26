@@ -18,13 +18,14 @@ export async function getApplicationEntry() {
         './shared/reporting/saveErrorsToDisk.js',
         './shared/log.js',
         './shared/localize.js',
-        '@shoelace-style/shoelace/dist/shoelace.js',
+        './ui/lattice.js',
         ...await getSourceFiles(file => {
             return file.startsWith('domain/')
                 && isApplicationCode(file);
         }),
         ...await getSourceFiles(file => {
             return file.startsWith('ui/')
+                && file !== 'ui/lattice.js'
                 && isApplicationCode(file);
         }),
         './startup.js',
@@ -55,9 +56,10 @@ async function buildJs({ minify, sourcemap, target, outdir }) {
     });
 }
 
-async function copyShoelaceIcons({ outdir }) {
-    const sourceDir = 'node_modules/@shoelace-style/shoelace/dist/assets/icons';
-    const targetDir = path.join(outdir, 'shoelace/assets/icons');
+async function copyIcons({ outdir }) {
+    const sourceDir = 'node_modules/bootstrap-icons/icons';
+    const targetDir = path.join(outdir, 'assets/icons');
+    await fs.rm(path.join(outdir, 'shoelace'), { recursive: true, force: true });
     await fs.rm(targetDir, { recursive: true, force: true });
     await fs.mkdir(targetDir, { recursive: true });
     await Promise.all(shoelaceIcons.map(icon => {
@@ -70,8 +72,8 @@ async function copyShoelaceIcons({ outdir }) {
 
 async function buildCss({ minify, outdir }) {
     const main = [
-        '@shoelace-style/shoelace/dist/themes/light.css',
-        '@shoelace-style/shoelace/dist/themes/dark.css',
+        'lattice/theme/lattice-light.css',
+        'lattice/theme/lattice-dark.css',
         ...(await getSourceFiles(file => {
             return file.endsWith('.css') && file !== 'main.css';
         })).sort(),
@@ -98,5 +100,5 @@ export async function buildApp({
     console.log(`[build] building app (${target})`);
     await buildJs({ minify, sourcemap, target, outdir });
     await buildCss({ minify, outdir });
-    await copyShoelaceIcons({ outdir });
+    await copyIcons({ outdir });
 }

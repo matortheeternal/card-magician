@@ -1,8 +1,8 @@
 cm-card-properties {
     display: block;
-    margin: var(--sl-spacing-medium);
+    margin: var(--ltc-spacing-medium);
     margin-top: 0;
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
     min-height: 0;
 
     form-field[field-id="tags"] {
@@ -10,7 +10,7 @@ cm-card-properties {
     }
 }
 
-cm-card-properties sl-textarea::part(textarea) {
+cm-card-properties ltc-textarea > textarea {
     max-height: 20em;
     overflow-y: auto;
 }

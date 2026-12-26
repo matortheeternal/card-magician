@@ -32,7 +32,7 @@ describe('Extension change modals', () => {
     function rowBadges() {
         return [...modal.querySelectorAll('article')].map(row => [
             row.querySelector('strong').textContent,
-            row.querySelector('sl-badge').textContent
+            row.querySelector('ltc-badge').textContent
         ]);
     }
 
@@ -53,9 +53,9 @@ describe('Extension change modals', () => {
     });
 
     it('updates the install button when a row is deselected', () => {
-        const checkbox = modal.querySelector('sl-checkbox[data-change-index="0"]');
+        const checkbox = modal.querySelector('ltc-checkbox[data-change-index="0"]');
         checkbox.checked = false;
-        checkbox.dispatchEvent(new CustomEvent('sl-change', { bubbles: true }));
+        checkbox.dispatchEvent(new Event('change', { bubbles: true }));
         expect(modal.applyButton.textContent).toBe('Install selected (1)');
         expect(modal.applyButton.disabled).toBeFalse();
     });
@@ -63,7 +63,7 @@ describe('Extension change modals', () => {
     it('hides unavailable extensions on request', () => {
         modal.availabilityFilter.checked = true;
         modal.availabilityFilter.dispatchEvent(
-            new CustomEvent('sl-change', { bubbles: true })
+            new Event('change', { bubbles: true })
         );
         expect(modal.changeList.hasAttribute('data-hide-unavailable')).toBeTrue();
         const text = modal.querySelector('[data-change-index="2"]').closest('article');

@@ -1,7 +1,7 @@
 cm-art-sidebar {
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-large);
+    gap: var(--ltc-spacing-large);
 
     section > header {
         display: flex;
@@ -29,9 +29,9 @@ cm-art-sidebar {
         display: flex;
         flex: 1;
         justify-content: space-between;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
         min-width: 0;
-        padding: var(--sl-spacing-2x-small) var(--sl-spacing-x-small);
+        padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
     }
 
     .plain-button > span {
@@ -42,12 +42,12 @@ cm-art-sidebar {
 
     .art-tag-groups > small {
         display: block;
-        margin-top: var(--sl-spacing-x-small);
-        padding-inline: var(--sl-spacing-x-small);
+        margin-top: var(--ltc-spacing-x-small);
+        padding-inline: var(--ltc-spacing-x-small);
     }
 
-    .art-root > sl-tooltip > sl-icon {
-        color: var(--sl-color-warning-600);
+    .art-root > ltc-tooltip > ltc-icon {
+        color: var(--ltc-color-warning-600);
     }
 
     p {

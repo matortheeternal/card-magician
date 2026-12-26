@@ -25,12 +25,12 @@ export default class TagSuggestionsModal extends Modal {
     title = L`Apply tag suggestions`;
     #loadCount = 0;
 
-    get scopeSelect() { return this.querySelector('sl-select'); }
+    get scopeSelect() { return this.querySelector('ltc-select'); }
     get tree() { return this.querySelector('cm-tag-suggestion-tree'); }
-    get dismissCheckbox() { return this.querySelector('sl-checkbox'); }
+    get dismissCheckbox() { return this.querySelector('ltc-checkbox'); }
     get applyButton() { return this.querySelector('[data-click-action="apply"]'); }
     get progress() { return this.querySelector('[role="status"]'); }
-    get progressBar() { return this.progress.querySelector('sl-progress-bar'); }
+    get progressBar() { return this.progress.querySelector('ltc-progress-bar'); }
     get progressMessage() { return this.progress.querySelector('p'); }
 
     get isLoading() {
@@ -57,7 +57,7 @@ export default class TagSuggestionsModal extends Modal {
 
     bind() {
         super.bind();
-        this.on('sl-change', event => {
+        this.on('change', event => {
             if (event.target === this.scopeSelect) this.loadSuggestions();
         });
         this.on('cm-suggestion-selection-change', () => this.updateApplyButton());
@@ -77,11 +77,18 @@ export default class TagSuggestionsModal extends Modal {
         this.updateApplyButton();
     }
 
+    setApplyLabel(text) {
+        const body = this.applyButton
+            .querySelector(':scope > button > [data-slot="body"]')
+            ?? this.applyButton;
+        body.textContent = text;
+    }
+
     showProgress(done, total) {
         this.progress.hidden = false;
         this.tree.hidden = true;
         this.applyButton.disabled = true;
-        this.applyButton.textContent = L`Apply`;
+        this.setApplyLabel(L`Apply`);
         this.progressBar.value = total ? (done / total) * 100 : 0;
         this.progressMessage.textContent = L`Reading ${done} of ${total} cards…`;
     }
@@ -94,7 +101,7 @@ export default class TagSuggestionsModal extends Modal {
     updateApplyButton() {
         const count = countAccepted(this.tree.decisions);
         this.applyButton.disabled = !count;
-        this.applyButton.textContent = applyLabel(count);
+        this.setApplyLabel(applyLabel(count));
     }
 
     async apply() {
@@ -118,12 +125,12 @@ export default class TagSuggestionsModal extends Modal {
         const shown = executeAction('get-shown-cards').length;
         const all = activeProject.cards.length;
         return (
-            `<sl-select size="small" label="${L`Cards`}" value="shown">
-                <sl-option value="shown">
+            `<ltc-select size="small" label="${L`Cards`}" value="shown">
+                <ltc-option value="shown">
                     ${L`Shown in the card list (${shown})`}
-                </sl-option>
-                <sl-option value="all">${L`All cards (${all})`}</sl-option>
-            </sl-select>`
+                </ltc-option>
+                <ltc-option value="all">${L`All cards (${all})`}</ltc-option>
+            </ltc-select>`
         );
     }
 
@@ -134,20 +141,20 @@ export default class TagSuggestionsModal extends Modal {
                 ${L`Uncheck a tag to skip it, or expand it to skip single cards.`}
             </p>
             <div role="status" hidden>
-                <sl-progress-bar></sl-progress-bar>
+                <ltc-progress-bar></ltc-progress-bar>
                 <p class="text-muted"></p>
             </div>
             <cm-tag-suggestion-tree hidden></cm-tag-suggestion-tree>
-            <sl-checkbox size="small">${L`Dismiss unchecked suggestions`}</sl-checkbox>`
+            <ltc-checkbox size="small">${L`Dismiss unchecked suggestions`}</ltc-checkbox>`
         );
     }
 
     renderActions() {
         return (
-            `<sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button variant="primary" data-click-action="apply" disabled>
+            `<ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button color="primary" data-click-action="apply" disabled>
                 ${L`Apply`}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 }

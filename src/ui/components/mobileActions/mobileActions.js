@@ -37,8 +37,11 @@ export default class MobileActions extends ReactiveComponent {
         if (this.showingMenu) this.closeMenu();
         if (hasActiveState()) return popAllStates();
         const tabs = document.querySelector('#workspace-tabs');
-        const activePanel = tabs?.querySelector('sl-tab[active]')?.panel;
-        if (activePanel && activePanel !== 'cards') return tabs.show('cards');
+        const activePanel = tabs?.value;
+        if (activePanel && activePanel !== 'cards') {
+            tabs.value = 'cards';
+            return;
+        }
         void executeAction('return-to-start-screen');
     }
 

@@ -4,14 +4,14 @@ cm-art-discover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     overflow: hidden;
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
 
     > cm-art-result-details {
         width: 20rem;
         min-height: 0;
         overflow: auto;
-        padding: var(--sl-spacing-medium);
-        border-inline-start: 1px solid var(--sl-input-border-color);
+        padding: var(--ltc-spacing-medium);
+        border-inline-start: 1px solid var(--cm-field-border);
     }
 
     .art-discover-main {
@@ -23,16 +23,16 @@ cm-art-discover {
 
     .art-discover-main > header {
         display: grid;
-        gap: var(--sl-spacing-small);
-        padding: var(--sl-spacing-medium);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        gap: var(--ltc-spacing-small);
+        padding: var(--ltc-spacing-medium);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
     .art-search-options {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 
     cm-art-discover-filters {
@@ -47,18 +47,18 @@ cm-art-discover {
         grid-template-columns: repeat(
             auto-fill, minmax(min(var(--art-tile-size), 100%), 1fr)
         );
-        transition: opacity var(--sl-transition-fast);
+        transition: opacity var(--ltc-transition-fast);
 
         img {
             width: 100%;
             object-fit: cover;
-            border-radius: var(--sl-border-radius-large);
+            border-radius: var(--ltc-border-radius-large);
         }
 
         .art-caption {
-            margin-top: var(--sl-spacing-2x-small);
-            font-size: var(--sl-font-size-small);
-            font-weight: var(--sl-font-weight-bold);
+            margin-top: var(--ltc-spacing-2x-small);
+            font-size: var(--ltc-font-size-small);
+            font-weight: var(--ltc-font-weight-bold);
             text-align: start;
         }
     }
@@ -72,9 +72,9 @@ cm-art-discover {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         max-width: 32rem;
-        padding: var(--sl-spacing-large);
+        padding: var(--ltc-spacing-large);
         text-align: center;
     }
 
@@ -82,13 +82,13 @@ cm-art-discover {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--sl-spacing-small);
-        border-top: 1px solid var(--sl-input-border-color);
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
-        font-size: var(--sl-font-size-small);
+        gap: var(--ltc-spacing-small);
+        border-top: 1px solid var(--cm-field-border);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-2x-small);
+        font-size: var(--ltc-font-size-small);
     }
 
-    .status-bar sl-button::part(base) {
+    .status-bar ltc-button > button {
         height: auto;
         line-height: 1.4;
     }

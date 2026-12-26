@@ -40,11 +40,11 @@ export default class DisplayCard extends ReactiveComponent {
     }
 
     get flipButton() {
-        return this.querySelector('sl-button[data-click-action="flip"]');
+        return this.querySelector('ltc-button[data-click-action="flip"]');
     }
 
     get rotateButton() {
-        return this.querySelector('sl-button[data-click-action="rotate"]');
+        return this.querySelector('ltc-button[data-click-action="rotate"]');
     }
 
     applyTransform() {

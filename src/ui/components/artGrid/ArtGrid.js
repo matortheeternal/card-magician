@@ -8,9 +8,14 @@ function createText(tagName, className) {
 }
 
 function createActionButton({ id, icon, label }) {
-    const button = document.createElement('sl-icon-button');
-    Object.assign(button, { name: icon, label, title: label });
+    const button = document.createElement('ltc-button');
+    button.variant = 'icon';
+    button.setAttribute('aria-label', label);
+    button.title = label;
     button.dataset.tileAction = id;
+    const iconEl = document.createElement('ltc-icon');
+    iconEl.name = icon;
+    button.append(iconEl);
     return button;
 }
 

@@ -8,8 +8,8 @@ cm-art-workspace {
     > header {
         display: flex;
         justify-content: center;
-        padding: var(--sl-spacing-2x-small);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        padding: var(--ltc-spacing-2x-small);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
     > [data-mode] {

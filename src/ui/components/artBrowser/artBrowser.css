@@ -8,9 +8,9 @@ cm-art-browser {
     > header {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-small);
-        padding: var(--sl-spacing-small);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        gap: var(--ltc-spacing-small);
+        padding: var(--ltc-spacing-small);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
     .art-search {
@@ -24,7 +24,7 @@ cm-art-browser {
     .art-size {
         width: 8rem;
 
-        &::part(form-control-label) {
+        > label {
             display: none;
         }
     }
@@ -38,17 +38,17 @@ cm-art-browser {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: var(--sl-spacing-small);
-        padding: var(--sl-spacing-large);
+        gap: var(--ltc-spacing-small);
+        padding: var(--ltc-spacing-large);
         text-align: center;
     }
 
     .status-bar {
         display: flex;
         justify-content: space-between;
-        gap: var(--sl-spacing-small);
-        border-top: 1px solid var(--sl-input-border-color);
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
-        font-size: var(--sl-font-size-small);
+        gap: var(--ltc-spacing-small);
+        border-top: 1px solid var(--cm-field-border);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-2x-small);
+        font-size: var(--ltc-font-size-small);
     }
 }

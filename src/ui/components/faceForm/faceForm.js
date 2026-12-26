@@ -38,7 +38,7 @@ export default class FaceForm extends ReactiveComponent {
     focusNameField() {
         const firstField = this.querySelector('form-field[field-id="name"]');
         if (!firstField) return;
-        const input = firstField.querySelector('sl-input');
+        const input = firstField.querySelector('ltc-input');
         if (!input) return;
         input.scrollIntoView();
         input.focus();
@@ -48,7 +48,7 @@ export default class FaceForm extends ReactiveComponent {
         const firstField = this.querySelector('form-field');
         if (!firstField) return;
         const input = firstField.querySelector(
-            'sl-input, sl-select, sl-textarea, sl-button'
+            'ltc-input, ltc-select, ltc-textarea, ltc-button'
         );
         if (!input) return;
         input.scrollIntoView(true);

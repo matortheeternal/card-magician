@@ -36,7 +36,7 @@ export default class CropImageModal extends Modal {
     }
 
     get tabGroup() {
-        return this.querySelector('sl-tab-group');
+        return this.querySelector('ltc-tabs');
     }
 
     get popoutEditor() {
@@ -45,9 +45,8 @@ export default class CropImageModal extends Modal {
 
     async showInitialTab() {
         if (!this.data.tab) return;
-        await customElements.whenDefined('sl-tab-group');
-        await this.tabGroup.updateComplete;
-        this.tabGroup.show(this.data.tab);
+        await customElements.whenDefined('ltc-tabs');
+        this.tabGroup.value = this.data.tab;
     }
 
     get onClickHandlers() {
@@ -95,8 +94,8 @@ export default class CropImageModal extends Modal {
 
     renderActions() {
         return (
-            `<sl-button data-click-action="save">${L`Save`}</sl-button>
-             <sl-button data-click-action="close">${L`Cancel`}</sl-button>`
+            `<ltc-button data-click-action="save">${L`Save`}</ltc-button>
+             <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>`
         );
     }
 
@@ -111,7 +110,7 @@ export default class CropImageModal extends Modal {
                 <div class="modal-title-bar">
                     <div>${this.title}</div>
                     <div class="close-modal">
-                        <sl-icon name="x-lg" data-click-action="close"></sl-icon>
+                        <ltc-icon name="x-lg" data-click-action="close"></ltc-icon>
                     </div>
                 </div>
                 ${this.renderBody()}

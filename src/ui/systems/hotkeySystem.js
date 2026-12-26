@@ -15,8 +15,8 @@ const editingHotkeys = [
 ];
 const navigationControlSelector = [
     'input', 'textarea', 'select', 'button',
-    'sl-input', 'sl-textarea', 'sl-select', 'sl-range', 'sl-radio-group',
-    'sl-button', 'sl-menu', 'sl-tab-group', 'sl-tree',
+    'ltc-input', 'ltc-textarea', 'ltc-select', 'ltc-range', 'ltc-radio-group',
+    'ltc-button', 'ltc-menu', 'ltc-tabs', 'ltc-tree',
     '[role="combobox"]', '[role="listbox"]', '[role="spinbutton"]',
     '[role="slider"]', '[role="menu"]', '[role="tree"]', '[role="tablist"]'
 ].join(', ');

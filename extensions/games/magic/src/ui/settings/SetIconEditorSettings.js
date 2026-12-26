@@ -22,18 +22,18 @@ export default class SetIconEditorSettings extends CardMagicianSettings {
         ]);
         this.innerHTML = (
             `<p class="text-muted">${intro}</p>
-            <sl-input class="editor-path" clearable
+            <ltc-input class="editor-path" clearable
                 label="${L`Set Icon Editor Path`}">
-            </sl-input>
+            </ltc-input>
             <p>
-                <sl-button data-click-action="download">
-                    <sl-icon slot="prefix" name="download"></sl-icon>
+                <ltc-button data-click-action="download">
+                    <ltc-icon data-slot="prefix" name="download"></ltc-icon>
                     ${L`Download Set Icon Editor`}
-                </sl-button>
-                <sl-button data-click-action="locate">
-                    <sl-icon slot="prefix" name="folder2-open"></sl-icon>
+                </ltc-button>
+                <ltc-button data-click-action="locate">
+                    <ltc-icon data-slot="prefix" name="folder2-open"></ltc-icon>
                     ${L`Locate Set Icon Editor`}
-                </sl-button>
+                </ltc-button>
             </p>`
         );
         this.querySelector('.editor-path').value
@@ -41,8 +41,8 @@ export default class SetIconEditorSettings extends CardMagicianSettings {
     }
 
     bind() {
-        this.input.addEventListener('sl-change', () => this.save());
-        this.input.addEventListener('sl-clear', () => this.save());
+        this.input.addEventListener('change', () => this.save());
+        this.input.addEventListener('ltc-clear', () => this.save());
         this.handleEvents('click', {
             locate: () => this.locate(),
             download: () => activeGame.platform.openUrl(

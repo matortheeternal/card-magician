@@ -377,7 +377,7 @@ describe('Undo and redo', () => {
             const picker = await eventually(() => document.querySelector(
                 'cm-template-picker-modal cm-template-picker'
             ));
-            await eventually(() => document.activeElement === picker.search);
+            await eventually(() => picker.search.contains(document.activeElement));
             return picker;
         }
 
@@ -493,13 +493,13 @@ describe('Undo and redo', () => {
             expect(getComputedStyle(picker.search.parentElement).borderBottomWidth)
                 .toBe('1px');
             picker.search.value = 'classic saga';
-            picker.search.dispatchEvent(new Event('sl-input', { bubbles: true }));
+            picker.search.dispatchEvent(new Event('input', { bubbles: true }));
             expect(picker.familyGroups[0].open).toBeTrue();
             picker.search.value = '';
-            picker.search.dispatchEvent(new Event('sl-input', { bubbles: true }));
+            picker.search.dispatchEvent(new Event('input', { bubbles: true }));
             expect(picker.familyGroups[2].open).toBeFalse();
             picker.search.value = 'm15 saga creature';
-            picker.search.dispatchEvent(new Event('sl-input', { bubbles: true }));
+            picker.search.dispatchEvent(new Event('input', { bubbles: true }));
             const options = picker.querySelectorAll('[data-option-index]');
             expect(options.length).toBe(1);
             expect(options[0].textContent).toContain('Saga Creature');
@@ -524,7 +524,9 @@ describe('Undo and redo', () => {
             picker.search.dispatchEvent(new KeyboardEvent('keydown', {
                 key: 'Escape', bubbles: true
             }));
-            await eventually(() => document.activeElement === templateField().button);
+            await eventually(() =>
+                templateField().button.contains(document.activeElement)
+            );
             expect(getActiveModal()).toBeNull();
             expect(templateField().value).toBe('auto');
         });
@@ -741,16 +743,19 @@ describe('Undo and redo', () => {
                const type = new FieldInteractor('superType', back);
                const template = new FieldInteractor('template', back);
                await template.fieldElement.inputValue('auto');
-               await type.fieldElement.input.updateComplete;
                type.fieldElement.input.focus();
-               await eventually(() => document.activeElement === type.fieldElement.input);
+               await eventually(() =>
+                   type.fieldElement.input.contains(document.activeElement)
+               );
                await setCardFields({ superType: 'Planeswalker' }, back);
                await flushCard();
                expect(activeEditorCard.back.resolvedTemplate.id).toBe('magic/M15/Walker');
                expect(activeEditorCard.front.template).toBe('auto');
                expect(document.querySelector('cm-card-form').activeFaceId).toBe('back');
                const rebuiltType = new FieldInteractor('superType', back).fieldElement;
-               await eventually(() => document.activeElement === rebuiltType.input);
+               await eventually(() =>
+                   rebuiltType.input.contains(document.activeElement)
+               );
            });
 
         it('keeps a manual template fixed as the type line changes', async () => {

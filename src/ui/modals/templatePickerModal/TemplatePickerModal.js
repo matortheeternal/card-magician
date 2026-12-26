@@ -14,7 +14,7 @@ export default class TemplatePickerModal extends Modal {
     }
 
     get cancelButton() {
-        return this.querySelector('sl-button[data-click-action="close"]');
+        return this.querySelector('ltc-button[data-click-action="close"]');
     }
 
     connectedCallback() {
@@ -32,9 +32,8 @@ export default class TemplatePickerModal extends Modal {
         this.on('keydown', event => this.onKeyDown(event));
     }
 
-    async focusSearch() {
+    focusSearch() {
         const search = this.picker.search;
-        await search.updateComplete;
         if (getActiveModal() === this) search.focus();
     }
 
@@ -51,7 +50,7 @@ export default class TemplatePickerModal extends Modal {
         const first = this.picker.search;
         const last = this.cancelButton;
         const start = event.shiftKey ? first : last;
-        if (document.activeElement !== start) return;
+        if (!start.contains(document.activeElement)) return;
         event.preventDefault();
         (event.shiftKey ? last : first).focus();
     }
@@ -75,7 +74,7 @@ export default class TemplatePickerModal extends Modal {
     }
 
     renderActions() {
-        return `<sl-button data-click-action="close">${L`Cancel`}</sl-button>`;
+        return `<ltc-button data-click-action="close">${L`Cancel`}</ltc-button>`;
     }
 }
 

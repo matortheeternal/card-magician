@@ -231,7 +231,10 @@ export default class FindCreditsModal extends Modal {
         this.summary.textContent = lines.join(' ');
         const count = this.chosen.length;
         this.applyButton.disabled = !count;
-        this.applyButton.textContent = L`Apply to ${imageCountLabel(count)}`;
+        const body = this.applyButton
+            .querySelector(':scope > button > [data-slot="body"]')
+            ?? this.applyButton;
+        body.textContent = L`Apply to ${imageCountLabel(count)}`;
     }
 
     apply() {
@@ -249,8 +252,8 @@ export default class FindCreditsModal extends Modal {
                 <ol class="credit-rules"></ol>
                 <div class="credit-pattern">
                     <form-field field-id="pattern"></form-field>
-                    <sl-button size="small" variant="success" outline
-                        data-click-action="addPattern">${L`Add`}</sl-button>
+                    <ltc-button size="small" variant="outline" color="success"
+                        data-click-action="addPattern">${L`Add`}</ltc-button>
                 </div>
                 <form-field field-id="overwrite"></form-field>
             </aside>
@@ -279,19 +282,21 @@ export default class FindCreditsModal extends Modal {
             <p class="credit-assign-hint text-muted">${hint}</p>
             <div class="credit-assign" hidden>
                 <strong></strong>
-                <sl-button size="small" outline data-click-action="assignArtist">
+                <ltc-button size="small" variant="outline"
+                    data-click-action="assignArtist">
                     ${L`Use as artist`}
-                </sl-button>
-                <sl-button size="small" outline data-click-action="assignTitle">
+                </ltc-button>
+                <ltc-button size="small" variant="outline"
+                    data-click-action="assignTitle">
                     ${L`Use as title`}
-                </sl-button>
+                </ltc-button>
             </div>`;
     }
 
     renderActions() {
         return `
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button data-click-action="apply" variant="primary"></sl-button>`;
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button data-click-action="apply" color="primary"></ltc-button>`;
     }
 }
 

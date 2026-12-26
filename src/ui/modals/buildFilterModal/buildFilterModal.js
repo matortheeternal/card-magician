@@ -15,7 +15,7 @@ export default class buildFilterModal extends Modal {
 
     bind() {
         super.bind();
-        this.addEventListener('sl-clear', () => {
+        this.addEventListener('ltc-clear', () => {
             const groups = this.querySelectorAll('cm-filter-group');
             for (const group of groups) group.clear();
             this.queryParts = [];
@@ -42,7 +42,7 @@ export default class buildFilterModal extends Modal {
     }
 
     get filterInput() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get filterQuery() {
@@ -55,11 +55,11 @@ export default class buildFilterModal extends Modal {
 
     renderActions() {
         return (
-            `<sl-button
-                variant="primary"
+            `<ltc-button
+                color="primary"
                 data-click-action="filter"
-            >${L`Apply Filter`}</sl-button>
-             <sl-button data-click-action="close">${L`Cancel`}</sl-button>`
+            >${L`Apply Filter`}</ltc-button>
+             <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>`
         );
     }
 
@@ -74,11 +74,11 @@ export default class buildFilterModal extends Modal {
     renderBody() {
         return (
             `<div class="input-container">
-                <sl-input
+                <ltc-input
                     size="large"
                     placeholder="${L`Select filter presets`}"
                     clearable
-                ></sl-input>
+                ></ltc-input>
             </div>
             <div class="groups-container"></div>`
         );

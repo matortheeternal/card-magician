@@ -30,8 +30,10 @@ export default class EditCustomBorderColor extends window.ReactiveComponent {
 
     render() {
         this.innerHTML = (
-            `<sl-icon-button name="x-lg" label="${L`Delete border color`}"
-                data-click-action="deleteBorderColor"></sl-icon-button>
+            `<ltc-button variant="icon" aria-label="${L`Delete border color`}"
+                data-click-action="deleteBorderColor">
+                <ltc-icon name="x-lg"></ltc-icon>
+            </ltc-button>
             <form-field field-id="name"></form-field>
             <form-field field-id="color"></form-field>`
         );

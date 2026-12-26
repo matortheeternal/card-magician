@@ -4,19 +4,19 @@ import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 export default class CheckboxField extends FieldComponent {
     static tagName = 'cm-checkbox-field';
-    eventKey = 'sl-change';
+    eventKey = 'change';
 
     static matches(field) {
         return field.type === 'checkbox';
     }
 
     get checkbox() {
-        return this.querySelector('sl-checkbox');
+        return this.querySelector('ltc-checkbox');
     }
 
     render() {
         const label = escapeHTML(this.field.label || '');
-        this.innerHTML = `<sl-checkbox size="small">${label}</sl-checkbox>`;
+        this.innerHTML = `<ltc-checkbox size="small">${label}</ltc-checkbox>`;
         this.loadValue();
     }
 

@@ -41,7 +41,7 @@ export default class TagField extends FieldComponent {
                 this.dismissSuggestion(this.getSuggestionTag(event));
             }
         });
-        this.addEventListener('sl-remove', event => this.handleRemove(event));
+        this.addEventListener('ltc-remove', event => this.handleRemove(event));
         this.addEventListener('input', () => this.handleInput());
         this.watch('tag-styles', this.tagPool.manager, 'tags', () => this.loadValue());
         this.bindSuggestions();
@@ -85,11 +85,11 @@ export default class TagField extends FieldComponent {
     }
 
     get inheritedTooltip() {
-        return this.inheritedToggle.closest('sl-tooltip');
+        return this.inheritedToggle.closest('ltc-tooltip');
     }
 
     get inheritedToggleIcon() {
-        return this.inheritedToggle.querySelector('sl-icon');
+        return this.inheritedToggle.querySelector('ltc-icon');
     }
 
     get inheritedToggleCount() {
@@ -124,7 +124,9 @@ export default class TagField extends FieldComponent {
         const overflow = suggestions.length - INITIAL_SUGGESTION_LIMIT;
         toggle.hidden = overflow <= 0;
         toggle.setAttribute('aria-expanded', String(this.suggestionsExpanded));
-        toggle.textContent = this.suggestionsExpanded
+        const toggleBody = toggle.querySelector(':scope > button > [data-slot="body"]')
+            ?? toggle;
+        toggleBody.textContent = this.suggestionsExpanded
             ? L`Show fewer`
             : L`Show ${overflow} more`;
     }
@@ -189,7 +191,7 @@ export default class TagField extends FieldComponent {
     }
 
     get popup() {
-        return this.querySelector('sl-popup');
+        return this.querySelector('ltc-popup');
     }
 
     get menu() {
@@ -214,7 +216,7 @@ export default class TagField extends FieldComponent {
     }
 
     createTagElement(tagText) {
-        const el = document.createElement('sl-tag');
+        const el = document.createElement('ltc-tag');
         el.setAttribute('removable', '');
         el.setAttribute('size', 'small');
         el.dataset.tagStyle = this.tagPool.style(tagText);
@@ -256,7 +258,9 @@ export default class TagField extends FieldComponent {
     }
 
     onItemSelected(event) {
-        this.addTypedTag(event.target.value);
+        const option = event.target.closest('ltc-option');
+        if (!option) return;
+        this.addTypedTag(option.value);
         this.popup.removeAttribute('active');
         this.textInput.value = '';
         this.textInput.focus();
@@ -264,7 +268,7 @@ export default class TagField extends FieldComponent {
 
     handleEnter() {
         const value = this.focusedOptionIndex > -1
-            ? this.querySelector('sl-option.active')?.value
+            ? this.querySelector('ltc-option.active')?.value
             : this.textInput.value.trim();
         if (!value) return;
         this.addTypedTag(value);
@@ -277,7 +281,7 @@ export default class TagField extends FieldComponent {
     }
 
     focusOption() {
-        const options = Array.from(this.querySelectorAll('sl-option'));
+        const options = Array.from(this.querySelectorAll('ltc-option'));
         for (let i = 0; i < options.length; i++) {
             const active = this.focusedOptionIndex === i;
             options[i].classList.toggle('active', active);
@@ -304,18 +308,18 @@ export default class TagField extends FieldComponent {
 
     generateNewTagItem(newTagText) {
         return (
-            `<sl-option data-click-action="onItemSelected" value="${esc(newTagText)}">
+            `<ltc-option data-click-action="onItemSelected" value="${esc(newTagText)}">
                 ${escapeHTML(L`Add new tag "${newTagText}"`)}
-            </sl-option>`
+            </ltc-option>`
         );
     }
 
     renderMenu(matches) {
         const newTagText = this.tagPool.normalize(this.textInput.value);
         const menuItems = matches.map(tag => (
-            `<sl-option data-click-action="onItemSelected" value="${esc(tag.text)}">
+            `<ltc-option data-click-action="onItemSelected" value="${esc(tag.text)}">
                 ${escapeHTML(tag.text)}
-            </sl-option>`
+            </ltc-option>`
         ));
         if (!matches.some(tag => tag.text === newTagText))
             menuItems.push(this.generateNewTagItem(newTagText));

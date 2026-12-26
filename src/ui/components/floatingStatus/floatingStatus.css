@@ -4,12 +4,12 @@ cm-floating-status {
     bottom: 1em;
     left: 1em;
     display: flex;
-    gap: var(--sl-spacing-2x-small);
-    font-size: var(--sl-font-size-medium);
-    padding: var(--sl-spacing-x-small);
+    gap: var(--ltc-spacing-2x-small);
+    font-size: var(--ltc-font-size-medium);
+    padding: var(--ltc-spacing-x-small);
     background: none;
     border: none;
-    border-radius: var(--sl-border-radius-medium);
+    border-radius: var(--ltc-border-radius-medium);
     transition: opacity 500ms ease;
     opacity: 1;
 
@@ -17,17 +17,17 @@ cm-floating-status {
         opacity: 0;
     }
 
-    > sl-icon {
+    > ltc-icon {
         &[name="circle-half"] {
-            color: var(--sl-color-warning-600);
+            color: var(--ltc-color-warning-600);
         }
 
         &[name="exclamation-circle"] {
-            color: var(--sl-color-danger-600);
+            color: var(--ltc-color-danger-600);
         }
 
         &[name="check-circle"] {
-            color: var(--sl-color-success-600);
+            color: var(--ltc-color-success-600);
         }
     }
 }

@@ -1,14 +1,14 @@
 cm-exporter-config {
     display: block;
     position: relative;
-    padding: var(--sl-spacing-medium);
-    border: 1px solid var(--sl-input-border-color);
-    background: var(--sl-color-neutral-50);
-    border-radius: var(--sl-border-radius-medium);
+    padding: var(--ltc-spacing-medium);
+    border: 1px solid var(--cm-field-border);
+    background: var(--ltc-color-neutral-50);
+    border-radius: var(--ltc-border-radius-medium);
 
     header small {
         display: block;
-        margin: var(--sl-spacing-x-small) 0;
+        margin: var(--ltc-spacing-x-small) 0;
     }
 
     div.form {

@@ -101,10 +101,10 @@ export default class ProjectInspections extends ReactiveComponent {
     setIgnoredVisible(show) {
         this.inspectionPopup.close();
         const button = this.ignoredButton;
-        button.name = show ? 'eye-slash' : 'eye';
+        button.querySelector('ltc-icon').name = show ? 'eye-slash' : 'eye';
         const label = show ? L`Hide ignored findings` : L`Show ignored findings`;
-        button.label = label;
-        button.parentElement.content = label;
+        button.setAttribute('aria-label', label);
+        button.closest('ltc-tooltip').content = label;
         button.setAttribute('aria-pressed', String(show));
         this.#showIgnored = show;
         this.publish();
@@ -145,27 +145,37 @@ export default class ProjectInspections extends ReactiveComponent {
         this.innerHTML = `<header>
             <strong>${L`Problems`}</strong>
             <output aria-live="polite"></output>
-            <sl-tooltip content="${L`Scan`}" hoist>
-                <sl-icon-button name="arrow-clockwise" label="${L`Scan`}"
-                    data-click-action="scanProblems"></sl-icon-button>
-            </sl-tooltip>
-            <sl-tooltip content="${L`Show ignored findings`}" hoist>
-                <sl-icon-button name="eye" label="${L`Show ignored findings`}"
+            <ltc-tooltip content="${L`Scan`}">
+                <ltc-button variant="icon" aria-label="${L`Scan`}"
+                    data-click-action="scanProblems">
+                    <ltc-icon name="arrow-clockwise"></ltc-icon>
+                </ltc-button>
+            </ltc-tooltip>
+            <ltc-tooltip content="${L`Show ignored findings`}">
+                <ltc-button variant="icon" aria-label="${L`Show ignored findings`}"
                     data-click-action="toggleIgnored"
-                    aria-pressed="false"></sl-icon-button>
-            </sl-tooltip>
-            <sl-tooltip content="${L`Expand all`}" hoist>
-                <sl-icon-button name="chevron-expand" label="${L`Expand all`}"
-                    data-click-action="expandProblems"></sl-icon-button>
-            </sl-tooltip>
-            <sl-tooltip content="${L`Collapse all`}" hoist>
-                <sl-icon-button name="chevron-contract" label="${L`Collapse all`}"
-                    data-click-action="collapseProblems"></sl-icon-button>
-            </sl-tooltip>
-            <sl-tooltip content="${L`Close Problems`}" hoist>
-                <sl-icon-button name="x-lg" label="${L`Close Problems`}"
-                    data-click-action="toggleProblems"></sl-icon-button>
-            </sl-tooltip>
+                    aria-pressed="false">
+                    <ltc-icon name="eye"></ltc-icon>
+                </ltc-button>
+            </ltc-tooltip>
+            <ltc-tooltip content="${L`Expand all`}">
+                <ltc-button variant="icon" aria-label="${L`Expand all`}"
+                    data-click-action="expandProblems">
+                    <ltc-icon name="chevron-expand"></ltc-icon>
+                </ltc-button>
+            </ltc-tooltip>
+            <ltc-tooltip content="${L`Collapse all`}">
+                <ltc-button variant="icon" aria-label="${L`Collapse all`}"
+                    data-click-action="collapseProblems">
+                    <ltc-icon name="chevron-contract"></ltc-icon>
+                </ltc-button>
+            </ltc-tooltip>
+            <ltc-tooltip content="${L`Close Problems`}">
+                <ltc-button variant="icon" aria-label="${L`Close Problems`}"
+                    data-click-action="toggleProblems">
+                    <ltc-icon name="x-lg"></ltc-icon>
+                </ltc-button>
+            </ltc-tooltip>
         </header>
         <div class="problem-results">
             <div role="tree" tabindex="0" aria-label="${L`Problems`}"></div>

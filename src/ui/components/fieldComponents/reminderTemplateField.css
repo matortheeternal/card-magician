@@ -5,20 +5,20 @@ cm-reminder-template {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--sl-spacing-2x-small);
-        padding: var(--sl-spacing-2x-small);
-        background-color: var(--sl-color-neutral-400);
-        border-start-start-radius: var(--sl-input-border-radius-small);
-        border-start-end-radius: var(--sl-input-border-radius-small);
+        gap: var(--ltc-spacing-2x-small);
+        padding: var(--ltc-spacing-2x-small);
+        background-color: var(--ltc-color-neutral-400);
+        border-start-start-radius: var(--ltc-border-radius-medium);
+        border-start-end-radius: var(--ltc-border-radius-medium);
 
         button {
-            padding: var(--sl-spacing-3x-small) var(--sl-spacing-x-small);
+            padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-x-small);
             border: 0;
-            border-radius: var(--sl-border-radius-small);
+            border-radius: var(--ltc-border-radius-small);
             background: transparent;
-            color: var(--sl-color-neutral-0);
-            font-family: var(--sl-font-mono);
-            font-size: var(--sl-font-size-x-small);
+            color: var(--ltc-color-neutral-0);
+            font-family: var(--ltc-font-mono);
+            font-size: var(--ltc-font-size-x-small);
             cursor: pointer;
 
             &:is(:hover, :focus-visible) {
@@ -27,12 +27,12 @@ cm-reminder-template {
         }
     }
 
-    sl-textarea::part(form-control-label) {
+    ltc-textarea > label {
         position: absolute;
         clip-path: inset(50%);
     }
 
-    sl-textarea::part(base) {
+    ltc-textarea > textarea {
         border-start-start-radius: 0;
         border-start-end-radius: 0;
     }

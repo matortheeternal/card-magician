@@ -1,7 +1,6 @@
-sl-dialog.service-dialog {
-    --sl-z-index-dialog: 1000;
-    font-family: var(--sl-font-mono);
-    font-size: var(--sl-font-size-large);
+ltc-dialog.service-dialog {
+    font-family: var(--ltc-font-mono);
+    font-size: var(--ltc-font-size-large);
 
     .dialog-message {
         white-space: pre-wrap;

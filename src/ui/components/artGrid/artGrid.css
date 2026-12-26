@@ -1,5 +1,5 @@
 cm-art-grid {
-    --art-tile-padding: var(--sl-spacing-2x-small);
+    --art-tile-padding: var(--ltc-spacing-2x-small);
     --art-tile-size: calc(var(--art-thumbnail-size) + 2 * var(--art-tile-padding));
     flex: 1;
     min-height: 0;
@@ -8,19 +8,19 @@ cm-art-grid {
     grid-template-columns: repeat(auto-fill, var(--art-tile-size));
     justify-content: center;
     align-content: start;
-    gap: var(--sl-spacing-small);
-    padding: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
+    padding: var(--ltc-spacing-small);
     outline: none;
 
     .art-tile {
         position: relative;
         padding: var(--art-tile-padding);
-        border-radius: var(--sl-border-radius-medium);
+        border-radius: var(--ltc-border-radius-medium);
         content-visibility: auto;
         contain-intrinsic-size: auto calc(var(--art-tile-size) + 1.5rem);
 
         &:hover {
-            background: var(--sl-color-neutral-100);
+            background: var(--ltc-color-neutral-100);
         }
 
         &.art-tile-unmatched {
@@ -28,8 +28,8 @@ cm-art-grid {
         }
 
         &[aria-selected="true"] {
-            background: var(--sl-color-primary-100);
-            outline: 2px solid var(--sl-color-primary-600);
+            background: var(--ltc-color-primary-100);
+            outline: 2px solid var(--ltc-color-primary-600);
         }
     }
 
@@ -38,38 +38,38 @@ cm-art-grid {
         width: var(--art-thumbnail-size);
         aspect-ratio: 1;
         object-fit: contain;
-        border-radius: var(--sl-border-radius-small);
-        background: var(--sl-color-neutral-100);
+        border-radius: var(--ltc-border-radius-small);
+        background: var(--ltc-color-neutral-100);
     }
 
     .art-badge {
         position: absolute;
-        inset-block-start: var(--sl-spacing-x-small);
-        inset-inline-start: var(--sl-spacing-x-small);
-        padding: 0 var(--sl-spacing-2x-small);
-        border-radius: var(--sl-border-radius-small);
-        background: var(--sl-color-primary-600);
-        color: var(--sl-color-neutral-0);
-        font-size: var(--sl-font-size-2x-small);
+        inset-block-start: var(--ltc-spacing-x-small);
+        inset-inline-start: var(--ltc-spacing-x-small);
+        padding: 0 var(--ltc-spacing-2x-small);
+        border-radius: var(--ltc-border-radius-small);
+        background: var(--ltc-color-primary-600);
+        color: var(--ltc-color-neutral-0);
+        font-size: var(--ltc-font-size-2x-small);
     }
 
     .art-tile-actions {
         position: absolute;
-        inset-block-start: var(--sl-spacing-x-small);
-        inset-inline-end: var(--sl-spacing-x-small);
+        inset-block-start: var(--ltc-spacing-x-small);
+        inset-inline-end: var(--ltc-spacing-x-small);
         display: flex;
-        border-radius: var(--sl-border-radius-pill);
+        border-radius: var(--ltc-border-radius-pill);
         background: rgb(0 0 0 / 55%);
         color: white;
         opacity: 0;
-        transition: opacity var(--sl-transition-fast);
+        transition: opacity var(--ltc-transition-fast);
     }
 
     .art-tile:is(:hover, :focus-within) .art-tile-actions {
         opacity: 1;
     }
 
-    .art-tile-actions sl-icon-button::part(base) {
+    .art-tile-actions ltc-button[variant="icon"] > button {
         color: inherit;
     }
 
@@ -81,9 +81,9 @@ cm-art-grid {
     }
 
     .art-caption {
-        margin-top: var(--sl-spacing-3x-small);
+        margin-top: var(--ltc-spacing-3x-small);
         overflow: hidden;
-        font-size: var(--sl-font-size-x-small);
+        font-size: var(--ltc-font-size-x-small);
         text-align: center;
         text-overflow: ellipsis;
         white-space: nowrap;

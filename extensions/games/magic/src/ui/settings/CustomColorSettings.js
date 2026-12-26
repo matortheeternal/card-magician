@@ -75,10 +75,10 @@ export default class CustomColorSettings extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Enable colors from cardskins, or create new ones.`}
                 </p>
-                <sl-button data-click-action="addColor" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addColor" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Color`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class="items-container"></div>
             <div class="no-content-prompt">

@@ -23,7 +23,7 @@ export default class CropImageToolbox extends HTMLElement {
     }
 
     bindButtons() {
-        return Array.from(this.querySelectorAll('sl-icon-button'))
+        return Array.from(this.querySelectorAll('ltc-button[variant="icon"]'))
             .reduce((buttons, element) => {
                 buttons[element.dataset.clickAction] = element;
                 const handler = this[element.dataset.clickAction];
@@ -73,13 +73,15 @@ export default class CropImageToolbox extends HTMLElement {
 
     updateAspectRatioButton() {
         const toggleButton = this.buttons.toggleAspectRatioLock;
-        const tooltip = toggleButton.parentElement;
-        toggleButton.setAttribute('name', this.aspectRatioLocked
-            ? 'lock'
-            : 'unlock');
-        tooltip.setAttribute('content', this.aspectRatioLocked
+        const tooltip = toggleButton.closest('ltc-tooltip');
+        const label = this.aspectRatioLocked
             ? L`Unlock aspect ratio`
-            : L`Lock aspect ratio`);
+            : L`Lock aspect ratio`;
+        toggleButton.querySelector('ltc-icon').name = this.aspectRatioLocked
+            ? 'lock'
+            : 'unlock';
+        toggleButton.ariaLabel = label;
+        tooltip.setAttribute('content', label);
     }
 
     render() {

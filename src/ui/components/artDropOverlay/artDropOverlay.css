@@ -1,19 +1,19 @@
 cm-art-drop-overlay {
     position: absolute;
-    inset: var(--sl-spacing-large);
+    inset: var(--ltc-spacing-large);
     z-index: 3;
     display: grid;
     place-content: center;
     justify-items: center;
-    gap: var(--sl-spacing-small);
-    border: 3px dashed var(--sl-color-primary-400);
-    border-radius: var(--sl-border-radius-x-large);
-    background: var(--sl-overlay-background-color);
-    color: var(--sl-color-neutral-1000);
-    font-size: var(--sl-font-size-x-large);
+    gap: var(--ltc-spacing-small);
+    border: 3px dashed var(--ltc-color-primary-400);
+    border-radius: var(--ltc-border-radius-x-large);
+    background: var(--ltc-overlay-background-color);
+    color: var(--ltc-color-neutral-1000);
+    font-size: var(--ltc-font-size-x-large);
     pointer-events: none;
 
-    sl-icon {
+    ltc-icon {
         font-size: 4rem;
     }
 }

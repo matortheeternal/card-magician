@@ -65,10 +65,10 @@ export default class CustomStampSettings extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Create and manage custom security stamps.`}
                 </p>
-                <sl-button data-click-action="addStamp" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addStamp" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Stamp`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class="items-container"></div>
             <div class="no-content-prompt">

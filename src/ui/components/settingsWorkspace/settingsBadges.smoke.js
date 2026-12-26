@@ -10,7 +10,7 @@ describe('Settings navigation badges', () => {
 
     beforeEach(() => {
         trackAvailableUpdates([], []);
-        panel = document.createElement('sl-tab-panel');
+        panel = document.createElement('ltc-view');
         workspace = document.createElement('cm-settings-workspace');
         panel.appendChild(workspace);
         document.body.appendChild(panel);
@@ -24,7 +24,7 @@ describe('Settings navigation badges', () => {
 
     function extensionsBadge() {
         return workspace.navigation.querySelector(
-            '[data-tab-id="cm-extension-settings"] > sl-badge'
+            '[data-tab-id="cm-extension-settings"] ltc-badge'
         );
     }
 

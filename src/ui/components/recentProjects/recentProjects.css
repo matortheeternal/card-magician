@@ -1,13 +1,13 @@
 cm-recent-projects {
-    padding: var(--sl-spacing-medium);
+    padding: var(--ltc-spacing-medium);
     text-align: center;
 
     > h3 {
         margin-top: 0;
-        margin-bottom: var(--sl-spacing-small);
-        font-size: var(--sl-font-size-large);
-        font-family: var(--sl-font-sans);
-        font-weight: var(--sl-font-weight-normal);
+        margin-bottom: var(--ltc-spacing-small);
+        font-size: var(--ltc-font-size-large);
+        font-family: var(--ltc-font-sans);
+        font-weight: var(--ltc-font-weight-normal);
     }
 
     .buttons-container {
@@ -16,8 +16,8 @@ cm-recent-projects {
         padding: 0;
     }
 
-    sl-button::part(base) {
-        font-size: var(--sl-font-size-medium);
-        padding: var(--sl-spacing-3x-small);
+    ltc-button > button {
+        font-size: var(--ltc-font-size-medium);
+        padding: var(--ltc-spacing-3x-small);
     }
 }

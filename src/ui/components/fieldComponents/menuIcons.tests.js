@@ -4,12 +4,13 @@ describe('menuIcons', () => {
     it('shows an image before a swatch', () => {
         const option = { imageUrl: '/a.png', swatchColor: '#ff0000' };
         expect(menuPrefixIcon(option))
-            .toBe('<img class="icon" slot="prefix" src="/a.png" />');
+            .toBe('<img class="icon" data-slot="prefix" src="/a.png" />');
     });
 
     it('shows a swatch of a hex color', () => {
         expect(menuPrefixIcon({ swatchColor: '#d5cfb5' })).toBe(
-            '<span class="icon swatch" slot="prefix" style="background: #d5cfb5"></span>'
+            '<span class="icon swatch" data-slot="prefix" '
+            + 'style="background: #d5cfb5"></span>'
         );
     });
 

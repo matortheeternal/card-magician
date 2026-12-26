@@ -33,7 +33,7 @@ export default class ConfirmDialog extends Dialog {
 
     /**
      * @override
-     * @returns {SlButton[]} Cancel and primary action buttons.
+     * @returns {HTMLElement[]} Cancel and primary action buttons.
      */
     createActions() {
         this.cancelButton = this.createButton(

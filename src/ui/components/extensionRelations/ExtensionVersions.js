@@ -38,24 +38,25 @@ export default class ExtensionVersions extends ReactiveComponent {
     renderBadges(release) {
         const badges = [];
         if (normalizeVersion(this.installedVersion) === release.version)
-            badges.push(`<sl-badge variant="neutral">${L`Installed`}</sl-badge>`);
+            badges.push(`<ltc-badge color="neutral">${L`Installed`}</ltc-badge>`);
         const state = stateBadges[release.state];
         if (state) badges.push(this.renderStateBadge(state));
         return badges.join(' ');
     }
 
     renderStateBadge({ variant, label }) {
-        return `<sl-badge variant="${variant}">${label()}</sl-badge>`;
+        return `<ltc-badge color="${variant}">${label()}</ltc-badge>`;
     }
 
     renderDownload(release) {
         if (release.state !== 'published') return '';
         return (
-            `<sl-icon-button name="download"
-                label="${L`Download ${release.version}`}"
+            `<ltc-button variant="icon"
+                aria-label="${L`Download ${release.version}`}"
                 data-click-action="download-version"
                 data-version="${esc(release.version)}">
-            </sl-icon-button>`
+                <ltc-icon name="download"></ltc-icon>
+            </ltc-button>`
         );
     }
 

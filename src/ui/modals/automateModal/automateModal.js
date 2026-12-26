@@ -81,11 +81,12 @@ export default class AutomateModal extends Modal {
             <div class="script-controls">
                 <div class="script-toolbar">
                     <form-field field-id="scriptId"></form-field>
-                    <sl-button size="small" variant="success" outline
-                        data-click-action="newScript">${L`New script`}</sl-button>
-                    <sl-button size="small" outline data-click-action="renameScript">
+                    <ltc-button size="small" variant="outline" color="success"
+                        data-click-action="newScript">${L`New script`}</ltc-button>
+                    <ltc-button size="small" variant="outline"
+                        data-click-action="renameScript">
                         ${L`Rename`}
-                    </sl-button>
+                    </ltc-button>
                 </div>
                 <form-field field-id="scope"></form-field>
                 <form-field model-key="script" field-id="source"></form-field>
@@ -95,10 +96,10 @@ export default class AutomateModal extends Modal {
 
     renderActions() {
         return `
-            <sl-button data-click-action="close">${L`Close`}</sl-button>
-            <sl-button variant="warning" data-click-action="runScript">
+            <ltc-button data-click-action="close">${L`Close`}</ltc-button>
+            <ltc-button color="warning" data-click-action="runScript">
                 ${L`Run script`}
-            </sl-button>
+            </ltc-button>
         `;
     }
 

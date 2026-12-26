@@ -60,8 +60,10 @@ export default class EditCustomStamp extends window.ReactiveComponent {
 
     render() {
         this.innerHTML = (
-            `<sl-icon-button name="x-lg" label="${L`Delete stamp`}"
-                data-click-action="deleteStamp"></sl-icon-button>
+            `<ltc-button variant="icon" aria-label="${L`Delete stamp`}"
+                data-click-action="deleteStamp">
+                <ltc-icon name="x-lg"></ltc-icon>
+            </ltc-button>
             <form-field field-id="image"></form-field>
             <section class="stamp-settings">
                 <form-field field-id="name"></form-field>

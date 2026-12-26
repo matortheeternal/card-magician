@@ -14,7 +14,7 @@ function sameFindings(first, second) {
 }
 
 function action(label, callback) {
-    const button = document.createElement('sl-button');
+    const button = document.createElement('ltc-button');
     button.size = 'small';
     button.variant = 'text';
     button.textContent = label;
@@ -74,7 +74,7 @@ export default class InspectionPopup extends ReactiveComponent {
     }
 
     get firstAction() {
-        return this.querySelector('sl-button');
+        return this.querySelector('ltc-button');
     }
 
     get hasSelection() {
@@ -215,7 +215,7 @@ export default class InspectionPopup extends ReactiveComponent {
 
     async focusFirstAction() {
         const first = this.firstAction;
-        await first?.updateComplete;
+        await Promise.resolve();
         if (first?.isConnected && this.matches(':popover-open'))
             first.focus({ preventScroll: true });
     }

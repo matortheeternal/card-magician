@@ -9,28 +9,28 @@ cm-template-picker-modal .modal-body {
 
 cm-template-picker {
     display: grid;
-    font: var(--sl-font-size-medium) var(--sl-font-sans);
+    font: var(--ltc-font-size-medium) var(--ltc-font-sans);
 
     > header {
-        padding: var(--sl-spacing-small) var(--sl-spacing-x-large)
-            var(--sl-spacing-medium);
-        border-bottom: 1px solid var(--sl-input-border-color);
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-x-large)
+            var(--ltc-spacing-medium);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
     [data-template-results] {
-        padding: var(--sl-spacing-medium) var(--sl-spacing-x-large)
-            var(--sl-spacing-x-large);
+        padding: var(--ltc-spacing-medium) var(--ltc-spacing-x-large)
+            var(--ltc-spacing-x-large);
         block-size: min(58dvh, 34rem);
         overflow: auto;
     }
 
     [data-template-results] details {
-        border-bottom: 1px solid var(--sl-input-border-color);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 
     [data-template-results] summary {
-        padding-block: var(--sl-spacing-small);
-        font-weight: var(--sl-font-weight-semibold);
+        padding-block: var(--ltc-spacing-small);
+        font-weight: var(--ltc-font-weight-semibold);
         cursor: pointer;
     }
 
@@ -38,16 +38,16 @@ cm-template-picker {
         --template-preview-height: 96px;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
-        gap: var(--sl-spacing-small);
-        padding-block: var(--sl-spacing-2x-small) var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-small);
+        padding-block: var(--ltc-spacing-2x-small) var(--ltc-spacing-medium);
     }
 
     [data-template-results] button {
-        padding: var(--sl-spacing-x-small);
-        background: var(--sl-color-neutral-0);
-        color: var(--sl-color-neutral-1000);
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-border-radius-medium);
+        padding: var(--ltc-spacing-x-small);
+        background: var(--ltc-color-neutral-0);
+        color: var(--ltc-color-neutral-1000);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
         font: inherit;
         cursor: pointer;
     }
@@ -57,7 +57,7 @@ cm-template-picker {
         grid-template-rows: var(--template-preview-height) auto;
         align-content: start;
         justify-items: center;
-        gap: var(--sl-spacing-2x-small);
+        gap: var(--ltc-spacing-2x-small);
         inline-size: 100%;
         block-size: 100%;
     }
@@ -76,10 +76,10 @@ cm-template-picker {
 
     [data-template-results] button:hover,
     [data-template-results] button:focus-visible {
-        background: var(--sl-color-neutral-100);
+        background: var(--ltc-color-neutral-100);
     }
 
     [data-template-results] button[aria-current] {
-        border-color: var(--sl-color-primary-600);
+        border-color: var(--ltc-color-primary-600);
     }
 }

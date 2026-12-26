@@ -75,9 +75,9 @@ export default class FormField extends ReactiveComponent {
     renderError() {
         const path = [this.modelKey, this.label].filter(Boolean).join('/');
         this.innerHTML = (
-            `<sl-tooltip content="${esc(this.error)}" placement="bottom">
+            `<ltc-tooltip content="${esc(this.error)}" placement="bottom">
                 <div class="error">Error rendering ${escapeHTML(path)}</div>
-            </sl-tooltip>`
+            </ltc-tooltip>`
         );
     }
 

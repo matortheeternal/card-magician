@@ -3,27 +3,28 @@ cm-card-picker {
 
     > label {
         display: block;
-        margin-bottom: var(--sl-spacing-3x-small);
-        font-size: var(--sl-font-size-small);
-        color: var(--sl-input-label-color);
+        margin-bottom: var(--ltc-spacing-3x-small);
+        font-size: var(--ltc-font-size-small);
+        color: var(--ltc-color-neutral-700);
     }
 
     .card-picker-controls {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     [data-click-action="chooseCard"] {
         flex: 1;
         min-width: 0;
 
-        &::part(base) {
+        > button {
             display: flex;
             width: 100%;
         }
 
-        &::part(label) {
+        > button > [data-slot="body"] {
+            display: block;
             flex: 1;
             overflow: hidden;
             text-align: left;
@@ -33,8 +34,8 @@ cm-card-picker {
         }
     }
 
-    [data-click-action="chooseCard"].is-empty::part(label) {
-        color: var(--sl-input-placeholder-color);
+    [data-click-action="chooseCard"].is-empty > button > [data-slot="body"] {
+        color: var(--ltc-color-neutral-500);
     }
 
     [data-click-action="clearCard"][hidden] {

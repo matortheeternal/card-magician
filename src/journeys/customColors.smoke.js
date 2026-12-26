@@ -14,9 +14,9 @@ const TEST_CARDSKIN = {
 };
 
 function typeInto(editor, fieldId, value) {
-    const input = editor.querySelector(`form-field[field-id="${fieldId}"] sl-input`);
+    const input = editor.querySelector(`form-field[field-id="${fieldId}"] ltc-input`);
     input.value = value;
-    input.dispatchEvent(new CustomEvent('sl-input', { bubbles: true }));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 function errorOf(editor) {
@@ -46,7 +46,7 @@ async function setSymbol(editor, value) {
 
 async function toggle(settings, index) {
     const editor = editorsIn(settings)[index];
-    await cmTest.click(editor.querySelector('header sl-switch'));
+    await cmTest.click(editor.querySelector('header ltc-checkbox'));
     return eventually(() => editorsIn(settings)[index] !== editor
         && editorsIn(settings)[index]);
 }
@@ -70,7 +70,7 @@ describe('Custom colors', () => {
     it('lists cardskin colors as disabled until enabled for the project', async () => {
         const [silver] = editorsIn(settings);
         expect(silver.querySelector('header').textContent).toContain('Smoke Silver');
-        expect(silver.querySelector('sl-switch').checked).toBeFalse();
+        expect(silver.querySelector('ltc-checkbox').checked).toBeFalse();
         expect(silver.querySelector('form-field')).toBeNull();
         expect(activeGame.customColorManager.collection).toEqual([]);
 

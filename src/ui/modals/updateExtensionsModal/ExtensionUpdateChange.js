@@ -75,10 +75,11 @@ export default class ExtensionUpdateChange extends ExtensionChange {
         if (!this.selectable) return '';
         const button = this.ignored ? stopIgnoringButton : ignoreButton;
         return (
-            `<sl-icon-button name="${button.icon}" label="${button.label()}"
+            `<ltc-button variant="icon" aria-label="${button.label()}"
                 title="${button.label()}" data-click-action="toggle-ignored"
                 data-change-index="${index}">
-            </sl-icon-button>`
+                <ltc-icon name="${button.icon}"></ltc-icon>
+            </ltc-button>`
         );
     }
 }

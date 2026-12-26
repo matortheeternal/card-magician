@@ -5,11 +5,13 @@ import { artTagGroupLabel } from './artTagGroupLabels.js';
 const L = localize('art-tag-field');
 
 export function renderQuickTag(tag, style) {
-    return `<sl-tag size="small" data-tag-style="${style}"
+    return `<ltc-tag size="small" data-tag-style="${style}"
             data-suggested-tag="${esc(tag)}" data-click-action="acceptSuggestion">
-        <sl-icon-button name="plus-lg" label="${esc(L`Add ${tag}`)}"></sl-icon-button>
+        <ltc-button variant="icon" aria-label="${esc(L`Add ${tag}`)}">
+            <ltc-icon name="plus-lg"></ltc-icon>
+        </ltc-button>
         ${escapeHTML(tag)}
-    </sl-tag>`;
+    </ltc-tag>`;
 }
 
 export function renderQuickTagGroup(id, chips) {

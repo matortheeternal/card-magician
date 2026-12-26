@@ -3,11 +3,10 @@ import './ExtensionUpdateNotice.js';
 describe('Extension update notice', () => {
     let notice;
 
-    beforeEach(async () => {
+    beforeEach(() => {
         notice = document.createElement('cm-extension-update-notice');
         notice.count = 2;
         document.body.appendChild(notice);
-        await notice.alert.updateComplete;
     });
 
     afterEach(() => notice.remove());

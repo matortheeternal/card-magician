@@ -7,14 +7,14 @@ cm-card-list-settings {
         display: grid;
     }
 
-    sl-radio-group::part(form-control-label) {
-        font-weight: var(--sl-font-weight-semibold);
-        margin-bottom: var(--sl-spacing-x-small);
+    ltc-radio-group > [data-slot="label"] {
+        font-weight: var(--ltc-font-weight-semibold);
+        margin-bottom: var(--ltc-spacing-x-small);
     }
 
     footer {
         display: flex;
-        gap: var(--sl-spacing-small);
-        margin-top: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
+        margin-top: var(--ltc-spacing-small);
     }
 }

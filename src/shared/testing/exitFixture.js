@@ -35,7 +35,7 @@ export async function setupExitFixture() {
     const editor = document.createElement('cm-edit-face-symbol');
     editor.symbol = manager.collection[0];
     editor.addEventListener('cm-field-changed', () => manager.scheduleSave());
-    document.querySelector('sl-tab-panel[name="cards"]').replaceChildren(editor);
+    document.querySelector('ltc-view[value="cards"]').replaceChildren(editor);
     let released = false;
     let release;
     const gate = new Promise(resolve => { release = resolve; });

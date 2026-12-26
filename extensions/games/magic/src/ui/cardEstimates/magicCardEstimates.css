@@ -1,38 +1,38 @@
 cm-magic-card-estimates {
     display: block;
-    margin: 0 var(--sl-spacing-medium) var(--sl-spacing-medium);
-    font-family: var(--sl-font-sans);
+    margin: 0 var(--ltc-spacing-medium) var(--ltc-spacing-medium);
+    font-family: var(--ltc-font-sans);
 
     section {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-small);
-        padding-top: var(--sl-spacing-small);
-        border-top: 1px solid var(--sl-color-neutral-200);
+        gap: var(--ltc-spacing-small);
+        padding-top: var(--ltc-spacing-small);
+        border-top: 1px solid var(--ltc-color-neutral-200);
     }
 
     .speed-estimate {
         --speed-mix: 25%;
-        --speed-color: var(--sl-color-neutral-500);
+        --speed-color: var(--ltc-color-neutral-500);
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-2x-small);
+        gap: var(--ltc-spacing-2x-small);
         cursor: help;
     }
 
     .speed-estimate[data-direction="fast"] {
         --speed-color: color-mix(
             in srgb,
-            var(--sl-color-red-600) var(--speed-mix),
-            var(--sl-color-neutral-300)
+            var(--ltc-color-red-600) var(--speed-mix),
+            var(--ltc-color-neutral-300)
         );
     }
 
     .speed-estimate[data-direction="slow"] {
         --speed-color: color-mix(
             in srgb,
-            var(--sl-color-blue-600) var(--speed-mix),
-            var(--sl-color-neutral-300)
+            var(--ltc-color-blue-600) var(--speed-mix),
+            var(--ltc-color-neutral-300)
         );
     }
 
@@ -41,26 +41,26 @@ cm-magic-card-estimates {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     .speed-estimate header small:first-child {
         color: var(--cm-muted-text);
-        font-size: var(--sl-font-size-x-small);
-        font-weight: var(--sl-font-weight-semibold);
+        font-size: var(--ltc-font-size-x-small);
+        font-weight: var(--ltc-font-weight-semibold);
     }
 
     .speed-band {
         color: var(--cm-text);
-        font-size: var(--sl-font-size-x-small);
-        font-weight: var(--sl-font-weight-semibold);
+        font-size: var(--ltc-font-size-x-small);
+        font-weight: var(--ltc-font-weight-semibold);
     }
 
     .speed-bar {
         position: relative;
         height: 0.5rem;
-        border-radius: var(--sl-border-radius-pill);
-        background: var(--sl-color-neutral-200);
+        border-radius: var(--ltc-border-radius-pill);
+        background: var(--ltc-color-neutral-200);
     }
 
     .speed-center {
@@ -69,14 +69,14 @@ cm-magic-card-estimates {
         top: -2px;
         bottom: -2px;
         width: 1px;
-        background: var(--sl-color-neutral-400);
+        background: var(--ltc-color-neutral-400);
     }
 
     .speed-fill {
         position: absolute;
         top: 0;
         bottom: 0;
-        border-radius: var(--sl-border-radius-pill);
+        border-radius: var(--ltc-border-radius-pill);
         background: var(--speed-color);
         transition: left 150ms ease, width 150ms ease, background-color 150ms ease;
     }
@@ -86,7 +86,7 @@ cm-magic-card-estimates {
         top: 50%;
         width: 0.75rem;
         height: 0.75rem;
-        border-radius: var(--sl-border-radius-circle);
+        border-radius: var(--ltc-border-radius-circle);
         background: var(--speed-color);
         border: 2px solid var(--cm-preview-surface);
         transform: translate(-50%, -50%);
@@ -95,35 +95,35 @@ cm-magic-card-estimates {
 
     .speed-scale small {
         color: var(--cm-muted-text);
-        font-size: var(--sl-font-size-2x-small);
+        font-size: var(--ltc-font-size-2x-small);
     }
 
     .estimates-metrics {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     .estimate-metric {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-3x-small);
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
-        border-radius: var(--sl-border-radius-medium);
-        background: var(--sl-color-neutral-100);
-        border: 1px solid var(--sl-color-neutral-200);
+        gap: var(--ltc-spacing-3x-small);
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-small);
+        border-radius: var(--ltc-border-radius-medium);
+        background: var(--ltc-color-neutral-100);
+        border: 1px solid var(--ltc-color-neutral-200);
         cursor: help;
     }
 
     .estimate-metric small {
         color: var(--cm-muted-text);
-        font-size: var(--sl-font-size-x-small);
+        font-size: var(--ltc-font-size-x-small);
     }
 
     .estimate-metric strong {
         color: var(--cm-text);
-        font-size: var(--sl-font-size-medium);
-        font-weight: var(--sl-font-weight-semibold);
+        font-size: var(--ltc-font-size-medium);
+        font-weight: var(--ltc-font-weight-semibold);
         font-variant-numeric: tabular-nums;
     }
 }

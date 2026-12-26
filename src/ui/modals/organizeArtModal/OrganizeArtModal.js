@@ -114,10 +114,10 @@ export default class OrganizeArtModal extends Modal {
 
     renderActions() {
         return `
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button data-click-action="organize" variant="primary">
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button data-click-action="organize" color="primary">
                 ${L`Organize`}
-            </sl-button>`;
+            </ltc-button>`;
     }
 }
 

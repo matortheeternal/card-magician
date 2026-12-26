@@ -11,7 +11,7 @@ class MagicCompareStatistics extends window.ReactiveComponent {
     get picker() { return this.querySelector('cm-canon-set-picker'); }
     get message() { return this.querySelector('.stats-empty'); }
     get messageText() { return this.message.querySelector('p'); }
-    get retryButton() { return this.message.querySelector('sl-button'); }
+    get retryButton() { return this.message.querySelector('ltc-button'); }
     get grid() { return this.querySelector('.stats-grid'); }
     get charts() { return this.querySelectorAll('cm-chart'); }
 
@@ -28,9 +28,9 @@ class MagicCompareStatistics extends window.ReactiveComponent {
             </header>
             <div class="stats-empty">
                 <p></p>
-                <sl-button size="small" data-click-action="retry" hidden>
+                <ltc-button size="small" data-click-action="retry" hidden>
                     ${L`Try again`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class="stats-grid" hidden>
                 <cm-chart report="compare-colors"></cm-chart>

@@ -28,8 +28,10 @@ async function chooseImportLocation(folder) {
 
 async function chooseImportDestination(label) {
     const button = await eventually(() => {
-        const buttons = document.querySelectorAll('sl-dialog.service-dialog sl-button');
-        return [...buttons].find(button => button.textContent === label);
+        const buttons = document.querySelectorAll(
+            'ltc-dialog.service-dialog [data-slot="footer"] ltc-button'
+        );
+        return [...buttons].find(button => button.textContent.trim() === label);
     });
     button.click();
 }
@@ -59,8 +61,8 @@ async function prepareFixture(folderName) {
 
 function expectStartScreenLayout(projectSelect) {
     const header = projectSelect.querySelector('header');
-    const actions = [...header.querySelectorAll('sl-button')];
-    const searchBounds = header.querySelector('sl-input').getBoundingClientRect();
+    const actions = [...header.querySelectorAll('ltc-button:not([variant="icon"])')];
+    const searchBounds = header.querySelector('ltc-input').getBoundingClientRect();
     const list = projectSelect.querySelector('ul');
     const projectBounds = projectSelect.getBoundingClientRect();
     const actionBounds = actions.map(action => action.getBoundingClientRect());
@@ -84,13 +86,12 @@ describe('Start screen MSE import', () => {
         const fixture = await prepareFixture('start-imported-sets');
         folder = fixture.folder;
         const projectSelect = document.querySelector('cm-project-select');
-        await Promise.all([...projectSelect.querySelectorAll('sl-button, sl-input')]
-            .map(control => control.updateComplete));
+        await Promise.resolve();
         expectStartScreenLayout(projectSelect);
-        const dropdown = projectSelect.querySelector('sl-dropdown');
-        dropdown.querySelector('sl-button[slot="trigger"]').click();
+        const dropdown = projectSelect.querySelector('ltc-dropdown');
+        dropdown.querySelector('ltc-button[data-slot="trigger"]').click();
         await eventually(() => dropdown.open);
-        dropdown.querySelector('sl-menu-item[value="mse"]').click();
+        dropdown.querySelector('ltc-menu-item[value="mse"]').click();
         await chooseImportLocation(folder);
         expect(document.querySelector('#workspace-tabs')).not.toBeNull();
         const expected = await platform.getJoinedPath(

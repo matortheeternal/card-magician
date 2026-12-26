@@ -26,8 +26,8 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
 
-        sl-button::part(base) {
-            padding: var(--sl-spacing-medium);
+        ltc-button > button {
+            padding: var(--ltc-spacing-medium);
         }
     }
 }

@@ -2,11 +2,11 @@ cm-art-artist-list {
     flex: 1;
     min-height: 0;
     overflow: auto;
-    padding: var(--sl-spacing-medium);
+    padding: var(--ltc-spacing-medium);
 
     ol {
         display: grid;
-        gap: var(--sl-spacing-large);
+        gap: var(--ltc-spacing-large);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -15,8 +15,8 @@ cm-art-artist-list {
     > ol > li > header {
         display: flex;
         align-items: baseline;
-        gap: var(--sl-spacing-small);
-        margin-block-end: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-small);
+        margin-block-end: var(--ltc-spacing-x-small);
     }
 
     > ol > li > header > small {
@@ -26,7 +26,7 @@ cm-art-artist-list {
     .art-samples {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     .art-samples button {
@@ -34,12 +34,12 @@ cm-art-artist-list {
         padding: 0;
         overflow: hidden;
         border: none;
-        border-radius: var(--sl-border-radius-medium);
-        background: var(--sl-color-neutral-100);
+        border-radius: var(--ltc-border-radius-medium);
+        background: var(--ltc-color-neutral-100);
         cursor: pointer;
 
         &:focus-visible {
-            outline: 2px solid var(--sl-color-primary-600);
+            outline: 2px solid var(--ltc-color-primary-600);
         }
     }
 

@@ -34,7 +34,7 @@ export default class PopoutToolbox extends HTMLElement {
     }
 
     onClick(event) {
-        const button = event.target.closest('sl-icon-button');
+        const button = event.target.closest('ltc-button[variant="icon"]');
         if (!button) return;
         if (button.dataset.tool) {
             this.editor.selectTool(button.dataset.tool);
@@ -48,7 +48,9 @@ export default class PopoutToolbox extends HTMLElement {
             button.classList.toggle('active', button.dataset.tool === this.editor.toolId);
         this.undoButton.disabled = !this.editor.canUndo;
         this.redoButton.disabled = !this.editor.canRedo;
-        this.tintButton.name = this.editor.showTint ? 'eye' : 'eye-slash';
+        this.tintButton.querySelector('ltc-icon').name = this.editor.showTint
+            ? 'eye'
+            : 'eye-slash';
     }
 }
 

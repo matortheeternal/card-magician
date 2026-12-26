@@ -61,14 +61,14 @@ export default class ArtPickerModal extends Modal {
 
     renderActions() {
         return `
-            <sl-button data-click-action="browseFiles">
-                <sl-icon slot="prefix" name="folder2-open"></sl-icon>
+            <ltc-button data-click-action="browseFiles">
+                <ltc-icon data-slot="prefix" name="folder2-open"></ltc-icon>
                 ${L`Browse files…`}
-            </sl-button>
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button data-click-action="choose" variant="primary">
+            </ltc-button>
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button data-click-action="choose" color="primary">
                 ${L`Use image`}
-            </sl-button>`;
+            </ltc-button>`;
     }
 }
 

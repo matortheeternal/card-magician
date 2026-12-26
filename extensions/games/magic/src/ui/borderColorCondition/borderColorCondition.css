@@ -3,7 +3,7 @@ cm-border-color-condition {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: end;
-    gap: var(--sl-spacing-medium);
+    gap: var(--ltc-spacing-medium);
 
     > form-field {
         margin-top: 0;

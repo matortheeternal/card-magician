@@ -33,13 +33,13 @@ export default class PromptDialog extends ConfirmDialog {
 
     /**
      * @override
-     * @returns {SlInput} Text input with the message as its accessible label.
+     * @returns {HTMLElement} Text input with the message as its accessible label.
      */
     createContent() {
-        this.input = document.createElement('sl-input');
+        this.input = document.createElement('ltc-input');
         this.input.value = this.options.defaultValue ?? '';
         const label = this.createMessage();
-        label.slot = 'label';
+        label.dataset.slot = 'label';
         this.input.append(label);
         this.input.addEventListener('keydown', event => this.onKeyDown(event));
         return this.input;

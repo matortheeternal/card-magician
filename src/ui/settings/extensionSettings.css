@@ -5,14 +5,14 @@ cm-extension-settings {
     height: 100%;
 
     .search-and-filters {
-        padding: var(--sl-spacing-medium);
+        padding: var(--ltc-spacing-medium);
     }
 
     .extension-toolbar {
         display: flex;
         flex-wrap: wrap;
         align-items: end;
-        gap: var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-medium);
 
         .extension-search {
             flex: 1 1 15rem;
@@ -23,12 +23,12 @@ cm-extension-settings {
             flex: 0 1 10rem;
         }
 
-        sl-button::part(prefix) {
-            font-size: var(--sl-font-size-large);
+        ltc-button > button {
+            gap: var(--ltc-spacing-x-small);
         }
 
-        sl-button::part(label) {
-            padding-inline-start: var(--sl-spacing-x-small);
+        ltc-button > button > [data-slot="prefix"] {
+            font-size: var(--ltc-font-size-large);
         }
     }
 
@@ -36,7 +36,7 @@ cm-extension-settings {
         display: flex;
         min-height: 0;
         flex: 1;
-        border-top: 1px solid var(--sl-input-border-color);
+        border-top: 1px solid var(--cm-field-border);
     }
 
     .extension-results-pane {
@@ -44,16 +44,16 @@ cm-extension-settings {
         flex-direction: column;
         flex: 0 0 45%;
         min-height: 0;
-        border-right: 1px solid var(--sl-input-border-color);
+        border-right: 1px solid var(--cm-field-border);
     }
 
     .status-bar {
         display: flex;
         justify-content: space-between;
-        gap: var(--sl-spacing-small);
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-small);
-        border-top: 1px solid var(--sl-input-border-color);
-        font-size: var(--sl-font-size-small);
+        gap: var(--ltc-spacing-small);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-small);
+        border-top: 1px solid var(--cm-field-border);
+        font-size: var(--ltc-font-size-small);
     }
 
     .extension-detail-pane {
@@ -70,19 +70,19 @@ cm-extension-settings {
     }
 
     .extension-warning {
-        padding: var(--sl-spacing-small);
-        border-left: 3px solid var(--sl-color-warning-500);
+        padding: var(--ltc-spacing-small);
+        border-left: 3px solid var(--ltc-color-warning-500);
     }
 }
 
 @container extension-settings (width < 36rem) {
     cm-extension-settings {
         .search-and-filters {
-            padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+            padding: var(--ltc-spacing-small) var(--ltc-spacing-medium);
         }
 
         .extension-toolbar {
-            gap: var(--sl-spacing-small);
+            gap: var(--ltc-spacing-small);
 
             .extension-source,
             .extension-state {
@@ -94,18 +94,16 @@ cm-extension-settings {
                 flex-basis: 100%;
             }
 
-            sl-button::part(base) {
-                width: var(--sl-input-height-medium);
+            ltc-button > button {
+                width: 2.5rem;
+                height: 2.5rem;
                 padding: 0;
+                gap: 0;
                 justify-content: center;
             }
 
-            sl-button::part(prefix) {
-                font-size: var(--sl-font-size-x-large);
-            }
-
-            sl-button::part(label) {
-                padding: 0;
+            ltc-button > button > [data-slot="prefix"] {
+                font-size: var(--ltc-font-size-x-large);
             }
 
             .button-label {
@@ -129,14 +127,14 @@ cm-extension-settings {
         }
 
         .extension-results-pane {
-            transition: visibility var(--sl-transition-medium);
+            transition: visibility var(--ltc-transition-medium);
         }
 
         .extension-detail-pane {
             visibility: hidden;
             transform: translateX(-100%);
-            transition: transform var(--sl-transition-medium) ease,
-                visibility var(--sl-transition-medium);
+            transition: transform var(--ltc-transition-medium) ease,
+                visibility var(--ltc-transition-medium);
         }
 
         .extension-browser[data-showing-details] {
@@ -153,11 +151,11 @@ cm-extension-settings {
         .extension-back {
             display: inline-block;
             align-self: start;
-            margin: var(--sl-spacing-x-small) var(--sl-spacing-small) 0;
+            margin: var(--ltc-spacing-x-small) var(--ltc-spacing-small) 0;
         }
 
         cm-extension-details {
-            margin-top: var(--sl-spacing-x-small);
+            margin-top: var(--ltc-spacing-x-small);
         }
     }
 }

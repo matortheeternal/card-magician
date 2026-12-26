@@ -1,0 +1,9 @@
+ltc-checkbox:not([variant="switch"]):is([checked], [indeterminate]) > label > .ltc-checkbox-box {
+    background-color: var(--ltc-color-primary-100);
+    border-color: var(--ltc-color-primary-500);
+    color: var(--ltc-color-primary-800);
+}
+
+ltc-checkbox:not([variant="switch"], [disabled]):is([checked], [indeterminate]) > label:hover > .ltc-checkbox-box {
+    background-color: var(--ltc-color-primary-200);
+}

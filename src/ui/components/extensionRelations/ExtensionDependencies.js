@@ -16,7 +16,7 @@ export default class ExtensionDependencies extends ExtensionRelationList {
 
     renderStatus(item) {
         const { variant, label } = statusBadges[item.status];
-        return `<sl-badge variant="${variant}">${label()}</sl-badge>`;
+        return `<ltc-badge color="${variant}">${label()}</ltc-badge>`;
     }
 }
 

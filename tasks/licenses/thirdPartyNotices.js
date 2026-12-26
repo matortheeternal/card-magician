@@ -6,7 +6,7 @@ import { copyrightLines } from './copyrightLines.js';
 const assetNotices = [{
     name: 'Bootstrap Icons',
     license: 'MIT',
-    file: 'node_modules/@shoelace-style/shoelace/dist/assets/icons/LICENSE'
+    file: 'node_modules/bootstrap-icons/LICENSE'
 }, {
     name: 'Lucide',
     license: 'ISC',

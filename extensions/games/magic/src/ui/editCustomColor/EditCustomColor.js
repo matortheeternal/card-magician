@@ -18,7 +18,7 @@ export default class EditCustomColor extends EditCustomManaSymbol {
 
     bind() {
         super.bind();
-        this.enabledSwitch.addEventListener('sl-change', () => this.emit('toggle-color', {
+        this.enabledSwitch.addEventListener('change', () => this.emit('toggle-color', {
             entry: this.entry,
             enabled: this.enabledSwitch.checked
         }));
@@ -33,7 +33,7 @@ export default class EditCustomColor extends EditCustomManaSymbol {
     }
 
     get enabledSwitch() {
-        return this.querySelector('header sl-switch');
+        return this.querySelector('header ltc-checkbox');
     }
 
     get nameText() {
@@ -74,7 +74,7 @@ export default class EditCustomColor extends EditCustomManaSymbol {
         const checked = this.entry.isEnabled ? 'checked' : '';
         this.innerHTML = (
             `<header>
-                <sl-switch ${checked}><strong></strong></sl-switch>
+                <ltc-checkbox variant="switch" ${checked}><strong></strong></ltc-checkbox>
                 ${this.renderSource()}
                 <div class="symbol-preview" hidden>
                     <div class="preview-symbols"></div>

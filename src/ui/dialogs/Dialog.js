@@ -65,20 +65,20 @@ export default class Dialog {
     /**
      * @param {string} label - Visible button text.
      * @param {(event: MouseEvent) => void} onClick - Action invoked on click.
-     * @param {SlButton['variant']} [variant='default'] - Shoelace button variant.
-     * @returns {SlButton} Footer action button.
+     * @param {string} [color='default'] - Button color.
+     * @returns {HTMLElement} Footer action button.
      */
-    createButton(label, onClick, variant = 'default') {
-        const button = document.createElement('sl-button');
-        button.slot = 'footer';
+    createButton(label, onClick, color = 'default') {
+        const button = document.createElement('ltc-button');
+        button.dataset.slot = 'footer';
         button.textContent = label;
-        button.variant = variant;
+        button.color = color;
         button.addEventListener('click', onClick);
         return button;
     }
 
     /**
-     * @returns {SlButton[]} Footer buttons in display order.
+     * @returns {HTMLElement[]} Footer buttons in display order.
      */
     createActions() {
         this.acceptButton = this.createButton(
@@ -96,23 +96,12 @@ export default class Dialog {
     }
 
     /**
-     * @param {SlRequestCloseEvent} event - Shoelace dismissal request.
-     * @returns {void}
-     */
-    onRequestClose(event) {
-        if (event.detail.source === 'overlay') event.preventDefault();
-    }
-
-    /**
      * @returns {void} Creates the dialog, content, actions, and event bindings.
      */
     render() {
-        this.element = document.createElement('sl-dialog');
+        this.element = document.createElement('ltc-dialog');
         this.element.className = 'service-dialog';
         this.element.label = this.options.title;
-        this.element.addEventListener('sl-request-close', event => {
-            this.onRequestClose(event);
-        });
         this.element.append(this.createContent(), ...this.createActions());
         this.autofocusTarget.setAttribute('autofocus', '');
     }
@@ -122,7 +111,7 @@ export default class Dialog {
      */
     waitForClose() {
         return new Promise(resolve => {
-            this.element.addEventListener('sl-after-hide', event => {
+            this.element.addEventListener('ltc-after-hide', event => {
                 if (event.target !== this.element) return;
                 resolve();
             });
@@ -130,25 +119,16 @@ export default class Dialog {
     }
 
     /**
-     * Waits for Shoelace's deferred trigger focus restoration before dequeuing.
-     * @returns {Promise<void>}
-     */
-    waitForFocusRestoration() {
-        return new Promise(resolve => { setTimeout(resolve, 0); });
-    }
-
-    /**
-     * @returns {Promise<DialogResult>} Dismissal result after focus restoration.
+     * @returns {Promise<DialogResult>} Dismissal result after closing.
      */
     async show() {
         this.render();
         const closed = this.waitForClose();
         document.body.append(this.element);
         try {
-            await this.element.updateComplete;
             await this.element.show();
+            this.autofocusTarget.focus();
             await closed;
-            await this.waitForFocusRestoration();
             return this.result;
         } finally {
             this.element.remove();

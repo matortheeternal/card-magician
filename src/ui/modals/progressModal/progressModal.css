@@ -4,55 +4,38 @@ cm-progress-modal {
 }
 
 cm-progress-modal .modal-body {
-    padding-top: var(--sl-spacing-x-large);
+    padding-top: var(--ltc-spacing-x-large);
 }
 
-sl-progress-bar {
-    --height: 1.5em;
-    margin: var(--sl-spacing-2x-small) 0;
+ltc-progress-bar {
+    --ltc-progress-bar-height: 1.5em;
+    --ltc-progress-bar-label-color: white;
+    margin: var(--ltc-spacing-2x-small) 0;
+    border-radius: var(--ltc-border-radius-small);
+    border: 1px solid var(--cm-field-border);
+    font-family: var(--ltc-font-mono);
+    font-weight: var(--ltc-font-weight-bold);
 }
 
-sl-progress-bar::part(base) {
-    position: relative;
-    border-radius: var(--sl-border-radius-small);
-    border: 1px solid var(--sl-input-border-color);
-}
-
-sl-progress-bar::part(indicator) {
-    /* No width animation: progress changes often and each change would
-       animate (and repaint the page) for 400 ms. */
+ltc-progress-bar::before {
     transition: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-family: var(--sl-font-mono);
-    font-weight: var(--sl-font-weight-bold);
 }
 
-cm-progress-modal.error sl-progress-bar::part(indicator) {
-    background-color: var(--sl-color-danger-400);
+cm-progress-modal.error ltc-progress-bar {
+    --ltc-progress-bar-indicator-color: var(--ltc-color-danger-400);
 }
 
-cm-progress-modal.done sl-progress-bar::part(indicator) {
-    background-color: var(--sl-color-success-400);
-}
-
-sl-progress-bar::part(label) {
-    display: block;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+cm-progress-modal.done ltc-progress-bar {
+    --ltc-progress-bar-indicator-color: var(--ltc-color-success-400);
 }
 
 .progress-details {
     display: flex;
-    gap: var(--sl-spacing-medium);
+    gap: var(--ltc-spacing-medium);
     min-height: 1.5em;
-    font-size: var(--sl-font-size-small);
+    font-size: var(--ltc-font-size-small);
 }
 
-/* File names can be long; they shouldn't wrap or push the time left aside. */
 .progress-details .operation-message {
     flex: 1;
     min-width: 0;
@@ -62,6 +45,6 @@ sl-progress-bar::part(label) {
 }
 
 .progress-details .time-left {
-    color: var(--sl-color-neutral-600);
+    color: var(--ltc-color-neutral-600);
     white-space: nowrap;
 }

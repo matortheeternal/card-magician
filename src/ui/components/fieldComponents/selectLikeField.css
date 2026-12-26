@@ -1,55 +1,52 @@
-.sl-select-field .sl-field__label {
+.select-like-field .select-like-field-label {
     display: inline-block;
     user-select: none;
     -webkit-user-select: none;
-    margin-bottom: var(--sl-spacing-3x-small);
-    font-size: var(--sl-font-size-small);
-    font-weight: var(--sl-font-weight-semibold);
-    color: var(--sl-input-label-color);
-    font-family: var(--sl-font-sans);
+    margin-bottom: var(--ltc-spacing-3x-small);
+    font-size: var(--ltc-font-size-small);
+    font-weight: var(--ltc-font-weight-semibold);
+    color: var(--ltc-color-neutral-700);
+    font-family: var(--ltc-font-sans);
     cursor: default;
 }
 
-sl-dropdown.select-like {
+ltc-dropdown.select-like {
     display: block;
 }
 
-sl-dropdown.select-like sl-menu {
+ltc-dropdown.select-like ltc-menu {
     padding-top: 0;
     min-width: 100%;
     box-sizing: border-box;
 }
 
-sl-dropdown.select-like sl-menu-item::part(base) {
-    padding: var(--sl-spacing-2x-small) var(--sl-spacing-small);
+ltc-dropdown.select-like ltc-menu-item {
+    padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
     line-height: 1.7;
     font-size: 95%;
 }
 
-sl-dropdown.select-like sl-menu-item::part(checked-icon) {
+ltc-dropdown.select-like ltc-menu-item::before {
     display: none;
 }
 
-.sl-select-field sl-button {
+.select-like-field ltc-button {
     display: block;
 }
 
-.sl-select-field sl-button[slot="trigger"]::part(base) {
+.select-like-field ltc-button[data-slot="trigger"] > button {
     display: flex;
     width: 100%;
 }
 
-.sl-select-field sl-button::part(label) {
+.select-like-field ltc-button > button > [data-slot="body"] {
+    display: block;
     flex: 1 1 auto;
     text-align: left;
     font-weight: normal;
 }
 
-.sl-select-field sl-button::part(caret) {
-    margin-left: var(--sl-spacing-x-small);
-}
-
-sl-menu-item.selected::part(base) {
-    background: var(--sl-color-primary-100);
-    color: var(--sl-color-primary-700);
+ltc-menu-item.selected {
+    background: var(--ltc-color-primary-100);
+    color: var(--ltc-color-primary-700);
 }

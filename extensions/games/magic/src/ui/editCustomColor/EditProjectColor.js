@@ -32,8 +32,10 @@ export default class EditProjectColor extends EditCustomColor {
     }
 
     renderDeleteButton() {
-        return `<sl-icon-button name="x-lg" label="${L`Delete color`}"
-            data-click-action="deleteSymbol"></sl-icon-button>`;
+        return `<ltc-button variant="icon" aria-label="${L`Delete color`}"
+            data-click-action="deleteSymbol">
+            <ltc-icon name="x-lg"></ltc-icon>
+        </ltc-button>`;
     }
 }
 

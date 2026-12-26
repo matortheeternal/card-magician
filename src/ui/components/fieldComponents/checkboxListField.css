@@ -7,10 +7,10 @@ cm-checkbox-list .label {
     display: inline-block;
     user-select: none;
     -webkit-user-select: none;
-    margin-bottom: var(--sl-spacing-3x-small);
-    font-size: var(--sl-font-size-small);
-    font-weight: var(--sl-font-weight-semibold);
-    color: var(--sl-input-label-color);
+    margin-bottom: var(--ltc-spacing-3x-small);
+    font-size: var(--ltc-font-size-small);
+    font-weight: var(--ltc-font-weight-semibold);
+    color: var(--ltc-color-neutral-700);
     cursor: default;
 }
 

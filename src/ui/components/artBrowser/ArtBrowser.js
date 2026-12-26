@@ -15,7 +15,7 @@ const report = createReporter({ unit: 'ArtBrowser' });
 const SEARCH_DELAY = 150;
 
 function renderSortOption({ id, label }) {
-    return `<sl-option value="${id}">${label}</sl-option>`;
+    return `<ltc-option value="${id}">${label}</ltc-option>`;
 }
 
 function addRootErrorMessage(error) {
@@ -56,24 +56,24 @@ export default class ArtBrowser extends ReactiveComponent {
         const searchHint = L`Search art, or t:tag a:artist is:untagged`;
         this.innerHTML = `
             <header>
-                <sl-input class="art-search" type="search" size="small" clearable
+                <ltc-input class="art-search" type="search" size="small" clearable
                     placeholder="${esc(searchHint)}">
-                    <sl-icon name="search" slot="prefix"></sl-icon>
-                </sl-input>
-                <sl-select class="art-sort" size="small" value="added"
+                    <ltc-icon name="search" data-slot="prefix"></ltc-icon>
+                </ltc-input>
+                <ltc-select class="art-sort" size="small" value="added"
                     aria-label="${esc(L`Sort`)}">
                     ${getArtSorts().map(renderSortOption).join('')}
-                </sl-select>
-                <sl-range class="art-size" min="96" max="384" step="32" value="160"
-                    label="${esc(L`Thumbnail size`)}" tooltip="none"></sl-range>
+                </ltc-select>
+                <ltc-range class="art-size" min="96" max="384" step="32" value="160"
+                    label="${esc(L`Thumbnail size`)}" tooltip="none"></ltc-range>
             </header>
-            <sl-spinner class="art-loading" hidden></sl-spinner>
+            <ltc-icon library="core" name="spinner" class="art-loading" hidden></ltc-icon>
             <div class="art-empty" hidden>
                 <p class="text-muted"></p>
-                <sl-button class="art-add-folder" size="small" variant="primary"
-                    data-click-action="addRoot">${L`Add folder`}</sl-button>
-                <sl-button class="art-search-all" size="small"
-                    data-click-action="searchAll">${L`Search all folders`}</sl-button>
+                <ltc-button class="art-add-folder" size="small" color="primary"
+                    data-click-action="addRoot">${L`Add folder`}</ltc-button>
+                <ltc-button class="art-search-all" size="small"
+                    data-click-action="searchAll">${L`Search all folders`}</ltc-button>
             </div>
             <cm-art-grid></cm-art-grid>
             <footer class="status-bar">
@@ -88,10 +88,10 @@ export default class ArtBrowser extends ReactiveComponent {
             addRoot: () => this.addRoot(),
             searchAll: () => this.toggleQueryTerm(ALL_FOLDERS_TERM)
         });
-        this.searchInput.addEventListener('sl-input', search);
-        this.searchInput.addEventListener('sl-clear', () => this.refresh());
-        this.sortSelect.addEventListener('sl-change', () => this.refresh());
-        this.sizeRange.addEventListener('sl-input', () => this.resizeTiles());
+        this.searchInput.addEventListener('input', search);
+        this.searchInput.addEventListener('ltc-clear', () => this.refresh());
+        this.sortSelect.addEventListener('change', () => this.refresh());
+        this.sizeRange.addEventListener('input', () => this.resizeTiles());
         this.on('cm-art-selection-change', () => this.updateStatus());
         this.on('cm-art-thumbnail-missing', ({ detail }) => {
             artLibrary.reindex(detail.asset);

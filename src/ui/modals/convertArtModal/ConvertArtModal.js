@@ -185,15 +185,15 @@ export default class ConvertArtModal extends Modal {
 
     renderActions() {
         const savePolicy = this.root
-            ? `<sl-button data-click-action="savePolicy">${L`Save policy`}</sl-button>`
+            ? `<ltc-button data-click-action="savePolicy">${L`Save policy`}</ltc-button>`
             : '';
         const convertLabel = this.root ? L`Save and convert` : L`Convert`;
         return `
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
             ${savePolicy}
-            <sl-button data-click-action="convert" variant="primary">
+            <ltc-button data-click-action="convert" color="primary">
                 ${convertLabel}
-            </sl-button>`;
+            </ltc-button>`;
     }
 }
 

@@ -33,7 +33,7 @@ export function shortcutControls(binding) {
 }
 
 function menuItem(action, label, shortcut) {
-    const item = document.createElement('sl-menu-item');
+    const item = document.createElement('ltc-menu-item');
     item.value = action;
     item.textContent = label;
     if (shortcut) item.dataset.shortcut = shortcut;

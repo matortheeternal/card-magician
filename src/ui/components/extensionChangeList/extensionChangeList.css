@@ -4,12 +4,12 @@ cm-extension-change-list {
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    border-top: 1px solid var(--sl-input-border-color);
+    border-top: 1px solid var(--cm-field-border);
 
     > p {
         display: none;
         margin: 0;
-        padding: var(--sl-spacing-medium) var(--sl-spacing-x-large);
+        padding: var(--ltc-spacing-medium) var(--ltc-spacing-x-large);
     }
 
     &[data-hide-unavailable] > p {
@@ -25,39 +25,39 @@ cm-extension-change-list {
         top: 0;
         z-index: 1;
         margin: 0;
-        padding: var(--sl-spacing-small) var(--sl-spacing-x-large);
-        font-size: var(--sl-font-size-small);
-        background: var(--sl-input-background-color);
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-x-large);
+        font-size: var(--ltc-font-size-small);
+        background: var(--cm-field-surface);
     }
 
     article {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         min-width: max-content;
-        padding: var(--sl-spacing-small) var(--sl-spacing-x-large);
-        border-bottom: 1px solid var(--sl-color-neutral-200);
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-x-large);
+        border-bottom: 1px solid var(--ltc-color-neutral-200);
         white-space: nowrap;
     }
 
-    article sl-checkbox {
+    article ltc-checkbox {
         flex: 1;
     }
 
-    sl-checkbox::part(label) {
+    ltc-checkbox > label {
         display: flex;
         align-items: center;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
     }
 
-    sl-checkbox strong {
+    ltc-checkbox strong {
         max-width: 32ch;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
     small {
-        font-size: var(--sl-font-size-small);
-        color: var(--sl-color-neutral-600);
+        font-size: var(--ltc-font-size-small);
+        color: var(--ltc-color-neutral-600);
     }
 }

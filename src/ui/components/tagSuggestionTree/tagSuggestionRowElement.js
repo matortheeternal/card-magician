@@ -22,7 +22,7 @@ function createCheckbox() {
 }
 
 function createGroupContent(row) {
-    const tag = document.createElement('sl-tag');
+    const tag = document.createElement('ltc-tag');
     tag.setAttribute('size', 'small');
     tag.dataset.tagStyle = tagStyle(row.tag);
     tag.textContent = row.tag;

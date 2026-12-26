@@ -23,8 +23,8 @@ function applyAppearance() {
         cardListDensity: density, appearanceContrast: contrast,
         cardRowColors: rowColors
     });
-    body.classList.toggle('sl-theme-dark', mode === 'dark');
-    body.classList.toggle('sl-theme-light', mode === 'light');
+    body.classList.toggle('ltc-theme-dark', mode === 'dark');
+    body.classList.toggle('ltc-theme-light', mode === 'light');
     document.documentElement.style.colorScheme = mode;
 }
 

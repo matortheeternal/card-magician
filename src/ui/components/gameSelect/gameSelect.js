@@ -13,7 +13,7 @@ export default class GameSelect extends ReactiveComponent {
         this.handleEvents('click', {
             install: () => this.emit('cm-game-select-install')
         });
-        this.on('sl-change', () => this.emit('cm-game-select-change', {
+        this.on('change', () => this.emit('cm-game-select-change', {
             gameId: this.selectedGameId
         }));
     }
@@ -23,7 +23,7 @@ export default class GameSelect extends ReactiveComponent {
     }
 
     get select() {
-        return this.querySelector('sl-select');
+        return this.querySelector('ltc-select');
     }
 
     get selectedGameId() {
@@ -36,29 +36,29 @@ export default class GameSelect extends ReactiveComponent {
 
     renderGame(game) {
         return (
-            `<sl-option value="${game.id}">
+            `<ltc-option value="${game.id}">
                 ${L([game.name])}
-                <small slot="suffix" class="text-muted">${game.version}</small>
-            </sl-option>`
+                <small data-slot="suffix" class="text-muted">${game.version}</small>
+            </ltc-option>`
         );
     }
 
     renderInstallButton() {
         if (!platform.canInstallLocalPackages) return '';
         return (
-            `<sl-button data-click-action="install">
-                <sl-icon slot="prefix" name="box-arrow-up"></sl-icon>
+            `<ltc-button data-click-action="install">
+                <ltc-icon data-slot="prefix" name="box-arrow-up"></ltc-icon>
                 ${L`Install game package`}
-            </sl-button>`
+            </ltc-button>`
         );
     }
 
     render() {
         this.innerHTML = (
-            `<sl-select label="${L`Game`}" placeholder="${this.placeholder}"
-                value="${this.games[0]?.id ?? ''}" hoist>
+            `<ltc-select label="${L`Game`}" placeholder="${this.placeholder}"
+                value="${this.games[0]?.id ?? ''}">
                 ${this.games.map(game => this.renderGame(game)).join('')}
-            </sl-select>
+            </ltc-select>
             ${this.renderInstallButton()}`
         );
     }

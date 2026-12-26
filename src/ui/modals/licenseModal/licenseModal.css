@@ -9,16 +9,16 @@ cm-license-modal {
         padding: 0;
     }
 
-    sl-tab-group::part(tabs) {
-        padding-inline: var(--sl-spacing-x-large);
+    ltc-tabs {
+        padding-inline: var(--ltc-spacing-x-large);
     }
 
-    sl-tab-panel {
-        --padding: var(--sl-spacing-medium) var(--sl-spacing-x-large)
-            var(--sl-spacing-x-large);
+    ltc-view {
+        padding: var(--ltc-spacing-medium) var(--ltc-spacing-x-large)
+            var(--ltc-spacing-x-large);
     }
 
-    sl-tab-panel[name="third-party"]::part(base) {
+    ltc-view[value="third-party"] {
         max-height: 50vh;
         overflow-y: auto;
     }
@@ -29,8 +29,8 @@ cm-license-modal {
 
     pre {
         margin: 0;
-        font-family: var(--sl-font-mono);
-        font-size: var(--sl-font-size-small);
+        font-family: var(--ltc-font-mono);
+        font-size: var(--ltc-font-size-small);
         white-space: pre-wrap;
         overflow-wrap: anywhere;
     }
@@ -38,7 +38,7 @@ cm-license-modal {
     ul {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -48,7 +48,7 @@ cm-license-modal {
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: center;
-        gap: var(--sl-spacing-x-small) var(--sl-spacing-medium);
+        gap: var(--ltc-spacing-x-small) var(--ltc-spacing-medium);
     }
 
     li small {
@@ -61,8 +61,8 @@ cm-license-modal {
 
     li pre {
         grid-column: 1 / -1;
-        padding: var(--sl-spacing-small);
-        border-radius: var(--sl-border-radius-medium);
-        background: var(--sl-color-neutral-50);
+        padding: var(--ltc-spacing-small);
+        border-radius: var(--ltc-border-radius-medium);
+        background: var(--ltc-color-neutral-50);
     }
 }

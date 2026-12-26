@@ -11,8 +11,10 @@ function renderChips(query, interpretedLayers) {
 }
 
 function renderIconButton(icon, label, action, index) {
-    return `<sl-icon-button name="${icon}" label="${esc(label)}" title="${esc(label)}"
-        data-click-action="${action}" data-index="${index}"></sl-icon-button>`;
+    return `<ltc-button variant="icon" aria-label="${esc(label)}" title="${esc(label)}"
+        data-click-action="${action}" data-index="${index}">
+        <ltc-icon name="${icon}"></ltc-icon>
+    </ltc-button>`;
 }
 
 function renderPinnedLayer(chips, index) {

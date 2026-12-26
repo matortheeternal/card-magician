@@ -22,7 +22,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
         this.bind();
         this.unregisterSave = registerPendingSave(this.saveProject);
         this.unsubscribeProject = onActiveProjectChanged(() => {
-            if (this.closest('sl-tab-panel').active) this.activate();
+            if (this.closest('ltc-view').active) this.activate();
         });
     }
 
@@ -35,7 +35,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
     }
 
     get workspaceTabs() {
-        return this.closest('#workspace-tabs');
+        return document.querySelector('#workspace-tabs');
     }
 
     get contentContainer() {
@@ -51,9 +51,9 @@ export default class SettingsWorkspace extends ReactiveComponent {
     }
 
     bind() {
-        this.on('sl-selection-change', event => {
+        this.on('ltc-selection-change', event => {
             if (event.target !== this.navigation.firstElementChild) return;
-            this.selectNavItem(event.detail.selection[0]?.dataset.tabId);
+            this.selectNavItem(event.detail.selection[0]);
         });
         this.on('project-changed', () => {
             this.saveProject(window.activeProject).catch(error => report('save', error));
@@ -86,7 +86,7 @@ export default class SettingsWorkspace extends ReactiveComponent {
 
     open(section) {
         this.activate(section);
-        this.workspaceTabs.show('settings');
+        this.workspaceTabs.value = 'settings';
     }
 
     activate(section) {
@@ -96,31 +96,30 @@ export default class SettingsWorkspace extends ReactiveComponent {
             this.renderNav();
         }
         if (this.activeNavItem
-            && (!section || section === this.activeNavItem.dataset.tabId)) {
+            && (!section || section === this.activeNavItem.value)) {
             this.contentContainer.firstElementChild?.activate?.();
             return;
         }
         const saved = window.activeGame?.config.get('lastSettingsTab');
         this.selectNavItem(section ?? saved);
         if (this.activeNavItem) return;
-        const first = this.navigation.querySelector('sl-tree-item');
-        this.selectNavItem(first?.dataset.tabId);
+        const first = this.navigation.querySelector('ltc-tree-item');
+        this.selectNavItem(first?.value);
     }
 
     selectNavItem(id) {
         if (!id) return;
-        const itemSelector = `[data-tab-id="${CSS.escape(id)}"]`;
+        const itemSelector = `ltc-tree-item[value="${CSS.escape(id)}"]`;
         const navItem = this.navigation.querySelector(itemSelector);
         if (!navItem || navItem === this.activeNavItem) return;
-        this.activeNavItem?.removeAttribute('selected');
+        this.activeNavItem?.deselect();
         this.activeNavItem = navItem;
-        navItem.setAttribute('selected', '');
-        let parent = navItem.parentElement;
-        while (parent.tagName === 'SL-TREE-ITEM') {
+        navItem.select();
+        for (let parent = navItem.parentElement.closest('ltc-tree-item');
+            parent;
+            parent = parent.parentElement.closest('ltc-tree-item'))
             parent.expanded = true;
-            parent = parent.parentElement;
-        }
-        this.title.textContent = navItem.firstChild.textContent;
+        this.title.textContent = navItem.getTextLabel();
         this.contentContainer.replaceChildren(document.createElement(id));
         this.contentContainer.scrollTop = 0;
         window.activeGame?.config.set('lastSettingsTab', id);
@@ -128,14 +127,15 @@ export default class SettingsWorkspace extends ReactiveComponent {
     }
 
     renderBadge(item, tab) {
-        item.querySelector(':scope > sl-badge')?.remove();
+        const body = item.querySelector(':scope > [data-slot="body"]') ?? item;
+        body.querySelector(':scope > ltc-badge')?.remove();
         const value = tab.badge();
         if (!value) return;
-        const badge = document.createElement('sl-badge');
-        badge.variant = 'primary';
+        const badge = document.createElement('ltc-badge');
+        badge.color = 'primary';
         badge.pill = true;
         badge.textContent = value;
-        item.insertBefore(badge, item.firstChild.nextSibling);
+        body.append(badge);
     }
 
     watchBadges(badgedItems) {
@@ -148,22 +148,23 @@ export default class SettingsWorkspace extends ReactiveComponent {
     }
 
     renderNav() {
-        const tree = document.createElement('sl-tree');
+        const tree = document.createElement('ltc-tree');
+        this.navigation.replaceChildren(tree);
         const items = new Map();
         const badgedItems = [];
         for (const tab of getSettingsTabs()) {
-            const item = document.createElement('sl-tree-item');
+            const item = document.createElement('ltc-tree-item');
             item.textContent = tab.label;
+            item.value = tab.id;
             item.dataset.tabId = tab.id;
             const parent = tab.parentId ? items.get(tab.parentId) : tree;
-            parent.appendChild(item);
+            parent.append(item);
             items.set(tab.id, item);
             badgedItems.push([item, tab]);
         }
         this.watchBadges(badgedItems);
-        for (const branch of tree.querySelectorAll('sl-tree-item:has(> sl-tree-item)'))
+        for (const branch of tree.querySelectorAll('ltc-tree-item:has(ltc-tree-item)'))
             branch.expanded = true;
-        this.navigation.replaceChildren(tree);
     }
 
     render() {
@@ -171,10 +172,11 @@ export default class SettingsWorkspace extends ReactiveComponent {
             <nav class="navigation drawer-left"></nav>
             <div class="settings-pane">
                 <header class="settings-title">
-                    <sl-icon-button class="nav-toggle" name="list"
-                        label="${L`Settings sections`}"
+                    <ltc-button variant="icon" class="nav-toggle"
+                        aria-label="${L`Settings sections`}"
                         data-click-action="toggleNav">
-                    </sl-icon-button>
+                        <ltc-icon name="list"></ltc-icon>
+                    </ltc-button>
                     <h1></h1>
                 </header>
                 <div class="content-container"></div>

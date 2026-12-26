@@ -6,33 +6,33 @@ cm-rules-text-toolbar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        background-color: var(--sl-color-neutral-400);
-        padding: 0 var(--sl-spacing-2x-small);
+        background-color: var(--ltc-color-neutral-400);
+        padding: 0 var(--ltc-spacing-2x-small);
 
         &:first-of-type {
-            border-start-start-radius: var(--sl-input-border-radius-small);
-            border-start-end-radius: var(--sl-input-border-radius-small);
+            border-start-start-radius: var(--ltc-border-radius-medium);
+            border-start-end-radius: var(--ltc-border-radius-medium);
         }
     }
 
     > div > :is(button, select) {
-        min-height: var(--sl-spacing-large);
-        padding: 0 var(--sl-spacing-3x-small);
-        color: var(--sl-color-neutral-0);
+        min-height: var(--ltc-spacing-large);
+        padding: 0 var(--ltc-spacing-3x-small);
+        color: var(--ltc-color-neutral-0);
         font: inherit;
         font-size: 0.95rem;
         cursor: pointer;
     }
 
     > div > select {
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-input-border-radius-small);
-        background: var(--sl-color-neutral-400);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
+        background: var(--ltc-color-neutral-400);
     }
 
     > div > button {
         display: inline-grid;
-        min-width: var(--sl-spacing-large);
+        min-width: var(--ltc-spacing-large);
         place-items: center;
         border: 0;
         background: transparent;

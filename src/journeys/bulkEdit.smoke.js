@@ -51,12 +51,12 @@ async function apply(panel) {
 
 async function nameScript(modal, action, name) {
     const shown = new Promise(resolve => {
-        document.addEventListener('sl-after-show', resolve, { once: true });
+        document.addEventListener('ltc-after-show', resolve, { once: true });
     });
     await cmTest.click(modal.querySelector(`[data-click-action="${action}"]`));
     const { target: prompt } = await shown;
-    prompt.querySelector('sl-input').value = name;
-    await cmTest.click(prompt.querySelector('sl-button[variant="primary"]'));
+    prompt.querySelector('ltc-input').value = name;
+    await cmTest.click(prompt.querySelector('ltc-button[color="primary"]'));
     await cmTest.eventually(() => !modal.busy);
 }
 
@@ -281,12 +281,12 @@ describe('Bulk edit', () => {
         expect(warning.getBoundingClientRect().width).toBe(bodyWidth);
         await nameScript(modal, 'newScript', 'Bulk edit smoke test');
         const shown = new Promise(resolve => {
-            document.addEventListener('sl-after-show', resolve, { once: true });
+            document.addEventListener('ltc-after-show', resolve, { once: true });
         });
         await cmTest.click(modal.runButton);
         const { target: alert } = await shown;
         expect(alert.textContent).toContain('Enter a script to run.');
-        await cmTest.click(alert.querySelector('sl-button'));
+        await cmTest.click(alert.querySelector('ltc-button[data-slot="footer"]'));
         await cmTest.eventually(() => !modal.busy);
         const folder = await platform.getJoinedPath(appEnvironment.paths.data, 'scripts');
         const oldPath = await platform.getJoinedPath(folder, 'Bulk edit smoke test.js');

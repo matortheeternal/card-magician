@@ -28,10 +28,10 @@ const links = [{
 
 function renderLink({ icon, label, url }) {
     return (
-        `<sl-button data-url="${url}">
-            <sl-icon slot="prefix" name="${icon}"></sl-icon>
+        `<ltc-button data-url="${url}">
+            <ltc-icon data-slot="prefix" name="${icon}"></ltc-icon>
             ${escapeHTML(label)}
-        </sl-button>`
+        </ltc-button>`
     );
 }
 
@@ -79,12 +79,12 @@ export default class AboutSettings extends CardMagicianSettings {
                     Copyright (c) 2025 mator and contributors
                 </small>
                 <p>${escapeHTML(L`Card Magician uses open source software, including
-                    Electron, Shoelace, Bootstrap Icons, and Lucide, under their
+                    Electron, Lattice, Bootstrap Icons, and Lucide, under their
                     respective licenses.`)}</p>
-                <sl-button data-click-action="viewLicense">
-                    <sl-icon slot="prefix" name="file-text"></sl-icon>
+                <ltc-button data-click-action="viewLicense">
+                    <ltc-icon data-slot="prefix" name="file-text"></ltc-icon>
                     ${escapeHTML(L`View licenses`)}
-                </sl-button>
+                </ltc-button>
             </section>
             <section>
                 <h3>${L`Links`}</h3>

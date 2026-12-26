@@ -1,17 +1,17 @@
-sl-menu-item .menu-item kbd {
-    font-family: var(--sl-font-mono);
-    font-size: var(--sl-font-size-x-small);
+ltc-menu-item .menu-item kbd {
+    font-family: var(--ltc-font-mono);
+    font-size: var(--ltc-font-size-x-small);
     font-variant-numeric: tabular-nums;
-    letter-spacing: var(--sl-letter-spacing-dense);
-    color: var(--sl-color-neutral-400);
+    letter-spacing: var(--ltc-letter-spacing-dense);
+    color: var(--ltc-color-neutral-400);
     white-space: nowrap;
     align-self: center;
 }
 
-sl-menu-item:focus-visible .menu-item kbd {
+ltc-menu-item:focus-visible .menu-item kbd {
     color: inherit;
 }
 
-sl-menu-item::part(label) {
-    padding-right: var(--sl-spacing-small);
+ltc-menu-item > [data-slot="body"] {
+    padding-right: var(--ltc-spacing-small);
 }

@@ -23,7 +23,7 @@ export default class ArtDropOverlay extends ReactiveComponent {
     connectedCallback() {
         this.hidden = true;
         this.innerHTML = `
-            <sl-icon name="image"></sl-icon>
+            <ltc-icon name="image"></ltc-icon>
             <strong>${L`Drop an image to find similar art`}</strong>`;
         this.bind();
     }

@@ -44,8 +44,8 @@ describe('Hotkeys', () => {
         container.innerHTML = `
             <input><textarea></textarea><select><option>A</option></select>
             <div contenteditable="true"><span>Editor</span></div>
-            <sl-input></sl-input><sl-textarea></sl-textarea>
-            <sl-select></sl-select><sl-range></sl-range>
+            <ltc-input></ltc-input><ltc-textarea></ltc-textarea>
+            <ltc-select></ltc-select><ltc-range></ltc-range>
             <div role="listbox" tabindex="0"></div>`;
         for (const control of container.children) {
             expect(press(control).defaultPrevented).withContext(control.tagName)

@@ -26,11 +26,11 @@ export default class ExtensionChangeList extends ReactiveComponent {
     }
 
     get checkboxes() {
-        return [...this.querySelectorAll('sl-checkbox[data-change-index]')];
+        return [...this.querySelectorAll('ltc-checkbox[data-change-index]')];
     }
 
     rowAt(index) {
-        return this.querySelector(`sl-checkbox[data-change-index="${index}"]`)
+        return this.querySelector(`ltc-checkbox[data-change-index="${index}"]`)
             .closest('article');
     }
 
@@ -46,8 +46,8 @@ export default class ExtensionChangeList extends ReactiveComponent {
     }
 
     bind() {
-        this.on('sl-change', event => {
-            if (!event.target.matches('sl-checkbox[data-change-index]')) return;
+        this.on('change', event => {
+            if (!event.target.closest('ltc-checkbox[data-change-index]')) return;
             this.emit('extension-changes-selected');
         });
     }

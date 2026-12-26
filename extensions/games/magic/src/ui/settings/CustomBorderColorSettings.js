@@ -61,10 +61,10 @@ export default class CustomBorderColorSettings extends CardMagicianSettings {
                 <p class="text-muted">
                     ${L`Create border colors to choose alongside the built-in borders.`}
                 </p>
-                <sl-button data-click-action="addBorderColor" variant="primary">
-                    <sl-icon slot="prefix" name="plus-lg"></sl-icon>
+                <ltc-button data-click-action="addBorderColor" color="primary">
+                    <ltc-icon data-slot="prefix" name="plus-lg"></ltc-icon>
                     ${L`Add Border Color`}
-                </sl-button>
+                </ltc-button>
             </div>
             <div class="items-container"></div>
             <div class="no-content-prompt">

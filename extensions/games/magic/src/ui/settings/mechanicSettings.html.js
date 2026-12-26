@@ -4,12 +4,12 @@ export default (
     `<div class="mechanics-layout">
         <div class="mechanic-list">
             <header class="mechanic-toolbar">
-                <sl-button size="medium"
-                           data-click-action="scan">${L`Autodetect`}</sl-button>
-                <sl-button size="medium" variant="primary"
+                <ltc-button size="medium"
+                           data-click-action="scan">${L`Autodetect`}</ltc-button>
+                <ltc-button size="medium" color="primary"
                            data-click-action="newMechanic">
                     ${L`Add mechanic`}
-                </sl-button>
+                </ltc-button>
             </header>
             <cm-list-view tabindex="0" aria-label="${L`Mechanics`}">
             </cm-list-view>
@@ -25,10 +25,10 @@ export default (
                 <form-field model-key="draft" field-id="tiers"></form-field>
                 <form-field model-key="draft" field-id="reminders"></form-field>
                 <div>
-                    <sl-button data-click-action="remove" variant="danger"
-                               outline>
+                    <ltc-button data-click-action="remove" color="danger"
+                               variant="outline">
                         ${L`Delete mechanic`}
-                    </sl-button>
+                    </ltc-button>
                 </div>
             </div>
         </div>

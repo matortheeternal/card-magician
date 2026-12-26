@@ -63,15 +63,15 @@ export default class VcHistoryModal extends Modal {
         return `<div class="vc-history-row"
             style="display:flex;justify-content:space-between;align-items:center;
             gap:1rem;padding:0.5rem 0;
-            border-bottom:1px solid var(--sl-color-neutral-200)">
+            border-bottom:1px solid var(--ltc-color-neutral-200)">
             <div>
                 <strong>${escapeHTML(entry.message)}</strong>
                 <div><small class="text-muted">${meta}</small></div>
             </div>
-            <sl-button size="small" outline variant="warning"
+            <ltc-button size="small" variant="outline" color="warning"
                 data-click-action="restore" data-hash="${esc(entry.hash)}">
                 ${L`Restore`}
-            </sl-button>
+            </ltc-button>
         </div>`;
     }
 
@@ -84,7 +84,7 @@ export default class VcHistoryModal extends Modal {
     }
 
     renderActions() {
-        return `<sl-button data-click-action="close">${L`Close`}</sl-button>`;
+        return `<ltc-button data-click-action="close">${L`Close`}</ltc-button>`;
     }
 }
 

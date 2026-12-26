@@ -76,7 +76,10 @@ export default class ExtensionChangesModal extends Modal {
 
     updateSelection() {
         const count = this.selectedChanges.length;
-        this.applyButton.textContent = this.selectionLabel(count);
+        const body = this.applyButton
+            .querySelector(':scope > button > [data-slot="body"]')
+            ?? this.applyButton;
+        body.textContent = this.selectionLabel(count);
         this.applyButton.disabled = this.applying || !count;
         this.updateSummary();
     }
@@ -99,10 +102,10 @@ export default class ExtensionChangesModal extends Modal {
 
     renderActions() {
         return (
-            `<sl-button data-click-action="apply" variant="primary">
+            `<ltc-button data-click-action="apply" color="primary">
                 ${this.applyLabel}
-            </sl-button>
-            <sl-button data-click-action="close">${this.cancelLabel}</sl-button>`
+            </ltc-button>
+            <ltc-button data-click-action="close">${this.cancelLabel}</ltc-button>`
         );
     }
 

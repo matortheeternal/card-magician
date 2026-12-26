@@ -4,40 +4,40 @@ cm-art-tags {
 
     label.form-control__label {
         display: inline-block;
-        font-size: var(--sl-input-label-font-size-small);
-        color: var(--sl-input-label-color);
-        margin-bottom: var(--sl-spacing-3x-small);
+        font-size: var(--ltc-font-size-small);
+        color: var(--ltc-color-neutral-700);
+        margin-bottom: var(--ltc-spacing-3x-small);
     }
 
     div.menu {
-        background: var(--sl-input-background-color);
-        border: 1px solid var(--sl-input-border-color);
+        background: var(--cm-field-surface);
+        border: 1px solid var(--cm-field-border);
         max-height: min(24rem, var(--auto-size-available-height));
         min-width: max-content;
         overflow: auto;
 
-        sl-option::part(label) {
-            font-size: var(--sl-font-size-small);
+        ltc-option > [data-slot="body"] {
+            font-size: var(--ltc-font-size-small);
         }
 
-        sl-option.active::part(base) {
-            background-color: var(--sl-color-neutral-100);
-            color: var(--sl-color-neutral-1000);
+        ltc-option.active {
+            background-color: var(--ltc-color-neutral-100);
+            color: var(--ltc-color-neutral-1000);
         }
     }
 
     .inherited-toggle {
         display: inline-flex;
         align-items: center;
-        gap: var(--sl-spacing-3x-small);
+        gap: var(--ltc-spacing-3x-small);
         border: 0;
-        border-radius: var(--sl-border-radius-medium);
+        border-radius: var(--ltc-border-radius-medium);
         background: transparent;
-        color: var(--sl-color-neutral-600);
-        font-size: var(--sl-font-size-x-small);
+        color: var(--ltc-color-neutral-600);
+        font-size: var(--ltc-font-size-x-small);
         line-height: 1;
         cursor: pointer;
-        padding: var(--sl-spacing-3x-small) var(--sl-spacing-2x-small);
+        padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-2x-small);
     }
 
     .inherited-toggle[hidden] {
@@ -45,12 +45,12 @@ cm-art-tags {
     }
 
     .inherited-toggle:hover {
-        color: var(--sl-color-primary-600);
+        color: var(--ltc-color-primary-600);
     }
 
     .inherited-toggle:focus-visible {
-        outline: var(--sl-focus-ring);
-        outline-offset: var(--sl-focus-ring-offset);
+        outline: var(--ltc-focus-ring);
+        outline-offset: var(--ltc-focus-ring-offset);
     }
 
     .inherited-tag-items:not([hidden]) {
@@ -60,30 +60,30 @@ cm-art-tags {
     .tag-suggestions:not([hidden]) {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-2x-small);
-        margin-top: var(--sl-spacing-2x-small);
+        gap: var(--ltc-spacing-2x-small);
+        margin-top: var(--ltc-spacing-2x-small);
     }
 
     .tag-suggestion-label {
         flex-basis: 100%;
-        color: var(--sl-color-neutral-600);
-        font-size: var(--sl-font-size-small);
+        color: var(--ltc-color-neutral-600);
+        font-size: var(--ltc-font-size-small);
     }
 
     .tag-suggestion-items {
         display: contents;
     }
 
-    .tag-suggestions sl-button[hidden] {
+    .tag-suggestions ltc-button[hidden] {
         display: none;
     }
 
-    sl-tag > sl-icon-button::part(base) {
-        padding: var(--sl-spacing-3x-small);
+    ltc-tag ltc-button[variant="icon"] > button {
+        padding: var(--ltc-spacing-3x-small);
     }
 
-    sl-tag > sl-icon-button:first-child {
-        margin-inline: calc(-1 * var(--sl-spacing-x-small)) var(--sl-spacing-2x-small);
+    ltc-tag ltc-button[variant="icon"]:first-child {
+        margin-inline: calc(-1 * var(--ltc-spacing-x-small)) var(--ltc-spacing-2x-small);
     }
 
     div.input {
@@ -91,32 +91,37 @@ cm-art-tags {
         flex-direction: row;
         align-items: center;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-2x-small);
-        padding: var(--sl-spacing-2x-small);
-        border-radius: var(--sl-input-border-radius-small);
-        font-size: var(--sl-input-font-size-small);
-        min-height: calc(var(--sl-input-height-small) + 0.25rem);
-        background-color: var(--sl-input-background-color);
-        border: solid var(--sl-input-border-width) var(--sl-input-border-color);
+        gap: var(--ltc-spacing-2x-small);
+        padding: var(--ltc-spacing-2x-small);
+        border-radius: var(--ltc-border-radius-medium);
+        font-size: var(--ltc-font-size-small);
+        min-height: calc(1.875rem + 0.25rem);
+        background-color: var(--cm-field-surface);
+        border: solid 1px var(--cm-field-border);
 
         &:focus-within {
-            background-color: var(--sl-input-background-color-focus);
-            border-color: var(--sl-input-border-color-focus);
-            box-shadow: 0 0 0 var(--sl-focus-ring-width) var(--sl-input-focus-ring-color);
+            background-color: var(--cm-field-surface);
+            border-color: var(--ltc-color-primary-500);
+            box-shadow: 0 0 0 var(--ltc-focus-ring-width) var(--cm-focus-ring);
         }
 
         div.active-tags {
             display: contents;
         }
 
-        > input {
+        ltc-popup {
+            flex: 1 1 auto;
+            min-width: 8em;
+        }
+
+        ltc-popup > input {
             flex: 1 1 auto;
             font-family: inherit;
             font-size: inherit;
             font-weight: inherit;
             min-width: 8em;
-            width: 8em;
-            color: var(--sl-input-color);
+            width: 100%;
+            color: var(--ltc-color-neutral-700);
             border: none;
             border-radius: inherit;
             background: inherit;
@@ -124,8 +129,8 @@ cm-art-tags {
             margin: 0;
             cursor: inherit;
             -webkit-appearance: none;
-            height: calc(var(--sl-input-height-small) * 0.8);
-            padding: 0 var(--sl-spacing-x-small);
+            height: calc(1.875rem * 0.8);
+            padding: 0 var(--ltc-spacing-x-small);
 
             &:focus {
                 outline: none;

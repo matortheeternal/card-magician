@@ -27,7 +27,7 @@ export default class StorageEntry extends ReactiveComponent {
     }
 
     get actionButton() {
-        return this.querySelector('sl-button');
+        return this.querySelector('ltc-button');
     }
 
     set busy(value) {
@@ -54,8 +54,10 @@ export default class StorageEntry extends ReactiveComponent {
         const { action } = this.location;
         if (!action) return '';
         return (
-            `<sl-button size="small" outline variant="${esc(action.variant)}"
-                data-click-action="performAction">${escapeHTML(action.label)}</sl-button>`
+            `<ltc-button size="small" variant="outline" color="${esc(action.variant)}"
+                data-click-action="performAction">
+                ${escapeHTML(action.label)}
+            </ltc-button>`
         );
     }
 

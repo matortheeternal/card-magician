@@ -15,7 +15,7 @@ export default class ArtSearchBar extends ReactiveComponent {
     suggest = async () => [];
     #submittedText = '';
 
-    get input() { return this.querySelector('sl-input'); }
+    get input() { return this.querySelector('ltc-input'); }
     get menu() { return this.querySelector('cm-art-suggestion-menu'); }
     get fileInput() { return this.querySelector('input[type="file"]'); }
     get value() { return this.input.value; }
@@ -45,23 +45,25 @@ export default class ArtSearchBar extends ReactiveComponent {
         const stackHint = L`Keep this search and add another on top (Shift+Enter)`;
         this.innerHTML = `
             <div class="art-search-field">
-                <sl-input size="large" pill autocomplete="off" spellcheck="false"
+                <ltc-input size="large" pill autocomplete="off" spellcheck="false"
                     placeholder="${esc(hint)}">
-                    <sl-icon name="search" slot="prefix"></sl-icon>
-                    <sl-icon-button name="image" slot="suffix"
-                        label="${esc(L`Search by image`)}"
-                        data-click-action="pickImage"></sl-icon-button>
-                </sl-input>
+                    <ltc-icon name="search" data-slot="prefix"></ltc-icon>
+                    <ltc-button variant="icon" data-slot="suffix"
+                        aria-label="${esc(L`Search by image`)}"
+                        data-click-action="pickImage">
+                        <ltc-icon name="image"></ltc-icon>
+                    </ltc-button>
+                </ltc-input>
                 <cm-art-suggestion-menu></cm-art-suggestion-menu>
             </div>
-            <sl-button size="large" pill variant="primary" data-click-action="search">
+            <ltc-button size="large" pill color="primary" data-click-action="search">
                 ${L`Search`}
-            </sl-button>
-            <sl-tooltip content="${esc(stackHint)}">
-                <sl-button size="large" pill data-click-action="stack">
-                    <sl-icon name="layers" slot="prefix"></sl-icon>${L`Stack`}
-                </sl-button>
-            </sl-tooltip>
+            </ltc-button>
+            <ltc-tooltip content="${esc(stackHint)}">
+                <ltc-button size="large" pill data-click-action="stack">
+                    <ltc-icon name="layers" data-slot="prefix"></ltc-icon>${L`Stack`}
+                </ltc-button>
+            </ltc-tooltip>
             <input type="file" accept="image/*" hidden>`;
     }
 
@@ -72,8 +74,8 @@ export default class ArtSearchBar extends ReactiveComponent {
             stack: () => this.submit('cm-art-search-stack'),
             pickImage: () => this.fileInput.click()
         });
-        this.input.addEventListener('sl-input', suggest);
-        this.input.addEventListener('sl-blur', () => this.menu.close());
+        this.input.addEventListener('input', suggest);
+        this.input.control.addEventListener('blur', () => this.menu.close());
         this.input.addEventListener('keydown', event => this.onKeyDown(event));
         this.input.addEventListener('paste', event => this.onPaste(event));
         this.fileInput.addEventListener('change', () => this.chooseFile());

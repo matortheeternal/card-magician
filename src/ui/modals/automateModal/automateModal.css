@@ -11,20 +11,20 @@ cm-automate-modal {
 
     .script-warning {
         margin: 0;
-        padding: var(--sl-spacing-small) var(--sl-spacing-x-large);
-        background-color: var(--sl-color-warning-200);
-        color: var(--sl-color-warning-950);
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-x-large);
+        background-color: var(--ltc-color-warning-200);
+        color: var(--ltc-color-warning-950);
     }
 
     .script-controls {
-        padding: var(--sl-spacing-small) var(--sl-spacing-x-large) var(--sl-spacing-x-large);
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-x-large) var(--ltc-spacing-x-large);
     }
 
     .script-toolbar {
         display: flex;
         align-items: end;
         flex-wrap: wrap;
-        gap: var(--sl-spacing-x-small);
+        gap: var(--ltc-spacing-x-small);
     }
 
     .script-toolbar form-field {

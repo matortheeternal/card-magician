@@ -13,7 +13,7 @@ export default class UpdateNotice extends ReactiveComponent {
     }
 
     get alert() {
-        return this.querySelector('sl-alert');
+        return this.querySelector('ltc-alert');
     }
 
     get view() {
@@ -21,7 +21,7 @@ export default class UpdateNotice extends ReactiveComponent {
     }
 
     bind() {
-        this.on('sl-after-hide', event => {
+        this.on('ltc-after-hide', event => {
             if (event.target === this.alert) this.dismiss();
         });
     }
@@ -36,17 +36,33 @@ export default class UpdateNotice extends ReactiveComponent {
     }
 
     render() {
-        const surface = this.startup ? this.renderView() : this.renderAlert();
         const size = this.startup ? 'medium' : 'small';
-        surface.innerHTML = (
-            `<sl-icon slot="icon" name="download" aria-hidden="true"></sl-icon>
-            ${this.renderTitle()}
+        const body = (
+            `${this.renderTitle()}
             <p role="status">${this.message}</p>
             <footer>
                 ${this.renderPrimaryAction()}
-                <sl-button size="${size}"
-                    data-click-action="later">${L`Later`}</sl-button>
+                <ltc-button size="${size}"
+                    data-click-action="later">${L`Later`}</ltc-button>
             </footer>`
+        );
+        if (this.startup) {
+            const view = this.renderView();
+            view.innerHTML = (
+                `<ltc-icon name="download" aria-hidden="true"></ltc-icon>
+                ${body}`
+            );
+            return;
+        }
+        const alert = this.renderAlert();
+        const alertBody = alert.querySelector(':scope > [data-slot="body"]');
+        if (alertBody) {
+            alertBody.innerHTML = body;
+            return;
+        }
+        alert.innerHTML = (
+            `<ltc-icon data-slot="icon" name="download" aria-hidden="true"></ltc-icon>
+            ${body}`
         );
     }
 
@@ -58,7 +74,7 @@ export default class UpdateNotice extends ReactiveComponent {
 
     renderAlert() {
         if (!this.alert)
-            this.innerHTML = '<sl-alert variant="primary" closable open></sl-alert>';
+            this.innerHTML = '<ltc-alert color="primary" closable open></ltc-alert>';
         return this.alert;
     }
 
@@ -74,7 +90,7 @@ export default class UpdateNotice extends ReactiveComponent {
 
     renderAction(action, label) {
         const size = this.startup ? 'medium' : 'small';
-        return `<sl-button size="${size}" variant="primary"
-            data-click-action="${action}">${label}</sl-button>`;
+        return `<ltc-button size="${size}" color="primary"
+            data-click-action="${action}">${label}</ltc-button>`;
     }
 }

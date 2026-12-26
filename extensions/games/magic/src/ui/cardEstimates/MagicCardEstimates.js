@@ -9,7 +9,7 @@ const REFRESH_DELAY = SMOKE_TESTING ? 30 : 200;
 function buildHtml() {
     return (
         `<section aria-label="${L`Card estimates`}">
-            <sl-tooltip class="speed-tooltip" hoist hidden>
+            <ltc-tooltip class="speed-tooltip" hidden>
                 <div class="speed-estimate" tabindex="0">
                     <header>
                         <small>${L`Estimated Speed`}</small>
@@ -27,20 +27,20 @@ function buildHtml() {
                         <small>${L`Fast`}</small>
                     </div>
                 </div>
-            </sl-tooltip>
+            </ltc-tooltip>
             <div class="estimates-metrics" hidden>
-                <sl-tooltip class="win-rate-tooltip" hoist hidden>
+                <ltc-tooltip class="win-rate-tooltip" hidden>
                     <div class="estimate-metric" tabindex="0">
                         <small>${L`Estimated WR%`}</small>
                         <strong class="win-rate-value"></strong>
                     </div>
-                </sl-tooltip>
-                <sl-tooltip class="power-score-tooltip" hoist hidden>
+                </ltc-tooltip>
+                <ltc-tooltip class="power-score-tooltip" hidden>
                     <div class="estimate-metric" tabindex="0">
                         <small>${L`Power Score`}</small>
                         <strong class="power-score-value"></strong>
                     </div>
-                </sl-tooltip>
+                </ltc-tooltip>
             </div>
         </section>`
     );

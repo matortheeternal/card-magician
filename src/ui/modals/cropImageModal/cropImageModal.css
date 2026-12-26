@@ -1,7 +1,7 @@
 cm-crop-image-toolbox {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid var(--sl-input-border-color);
+    border-bottom: 1px solid var(--cm-field-border);
     font-size: 1.3em;
 }
 
@@ -11,7 +11,7 @@ cm-crop-image-toolbox {
     }
 
     cm-crop-image-modal {
-        sl-tab-group {
+        .crop-tabs {
             flex: 1;
         }
 
@@ -27,11 +27,11 @@ cm-crop-image-modal .modal-body {
     align-items: flex-start;
     justify-content: center;
     padding: 0 1em;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
 }
 
-cm-crop-image-toolbox sl-icon-button {
-    border: 1px solid var(--sl-input-border-color);
+cm-crop-image-toolbox ltc-button[variant="icon"] {
+    border: 1px solid var(--cm-field-border);
     border-bottom: none;
 }
 
@@ -96,7 +96,7 @@ cm-crop-image-modal .edge {
 
 cm-crop-image-modal .info-container {
     font-size: 0.825rem;
-    font-family: var(--sl-font-mono);
+    font-family: var(--ltc-font-mono);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -139,7 +139,7 @@ cm-crop-image-modal inline-input input {
 }
 
 cm-crop-image-modal .preview-container {
-    border: 1em solid var(--sl-input-border-color);
+    border: 1em solid var(--cm-field-border);
 }
 
 cm-crop-image-modal crop-image {

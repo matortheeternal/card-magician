@@ -7,7 +7,7 @@ cm-bulk-edit-modal {
 
     .bulk-form, .bulk-rows, .bulk-review {
         display: grid;
-        gap: var(--sl-spacing-small);
+        gap: var(--ltc-spacing-small);
         justify-items: start;
     }
 
@@ -28,11 +28,11 @@ cm-bulk-edit-modal {
     }
 
     .bulk-review h2 {
-        font-size: var(--sl-font-size-medium);
+        font-size: var(--ltc-font-size-medium);
     }
 
     .bulk-status:not(:empty) {
-        margin-top: var(--sl-spacing-medium);
+        margin-top: var(--ltc-spacing-medium);
     }
 
     .bulk-review ul {
@@ -43,17 +43,17 @@ cm-bulk-edit-modal {
         padding: 0;
         max-height: min(42vh, 22rem);
         overflow: auto;
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-border-radius-medium);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
     }
 
     .bulk-review li {
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-small);
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-small);
         overflow-wrap: anywhere;
     }
 
     .bulk-review li + li {
-        border-top: 1px solid var(--sl-input-border-color);
+        border-top: 1px solid var(--cm-field-border);
     }
 
     .modal-actions {

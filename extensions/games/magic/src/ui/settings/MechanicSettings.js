@@ -49,7 +49,7 @@ export default class MechanicSettings extends CardMagicianSettings {
 
     get fields() {
         return [
-            { id: 'name', label: L`Name`, eventKey: 'sl-change' },
+            { id: 'name', label: L`Name`, eventKey: 'change' },
             { id: 'kind', label: L`Mechanic type`, type: 'select',
                 options: Object.entries(kinds).map(([id, name]) => ({ id, name })) },
             { id: 'linkedCard', label: L`Linked card`, type: 'card-picker',
@@ -66,7 +66,7 @@ export default class MechanicSettings extends CardMagicianSettings {
     }
 
     get nameInput() {
-        return this.querySelector('form-field[field-id="name"] sl-input');
+        return this.querySelector('form-field[field-id="name"] ltc-input');
     }
 
     get removeButton() {
@@ -120,9 +120,7 @@ export default class MechanicSettings extends CardMagicianSettings {
         const entry = { kind: 'keywords', definition: { name: '', reminder: '' } };
         this.persist([...entriesFor(this.project), entry]);
         this.refreshList(entry);
-        const input = this.nameInput;
-        await input.updateComplete;
-        input.focus();
+        this.nameInput.focus();
     }
 
     async scan() {
@@ -204,7 +202,7 @@ export default class MechanicSettings extends CardMagicianSettings {
         const old = this.#selected;
         if (!name && !old) return;
         if (this.isDuplicateName(name)) return this.reportDuplicateName();
-        this.nameInput.setCustomValidity('');
+        this.nameInput.control.setCustomValidity('');
         const entry = buildDraftEntry(this.model.draft, name, old);
         this.persist(this.entriesWithSaved(old, entry));
         this.updateSavedEntry(old, entry);
@@ -224,8 +222,8 @@ export default class MechanicSettings extends CardMagicianSettings {
 
     reportDuplicateName() {
         const message = L`A mechanic with this name is already configured.`;
-        this.nameInput.setCustomValidity(message);
-        this.nameInput.reportValidity();
+        this.nameInput.control.setCustomValidity(message);
+        this.nameInput.control.reportValidity();
     }
 
     entriesWithSaved(old, entry) {

@@ -1,8 +1,8 @@
 cm-title-bar {
     /* Its children share the workspace grid with the tab group's navigation. */
     display: contents;
-    color: var(--sl-input-label-color);
-    background: var(--sl-color-neutral-0);
+    color: var(--cm-text);
+    background: var(--ltc-color-neutral-0);
     user-select: none;
     -webkit-user-select: none;
 
@@ -15,8 +15,8 @@ cm-title-bar {
         grid-row: 1;
         display: flex;
         align-items: center;
-        border-bottom: 1px solid var(--sl-input-border-color);
-        background: var(--sl-color-neutral-0);
+        border-bottom: 1px solid var(--cm-field-border);
+        background: var(--ltc-color-neutral-0);
         z-index: 2;
     }
 
@@ -29,11 +29,7 @@ cm-title-bar {
         justify-content: end;
     }
 
-    sl-button {
-        --sl-input-border-width: 0px;
-    }
-
-    sl-button::part(base) {
+    ltc-button > button {
         border: none;
         border-radius: 0;
     }
@@ -47,22 +43,22 @@ cm-title-bar {
             margin-right: 5em;
         }
 
-        > sl-button::part(base) {
-            background-color: var(--sl-color-primary-50);
-            color: var(--sl-color-primary-700);
+        > ltc-button > button {
+            background-color: var(--ltc-color-primary-50);
+            color: var(--ltc-color-primary-700);
         }
     }
 
-    sl-icon {
+    ltc-icon {
         font-size: 1.5em;
         margin-inline: 0;
 
         &[name="discord"] {
-            color: var(--sl-color-blue-500);
+            color: var(--ltc-color-blue-500);
         }
 
         &[name="heart"] {
-            color: var(--sl-color-pink-500);
+            color: var(--ltc-color-pink-500);
         }
     }
 
@@ -72,11 +68,11 @@ cm-title-bar {
         }
     }
 
-    .errors-button sl-icon {
-        color: var(--sl-color-danger-600);
+    .errors-button ltc-icon {
+        color: var(--ltc-color-danger-600);
 
         &[name="check-circle"] {
-            color: var(--sl-color-success-600);
+            color: var(--ltc-color-success-600);
         }
     }
 }

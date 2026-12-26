@@ -1,13 +1,17 @@
 cm-image-select {
-    font-family: var(--sl-font-sans);
-    color: var(--sl-input-label-color);
-    margin-top: var(--sl-spacing-3x-small);
+    font-family: var(--ltc-font-sans);
+    color: var(--ltc-color-neutral-700);
+    margin-top: var(--ltc-spacing-3x-small);
     display: flex;
     flex-direction: column;
 }
 
-cm-image-select sl-card {
-    --padding: 0;
+cm-image-select ltc-card {
+    --ltc-card-padding: 0;
+    --ltc-card-background: var(--cm-field-surface);
+    --ltc-card-box-shadow: var(--ltc-shadow-x-small);
+    --ltc-card-border-width: 1px;
+    --ltc-card-border-color: var(--cm-field-border);
     user-select: none;
     -webkit-user-select: none;
     position: relative;
@@ -15,20 +19,14 @@ cm-image-select sl-card {
     transition: background-color 0.2s, border-color 0.2s;
 }
 
-cm-image-select sl-card::part(base) {
-    background-color: var(--sl-input-background-color);
-    box-shadow: var(--sl-shadow-x-small);
-    border: solid var(--sl-input-border-width) var(--sl-input-border-color);
-}
-
-cm-image-select sl-card.dragover {
-    border: 2px dashed var(--sl-color-primary-600);
-    background-color: var(--sl-color-primary-50);
+cm-image-select ltc-card.dragover {
+    border: 2px dashed var(--ltc-color-primary-600);
+    background-color: var(--ltc-color-primary-50);
 }
 
 cm-image-select > label {
-    margin-bottom: var(--sl-spacing-3x-small);
-    font-size: var(--sl-input-label-font-size-small);
+    margin-bottom: var(--ltc-spacing-3x-small);
+    font-size: var(--ltc-font-size-small);
 }
 
 cm-image-select .upload-prompt {
@@ -40,24 +38,24 @@ cm-image-select .upload-prompt button {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: var(--sl-spacing-large) var(--sl-spacing-small);
+    padding: var(--ltc-spacing-large) var(--ltc-spacing-small);
     border: none;
-    border-radius: var(--sl-input-border-radius-medium);
+    border-radius: var(--ltc-border-radius-medium);
     background: none;
-    color: var(--sl-color-neutral-700);
+    color: var(--ltc-color-neutral-700);
     font: inherit;
     cursor: pointer;
 }
 
 cm-image-select .upload-prompt button:is(:hover, :focus-visible) {
-    background-color: var(--sl-color-neutral-100);
+    background-color: var(--ltc-color-neutral-100);
 }
 
 cm-image-select .preview {
-    padding: var(--sl-spacing-large);
+    padding: var(--ltc-spacing-large);
 }
 
-cm-image-select .upload-prompt sl-icon {
+cm-image-select .upload-prompt ltc-icon {
     font-size: 4em;
 }
 
@@ -66,7 +64,7 @@ cm-image-select .preview-container {
     width: fit-content;
     height: fit-content;
     margin: auto;
-    border-radius: var(--sl-border-radius-medium);
+    border-radius: var(--ltc-border-radius-medium);
     overflow: hidden;
     cursor: pointer;
 }
@@ -99,20 +97,20 @@ cm-image-select .actions {
     right: 0;
 }
 
-cm-image-select .actions sl-icon-button {
+cm-image-select .actions ltc-button[variant="icon"] {
     cursor: pointer;
 }
 
-cm-image-select sl-icon-button::part(base) {
-    padding: var(--sl-spacing-2x-small);
+cm-image-select ltc-button[variant="icon"] > button {
+    padding: var(--ltc-spacing-2x-small);
 }
 
-cm-image-select .crop-btn::part(base) {
-    color: var(--sl-color-primary-600);
+cm-image-select .crop-btn > button {
+    color: var(--ltc-color-primary-600);
 }
 
-cm-image-select .clear-btn::part(base) {
-    color: var(--sl-color-danger-600);
+cm-image-select .clear-btn > button {
+    color: var(--ltc-color-danger-600);
 }
 
 cm-image-select img.popout-preview {
@@ -126,6 +124,6 @@ cm-image-select img.popout-preview {
     mask-mode: luminance;
 }
 
-cm-image-select .popout-btn::part(base) {
-    color: var(--sl-color-primary-600);
+cm-image-select .popout-btn > button {
+    color: var(--ltc-color-primary-600);
 }

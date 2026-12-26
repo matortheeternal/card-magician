@@ -31,7 +31,6 @@ function loadApplication(environment) {
     const script = document.createElement('script');
     script.type = 'module';
     script.src = '/js/main.js';
-    script.dataset.shoelace = '/shoelace';
     document.body.append(script);
 }
 

@@ -41,7 +41,7 @@ export default class ExtensionTabs extends ReactiveComponent {
 
     renderTab(name, label) {
         const active = name === this.model.activeTab ? 'active' : '';
-        return `<sl-tab slot="nav" panel="${name}" ${active}>${label}</sl-tab>`;
+        return `<ltc-tab value="${name}" ${active}>${label}</ltc-tab>`;
     }
 
     renderTabNav() {
@@ -55,20 +55,26 @@ export default class ExtensionTabs extends ReactiveComponent {
     }
 
     render() {
+        this.setAttribute('ltc-scope', '');
+        const active = name => name === this.model.activeTab ? 'active' : '';
         this.innerHTML = (
-            `<sl-tab-group>
+            `<ltc-tabs publish="extension-details">
                 ${this.renderTabNav()}
-                <sl-tab-panel name="overview">${this.model.overview}</sl-tab-panel>
-                <sl-tab-panel name="dependencies">
+            </ltc-tabs>
+            <ltc-router subscribe="extension-details">
+                <ltc-view value="overview" ${active('overview')}>
+                    ${this.model.overview}
+                </ltc-view>
+                <ltc-view value="dependencies" ${active('dependencies')}>
                     <cm-extension-dependencies></cm-extension-dependencies>
-                </sl-tab-panel>
-                <sl-tab-panel name="dependents">
+                </ltc-view>
+                <ltc-view value="dependents" ${active('dependents')}>
                     <cm-extension-dependents></cm-extension-dependents>
-                </sl-tab-panel>
-                <sl-tab-panel name="versions">
+                </ltc-view>
+                <ltc-view value="versions" ${active('versions')}>
                     <cm-extension-versions></cm-extension-versions>
-                </sl-tab-panel>
-            </sl-tab-group>`
+                </ltc-view>
+            </ltc-router>`
         );
         this.fillPanels();
     }

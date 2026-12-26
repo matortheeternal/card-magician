@@ -3,22 +3,22 @@ cm-start-screen {
     grid-template-columns: 15rem minmax(0, 1fr);
     width: 100%;
     height: 100%;
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
 
     > aside {
         display: flex;
         flex-direction: column;
-        gap: var(--sl-spacing-large);
-        padding: var(--sl-spacing-large) var(--sl-spacing-small);
-        border-right: 1px solid var(--sl-input-border-color);
-        background: var(--sl-color-neutral-50);
+        gap: var(--ltc-spacing-large);
+        padding: var(--ltc-spacing-large) var(--ltc-spacing-small);
+        border-right: 1px solid var(--cm-field-border);
+        background: var(--ltc-color-neutral-50);
 
         > header {
             display: grid;
             grid-template-columns: 2.5rem minmax(0, 1fr);
-            column-gap: var(--sl-spacing-small);
+            column-gap: var(--ltc-spacing-small);
             align-items: center;
-            padding: 0 var(--sl-spacing-x-small);
+            padding: 0 var(--ltc-spacing-x-small);
 
             > img {
                 grid-row: span 2;
@@ -32,7 +32,7 @@ cm-start-screen {
         min-height: 0;
 
         &:not(:has(> :is(cm-project-select, cm-extension-settings))) {
-            padding: var(--sl-spacing-large);
+            padding: var(--ltc-spacing-large);
         }
 
         > * {
@@ -48,7 +48,7 @@ cm-start-screen {
 
     > aside {
         border-right: none;
-        border-bottom: 1px solid var(--sl-input-border-color);
+        border-bottom: 1px solid var(--cm-field-border);
     }
 }
 

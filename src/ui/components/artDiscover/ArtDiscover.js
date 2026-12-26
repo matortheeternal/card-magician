@@ -44,7 +44,7 @@ export default class ArtDiscover extends ReactiveComponent {
     get details() { return this.querySelector('cm-art-result-details'); }
     get emptyState() { return this.querySelector('.art-empty'); }
     get emptyMessage() { return this.emptyState.querySelector('p'); }
-    get settingsButton() { return this.emptyState.querySelector('sl-button'); }
+    get settingsButton() { return this.emptyState.querySelector('ltc-button'); }
     get loader() { return this.querySelector('.art-loading'); }
     get statusBar() { return this.querySelector('.status-bar'); }
     get statusText() { return this.querySelector('.art-status'); }
@@ -72,20 +72,21 @@ export default class ArtDiscover extends ReactiveComponent {
                         <cm-art-discover-filters></cm-art-discover-filters>
                     </div>
                 </header>
-                <sl-spinner class="art-loading" hidden></sl-spinner>
+                <ltc-icon library="core" name="spinner"
+                    class="art-loading" hidden></ltc-icon>
                 <cm-art-discover-intro></cm-art-discover-intro>
                 <div class="art-empty" hidden>
                     <p class="text-muted"></p>
-                    <sl-button size="small" data-click-action="openSettings">
+                    <ltc-button size="small" data-click-action="openSettings">
                         ${L`Art library settings`}
-                    </sl-button>
+                    </ltc-button>
                 </div>
                 <cm-art-grid hidden></cm-art-grid>
                 <cm-art-artist-list hidden></cm-art-artist-list>
                 <footer class="status-bar" hidden>
                     <span class="art-status"></span>
-                    <sl-button size="small" variant="text" data-click-action="loadMore"
-                        hidden>${L`Load more`}</sl-button>
+                    <ltc-button size="small" variant="text" data-click-action="loadMore"
+                        hidden>${L`Load more`}</ltc-button>
                 </footer>
             </section>
             <cm-art-result-details hidden></cm-art-result-details>

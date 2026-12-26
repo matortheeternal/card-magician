@@ -1,9 +1,15 @@
 cm-errors-dropdown {
     .dropdown {
         position: relative;
-        background: var(--sl-color-neutral-0);
-        border: 1px solid var(--sl-color-neutral-300);
-        border-radius: var(--sl-border-radius-small);
+        background: var(--ltc-color-neutral-0);
+        border: 1px solid var(--ltc-color-neutral-300);
+        border-radius: var(--ltc-border-radius-small);
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--ltc-color-neutral-200);
+        }
 
         div.actions {
             display: flex;
@@ -12,23 +18,20 @@ cm-errors-dropdown {
         }
     }
 
-    sl-tab-group::part(tabs) {
+    ltc-tabs {
+        --ltc-tabs-track-width: 0;
         align-items: center;
     }
 
-    sl-tab::part(base) {
-        padding: var(--sl-spacing-x-small) var(--sl-spacing-medium);
+    ltc-tab {
+        padding: var(--ltc-spacing-x-small) var(--ltc-spacing-medium);
     }
 
-    sl-tab-panel {
+    ltc-view {
         min-width: 23.5em;
         max-width: 23.5em;
         max-height: 80vh;
         overflow-y: auto;
-
-        &::part(base) {
-            padding: 0;
-        }
 
         .no-content-prompt {
             position: static;
@@ -36,7 +39,7 @@ cm-errors-dropdown {
         }
 
         .no-content-prompt h2 {
-            font-size: var(--sl-font-size-x-large);
+            font-size: var(--ltc-font-size-x-large);
         }
     }
 }

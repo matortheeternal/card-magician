@@ -18,8 +18,8 @@ export default class TitleBar extends ReactiveComponent {
             joinDiscord: () => platform.openUrl('https://discord.gg/abAeJKNhKt'),
             openKofi: () => platform.openUrl('https://ko-fi.com/mator')
         });
-        this.addEventListener('sl-hide', event => this.onMenuHide(event));
-        this.addEventListener('sl-show', event => this.onMenuShow(event));
+        this.addEventListener('ltc-hide', event => this.onMenuHide(event));
+        this.addEventListener('ltc-show', event => this.onMenuShow(event));
         this.addEventListener('trigger-enter', event => this.onTriggerEnter(event));
     }
 
@@ -40,24 +40,24 @@ export default class TitleBar extends ReactiveComponent {
             `<div class="menus-container"></div>
             <div class="actions-container">
                 <cm-errors-dropdown></cm-errors-dropdown>
-                <sl-button
+                <ltc-button
                     size="small"
                     class="discord-button"
                     title="${L`Join the Discord!`}"
                     data-click-action="joinDiscord"
                 >
-                    <sl-icon slot="prefix" name="discord"></sl-icon>
+                    <ltc-icon data-slot="prefix" name="discord"></ltc-icon>
                     <span class="button-label">${L`Join the Discord!`}</span>
-                </sl-button>
-                <sl-button
+                </ltc-button>
+                <ltc-button
                     size="small"
                     class="support-button"
                     title="${L`Support this project`}"
                     data-click-action="openKofi"
                 >
-                    <sl-icon slot="prefix" name="heart"></sl-icon>
+                    <ltc-icon data-slot="prefix" name="heart"></ltc-icon>
                     <span class="button-label">${L`Support this project`}</span>
-                </sl-button>
+                </ltc-button>
             </div>`
         );
         this.renderMenus();
@@ -79,7 +79,7 @@ export default class TitleBar extends ReactiveComponent {
     }
 
     onTriggerEnter(event) {
-        const menu = event.detail.closest('sl-dropdown');
+        const menu = event.detail.closest('ltc-dropdown');
         if (!this.openMenu || this.openMenu === menu) return;
         this.openMenu.hide();
         menu.show();

@@ -4,7 +4,7 @@ import { getActiveModal, openModal } from './ui/modals/modalManager.js';
 import * as progress from './ui/systems/progressSystem.js';
 
 const exitManager = new ExitManager(code => platform.terminateApp(code), error => {
-    const bar = getActiveModal()?.querySelector('sl-progress-bar');
+    const bar = getActiveModal()?.querySelector('ltc-progress-bar');
     if (bar) bar.indeterminate = false;
     progress.onError(error);
     log('state').error('Unable to save changes before exiting.', error);
@@ -13,7 +13,7 @@ const exitManager = new ExitManager(code => platform.terminateApp(code), error =
     const L = localize('application-exit');
     openModal('cm-progress-modal', { title: L`Closing Card Magician` });
     progress.setStatus(L`Saving pending changes…`);
-    const bar = getActiveModal()?.querySelector('sl-progress-bar');
+    const bar = getActiveModal()?.querySelector('ltc-progress-bar');
     if (bar) bar.indeterminate = true;
     await new Promise(resolve => {
         requestAnimationFrame(() => requestAnimationFrame(resolve));

@@ -77,9 +77,9 @@ export default class PoolEntry extends ReactiveComponent {
                 <form-field field-id="weight"></form-field>
                 <div class="computed-weight"></div>
             </div>
-            <sl-tooltip content="${L`Remove`}">
-                <sl-icon name="trash" data-click-action="removeEntry"></sl-icon>
-            </sl-tooltip>`
+            <ltc-tooltip content="${L`Remove`}">
+                <ltc-icon name="trash" data-click-action="removeEntry"></ltc-icon>
+            </ltc-tooltip>`
         );
     }
 }

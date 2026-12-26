@@ -10,14 +10,14 @@ cm-inline-input input {
     padding: 0;
     margin: 0;
     font: inherit;
-    color: var(--sl-color-primary-700);
-    border-bottom: 1px solid var(--sl-input-border-color);
+    color: var(--ltc-color-primary-700);
+    border-bottom: 1px solid var(--cm-field-border);
     background: none;
 }
 
 cm-inline-input input:focus {
     outline: none;
-    background: var(--sl-input-background-color-focus);
+    background: var(--cm-field-surface);
 }
 
 cm-inline-input .mirror {

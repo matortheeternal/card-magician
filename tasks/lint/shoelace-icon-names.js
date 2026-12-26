@@ -1,7 +1,10 @@
 import { shoelaceIcons } from '../dev/shoelaceIcons.js';
 
 const copiedIcons = new Set(shoelaceIcons);
-const iconMarkupPattern = /<sl-icon(?:-button)?\b[^>]*?\bname="([^"]*)"/g;
+const iconMarkupPattern = new RegExp(
+    '<ltc-icon\\b(?![^>]*\\blibrary="(?!default")[^"]*")[^>]*?\\bname="([^"]*)"',
+    'g'
+);
 const iconReceiverPattern = /icon/i;
 const iconAttributeReceiverPattern = /icon|button/i;
 const expressionPlaceholder = '${}';
@@ -42,6 +45,20 @@ function receiverName(node) {
     return node.property.name;
 }
 
+function hasCustomLibrary(object, scope) {
+    if (object.type !== 'Identifier') return false;
+    const variable = findVariable(scope, object.name);
+    if (!variable) return false;
+    return variable.references.some(ref => {
+        const member = ref.identifier.parent;
+        const assign = member?.parent;
+        if (!isPropertyNamed(member, 'library')) return false;
+        if (assign?.type !== 'AssignmentExpression' || assign.left !== member)
+            return false;
+        return assign.right.type === 'Literal' && assign.right.value !== 'default';
+    });
+}
+
 function isPropertyNamed(node, name) {
     return node.type === 'MemberExpression'
         && !node.computed
@@ -52,7 +69,7 @@ function isIconElementCreation(node) {
     return node?.type === 'CallExpression'
         && isPropertyNamed(node.callee, 'createElement')
         && node.arguments[0]?.type === 'Literal'
-        && String(node.arguments[0].value).startsWith('sl-icon');
+        && String(node.arguments[0].value) === 'ltc-icon';
 }
 
 function isObjectAssignToIcon(node) {
@@ -81,7 +98,7 @@ export default {
         type: 'problem',
         schema: [],
         messages: {
-            missing: 'Shoelace icon "{{name}}" is not copied by the build. '
+            missing: 'Icon "{{name}}" is not copied by the build. '
                 + 'Add it to tasks/dev/shoelaceIcons.js.'
         }
     },
@@ -116,6 +133,8 @@ export default {
             AssignmentExpression(node) {
                 if (!isPropertyNamed(node.left, 'name')) return;
                 if (!iconReceiverPattern.test(receiverName(node.left.object))) return;
+                const scope = context.sourceCode.getScope(node);
+                if (hasCustomLibrary(node.left.object, scope)) return;
                 checkValue(node.right);
             },
             CallExpression(node) {

@@ -1,5 +1,5 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
+import { escapeHTML } from '../../../shared/htmlUtils.js';
 import { filterExtensions } from '../../../domain/extensions/extensionMetadata.js';
 import { buildExtensionTree, extensionNodeKey }
     from '../../../domain/extensions/extensionTree.js';
@@ -26,13 +26,13 @@ export default class ExtensionResults extends ReactiveComponent {
     }
 
     bind() {
-        this.on('sl-selection-change', event => {
+        this.on('ltc-selection-change', event => {
             this.selectItem(event.detail.selection[0]);
         });
-        this.on('sl-expand', event => {
+        this.on('ltc-expand', event => {
             this.expanded.add(event.target.dataset.nodeKey);
         });
-        this.on('sl-collapse', event => {
+        this.on('ltc-collapse', event => {
             this.expanded.delete(event.target.dataset.nodeKey);
         });
     }
@@ -94,48 +94,47 @@ export default class ExtensionResults extends ReactiveComponent {
     renderBadges(row) {
         const badges = [];
         for (const { variant, label } of extensionBadges(row))
-            badges.push(`<sl-badge variant="${variant}">${label()}</sl-badge>`);
+            badges.push(`<ltc-badge color="${variant}">${label()}</ltc-badge>`);
         return badges.join('');
     }
 
-    renderLeaf(node) {
+    createLeaf(node) {
         const { row } = node;
+        const item = document.createElement('ltc-tree-item');
+        item.selected = node.key === this.selectedKey;
+        item.value = row.id;
+        item.dataset.nodeKey = node.key;
+        item.dataset.extensionId = row.id;
+        item.title = row.id;
         const title = extensionTitle(row, node.segment);
-        const selected = node.key === this.selectedKey ? 'selected' : '';
-        return (
-            `<sl-tree-item ${selected} data-node-key="${esc(node.key)}"
-                data-extension-id="${esc(row.id)}" title="${esc(row.id)}">
-                <span>${escapeHTML(title)}</span>
-                ${this.renderBadges(row)}
-            </sl-tree-item>`
-        );
+        item.innerHTML = `<span>${escapeHTML(title)}</span>${this.renderBadges(row)}`;
+        return item;
     }
 
-    renderBranch(node, label) {
-        const expanded = this.isExpanded(node) ? 'expanded' : '';
-        const children = node.sortedChildren.map(child => this.renderNode(child));
-        return (
-            `<sl-tree-item ${expanded} data-node-key="${esc(node.key)}">
-                <span>${escapeHTML(label)}</span>
-                <small class="text-muted">${node.count}</small>
-                ${children.join('')}
-            </sl-tree-item>`
-        );
+    appendBranch(parent, node, label) {
+        const item = document.createElement('ltc-tree-item');
+        item.expanded = this.isExpanded(node);
+        item.dataset.nodeKey = node.key;
+        item.innerHTML = `<span>${escapeHTML(label)}</span>`
+            + `<small class="text-muted">${node.count}</small>`;
+        parent.append(item);
+        for (const child of node.sortedChildren) this.appendNode(item, child);
     }
 
-    renderNode(node, label = node.segment) {
-        if (node.hasChildren) return this.renderBranch(node, label);
-        return this.renderLeaf(node);
+    appendNode(parent, node, label = node.segment) {
+        if (node.hasChildren) return this.appendBranch(parent, node, label);
+        parent.append(this.createLeaf(node));
     }
 
     renderTree(rows) {
+        const tree = document.createElement('ltc-tree');
+        tree.selectionMode = 'leaf';
+        this.resultsContainer.replaceChildren(tree);
         const roots = buildExtensionTree(rows);
-        const items = [];
         for (const [type, label] of extensionTypeLabels()) {
             if (!roots.has(type)) continue;
-            items.push(this.renderBranch(roots.get(type), label));
+            this.appendBranch(tree, roots.get(type), label);
         }
-        return `<sl-tree selection="leaf">${items.join('')}</sl-tree>`;
     }
 
     renderEmptyPrompt() {
@@ -149,9 +148,8 @@ export default class ExtensionResults extends ReactiveComponent {
     renderResults() {
         const rows = this.visibleRows;
         this.reconcileSelection(rows);
-        this.resultsContainer.innerHTML = rows.length
-            ? this.renderTree(rows)
-            : this.renderEmptyPrompt();
+        if (rows.length) this.renderTree(rows);
+        if (!rows.length) this.resultsContainer.innerHTML = this.renderEmptyPrompt();
         this.emit('extension-results-changed', {
             count: rows.length, total: this.sourceRows.length
         });
@@ -161,8 +159,10 @@ export default class ExtensionResults extends ReactiveComponent {
         this.innerHTML = '<div class="results"></div>';
     }
 
-    selectItem(item) {
-        const id = item?.dataset.extensionId;
+    selectItem(idOrItem) {
+        const id = typeof idOrItem === 'string'
+            ? idOrItem
+            : idOrItem?.dataset?.extensionId;
         const row = this.visibleRows.find(entry => entry.id === id);
         if (!row) return;
         this.setSelection(row);

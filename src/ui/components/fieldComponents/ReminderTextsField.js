@@ -32,6 +32,11 @@ const FORM_OPTIONS = {
 };
 let showDifferences = true;
 
+function setButtonLabel(button, label) {
+    const body = button.querySelector(':scope > button > [data-slot="body"]') ?? button;
+    body.textContent = label;
+}
+
 export default class ReminderTextsField extends FieldComponent {
     static tagName = 'cm-reminder-texts';
     eventKey = 'cm-reminders-change';
@@ -40,8 +45,8 @@ export default class ReminderTextsField extends FieldComponent {
     static matches(field) { return field.type === 'reminder-texts'; }
 
     get list() { return this.querySelector('.reminder-rows'); }
-    get dialog() { return this.querySelector('sl-dialog'); }
-    get operation() { return this.dialog.querySelector('sl-select'); }
+    get dialog() { return this.querySelector('ltc-dialog'); }
+    get operation() { return this.dialog.querySelector('ltc-select'); }
     get replaceDiff() { return this.dialog.querySelector('.replace-diff'); }
     get diffButton() {
         return this.querySelector('[data-click-action="toggleDifferences"]');
@@ -67,7 +72,7 @@ export default class ReminderTextsField extends FieldComponent {
             cancel: () => this.dialog.hide(),
             apply: () => this.applyRemoval()
         });
-        this.on('sl-change', event => {
+        this.on('change', event => {
             if (this.list.contains(event.target)) this.commit();
             if (event.target === this.operation) this.updateReplaceDiff();
         });
@@ -185,8 +190,9 @@ export default class ReminderTextsField extends FieldComponent {
     refreshHighlights() {
         const rows = [...this.list.children];
         this.diffButton.hidden = rows.length < 2;
-        this.diffButton.textContent = showDifferences
-            ? L`Hide differences` : L`Show differences`;
+        setButtonLabel(
+            this.diffButton, showDifferences ? L`Hide differences` : L`Show differences`
+        );
         this.diffButton.setAttribute('aria-pressed', String(showDifferences));
         const seen = [];
         for (const row of rows) {
@@ -198,17 +204,12 @@ export default class ReminderTextsField extends FieldComponent {
     }
 
     populateSelect(select, options, value, fallback) {
-        select.replaceChildren();
-        for (const [id, label] of Object.entries(options))
-            this.addOption(select, id, label);
+        const items = Object.entries(options).map(([id, label]) => ({ id, label }));
+        const render = (element, item) => Object.assign(element, {
+            value: item.id, textContent: item.label
+        });
+        select.provision({ items, render });
         select.value = Object.hasOwn(options, value) ? value : fallback;
-    }
-
-    addOption(select, value, label) {
-        const option = document.createElement('sl-option');
-        option.value = value;
-        option.textContent = label;
-        select.append(option);
     }
 
     commit() {
@@ -223,13 +224,8 @@ export default class ReminderTextsField extends FieldComponent {
         emit(this, this.eventKey, values);
     }
 
-    reminderText(row) {
-        return row.querySelector(':scope > p');
-    }
-
-    rowText(row) {
-        return row.dataset.text ?? this.reminderText(row).textContent;
-    }
+    reminderText(row) { return row.querySelector(':scope > p'); }
+    rowText(row) { return row.dataset.text ?? this.reminderText(row).textContent; }
 
     replacementsFor(row) {
         const text = this.rowText(row);
@@ -253,9 +249,10 @@ export default class ReminderTextsField extends FieldComponent {
             return;
         }
         this.prepareDialog(row, text, 'remove');
-        this.addOption(this.operation, 'keep', L`Leave card text as written`);
-        this.addOption(this.operation, 'delete', L`Delete matching reminders from cards`);
-        this.operation.value = 'keep';
+        this.populateSelect(this.operation, {
+            keep: L`Leave card text as written`,
+            delete: L`Delete matching reminders from cards`
+        }, 'keep', 'keep');
         this.dialog.show();
     }
 
@@ -263,9 +260,10 @@ export default class ReminderTextsField extends FieldComponent {
         const alternatives = this.replacementsFor(row);
         if (!alternatives.length) return;
         this.prepareDialog(row, this.rowText(row), 'replace', alternatives);
-        alternatives.forEach((text, index) =>
-            this.addOption(this.operation, String(index), text));
-        this.operation.value = '0';
+        const options = Object.fromEntries(
+            alternatives.map((text, index) => [String(index), text])
+        );
+        this.populateSelect(this.operation, options, '0', '0');
         this.updateReplaceDiff();
         this.dialog.show();
     }
@@ -286,11 +284,10 @@ export default class ReminderTextsField extends FieldComponent {
         const replacing = mode === 'replace';
         const label = replacing ? L`Replace reminder` : L`Remove reminder`;
         this.dialog.label = label;
-        this.applyButton.textContent = label;
-        this.applyButton.variant = replacing ? 'primary' : 'danger';
+        setButtonLabel(this.applyButton, label);
+        this.applyButton.color = replacing ? 'primary' : 'danger';
         this.operation.label = replacing ? L`Replacement reminder`
             : L`Matching reminder text on cards`;
-        this.operation.replaceChildren();
         this.replaceDiff.hidden = true;
     }
 

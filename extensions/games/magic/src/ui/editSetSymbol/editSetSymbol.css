@@ -1,19 +1,19 @@
 cm-edit-set-symbol {
     > label {
-        font-size: var(--sl-font-size-small);
-        margin-top: var(--sl-spacing-x-small);
+        font-size: var(--ltc-font-size-small);
+        margin-top: var(--ltc-spacing-x-small);
         display: block;
     }
 
     > .symbols-container {
         display: flex;
         flex-wrap: wrap;
-        border: 1px solid var(--sl-input-border-color);
-        border-radius: var(--sl-input-border-radius-small);
-        padding: var(--sl-spacing-2x-small);
-        margin-top: var(--sl-spacing-3x-small);
-        gap: var(--sl-spacing-small);
-        background: var(--sl-input-background-color);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
+        padding: var(--ltc-spacing-2x-small);
+        margin-top: var(--ltc-spacing-3x-small);
+        gap: var(--ltc-spacing-small);
+        background: var(--cm-field-surface);
     }
 
     .set-icon {
@@ -25,7 +25,7 @@ cm-edit-set-symbol {
     > .actions {
         display: flex;
         justify-content: end;
-        margin: var(--sl-spacing-x-small) 0;
-        gap: var(--sl-spacing-x-small);
+        margin: var(--ltc-spacing-x-small) 0;
+        gap: var(--ltc-spacing-x-small);
     }
 }

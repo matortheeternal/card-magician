@@ -20,10 +20,11 @@ function renderArtist({ name, matches, samples }) {
         <header>
             <strong>${escapeHTML(name)}</strong>
             <small class="text-muted">${matchCountLabel(matches)}</small>
-            <sl-button size="small" pill data-click-action="searchArtist"
+            <ltc-button size="small" pill data-click-action="searchArtist"
                 data-artist="${esc(name)}">
-                <sl-icon name="search" slot="prefix"></sl-icon>${L`Search their work`}
-            </sl-button>
+                <ltc-icon name="search" data-slot="prefix"></ltc-icon>
+                ${L`Search their work`}
+            </ltc-button>
         </header>
         <div class="art-samples">${samples.map(renderSample).join('')}</div>
     </li>`;

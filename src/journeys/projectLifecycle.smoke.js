@@ -21,12 +21,12 @@ function nextEvent(target, eventName) {
 
 function typeInto(input, value) {
     input.value = value;
-    input.dispatchEvent(new Event('sl-input', { bubbles: true, composed: true }));
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
 }
 
 function findMenuItem(menuId, label) {
     const items = document.querySelectorAll(
-        `title-bar-menu[data-menu-id="${menuId}"] sl-menu-item`
+        `title-bar-menu[data-menu-id="${menuId}"] ltc-menu-item`
     );
     return [...items].find(item => {
         return item.querySelector('.menu-item > div')?.textContent.trim() === label;
@@ -35,7 +35,6 @@ function findMenuItem(menuId, label) {
 
 async function dismissUpdateNotice(notice) {
     const later = notice.querySelector('[data-click-action="later"]');
-    await later.updateComplete;
     later.click();
     await eventually(() => !notice.isConnected);
 }
@@ -59,12 +58,10 @@ async function verifyStartScreenUpdateNotices() {
         expect(application.alert).toBeNull();
         expect(download).not.toHaveBeenCalled();
         const install = application.querySelector('[data-click-action="install"]');
-        await install.updateComplete;
         install.click();
         const restartButton = await eventually(() => {
             return application.querySelector('[data-click-action="restart"]');
         });
-        await restartButton.updateComplete;
         expect(download).toHaveBeenCalledTimes(1);
         restartButton.click();
         expect(restart).toHaveBeenCalledTimes(1);
@@ -88,7 +85,6 @@ async function createProjectFromStartScreen(folder) {
     typeInto(fields.nameInput, PROJECT_NAME);
     fields.setFolder(folder);
     expect(form.gameSelect.selectedGameId).toBe('magic');
-    await form.createButton.updateComplete;
     const loaded = nextEvent(document.body, 'cm-loaded');
     form.createButton.click();
     await loaded;
@@ -102,7 +98,6 @@ async function exportAll() {
 async function cancelImageExport() {
     const exportRun = executeAction('run-exporter', 'CardImagesExporter');
     const button = getActiveModal().querySelector('[data-click-action="cancel"]');
-    await button.updateComplete;
     button.click();
     await exportRun;
     expect(getActiveModal()).toBeNull();

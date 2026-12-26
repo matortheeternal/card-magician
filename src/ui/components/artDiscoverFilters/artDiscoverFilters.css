@@ -2,13 +2,13 @@ cm-art-discover-filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
 
-    > sl-select {
+    > ltc-select {
         width: 12rem;
     }
 
-    sl-menu-item small {
-        margin-inline-start: var(--sl-spacing-large);
+    ltc-menu-item small {
+        margin-inline-start: var(--ltc-spacing-large);
     }
 }

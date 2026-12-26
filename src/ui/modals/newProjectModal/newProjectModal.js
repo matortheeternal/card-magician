@@ -55,10 +55,10 @@ export default class NewProjectModal extends Modal {
     renderActions() {
         const confirmLabel = this.data.confirmLabel ?? L`Create`;
         return (
-            `<sl-button variant="primary" data-click-action="create" disabled>
+            `<ltc-button color="primary" data-click-action="create" disabled>
                 ${confirmLabel}
-            </sl-button>
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>`
+            </ltc-button>
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>`
         );
     }
 }

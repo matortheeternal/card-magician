@@ -254,7 +254,7 @@ describe('Card editing', () => {
            expect(first.dropdown.nextElementSibling).toBe(first.helpText);
            expect(first.helpText.textContent).toContain('Line 1: Retreat');
            expect(first.trigger.getAttribute('aria-describedby')).toBe(first.helpText.id);
-           const recommended = first.menu.querySelector('sl-menu-item');
+           const recommended = first.menu.querySelector('ltc-menu-item');
            expect(recommended.querySelector('strong').textContent).toContain('Static');
            const optionWording = recommended.querySelector('em.text-muted');
            expect(optionWording.textContent).toBe(staticText);
@@ -263,23 +263,23 @@ describe('Card editing', () => {
            expect(getComputedStyle(selectedWording).whiteSpace).toBe('pre-wrap');
            expect(getComputedStyle(first.customText).display).toBe('none');
            expect(flying.value).toBe('Keep this wording.');
-           expect(flying.menu.querySelector('sl-menu-item').textContent)
+           expect(flying.menu.querySelector('ltc-menu-item').textContent)
                .toContain('blocked except by creatures with flying or reach');
 
            const multilineHeight = first.trigger.getBoundingClientRect().height;
            await first.dropdown.show();
-           await cmTest.click(first.menu.querySelector('sl-menu-item[value="none"]'));
+           await cmTest.click(first.menu.querySelector('ltc-menu-item[value="none"]'));
            await cmTest.eventually(() => first.value === '');
            expect(preview.textContent).toBe(added.replace(` (${staticText})`, ''));
            expect(first.trigger.getBoundingClientRect().height)
                .toBeLessThan(multilineHeight);
            await second.dropdown.show();
-           await cmTest.click(second.menu.querySelector('sl-menu-item[value="custom"]'));
+           await cmTest.click(second.menu.querySelector('ltc-menu-item[value="custom"]'));
            await cmTest.eventually(() => getComputedStyle(second.customText).display
                !== 'none');
            expect(rules.value).toBe(added);
            second.customText.value = 'New wording.';
-           const input = new CustomEvent('sl-input', { bubbles: true });
+           const input = new Event('input', { bubbles: true });
            second.customText.dispatchEvent(input);
            const configured = 'Retreat\n'
                + 'Target creature gains retreat until end of turn. (New wording.)\n'
@@ -287,7 +287,7 @@ describe('Card editing', () => {
                + 'Flying (Keep this wording.)';
            expect(preview.textContent).toBe(configured);
            expect(rules.value).toBe(added);
-           await cmTest.click(modal.querySelector('sl-button[variant="primary"]'));
+           await cmTest.click(modal.querySelector('ltc-button[color="primary"]'));
            await cmTest.eventually(() => rules.value === configured);
            await flushCard();
            expectCardData((await readCardData(card)).front, { rulesText: configured });
@@ -365,10 +365,9 @@ describe('Card editing', () => {
            expect(field.inheritedTagItems.parentElement)
                .toBe(field.tagsContainer.parentElement);
 
-           const inherited = field.inheritedTagItems.querySelector('sl-tag');
-           expect(inherited.textContent).toBe('draw');
-           await inherited.updateComplete;
-           await cmTest.click(inherited.shadowRoot.querySelector('sl-icon-button'));
+           const inherited = field.inheritedTagItems.querySelector('ltc-tag');
+           expect(inherited.textContent.trim()).toBe('draw');
+           await cmTest.click(inherited.querySelector('[data-slot="remove"]'));
            const dismiss = suggestion('modal').querySelector('[name="x-lg"]');
            await cmTest.click(dismiss);
            await flushCardProperties();
@@ -421,8 +420,7 @@ describe('Card editing', () => {
         expect(getComputedStyle(popup).fontFamily)
             .toBe(getComputedStyle(document.body).fontFamily);
         expect(popup.textContent).toContain('is now written');
-        const fix = popup.querySelector('sl-button');
-        await fix.updateComplete;
+        const fix = popup.querySelector('ltc-button');
         await cmTest.eventually(() => {
             const { left, right, top, bottom } = popup.getBoundingClientRect();
             const anchor = highlighted.getBoundingClientRect();
@@ -459,7 +457,7 @@ describe('Card editing', () => {
                bubbles: true, clientX: 100, clientY: 100
            }));
            const ignore = await cmTest.eventually(() =>
-               [...popup.querySelectorAll('footer sl-button')].find(button =>
+               [...popup.querySelectorAll('footer ltc-button')].find(button =>
                    button.textContent === 'Ignore this occurrence'));
            await cmTest.click(ignore);
            await cmTest.eventually(() => !mark());
@@ -470,11 +468,12 @@ describe('Card editing', () => {
            await setCardFields({ rulesText: `${first}\n${second}` });
            await cmTest.eventually(mark);
            expect(document.querySelector('.ignored-inspections')).toBeNull();
-           const listToggle = document.querySelector('.status-bar sl-icon-button');
+           const listToggle = document.querySelector(
+               '.status-bar ltc-button[variant="icon"]'
+           );
            await cmTest.click(listToggle);
            const panel = document.querySelector('cm-project-inspections');
            panel.parentElement.position = 25;
-           await panel.parentElement.updateComplete;
            expect(panel.resultsTree.children.length).toBe(1);
            await cmTest.click(panel.ignoredButton);
            await cmTest.eventually(() => !panel.scanButton.disabled);
@@ -489,7 +488,7 @@ describe('Card editing', () => {
            end();
            expect(ignored().querySelector('.problem-branch-label').textContent)
                .toBe('Ignored (1)');
-           expect(panel.ignoredButton.name).toBe('eye-slash');
+           expect(panel.ignoredButton.querySelector('ltc-icon').name).toBe('eye-slash');
            const collapse = panel.querySelector('[data-click-action="collapseProblems"]');
            await cmTest.click(collapse);
            expect(ignored().getAttribute('aria-expanded')).toBe('false');
@@ -507,7 +506,7 @@ describe('Card editing', () => {
            await cmTest.eventually(() => ignored()?.textContent === 'Ignored (0)');
            await cmTest.click(panel.ignoredButton);
            expect(panel.resultsTree.querySelectorAll('.problem-branch').length).toBe(1);
-           expect(panel.ignoredButton.name).toBe('eye');
+           expect(panel.ignoredButton.querySelector('ltc-icon').name).toBe('eye');
            await cmTest.click(listToggle);
            await flushCard();
            expect((await readCardData(card)).ignoredInspections).toBeUndefined();
@@ -525,17 +524,15 @@ describe('Card editing', () => {
         const other = await createCard();
         expect(selectedProjectCard).toBe(other);
         const panel = document.querySelector('cm-project-inspections');
-        const toggle = document.querySelector('.status-bar sl-icon-button');
+        const toggle = document.querySelector('.status-bar ltc-button[variant="icon"]');
         const split = panel.parentElement;
         expect(panel.hidden).toBeTrue();
         expect(split.position).toBe(100);
-        const icon = () => toggle.shadowRoot?.querySelector('sl-icon');
-        await cmTest.eventually(() => icon()?.shadowRoot?.querySelector('svg'));
+        await cmTest.eventually(() => toggle.querySelector('ltc-icon svg'));
         await cmTest.click(toggle);
         expect(split.vertical).toBeTrue();
         expect(split.disabled).toBeFalse();
         split.position = 25;
-        await split.updateComplete;
         await cmTest.click(panel.scanButton);
         const result = await cmTest.eventually(() =>
             [...panel.querySelectorAll('.problem-finding')].find(item =>
@@ -558,7 +555,6 @@ describe('Card editing', () => {
 
         const popup = panel.inspectionPopup;
         split.position = 5;
-        await split.updateComplete;
         result.scrollIntoView({ block: 'start' });
         await cmTest.click(result);
         expect(selectedProjectCard).toBe(other);
@@ -570,7 +566,6 @@ describe('Card editing', () => {
         });
         popup.close();
         split.position = 85;
-        await split.updateComplete;
         result.scrollIntoView({ block: 'end' });
         await cmTest.click(result);
         await cmTest.eventually(() =>
@@ -593,7 +588,7 @@ describe('Card editing', () => {
         await cmTest.click(restoredResult);
         expect(popup.textContent).toContain('Ignore this occurrence');
         expect(popup.textContent).toContain('Replace with');
-        const configure = [...popup.querySelectorAll('sl-button')].find(button =>
+        const configure = [...popup.querySelectorAll('ltc-button')].find(button =>
             button.textContent === 'Configure this inspection');
         expect(configure.variant).toBe('text');
         await cmTest.click(configure);
@@ -602,7 +597,6 @@ describe('Card editing', () => {
         expect(popup.matches(':popover-open')).toBeFalse();
         await cmTest.closeSettings();
         split.position = 25;
-        await split.updateComplete;
         scrollRegion.scrollTop = 0;
         const restoredCardGroup = await cmTest.eventually(() =>
             document.getElementById(cardGroup.id));
@@ -665,7 +659,7 @@ describe('Card editing', () => {
            await cmTest.eventually(() =>
                settings.list.activeRow?.data.name === 'Mistsong');
            expect(settings.list.activeRow.data.type).toBe('Ability');
-           const kind = settings.querySelector('form-field[field-id="kind"] sl-select');
+           const kind = settings.querySelector('form-field[field-id="kind"] ltc-select');
            await expectTypeMenuAligned(kind);
            await cmTest.eventually(() =>
                editor.querySelectorAll('.hljs-unrecognized').length === 1);
@@ -673,7 +667,7 @@ describe('Card editing', () => {
            const reminderTexts = () => [...reminders.list.children]
                .map(row => row.querySelector(':scope > p').textContent);
            expect(reminderTexts()).toEqual([reminder, variant]);
-           expect(reminders.querySelector('sl-textarea')).toBeNull();
+           expect(reminders.querySelector('ltc-textarea')).toBeNull();
            const typeSelects = [
                ...reminders.querySelectorAll('.reminder-row [data-role="type"]')
            ];
@@ -681,7 +675,6 @@ describe('Card editing', () => {
 
            const blue = settings.querySelector('[data-color="U"]');
            expect(blue.dataset.tier).toBe('primary');
-           await blue.updateComplete;
            const symbol = blue.querySelector('img').getBoundingClientRect();
            const button = blue.getBoundingClientRect();
            expect(symbol.y + symbol.height / 2)
@@ -708,7 +701,7 @@ describe('Card editing', () => {
            );
            await expectTypeMenuAligned(type);
            type.value = 'granted';
-           type.dispatchEvent(new Event('sl-change', { bubbles: true }));
+           type.dispatchEvent(new Event('change', { bubbles: true }));
            await cmTest.click(scan);
            await cmTest.eventually(() => !document.querySelector('cm-progress-modal'));
            expect(settings.list.rows.length).toBe(1);
@@ -765,10 +758,9 @@ describe('Card editing', () => {
         const modal = await cmTest.eventually(() =>
             document.querySelector('cm-edit-reminder-modal'));
         const area = modal.textarea;
-        await area.updateComplete;
         const previous = area.value;
         area.value = text;
-        area.dispatchEvent(new Event('sl-input', { bubbles: true }));
+        area.dispatchEvent(new Event('input', { bubbles: true }));
         await cmTest.eventually(() => !modal.saveButton.disabled);
         await cmTest.click(modal.saveButton);
         await cmTest.eventually(() => !getActiveModal());
@@ -776,11 +768,10 @@ describe('Card editing', () => {
     }
 
     async function expectTypeMenuAligned(select) {
-        await select.updateComplete;
         select.scrollIntoView({ block: 'nearest' });
         await select.show();
-        const anchor = select.shadowRoot.querySelector('[part="combobox"]');
-        const menu = select.shadowRoot.querySelector('[part="listbox"]');
+        const anchor = select.querySelector('.ltc-select-combobox');
+        const menu = select.querySelector('[role="listbox"]');
         await cmTest.eventually(() => {
             const control = anchor.getBoundingClientRect();
             const popup = menu.getBoundingClientRect();
@@ -806,12 +797,13 @@ describe('Card editing', () => {
         await activeGame.config.set('suggestOracleTags', true);
 
         const field = new FieldInteractor('tags', { mode: CARD_PROPERTIES }).fieldElement;
-        const tags = () => [...field.suggestionsContainer.querySelectorAll('sl-tag')];
+        const tags = () => [...field.suggestionsContainer.querySelectorAll('ltc-tag')];
         expect(tags().length).toBe(6);
         expect(tags()[0].dataset.tagStyle).toBe('green');
         expect(tags()[1].dataset.tagStyle).toBe('red');
-        expect(tags()[0].firstElementChild.name).toBe('plus-lg');
-        expect(tags()[0].lastElementChild.name).toBe('x-lg');
+        const icons = [...tags()[0].querySelectorAll('ltc-icon')];
+        expect(icons[0].name).toBe('plus-lg');
+        expect(icons.at(-1).name).toBe('x-lg');
 
         await cmTest.click(field.suggestionToggle);
         expect(tags().length).toBe(field.suggestions.length);
@@ -830,7 +822,7 @@ describe('Card editing', () => {
         await setCardFields({ tags: ['gains-climbing'] }, { mode: CARD_PROPERTIES });
         const field = new FieldInteractor('tags', { mode: CARD_PROPERTIES }).fieldElement;
         const chip = () => [...field.tagsContainer.children]
-            .find(tag => tag.textContent === 'gains-climbing');
+            .find(tag => tag.textContent.trim() === 'gains-climbing');
         expect(chip().dataset.tagStyle).toBe('red');
 
         setClimbingTiers({ U: 'primary' });
@@ -895,7 +887,8 @@ describe('Card editing', () => {
         await flushCard();
         const artField = document.querySelector('cm-card-form cm-image-select');
         const tabs = document.querySelector('#workspace-tabs');
-        const { session, searchBar } = tabs.querySelector('cm-art-discover');
+        const router = document.querySelector('#workspace-router');
+        const { session, searchBar } = router.querySelector('cm-art-discover');
         const search = jasmine.createSpy('search').and.resolveTo({
             items: [], layers: [], total: 0, hidden: {}, tookMs: 1
         });
@@ -910,21 +903,21 @@ describe('Card editing', () => {
             expect(search.calls.mostRecent().args[0].layers).toEqual([query]);
             expect(searchBar.value).toBe(query);
             await cmTest.eventually(() => {
-                return tabs.querySelector('sl-tab-panel[name="art"]').active;
+                return router.querySelector('ltc-view[value="art"]').active;
             });
         } finally {
             await session.startOver('');
-            tabs.show('cards');
+            tabs.value = 'cards';
         }
     });
 
     async function exerciseTagCatalog() {
         const tabs = document.querySelector('#workspace-tabs');
-        const workspace = tabs.querySelector('cm-settings-workspace');
-        await cmTest.click(tabs.querySelector('sl-tab[panel="settings"]'));
+        const workspace = document.querySelector('cm-settings-workspace');
+        await cmTest.click(tabs.querySelector('ltc-tab[value="settings"]'));
         await cmTest.eventually(() => workspace.activeNavItem);
         const branches = [...workspace.navigation.querySelectorAll(
-            'sl-tree-item:has(> sl-tree-item)')];
+            'ltc-tree-item:has(ltc-tree-item)')];
         expect(branches.length).toBeGreaterThan(0);
         expect(branches.every(branch => branch.expanded)).toBeTrue();
         const settings = await selectSettingsTab(workspace, 'cm-edit-tags');
@@ -952,13 +945,11 @@ describe('Card editing', () => {
         expect(pureDraw().dataset.tagStyle).toBe('amber');
         const chip = suggestions.querySelector('[data-suggested-tag="pure-draw"]');
         expect(chip.dataset.tagStyle).toBe('amber');
-        await chip.updateComplete;
-        const base = chip.shadowRoot.querySelector('[part="base"]');
-        expect(getComputedStyle(base).borderTopWidth).toBe('2px');
+        expect(getComputedStyle(chip).borderTopWidth).toBe('2px');
 
         await cmTest.click(pureDraw().querySelector('[data-click-action="selectTag"]'));
         board.styleSelect.value = 'blue';
-        board.styleSelect.emit('sl-change');
+        board.styleSelect.dispatchEvent(new Event('change', { bubbles: true }));
         expect(pureDraw().dataset.tagStyle).toBe('blue');
 
         spyOn(dialog, 'confirm').and.resolveTo(true);

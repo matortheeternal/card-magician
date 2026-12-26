@@ -11,11 +11,11 @@ export default class ProjectLocationFields extends ReactiveComponent {
     }
 
     get nameInput() {
-        return this.querySelector('sl-input[name="name"]');
+        return this.querySelector('ltc-input[name="name"]');
     }
 
     get folderInput() {
-        return this.querySelector('sl-input[name="folder"]');
+        return this.querySelector('ltc-input[name="folder"]');
     }
 
     get location() {
@@ -38,7 +38,7 @@ export default class ProjectLocationFields extends ReactiveComponent {
         this.handleEvents('click', {
             browse: () => this.browse()
         });
-        this.on('sl-input', () => this.emit('cm-project-location-change'));
+        this.on('input', () => this.emit('cm-project-location-change'));
         this.on('keydown', event => this.onKeyDown(event));
     }
 
@@ -48,8 +48,7 @@ export default class ProjectLocationFields extends ReactiveComponent {
         this.emit('cm-project-location-submit');
     }
 
-    async focusName() {
-        await this.nameInput.updateComplete;
+    focusName() {
         this.nameInput.focus();
     }
 
@@ -71,12 +70,14 @@ export default class ProjectLocationFields extends ReactiveComponent {
     render() {
         const folderHelp = L`A folder named after the project is created here.`;
         this.innerHTML = (
-            `<sl-input name="name" label="${L`Project name`}"></sl-input>
-            <sl-input name="folder" label="${L`Location`}" help-text="${folderHelp}">
-                <sl-icon-button slot="suffix" name="folder2-open"
-                    label="${L`Browse`}" data-click-action="browse">
-                </sl-icon-button>
-            </sl-input>`
+            `<ltc-input name="name" label="${L`Project name`}"></ltc-input>
+            <ltc-input name="folder" label="${L`Location`}">
+                <ltc-button variant="icon" data-slot="suffix"
+                    aria-label="${L`Browse`}" data-click-action="browse">
+                    <ltc-icon name="folder2-open"></ltc-icon>
+                </ltc-button>
+                <span data-slot="help-text">${folderHelp}</span>
+            </ltc-input>`
         );
     }
 }

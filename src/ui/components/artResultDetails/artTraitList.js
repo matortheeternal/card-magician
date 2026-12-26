@@ -11,9 +11,9 @@ const GROUP_LABELS = {
 };
 
 function renderTrait({ label, score }) {
-    return `<sl-tag size="small" pill>${escapeHTML(label)}
+    return `<ltc-tag size="small" pill>${escapeHTML(label)}
         <small class="text-muted">${Math.round(score * 100)}%</small>
-    </sl-tag>`;
+    </ltc-tag>`;
 }
 
 function renderGroup({ id, traits }) {

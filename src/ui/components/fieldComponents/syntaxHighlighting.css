@@ -1,4 +1,4 @@
-body.sl-theme-light {
+body.ltc-theme-light {
     --cm-syntax-palette-keyword: #9a2452;
     --cm-syntax-palette-symbol: #075e73;
     --cm-syntax-palette-string: #6c530c;
@@ -7,7 +7,7 @@ body.sl-theme-light {
     --cm-syntax-palette-ability-word: #386311;
 }
 
-body.sl-theme-dark {
+body.ltc-theme-dark {
     --cm-syntax-palette-keyword: #ff739d;
     --cm-syntax-palette-symbol: #66d9ef;
     --cm-syntax-palette-string: #e6db74;

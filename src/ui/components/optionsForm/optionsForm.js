@@ -20,7 +20,7 @@ class OptionsForm extends FaceForm {
     focusFirstField() {
         const firstField = this.querySelector('form-field');
         if (!firstField) return;
-        const input = firstField.querySelector('sl-input, sl-select, sl-textarea');
+        const input = firstField.querySelector('ltc-input, ltc-select, ltc-textarea');
         if (!input) return;
         input.scrollIntoView(true);
         input.focus();

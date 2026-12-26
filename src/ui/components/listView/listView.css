@@ -7,7 +7,7 @@ body.column-resizing * {
 }
 
 .list-view-table {
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
     font-size: var(--cm-card-row-font);
     line-height: var(--cm-card-row-line-height);
     border-collapse: collapse;
@@ -19,7 +19,7 @@ body.column-resizing * {
 }
 
 .list-view-table th, .list-view-table td {
-    padding: var(--cm-card-row-padding) var(--sl-spacing-2x-small);
+    padding: var(--cm-card-row-padding) var(--ltc-spacing-2x-small);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -27,7 +27,7 @@ body.column-resizing * {
 }
 
 .list-view-table th:first-of-type, .list-view-table tr td:first-of-type {
-    padding-left: var(--sl-spacing-x-small);
+    padding-left: var(--ltc-spacing-x-small);
 }
 
 .list-view-table th {
@@ -52,7 +52,7 @@ body.column-resizing * {
     top: 0;
     z-index: 1;
     background-color: var(--cm-card-list-header);
-    border-bottom: 1px solid var(--sl-color-neutral-200);
+    border-bottom: 1px solid var(--ltc-color-neutral-200);
 }
 
 .resize-handle {
@@ -87,28 +87,28 @@ th:last-of-type .resize-handle {
 }
 
 th:hover .resize-handle::after {
-    background-color: var(--sl-color-primary-600);
+    background-color: var(--ltc-color-primary-600);
 }
 
 th:has(+ th:hover) .resize-handle::after {
-    background-color: var(--sl-color-primary-600);
+    background-color: var(--ltc-color-primary-600);
 }
 
 .add-row {
     font-style: italic;
-    color: var(--sl-input-color);
+    color: var(--ltc-color-neutral-700);
     transition: color 0.3s ease-in-out;
     cursor: pointer;
-    font-family: var(--sl-font-sans);
+    font-family: var(--ltc-font-sans);
     font-size: var(--cm-add-row-font);
     line-height: var(--cm-card-row-line-height);
-    padding: var(--cm-card-row-padding) var(--sl-spacing-2x-small);
-    padding-left: var(--sl-spacing-small);
-    margin-bottom: var(--sl-spacing-small);
+    padding: var(--cm-card-row-padding) var(--ltc-spacing-2x-small);
+    padding-left: var(--ltc-spacing-small);
+    margin-bottom: var(--ltc-spacing-small);
 }
 
 .add-row:hover {
-    color: var(--sl-color-primary-600);
+    color: var(--ltc-color-primary-600);
 }
 
 cm-list-view {

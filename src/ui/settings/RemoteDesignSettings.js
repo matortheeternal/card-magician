@@ -82,10 +82,10 @@ export default class RemoteDesignSettings extends CardMagicianSettings {
         this.on('cm-field-changed', ({ detail }) => this.saveField(detail.fieldId));
         this.on('cm-remote-pairing-refresh', () => this.refreshPairingCode());
         this.tailscalePathInput.addEventListener(
-            'sl-change', () => this.saveTailscalePath()
+            'change', () => this.saveTailscalePath()
         );
         this.tailscalePathInput.addEventListener(
-            'sl-clear', () => this.saveTailscalePath()
+            'ltc-clear', () => this.saveTailscalePath()
         );
         this.handleEvents('click', {
             start: () => this.startServer(),
@@ -103,8 +103,10 @@ export default class RemoteDesignSettings extends CardMagicianSettings {
 
     syncStatus() {
         const running = Boolean(this.#status?.running);
-        this.statusBadge.variant = running ? 'success' : 'neutral';
-        this.statusBadge.textContent = running ? L`Running` : L`Stopped`;
+        this.statusBadge.color = running ? 'success' : 'neutral';
+        const badgeBody = this.statusBadge.querySelector('[data-slot="body"]')
+            ?? this.statusBadge;
+        badgeBody.textContent = running ? L`Running` : L`Stopped`;
         this.serverUrlText.textContent = running
             ? L`Listening at ${this.#status.url}`
             : L`Start the server to open Card Magician from a phone or tablet.`;
@@ -209,20 +211,21 @@ export default class RemoteDesignSettings extends CardMagicianSettings {
             `<section class="server-host">
                 <header>
                     <h3>${L`Server Host`}</h3>
-                    <sl-badge class="server-status-badge" variant="neutral">
+                    <ltc-badge class="server-status-badge" color="neutral">
                         ${L`Stopped`}
-                    </sl-badge>
+                    </ltc-badge>
                 </header>
                 <p class="server-url text-muted"></p>
                 <div class="server-actions">
-                    <sl-button variant="primary" data-click-action="start">
-                        <sl-icon slot="prefix" name="play-fill"></sl-icon>
+                    <ltc-button color="primary" data-click-action="start">
+                        <ltc-icon data-slot="prefix" name="play-fill"></ltc-icon>
                         ${L`Start server`}
-                    </sl-button>
-                    <sl-button variant="danger" outline data-click-action="stop" hidden>
-                        <sl-icon slot="prefix" name="stop-fill"></sl-icon>
+                    </ltc-button>
+                    <ltc-button color="danger" variant="outline"
+                        data-click-action="stop" hidden>
+                        <ltc-icon data-slot="prefix" name="stop-fill"></ltc-icon>
                         ${L`Stop server`}
-                    </sl-button>
+                    </ltc-button>
                 </div>
                 <cm-remote-pairing-card hidden></cm-remote-pairing-card>
             </section>
@@ -231,19 +234,19 @@ export default class RemoteDesignSettings extends CardMagicianSettings {
                 <form>
                     <form-field field-id="tailscaleEnabled"></form-field>
                 </form>
-                <sl-input class="tailscale-path" clearable
+                <ltc-input class="tailscale-path" clearable
                     label="${esc(L`Tailscale Path`)}"
                     value="${esc(this.#status?.config.tailscalePath ?? '')}">
-                </sl-input>
+                </ltc-input>
                 <p class="tailscale-actions">
-                    <sl-button data-click-action="downloadTailscale">
-                        <sl-icon slot="prefix" name="download"></sl-icon>
+                    <ltc-button data-click-action="downloadTailscale">
+                        <ltc-icon data-slot="prefix" name="download"></ltc-icon>
                         ${L`Download Tailscale`}
-                    </sl-button>
-                    <sl-button data-click-action="locateTailscale">
-                        <sl-icon slot="prefix" name="folder2-open"></sl-icon>
+                    </ltc-button>
+                    <ltc-button data-click-action="locateTailscale">
+                        <ltc-icon data-slot="prefix" name="folder2-open"></ltc-icon>
                         ${L`Locate Tailscale`}
-                    </sl-button>
+                    </ltc-button>
                 </p>
             </section>`
         );

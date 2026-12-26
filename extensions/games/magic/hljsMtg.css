@@ -1,14 +1,14 @@
 .language-mtg {
     .hljs-block {
         display: block;
-        border: 1px solid var(--sl-input-border-color);
+        border: 1px solid var(--cm-field-border);
         color: inherit;
         padding: 3px;
         margin: 4px 0;
     }
 
     .hljs-unrecognized {
-        text-decoration: underline wavy var(--sl-color-blue-500);
+        text-decoration: underline wavy var(--ltc-color-blue-500);
     }
 
     .hljs-comment {

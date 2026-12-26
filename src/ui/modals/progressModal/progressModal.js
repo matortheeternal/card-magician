@@ -139,7 +139,7 @@ export default class ProgressModal extends Modal {
     }
 
     updateBar() {
-        const bar = this.querySelector('sl-progress-bar');
+        const bar = this.querySelector('ltc-progress-bar');
         if (!bar) return;
         bar.value = this.progressPercent.toFixed(0);
         bar.textContent = this.progressBarLabel;
@@ -255,9 +255,9 @@ export default class ProgressModal extends Modal {
     renderBody() {
         return (
             `<div class="status-message">${this.statusMessage}</div>
-             <sl-progress-bar
+             <ltc-progress-bar
                 value="${this.progressPercent.toFixed(0)}"
-             >${this.progressBarLabel}</sl-progress-bar>
+             >${this.progressBarLabel}</ltc-progress-bar>
              <div class="progress-details">
                  <span class="operation-message">${this.operationMessage}</span>
                  <span class="time-left">${this.timeLeft}</span>
@@ -267,12 +267,12 @@ export default class ProgressModal extends Modal {
 
     renderActions() {
         return this.canClose ? (
-            `<sl-button data-click-action="close">${L`Close`}</sl-button>`
+            `<ltc-button data-click-action="close">${L`Close`}</ltc-button>`
         ) : (
-            `<sl-button
+            `<ltc-button
                 data-click-action="cancel"
                 ${this.data?.cancelCallback ? '' : 'disabled'}
-             >${L`Cancel`}</sl-button>`
+             >${L`Cancel`}</ltc-button>`
         );
     }
 }

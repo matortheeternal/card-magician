@@ -8,7 +8,7 @@ import renderArtTagField, {
 const L = localize('art-tag-field');
 
 function clickedRemoveButton(event) {
-    return event.composedPath().some(node => node.part?.contains('remove-button'));
+    return Boolean(event.target.closest('[data-slot="remove"]'));
 }
 
 export default class ArtTagField extends TagField {

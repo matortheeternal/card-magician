@@ -56,7 +56,7 @@ export default class ProjectSelect extends ReactiveComponent {
     }
 
     get searchInput() {
-        return this.querySelector('sl-input');
+        return this.querySelector('ltc-input');
     }
 
     get searchText() {
@@ -82,11 +82,11 @@ export default class ProjectSelect extends ReactiveComponent {
             openSearch: () => this.openSearch(),
             closeSearch: () => this.closeSearch()
         });
-        this.on('sl-select', event => {
+        this.on('ltc-select', event => {
             const importEvent = IMPORT_EVENTS[event.detail.item.value];
             if (importEvent) this.emit(importEvent);
         });
-        this.on('sl-input', () => this.renderProjects());
+        this.on('input', () => this.renderProjects());
         this.on('keydown', event => {
             if (event.key === 'Escape' && this.hasAttribute('data-search-open'))
                 this.closeSearch();
@@ -131,7 +131,7 @@ export default class ProjectSelect extends ReactiveComponent {
     }
 
     createFallbackIcon() {
-        return Object.assign(document.createElement('sl-icon'), { name: 'collection' });
+        return Object.assign(document.createElement('ltc-icon'), { name: 'collection' });
     }
 
     createIcon(url) {
@@ -166,36 +166,38 @@ export default class ProjectSelect extends ReactiveComponent {
 
     get cardImagesItem() {
         if (!getCardImageImportGames().length) return '';
-        return `<sl-menu-item value="images">${L`Card Images`}</sl-menu-item>`;
+        return `<ltc-menu-item value="images">${L`Card Images`}</ltc-menu-item>`;
     }
 
     render() {
         this.innerHTML = (
             `<header>
-                <sl-icon-button class="search-toggle" name="search"
-                    label="${L`Search projects`}" data-click-action="openSearch">
-                </sl-icon-button>
-                <sl-input type="search" clearable
+                <ltc-button variant="icon" class="search-toggle"
+                    aria-label="${L`Search projects`}" data-click-action="openSearch">
+                    <ltc-icon name="search"></ltc-icon>
+                </ltc-button>
+                <ltc-input type="search" clearable
                     placeholder="${L`Search projects`}"
                     aria-label="${L`Search projects`}">
-                    <sl-icon slot="prefix" name="search"></sl-icon>
-                </sl-input>
-                <sl-icon-button class="search-close" name="x-lg"
-                    label="${L`Close search`}" data-click-action="closeSearch">
-                </sl-icon-button>
-                <sl-button variant="primary" data-click-action="newProject">
+                    <ltc-icon data-slot="prefix" name="search"></ltc-icon>
+                </ltc-input>
+                <ltc-button variant="icon" class="search-close"
+                    aria-label="${L`Close search`}" data-click-action="closeSearch">
+                    <ltc-icon name="x-lg"></ltc-icon>
+                </ltc-button>
+                <ltc-button color="primary" data-click-action="newProject">
                     ${L`New`}
-                </sl-button>
-                <sl-button data-click-action="openProject">
+                </ltc-button>
+                <ltc-button data-click-action="openProject">
                     ${L`Open`}
-                </sl-button>
-                <sl-dropdown placement="bottom-end">
-                    <sl-button slot="trigger" caret>${L`Import`}</sl-button>
-                    <sl-menu>
-                        <sl-menu-item value="mse">${L`MSE Set`}</sl-menu-item>
+                </ltc-button>
+                <ltc-dropdown placement="bottom-end">
+                    <ltc-button data-slot="trigger" caret>${L`Import`}</ltc-button>
+                    <ltc-menu>
+                        <ltc-menu-item value="mse">${L`MSE Set`}</ltc-menu-item>
                         ${this.cardImagesItem}
-                    </sl-menu>
-                </sl-dropdown>
+                    </ltc-menu>
+                </ltc-dropdown>
             </header>
             <p class="text-muted" hidden></p>
             <ul aria-label="${L`Recent projects`}"></ul>`

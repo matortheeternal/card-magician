@@ -19,11 +19,11 @@ export default class ReminderTextModal extends Modal {
     }
 
     get cancelButton() {
-        return this.querySelector('sl-button[data-click-action="close"]');
+        return this.querySelector('ltc-button[data-click-action="close"]');
     }
 
     get applyButton() {
-        return this.querySelector('sl-button[data-click-action="apply"]');
+        return this.querySelector('ltc-button[data-click-action="apply"]');
     }
 
     connectedCallback() {
@@ -55,15 +55,14 @@ export default class ReminderTextModal extends Modal {
         this.on('keydown', event => this.onKeyDown(event));
     }
 
-    async focusFirstControl() {
+    focusFirstControl() {
         const control = this.firstTrigger ?? this.cancelButton;
-        await control.updateComplete;
         if (getActiveModal() === this) control.focus();
     }
 
     onKeyDown(event) {
         if (event.defaultPrevented || event.isComposing) return;
-        if (event.target.closest('sl-dropdown[open]')) return;
+        if (event.target.closest('ltc-dropdown[open]')) return;
         if (event.key === 'Escape') {
             event.preventDefault();
             this.close();
@@ -75,7 +74,7 @@ export default class ReminderTextModal extends Modal {
     wrapFocus(event) {
         const first = this.firstTrigger ?? this.cancelButton;
         const last = this.fields.length ? this.applyButton : this.cancelButton;
-        if (document.activeElement !== (event.shiftKey ? first : last)) return;
+        if (!(event.shiftKey ? first : last).contains(document.activeElement)) return;
         event.preventDefault();
         (event.shiftKey ? last : first).focus();
     }
@@ -121,11 +120,11 @@ export default class ReminderTextModal extends Modal {
 
     renderActions() {
         return `
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>
-            <sl-button data-click-action="apply" variant="primary"
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>
+            <ltc-button data-click-action="apply" color="primary"
                        ${this.fields.length ? '' : 'disabled'}>
                 ${L`Apply`}
-            </sl-button>`;
+            </ltc-button>`;
     }
 }
 

@@ -152,12 +152,12 @@ export default class ListView extends ReactiveComponent {
     }
 
     generateIconWithTooltip(container, content, iconName) {
-        const tooltip = document.createElement('sl-tooltip');
+        const tooltip = document.createElement('ltc-tooltip');
         tooltip.hoist = true;
         tooltip.placement = 'bottom';
         tooltip.content = content;
 
-        const icon = document.createElement('sl-icon');
+        const icon = document.createElement('ltc-icon');
         icon.name = iconName;
         tooltip.appendChild(icon);
 

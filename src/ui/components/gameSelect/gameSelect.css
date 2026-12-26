@@ -1,9 +1,9 @@
 cm-game-select {
     display: flex;
     align-items: flex-end;
-    gap: var(--sl-spacing-x-small);
+    gap: var(--ltc-spacing-x-small);
 
-    sl-select {
+    ltc-select {
         flex: 1;
     }
 }

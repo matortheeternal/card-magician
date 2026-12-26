@@ -1,9 +1,9 @@
 cm-color .field-label {
     display: inline-block;
-    margin-bottom: var(--sl-spacing-3x-small);
-    font-size: var(--sl-font-size-small);
-    font-weight: var(--sl-font-weight-semibold);
-    color: var(--sl-input-label-color);
+    margin-bottom: var(--ltc-spacing-3x-small);
+    font-size: var(--ltc-font-size-small);
+    font-weight: var(--ltc-font-weight-semibold);
+    color: var(--cm-text);
     cursor: default;
 }
 
@@ -11,13 +11,14 @@ cm-color {
     display: flex;
     flex-direction: column;
 
-    > sl-color-picker {
-        display: flex;
-    }
-
-    > sl-color-picker::part(trigger) {
+    > input[type="color"] {
         display: block;
-        border-radius: 0;
         width: 100px;
+        height: 1.875rem;
+        padding: 2px;
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-small);
+        background-color: var(--cm-field-surface);
+        cursor: pointer;
     }
 }

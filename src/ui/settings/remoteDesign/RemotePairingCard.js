@@ -1,3 +1,4 @@
+import { generate } from 'lean-qr';
 import ReactiveComponent from '../../components/ReactiveComponent.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import '../../systems/toastSystem.js';
@@ -65,31 +66,37 @@ export default class RemotePairingCard extends ReactiveComponent {
         ]);
         this.innerHTML = (
             `<div class="qr-frame">
-                <sl-qr-code value="${esc(url)}"
-                    label="${esc(L`Scan to connect to Card Magician`)}"
-                    size="192">
-                </sl-qr-code>
+                <canvas class="pairing-qr" role="img"
+                    aria-label="${esc(L`Scan to connect to Card Magician`)}"
+                    data-value="${esc(url)}">
+                </canvas>
             </div>
             <div class="pairing-details">
                 <strong>${L`Scan from your phone`}</strong>
                 <p class="text-muted">${instructions}</p>
-                <sl-input readonly size="small"
+                <ltc-input readonly size="small"
                     label="${esc(L`Pairing link`)}"
                     value="${esc(url)}">
-                </sl-input>
+                </ltc-input>
                 <div class="pairing-actions">
-                    <sl-button size="small" data-click-action="copy">
-                        <sl-icon slot="prefix" name="clipboard"></sl-icon>
+                    <ltc-button size="small" data-click-action="copy">
+                        <ltc-icon data-slot="prefix" name="clipboard"></ltc-icon>
                         ${L`Copy link`}
-                    </sl-button>
-                    <sl-button size="small" data-click-action="refresh"
+                    </ltc-button>
+                    <ltc-button size="small" data-click-action="refresh"
                         ${this.#busy ? 'loading' : ''}>
-                        <sl-icon slot="prefix" name="arrow-clockwise"></sl-icon>
+                        <ltc-icon data-slot="prefix" name="arrow-clockwise"></ltc-icon>
                         ${L`New QR code`}
-                    </sl-button>
+                    </ltc-button>
                 </div>
             </div>`
         );
+        const canvas = this.querySelector('canvas.pairing-qr');
+        generate(url).toCanvas(canvas, {
+            on: [0, 0, 0, 255],
+            off: [255, 255, 255, 255],
+            pad: 0
+        });
     }
 }
 
