@@ -20,16 +20,18 @@ export default class ColorIndicatorModule extends CardMagicianModule {
         return result.publish();
     }
 
+    blendIndicatorHalves([first, second]) {
+        const upperLeft = this.indicatorImage(first.char);
+        const lowerRight = this.indicatorImage(second.char);
+        return this.linearBlend(upperLeft, lowerRight, 0.499, 0.499, 0.5, 0.5).publish();
+    }
+
     async getIndicatorImage(card) {
         const colors = card.colorIdentity.indicatorColors;
         if (colors.length === 1)
             return imageUrl(this.indicatorImage(card.getCardColorKey()));
-        if (colors.length === 2) {
-            const [c1, c2] = colors;
-            const img1 = this.indicatorImage(c1.char);
-            const img2 = this.indicatorImage(c2.char);
-            return this.linearBlend(img1, img2, 0.5, 0.5, 0.499, 0.499).publish();
-        }
+        if (colors.length === 2)
+            return this.blendIndicatorHalves(orderIndicatorColors(colors));
         if (colors.length >= 3 && colors.length <= 5)
             return this.blendIndicatorSlices(colors);
         if (colors.length > 5)

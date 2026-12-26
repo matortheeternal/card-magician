@@ -30,6 +30,26 @@ function makeCard(chars, colorKey = chars[0] ?? 'c') {
 }
 
 describe('orderIndicatorColors', () => {
+    it('orders all ten pairs as printed', () => {
+        const cases = [
+            ['wu', 'wu'],
+            ['ub', 'ub'],
+            ['br', 'br'],
+            ['rg', 'rg'],
+            ['wg', 'gw'],
+            ['wb', 'wb'],
+            ['ur', 'ur'],
+            ['bg', 'bg'],
+            ['wr', 'rw'],
+            ['ug', 'gu'],
+        ];
+        for (const [input, expected] of cases) {
+            const actual = orderIndicatorColors(makeColors(input))
+                .map(c => c.char).join('');
+            expect(actual).toBe(expected);
+        }
+    });
+
     it('orders all five shards canonically', () => {
         const cases = [
             ['wub', 'wub'],
@@ -110,6 +130,12 @@ describe('ColorIndicatorModule.getIndicatorImage', () => {
         const mod = makeModule([]);
         const result = await mod.getIndicatorImage(makeCard('wu'));
         expect(result).toBe('linear(/assets/indicator/w.png,/assets/indicator/u.png)');
+    });
+
+    it('puts the first color of a pair in canonical order upper left', async () => {
+        const mod = makeModule([]);
+        const result = await mod.getIndicatorImage(makeCard('wg'));
+        expect(result).toBe('linear(/assets/indicator/g.png,/assets/indicator/w.png)');
     });
 
     it('composes 3-color wedges in canonical order with 3_* masks', async () => {

@@ -1,4 +1,14 @@
 const CANONICAL_ORDERS = {
+    uw: 'wu',
+    bu: 'ub',
+    br: 'br',
+    gr: 'rg',
+    gw: 'gw',
+    bw: 'wb',
+    ru: 'ur',
+    bg: 'bg',
+    rw: 'rw',
+    gu: 'gu',
     // Shards
     buw: 'wub',
     bru: 'ubr',
