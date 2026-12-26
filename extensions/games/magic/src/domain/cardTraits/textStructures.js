@@ -54,7 +54,7 @@ export function matchPrototype(text = '') {
     return text.match(prototypeCardExpr);
 }
 
-export const listExpr = /^([-*\u2022] .+\n)*([-*] .+)/;
+export const listExpr = /^([-*\u2022] .+\n)*([-*\u2022] .+)/;
 const listItemExpr = /^[-*\u2022] (.+)/gm;
 
 export function parseList(str) {

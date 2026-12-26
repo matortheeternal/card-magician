@@ -111,6 +111,12 @@ describe('Magic card face traits', () => {
         expect(face.hasChoices()).toBeFalse();
     });
 
+    it('recognizes choices written with bullet characters', () => {
+        const text = '\u2022 Draw a card.\n\u2022 Gain life.';
+        expect(parseList(matchChoices(text)[0]))
+            .toEqual(['Draw a card.', 'Gain life.']);
+    });
+
     it('parses level-up bands with and without abilities', () => {
         const finalEmpty = [
             'Lifelink',
