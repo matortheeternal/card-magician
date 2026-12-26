@@ -196,6 +196,15 @@ describe('Extensions browser', () => {
                 .toBe('none');
         });
 
+        it('shows one pane at a time before the buttons lose their labels', async () => {
+            element.style.width = '50rem';
+            await settle();
+            const label = element.refreshControl.querySelector('.button-label');
+            expect(getComputedStyle(label).position).toBe('static');
+            expect(visibility('.extension-results-pane')).toBe('visible');
+            expect(visibility('.extension-detail-pane')).toBe('hidden');
+        });
+
         it('slides details over the tree and returns with back', async () => {
             element.style.width = '30rem';
             await settle();

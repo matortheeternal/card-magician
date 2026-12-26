@@ -43,7 +43,7 @@ cm-extension-settings {
     .extension-results-pane {
         display: flex;
         flex-direction: column;
-        flex: 0 0 45%;
+        flex: 0 0 min(45%, 100% - 36rem);
         min-height: 0;
         border-right: 1px solid var(--cm-field-border);
     }
@@ -116,7 +116,11 @@ cm-extension-settings {
                 white-space: nowrap;
             }
         }
+    }
+}
 
+@container extension-settings (width < 60rem) {
+    cm-extension-settings {
         .extension-browser {
             display: grid;
             grid-template: minmax(0, 1fr) / minmax(0, 1fr);
