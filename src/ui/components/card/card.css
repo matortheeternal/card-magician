@@ -49,20 +49,23 @@ cm-card.flipping:not(.flipped) > cm-card-face.front {
     transform: rotateY(180deg);
 }
 
-cm-card.rotating {
+cm-card.rotating,
+cm-card.rotated {
     position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+}
+
+cm-card.rotating {
     transition: transform 250ms ease;
     transform-style: preserve-3d;
-    transform: rotate(90deg);
     pointer-events: none;
+}
 
-    &:not(.rotated) {
-        transform: rotate(90deg) translate(-20%, -14%);
-
-        &.flip-container {
-            transform: rotate(90deg) translateY(-523px);
-        }
-    }
+cm-card.rotating:not(.rotated),
+cm-card.rotated:not(.rotating) {
+    transform: rotate(90deg) translateY(-100%);
 }
 
 cm-card.rotating:not(.rotated) {
@@ -71,17 +74,4 @@ cm-card.rotating:not(.rotated) {
 
 cm-card.rotating.rotated {
     transform: rotate(0deg);
-}
-
-cm-card.rotated {
-    position: absolute;
-    transform: rotate(90deg);
-
-    &:not(.rotating) {
-        transform: rotate(90deg) translate(-20%, -14%);
-
-        &.flip-container {
-            transform: rotate(90deg) translateY(-523px);
-        }
-    }
 }

@@ -1,12 +1,14 @@
 cm-display-card {
-    --card-width: 375px;
-    --card-height: 523px;
+    --card-portrait-width: 375px;
+    --card-portrait-height: 523px;
+    --card-width: var(--card-portrait-width);
+    --card-height: var(--card-portrait-height);
     --card-aspect-ratio: 375 / 523;
 
     &:has(.rotating):not(:has(.rotated)),
     &:has(.rotated):not(:has(.rotating)) {
-        --card-width: 523px;
-        --card-height: 375px;
+        --card-width: var(--card-portrait-height);
+        --card-height: var(--card-portrait-width);
         --card-aspect-ratio: 523 / 375;
     }
 }
@@ -49,6 +51,11 @@ cm-display-card .card-viewport {
     aspect-ratio: var(--card-aspect-ratio);
     display: inline-block;
     align-self: center;
+}
+
+cm-display-card cm-card.flip-container {
+    width: var(--card-portrait-width);
+    height: var(--card-portrait-height);
 }
 
 cm-display-card .card-canvas {
