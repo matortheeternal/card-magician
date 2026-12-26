@@ -1,17 +1,6 @@
 cm-nested-menu {
-    .nested-menu-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .nested-menu-icon[hidden] {
-        display: none;
-    }
-
-    .nested-menu-icon img.icon {
-        max-height: 20px;
-        max-width: 28px;
+    ltc-select.has-icons {
+        --ltc-menu-prefix-size: 32px;
     }
 
     ltc-select.has-icons ltc-menu-item > img[data-slot="prefix"],
@@ -22,17 +11,21 @@ cm-nested-menu {
 
     ltc-select.has-icons ltc-menu-item > .swatch[data-slot="prefix"],
     ltc-select.has-icons ltc-option > .swatch[data-slot="prefix"] {
+        min-inline-size: 0;
         margin-inline: 7px;
     }
 
-    ltc-select.has-icons ltc-menu-item:not(:has(> [data-slot="prefix"])) > [data-slot="body"],
-    ltc-select.has-icons ltc-option:not(:has(> [data-slot="prefix"])) > [data-slot="body"] {
-        padding-inline-start: calc(32px + var(--ltc-spacing-x-small));
+    ltc-divider {
+        --ltc-divider-spacing: var(--ltc-spacing-3x-small);
     }
 
     img.icon {
         max-height: 24px;
         max-width: 32px;
+    }
+
+    .ltc-select-display > img.icon {
+        block-size: 24px;
     }
 
     .icon.swatch {

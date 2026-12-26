@@ -65,7 +65,6 @@ export default class TitleBar extends ReactiveComponent {
 
     onMenuHide(event) {
         const menu = event.target;
-        menu.classList.remove('menu-active');
         if (this.openMenu === menu) this.openMenu = null;
     }
 
@@ -75,7 +74,6 @@ export default class TitleBar extends ReactiveComponent {
             this.openMenu.hide();
 
         this.openMenu = menu;
-        menu.classList.add('menu-active');
     }
 
     onTriggerEnter(event) {

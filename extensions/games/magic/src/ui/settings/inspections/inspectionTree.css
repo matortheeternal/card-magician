@@ -13,13 +13,14 @@ cm-inspection-tree {
     ltc-tree {
         overflow: auto;
         padding-block: var(--ltc-spacing-2x-small);
-        --tree-indent: var(--ltc-spacing-small);
+        --ltc-tree-indent: var(--ltc-spacing-small);
     }
 
     ltc-tree-item > [data-slot="body"] {
         display: flex;
         align-items: center;
         gap: var(--ltc-spacing-x-small);
+        padding-block: 0;
         padding-inline-end: var(--ltc-spacing-small);
         font-size: var(--ltc-font-size-small);
     }

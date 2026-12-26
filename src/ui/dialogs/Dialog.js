@@ -127,7 +127,6 @@ export default class Dialog {
         document.body.append(this.element);
         try {
             await this.element.show();
-            this.autofocusTarget.focus();
             await closed;
             return this.result;
         } finally {
