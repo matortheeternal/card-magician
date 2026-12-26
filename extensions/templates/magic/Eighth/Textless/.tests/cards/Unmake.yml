@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Unmake
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{W/B}{W/B}{W/B}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Exile target creature.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Chris Rahn
+  autoCollectorNumber: '3'
+  collectorNumber: 3/7 P09
+  setCode: P09
+  language: EN
+  legalText: ™ & © 1993–2008 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 9

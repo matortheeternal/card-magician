@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Disenchant
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Destroy target artifact or enchantment.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Heather Hudson
+  autoCollectorNumber: '6'
+  collectorNumber: 6/7 P07
+  setCode: P07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 1

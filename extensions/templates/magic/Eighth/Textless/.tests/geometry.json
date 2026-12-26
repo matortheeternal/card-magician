@@ -1,0 +1,952 @@
+{
+  "cards": [
+    {
+      "render": "Disenchant",
+      "scans": [
+        "p07/6",
+        "plst/P07-6"
+      ],
+      "landmarks": {
+        "artist left": {
+          "kind": "ink-left",
+          "box": [
+            115,
+            966,
+            200,
+            978
+          ],
+          "contrast": 80
+        },
+        "artist cap top": {
+          "kind": "ink-top",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            160,
+            990,
+            190,
+            1008
+          ],
+          "contrast": 80
+        },
+        "window corner top left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 240.5,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 824.3,
+          "direction": "rise",
+          "window": 3
+        },
+        "window corner top right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 242.7,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 822.1,
+          "direction": "rise",
+          "window": 3
+        },
+        "window arc top left": {
+          "axis": "y",
+          "band": [
+            199,
+            202
+          ],
+          "near": 157.2,
+          "direction": "fall",
+          "window": 3
+        },
+        "window arc bottom right": {
+          "axis": "y",
+          "band": [
+            549,
+            552
+          ],
+          "near": 907.0,
+          "direction": "rise",
+          "window": 3
+        },
+        "window line left": {
+          "axis": "x",
+          "band": [
+            320,
+            740
+          ],
+          "near": 55.4,
+          "direction": "rise",
+          "window": 3
+        },
+        "cost top": {
+          "kind": "ink-top",
+          "box": [
+            560,
+            59,
+            680,
+            106
+          ],
+          "contrast": 100,
+          "tolerance": 2.5,
+          "why": "the 1 is on a paler disc in print, so its edge is found later"
+        }
+      }
+    },
+    {
+      "render": "Ponder",
+      "scans": [
+        "p08/6"
+      ],
+      "landmarks": {
+        "artist left": {
+          "kind": "ink-left",
+          "box": [
+            115,
+            966,
+            200,
+            978
+          ],
+          "contrast": 80
+        },
+        "artist cap top": {
+          "kind": "ink-top",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            160,
+            990,
+            190,
+            1008
+          ],
+          "contrast": 80
+        },
+        "window corner top left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 240.5,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 824.3,
+          "direction": "rise",
+          "window": 3
+        },
+        "window corner top right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 242.7,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 822.1,
+          "direction": "rise",
+          "window": 3
+        },
+        "window arc top left": {
+          "axis": "y",
+          "band": [
+            199,
+            202
+          ],
+          "near": 157.2,
+          "direction": "fall",
+          "window": 3
+        },
+        "window arc bottom right": {
+          "axis": "y",
+          "band": [
+            549,
+            552
+          ],
+          "near": 907.0,
+          "direction": "rise",
+          "window": 3
+        },
+        "window line left": {
+          "axis": "x",
+          "band": [
+            320,
+            740
+          ],
+          "near": 55.4,
+          "direction": "rise",
+          "window": 3
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Lightning Bolt",
+      "scans": [
+        "p10/1"
+      ],
+      "landmarks": {
+        "window corner top left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 240.5,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 824.3,
+          "direction": "rise",
+          "window": 3
+        },
+        "window corner top right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 242.7,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 822.1,
+          "direction": "rise",
+          "window": 3,
+          "tolerance": 3.5,
+          "why": "the right side of this print leans, and the same corner is within 1 px on other prints of the frame"
+        },
+        "window arc top left": {
+          "axis": "y",
+          "band": [
+            199,
+            202
+          ],
+          "near": 157.2,
+          "direction": "fall",
+          "window": 3
+        },
+        "window arc bottom right": {
+          "axis": "y",
+          "band": [
+            549,
+            552
+          ],
+          "near": 907.0,
+          "direction": "rise",
+          "window": 3,
+          "tolerance": 3.5,
+          "why": "the right side of this print leans, and the same corner is within 1 px on other prints of the frame"
+        },
+        "window line left": {
+          "axis": "x",
+          "band": [
+            320,
+            740
+          ],
+          "near": 55.4,
+          "direction": "rise",
+          "window": 3
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Harmonize",
+      "scans": [
+        "p08/5",
+        "plst/P08-5"
+      ],
+      "landmarks": {
+        "window corner top left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 240.5,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 824.3,
+          "direction": "rise",
+          "window": 3
+        },
+        "window corner top right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 242.7,
+          "direction": "fall",
+          "window": 3,
+          "tolerance": 3,
+          "why": "the right side of this print leans, and the same corner is within 1 px on other prints of the frame"
+        },
+        "window corner bottom right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 822.1,
+          "direction": "rise",
+          "window": 3
+        },
+        "window arc top left": {
+          "axis": "y",
+          "band": [
+            199,
+            202
+          ],
+          "near": 157.2,
+          "direction": "fall",
+          "window": 3
+        },
+        "window arc bottom right": {
+          "axis": "y",
+          "band": [
+            549,
+            552
+          ],
+          "near": 907.0,
+          "direction": "rise",
+          "window": 3
+        },
+        "window line left": {
+          "axis": "x",
+          "band": [
+            320,
+            740
+          ],
+          "near": 55.4,
+          "direction": "rise",
+          "window": 3
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Doom Blade",
+      "scans": [
+        "p11/3",
+        "plst/P11-3"
+      ],
+      "landmarks": {}
+    },
+    {
+      "render": "Putrefy",
+      "scans": [
+        "p06/5"
+      ],
+      "landmarks": {
+        "artist left": {
+          "kind": "ink-left",
+          "box": [
+            115,
+            966,
+            200,
+            978
+          ],
+          "contrast": 80
+        },
+        "artist cap top": {
+          "kind": "ink-top",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            160,
+            990,
+            190,
+            1008
+          ],
+          "contrast": 80
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Lightning Helix",
+      "scans": [
+        "p06/7"
+      ],
+      "landmarks": {
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Bituminous Blast",
+      "scans": [
+        "p10/7"
+      ],
+      "landmarks": {
+        "artist left": {
+          "kind": "ink-left",
+          "box": [
+            115,
+            966,
+            200,
+            978
+          ],
+          "contrast": 80
+        },
+        "artist cap top": {
+          "kind": "ink-top",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            160,
+            990,
+            190,
+            1008
+          ],
+          "contrast": 80
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    },
+    {
+      "render": "Unmake",
+      "scans": [
+        "p09/3"
+      ],
+      "landmarks": {
+        "artist left": {
+          "kind": "ink-left",
+          "box": [
+            115,
+            966,
+            200,
+            978
+          ],
+          "contrast": 80
+        },
+        "artist cap top": {
+          "kind": "ink-top",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            160,
+            990,
+            190,
+            1008
+          ],
+          "contrast": 80
+        }
+      }
+    },
+    {
+      "render": "Flame Javelin",
+      "scans": [
+        "p09/2"
+      ],
+      "landmarks": {}
+    },
+    {
+      "render": "Cryptic Command",
+      "scans": [
+        "p09/1"
+      ],
+      "landmarks": {
+        "artist left": {
+          "kind": "ink-left",
+          "box": [
+            115,
+            966,
+            200,
+            978
+          ],
+          "contrast": 80
+        },
+        "artist cap top": {
+          "kind": "ink-top",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            118,
+            956,
+            134,
+            988
+          ],
+          "contrast": 80
+        },
+        "copyright baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            160,
+            990,
+            190,
+            1008
+          ],
+          "contrast": 80
+        },
+        "window corner top left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 240.5,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom left": {
+          "axis": "y",
+          "band": [
+            78,
+            80
+          ],
+          "near": 824.3,
+          "direction": "rise",
+          "window": 3
+        },
+        "window corner top right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 242.7,
+          "direction": "fall",
+          "window": 3
+        },
+        "window corner bottom right": {
+          "axis": "y",
+          "band": [
+            672,
+            674
+          ],
+          "near": 822.1,
+          "direction": "rise",
+          "window": 3
+        },
+        "window arc top left": {
+          "axis": "y",
+          "band": [
+            199,
+            202
+          ],
+          "near": 157.2,
+          "direction": "fall",
+          "window": 3
+        },
+        "window arc bottom right": {
+          "axis": "y",
+          "band": [
+            549,
+            552
+          ],
+          "near": 907.0,
+          "direction": "rise",
+          "window": 3
+        },
+        "window line left": {
+          "axis": "x",
+          "band": [
+            320,
+            740
+          ],
+          "near": 55.4,
+          "direction": "rise",
+          "window": 3
+        },
+        "cost bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            62,
+            690,
+            107
+          ],
+          "contrast": 100
+        }
+      }
+    }
+  ],
+  "landmarks": {
+    "frame top": {
+      "axis": "y",
+      "band": [
+        200,
+        560
+      ],
+      "near": 36,
+      "direction": "rise",
+      "window": 3,
+      "anchor": true
+    },
+    "name bar top": {
+      "axis": "y",
+      "band": [
+        300,
+        540
+      ],
+      "near": 57.6,
+      "direction": "rise",
+      "window": 3,
+      "anchor": true
+    },
+    "name bar bottom": {
+      "axis": "y",
+      "band": [
+        300,
+        540
+      ],
+      "near": 109.2,
+      "direction": "fall",
+      "window": 3,
+      "anchor": true
+    },
+    "window top": {
+      "axis": "y",
+      "band": [
+        366,
+        386
+      ],
+      "near": 122.4,
+      "direction": "fall",
+      "window": 3
+    },
+    "window bottom": {
+      "axis": "y",
+      "band": [
+        366,
+        386
+      ],
+      "near": 942.8,
+      "direction": "rise",
+      "window": 3
+    },
+    "window line bottom": {
+      "axis": "y",
+      "band": [
+        366,
+        386
+      ],
+      "near": 948.1,
+      "direction": "fall",
+      "window": 3
+    },
+    "frame bottom": {
+      "axis": "y",
+      "band": [
+        570,
+        690
+      ],
+      "near": 1010.3,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    },
+    "frame left": {
+      "axis": "x",
+      "band": [
+        130,
+        220
+      ],
+      "near": 36,
+      "direction": "rise",
+      "window": 4,
+      "anchor": true
+    },
+    "window left": {
+      "axis": "x",
+      "band": [
+        320,
+        740
+      ],
+      "near": 61.2,
+      "direction": "fall",
+      "window": 3
+    },
+    "window right": {
+      "axis": "x",
+      "band": [
+        320,
+        740
+      ],
+      "near": 689.9,
+      "direction": "rise",
+      "window": 3
+    },
+    "name bar right": {
+      "axis": "x",
+      "band": [
+        66,
+        100
+      ],
+      "near": 696.8,
+      "direction": "fall",
+      "window": 3,
+      "anchor": true
+    },
+    "frame right": {
+      "axis": "x",
+      "band": [
+        130,
+        220
+      ],
+      "near": 714,
+      "direction": "fall",
+      "window": 4,
+      "anchor": true
+    },
+    "name cap top": {
+      "kind": "ink-top",
+      "box": [
+        64,
+        60,
+        84,
+        105
+      ],
+      "contrast": 100
+    },
+    "name baseline": {
+      "kind": "ink-bottom",
+      "box": [
+        64,
+        60,
+        84,
+        105
+      ],
+      "contrast": 100
+    },
+    "name left": {
+      "kind": "ink-left",
+      "box": [
+        62,
+        72,
+        120,
+        98
+      ],
+      "contrast": 100,
+      "tolerance": 4,
+      "why": "the prints of this frame place this letter anywhere from 64.4 to 69.5"
+    },
+    "cost top": {
+      "kind": "ink-top",
+      "box": [
+        560,
+        59,
+        680,
+        106
+      ],
+      "contrast": 100
+    },
+    "cost right": {
+      "kind": "ink-right",
+      "box": [
+        560,
+        70,
+        692,
+        98
+      ],
+      "contrast": 100
+    }
+  }
+}

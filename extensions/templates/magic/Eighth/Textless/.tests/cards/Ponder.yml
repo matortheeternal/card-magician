@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Ponder
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Look at the top three cards of your library, then put them back in any order. You may shuffle.
+    Draw a card.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Steve Argyle
+  autoCollectorNumber: '6'
+  collectorNumber: 6/7 P08
+  setCode: P08
+  language: EN
+  legalText: ™ & © 1993–2008 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 2

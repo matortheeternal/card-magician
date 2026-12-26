@@ -1,0 +1,42 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Cryptic Command
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1UUU
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    Choose two —
+    • Counter target spell.
+    • Return target permanent to its owner's hand.
+    • Tap all creatures your opponents control.
+    • Draw a card.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Wayne England
+  autoCollectorNumber: '1'
+  collectorNumber: 1/7 P09
+  setCode: P09
+  language: EN
+  legalText: ™ & © 1993–2008 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 11

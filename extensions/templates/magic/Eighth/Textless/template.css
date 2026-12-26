@@ -1,0 +1,17 @@
+module-container[module="Art"] {
+    width: 315px;
+    height: 411px;
+}
+
+module-container[module="Cost"]:has(abbr.oversized) {
+    padding: 3.5px 0 0;
+    margin-right: -0.6px;
+}
+
+footer {
+    margin-top: 5.4px;
+}
+
+module-container[module="Footer"][render="renderLegal"] {
+    margin-top: 2.9px;
+}

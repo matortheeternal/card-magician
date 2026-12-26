@@ -1,0 +1,38 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Dryad Arbor
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land Creature
+  subType: Forest Dryad
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  borderColor: white
+  showPT: true
+  rarity: rare
+  illustrator: Eric Fortune
+  autoCollectorNumber: '6'
+  collectorNumber: 6/7 P07
+  setCode: P07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 13

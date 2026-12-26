@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Bituminous Blast
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3BR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    Cascade
+    Bituminous Blast deals 4 damage to target creature.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: '7'
+  collectorNumber: 7/9 P10
+  setCode: P10
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 8

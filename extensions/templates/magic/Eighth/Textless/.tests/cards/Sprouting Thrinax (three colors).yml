@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Sprouting Thrinax
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: BRG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Lizard
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Jarreau Wimberly
+  autoCollectorNumber: '6'
+  collectorNumber: 6/7 P07
+  setCode: P07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 14

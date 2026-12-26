@@ -1,0 +1,39 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Flame Javelin
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '{2/R}{2/R}{2/R}'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    ({2/R} can be paid with any two mana or with {R}. This card's mana value is 6.)
+    Flame Javelin deals 4 damage to any target.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Zoltan Boros & Gabor Szikszai
+  autoCollectorNumber: '2'
+  collectorNumber: 2/7 P09
+  setCode: P09
+  language: EN
+  legalText: ™ & © 1993–2008 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 10

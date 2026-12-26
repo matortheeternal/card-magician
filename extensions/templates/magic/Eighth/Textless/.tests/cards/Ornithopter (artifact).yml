@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Ornithopter
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '0'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Thopter
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '0'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Franz Vohwinkel
+  autoCollectorNumber: '6'
+  collectorNumber: 6/7 P07
+  setCode: P07
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 12

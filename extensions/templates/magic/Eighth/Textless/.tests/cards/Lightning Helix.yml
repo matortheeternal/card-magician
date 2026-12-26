@@ -1,0 +1,37 @@
+front:
+  template: magic/Eighth/Textless
+  colorOverride: []
+  name: Lightning Helix
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: RW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Lightning Helix deals 3 damage to any target and you gain 3 life.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Kev Walker
+  autoCollectorNumber: '7'
+  collectorNumber: 7/7 P06
+  setCode: P06
+  language: EN
+  legalText: ™ & © 1993–2006 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 7
