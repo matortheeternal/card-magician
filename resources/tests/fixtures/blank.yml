@@ -46,6 +46,7 @@ front:
   scrollsStyle: auto
   draftStyle: auto
   miracleStyle: auto
+  spreeStyle: auto
   ubStyle: auto
   hybridStyle: []
   hybridBlendStyle: grey

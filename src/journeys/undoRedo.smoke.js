@@ -471,8 +471,8 @@ describe('Undo and redo', () => {
             expect(getComputedStyle(picker.results).overflowY).toBe('auto');
             const groups = [...picker.familyGroups];
             expect(groups.map(group => group.dataset.family))
-                .toEqual(['M15', 'M20', 'Classic', 'Spotlight']);
-            expect(groups.map(group => group.open)).toEqual([true, false, false, false]);
+                .toEqual(['M15', 'M20', 'Classic', 'Alpha', 'Eighth', 'Spotlight']);
+            expect(groups.filter(group => group.open)).toEqual([groups[0]]);
             expect(picker.firstResult.textContent.trim()).toBe('Auto');
             expect(current).toBe(picker.firstResult);
             const firstTile = groups[0].querySelector('button');
@@ -619,8 +619,8 @@ describe('Undo and redo', () => {
                    .querySelector('h2').textContent;
                expect(groupLabel('frame')).toBe('Frame');
                const frameChoices = setting('frame').field.options;
-               expect(frameChoices[0].name).toBe('Auto (default)');
-               expect(frameChoices.map(option => option.id)).not.toContain('auto');
+               expect(frameChoices[0].name).toBe('Multiple values');
+               expect(frameChoices.map(option => option.id)).toContain('auto');
                const artSizeChoices = setting('artSize').field.options;
                expect(artSizeChoices[0].name).toBe('Auto (default)');
                expect(artSizeChoices.map(option => option.id)).not.toContain('auto');
@@ -697,7 +697,9 @@ describe('Undo and redo', () => {
                ).fieldElement;
                expect(field.value).toBe('M15');
                expect(field.field.options.map(option => option.id))
-                   .toEqual(['Classic', 'M15']);
+                   .toEqual(jasmine.arrayWithExactContents(
+                       ['Alpha', 'Classic', 'Eighth', 'M15']
+                   ));
                field.inputValue('Classic');
                await eventually(() =>
                    activeEditorCard.front.resolvedTemplate.id === 'magic/Classic/Saga'
