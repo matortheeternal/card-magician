@@ -182,13 +182,16 @@ module-container[module="FaceSymbol"] {
     }
 }
 
+:host > div:not([data-text-color="black"]) {
+    --notch-pt-color: #3c3c3c;
+}
+
 module-container[render="renderNotchPT"] {
     right: 33.7px;
     bottom: 60px;
 }
 
 .notch-pt-text {
-    color: #3c3c3c;
     font-family: 'ModMatrix', serif;
     font-size: 17px;
     line-height: 1;

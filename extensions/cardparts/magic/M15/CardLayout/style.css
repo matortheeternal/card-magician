@@ -8,6 +8,7 @@
     display: flex;
     flex-direction: column;
     color: #222;
+    --notch-pt-color: #505050;
     position: relative;
     width: 375px;
     height: 523px;
@@ -16,6 +17,7 @@
 
 :host > div[data-text-color="black"] {
     color: #000;
+    --notch-pt-color: #000;
 
     .header {
         color: #000;
