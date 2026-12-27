@@ -181,14 +181,35 @@ describe('walkTheDag', () => {
             ]);
         });
 
-        it('says when a file is skipped because it is unchanged', async () => {
-            const [artifact] = artifactsNamed(['a'], log);
-            artifact.card = { baseName: 'a' };
+        function previouslyExported(name) {
+            const [artifact] = artifactsNamed([name], log);
+            artifact.card = { baseName: name };
             artifact.hash = async () => 'same';
-            window.activeProject.getImageExport = () => ({ hash: 'same' });
+            artifact.buffer.resolve(new Uint8Array([1]));
+            window.activeProject.getImageExport = () => ({
+                hash: 'same',
+                filePath: `test/${name}.bin`
+            });
+            window.activeProject.trackExport = () => {};
+            return artifact;
+        }
+
+        it('says when a file is skipped because it is unchanged', async () => {
+            const artifact = previouslyExported('a');
+            spyOn(platform, 'checkFileExists').and.resolveTo(true);
             const reporter = recorder();
             await walkTheDag([node(producer([artifact], log))], null, { reporter });
             expect(reporter.events.at(-1)).toEqual(['saved', 'a.bin', true]);
+            expect(writes).toEqual([]);
+        });
+
+        it('saves an unchanged file again when it was deleted', async () => {
+            const artifact = previouslyExported('a');
+            spyOn(platform, 'checkFileExists').and.resolveTo(false);
+            const reporter = recorder();
+            await walkTheDag([node(producer([artifact], log))], null, { reporter });
+            expect(reporter.events.at(-1)).toEqual(['saved', 'a.bin', false]);
+            expect(writes).toEqual(['/project/dist/test/a.bin']);
         });
 
         it('describes internal exporters by the exporters that use them', async () => {

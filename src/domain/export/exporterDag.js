@@ -114,20 +114,21 @@ function trackExport(artifact, filePath, hash) {
     activeProject.trackExport(artifact.card, artifact.faceKey, filePath, hash);
 }
 
-function exportUnchanged(artifact, filePath, hash) {
-    if (!artifact.card || !hash) return;
-    const cardExportInfo = activeProject.getImageExport(
-        artifact.card,
-        artifact.faceKey
-    );
-    return cardExportInfo?.hash === hash;
+async function exportUnchanged(artifact, artifactPath, filePath, hash) {
+    if (!artifact.card || !hash) return false;
+    const previous = activeProject.getImageExport(artifact.card, artifact.faceKey);
+    if (previous?.hash !== hash || previous.filePath !== artifactPath) return false;
+    return platform.checkFileExists(filePath);
 }
 
 async function saveArtifact(exporter, localPath, artifact, context) {
     const { signal, reporter } = context;
     const hash = await artifact.hash();
     const artifactPath = await platform.getJoinedPath(exporter.folder, localPath);
-    if (exportUnchanged(artifact, artifactPath, hash)) {
+    const filePath = await platform.getJoinedPath(
+        activeProject.folderPath, 'dist', artifactPath
+    );
+    if (await exportUnchanged(artifact, artifactPath, filePath, hash)) {
         log('export').info(`Skipped unchanged ${artifactPath}`);
         reporter.saved(localPath, true);
         return;
@@ -137,9 +138,6 @@ async function saveArtifact(exporter, localPath, artifact, context) {
     if (!output) return;
     const handler = getHandler(output, exporter);
     log('export').info(`Saving ${artifactPath}`);
-    const filePath = await platform.getJoinedPath(
-        activeProject.folderPath, 'dist', artifactPath
-    );
     signal?.throwIfAborted();
     await handler.write(filePath, output);
     trackExport(artifact, artifactPath, hash);
