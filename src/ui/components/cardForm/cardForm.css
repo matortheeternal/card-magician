@@ -79,8 +79,14 @@ cm-card-form {
         border-color: var(--ltc-color-yellow-500);
     }
 
+    ltc-input.inspection-warning > .ltc-input-box > input {
+        padding-inline-end: var(--ltc-spacing-3x-small);
+    }
+
     ltc-input.inspection-warning ltc-button[variant="icon"] {
         color: var(--ltc-color-yellow-600);
+        --ltc-button-icon-padding: var(--ltc-spacing-2x-small);
+        margin-inline-end: var(--ltc-spacing-2x-small);
     }
 
 }
