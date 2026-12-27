@@ -85,6 +85,10 @@ export default class CardImagesExporter extends CardMagicianExporter {
         return this.config.imageType;
     }
 
+    get cardBackPath() {
+        return `${CARD_BACK_NAME}.${this.extension}`;
+    }
+
     getFilePath(baseCard, card) {
         const hasBackFace = Object.hasOwn(baseCard, 'back');
         const suffix = hasBackFace ? ` - ${card.faceKey}` : '';
@@ -118,7 +122,7 @@ export default class CardImagesExporter extends CardMagicianExporter {
         const canvas = await this.renderCardBack();
         if (!canvas) return;
         const artifact = new CardImageArtifact(null, 'back', canvas, this.config);
-        yield { filePath: `${CARD_BACK_NAME}.${this.extension}`, artifact };
+        yield { filePath: this.cardBackPath, artifact };
     }
 
     async renderCardBack() {
@@ -132,10 +136,13 @@ export default class CardImagesExporter extends CardMagicianExporter {
         }
     }
 
-    getOutputCount() {
-        const faces = window.activeProject.cards.reduce((total, card) => {
+    get faceCount() {
+        return window.activeProject.cards.reduce((total, card) => {
             return total + 1 + (Object.hasOwn(card, 'back') ? 1 : 0);
         }, 0);
-        return faces + (this.savesCardBack ? 1 : 0);
+    }
+
+    getOutputCount() {
+        return this.faceCount + (this.savesCardBack ? 1 : 0);
     }
 }

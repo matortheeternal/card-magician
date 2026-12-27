@@ -1,0 +1,13 @@
+{
+  "id": "MPCExporter",
+  "label": "MPC (MakePlayingCards)",
+  "folder": "mpc",
+  "description": "Exports the set's card fronts and backs as images ready to upload to MakePlayingCards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "parallel": true,
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": {
+    "CardSheetExporter": "^1.0"
+  }
+}
