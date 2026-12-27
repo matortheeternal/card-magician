@@ -34,6 +34,10 @@ export function visibleCards() {
     return listView().rows;
 }
 
+export function cardRowData(card) {
+    return listView().activeRows.find(row => row.original === card).data;
+}
+
 export function sortCardsBy(columnId) {
     const list = listView();
     const column = list.activeColumns.find(col => col.id === columnId);

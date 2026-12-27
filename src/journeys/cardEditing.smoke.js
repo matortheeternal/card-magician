@@ -8,7 +8,7 @@ import {
 } from '../shared/testing/testUtils.js';
 import { loadImageFixture, loadTextFixture } from '../shared/testing/steps/fixtures.js';
 import { expectFileContent, readCardData } from '../shared/testing/steps/disk.js';
-import { selectCard } from '../shared/testing/steps/cardList.js';
+import { cardRowData, selectCard } from '../shared/testing/steps/cardList.js';
 import { selectSettingsTab } from '../shared/testing/steps/settings.js';
 import { reopenProject } from '../shared/testing/steps/projects.js';
 import { searchTags, tagManager } from '../domain/game/tagManager.js';
@@ -135,6 +135,20 @@ describe('Card editing', () => {
            await selectCard(reopened);
            await clearFrontFace(reopened);
        }, 30000);
+
+    it('saves the card and updates the card list when the back face is removed',
+       async () => {
+           const card = await createCard();
+           await setCardFields({ name: 'Day Side' });
+           await toggleFace('back');
+           await setCardFields({ name: 'Night Side' }, { faceKey: 'back' });
+           await flushCard();
+           expect(cardRowData(card).name).toBe('Day Side // Night Side');
+
+           await cmTest.click(document.querySelector('cm-card-form .remove-back-face'));
+           await cmTest.eventually(() => cardRowData(card).name === 'Day Side');
+           await cmTest.eventually(async () => !(await readCardData(card)).back);
+       });
 
     it('inserts rules text toolbar commands at the selection and saves the markup',
        async () => {
