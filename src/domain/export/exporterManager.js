@@ -103,12 +103,15 @@ export async function createExporter(params) {
  * @param {Array<CardMagicianCard>} [options.cards] - Exports only these cards
  * instead of the cards the user selected, as one part of a larger export. The
  * caller then sets the progress maximum.
+ * @param {boolean} [options.sharedOutputs] - Whether this export saves the
+ * outputs an export has once, such as a card back. Defaults to true; false for
+ * every part of a split export but the first.
  * @param {ExportReporter} [options.reporter] - Reports the export's progress;
  * shows it in the progress modal by default.
  * @returns {Promise<void>}
  */
 export async function runExporters(exporterParams, signal, options = {}) {
-    const { cards = null, reporter } = options;
+    const { cards = null, sharedOutputs = true, reporter } = options;
     signal?.throwIfAborted();
     const exporters = await Promise.all(
         exporterParams.map(params => createExporter(params))
@@ -117,6 +120,7 @@ export async function runExporters(exporterParams, signal, options = {}) {
     for (const exporter of exporters) {
         exporter.signal = signal ?? null;
         exporter.exportCards = cards;
+        exporter.savesSharedOutputs = sharedOutputs;
     }
     await Promise.all(exporters.map(exporter => exporter.prepare()));
     signal?.throwIfAborted();

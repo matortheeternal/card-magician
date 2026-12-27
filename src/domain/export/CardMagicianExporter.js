@@ -22,6 +22,15 @@ export default class CardMagicianExporter {
     exportCards = null;
 
     /**
+     * Whether this export saves the outputs an export has once rather than
+     * once per card, such as a card back image. When an export is split into
+     * parts, only its first part does. Assigned before prepare() is invoked.
+     *
+     * @type {boolean}
+     */
+    savesSharedOutputs = true;
+
+    /**
      * Returns the option field definitions for this exporter.
      *
      * @abstract

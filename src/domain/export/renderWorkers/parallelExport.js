@@ -20,6 +20,8 @@ const CARDS_PER_JOB = 6;
  * @property {string} filePath - The project file.
  * @property {Array<ExporterParams>} params - The exporters to run.
  * @property {Array<string>} cards - Base names of the cards to export.
+ * @property {boolean} sharedOutputs - Whether the job saves the outputs the
+ * export has once, such as a card back.
  * @property {object} exportInfo - The cards' export info.
  */
 
@@ -99,6 +101,7 @@ class ParallelExport {
     constructor(params, cards, signal) {
         Object.assign(this, { params, signal });
         this.queue = chunk(cards);
+        this.firstPart = this.queue[0];
         this.exportId = crypto.randomUUID();
     }
 
@@ -113,6 +116,7 @@ class ParallelExport {
             filePath: activeProject.filePath,
             params: this.params,
             cards: cards.map(card => card.baseName),
+            sharedOutputs: cards === this.firstPart,
             exportInfo: exportInfoFor(cards)
         };
     }
@@ -120,6 +124,7 @@ class ParallelExport {
     runHere(cards) {
         return runExporters(this.params, this.signal, {
             cards,
+            sharedOutputs: cards === this.firstPart,
             reporter: partReporter({
                 count: value => progress.increment(value),
                 saved: progressReporter.saved

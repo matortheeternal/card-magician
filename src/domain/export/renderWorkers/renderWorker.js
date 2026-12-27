@@ -44,6 +44,7 @@ async function runJob(job, report, prepareGameSession) {
     activeProject.exportInfo = structuredClone(job.exportInfo);
     await runExporters(job.params, null, {
         cards,
+        sharedOutputs: job.sharedOutputs,
         reporter: partReporter({
             count: count => report({ count }),
             saved: (saved, unchanged) => report({ saved, unchanged })
