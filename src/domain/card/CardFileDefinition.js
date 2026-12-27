@@ -46,8 +46,16 @@ export default class CardFileDefinition {
         throw new Error('Not implemented');
     }
 
+    get ownerKey() {
+        return this.fieldPath?.[0];
+    }
+
     isCleared(card) {
         return false;
+    }
+
+    isDetached(card) {
+        return Boolean(this.ownerKey) && !Object.hasOwn(card, this.ownerKey);
     }
 
     getFilename(card, extension) {

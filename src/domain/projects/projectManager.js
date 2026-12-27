@@ -206,11 +206,8 @@ registerAction('add-face', async faceId => {
 
 registerAction('remove-face', async faceId => {
     log('state').debug('remove face', faceId);
-    const card = selectedProjectCard;
-    delete card[faceId];
-    await card.save();
-    changed(window.activeProject, 'cards');
-    await setActiveEditorCard(card);
+    const event = new CustomEvent('cm-face-removed', { detail: { faceId } });
+    await historySystem.execute(selectedProjectCard, event);
 });
 
 registerAction('change-template', async (faceId, newTemplateId) => {

@@ -52,8 +52,12 @@ export default class CardFiles {
 
     get clearedKeys() {
         return this.definitions
-            .filter(def => this.has(def.key) && def.isCleared(this.card))
+            .filter(def => this.has(def.key) && this.isCleared(def))
             .map(def => def.key);
+    }
+
+    isCleared(def) {
+        return def.isCleared(this.card) || def.isDetached(this.card);
     }
 
     get cardsFolderPath() {

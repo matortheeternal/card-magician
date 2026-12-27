@@ -7,7 +7,9 @@ import {
     flushCardProperties, setCardFields, toggleFace
 } from '../shared/testing/testUtils.js';
 import { loadImageFixture, loadTextFixture } from '../shared/testing/steps/fixtures.js';
-import { expectFileContent, readCardData } from '../shared/testing/steps/disk.js';
+import {
+    expectFileContent, expectFilesRemoved, readCardData
+} from '../shared/testing/steps/disk.js';
 import { cardRowData, selectCard } from '../shared/testing/steps/cardList.js';
 import { selectSettingsTab } from '../shared/testing/steps/settings.js';
 import { reopenProject } from '../shared/testing/steps/projects.js';
@@ -136,18 +138,40 @@ describe('Card editing', () => {
            await clearFrontFace(reopened);
        }, 30000);
 
-    it('saves the card and updates the card list when the back face is removed',
+    async function expectBackFaceRemoved(card, backArtPath) {
+        await cmTest.eventually(() => cardRowData(card).name === 'Day Side');
+        expect((await readCardData(card)).back).toBeUndefined();
+        expect(card.files.has('back.artImage')).toBeFalse();
+        await expectFilesRemoved([backArtPath]);
+    }
+
+    async function expectBackFaceRestored(card, backArtPath) {
+        const bothNames = 'Day Side // Night Side';
+        await cmTest.eventually(() => cardRowData(card).name === bothNames);
+        expectCardData((await readCardData(card)).back, { name: 'Night Side' });
+        expect(activeEditorCard.back.name).toBe('Night Side');
+        expect(card.files.get('back.artImage')).toBe(backArtPath);
+        await expectFileContent(backArtPath, art);
+    }
+
+    it('removes the back face with its art, and undoes and redoes the removal',
        async () => {
            const card = await createCard();
            await setCardFields({ name: 'Day Side' });
            await toggleFace('back');
-           await setCardFields({ name: 'Night Side' }, { faceKey: 'back' });
+           await setCardFields(
+               { name: 'Night Side', artImage: art }, { faceKey: 'back' }
+           );
            await flushCard();
-           expect(cardRowData(card).name).toBe('Day Side // Night Side');
+           const backArtPath = card.files.get('back.artImage');
+           await expectBackFaceRestored(card, backArtPath);
 
            await cmTest.click(document.querySelector('cm-card-form .remove-back-face'));
-           await cmTest.eventually(() => cardRowData(card).name === 'Day Side');
-           await cmTest.eventually(async () => !(await readCardData(card)).back);
+           await expectBackFaceRemoved(card, backArtPath);
+           await undo();
+           await expectBackFaceRestored(card, backArtPath);
+           await redo();
+           await expectBackFaceRemoved(card, backArtPath);
        });
 
     it('inserts rules text toolbar commands at the selection and saves the markup',

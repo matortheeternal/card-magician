@@ -45,9 +45,13 @@ describe('Popmask files', () => {
         expect(definition.isCleared(card)).toBeTrue();
     });
 
-    it('keeps the popmask file for a face that is gone', () => {
-        const definition = popmaskDefinition('back.artImage', { suffix: ' - Back' });
-        expect(definition.isCleared({ front: {} })).toBeFalse();
+    it('detaches the art and popmask files of a face that is gone', () => {
+        const art = new CardImageFileDefinition('back.artImage', { suffix: ' - Back' });
+        const popmask = new PopmaskFileDefinition(art);
+        expect(art.isDetached(card)).toBeFalse();
+        expect(popmask.isDetached(card)).toBeFalse();
+        expect(art.isDetached({ front: {} })).toBeTrue();
+        expect(popmask.isDetached({ front: {} })).toBeTrue();
     });
 
     it('keeps an independent popmask through cloning and retention', async () => {
