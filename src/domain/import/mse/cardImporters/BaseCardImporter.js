@@ -46,10 +46,14 @@ export default class BaseCardImporter {
      * @returns {object}
      */
     get stylingData() {
-        const stylesheet = this.mseCard.stylesheet || this.mseSet.stylesheet;
-        return this.mseCard.has_styling === 'false'
-            ? this.mseSet.styling?.[`magic-${stylesheet}`]
-            : this.mseCard.styling_data;
+        return BaseCardImporter.stylingDataFor(this.mseCard, this.mseSet);
+    }
+
+    static stylingDataFor(mseCard, mseSet) {
+        const stylesheet = mseCard.stylesheet || mseSet.stylesheet;
+        return mseCard.has_styling === 'false'
+            ? mseSet.styling?.[`magic-${stylesheet}`]
+            : mseCard.styling_data;
     }
 
     /**

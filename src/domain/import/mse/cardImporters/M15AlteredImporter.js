@@ -65,6 +65,11 @@ export default class M15AlteredImporter extends BaseCardImporter {
         }
     }
 
+    static chosenStyling(mseCard, mseSet, key) {
+        const value = this.stylingDataFor(mseCard, mseSet)?.[key];
+        return value ? value.split(', ') : [];
+    }
+
     get mseFrames() {
         const framesValue = this.stylingData?.frames;
         return framesValue ? framesValue.split(', ') : [];
@@ -111,6 +116,8 @@ export default class M15AlteredImporter extends BaseCardImporter {
         return 'standard';
     }
 
+    importSpecialText(cmCardFace) {}
+
     async importOptions(cmCardFace) {
         cmCardFace.frame = this.frame;
         cmCardFace.artSize = this.artSize;
@@ -125,6 +132,7 @@ export default class M15AlteredImporter extends BaseCardImporter {
         const { base, front } = this.faceFields;
         await this.importProps(base, this.cmCard);
         await this.importProps(front, this.cmCard.front);
+        this.importSpecialText(this.cmCard.front);
         await this.importOptions(this.cmCard.front);
         this.finalizeFace(this.cmCard.front);
     }
