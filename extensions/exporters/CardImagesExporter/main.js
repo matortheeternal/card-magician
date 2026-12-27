@@ -1,12 +1,16 @@
 import CardImageArtifact from './src/CardImageArtifact.js';
 import { cardBackCanvas } from './src/cardBackCanvas.js';
 import {
+    printBleed, resolutionOptions, scaledBleed, scaledCardSize
+} from './src/resolution.js';
+import {
     bleedStrategyOptions,
     createBleedStrategy
 } from './src/bleed/bleedStrategies.js';
 
 const L = localize('card-images-exporter');
 const CARD_BACK_NAME = 'CardBack';
+const SCALES = ['1', '2', '3', '4'];
 
 export default class CardImagesExporter extends CardMagicianExporter {
     saveOutputs = true;
@@ -32,16 +36,22 @@ export default class CardImagesExporter extends CardMagicianExporter {
             ])
         }, {
             id: 'scale',
-            label: L`Scale`,
+            label: L`Resolution`,
+            type: 'preset',
             default: '2',
-            hint: L`A number corresponding to how much the base card size should be
-                    scaled. A value of 2 corresponds to doubling the size.`
+            options: resolutionOptions(SCALES),
+            min: '0.1',
+            customLabel: L`Scale`,
+            hint: L`The size card images are exported at. Choose Custom to enter a
+                    scale instead: 2 doubles the card's base size. Whole numbers give
+                    the sharpest results.`
         }, {
             id: 'bleed',
             label: L`Bleed`,
             default: '0',
-            hint: L`A number corresponding to the number of pixels of bleed outline to
-                    add around exported images.`
+            hint: L`Extra image added to each side of the card, in pixels at 1× scale, so
+                    it grows with the resolution. ${printBleed()} adds about 3 mm, the
+                    bleed print services usually ask for.`
         }, {
             id: 'bleedStyle',
             label: L`Bleed Style`,
@@ -56,15 +66,11 @@ export default class CardImagesExporter extends CardMagicianExporter {
     }
 
     get bleedPixels() {
-        return Math.round(this.config.bleed * this.scale) || 0;
+        return scaledBleed(this.config.bleed, this.scale);
     }
 
-    get cardBackSize() {
-        const { width, height } = activeGame.cardSize;
-        return {
-            width: Math.round(width * this.scale),
-            height: Math.round(height * this.scale)
-        };
+    get cardSize() {
+        return scaledCardSize(this.scale);
     }
 
     get savesCardBack() {
@@ -90,7 +96,7 @@ export default class CardImagesExporter extends CardMagicianExporter {
      * @yields {Promise<OutputItem>}
      */
     async *transform(cardSheetArtifact) {
-        const outputs = cardSheetArtifact.cardOutputs({ scale: this.config.scale });
+        const outputs = cardSheetArtifact.cardOutputs(this.cardSize);
         for await (const output of outputs) yield this.cardImageOutput(output);
         yield* this.cardBackOutputs();
     }
@@ -118,7 +124,7 @@ export default class CardImagesExporter extends CardMagicianExporter {
     async renderCardBack() {
         const url = activeProject.backImageUrl;
         try {
-            const trim = await cardBackCanvas(url, this.cardBackSize);
+            const trim = await cardBackCanvas(url, this.cardSize);
             return this.bleedStrategy.apply(trim, this.bleedPixels);
         } catch (error) {
             log('export').warn('Skipped exporting the card back:', error);
