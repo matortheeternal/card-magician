@@ -174,6 +174,31 @@ describe('Card editing', () => {
            await expectBackFaceRemoved(card, backArtPath);
        });
 
+    function backFaceToggleText() {
+        return document.querySelector('cm-card-form .toggle-face-back').text;
+    }
+
+    it('undoes and redoes adding the back face', async () => {
+        const card = await createCard();
+        await setCardFields({ name: 'Day Side' });
+        await flushCard();
+        await toggleFace('back');
+        const { template } = card.back;
+        expect(backFaceToggleText()).toBe('Back');
+
+        await undo();
+        expect(Object.hasOwn(card, 'back')).toBeFalse();
+        expect(Object.hasOwn(activeEditorCard, 'back')).toBeFalse();
+        expect((await readCardData(card)).back).toBeUndefined();
+        expect(activeEditorCard.front.name).toBe('Day Side');
+        expect(backFaceToggleText()).toBe('Add back face');
+
+        await redo();
+        expect(card.back.template).toBe(template);
+        expect(Object.hasOwn(activeEditorCard, 'back')).toBeTrue();
+        expect(backFaceToggleText()).toBe('Back');
+    });
+
     it('inserts rules text toolbar commands at the selection and saves the markup',
        async () => {
            const card = await createCard();

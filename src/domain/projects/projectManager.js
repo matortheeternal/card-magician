@@ -183,7 +183,7 @@ export function removeTagFromSet(tag) {
         changed(window.activeEditorCard, 'tags');
 }
 
-async function applyFaceDefaults(card, faceKeys, isCurrent) {
+export async function applyFaceDefaults(card, faceKeys, isCurrent) {
     const project = window.activeProject;
     const updated = { ...card };
     applyTemplateFieldValues(updated, faceKeys);
@@ -197,11 +197,8 @@ async function applyFaceDefaults(card, faceKeys, isCurrent) {
 
 registerAction('add-face', async faceId => {
     log('state').debug('add face', faceId);
-    const card = selectedProjectCard;
-    const isCurrent = () => selectedProjectCard === card;
-    card[faceId] = {};
-    await applyFaceDefaults(card, [faceId], isCurrent);
-    if (isCurrent()) await setActiveEditorCard(card);
+    const event = new CustomEvent('cm-face-added', { detail: { faceId } });
+    await historySystem.execute(selectedProjectCard, event);
 });
 
 registerAction('remove-face', async faceId => {
