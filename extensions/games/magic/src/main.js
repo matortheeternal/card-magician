@@ -37,6 +37,7 @@ import { faceFromArtTags } from './domain/artCards/faceFromArtTags.js';
 import './ui/cardEstimates/MagicCardEstimates.js';
 
 const MAGIC_PRINT_SIZE = Object.freeze({ width: 63, height: 88 });
+const MAGIC_CARD_SIZE = Object.freeze({ width: 375, height: 523 });
 const ROOM_SUBTYPE = /\broom\b/i;
 
 export default class MagicTheGathering extends CardMagicianGame {
@@ -174,6 +175,10 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     get printSize() {
         return MAGIC_PRINT_SIZE;
+    }
+
+    get cardSize() {
+        return MAGIC_CARD_SIZE;
     }
 
     resolveLegacyTemplateId(templateId, face) {

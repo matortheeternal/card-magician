@@ -17,6 +17,7 @@ import StatisticsRegistry from '../statistics/StatisticsRegistry.js';
 import { getCardskin, getCardskins } from '../cardskins/cardskinRegistry.js';
 
 const POKER_PRINT_SIZE = Object.freeze({ width: 63.5, height: 88.9 });
+const CSS_PIXELS_PER_MILLIMETRE = 96 / 25.4;
 
 /** @type {typeof platform & { watchFile: typeof watchFile }} */
 const gamePlatform = Object.assign(Object.create(platform), { watchFile });
@@ -179,6 +180,21 @@ export default class CardMagicianGame {
      */
     get printSize() {
         return POKER_PRINT_SIZE;
+    }
+
+    /**
+     * Returns the size of this game's cards as rendered, before any export
+     * scale. Exporters use it for images that aren't rendered from a card, such
+     * as the card back. Defaults to the print size at 96 CSS pixels per inch.
+     *
+     * @returns {CardSize} Card width and height in CSS pixels.
+     */
+    get cardSize() {
+        const { width, height } = this.printSize;
+        return {
+            width: Math.round(width * CSS_PIXELS_PER_MILLIMETRE),
+            height: Math.round(height * CSS_PIXELS_PER_MILLIMETRE)
+        };
     }
 
     /**

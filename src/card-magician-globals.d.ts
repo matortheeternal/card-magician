@@ -24,6 +24,7 @@ declare global {
     type ProjectCollectionManager = import('./card-magician.js').ProjectCollectionManager;
     type GameMetadata = import('./card-magician.js').GameMetadata;
     type PrintSize = import('./card-magician.js').PrintSize;
+    type CardSize = import('./card-magician.js').CardSize;
     type CardMagicianCardConstructor = import('./card-magician.js').CardMagicianCardConstructor;
     type CardMagicianProjectConstructor = import('./card-magician.js').CardMagicianProjectConstructor;
     type ExporterConfig = import('./card-magician.js').ExporterConfig;

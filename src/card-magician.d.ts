@@ -9,6 +9,7 @@ export type { default as CollectionManager } from './shared/storage/CollectionMa
 export type { default as ProjectCollectionManager } from './shared/storage/ProjectCollectionManager.js';
 export type GameMetadata = { path: string; id: string; version: string };
 export type PrintSize = { width: number; height: number };
+export type CardSize = { width: number; height: number };
 export type CardMagicianCardConstructor = typeof CardMagicianCardValue;
 export type CardMagicianProjectConstructor = typeof CardMagicianProjectValue;
 export type ExporterConfig = Record<string, unknown>;
