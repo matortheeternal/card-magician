@@ -80,7 +80,7 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
     }
 
     get canUseVersionControl() {
-        return true;
+        return !appEnvironment.renderWorker;
     }
 
     get canPublish() {
