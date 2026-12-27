@@ -8,6 +8,8 @@ import ClassicSagaImporter from './cardImporters/ClassicSagaImporter.js';
 import M15MainframeTokensImporter from './cardImporters/M15MainframeTokensImporter.js';
 import M15MainframeDFCImporter from './cardImporters/M15MainframeDFCImporter.js';
 import M15AlteredImporter from './cardImporters/M15AlteredImporter.js';
+import M15PrototypeImporter from './cardImporters/M15PrototypeImporter.js';
+import M15MutateImporter from './cardImporters/M15MutateImporter.js';
 import M15StationImporter from './cardImporters/M15StationImporter.js';
 import M15LevelerImporter from './cardImporters/M15LevelerImporter.js';
 import M15FallbackImporter from './cardImporters/M15FallbackImporter.js';
@@ -36,6 +38,8 @@ const cardImporters = [
     M15EmblemImporter,
     M20EmblemImporter,
     M15MainframeDFCImporter,
+    M15PrototypeImporter,
+    M15MutateImporter,
     M15StationImporter,
     M15LevelerImporter,
     M15AlteredImporter,

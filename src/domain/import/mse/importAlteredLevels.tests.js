@@ -75,6 +75,24 @@ describe('MSE m15-altered level layouts', () => {
         expect(front.rulesText).toBe('Station\n3+ | Flying\n8+ | Vigilance');
     });
 
+    it('puts the mutate ability before the rules text', async () => {
+        const front = await importFront('m15-altered', {
+            level_1_text: 'Mutate <sym>1GG</sym>', rule_text: 'Reach'
+        }, { frames: 'mutate' });
+        expect(front.rulesText).toBe('Mutate {1}{G}{G}\nReach');
+        expect(textStructures().matchMutate(front.rulesText)).toBeTruthy();
+    });
+
+    it('injects the prototype cost and stats before the reminder text', async () => {
+        const front = await importFront('m15-altered', {
+            level_1_text: 'Prototype <i-auto>(Reminder.)</i-auto>',
+            casting_cost_2: '1BB', power_2: '3', toughness_2: '3',
+            rule_text: 'Menace'
+        }, { frames: 'prototype' });
+        expect(front.rulesText).toBe('Prototype {1}{B}{B} — 3/3 (Reminder.)\nMenace');
+        expect(textStructures().matchPrototype(front.rulesText)).toBeTruthy();
+    });
+
     it('keeps the rules text of cards without level data', async () => {
         const front = await importFront('m15-altered', { rule_text: 'Flying' });
         expect(front.rulesText).toBe('Flying');
