@@ -230,9 +230,17 @@ async function paintShadowRoot(transforms, shadowRoot, ctx, root, rootRect) {
     ctx.restore();
 }
 
-export async function cardToCanvas(root, { scale: defaultScale = 2, width } = {}) {
+function canvasSize(rootRect, { scale = 2, width, height }) {
+    const factor = width ? width / rootRect.width : scale;
+    return {
+        width: width ?? Math.round(rootRect.width * factor),
+        height: height ?? Math.round(rootRect.height * factor)
+    };
+}
+
+export async function cardToCanvas(root, options = {}) {
     const rootRect = root.getBoundingClientRect();
-    const scale = width ? width / rootRect.width : defaultScale;
+    const size = canvasSize(rootRect, options);
 
     const transforms = new Map();
     findAllShadowRoots(root).forEach(
@@ -241,8 +249,8 @@ export async function cardToCanvas(root, { scale: defaultScale = 2, width } = {}
 
     const canvas = document.createElement('canvas');
 
-    canvas.width = Math.round(rootRect.width * scale);
-    canvas.height = Math.round(rootRect.height * scale);
+    canvas.width = size.width;
+    canvas.height = size.height;
 
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true;

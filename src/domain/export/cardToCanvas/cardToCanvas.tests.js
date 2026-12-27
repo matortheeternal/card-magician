@@ -208,6 +208,12 @@ describe('cardToCanvas edges', () => {
         expect(canvas.width).toBe(744);
         expectSolidEdges(canvas);
     });
+
+    it('renders to a requested width and height', async () => {
+        const canvas = await renderWhiteFace(375, 523.4, { width: 938, height: 1308 });
+        expect([canvas.width, canvas.height]).toEqual([938, 1308]);
+        expectSolidEdges(canvas);
+    });
 });
 
 describe('cardToCanvas masks', () => {
