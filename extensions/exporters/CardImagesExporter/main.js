@@ -1,10 +1,12 @@
 import CardImageArtifact from './src/CardImageArtifact.js';
+import { cardBackCanvas } from './src/cardBackCanvas.js';
 import {
     bleedStrategyOptions,
     createBleedStrategy
 } from './src/bleed/bleedStrategies.js';
 
 const L = localize('card-images-exporter');
+const CARD_BACK_NAME = 'CardBack';
 
 export default class CardImagesExporter extends CardMagicianExporter {
     saveOutputs = true;
@@ -49,8 +51,24 @@ export default class CardImagesExporter extends CardMagicianExporter {
         }];
     }
 
+    get scale() {
+        return parseFloat(this.config.scale) || 1;
+    }
+
     get bleedPixels() {
-        return Math.round(this.config.bleed * this.config.scale) || 0;
+        return Math.round(this.config.bleed * this.scale) || 0;
+    }
+
+    get cardBackSize() {
+        const { width, height } = activeGame.cardSize;
+        return {
+            width: Math.round(width * this.scale),
+            height: Math.round(height * this.scale)
+        };
+    }
+
+    get savesCardBack() {
+        return this.savesSharedOutputs && Boolean(activeProject.backImageUrl);
     }
 
     get bleedStrategy() {
@@ -72,24 +90,46 @@ export default class CardImagesExporter extends CardMagicianExporter {
      * @yields {Promise<OutputItem>}
      */
     async *transform(cardSheetArtifact) {
-        for await (const { card, cardCanvas } of cardSheetArtifact.cardOutputs({
-            scale: this.config.scale
-        })) {
-            const baseCard = card.card.baseCard;
-            const filePath = this.getFilePath(baseCard, card);
-            const artifact = new CardImageArtifact(
-                baseCard,
-                card.faceKey,
-                this.bleedStrategy.apply(cardCanvas, this.bleedPixels),
-                this.config
-            );
-            yield { filePath, artifact };
+        const outputs = cardSheetArtifact.cardOutputs({ scale: this.config.scale });
+        for await (const output of outputs) yield this.cardImageOutput(output);
+        yield* this.cardBackOutputs();
+    }
+
+    cardImageOutput({ card, cardCanvas }) {
+        const baseCard = card.card.baseCard;
+        const artifact = new CardImageArtifact(
+            baseCard,
+            card.faceKey,
+            this.bleedStrategy.apply(cardCanvas, this.bleedPixels),
+            this.config
+        );
+        return { filePath: this.getFilePath(baseCard, card), artifact };
+    }
+
+    async *cardBackOutputs() {
+        if (!this.savesCardBack || this.cardBackStarted) return;
+        this.cardBackStarted = true;
+        const canvas = await this.renderCardBack();
+        if (!canvas) return;
+        const artifact = new CardImageArtifact(null, 'back', canvas, this.config);
+        yield { filePath: `${CARD_BACK_NAME}.${this.extension}`, artifact };
+    }
+
+    async renderCardBack() {
+        const url = activeProject.backImageUrl;
+        try {
+            const trim = await cardBackCanvas(url, this.cardBackSize);
+            return this.bleedStrategy.apply(trim, this.bleedPixels);
+        } catch (error) {
+            log('export').warn('Skipped exporting the card back:', error);
+            return null;
         }
     }
 
     getOutputCount() {
-        return window.activeProject.cards.reduce((total, card) => {
+        const faces = window.activeProject.cards.reduce((total, card) => {
             return total + 1 + (Object.hasOwn(card, 'back') ? 1 : 0);
         }, 0);
+        return faces + (this.savesCardBack ? 1 : 0);
     }
 }
