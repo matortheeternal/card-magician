@@ -1,6 +1,7 @@
 import { markInspectionTarget } from './inspectionTargets.js';
 import FieldComponent from './FieldComponent.js';
 import { esc } from '../../../shared/htmlUtils.js';
+import { helpTextSlot } from './helpTextSlot.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 const L = localize('card-form');
@@ -72,7 +73,7 @@ export default class InputField extends FieldComponent {
               autocomplete="off"
               type="${this.field.inputType || 'text'}"
               ${maxLengthAttribute(this.field)}
-            ></ltc-input>`
+            >${helpTextSlot(this.field.hint)}</ltc-input>`
         );
         this.loadValue();
         this.renderInspectionWarning();

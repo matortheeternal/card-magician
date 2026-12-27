@@ -1,6 +1,7 @@
 import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
+import { helpTextSlot } from './helpTextSlot.js';
 
 export default class RadioField extends FieldComponent {
     static tagName = 'cm-radio-field';
@@ -22,9 +23,7 @@ export default class RadioField extends FieldComponent {
     }
 
     render() {
-        const helpText = this.field.description
-            ? `<span data-slot="help-text">${escapeHTML(this.field.description)}</span>`
-            : '';
+        const helpText = helpTextSlot(this.field.description);
         this.innerHTML = `
             <ltc-radio-group size="small" name="${esc(this.field.id)}"
                 label="${esc(this.field.label)}">

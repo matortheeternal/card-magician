@@ -1,6 +1,7 @@
 import FieldComponent from './FieldComponent.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
+import { helpTextSlot } from './helpTextSlot.js';
 
 export default class SelectField extends FieldComponent {
     static tagName = 'cm-select';
@@ -36,7 +37,8 @@ export default class SelectField extends FieldComponent {
               size="small"
               name="${esc(this.field.id)}"
               label="${esc(this.field.label)}"
-            >${this.renderOptions()}</ltc-select>${this.renderSizer()}`
+            >${helpTextSlot(this.field.hint)}${this.renderOptions()}</ltc-select>`
+            + this.renderSizer()
         );
         this.loadValue();
     }

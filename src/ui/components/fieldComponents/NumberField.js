@@ -1,5 +1,6 @@
 import FieldComponent from './FieldComponent.js';
-import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
+import { esc } from '../../../shared/htmlUtils.js';
+import { helpTextSlot } from './helpTextSlot.js';
 import { registerField } from '../../systems/fieldComponentRegistry.js';
 
 export default class NumberField extends FieldComponent {
@@ -14,9 +15,7 @@ export default class NumberField extends FieldComponent {
     }
 
     render() {
-        const helpText = this.field.description
-            ? `<span data-slot="help-text">${escapeHTML(this.field.description)}</span>`
-            : '';
+        const helpText = helpTextSlot(this.field.description);
         this.innerHTML = `
             <ltc-input
                 size="small"
