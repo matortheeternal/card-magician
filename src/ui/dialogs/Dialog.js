@@ -126,7 +126,7 @@ export default class Dialog {
         const closed = this.waitForClose();
         document.body.append(this.element);
         try {
-            await this.element.show();
+            this.element.show();
             await closed;
             return this.result;
         } finally {
