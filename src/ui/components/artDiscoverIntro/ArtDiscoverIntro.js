@@ -29,7 +29,7 @@ function searchSyntax() {
 
 function renderExample({ query, hint }) {
     return `<li>
-        <ltc-button pill data-click-action="example" data-query="${esc(query)}">
+        <ltc-button data-click-action="example" data-query="${esc(query)}">
             ${escapeHTML(query)}
         </ltc-button>
         <small class="text-muted">${hint}</small>

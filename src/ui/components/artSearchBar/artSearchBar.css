@@ -7,6 +7,10 @@ cm-art-search-bar {
         position: relative;
         flex: 1;
         min-width: 0;
+
+        [data-slot="suffix"] {
+            margin-inline-end: var(--ltc-spacing-x-small);
+        }
     }
 }
 

@@ -20,7 +20,7 @@ function renderArtist({ name, matches, samples }) {
         <header>
             <strong>${escapeHTML(name)}</strong>
             <small class="text-muted">${matchCountLabel(matches)}</small>
-            <ltc-button size="small" pill data-click-action="searchArtist"
+            <ltc-button size="small" data-click-action="searchArtist"
                 data-artist="${esc(name)}">
                 <ltc-icon name="search" data-slot="prefix"></ltc-icon>
                 ${L`Search their work`}

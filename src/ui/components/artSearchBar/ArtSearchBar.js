@@ -45,7 +45,7 @@ export default class ArtSearchBar extends ReactiveComponent {
         const stackHint = L`Keep this search and add another on top (Shift+Enter)`;
         this.innerHTML = `
             <div class="art-search-field">
-                <ltc-input size="large" pill autocomplete="off" spellcheck="false"
+                <ltc-input size="large" autocomplete="off" spellcheck="false"
                     placeholder="${esc(hint)}">
                     <ltc-icon name="search" data-slot="prefix"></ltc-icon>
                     <ltc-button variant="icon" data-slot="suffix"
@@ -56,11 +56,11 @@ export default class ArtSearchBar extends ReactiveComponent {
                 </ltc-input>
                 <cm-art-suggestion-menu></cm-art-suggestion-menu>
             </div>
-            <ltc-button size="large" pill color="primary" data-click-action="search">
+            <ltc-button size="large" color="primary" data-click-action="search">
                 ${L`Search`}
             </ltc-button>
             <ltc-tooltip content="${esc(stackHint)}">
-                <ltc-button size="large" pill data-click-action="stack">
+                <ltc-button size="large" data-click-action="stack">
                     <ltc-icon name="layers" data-slot="prefix"></ltc-icon>${L`Stack`}
                 </ltc-button>
             </ltc-tooltip>
