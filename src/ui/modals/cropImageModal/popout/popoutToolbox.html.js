@@ -28,7 +28,6 @@ export default function popoutToolboxHtml() {
         actionButton('undo', 'arrow-counterclockwise', L`Undo (Ctrl+Z)`),
         actionButton('redo', 'arrow-clockwise', L`Redo (Ctrl+Shift+Z)`),
         actionButton('toggleTint', 'eye', L`Toggle highlight (Q)`),
-        actionButton('invert', 'circle-half', L`Invert`),
         actionButton('clear', 'trash', L`Clear`)
     ].join('');
 }

@@ -6,12 +6,9 @@ export default class EraserTool extends BrushTool {
     static id = 'eraser';
     static icon = 'eraser';
     static hotkey = 'e';
+    static erases = true;
 
     static get label() {
         return L`Eraser (E)`;
-    }
-
-    erases(event) {
-        return !event.altKey;
     }
 }

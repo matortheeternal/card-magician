@@ -7,10 +7,6 @@ export default class MaskTool {
         return this.editor.draft;
     }
 
-    erases(event) {
-        return event.altKey;
-    }
-
     start(point, event) {}
 
     move(point) {}

@@ -82,14 +82,6 @@ export default class PopoutEditor extends HTMLElement {
         return this.querySelector('.brush-size');
     }
 
-    get toleranceInput() {
-        return this.querySelector('.tolerance');
-    }
-
-    get contiguousInput() {
-        return this.querySelector('.contiguous');
-    }
-
     get displayWidth() {
         return this.modal.value.width;
     }
@@ -104,19 +96,6 @@ export default class PopoutEditor extends HTMLElement {
 
     get brushSize() {
         return Number(this.brushSizeInput.value) * this.maskScale;
-    }
-
-    get tolerance() {
-        return Number(this.toleranceInput.value) / 100;
-    }
-
-    get contiguous() {
-        return this.contiguousInput.checked;
-    }
-
-    get sourcePixels() {
-        this.cachedSourcePixels ??= this.readSourcePixels();
-        return this.cachedSourcePixels;
     }
 
     get canUndo() {
@@ -163,15 +142,6 @@ export default class PopoutEditor extends HTMLElement {
             width: `${width}px`,
             height: `${height}px`
         });
-    }
-
-    readSourcePixels() {
-        const canvas = document.createElement('canvas');
-        canvas.width = this.draft.width;
-        canvas.height = this.draft.height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(this.sourceImage, 0, 0, canvas.width, canvas.height);
-        return ctx.getImageData(0, 0, canvas.width, canvas.height);
     }
 
     selectTool(id) {
@@ -275,10 +245,6 @@ export default class PopoutEditor extends HTMLElement {
 
     clear() {
         this.changeMask(draft => draft.clear());
-    }
-
-    invert() {
-        this.changeMask(draft => draft.invert());
     }
 
     undo() {

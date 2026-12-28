@@ -7,14 +7,14 @@ export default class BrushTool extends MaskTool {
     static icon = 'brush';
     static hotkey = 'b';
     static options = 'brush';
+    static erases = false;
 
     static get label() {
         return L`Brush (B)`;
     }
 
-    start(point, event) {
+    start(point) {
         this.draft.beginEdit();
-        this.erase = this.erases(event);
         this.last = point;
         this.paint(point);
     }
@@ -29,7 +29,8 @@ export default class BrushTool extends MaskTool {
     }
 
     paint(point) {
-        this.draft.stroke(this.last, point, this.editor.brushSize, this.erase);
+        const { brushSize } = this.editor;
+        this.draft.stroke(this.last, point, brushSize, this.constructor.erases);
         this.last = point;
         this.editor.redraw();
     }

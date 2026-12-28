@@ -106,22 +106,8 @@ export default class PopmaskDraft {
         ctx.restore();
     }
 
-    applySelection(selection, erase) {
-        const alpha = this.alpha;
-        const value = erase ? 0 : OPAQUE;
-        for (let i = 0; i < alpha.length; i++)
-            if (selection[i]) alpha[i] = value;
-        this.alpha = alpha;
-    }
-
     clear() {
         this.ctx.clearRect(0, 0, this.width, this.height);
-    }
-
-    invert() {
-        const alpha = this.alpha;
-        for (let i = 0; i < alpha.length; i++) alpha[i] = OPAQUE - alpha[i];
-        this.alpha = alpha;
     }
 
     async toImageValue() {
