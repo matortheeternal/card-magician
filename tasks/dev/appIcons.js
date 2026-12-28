@@ -13,7 +13,7 @@ export const appIcons = [
     'collection', 'discord', 'download', 'eraser', 'exclamation-circle',
     'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
     'feather', 'file-text', 'folder2-open', 'github', 'bug', 'grid-3x3-gap', 'heart',
-    'image', 'info-circle', 'layers',
+    'image', 'info-circle',
     'link-45deg', 'list', 'lock', 'magic', 'pencil', 'people',
     'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'star', 'star-fill',
     'stars', 'stop-fill',

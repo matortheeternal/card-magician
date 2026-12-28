@@ -5,7 +5,7 @@ const PAGE_SIZE = 60;
 function pageOf(count, name = 'art') {
     return {
         items: Array.from({ length: count }, (_, index) => `${name} ${index}`),
-        layers: [], total: 100, hidden: { canon: 3 }, tookMs: 12
+        terms: [], total: 100, hidden: { canon: 3 }, tookMs: 12
     };
 }
 
@@ -24,30 +24,13 @@ function sessionAnswering(answer) {
 }
 
 describe('Art search session', () => {
-    it('searches within the searches stacked under it', async () => {
+    it('asks the source for the first page of a trimmed search', async () => {
         const { session, requests } = sessionAnswering(() => pageOf(1));
-        await session.stack('s:gpt');
         await session.search(' green elf ');
-        expect(requests.at(-1)).toEqual({
-            layers: ['s:gpt', 'green elf'], offset: 0, limit: PAGE_SIZE,
-            mode: 'artworks', artistCap: 3, exclude: ['canon']
-        });
-    });
-
-    it('drops stacked searches when starting over', async () => {
-        const { session, requests } = sessionAnswering(() => pageOf(1));
-        await session.stack('s:gpt');
-        await session.startOver('green elf');
-        expect(requests.at(-1).layers).toEqual(['green elf']);
-    });
-
-    it('swaps the current search with the layer being edited', async () => {
-        const { session } = sessionAnswering(() => pageOf(1));
-        await session.stack('s:gpt');
-        await session.search('elf');
-        await session.editLayer(0);
-        expect(session.draft).toBe('s:gpt');
-        expect(session.layers).toEqual(['elf']);
+        expect(requests).toEqual([{
+            query: 'green elf', offset: 0, limit: PAGE_SIZE, mode: 'artworks',
+            exclude: ['canon']
+        }]);
     });
 
     it('appends pages until a short page arrives', async () => {

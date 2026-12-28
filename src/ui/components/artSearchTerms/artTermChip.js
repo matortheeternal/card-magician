@@ -1,6 +1,6 @@
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 
-const L = localize('art-search-layers');
+const L = localize('art-search-terms');
 
 const TERM_LABELS = {
     color: ({ label }) => L`Color: ${label}`,

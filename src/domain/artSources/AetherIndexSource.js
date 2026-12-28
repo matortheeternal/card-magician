@@ -51,29 +51,25 @@ export default class AetherIndexSource extends ArtSource {
         });
     }
 
-    toLayer({ query, terms = [] }) {
+    toTerm({ kind, query, label, count, negate, images = [] }) {
         return {
-            query: String(query),
-            terms: terms.map(term => ({
-                kind: String(term.kind),
-                query: String(term.query ?? ''),
-                label: String(term.label ?? ''),
-                count: Number(term.count) || 0,
-                isNegated: Boolean(term.negate),
-                images: (term.images ?? [])
-                    .map(url => httpUrl(url, this.endpoint))
-                    .filter(Boolean)
-            }))
+            kind: String(kind),
+            query: String(query ?? ''),
+            label: String(label ?? ''),
+            count: Number(count) || 0,
+            isNegated: Boolean(negate),
+            images: images.map(url => httpUrl(url, this.endpoint)).filter(Boolean)
         };
     }
 
-    async search({ mode = 'artworks', ...criteria }) {
+    async search({ query, mode = 'artworks', ...criteria }) {
         const response = await this.request('/api/search', {
-            method: 'POST', body: { mode, ...criteria }
+            method: 'POST', body: { mode, layers: [query], ...criteria }
         });
+        const [layer] = response.layers ?? [];
         return {
             items: ITEM_READERS[mode](this, response),
-            layers: (response.layers ?? []).map(layer => this.toLayer(layer)),
+            terms: (layer?.terms ?? []).map(term => this.toTerm(term)),
             total: response.total ?? 0,
             hidden: response.hidden ?? {},
             tookMs: response.tookMs ?? 0

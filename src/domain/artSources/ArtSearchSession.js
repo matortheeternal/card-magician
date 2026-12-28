@@ -1,10 +1,7 @@
 const PAGE_SIZE = 60;
-export const DEFAULT_ARTIST_CAP = 3;
 
 export default class ArtSearchSession {
-    layers = [];
-    draft = '';
-    artistCap = DEFAULT_ARTIST_CAP;
+    query = '';
     mode = 'artworks';
     #request = 0;
 
@@ -16,17 +13,13 @@ export default class ArtSearchSession {
 
     #clearResults() {
         Object.assign(this, {
-            items: [], interpretedLayers: [], total: 0, hidden: {}, tookMs: null,
+            items: [], terms: [], total: 0, hidden: {}, tookMs: null,
             hasMore: false, isLoading: false, error: null
         });
     }
 
-    get requestLayers() {
-        return [...this.layers, this.draft].filter(Boolean);
-    }
-
     get hasQuery() {
-        return this.requestLayers.length > 0;
+        return this.query.length > 0;
     }
 
     get hasAnswer() {
@@ -34,36 +27,7 @@ export default class ArtSearchSession {
     }
 
     search(query) {
-        this.draft = query.trim();
-        return this.run();
-    }
-
-    startOver(query) {
-        this.layers = [];
-        return this.search(query);
-    }
-
-    stack(query) {
-        const layer = query.trim();
-        if (layer) this.layers.push(layer);
-        this.draft = '';
-        return this.run();
-    }
-
-    removeLayer(index) {
-        this.layers.splice(index, 1);
-        return this.run();
-    }
-
-    editLayer(index) {
-        const [layer] = this.layers.splice(index, 1);
-        if (this.draft) this.layers.push(this.draft);
-        this.draft = layer;
-        return this.run();
-    }
-
-    setArtistCap(cap) {
-        this.artistCap = cap;
+        this.query = query.trim();
         return this.run();
     }
 
@@ -101,15 +65,15 @@ export default class ArtSearchSession {
     async #requestPage(offset) {
         const source = await this.getSource();
         return source.search({
-            layers: this.requestLayers, offset, limit: PAGE_SIZE, mode: this.mode,
-            artistCap: this.artistCap, exclude: this.getExclude()
+            query: this.query, offset, limit: PAGE_SIZE, mode: this.mode,
+            exclude: this.getExclude()
         });
     }
 
-    #accept({ items, layers, total, hidden, tookMs }, offset) {
+    #accept({ items, terms, total, hidden, tookMs }, offset) {
         Object.assign(this, {
             items: offset ? [...this.items, ...items] : items,
-            interpretedLayers: layers, total, hidden, tookMs,
+            terms, total, hidden, tookMs,
             hasMore: items.length === PAGE_SIZE, isLoading: false
         });
         changed(this, offset ? 'state' : ['results', 'state']);

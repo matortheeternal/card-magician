@@ -31,7 +31,7 @@ export default class ArtSearchBar extends ReactiveComponent {
             ArrowUp: () => this.menu.move(-1),
             Escape: () => this.menu.close(),
             Tab: () => this.menu.pickActive(),
-            Enter: event => this.onEnter(event)
+            Enter: () => this.onEnter()
         };
     }
 
@@ -42,7 +42,6 @@ export default class ArtSearchBar extends ReactiveComponent {
 
     render() {
         const hint = L`Describe art, name a card or set, or drop an image`;
-        const stackHint = L`Keep this search and add another on top (Shift+Enter)`;
         this.innerHTML = `
             <div class="art-search-field">
                 <ltc-input size="large" autocomplete="off" spellcheck="false"
@@ -59,19 +58,13 @@ export default class ArtSearchBar extends ReactiveComponent {
             <ltc-button size="large" color="primary" data-click-action="search">
                 ${L`Search`}
             </ltc-button>
-            <ltc-tooltip content="${esc(stackHint)}">
-                <ltc-button size="large" data-click-action="stack">
-                    <ltc-icon name="layers" data-slot="prefix"></ltc-icon>${L`Stack`}
-                </ltc-button>
-            </ltc-tooltip>
             <input type="file" accept="image/*" hidden>`;
     }
 
     bind() {
         const suggest = (() => this.loadSuggestions()).debounce(SUGGEST_DELAY);
         this.handleEvents('click', {
-            search: () => this.submit('cm-art-search'),
-            stack: () => this.submit('cm-art-search-stack'),
+            search: () => this.submit(),
             pickImage: () => this.fileInput.click()
         });
         this.input.addEventListener('input', suggest);
@@ -89,19 +82,18 @@ export default class ArtSearchBar extends ReactiveComponent {
         this.input.focus();
     }
 
-    submit(eventName) {
+    submit() {
         this.menu.close();
         this.#submittedText = this.value;
-        this.emit(eventName, { query: this.value });
+        this.emit('cm-art-search', { query: this.value });
     }
 
     onKeyDown(event) {
-        if (this.keyHandlers[event.key]?.(event)) event.preventDefault();
+        if (this.keyHandlers[event.key]?.()) event.preventDefault();
     }
 
-    onEnter({ shiftKey }) {
-        if (this.menu.pickActive()) return true;
-        this.submit(shiftKey ? 'cm-art-search-stack' : 'cm-art-search');
+    onEnter() {
+        if (!this.menu.pickActive()) this.submit();
         return true;
     }
 

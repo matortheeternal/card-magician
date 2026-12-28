@@ -17,7 +17,7 @@ import '../artDiscoverIntro/ArtDiscoverIntro.js';
 import '../artDropOverlay/ArtDropOverlay.js';
 import '../artResultDetails/ArtResultDetails.js';
 import '../artSearchBar/ArtSearchBar.js';
-import '../artSearchLayers/ArtSearchLayers.js';
+import '../artSearchTerms/ArtSearchTerms.js';
 
 const L = localize('art-discover');
 const LOAD_MARGIN = 800;
@@ -36,7 +36,7 @@ export default class ArtDiscover extends ReactiveComponent {
     #activated = false;
 
     get searchBar() { return this.querySelector('cm-art-search-bar'); }
-    get layers() { return this.querySelector('cm-art-search-layers'); }
+    get terms() { return this.querySelector('cm-art-search-terms'); }
     get filters() { return this.querySelector('cm-art-discover-filters'); }
     get intro() { return this.querySelector('cm-art-discover-intro'); }
     get grid() { return this.querySelector('cm-art-grid'); }
@@ -68,7 +68,7 @@ export default class ArtDiscover extends ReactiveComponent {
                 <header>
                     <cm-art-search-bar></cm-art-search-bar>
                     <div class="art-search-options">
-                        <cm-art-search-layers hidden></cm-art-search-layers>
+                        <cm-art-search-terms hidden></cm-art-search-terms>
                         <cm-art-discover-filters></cm-art-discover-filters>
                     </div>
                 </header>
@@ -106,14 +106,9 @@ export default class ArtDiscover extends ReactiveComponent {
     }
 
     bindSearchEvents() {
-        const { session } = this;
         this.on('cm-art-search', ({ detail }) => this.searchFor(detail.query));
         this.on('cm-art-discover-query', ({ detail }) => this.searchFor(detail.query));
-        this.on('cm-art-search-stack', ({ detail }) => this.stack(detail.query));
-        this.on('cm-art-layer-edit', ({ detail }) => this.editLayer(detail.index));
-        this.on('cm-art-layer-remove', ({ detail }) => session.removeLayer(detail.index));
-        this.on('cm-art-cap-change', ({ detail }) => session.setArtistCap(detail.cap));
-        this.on('cm-art-mode-change', ({ detail }) => session.setMode(detail.mode));
+        this.on('cm-art-mode-change', ({ detail }) => this.session.setMode(detail.mode));
         this.on('cm-art-hidden-categories-change', ({ detail }) => {
             void artSourcePreferences.setHiddenCategories(detail.hiddenCategories);
         });
@@ -163,21 +158,6 @@ export default class ArtDiscover extends ReactiveComponent {
         return this.session.search(query);
     }
 
-    startSearch(query) {
-        this.searchBar.value = query;
-        return this.session.startOver(query);
-    }
-
-    stack(query) {
-        this.searchBar.value = '';
-        return this.session.stack(query);
-    }
-
-    editLayer(index) {
-        this.searchBar.value = this.session.layers[index];
-        return this.session.editLayer(index);
-    }
-
     async searchByImage(upload) {
         try {
             const id = await upload(await getArtSource());
@@ -208,7 +188,7 @@ export default class ArtDiscover extends ReactiveComponent {
 
     update() {
         const { session } = this;
-        this.layers.show(session);
+        this.terms.show(session);
         this.filters.show(session, artSourcePreferences.hiddenCategories);
         this.updateResults();
         this.updateEmptyState();

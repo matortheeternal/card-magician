@@ -13,7 +13,7 @@ function sourceAnswering(response) {
 }
 
 describe('aether-index art source', () => {
-    it('searches with stacked layers and presents results', async () => {
+    it('searches and presents results', async () => {
         const { source, requests } = sourceAnswering({
             total: 1,
             hidden: { canon: 3 },
@@ -24,12 +24,11 @@ describe('aether-index art source', () => {
                 platform: 'artstation', imageUrl: '/image/artwork/obLq1k'
             }]
         });
-        const criteria = {
-            layers: ['s:gpt', 'green elf'], offset: 0, limit: 60, artistCap: 3,
-            exclude: ['canon']
-        };
-        const { items, total, hidden } = await source.search(criteria);
-        const body = { mode: 'artworks', ...criteria };
+        const page = { offset: 0, limit: 60, exclude: ['canon'] };
+        const { items, total, hidden } = await source.search({
+            query: 'green elf', ...page
+        });
+        const body = { mode: 'artworks', layers: ['green elf'], ...page };
         expect(requests).toEqual([{
             url: 'http://localhost:8080/api/search',
             options: { method: 'POST', body }
@@ -49,14 +48,14 @@ describe('aether-index art source', () => {
                 }]
             }]
         });
-        const { items } = await source.search({ mode: 'artists', layers: ['elf'] });
+        const { items } = await source.search({ mode: 'artists', query: 'elf' });
         expect(items[0].name).toBe('Louise Goalby');
         expect(items[0].matches).toBe(12);
         expect(items[0].url).toBe('https://www.artstation.com/fleetingember');
         expect(items[0].samples[0].key).toBe('aether-index:obLq1k');
     });
 
-    it('explains how each layer was understood', async () => {
+    it('explains how the search was understood', async () => {
         const { source } = sourceAnswering({
             layers: [{
                 query: '-s:gpt', terms: [{
@@ -65,12 +64,10 @@ describe('aether-index art source', () => {
                 }]
             }]
         });
-        const { layers } = await source.search({ layers: ['-s:gpt'] });
-        expect(layers).toEqual([{
-            query: '-s:gpt', terms: [{
-                kind: 'set', isNegated: true, query: '-s:gpt', label: 'Guildpact',
-                count: 160, images: ['http://localhost:8080/image/scryfall/a']
-            }]
+        const { terms } = await source.search({ query: '-s:gpt' });
+        expect(terms).toEqual([{
+            kind: 'set', isNegated: true, query: '-s:gpt', label: 'Guildpact',
+            count: 160, images: ['http://localhost:8080/image/scryfall/a']
         }]);
     });
 
@@ -83,7 +80,7 @@ describe('aether-index art source', () => {
                 { id: 'c', canon: null }
             ]
         });
-        const { items } = await source.search({ layers: ['elf'] });
+        const { items } = await source.search({ query: 'elf' });
         expect(items.map(({ canon }) => canon)).toEqual([
             { cardName: 'Llanowar Elves', setName: 'Dominaria' },
             { cardName: '', setName: '' },
@@ -105,7 +102,7 @@ describe('aether-index art source', () => {
         const { source } = sourceAnswering({
             results: [{ id: 'x', url: 'javascript:alert(1)', artistUrl: 'file:///etc' }]
         });
-        const [result] = (await source.search({ layers: ['x'] })).items;
+        const [result] = (await source.search({ query: 'x' })).items;
         expect(result.url).toBe('');
         expect(result.artistUrl).toBe('');
     });

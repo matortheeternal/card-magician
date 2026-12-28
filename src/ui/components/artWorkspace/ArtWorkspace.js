@@ -41,7 +41,7 @@ export default class ArtWorkspace extends ReactiveComponent {
         this.modeSwitch.value = 'discover';
         this.showMode();
         this.workspaceTabs.value = 'art';
-        void this.discoverView.startSearch(query);
+        void this.discoverView.searchFor(query);
     }
 
     activate() {

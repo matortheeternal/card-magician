@@ -4,10 +4,6 @@ cm-art-discover-filters {
     align-items: center;
     gap: var(--ltc-spacing-small);
 
-    > ltc-select {
-        width: 12rem;
-    }
-
     ltc-menu-item small {
         margin-inline-start: var(--ltc-spacing-large);
     }

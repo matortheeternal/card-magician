@@ -55,7 +55,7 @@ export default class ArtDiscoverIntro extends ReactiveComponent {
         const description = [
             L`Search by description, card, type, or set.`,
             L`Drop an image anywhere here to find similar art.`,
-            L`Use Stack to search within a previous search.`
+            L`Combine search terms to narrow the results.`
         ].join(' ');
         this.innerHTML = `
             <h1>${L`Find art for your cards`}</h1>

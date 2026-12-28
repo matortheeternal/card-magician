@@ -981,23 +981,22 @@ describe('Card editing', () => {
         const router = document.querySelector('#workspace-router');
         const { session, searchBar } = router.querySelector('cm-art-discover');
         const search = jasmine.createSpy('search').and.resolveTo({
-            items: [], layers: [], total: 0, hidden: {}, tookMs: 1
+            items: [], terms: [], total: 0, hidden: {}, tookMs: 1
         });
         spyOn(session, 'getSource').and.resolveTo({ search });
-        session.layers = ['s:gpt'];
         const query = '"Bouldertoss Giant" t:creature t:giant';
         try {
             const button = await cmTest.eventually(() => artField.querySelector(
                 '.upload-prompt [data-click-action="discoverArt"]:not([hidden])'));
             await cmTest.click(button);
             await cmTest.eventually(() => search.calls.any());
-            expect(search.calls.mostRecent().args[0].layers).toEqual([query]);
+            expect(search.calls.mostRecent().args[0].query).toBe(query);
             expect(searchBar.value).toBe(query);
             await cmTest.eventually(() => {
                 return router.querySelector('ltc-view[value="art"]').active;
             });
         } finally {
-            await session.startOver('');
+            await session.search('');
             tabs.value = 'cards';
         }
     });
