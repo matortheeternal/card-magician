@@ -47,7 +47,7 @@ export default class ArtDiscoverSidebar extends ReactiveComponent {
             <section>
                 <header><strong>${L`Show`}</strong></header>
                 <ul>
-                    ${renderMode('artworks', 'grid-3x3-gap', L`Images`)}
+                    ${renderMode('artworks', 'images', L`Images`)}
                     ${renderMode('artists', 'people', L`Artists`)}
                 </ul>
             </section>
