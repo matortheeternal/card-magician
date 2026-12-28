@@ -1,0 +1,40 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Spire Warden
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2W
+  artImage:
+    __type: image
+    width: 900
+    height: 1100
+    cropWidth: 900
+    cropHeight: 636
+    xOffset: 0
+    yOffset: 380
+  superType: Creature
+  subType: Spirit Soldier
+  rulesText: |-
+    Flying
+    Spire Warden's art rises out of its frame.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '3'
+  showPT: true
+  rarity: uncommon
+  illustrator: Card Magician
+  autoCollectorNumber: '280'
+  collectorNumber: '280'
+  setCode: TST
+  language: EN
+  legalText: ''
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: auto
+notes: ''
+tags: []
+sequence: 280
