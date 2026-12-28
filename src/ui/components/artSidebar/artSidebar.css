@@ -3,8 +3,9 @@ cm-art-sidebar {
         display: block;
         margin-block: var(--ltc-spacing-small) var(--ltc-spacing-2x-small);
         padding-inline: var(--ltc-spacing-x-small);
-        font-size: var(--ltc-font-size-medium);
+        font-size: var(--ltc-font-size-small);
         font-variant-caps: small-caps;
+        text-transform: uppercase;
     }
 
     .art-tag-groups > small + ul {
