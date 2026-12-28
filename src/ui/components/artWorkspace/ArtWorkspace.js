@@ -20,14 +20,10 @@ export default class ArtWorkspace extends ReactiveComponent {
 
     render() {
         this.innerHTML = `
-            <header>
-                <ltc-radio-group class="art-modes" size="small" value="library">
-                    <ltc-radio variant="button" value="library">${L`Library`}</ltc-radio>
-                    <ltc-radio variant="button" value="discover">
-                        ${L`Discover`}
-                    </ltc-radio>
-                </ltc-radio-group>
-            </header>
+            <ltc-radio-group class="art-modes" size="small" value="library">
+                <ltc-radio variant="button" value="library">${L`Library`}</ltc-radio>
+                <ltc-radio variant="button" value="discover">${L`Discover`}</ltc-radio>
+            </ltc-radio-group>
             <cm-art-library-view data-mode="library"></cm-art-library-view>
             <cm-art-discover data-mode="discover" hidden></cm-art-discover>`;
     }

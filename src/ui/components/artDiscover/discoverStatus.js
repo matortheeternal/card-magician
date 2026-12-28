@@ -1,6 +1,3 @@
-import { FILTERABLE_CATEGORIES } from '../../../domain/artSources/artCategories.js';
-import { artCategoryLabel } from '../artDiscoverFilters/artCategoryLabels.js';
-
 const L = localize('art-discover');
 
 const COUNT_LABELS = {
@@ -8,19 +5,10 @@ const COUNT_LABELS = {
     artists: (shown, total) => L`Showing ${shown} / ${total} artists`
 };
 
-function hiddenLabel(hidden) {
-    const parts = FILTERABLE_CATEGORIES
-        .filter(id => hidden[id])
-        .map(id => [hidden[id].toLocaleString(), artCategoryLabel(id).toLowerCase()])
-        .map(part => part.join(' '));
-    return parts.length ? L`Hidden: ${parts.join(', ')}` : '';
-}
-
-export function discoverStatus({ mode, items, total, hidden, tookMs, hasAnswer }) {
+export function discoverStatus({ mode, items, total, tookMs, hasAnswer }) {
     if (!hasAnswer) return '';
     return [
         COUNT_LABELS[mode](items.length.toLocaleString(), total.toLocaleString()),
-        hiddenLabel(hidden),
         L`${tookMs.toLocaleString()} ms`
-    ].filter(Boolean).join(' · ');
+    ].join(' · ');
 }

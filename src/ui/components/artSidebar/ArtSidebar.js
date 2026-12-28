@@ -105,6 +105,7 @@ function renderTagSection(assets) {
 
 export default class ArtSidebar extends ReactiveComponent {
     connectedCallback() {
+        this.classList.add('art-pane');
         this.bind();
     }
 

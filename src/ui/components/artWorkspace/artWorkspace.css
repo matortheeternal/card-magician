@@ -1,19 +1,90 @@
 cm-art-workspace {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns:
+        clamp(13rem, 20vw, 18rem) minmax(0, 1fr) clamp(15rem, 24vw, 22rem);
     height: 100%;
     min-height: 0;
     overflow: hidden;
 
-    > header {
-        display: flex;
-        justify-content: center;
-        padding: var(--ltc-spacing-2x-small);
-        border-bottom: 1px solid var(--cm-field-border);
+    > .art-modes {
+        grid-area: 1 / 1;
+        z-index: 1;
+        align-items: stretch;
+        padding: var(--ltc-spacing-medium);
+        padding-bottom: 0;
+        border-inline-end: 1px solid var(--cm-field-border);
+
+        ltc-radio,
+        ltc-radio > label {
+            flex: 1;
+            justify-content: center;
+        }
     }
 
     > [data-mode] {
-        flex: 1;
+        display: grid;
+        grid-area: 1 / 1 / -1 / -1;
+        grid-template: subgrid / subgrid;
         min-height: 0;
+
+        > * {
+            grid-row: 1 / -1;
+            min-height: 0;
+        }
+
+        > .art-pane {
+            grid-area: 2 / 1;
+        }
+    }
+
+    .art-pane {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ltc-spacing-large);
+        overflow: auto;
+        padding: var(--ltc-spacing-medium);
+        border-inline-end: 1px solid var(--cm-field-border);
+
+        section > header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 2rem;
+
+            > span {
+                display: flex;
+            }
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .plain-button {
+            display: flex;
+            flex: 1;
+            justify-content: space-between;
+            gap: var(--ltc-spacing-x-small);
+            min-width: 0;
+            padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
+        }
+
+        .plain-button > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     }
 }

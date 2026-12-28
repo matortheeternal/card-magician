@@ -1,4 +1,4 @@
-const L = localize('art-discover-filters');
+const L = localize('art-discover-sidebar');
 
 const CATEGORY_LABELS = {
     canon: () => L`Canon card art`,

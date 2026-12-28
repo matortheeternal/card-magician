@@ -12,8 +12,8 @@ import { createDiscoverTilePresenter } from './discoverTilePresenter.js';
 import { discoverStatus } from './discoverStatus.js';
 import '../artGrid/ArtGrid.js';
 import '../artArtistList/ArtArtistList.js';
-import '../artDiscoverFilters/ArtDiscoverFilters.js';
 import '../artDiscoverIntro/ArtDiscoverIntro.js';
+import '../artDiscoverSidebar/ArtDiscoverSidebar.js';
 import '../artDropOverlay/ArtDropOverlay.js';
 import '../artResultDetails/ArtResultDetails.js';
 import '../artSearchBar/ArtSearchBar.js';
@@ -37,7 +37,7 @@ export default class ArtDiscover extends ReactiveComponent {
 
     get searchBar() { return this.querySelector('cm-art-search-bar'); }
     get terms() { return this.querySelector('cm-art-search-terms'); }
-    get filters() { return this.querySelector('cm-art-discover-filters'); }
+    get sidebar() { return this.querySelector('cm-art-discover-sidebar'); }
     get intro() { return this.querySelector('cm-art-discover-intro'); }
     get grid() { return this.querySelector('cm-art-grid'); }
     get artistList() { return this.querySelector('cm-art-artist-list'); }
@@ -64,13 +64,11 @@ export default class ArtDiscover extends ReactiveComponent {
 
     render() {
         this.innerHTML = `
+            <cm-art-discover-sidebar></cm-art-discover-sidebar>
             <section class="art-discover-main" aria-label="${L`Discover art`}">
                 <header>
                     <cm-art-search-bar></cm-art-search-bar>
-                    <div class="art-search-options">
-                        <cm-art-search-terms hidden></cm-art-search-terms>
-                        <cm-art-discover-filters></cm-art-discover-filters>
-                    </div>
+                    <cm-art-search-terms hidden></cm-art-search-terms>
                 </header>
                 <ltc-icon library="core" name="spinner"
                     class="art-loading" hidden></ltc-icon>
@@ -89,7 +87,7 @@ export default class ArtDiscover extends ReactiveComponent {
                         hidden>${L`Load more`}</ltc-button>
                 </footer>
             </section>
-            <cm-art-result-details hidden></cm-art-result-details>
+            <cm-art-result-details></cm-art-result-details>
             <cm-art-drop-overlay></cm-art-drop-overlay>`;
     }
 
@@ -111,6 +109,9 @@ export default class ArtDiscover extends ReactiveComponent {
         this.on('cm-art-mode-change', ({ detail }) => this.session.setMode(detail.mode));
         this.on('cm-art-hidden-categories-change', ({ detail }) => {
             void artSourcePreferences.setHiddenCategories(detail.hiddenCategories);
+        });
+        this.on('cm-art-recent-clear', () => {
+            void artSourcePreferences.clearRecentSearches();
         });
         this.on('cm-art-search-image', ({ detail }) => {
             void this.searchByImage(source => source.uploadImage(detail.file));
@@ -139,6 +140,10 @@ export default class ArtDiscover extends ReactiveComponent {
         this.watch('preferences', artSourcePreferences, preferences, () => {
             void this.session.run();
         });
+        this.watch('recent', artSourcePreferences, 'recentSearches', () => {
+            this.showRecentSearches();
+        });
+        this.showRecentSearches();
         this.refreshLibraryMatches();
         this.searchBar.focus();
     }
@@ -153,9 +158,15 @@ export default class ArtDiscover extends ReactiveComponent {
         this.showDetails();
     }
 
-    searchFor(query) {
+    async searchFor(query) {
         this.searchBar.value = query;
-        return this.session.search(query);
+        const results = this.session.search(query);
+        void artSourcePreferences.addRecentSearch(this.session.query);
+        await results;
+    }
+
+    showRecentSearches() {
+        this.sidebar.showRecentSearches(artSourcePreferences.recentSearches);
     }
 
     async searchByImage(upload) {
@@ -189,7 +200,7 @@ export default class ArtDiscover extends ReactiveComponent {
     update() {
         const { session } = this;
         this.terms.show(session);
-        this.filters.show(session, artSourcePreferences.hiddenCategories);
+        this.sidebar.show(session, artSourcePreferences.hiddenCategories);
         this.updateResults();
         this.updateEmptyState();
         this.statusBar.hidden = !session.hasAnswer;
@@ -204,7 +215,6 @@ export default class ArtDiscover extends ReactiveComponent {
         for (const view of Object.values(this.resultViews))
             view.hidden = view !== this.resultView || !items.length;
         this.intro.hidden = hasQuery;
-        this.details.hidden = !hasQuery;
         this.loader.hidden = !isLoading || items.length > 0;
         this.toggleAttribute('loading', isLoading);
     }

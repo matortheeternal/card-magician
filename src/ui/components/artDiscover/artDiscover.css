@@ -1,14 +1,10 @@
 cm-art-discover {
     --art-thumbnail-size: 13rem;
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
     overflow: hidden;
     font-family: var(--ltc-font-sans);
 
     > cm-art-result-details {
-        width: 20rem;
-        min-height: 0;
         overflow: auto;
         padding: var(--ltc-spacing-medium);
         border-inline-start: 1px solid var(--cm-field-border);
@@ -23,20 +19,10 @@ cm-art-discover {
 
     .art-discover-main > header {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--ltc-spacing-small);
         padding: var(--ltc-spacing-medium);
         border-bottom: 1px solid var(--cm-field-border);
-    }
-
-    .art-search-options {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--ltc-spacing-small);
-    }
-
-    cm-art-discover-filters {
-        margin-inline-start: auto;
     }
 
     &[loading] :is(cm-art-grid, cm-art-artist-list) {

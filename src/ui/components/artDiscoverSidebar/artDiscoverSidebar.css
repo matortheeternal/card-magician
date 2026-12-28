@@ -1,0 +1,17 @@
+cm-art-discover-sidebar {
+    .plain-button[aria-pressed="true"] {
+        background: var(--ltc-color-primary-100);
+        color: var(--ltc-color-primary-700);
+    }
+
+    .plain-button ltc-icon {
+        margin-inline-end: var(--ltc-spacing-2x-small);
+        vertical-align: middle;
+    }
+
+    .art-hidden-categories li {
+        justify-content: space-between;
+        gap: var(--ltc-spacing-x-small);
+        padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
+    }
+}

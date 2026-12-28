@@ -1,22 +1,10 @@
 cm-art-library-view {
-    display: grid;
-    grid-template-columns: 18rem minmax(0, 1fr) 22rem;
-    min-height: 0;
     overflow: hidden;
     font-family: var(--ltc-font-sans);
 
-    > cm-art-sidebar,
     > cm-art-details {
-        min-height: 0;
         overflow: auto;
         padding: var(--ltc-spacing-medium);
-    }
-
-    > cm-art-sidebar {
-        border-inline-end: 1px solid var(--cm-field-border);
-    }
-
-    > cm-art-details {
         border-inline-start: 1px solid var(--cm-field-border);
     }
 

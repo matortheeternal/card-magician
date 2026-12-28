@@ -1,5 +1,6 @@
 import platform from '../../shared/platformAdapter.js';
 import { FILTERABLE_CATEGORIES } from './artCategories.js';
+import { withRecentSearch } from './recentSearches.js';
 
 const STORAGE_KEY = 'art-sources-v1';
 export const DEFAULT_AETHER_INDEX_URL = 'http://localhost:8080';
@@ -35,6 +36,26 @@ export class ArtSourcePreferences {
         const { hiddenCategories } = this.#data;
         if (!Array.isArray(hiddenCategories)) return FILTERABLE_CATEGORIES;
         return FILTERABLE_CATEGORIES.filter(id => hiddenCategories.includes(id));
+    }
+
+    get recentSearches() {
+        const { recentSearches } = this.#data;
+        return Array.isArray(recentSearches) ? recentSearches : [];
+    }
+
+    async addRecentSearch(query) {
+        await this.ready();
+        await this.#setRecentSearches(withRecentSearch(this.recentSearches, query));
+    }
+
+    clearRecentSearches() {
+        return this.#setRecentSearches([]);
+    }
+
+    async #setRecentSearches(searches) {
+        this.#data.recentSearches = searches;
+        changed(this, 'recentSearches');
+        await platform.storeData(STORAGE_KEY, this.#data);
     }
 
     async setHiddenCategories(ids) {
