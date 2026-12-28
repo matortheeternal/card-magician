@@ -1,8 +1,15 @@
 cm-art-sidebar {
     .art-tag-groups > small {
         display: block;
-        margin-top: var(--ltc-spacing-x-small);
+        margin-block: var(--ltc-spacing-small) var(--ltc-spacing-2x-small);
         padding-inline: var(--ltc-spacing-x-small);
+        font-size: var(--ltc-font-size-medium);
+        font-variant-caps: small-caps;
+    }
+
+    .art-tag-groups > small + ul {
+        padding-inline-start: var(--ltc-spacing-small);
+        font-size: var(--ltc-font-size-small);
     }
 
     .art-root > ltc-tooltip > ltc-icon {
