@@ -5,7 +5,6 @@ const L = localize('crop-image-modal');
 
 export default class CropImageEditor extends HTMLElement {
     dragging = null;
-    aspectRatioLocked = false;
 
     constructor() {
         super();
@@ -139,7 +138,7 @@ export default class CropImageEditor extends HTMLElement {
         const modes = mode.split(' ');
         const options = {
             sizeAroundCenter: event.ctrlKey,
-            keepAspectRatio: event.shiftKey || this.aspectRatioLocked
+            keepAspectRatio: event.shiftKey || this.modal.aspectRatioLocked
         };
         modes.forEach(mode => {
             const cropHandler = cropHandlers[mode];

@@ -14,11 +14,11 @@ export default class CropImageToolbox extends HTMLElement {
     }
 
     get aspectRatioLocked() {
-        return this.editor.aspectRatioLocked;
+        return this.modal.aspectRatioLocked;
     }
 
     set aspectRatioLocked(value) {
-        this.editor.aspectRatioLocked = value;
+        this.modal.aspectRatioLocked = value;
         this.updateAspectRatioButton();
     }
 

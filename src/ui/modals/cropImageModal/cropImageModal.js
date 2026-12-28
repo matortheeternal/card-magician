@@ -11,6 +11,7 @@ export default class CropImageModal extends Modal {
     maxWidth = 600;
     maxHeight = 600;
     capturesHotkeys = true;
+    aspectRatioLocked = true;
 
     connectedCallback() {
         this.title = L`Edit Art`;
