@@ -6,11 +6,16 @@ import { loadImage } from '../../../../shared/imageUtils.js';
 import ZoomableView from './ZoomableView.js';
 import MaskPreview from './MaskPreview.js';
 import BrushCursor from './BrushCursor.js';
+import {
+    refineInWorker
+} from '../../../../domain/graphics/popmask/refine/refineInWorker.js';
 
+const L = localize('popout-editor');
 const ZOOM_STEP = 2;
 
 export default class PopoutEditor extends HTMLElement {
     draft = null;
+    refining = false;
 
     constructor() {
         super();
@@ -123,6 +128,24 @@ export default class PopoutEditor extends HTMLElement {
         return this.displayWidth * this.zoomView.zoom / this.modal.realWidth;
     }
 
+    get sourcePixels() {
+        this.cachedSourcePixels ??= this.readSourcePixels();
+        return this.cachedSourcePixels;
+    }
+
+    readSourcePixels() {
+        const canvas = document.createElement('canvas');
+        canvas.width = this.draft.width;
+        canvas.height = this.draft.height;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(this.sourceImage, 0, 0, canvas.width, canvas.height);
+        return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    }
+
+    get canRefine() {
+        return Boolean(this.draft) && !this.refining;
+    }
+
     get canUndo() {
         return Boolean(this.draft?.history.canUndo);
     }
@@ -228,6 +251,27 @@ export default class PopoutEditor extends HTMLElement {
         this.draft.beginEdit();
         edit(this.draft);
         this.redraw();
+        this.notifyStateChange();
+    }
+
+    async refine() {
+        if (!this.canRefine || this.draft.isEmpty) return;
+        this.setRefining(true);
+        try {
+            const { width, height, alpha } = this.draft;
+            const pixels = this.sourcePixels;
+            const refined = await refineInWorker({ pixels, alpha, width, height });
+            this.changeMask(draft => { draft.alpha = refined; });
+        } catch (error) {
+            toast.warning(L`Could not refine the popout: ${error.message}`);
+        } finally {
+            this.setRefining(false);
+        }
+    }
+
+    setRefining(refining) {
+        this.refining = refining;
+        this.toggleAttribute('data-refining', refining);
         this.notifyStateChange();
     }
 

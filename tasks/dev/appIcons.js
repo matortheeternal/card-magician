@@ -14,7 +14,7 @@ export const appIcons = [
     'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
     'file-text', 'folder2-open', 'github', 'bug', 'grid-3x3-gap', 'heart',
     'image', 'info-circle', 'layers',
-    'link-45deg', 'list', 'lock', 'pencil', 'people',
+    'link-45deg', 'list', 'lock', 'magic', 'pencil', 'people',
     'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'star', 'star-fill',
     'stars', 'stop-fill',
     'three-dots-vertical', 'trash', 'trash3', 'unlock', 'x-lg', 'zoom-in', 'zoom-out'

@@ -11,6 +11,7 @@ function shortcutsFor(editor) {
         z: event => (event.shiftKey ? editor.redo() : editor.undo()),
         y: () => editor.redo(),
         q: () => editor.toggleTint(),
+        r: () => editor.refine(),
         '[': () => editor.brush.resize(-1),
         ']': () => editor.brush.resize(1),
         '=': () => editor.zoomIn(),

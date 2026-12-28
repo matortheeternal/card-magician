@@ -29,6 +29,10 @@ cm-popout-editor {
     gap: var(--ltc-spacing-small);
     max-width: 600px;
 
+    &[data-refining] .popout-view {
+        cursor: progress;
+    }
+
     .popout-view {
         position: relative;
         overflow: hidden;

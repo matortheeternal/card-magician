@@ -25,6 +25,7 @@ function actionButton(action, icon, label) {
 export default function popoutToolboxHtml() {
     return [
         ...maskTools.map(toolButton),
+        actionButton('refine', 'magic', L`Refine edges (R)`),
         actionButton('undo', 'arrow-counterclockwise', L`Undo (Ctrl+Z)`),
         actionButton('redo', 'arrow-clockwise', L`Redo (Ctrl+Shift+Z)`),
         actionButton('toggleTint', 'eye', L`Toggle highlight (Q)`),
