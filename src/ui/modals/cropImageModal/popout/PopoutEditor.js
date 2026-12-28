@@ -9,6 +9,7 @@ import BrushCursor from './BrushCursor.js';
 import {
     refineInWorker
 } from '../../../../domain/graphics/popmask/refine/refineInWorker.js';
+import { DEFAULT_FEATHER } from './featherAmounts.js';
 
 const L = localize('popout-editor');
 const ZOOM_STEP = 2;
@@ -246,6 +247,11 @@ export default class PopoutEditor extends HTMLElement {
         edit(this.draft);
         this.redraw();
         this.notifyStateChange();
+    }
+
+    feather(radius = DEFAULT_FEATHER) {
+        if (!this.canRefine || this.draft.isEmpty) return;
+        this.changeMask(draft => draft.feather(radius));
     }
 
     async refine() {

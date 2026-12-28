@@ -17,6 +17,9 @@ export default class PopoutToolbox extends HTMLElement {
         this.addEventListener('brush-size-select', event => {
             this.editor.selectBrush(event.detail);
         });
+        this.addEventListener('feather-select', event => {
+            this.editor.feather(event.detail.radius);
+        });
     }
 
     get toolButtons() {
@@ -33,6 +36,10 @@ export default class PopoutToolbox extends HTMLElement {
 
     get brushButtons() {
         return this.querySelectorAll('cm-brush-tool-button');
+    }
+
+    get featherButton() {
+        return this.querySelector('cm-feather-button');
     }
 
     get refineButton() {
@@ -65,7 +72,8 @@ export default class PopoutToolbox extends HTMLElement {
         this.clearButton.disabled = !this.editor.canEdit;
         this.undoButton.disabled = !this.editor.canUndo;
         const { size } = this.editor.brush;
-        for (const button of this.brushButtons) button.selectedSize = size;
+        for (const button of this.brushButtons) button.selectedOption = size;
+        this.featherButton.disabled = !this.editor.canRefine;
         this.redoButton.disabled = !this.editor.canRedo;
         this.tintButton.querySelector('ltc-icon').name = this.editor.showTint
             ? 'eye'

@@ -1,5 +1,6 @@
 import { maskTools } from './tools/maskTools.js';
 import './BrushToolButton.js';
+import './FeatherButton.js';
 
 const L = localize('popout-editor');
 
@@ -17,6 +18,7 @@ export default function popoutToolboxHtml() {
     return [
         ...maskTools.map(Tool => Tool.buttonHtml),
         actionButton('refine', 'magic', L`Refine edges (R)`),
+        '<cm-feather-button></cm-feather-button>',
         actionButton('undo', 'arrow-counterclockwise', L`Undo (Ctrl+Z)`),
         actionButton('redo', 'arrow-clockwise', L`Redo (Ctrl+Shift+Z)`),
         actionButton('toggleTint', 'eye', L`Toggle highlight (Q)`),

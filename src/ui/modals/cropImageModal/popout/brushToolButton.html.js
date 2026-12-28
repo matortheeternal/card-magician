@@ -1,4 +1,5 @@
 import { BRUSH_SIZES } from './brushSizes.js';
+import { flyoutButtonHtml } from './flyoutButton.html.js';
 import { esc } from '../../../../shared/htmlUtils.js';
 
 const L = localize('popout-editor');
@@ -10,27 +11,23 @@ function dotSize(size) {
     return SMALLEST_DOT + (LARGEST_DOT - SMALLEST_DOT) * Math.sqrt(size / largest);
 }
 
-function sizeButton(size) {
-    return (
-        `<button type="button" data-size="${size}" aria-pressed="false"
-                 aria-label="${esc(L`${size} pixels`)}">
-            <span style="--dot-size: ${dotSize(size).toFixed(1)}px"></span>
-            <small>${size}</small>
-        </button>`
-    );
+function sizeOption(size) {
+    return {
+        value: size,
+        label: L`${size} pixels`,
+        preview: `<span style="--dot-size: ${dotSize(size).toFixed(1)}px"></span>`
+    };
 }
 
 export default function brushToolButtonHtml({ tool, icon, label }) {
-    return (
-        `<ltc-popup placement="right-start" distance="6" hover-bridge>
-            <ltc-button data-slot="anchor" variant="icon" data-tool="${esc(tool)}"
-                        aria-label="${esc(label)}">
+    return flyoutButtonHtml({
+        anchor: (
+            `<ltc-button data-slot="anchor" variant="icon" data-tool="${esc(tool)}"
+                         aria-label="${esc(label)}">
                 <ltc-icon name="${esc(icon)}"></ltc-icon>
-            </ltc-button>
-            <section class="brush-sizes" role="group" aria-label="${esc(label)}">
-                <strong>${esc(label)}</strong>
-                <div>${BRUSH_SIZES.map(sizeButton).join('')}</div>
-            </section>
-        </ltc-popup>`
-    );
+            </ltc-button>`
+        ),
+        label,
+        options: BRUSH_SIZES.map(sizeOption)
+    });
 }

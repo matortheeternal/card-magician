@@ -130,10 +130,11 @@ cm-popout-editor {
     }
 }
 
-cm-brush-tool-button {
+cm-brush-tool-button,
+cm-feather-button {
     display: block;
 
-    .brush-sizes {
+    .flyout-options {
         display: flex;
         flex-direction: column;
         gap: var(--ltc-spacing-x-small);
@@ -151,7 +152,7 @@ cm-brush-tool-button {
         }
     }
 
-    [data-size] {
+    [data-option] {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -179,6 +180,11 @@ cm-brush-tool-button {
             height: var(--dot-size);
             border-radius: 50%;
             background: currentColor;
+        }
+
+        > .soft {
+            --dot-size: 16px;
+            filter: blur(calc(var(--feather) / 2));
         }
     }
 }

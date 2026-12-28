@@ -12,7 +12,7 @@ export const appIcons = [
     'chevron-left', 'chevron-right', 'circle', 'circle-half', 'clipboard',
     'collection', 'discord', 'download', 'eraser', 'exclamation-circle',
     'exclamation-triangle', 'eye', 'eye-slash', 'grip-vertical',
-    'file-text', 'folder2-open', 'github', 'bug', 'grid-3x3-gap', 'heart',
+    'feather', 'file-text', 'folder2-open', 'github', 'bug', 'grid-3x3-gap', 'heart',
     'image', 'info-circle', 'layers',
     'link-45deg', 'list', 'lock', 'magic', 'pencil', 'people',
     'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'star', 'star-fill',

@@ -12,6 +12,7 @@ function shortcutsFor(editor) {
         y: () => editor.redo(),
         q: () => editor.toggleTint(),
         r: () => editor.refine(),
+        f: () => editor.feather(),
         '[': () => editor.resizeBrush(-1),
         ']': () => editor.resizeBrush(1),
         '=': () => editor.zoomIn(),
