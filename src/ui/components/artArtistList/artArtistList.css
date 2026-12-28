@@ -25,7 +25,9 @@ cm-art-artist-list {
 
     .art-samples {
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(
+            auto-fill, min(var(--art-thumbnail-size), 100%)
+        );
         gap: var(--ltc-spacing-x-small);
     }
 

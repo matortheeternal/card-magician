@@ -1,0 +1,8 @@
+cm-art-thumbnail-size {
+    flex: none;
+
+    ltc-range {
+        width: 15rem;
+        column-gap: var(--ltc-spacing-x-small);
+    }
+}

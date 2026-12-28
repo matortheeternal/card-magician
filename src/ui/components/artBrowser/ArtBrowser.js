@@ -9,6 +9,7 @@ import { countArtUsage, findArtUsage } from '../../../domain/artLibrary/artUsage
 import { getArtSorts } from './artSorts.js';
 import { imageCountLabel } from './imageCountLabel.js';
 import '../artGrid/ArtGrid.js';
+import '../artThumbnailSize/ArtThumbnailSize.js';
 
 const L = localize('art-browser');
 const report = createReporter({ unit: 'ArtBrowser' });
@@ -35,7 +36,6 @@ export default class ArtBrowser extends ReactiveComponent {
     get grid() { return this.querySelector('cm-art-grid'); }
     get searchInput() { return this.querySelector('.art-search'); }
     get sortSelect() { return this.querySelector('.art-sort'); }
-    get sizeRange() { return this.querySelector('.art-size'); }
     get emptyState() { return this.querySelector('.art-empty'); }
     get emptyMessage() { return this.emptyState.querySelector('p'); }
     get addFolderButton() { return this.querySelector('.art-add-folder'); }
@@ -61,11 +61,9 @@ export default class ArtBrowser extends ReactiveComponent {
                     <ltc-icon name="search" data-slot="prefix"></ltc-icon>
                 </ltc-input>
                 <ltc-select class="art-sort" size="small" value="added"
-                    aria-label="${esc(L`Sort`)}">
+                    label="${esc(L`Sort by`)}" label-position="start">
                     ${getArtSorts().map(renderSortOption).join('')}
                 </ltc-select>
-                <ltc-range class="art-size" min="96" max="384" step="32" value="160"
-                    label="${esc(L`Thumbnail size`)}" tooltip="none"></ltc-range>
             </header>
             <ltc-icon library="core" name="spinner" class="art-loading" hidden></ltc-icon>
             <div class="art-empty" hidden>
@@ -79,6 +77,7 @@ export default class ArtBrowser extends ReactiveComponent {
             <footer class="status-bar">
                 <span class="art-status"></span>
                 <span class="art-progress"></span>
+                <cm-art-thumbnail-size></cm-art-thumbnail-size>
             </footer>`;
     }
 
@@ -91,7 +90,6 @@ export default class ArtBrowser extends ReactiveComponent {
         this.searchInput.addEventListener('input', search);
         this.searchInput.addEventListener('ltc-clear', () => this.refresh());
         this.sortSelect.addEventListener('change', () => this.refresh());
-        this.sizeRange.addEventListener('input', () => this.resizeTiles());
         this.on('cm-art-selection-change', () => this.updateStatus());
         this.on('cm-art-thumbnail-missing', ({ detail }) => {
             artLibrary.reindex(detail.asset);
@@ -213,10 +211,6 @@ export default class ArtBrowser extends ReactiveComponent {
             : '';
         this.grid.refreshThumbnails();
         if (!pending) void this.updateUsage();
-    }
-
-    resizeTiles() {
-        this.style.setProperty('--art-thumbnail-size', `${this.sizeRange.value}px`);
     }
 
     async addRoot() {

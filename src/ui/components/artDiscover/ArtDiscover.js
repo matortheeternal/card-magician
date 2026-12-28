@@ -17,6 +17,7 @@ import '../artDropOverlay/ArtDropOverlay.js';
 import '../artResultDetails/ArtResultDetails.js';
 import '../artSearchBar/ArtSearchBar.js';
 import '../artSearchTerms/ArtSearchTerms.js';
+import '../artThumbnailSize/ArtThumbnailSize.js';
 
 const L = localize('art-discover');
 const LOAD_MARGIN = 800;
@@ -84,6 +85,7 @@ export default class ArtDiscover extends ReactiveComponent {
                     <span class="art-status"></span>
                     <ltc-button size="small" variant="text" data-click-action="loadMore"
                         hidden>${L`Load more`}</ltc-button>
+                    <cm-art-thumbnail-size></cm-art-thumbnail-size>
                 </footer>
             </section>
             <cm-art-result-details></cm-art-result-details>

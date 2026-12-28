@@ -1,5 +1,4 @@
 cm-art-discover {
-    --art-thumbnail-size: 13rem;
     position: relative;
     overflow: hidden;
     font-family: var(--ltc-font-sans);
@@ -30,13 +29,9 @@ cm-art-discover {
     }
 
     cm-art-grid {
-        grid-template-columns: repeat(
-            auto-fill, minmax(min(var(--art-tile-size), 100%), 1fr)
-        );
         transition: opacity var(--ltc-transition-fast);
 
         img {
-            width: 100%;
             object-fit: cover;
             border-radius: var(--ltc-border-radius-large);
         }
@@ -67,11 +62,14 @@ cm-art-discover {
     .status-bar {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: var(--ltc-spacing-small);
         border-top: 1px solid var(--cm-field-border);
         padding: var(--ltc-spacing-3x-small) var(--ltc-spacing-2x-small);
         font-size: var(--ltc-font-size-small);
+    }
+
+    .art-status {
+        margin-inline-end: auto;
     }
 
     .status-bar ltc-button > button {

@@ -5,8 +5,8 @@ cm-art-grid {
     min-height: 0;
     overflow: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, var(--art-tile-size));
-    justify-content: center;
+    grid-template-columns: repeat(auto-fill, min(var(--art-tile-size), 100%));
+    justify-content: start;
     align-content: start;
     gap: var(--ltc-spacing-small);
     padding: var(--ltc-spacing-small);
@@ -35,7 +35,7 @@ cm-art-grid {
 
     img {
         display: block;
-        width: var(--art-thumbnail-size);
+        width: 100%;
         aspect-ratio: 1;
         object-fit: contain;
         border-radius: var(--ltc-border-radius-small);
