@@ -5,10 +5,15 @@ import { getSourceFiles, getPlatformAliases } from './buildHelpers.js';
 import { appIcons } from './appIcons.js';
 import { thirdPartyNoticesPlugin } from './thirdPartyNoticesPlugin.js';
 
+function isWorker(file) {
+    return file.endsWith('.worker.js');
+}
+
 function isApplicationCode(file) {
     return file.endsWith('.js')
         && !file.endsWith('.tests.js')
-        && !file.endsWith('.smoke.js');
+        && !file.endsWith('.smoke.js')
+        && !isWorker(file);
 }
 
 export async function getApplicationEntry() {
@@ -56,6 +61,20 @@ async function buildJs({ minify, sourcemap, target, outdir }) {
     });
 }
 
+async function buildWorkers({ minify, sourcemap, outdir }) {
+    const entryPoints = await getSourceFiles(isWorker);
+    await esbuild.build({
+        entryPoints: entryPoints.map(file => path.join('src', file)),
+        entryNames: '[name]',
+        bundle: true,
+        outdir: path.join(outdir, 'js/workers'),
+        format: 'iife',
+        sourcemap,
+        minify,
+        target: ['es2020']
+    });
+}
+
 async function copyIcons({ outdir }) {
     const sourceDir = 'node_modules/bootstrap-icons/icons';
     const targetDir = path.join(outdir, 'assets/icons');
@@ -99,6 +118,7 @@ export async function buildApp({
 } = {}) {
     console.log(`[build] building app (${target})`);
     await buildJs({ minify, sourcemap, target, outdir });
+    await buildWorkers({ minify, sourcemap, outdir });
     await buildCss({ minify, outdir });
     await copyIcons({ outdir });
 }
