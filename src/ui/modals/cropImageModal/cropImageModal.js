@@ -76,10 +76,16 @@ export default class CropImageModal extends Modal {
         ));
     }
 
-    clampCrop(isMove = false) {
-        const imgWidth = Math.min(this.value.width, this.maxWidth);
-        const imgHeight = Math.min(this.value.height, this.maxHeight);
-        this.value.crop.clamp(imgWidth, imgHeight, isMove);
+    get cropBounds() {
+        return {
+            width: Math.min(this.value.width, this.maxWidth),
+            height: Math.min(this.value.height, this.maxHeight)
+        };
+    }
+
+    clampCrop() {
+        const { width, height } = this.cropBounds;
+        this.value.crop.clamp(width, height);
     }
 
     updatePreviewStyle() {

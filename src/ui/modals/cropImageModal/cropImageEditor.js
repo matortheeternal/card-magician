@@ -1,5 +1,6 @@
 import html from './editor.html.js';
-import { cropHandlers } from './cropHandlers.js';
+import CropGrip from './drag/CropGrip.js';
+import createCropDrag from './drag/createCropDrag.js';
 
 const L = localize('crop-image-modal');
 
@@ -26,7 +27,6 @@ export default class CropImageEditor extends HTMLElement {
         this.image = this.querySelector('img');
         this.imageInfo = this.querySelector('.image-info');
         this.cropInfo = this.querySelector('.crop-info');
-        this.cropBox = this.querySelector('.crop-box');
         this.addEventListener('input', this.onInput);
         this.addEventListener('pointerup', this.onPointerUp);
         this.addEventListener('pointerdown', this.onPointerDown);
@@ -35,6 +35,14 @@ export default class CropImageEditor extends HTMLElement {
 
     get value() {
         return this.modal.value;
+    }
+
+    get container() {
+        return this.querySelector('.crop-container');
+    }
+
+    get cropBox() {
+        return this.querySelector('.crop-box');
     }
 
     get realCrop() {
@@ -100,60 +108,44 @@ export default class CropImageEditor extends HTMLElement {
         this.innerHTML = html;
     }
 
-    snapshot(target) {
-        this.snapshotTarget = target;
-        clearTimeout(this.snapshotTimeout);
-        this.snapshotTimeout = setTimeout(() => {
-            this.snapshotTarget = null;
-        }, 250);
+    gripAt(event) {
+        if (!this.container.contains(event.target)) return null;
+        const rect = this.image.getBoundingClientRect();
+        const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+        return CropGrip.at(point, this.value.crop);
     }
 
     onPointerDown(event) {
-        const target = event.target.dataset.mode
-            ? event.target
-            : this.snapshotTarget;
-        const mode = target?.dataset.mode;
-        if (!mode) return;
+        const grip = this.gripAt(event);
+        if (!grip) return;
         event.preventDefault();
         event.stopPropagation();
-
-        if (mode === 'move')
-            this.cropBox.style.cursor = 'move';
         this.dragging = {
-            mode,
+            drag: createCropDrag(grip, this.value.crop.clone(), this.modal.cropBounds),
             startX: event.clientX,
-            startY: event.clientY,
-            cropStart: { ...this.value.crop }
+            startY: event.clientY
         };
-        target.setPointerCapture(event.pointerId);
+        this.setPointerCapture(event.pointerId);
     }
 
     onPointerMove(event) {
-        if (event.target.classList.contains('edge'))
-            this.snapshot(event.target);
-        if (!this.dragging) return;
-        const { startX, startY, mode, cropStart } = this.dragging;
-        const dx = event.clientX - startX;
-        const dy = event.clientY - startY;
-        const modes = mode.split(' ');
-        const options = {
+        if (!this.dragging) {
+            this.container.style.cursor = this.gripAt(event)?.cursor ?? '';
+            return;
+        }
+        const { drag, startX, startY } = this.dragging;
+        drag.apply(this.value.crop, event.clientX - startX, event.clientY - startY, {
             sizeAroundCenter: event.ctrlKey,
             keepAspectRatio: event.shiftKey || this.modal.aspectRatioLocked
-        };
-        modes.forEach(mode => {
-            const cropHandler = cropHandlers[mode];
-            cropHandler?.(this.value.crop, cropStart, dx, dy, options);
         });
-        this.modal.clampCrop(mode === 'move');
         this.publishCrop();
     }
 
     onPointerUp(event) {
         if (!this.dragging) return;
-        event.target.releasePointerCapture(event.pointerId);
+        this.releasePointerCapture(event.pointerId);
         event.stopPropagation();
         event.preventDefault();
-        this.cropBox.style.cursor = 'initial';
         this.dragging = null;
     }
 
