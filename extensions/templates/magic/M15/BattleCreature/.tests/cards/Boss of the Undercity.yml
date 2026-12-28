@@ -1,0 +1,37 @@
+front:
+  template: magic/M15/BattleCreature
+  colorOverride: []
+  name: Boss of the Undercity
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Battle Creature
+  subType: Boss
+  rulesText: |-
+    As long as it's your turn, Boss of the Undercity is a 5/5 Demon creature with menace and isn't a battle.
+    When Boss of the Undercity is defeated, each opponent loses 3 life.
+  flavorText: ''
+  watermark: null
+  defense: '6'
+  rarity: mythic
+  illustrator: Example Artist
+  autoCollectorNumber: RM02
+  collectorNumber: RM02
+  setCode: ''
+  language: ''
+  legalText: ''
+  showFooterOverrides: false
+  cardStamp: standard
+  centerText: never
+notes: ''
+tags: []
+sequence: 1
