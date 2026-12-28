@@ -7,12 +7,14 @@ export function renderTagSuggestion(tag) {
     return (
         `<ltc-tag size="small" data-tag-style="${tagStyle(tag)}"
                 data-suggested-tag="${esc(tag)}">
-            <ltc-button variant="icon" data-click-action="acceptSuggestion"
+            <ltc-button data-slot="prefix" variant="icon"
+                data-click-action="acceptSuggestion"
                 aria-label="${esc(L`Add suggested tag ${tag}`)}">
                 <ltc-icon name="plus-lg"></ltc-icon>
             </ltc-button>
             ${escapeHTML(tag)}
-            <ltc-button variant="icon" data-click-action="dismissSuggestion"
+            <ltc-button data-slot="suffix" variant="icon"
+                data-click-action="dismissSuggestion"
                 aria-label="${esc(L`Dismiss suggested tag ${tag}`)}">
                 <ltc-icon name="x-lg"></ltc-icon>
             </ltc-button>

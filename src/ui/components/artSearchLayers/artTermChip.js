@@ -33,14 +33,14 @@ function termVariant(term) {
 }
 
 function renderImage(url) {
-    return `<img src="${esc(url)}" alt="" loading="lazy">`;
+    return `<img data-slot="prefix" src="${esc(url)}" alt="" loading="lazy">`;
 }
 
 export function renderTermChip(term) {
     return `<ltc-tag size="small" pill color="${termVariant(term)}"
         title="${esc(term.query)}">
         ${term.images.map(renderImage).join('')}
-        <span>${escapeHTML(termLabel(term))}</span>
+        ${escapeHTML(termLabel(term))}
     </ltc-tag>`;
 }
 

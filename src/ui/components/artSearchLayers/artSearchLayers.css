@@ -31,8 +31,5 @@ cm-art-search-layers {
     ltc-tag img {
         width: 1.25rem;
         height: 1.25rem;
-        margin-inline-end: var(--ltc-spacing-3x-small);
-        border-radius: var(--ltc-border-radius-small);
-        object-fit: cover;
     }
 }

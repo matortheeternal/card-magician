@@ -7,7 +7,8 @@ const L = localize('art-tag-field');
 export function renderQuickTag(tag, style) {
     return `<ltc-tag size="small" data-tag-style="${style}"
             data-suggested-tag="${esc(tag)}" data-click-action="acceptSuggestion">
-        <ltc-button variant="icon" aria-label="${esc(L`Add ${tag}`)}">
+        <ltc-button data-slot="prefix" variant="icon"
+            aria-label="${esc(L`Add ${tag}`)}">
             <ltc-icon name="plus-lg"></ltc-icon>
         </ltc-button>
         ${escapeHTML(tag)}

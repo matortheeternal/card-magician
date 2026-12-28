@@ -77,22 +77,11 @@ cm-art-tags {
         display: none;
     }
 
-    ltc-tag ltc-button[variant="icon"] > button {
-        padding: var(--ltc-spacing-3x-small);
-    }
+    ltc-tag ltc-button[variant="icon"] {
+        margin: calc(-1 * var(--ltc-spacing-3x-small));
 
-    ltc-tag > [data-slot="body"]:has(> ltc-button) {
-        --chip-edge-pull: calc(var(--ltc-spacing-3x-small) - var(--ltc-spacing-x-small));
-        display: flex;
-        align-items: center;
-        gap: var(--ltc-spacing-3x-small);
-
-        > ltc-button:first-child {
-            margin-inline-start: var(--chip-edge-pull);
-        }
-
-        > ltc-button:not(:first-child) {
-            margin-inline-end: var(--chip-edge-pull);
+        > button {
+            padding: var(--ltc-spacing-3x-small);
         }
     }
 
