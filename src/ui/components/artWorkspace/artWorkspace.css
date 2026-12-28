@@ -20,6 +20,11 @@ cm-art-workspace {
             flex: 1;
             justify-content: center;
         }
+
+        ltc-radio > label {
+            font-size: var(--ltc-font-size-medium);
+            font-weight: var(--ltc-font-weight-bold);
+        }
     }
 
     > [data-mode] {
