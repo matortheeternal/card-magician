@@ -4,20 +4,33 @@ function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
 }
 
-function blurLine(input, output, { start, step, length, radius }) {
-    const sample = index => input[start + clamp(index, 0, length - 1) * step];
+function readLine(input, { start, step, length, radius }, padded) {
+    for (let index = 0; index < padded.length; index++)
+        padded[index] = input[start + clamp(index - radius, 0, length - 1) * step];
+}
+
+function slideWindow(padded, output, { start, step, length, radius }) {
     const span = 2 * radius + 1;
     let sum = 0;
-    for (let offset = -radius; offset <= radius; offset++) sum += sample(offset);
+    for (let index = 0; index < span; index++) sum += padded[index];
     for (let index = 0; index < length; index++) {
         output[start + index * step] = sum / span;
-        sum += sample(index + radius + 1) - sample(index - radius);
+        sum += padded[index + span] - padded[index];
     }
 }
 
+function blurLine(input, output, line, padded) {
+    readLine(input, line, padded);
+    slideWindow(padded, output, line);
+}
+
 function blurAxis(input, output, { count, length, lineStride, step, radius }) {
-    for (let line = 0; line < count; line++)
-        blurLine(input, output, { start: line * lineStride, step, length, radius });
+    const padded = new Float32Array(length + 2 * radius + 1);
+    const current = { start: 0, step, length, radius };
+    for (let line = 0; line < count; line++) {
+        current.start = line * lineStride;
+        blurLine(input, output, current, padded);
+    }
 }
 
 function boxBlur(values, width, height, radius) {
@@ -28,10 +41,17 @@ function boxBlur(values, width, height, radius) {
     blurAxis(scratch, values, columns);
 }
 
+function passRadius(radius) {
+    return Math.max(1, Math.round(radius / 2));
+}
+
+export function featherReach(radius) {
+    return BLUR_PASSES * passRadius(radius);
+}
+
 export function featherAlpha(alpha, width, height, radius) {
-    const values = Float32Array.from(alpha);
-    const passRadius = Math.max(1, Math.round(radius / 2));
+    const values = new Float32Array(alpha);
     for (let pass = 0; pass < BLUR_PASSES; pass++)
-        boxBlur(values, width, height, passRadius);
-    return Uint8ClampedArray.from(values, Math.round);
+        boxBlur(values, width, height, passRadius(radius));
+    return new Uint8ClampedArray(values);
 }

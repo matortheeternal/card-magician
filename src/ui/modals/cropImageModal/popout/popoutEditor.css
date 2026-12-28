@@ -130,8 +130,7 @@ cm-popout-editor {
     }
 }
 
-cm-brush-tool-button,
-cm-feather-button {
+cm-brush-tool-button {
     display: block;
 
     .flyout-options {
@@ -180,11 +179,6 @@ cm-feather-button {
             height: var(--dot-size);
             border-radius: 50%;
             background: currentColor;
-        }
-
-        > .soft {
-            --dot-size: 16px;
-            filter: blur(calc(var(--feather) / 2));
         }
     }
 }

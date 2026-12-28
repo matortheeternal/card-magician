@@ -2,7 +2,6 @@ import { loadImage } from '../../../shared/imageUtils.js';
 import { luminanceToAlpha } from '../luminanceToAlpha.js';
 import ImageFieldValue from '../../card/ImageFieldValue.js';
 import MaskHistory from './MaskHistory.js';
-import { featherAlpha } from './featherAlpha.js';
 
 const MAX_MASK_SIZE = 2048;
 const OPAQUE = 255;
@@ -60,17 +59,19 @@ export default class PopmaskDraft {
     }
 
     set alpha(alpha) {
-        const imageData = this.ctx.createImageData(this.width, this.height);
-        const data = imageData.data;
-        for (let i = 0; i < alpha.length; i++) {
-            data.fill(OPAQUE, i * 4, i * 4 + 3);
-            data[i * 4 + 3] = alpha[i];
-        }
-        this.ctx.putImageData(imageData, 0, 0);
+        this.putAlpha(alpha, { x: 0, y: 0, width: this.width, height: this.height });
     }
 
-    feather(radius) {
-        this.alpha = featherAlpha(this.alpha, this.width, this.height, radius);
+    putAlpha(alpha, { x, y, width, height }) {
+        if (!width || !height) return;
+        const imageData = this.ctx.createImageData(width, height);
+        const data = imageData.data;
+        for (let i = 0; i < width * height; i++) {
+            const source = (y + Math.floor(i / width)) * this.width + x + i % width;
+            data.fill(OPAQUE, i * 4, i * 4 + 3);
+            data[i * 4 + 3] = alpha[source];
+        }
+        this.ctx.putImageData(imageData, x, y);
     }
 
     get isEmpty() {
