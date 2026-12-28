@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import FileSystem from './FileSystem.js';
+import FileSystem, { renameOrCopy } from './FileSystem.js';
 
 test(
     'relative extension paths use the content root like other relative paths',
@@ -65,5 +65,21 @@ test('moving a file creates the destination folder', async () => {
         const moved = path.join(temp, 'project/cards/card.yml');
         assert.equal(await fs.readFile(moved, 'utf8'), 'name: Bear');
         assert.equal(await files.checkFileExists('card.yml'), false);
+    } finally { await fs.rm(temp, { recursive: true, force: true }); }
+});
+
+test('moving across devices copies the file and removes the source', async () => {
+    const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'card-magician-move-'));
+    const crossDevice = () => {
+        throw Object.assign(new Error('cross-device link'), { code: 'EXDEV' });
+    };
+    try {
+        const source = path.join(temp, 'art.png');
+        const target = path.join(temp, 'library/art.png');
+        await fs.writeFile(source, 'pixels');
+        await fs.mkdir(path.dirname(target));
+        await renameOrCopy(source, target, crossDevice);
+        assert.equal(await fs.readFile(target, 'utf8'), 'pixels');
+        await assert.rejects(fs.access(source));
     } finally { await fs.rm(temp, { recursive: true, force: true }); }
 });

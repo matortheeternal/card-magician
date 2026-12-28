@@ -891,8 +891,9 @@ export default class PlatformAdapter {
 
     /**
      * Moves or renames a file or directory using the host filesystem.
-     * The destination parent must exist. Overwrite and cross-device behavior
-     * follow the host's rename operation.
+     * The destination parent must exist. Overwrite behavior follows the host's
+     * rename operation. Across devices, the host copies the source without
+     * replacing an existing destination, then removes the source.
      *
      * @abstract
      * @param {string} source Existing source path.

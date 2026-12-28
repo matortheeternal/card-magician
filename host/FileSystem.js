@@ -21,6 +21,17 @@ async function directoryUsage(directory) {
     return { size, fileCount: files.length };
 }
 
+export async function renameOrCopy(source, target, rename = fs.rename) {
+    try {
+        await rename(source, target);
+    } catch (error) {
+        if (error.code !== 'EXDEV') throw error;
+        const options = { recursive: true, errorOnExist: true, force: false };
+        await fs.cp(source, target, options);
+        await fs.rm(source, { recursive: true });
+    }
+}
+
 export default class FileSystem {
     constructor(contentPath) {
         this.contentPath = contentPath;
@@ -113,7 +124,7 @@ export default class FileSystem {
     async moveFile(source, destination) {
         const target = this.absolute(destination);
         await fs.mkdir(path.dirname(target), { recursive: true });
-        await fs.rename(this.absolute(source), target);
+        await renameOrCopy(this.absolute(source), target);
     }
 
     copyFile(source, destination) {
