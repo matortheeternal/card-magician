@@ -1,0 +1,10 @@
+cm-multiselect {
+    .icon.swatch {
+        display: inline-block;
+        box-sizing: border-box;
+        width: 14px;
+        height: 14px;
+        border: 1px solid color-mix(in srgb, var(--ltc-color-neutral-1000) 25%, transparent);
+        border-radius: var(--ltc-border-radius-circle);
+    }
+}

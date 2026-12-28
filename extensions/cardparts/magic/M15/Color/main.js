@@ -7,17 +7,18 @@ export default class ColorModule extends CardMagicianModule {
                 id: 'colorOverride',
                 label: L`Color Override`,
                 type: 'multiselect',
+                display: 'prefix',
                 options: [
-                    { id: 'w', name: L`White` },
-                    { id: 'u', name: L`Blue` },
-                    { id: 'b', name: L`Black` },
-                    { id: 'r', name: L`Red` },
-                    { id: 'g', name: L`Green` },
-                    { id: 'c', name: L`Colorless` },
-                    { id: 'a', name: L`Artifact` },
-                    { id: 'l', name: L`Land` },
-                    { id: 'h', name: L`Hybrid` },
-                    { id: 'm', name: L`Multicolor` },
+                    { id: 'w', name: L`White`, swatchColor: '#f3ebd0' },
+                    { id: 'u', name: L`Blue`, swatchColor: '#4da3e0' },
+                    { id: 'b', name: L`Black`, swatchColor: '#3b3540' },
+                    { id: 'r', name: L`Red`, swatchColor: '#e05a47' },
+                    { id: 'g', name: L`Green`, swatchColor: '#48a868' },
+                    { id: 'c', name: L`Colorless`, swatchColor: '#cbc6c1' },
+                    { id: 'a', name: L`Artifact`, swatchColor: '#8a9ba8' },
+                    { id: 'l', name: L`Land`, swatchColor: '#b58d5c' },
+                    { id: 'h', name: L`Hybrid`, swatchColor: ['#4da3e0', '#e05a47'] },
+                    { id: 'm', name: L`Multicolor`, swatchColor: '#d9ad51' },
                 ]
             }
         ];
