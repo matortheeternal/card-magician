@@ -9,11 +9,9 @@ describe('InlineInput layout', () => {
         });
     });
     const expectFullWidth = () => {
-        const mirrorWidth = element.mirrorElement.offsetWidth;
-        expect(mirrorWidth).toBeGreaterThan(0);
-        expect(element.inputElement.getBoundingClientRect().width)
-            .toBeGreaterThanOrEqual(mirrorWidth);
-        expect(parseFloat(element.inputElement.style.width)).toBe(mirrorWidth);
+        const input = element.inputElement;
+        expect(input.clientWidth).toBeGreaterThan(0);
+        expect(input.scrollWidth).toBeLessThanOrEqual(input.clientWidth);
     };
 
     beforeEach(() => {
@@ -36,7 +34,7 @@ describe('InlineInput layout', () => {
         container.style.display = 'none';
         document.body.appendChild(container);
         await paint();
-        expect(element.mirrorElement.offsetWidth).toBe(0);
+        expect(element.inputElement.clientWidth).toBe(0);
         container.style.display = '';
         await paint();
         expect(element.value).toBe('2048');

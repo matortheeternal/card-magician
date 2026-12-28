@@ -1,10 +1,9 @@
 cm-inline-input {
     display: inline-block;
-    position: relative;
 }
 
 cm-inline-input input {
-    width: 1ch;
+    field-sizing: content;
     min-width: 1ch;
     border: none;
     padding: 0;
@@ -18,13 +17,4 @@ cm-inline-input input {
 cm-inline-input input:focus {
     outline: none;
     background: var(--cm-field-surface);
-}
-
-cm-inline-input .mirror {
-    position: absolute;
-    visibility: hidden;
-    white-space: pre;
-    font: inherit;
-    left: 0;
-    top: 0;
 }
