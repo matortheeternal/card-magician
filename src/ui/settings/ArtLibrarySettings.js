@@ -3,6 +3,9 @@ import { registerSettings } from './settingsRegistry.js';
 import platform from '../../shared/platformAdapter.js';
 import { esc } from '../../shared/htmlUtils.js';
 import { artSourcePreferences } from '../../domain/artSources/artSourcePreferences.js';
+import {
+    artCourierPreferences, defaultCourierFolder
+} from '../../domain/artLibrary/courier/artCourierPreferences.js';
 import { getArtSource } from '../../domain/artSources/artSources.js';
 import { shareDuplicateArt } from '../../domain/artLibrary/shareDuplicateArt.js';
 import { formatByteSize } from '../../shared/formatByteSize.js';
@@ -17,8 +20,23 @@ function fields() {
         label: L`aether-index address`,
         placeholder: 'http://localhost:8080',
         eventKey: 'change'
+    }, {
+        id: 'collectCourierDownloads',
+        type: 'switch',
+        label: L`Collect Art Courier downloads`
+    }, {
+        id: 'courierFolder',
+        label: L`Art Courier folder`,
+        placeholder: defaultCourierFolder(),
+        eventKey: 'change'
     }];
 }
+
+const savers = {
+    aetherIndexUrl: value => artSourcePreferences.setAetherIndexUrl(value),
+    collectCourierDownloads: value => artCourierPreferences.setEnabled(value),
+    courierFolder: value => artCourierPreferences.setFolder(value)
+};
 
 function reportStatus({ ready, artworks }) {
     if (!ready) return toast.warning(L`aether-index is running but not ready yet.`);
@@ -60,8 +78,12 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
     }
 
     async initialize() {
-        await artSourcePreferences.ready();
-        this.model = { aetherIndexUrl: artSourcePreferences.aetherIndexUrl };
+        await Promise.all([artSourcePreferences.ready(), artCourierPreferences.ready()]);
+        this.model = {
+            aetherIndexUrl: artSourcePreferences.aetherIndexUrl,
+            collectCourierDownloads: artCourierPreferences.enabled,
+            courierFolder: artCourierPreferences.customFolder
+        };
         super.connectedCallback();
     }
 
@@ -70,8 +92,8 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
             testConnection: () => this.testConnection(),
             shareDuplicates: () => this.shareDuplicates()
         });
-        this.on('cm-field-changed', () => {
-            void artSourcePreferences.setAetherIndexUrl(this.model.aetherIndexUrl);
+        this.on('cm-field-changed', ({ detail }) => {
+            void savers[detail.fieldId](this.model[detail.fieldId]);
         });
     }
 
@@ -98,6 +120,7 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
 
     render() {
         const hint = L`Discover searches this aether-index server for art.`;
+        const courierHint = L`Saved art moves to the project's primary art folder.`;
         const shareHint = [
             L`Card art taken from the library shares the library's file on disk.`,
             L`For earlier images, choose a folder such as your projects folder.`
@@ -109,6 +132,14 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
                 ${L`Test connection`}
             </ltc-button>
         </form>
+        <section>
+            <h3>${L`Art Courier`}</h3>
+            <form>
+                <form-field field-id="collectCourierDownloads"></form-field>
+                <form-field field-id="courierFolder"></form-field>
+            </form>
+            <p class="text-muted"><small>${esc(courierHint)}</small></p>
+        </section>
         <section class="art-library-sharing">
             <h3>${L`Duplicate art`}</h3>
             <p class="text-muted"><small>${esc(shareHint)}</small></p>

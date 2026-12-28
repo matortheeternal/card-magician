@@ -33,6 +33,7 @@ import { registerAction } from './ui/systems/actionSystem.js';
 import { createProjectAt, switchProject } from './domain/projects/projectManager.js';
 import YAMLSerializer from './domain/projects/serializers/YAMLSerializer.js';
 import { showWorkspaceUpdateNotices } from './ui/systems/updateNotices.js';
+import { startArtCourierCollector } from './ui/systems/artCourier/ArtCourierCollector.js';
 import { checkForApplicationUpdate } from './ui/systems/applicationUpdateCheck.js';
 import {
     checkForExtensionUpdates, showWorkspaceExtensionUpdates
@@ -272,6 +273,7 @@ async function startRenderWorker() {
         await startApp();
         void checkForExtensionUpdates();
         void checkForApplicationUpdate();
+        startArtCourierCollector();
         if (devState) await devState.requestData();
         window.dispatchEvent(new CustomEvent('cm-loaded'));
         platform.ready();

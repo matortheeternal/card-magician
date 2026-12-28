@@ -36,6 +36,7 @@ export function createEnvironment() {
             extensions: extensionsPath,
             content: app.isPackaged ? path.join(profile, 'content') : root,
             data: path.resolve(getArgument('--data-dir', path.join(profile, 'data'))),
+            downloads: app.getPath('downloads'),
             // Where rendered ImageOp images are cached; several processes may share it.
             ...(getArgument('--image-cache-dir') ? {
                 imageCache: path.resolve(getArgument('--image-cache-dir'))

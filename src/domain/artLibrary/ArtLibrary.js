@@ -109,6 +109,15 @@ export class ArtLibrary {
         }
     }
 
+    addFile(root, path, data) {
+        const asset = new ArtAsset({ ...data, rootId: root.id, path });
+        this.addAssets([asset]);
+        this.markRootDirty(root);
+        changed(this, 'assets');
+        this.indexer.enqueue([asset]);
+        return asset;
+    }
+
     removeAssets(assets) {
         if (!assets.length) return;
         const removed = new Set(assets.map(asset => asset.id));
