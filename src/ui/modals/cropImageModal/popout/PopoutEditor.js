@@ -1,20 +1,16 @@
 import html from './popoutEditor.html.js';
 import { findMaskTool, maskTools } from './tools/maskTools.js';
+import { findShortcut } from './popoutShortcuts.js';
 import PopmaskDraft from '../../../../domain/graphics/popmask/PopmaskDraft.js';
 import { loadImage } from '../../../../shared/imageUtils.js';
 import ZoomableView from './ZoomableView.js';
+import MaskPreview from './MaskPreview.js';
+import BrushCursor from './BrushCursor.js';
 
-const TINT_COLOR_PROPERTY = '--ltc-color-danger-500';
-const BRUSH_SIZE_STEP = 4;
 const ZOOM_STEP = 2;
-
-function isTyping(event) {
-    return event.composedPath().some(element => element.matches?.('input, textarea'));
-}
 
 export default class PopoutEditor extends HTMLElement {
     draft = null;
-    showTint = true;
 
     constructor() {
         super();
@@ -50,12 +46,19 @@ export default class PopoutEditor extends HTMLElement {
             onChange: () => this.onZoomChange()
         });
         this.zoomView.bind();
+        this.preview = new MaskPreview({
+            liftedCanvas: this.liftedCanvas,
+            tintCanvas: this.tintCanvas,
+            colorSource: this
+        });
         this.view.addEventListener('pointerdown', this.onPointerDown);
         this.view.addEventListener('pointermove', this.onPointerMove);
         this.view.addEventListener('pointerup', this.onPointerUp);
         this.view.addEventListener('pointerleave', this.onPointerLeave);
-        this.brushSizeInput.addEventListener('input', () => {
-            this.updateBrushCursorSize();
+        this.brush = new BrushCursor({
+            viewport: this.view,
+            cursor: this.brushCursor,
+            sizeInput: this.brushSizeInput
         });
         const tabs = this.modal.querySelector('ltc-tabs');
         tabs.addEventListener('ltc-selection-change', () => {
@@ -113,7 +116,7 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     get brushSize() {
-        return Number(this.brushSizeInput.value) * this.maskScale / this.zoomView.zoom;
+        return this.brush.size * this.maskScale / this.zoomView.zoom;
     }
 
     get screenPixelsPerImagePixel() {
@@ -140,7 +143,7 @@ export default class PopoutEditor extends HTMLElement {
         );
         this.layOut();
         this.redraw();
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
     }
 
     layOut() {
@@ -149,10 +152,7 @@ export default class PopoutEditor extends HTMLElement {
         this.view.style.width = `${width}px`;
         this.view.style.height = `${height}px`;
         this.image.src = this.sourceImage.src;
-        for (const canvas of [this.liftedCanvas, this.tintCanvas]) {
-            canvas.width = this.draft.width;
-            canvas.height = this.draft.height;
-        }
+        this.preview.resize(this.draft.width, this.draft.height);
         this.updateArtWindow();
         this.zoomView.reset();
     }
@@ -174,40 +174,15 @@ export default class PopoutEditor extends HTMLElement {
         this.toolId = id;
         for (const option of this.querySelectorAll('[data-options]'))
             option.hidden = option.dataset.options !== Tool.options;
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
+    }
+
+    get showTint() {
+        return this.preview.showTint;
     }
 
     redraw() {
-        if (this.redrawRequest) return;
-        this.redrawRequest = requestAnimationFrame(() => {
-            this.redrawRequest = null;
-            this.drawLifted();
-            this.drawTint();
-        });
-    }
-
-    drawMasked(canvas, drawContent) {
-        const ctx = canvas.getContext('2d');
-        ctx.globalCompositeOperation = 'copy';
-        ctx.drawImage(this.draft.canvas, 0, 0, canvas.width, canvas.height);
-        ctx.globalCompositeOperation = 'source-in';
-        drawContent(ctx);
-        ctx.globalCompositeOperation = 'source-over';
-    }
-
-    drawLifted() {
-        this.drawMasked(this.liftedCanvas, ctx => {
-            ctx.drawImage(this.sourceImage, 0, 0, ctx.canvas.width, ctx.canvas.height);
-        });
-    }
-
-    drawTint() {
-        this.tintCanvas.hidden = !this.showTint;
-        const color = getComputedStyle(this).getPropertyValue(TINT_COLOR_PROPERTY);
-        this.drawMasked(this.tintCanvas, ctx => {
-            ctx.fillStyle = color;
-            ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-        });
+        this.preview.redraw(this.draft.canvas, this.sourceImage);
     }
 
     maskPoint(event) {
@@ -224,11 +199,15 @@ export default class PopoutEditor extends HTMLElement {
         this.view.setPointerCapture(event.pointerId);
         this.drawing = true;
         this.tool.start(this.maskPoint(event), event);
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
+    }
+
+    get showsBrush() {
+        return !this.zoomView.isPanning && this.tool.constructor.options === 'brush';
     }
 
     onPointerMove(event) {
-        this.moveBrushCursor(event);
+        this.brush.moveTo(event, this.showsBrush);
         if (!this.drawing) return;
         this.tool.move(this.maskPoint(event), event);
     }
@@ -241,22 +220,7 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     onPointerLeave() {
-        this.brushCursor.hidden = true;
-    }
-
-    moveBrushCursor(event) {
-        const rect = this.view.getBoundingClientRect();
-        this.brushCursor.hidden = this.zoomView.isPanning
-            || this.tool.constructor.options !== 'brush';
-        this.brushCursor.style.left = `${event.clientX - rect.left}px`;
-        this.brushCursor.style.top = `${event.clientY - rect.top}px`;
-        this.updateBrushCursorSize();
-    }
-
-    updateBrushCursorSize() {
-        const size = `${this.brushSizeInput.value}px`;
-        this.brushCursor.style.width = size;
-        this.brushCursor.style.height = size;
+        this.brush.hide();
     }
 
     changeMask(edit) {
@@ -264,7 +228,7 @@ export default class PopoutEditor extends HTMLElement {
         this.draft.beginEdit();
         edit(this.draft);
         this.redraw();
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
     }
 
     clear() {
@@ -274,19 +238,19 @@ export default class PopoutEditor extends HTMLElement {
     undo() {
         if (!this.draft?.undo()) return;
         this.redraw();
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
     }
 
     redo() {
         if (!this.draft?.redo()) return;
         this.redraw();
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
     }
 
     toggleTint() {
-        this.showTint = !this.showTint;
+        this.preview.toggleTint();
         this.redraw();
-        this.dispatchEvent(new CustomEvent('popout-state-change'));
+        this.notifyStateChange();
     }
 
     zoomIn() {
@@ -310,39 +274,16 @@ export default class PopoutEditor extends HTMLElement {
         return this.screenPixelsPerImagePixel > 1;
     }
 
-    resizeBrush(direction) {
-        const input = this.brushSizeInput;
-        const size = Number(input.value) + direction * BRUSH_SIZE_STEP;
-        input.value = Math.min(Number(input.max), Math.max(Number(input.min), size));
-        this.updateBrushCursorSize();
-    }
-
-    get shortcuts() {
-        return {
-            z: event => (event.shiftKey ? this.redo() : this.undo()),
-            y: () => this.redo(),
-            q: () => this.toggleTint(),
-            '[': () => this.resizeBrush(-1),
-            ']': () => this.resizeBrush(1),
-            '=': () => this.zoomIn(),
-            '+': () => this.zoomIn(),
-            '-': () => this.zoomOut(),
-            '0': () => this.zoomToFit(),
-            ...Object.fromEntries(maskTools.map(Tool => [
-                Tool.hotkey, () => this.selectTool(Tool.id)
-            ]))
-        };
-    }
-
     onKeyDown(event) {
-        if (!this.isActive || isTyping(event)) return;
-        const usesModifier = event.ctrlKey || event.metaKey;
-        const isHistoryKey = ['z', 'y'].includes(event.key.toLowerCase());
-        if (usesModifier !== isHistoryKey) return;
-        const shortcut = this.shortcuts[event.key.toLowerCase()];
+        if (!this.isActive) return;
+        const shortcut = findShortcut(this, event);
         if (!shortcut) return;
         event.preventDefault();
         shortcut(event);
+    }
+
+    notifyStateChange() {
+        this.dispatchEvent(new CustomEvent('popout-state-change'));
     }
 
     async popmaskEdit() {
