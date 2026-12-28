@@ -4,7 +4,6 @@ export default class PopoutToolbox extends HTMLElement {
     connectedCallback() {
         this.render();
         this.bind();
-        this.update();
     }
 
     render() {
