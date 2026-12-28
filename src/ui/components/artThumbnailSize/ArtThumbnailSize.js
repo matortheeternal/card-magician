@@ -9,6 +9,7 @@ export default class ArtThumbnailSize extends ReactiveComponent {
 
     connectedCallback() {
         this.render();
+        this.range.tooltipFormatter = value => `${value}px`;
         this.range.addEventListener('input', () => {
             void artViewPreferences.setThumbnailSize(this.range.value);
         });
@@ -22,7 +23,7 @@ export default class ArtThumbnailSize extends ReactiveComponent {
         this.title = L`Ctrl + mouse wheel over the images also changes their size`;
         this.innerHTML = `
             <ltc-range size="small" label="${esc(L`Thumbnail size`)}"
-                label-position="start" tooltip="none" min="${min}" max="${max}"
+                label-position="start" min="${min}" max="${max}"
                 step="${step}" value="${artViewPreferences.thumbnailSize}"></ltc-range>`;
     }
 }
