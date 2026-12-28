@@ -26,7 +26,7 @@ cm-crop-image-modal .modal-body {
     flex-direction: row;
     align-items: flex-start;
     justify-content: center;
-    padding: 0 1em;
+    padding: var(--ltc-spacing-medium) 1em;
     gap: var(--ltc-spacing-small);
 }
 
