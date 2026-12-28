@@ -95,7 +95,7 @@ cm-popout-editor {
     .art-window {
         position: absolute;
         border: calc(1px / var(--zoom, 1)) solid #000;
-        box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.45);
+        box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.3);
         pointer-events: none;
     }
 
