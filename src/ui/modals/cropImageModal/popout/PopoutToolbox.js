@@ -15,6 +15,9 @@ export default class PopoutToolbox extends HTMLElement {
         this.editor = this.closest('cm-crop-image-modal').popoutEditor;
         this.addEventListener('click', event => this.onClick(event));
         this.editor.addEventListener('popout-state-change', () => this.update());
+        this.addEventListener('brush-size-select', event => {
+            this.editor.selectBrush(event.detail);
+        });
     }
 
     get toolButtons() {
@@ -27,6 +30,10 @@ export default class PopoutToolbox extends HTMLElement {
 
     get redoButton() {
         return this.querySelector('[data-action="redo"]');
+    }
+
+    get brushButtons() {
+        return this.querySelectorAll('cm-brush-tool-button');
     }
 
     get refineButton() {
@@ -58,6 +65,8 @@ export default class PopoutToolbox extends HTMLElement {
         this.refineButton.disabled = !this.editor.canRefine && !this.editor.refining;
         this.clearButton.disabled = !this.editor.canEdit;
         this.undoButton.disabled = !this.editor.canUndo;
+        const { size } = this.editor.brush;
+        for (const button of this.brushButtons) button.selectedSize = size;
         this.redoButton.disabled = !this.editor.canRedo;
         this.tintButton.querySelector('ltc-icon').name = this.editor.showTint
             ? 'eye'

@@ -111,25 +111,73 @@ cm-popout-editor {
         pointer-events: none;
     }
 
-    .tool-options {
-        display: flex;
-        align-items: center;
-        gap: var(--ltc-spacing-medium);
-        align-self: stretch;
-
-        ltc-range {
-            flex: 1;
-        }
-    }
-
     .zoom-level {
+        position: absolute;
+        right: var(--ltc-spacing-x-small);
+        bottom: var(--ltc-spacing-x-small);
+        padding: 0 var(--ltc-spacing-x-small);
+        border-radius: var(--ltc-border-radius-small);
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
         font-family: var(--ltc-font-mono);
-        min-width: 5ch;
-        text-align: end;
+        pointer-events: none;
     }
 
     p {
         margin: 0;
         font-size: var(--ltc-font-size-small);
+    }
+}
+
+cm-brush-tool-button {
+    display: block;
+
+    .brush-sizes {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ltc-spacing-x-small);
+        padding: var(--ltc-spacing-small);
+        background: var(--cm-field-surface);
+        border: 1px solid var(--cm-field-border);
+        border-radius: var(--ltc-border-radius-medium);
+        box-shadow: var(--ltc-shadow-large);
+        font-size: var(--ltc-font-size-small);
+
+        > div {
+            display: flex;
+            align-items: flex-end;
+            gap: var(--ltc-spacing-2x-small);
+        }
+    }
+
+    [data-size] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--ltc-spacing-3x-small);
+        min-width: 2.5em;
+        padding: var(--ltc-spacing-2x-small);
+        border: 1px solid transparent;
+        border-radius: var(--ltc-border-radius-small);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--ltc-color-neutral-100);
+        }
+
+        &[aria-pressed="true"] {
+            border-color: var(--ltc-color-primary-600);
+            background: var(--ltc-color-primary-100);
+        }
+
+        > span {
+            width: var(--dot-size);
+            height: var(--dot-size);
+            border-radius: 50%;
+            background: currentColor;
+        }
     }
 }

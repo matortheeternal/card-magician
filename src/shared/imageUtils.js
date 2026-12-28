@@ -16,6 +16,12 @@ export function newCanvas(width, height) {
     return { canvas, ctx };
 }
 
+export function scaledPixels(image, width, height) {
+    const { ctx } = newCanvas(width, height);
+    ctx.drawImage(image, 0, 0, width, height);
+    return ctx.getImageData(0, 0, width, height).data;
+}
+
 export function loadImage(url) {
     return new Promise((resolve, reject) => {
         const img = new Image();

@@ -6,11 +6,18 @@ export default class BrushTool extends MaskTool {
     static id = 'brush';
     static icon = 'brush';
     static hotkey = 'b';
-    static options = 'brush';
+    static usesBrush = true;
     static erases = false;
 
     static get label() {
         return L`Brush (B)`;
+    }
+
+    static get buttonHtml() {
+        return (
+            `<cm-brush-tool-button tool="${this.id}" icon="${this.icon}"
+                                   label="${this.label}"></cm-brush-tool-button>`
+        );
     }
 
     start(point) {

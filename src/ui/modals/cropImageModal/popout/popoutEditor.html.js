@@ -9,15 +9,11 @@ export default
         <canvas class="tint"></canvas>
     </div>
     <div class="brush-cursor" hidden></div>
+    <small class="zoom-level"></small>
     <div class="refining-overlay" hidden>
         <ltc-progress-bar indeterminate></ltc-progress-bar>
         <strong>${L`Refining…`}</strong>
     </div>
-</div>
-<div class="tool-options">
-    <ltc-range class="brush-size" data-options="brush" min="2" max="120" value="24"
-               label="${L`Brush size`}"></ltc-range>
-    <small class="zoom-level"></small>
 </div>
 <p class="text-muted">
     ${L`Paint roughly over the parts of the art that should appear above the card.`}

@@ -2,7 +2,7 @@ import html from './popoutEditor.html.js';
 import { findMaskTool, maskTools } from './tools/maskTools.js';
 import { findShortcut } from './popoutShortcuts.js';
 import PopmaskDraft from '../../../../domain/graphics/popmask/PopmaskDraft.js';
-import { loadImage } from '../../../../shared/imageUtils.js';
+import { loadImage, scaledPixels } from '../../../../shared/imageUtils.js';
 import ZoomableView from './ZoomableView.js';
 import MaskPreview from './MaskPreview.js';
 import BrushCursor from './BrushCursor.js';
@@ -62,8 +62,7 @@ export default class PopoutEditor extends HTMLElement {
         this.view.addEventListener('pointerleave', this.onPointerLeave);
         this.brush = new BrushCursor({
             viewport: this.view,
-            cursor: this.brushCursor,
-            sizeInput: this.brushSizeInput
+            cursor: this.brushCursor
         });
         const tabs = this.modal.querySelector('ltc-tabs');
         tabs.addEventListener('ltc-selection-change', () => {
@@ -108,10 +107,6 @@ export default class PopoutEditor extends HTMLElement {
         return this.querySelector('.brush-cursor');
     }
 
-    get brushSizeInput() {
-        return this.querySelector('.brush-size');
-    }
-
     get displayWidth() {
         return this.modal.value.width;
     }
@@ -133,17 +128,9 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     get sourcePixels() {
-        this.cachedSourcePixels ??= this.readSourcePixels();
+        const { width, height } = this.draft;
+        this.cachedSourcePixels ??= scaledPixels(this.sourceImage, width, height);
         return this.cachedSourcePixels;
-    }
-
-    readSourcePixels() {
-        const canvas = document.createElement('canvas');
-        canvas.width = this.draft.width;
-        canvas.height = this.draft.height;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(this.sourceImage, 0, 0, canvas.width, canvas.height);
-        return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     }
 
     get canEdit() {
@@ -203,8 +190,6 @@ export default class PopoutEditor extends HTMLElement {
         if (!Tool) return;
         this.tool = new Tool(this);
         this.toolId = id;
-        for (const option of this.querySelectorAll('[data-options]'))
-            option.hidden = option.dataset.options !== Tool.options;
         this.notifyStateChange();
     }
 
@@ -235,7 +220,7 @@ export default class PopoutEditor extends HTMLElement {
 
     get showsBrush() {
         if (this.refining || this.zoomView.isPanning) return false;
-        return this.tool.constructor.options === 'brush';
+        return this.tool.constructor.usesBrush;
     }
 
     onPointerMove(event) {
@@ -304,6 +289,17 @@ export default class PopoutEditor extends HTMLElement {
     redo() {
         if (!this.canRedo || !this.draft.redo()) return;
         this.redraw();
+        this.notifyStateChange();
+    }
+
+    selectBrush({ tool, size }) {
+        this.selectTool(tool);
+        this.brush.setSize(size);
+        this.notifyStateChange();
+    }
+
+    resizeBrush(direction) {
+        this.brush.resize(direction);
         this.notifyStateChange();
     }
 

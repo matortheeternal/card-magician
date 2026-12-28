@@ -1,15 +1,12 @@
-const SIZE_STEP = 4;
+import { DEFAULT_BRUSH_SIZE, steppedBrushSize } from './brushSizes.js';
 
 export default class BrushCursor {
-    constructor({ viewport, cursor, sizeInput }) {
+    size = DEFAULT_BRUSH_SIZE;
+
+    constructor({ viewport, cursor }) {
         this.viewport = viewport;
         this.cursor = cursor;
-        this.sizeInput = sizeInput;
-        this.sizeInput.addEventListener('input', () => this.updateSize());
-    }
-
-    get size() {
-        return Number(this.sizeInput.value);
+        this.updateSize();
     }
 
     moveTo(event, visible) {
@@ -17,18 +14,19 @@ export default class BrushCursor {
         this.cursor.hidden = !visible;
         this.cursor.style.left = `${event.clientX - rect.left}px`;
         this.cursor.style.top = `${event.clientY - rect.top}px`;
-        this.updateSize();
     }
 
     hide() {
         this.cursor.hidden = true;
     }
 
-    resize(direction) {
-        const { min, max } = this.sizeInput;
-        const size = this.size + direction * SIZE_STEP;
-        this.sizeInput.value = Math.min(Number(max), Math.max(Number(min), size));
+    setSize(size) {
+        this.size = size;
         this.updateSize();
+    }
+
+    resize(direction) {
+        this.setSize(steppedBrushSize(this.size, direction));
     }
 
     updateSize() {
