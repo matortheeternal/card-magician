@@ -13,6 +13,7 @@ export default class ZoomableView {
     y = 0;
     panStart = null;
     panKeyHeld = false;
+    hovering = false;
 
     constructor({ viewport, stage, isActive, onChange }) {
         this.viewport = viewport;
@@ -25,6 +26,7 @@ export default class ZoomableView {
         this.onPointerUp = this.onPointerUp.bind(this);
         this.onKeyDown = this.onKeyDown.bind(this);
         this.onKeyUp = this.onKeyUp.bind(this);
+        this.releasePanKey = this.releasePanKey.bind(this);
     }
 
     get isPanning() {
@@ -40,18 +42,26 @@ export default class ZoomableView {
     }
 
     bind() {
-        this.viewport.addEventListener('wheel', this.onWheel, { passive: false });
-        this.viewport.addEventListener('pointerdown', this.onPointerDown);
-        this.viewport.addEventListener('pointermove', this.onPointerMove);
-        this.viewport.addEventListener('pointerup', this.onPointerUp);
-        document.addEventListener('keydown', this.onKeyDown);
-        document.addEventListener('keyup', this.onKeyUp);
+        const { viewport } = this;
+        viewport.addEventListener('wheel', this.onWheel, { passive: false });
+        viewport.addEventListener('pointerdown', this.onPointerDown);
+        viewport.addEventListener('pointermove', this.onPointerMove);
+        viewport.addEventListener('pointerup', this.onPointerUp);
+        viewport.addEventListener('pointerenter', () => { this.hovering = true; });
+        viewport.addEventListener('pointerleave', () => { this.hovering = false; });
+        viewport.addEventListener('mousedown', event => this.preventMiddleClick(event));
+        viewport.addEventListener('auxclick', event => this.preventMiddleClick(event));
+        viewport.addEventListener('dragstart', event => event.preventDefault());
+        window.addEventListener('keydown', this.onKeyDown, true);
+        window.addEventListener('keyup', this.onKeyUp, true);
+        window.addEventListener('blur', this.releasePanKey);
         this.apply();
     }
 
     unbind() {
-        document.removeEventListener('keydown', this.onKeyDown);
-        document.removeEventListener('keyup', this.onKeyUp);
+        window.removeEventListener('keydown', this.onKeyDown, true);
+        window.removeEventListener('keyup', this.onKeyUp, true);
+        window.removeEventListener('blur', this.releasePanKey);
     }
 
     zoomAt(clientX, clientY, factor) {
@@ -126,15 +136,31 @@ export default class ZoomableView {
         delete this.viewport.dataset.panning;
     }
 
+    preventMiddleClick(event) {
+        if (event.button === MIDDLE_BUTTON) event.preventDefault();
+    }
+
+    claimsPanKey(event) {
+        if (event.key !== PAN_KEY) return false;
+        return this.panKeyHeld || (this.hovering && this.isActive());
+    }
+
     onKeyDown(event) {
-        if (event.key !== PAN_KEY || !this.isActive()) return;
+        if (!this.claimsPanKey(event)) return;
         event.preventDefault();
+        event.stopPropagation();
         this.panKeyHeld = true;
         this.viewport.dataset.panReady = '';
     }
 
     onKeyUp(event) {
-        if (event.key !== PAN_KEY) return;
+        if (!this.claimsPanKey(event)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.releasePanKey();
+    }
+
+    releasePanKey() {
         this.panKeyHeld = false;
         delete this.viewport.dataset.panReady;
     }

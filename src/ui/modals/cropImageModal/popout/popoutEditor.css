@@ -38,6 +38,7 @@ cm-popout-editor {
         overflow: hidden;
         cursor: crosshair;
         touch-action: none;
+        user-select: none;
         background: #888;
 
         &[data-pan-ready] {
