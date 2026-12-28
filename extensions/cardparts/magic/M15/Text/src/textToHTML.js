@@ -111,7 +111,8 @@ function convertText(text, converters, options = {}) {
 export default function textToHTML(text, card, {
     outputSymbols = [],
     structureConverters = [],
-    lineConverters = []
+    lineConverters = [],
+    forcedStructure = false
 } = {}) {
     if (!text || !text.length) return '';
 
@@ -128,8 +129,19 @@ export default function textToHTML(text, card, {
         }).join('\n');
     };
 
+    const convertInline = str => {
+        if (!str || !str.length) return '';
+        return convertText(str, tokenConverters, { state: {}, card, outputSymbols });
+    };
+
     const options = {
-        state: {}, convertParagraphs, card, outputSymbols, lineConverters
+        state: {},
+        convertParagraphs,
+        convertInline,
+        card,
+        outputSymbols,
+        lineConverters,
+        forcedStructure
     };
     const converters = [...structureConverters, ParagraphConverter];
     const content = text.trim().replace(MULTILINE_REMINDER, reminder =>

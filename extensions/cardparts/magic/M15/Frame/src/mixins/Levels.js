@@ -1,5 +1,6 @@
 import coloredAsset from '../../../Color/src/coloredAsset.js';
 import imageUrl from '../../../Color/src/imageUrl.js';
+import activeTextStructure from '../activeTextStructure.js';
 
 const LevelsMixin = {
     get levelsSubfolder() {
@@ -29,7 +30,8 @@ const LevelsMixin = {
     },
 
     async resolveLevels(card) {
-        if (!card.hasLevels?.() && !card.isStation?.()) return;
+        const structure = activeTextStructure(card);
+        if (structure !== 'leveler' && structure !== 'station') return;
         const style = {
             '--level-0-bg': `url("${await this.resolveLevel(card, 0)}")`,
             '--level-1-bg': `url("${await this.resolveLevel(card, 1)}")`,

@@ -1,13 +1,16 @@
 import imageUrl from '../../../Color/src/imageUrl.js';
 import subcardCard from '../subcardCard.js';
+import activeTextStructure from '../activeTextStructure.js';
 
 const ManaCost = activeGame.ManaScribe.ManaCost;
 const STAT_BOX_PARTS = ['box', 'cost', 'pt'];
 
 const StatBoxMixin = {
     get statBox() {
-        const { matchStatBox } = activeGame.textStructures;
-        return matchStatBox(this.card.rulesText ?? '')?.groups;
+        if (activeTextStructure(this.card) !== 'statBox') return null;
+        const { matchStatBox, matchForcedStatBox } = activeGame.textStructures;
+        const text = this.card.rulesText ?? '';
+        return (matchStatBox(text) ?? matchForcedStatBox?.(text))?.groups;
     },
 
     statBoxCard({ cost }) {

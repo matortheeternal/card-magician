@@ -1,14 +1,8 @@
-export const stationCardExpr = activeGame.textStructures.stationCardExpr;
-
-// 2 levels + base
-// base: level-1
-// index=0 level-2
-// index=1 level-3
-function generateStationsHTML(levels, convertParagraphs) {
+function generateStationsHTML(levels, convertParagraphs, convertInline) {
     return levels.map((level, index) => (
         `<div class="station-level level-${index + 2}">
             <div class="station-circle">
-                <div>${level.range}</div>
+                <div>${convertInline(level.range)}</div>
             </div>
             <div class="station-content">
                 ${convertParagraphs(level.content)}
@@ -18,17 +12,19 @@ function generateStationsHTML(levels, convertParagraphs) {
 }
 
 export const StationConverter = {
-    match(str) {
-        return activeGame.textStructures.matchStation(str);
+    match(str, result, { forcedStructure } = {}) {
+        const { matchStation, matchForcedStation } = activeGame.textStructures;
+        return forcedStructure ? matchForcedStation(str) : matchStation(str);
     },
-    convert(match, { convertParagraphs }) {
-        const startText = match[1];
-        const levels = activeGame.textStructures.parseStationLevels(match[2]);
+    convert(match, { convertParagraphs, convertInline }) {
+        const startText = match.startText ?? match[1];
+        const levels = match.levels
+            ?? activeGame.textStructures.parseStationLevels(match[2]);
         return (
             `<div class="station-start level-1">
                 ${convertParagraphs(startText)}
             </div>
-            ${generateStationsHTML(levels, convertParagraphs)}`
+            ${generateStationsHTML(levels, convertParagraphs, convertInline)}`
         );
     }
 };

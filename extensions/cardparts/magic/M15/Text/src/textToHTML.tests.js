@@ -1,4 +1,7 @@
 import textToHTML from './textToHTML.js';
+import { LevelConverter } from './LevelConverter.js';
+import { StationConverter } from './StationConverter.js';
+import statBoxConverters from './statBox/statBoxConverters.js';
 
 describe('textToHTML', () => {
     cmTest.useGame('magic');
@@ -215,6 +218,42 @@ describe('textToHTML', () => {
             expect(html).toBe(
                 '<p><i class="aw">Urza’s Sight</i> — “Draw a card.”</p>'
             );
+        });
+    });
+
+    describe('forced structure converters', () => {
+        it('renders custom labels and symbols in forced leveler mode', () => {
+            const text = 'Intro\nTIER {R}\n3/3\nHaste';
+            const html = textToHTML(text, card, {
+                structureConverters: [LevelConverter],
+                forcedStructure: true
+            });
+            expect(html).toContain('<div class="level-label">TIER</div>');
+            expect(html).toContain('<i class="ms">{R}</i>');
+            expect(html).toContain('<div class="pt-text">3/3</div>');
+            expect(html).toContain('<p>Haste</p>');
+        });
+
+        it('renders custom badges and symbols in forced station mode', () => {
+            const text = 'Charge\n{W} | Lifelink\nMAX | Flying';
+            const html = textToHTML(text, card, {
+                structureConverters: [StationConverter],
+                forcedStructure: true
+            });
+            expect(html).toContain('<i class="ms">{W}</i>');
+            expect(html).toContain('<div>MAX</div>');
+            expect(html).toContain('<p>Flying</p>');
+        });
+
+        it('renders forced stat boxes with compact hyphen syntax', () => {
+            const text = 'Boss-4/4 (Reminder.)\nDeathtouch';
+            const html = textToHTML(text, card, {
+                structureConverters: statBoxConverters,
+                forcedStructure: true
+            });
+            expect(html).toContain('<div class="stat-box">');
+            expect(html).toContain('<div class="stat-box-pt">4/4</div>');
+            expect(html).toContain('<p>Deathtouch</p>');
         });
     });
 });

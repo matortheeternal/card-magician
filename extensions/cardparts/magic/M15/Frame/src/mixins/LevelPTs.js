@@ -1,3 +1,5 @@
+import activeTextStructure from '../activeTextStructure.js';
+
 const LevelPTsMixin = {
     getPtMult(level) {
         return this.resolveAssetPath(`mask/ptmult/${level}.webp`);
@@ -13,7 +15,7 @@ const LevelPTsMixin = {
     },
 
     async resolveLevelPts(card) {
-        if (!card.hasLevels?.()) return;
+        if (activeTextStructure(card) !== 'leveler') return;
         const style = {
             '--level-1-pt': `url("${await this.getLevelPt(card, 1)}")`,
             '--level-2-pt': `url("${await this.getLevelPt(card, 2)}")`,

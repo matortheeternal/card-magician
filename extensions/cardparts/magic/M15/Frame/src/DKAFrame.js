@@ -15,6 +15,7 @@ import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
 import STAMP_FACE_VARIANTS from './mixins/stampFaceVariants.js';
+import hasSpecialLayout from './hasSpecialLayout.js';
 
 const UNSUPPORTED_ART_SIZES = new Set(['mutate', 'pumaMutate', 'spacecraft']);
 
@@ -47,10 +48,8 @@ const DKA_ART_SIZES = {
 };
 
 function isUnsupportedLayout(card) {
-    if (card.isStation?.() || card.hasLevels?.()) return true;
-    if (card.mutateStyle === 'standard') return true;
-    if (UNSUPPORTED_ART_SIZES.has(card.artSize)) return true;
-    return Boolean(activeGame?.textStructures?.matchStatBox?.(card.rulesText ?? ''));
+    if (hasSpecialLayout(card)) return true;
+    return UNSUPPORTED_ART_SIZES.has(card.artSize);
 }
 
 export default class DKAFrame extends CardFrame.with(

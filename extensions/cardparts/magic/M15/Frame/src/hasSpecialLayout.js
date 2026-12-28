@@ -1,5 +1,5 @@
+import activeTextStructure from './activeTextStructure.js';
+
 export default function hasSpecialLayout(card) {
-    if (card.isStation?.() || card.hasLevels?.()) return true;
-    if (card.mutateStyle === 'standard') return true;
-    return Boolean(activeGame?.textStructures?.matchStatBox?.(card.rulesText ?? ''));
+    return activeTextStructure(card) !== 'none';
 }

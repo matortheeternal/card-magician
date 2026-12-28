@@ -113,6 +113,10 @@ describe('DKAFrame', () => {
         window.activeGame.textStructures.matchStatBox = () => ({ groups: {} });
         const prototypeCard = makeCard({ rulesText: 'Prototype {1}{W} — 2/2' });
         expect(DKAFrame.matches(prototypeCard)).toBeFalse();
+        expect(DKAFrame.matches(makeCard({
+            rulesText: 'Prototype {1}{W} — 2/2', textStructure: 'none'
+        }))).toBeTrue();
+        expect(DKAFrame.matches(makeCard({ textStructure: 'leveler' }))).toBeFalse();
     });
 
     it('composes standard DKA layers from HD standard frames and masks', async () => {

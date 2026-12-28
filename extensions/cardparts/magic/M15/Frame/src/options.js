@@ -1,6 +1,7 @@
 import autoOption from './autoOption.js';
 import borderColorOptions from './borderColorOptions.js';
 import hasDevoid from './hasDevoid.js';
+import activeTextStructure from './activeTextStructure.js';
 
 const BORDERLESS_FRAMES = new Set(['borderlessDark', 'borderlessTinted']);
 const L = localize('module-M15-frame');
@@ -18,10 +19,11 @@ function computeFrame(card) {
 }
 
 function computeArtSize(card) {
-    if (card.isStation?.()) return 'spacecraft';
+    const structure = activeTextStructure(card);
+    if (structure === 'station') return 'spacecraft';
     if (card.frame === 'devoid' || card.frame === 'clear')
         return 'frameless';
-    if (card.mutateStyle === 'standard') return 'mutate';
+    if (structure === 'mutate') return 'mutate';
     if (BORDERLESS_FRAMES.has(card.frame)) return 'borderless';
     return 'standard';
 }

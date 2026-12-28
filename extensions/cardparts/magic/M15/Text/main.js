@@ -19,10 +19,21 @@ function colorIdentitySignature(identity) {
     return `${colors}:${identity.isMulticolor()}:${identity.isHybrid()}`;
 }
 
-function computeMutateStyle(card) {
-    const usesMutateLayout = card.isMutate?.() || card.isPathbound?.();
-    return usesMutateLayout ? 'standard' : 'disabled';
+function computeTextStructure(card) {
+    return activeGame.textStructures.computeAutoTextStructure(card);
 }
+
+function isForcedStructure(card) {
+    return Boolean(card.textStructure && card.textStructure !== 'auto');
+}
+
+const STRUCTURE_CONVERTERS = {
+    none: [],
+    mutate: [MutateConverter],
+    statBox: statBoxConverters,
+    leveler: [LevelConverter],
+    station: [StationConverter],
+};
 
 const levelArtPaths = {
     '--colored-level-1-arrow': key => `arrows/level-1/${key}.png`,
@@ -74,13 +85,16 @@ export default class TextModule extends CardMagicianModule {
                 ]
             },
             {
-                id: 'mutateStyle',
-                label: L`Mutate`,
+                id: 'textStructure',
+                label: L`Text Structure`,
                 type: 'select',
                 options: [
-                    { id: 'auto', name: L`Auto`, compute: computeMutateStyle },
-                    { id: 'standard', name: L`Standard` },
-                    { id: 'disabled', name: L`Disabled` },
+                    { id: 'auto', name: L`Auto`, compute: computeTextStructure },
+                    { id: 'none', name: L`None` },
+                    { id: 'mutate', name: L`Mutate` },
+                    { id: 'statBox', name: L`Stat Box` },
+                    { id: 'leveler', name: L`Leveler` },
+                    { id: 'station', name: L`Station` },
                 ]
             }
         ];
@@ -96,11 +110,14 @@ export default class TextModule extends CardMagicianModule {
         };
     }
 
-    get structureConverters() {
-        return [
-            MutateConverter, ...statBoxConverters,
-            ListConverter, LevelConverter, StationConverter
-        ];
+    activeTextStructure(card) {
+        return activeGame.textStructures.resolveActiveTextStructure(card);
+    }
+
+    getStructureConverters(card) {
+        if (this.structureConverters) return this.structureConverters;
+        const structure = this.activeTextStructure(card);
+        return [...(STRUCTURE_CONVERTERS[structure] ?? []), ListConverter];
     }
 
     get lineConverters() {
@@ -111,8 +128,9 @@ export default class TextModule extends CardMagicianModule {
         const textSymbols = [];
         card.rulesHTML = card.textToHTML(card.rulesText, {
             outputSymbols: textSymbols,
-            structureConverters: this.structureConverters,
-            lineConverters: this.lineConverters
+            structureConverters: this.getStructureConverters(card),
+            lineConverters: this.lineConverters,
+            forcedStructure: isForcedStructure(card)
         });
         const oldIdentity = colorIdentitySignature(card.colorIdentity);
         const anyColor = activeGame.ColorIdentity.addsAnyColorMana(card.rulesText);
@@ -137,10 +155,12 @@ export default class TextModule extends CardMagicianModule {
 
     bind(card, watch) {
         watch(card, [
-            'rulesText', 'name', 'superType', 'symbolOrder', 'mutateStyle'
+            'rulesText', 'name', 'superType', 'symbolOrder', 'textStructure'
         ], () => this.renderRulesHTML(card));
         watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
-        watch(card, ['rulesText', 'colorIdentity'], () => this.updateLevelArt(card));
+        watch(card, [
+            'rulesText', 'colorIdentity', 'textStructure'
+        ], () => this.updateLevelArt(card));
         watch(card, [
             'showPT', 'showNotchPT', 'showFlag', 'maxFontSize',
             'chopTop', 'chopBottom', 'centerText'
@@ -148,7 +168,7 @@ export default class TextModule extends CardMagicianModule {
     }
 
     getAvoidSelectors(card) {
-        if (card.hasLevels?.()) return [];
+        if (this.activeTextStructure(card) === 'leveler') return [];
         const a = [`module-container[module='Stamp']`];
         if (card.showPT || card.showNotchPT)
             a.push(`module-container[module='PT']`);
@@ -176,7 +196,9 @@ export default class TextModule extends CardMagicianModule {
     }
 
     hasLevelArt(card) {
-        return Boolean(card.getCardColorKey) && (card.hasLevels() || card.isStation());
+        const structure = this.activeTextStructure(card);
+        return Boolean(card.getCardColorKey)
+            && (structure === 'leveler' || structure === 'station');
     }
 
     async levelArtDeclaration(name, colorKey) {

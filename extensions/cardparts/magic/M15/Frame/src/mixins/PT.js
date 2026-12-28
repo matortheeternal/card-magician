@@ -1,9 +1,10 @@
 import coloredAsset from '../../../Color/src/coloredAsset.js';
 import imageUrl from '../../../Color/src/imageUrl.js';
+import activeTextStructure from '../activeTextStructure.js';
 
 const PTMixin = {
     get ptSubfolder() {
-        if (this.card.isStation?.()) return 'spacecraft';
+        if (activeTextStructure(this.card) === 'station') return 'spacecraft';
         return this.card.isBackDFC?.() ? 'back' : 'standard';
     },
 

@@ -1,6 +1,7 @@
 import StandardFrame from './StandardFrame.js';
 import BeyondSymbol from './mixins/BeyondSymbol.js';
 import isNotched from './isNotched.js';
+import activeTextStructure from './activeTextStructure.js';
 
 const UB_CROWN_STYLES = new Set(['standard', 'nyx']);
 
@@ -41,12 +42,12 @@ export default class UniversesBeyondFrame extends StandardFrame.with(BeyondSymbo
     }
 
     get ptSubfolder() {
-        if (this.card.isStation?.()) return super.ptSubfolder;
+        if (activeTextStructure(this.card) === 'station') return super.ptSubfolder;
         return this.card.isBackDFC?.() ? 'beyond_back' : 'beyond';
     }
 
     getPtPath(card) {
-        if (this.showVehicleTrim && !this.card.isStation?.())
+        if (this.showVehicleTrim && activeTextStructure(this.card) !== 'station')
             return `${this.ptFolder}/v.png`;
         return super.getPtPath(card);
     }

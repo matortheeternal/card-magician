@@ -15,6 +15,7 @@ import NyxTrim from './mixins/NyxTrim.js';
 import PathTrim from './mixins/PathTrim.js';
 import Alias from './mixins/Alias.js';
 import StampNotch from './mixins/StampNotch.js';
+import activeTextStructure from './activeTextStructure.js';
 
 const PLANESHIFTED_COLORS = new Set(['w', 'u', 'b', 'r', 'g']);
 
@@ -114,12 +115,12 @@ export default class PlaneshiftedFrame extends CardFrame.with(
 
     /* --- PT --- */
     get ptSubfolder() {
-        if (this.card.isStation?.()) return super.ptSubfolder;
+        if (activeTextStructure(this.card) === 'station') return super.ptSubfolder;
         return 'planeshifted';
     }
 
     getPtPath(card) {
-        if (this.showVehicleTrim || this.card.isStation?.())
+        if (this.showVehicleTrim || activeTextStructure(this.card) === 'station')
             return super.getPtPath(card);
         if (card.colorIdentity.isHybrid()) {
             const { colors } = card.colorIdentity;

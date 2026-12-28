@@ -1,6 +1,7 @@
 export default class StatBoxConverter {
-    static match(str) {
-        const match = activeGame.textStructures.matchStatBox(str);
+    static match(str, result, { forcedStructure } = {}) {
+        const { matchStatBox, matchForcedStatBox } = activeGame.textStructures;
+        const match = forcedStructure ? matchForcedStatBox(str) : matchStatBox(str);
         if (!match || !this.accepts(match.groups)) return null;
         return match;
     }
