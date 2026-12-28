@@ -2,9 +2,11 @@ import html from './popoutEditor.html.js';
 import { findMaskTool, maskTools } from './tools/maskTools.js';
 import PopmaskDraft from '../../../../domain/graphics/popmask/PopmaskDraft.js';
 import { loadImage } from '../../../../shared/imageUtils.js';
+import ZoomableView from './ZoomableView.js';
 
 const TINT_COLOR_PROPERTY = '--ltc-color-danger-500';
 const BRUSH_SIZE_STEP = 4;
+const ZOOM_STEP = 2;
 
 function isTyping(event) {
     return event.composedPath().some(element => element.matches?.('input, textarea'));
@@ -32,6 +34,7 @@ export default class PopoutEditor extends HTMLElement {
 
     disconnectedCallback() {
         document.removeEventListener('keydown', this.onKeyDown);
+        this.zoomView.unbind();
     }
 
     render() {
@@ -40,6 +43,13 @@ export default class PopoutEditor extends HTMLElement {
 
     bind() {
         this.modal = this.closest('cm-crop-image-modal');
+        this.zoomView = new ZoomableView({
+            viewport: this.view,
+            stage: this.stage,
+            isActive: () => this.isActive,
+            onChange: () => this.onZoomChange()
+        });
+        this.zoomView.bind();
         this.view.addEventListener('pointerdown', this.onPointerDown);
         this.view.addEventListener('pointermove', this.onPointerMove);
         this.view.addEventListener('pointerup', this.onPointerUp);
@@ -58,8 +68,16 @@ export default class PopoutEditor extends HTMLElement {
         return this.querySelector('.popout-view');
     }
 
+    get stage() {
+        return this.querySelector('.popout-stage');
+    }
+
     get image() {
-        return this.querySelector('.popout-view img');
+        return this.querySelector('.popout-stage img');
+    }
+
+    get zoomLevel() {
+        return this.querySelector('.zoom-level');
     }
 
     get artWindow() {
@@ -95,7 +113,11 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     get brushSize() {
-        return Number(this.brushSizeInput.value) * this.maskScale;
+        return Number(this.brushSizeInput.value) * this.maskScale / this.zoomView.zoom;
+    }
+
+    get screenPixelsPerImagePixel() {
+        return this.displayWidth * this.zoomView.zoom / this.modal.realWidth;
     }
 
     get canUndo() {
@@ -128,10 +150,11 @@ export default class PopoutEditor extends HTMLElement {
         this.view.style.height = `${height}px`;
         this.image.src = this.sourceImage.src;
         for (const canvas of [this.liftedCanvas, this.tintCanvas]) {
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = this.draft.width;
+            canvas.height = this.draft.height;
         }
         this.updateArtWindow();
+        this.zoomView.reset();
     }
 
     updateArtWindow() {
@@ -188,7 +211,7 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     maskPoint(event) {
-        const rect = this.view.getBoundingClientRect();
+        const rect = this.stage.getBoundingClientRect();
         return {
             x: (event.clientX - rect.left) / rect.width * this.draft.width,
             y: (event.clientY - rect.top) / rect.height * this.draft.height
@@ -196,7 +219,7 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     onPointerDown(event) {
-        if (!this.draft || event.button !== 0) return;
+        if (!this.draft || this.zoomView.isPanning || event.button !== 0) return;
         event.preventDefault();
         this.view.setPointerCapture(event.pointerId);
         this.drawing = true;
@@ -223,7 +246,8 @@ export default class PopoutEditor extends HTMLElement {
 
     moveBrushCursor(event) {
         const rect = this.view.getBoundingClientRect();
-        this.brushCursor.hidden = this.tool.constructor.options !== 'brush';
+        this.brushCursor.hidden = this.zoomView.isPanning
+            || this.tool.constructor.options !== 'brush';
         this.brushCursor.style.left = `${event.clientX - rect.left}px`;
         this.brushCursor.style.top = `${event.clientY - rect.top}px`;
         this.updateBrushCursorSize();
@@ -265,6 +289,27 @@ export default class PopoutEditor extends HTMLElement {
         this.dispatchEvent(new CustomEvent('popout-state-change'));
     }
 
+    zoomIn() {
+        this.zoomView.zoomBy(ZOOM_STEP);
+    }
+
+    zoomOut() {
+        this.zoomView.zoomBy(1 / ZOOM_STEP);
+    }
+
+    zoomToFit() {
+        this.zoomView.reset();
+    }
+
+    onZoomChange() {
+        this.zoomLevel.textContent = `${Math.round(this.zoomView.zoom * 100)}%`;
+        this.stage.classList.toggle('pixelated', this.isPixelated);
+    }
+
+    get isPixelated() {
+        return this.screenPixelsPerImagePixel > 1;
+    }
+
     resizeBrush(direction) {
         const input = this.brushSizeInput;
         const size = Number(input.value) + direction * BRUSH_SIZE_STEP;
@@ -279,6 +324,10 @@ export default class PopoutEditor extends HTMLElement {
             q: () => this.toggleTint(),
             '[': () => this.resizeBrush(-1),
             ']': () => this.resizeBrush(1),
+            '=': () => this.zoomIn(),
+            '+': () => this.zoomIn(),
+            '-': () => this.zoomOut(),
+            '0': () => this.zoomToFit(),
             ...Object.fromEntries(maskTools.map(Tool => [
                 Tool.hotkey, () => this.selectTool(Tool.id)
             ]))

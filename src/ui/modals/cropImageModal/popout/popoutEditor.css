@@ -36,6 +36,20 @@ cm-popout-editor {
         touch-action: none;
         background: #888;
 
+        &[data-pan-ready] {
+            cursor: grab;
+        }
+
+        &[data-panning] {
+            cursor: grabbing;
+        }
+    }
+
+    .popout-stage {
+        position: absolute;
+        inset: 0;
+        transform-origin: 0 0;
+
         > img, > canvas {
             position: absolute;
             inset: 0;
@@ -50,11 +64,15 @@ cm-popout-editor {
         > .tint {
             opacity: 0.4;
         }
+
+        &.pixelated > img, &.pixelated > canvas {
+            image-rendering: pixelated;
+        }
     }
 
     .art-window {
         position: absolute;
-        border: 1px solid #000;
+        border: calc(1px / var(--zoom, 1)) solid #000;
         box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.45);
         pointer-events: none;
     }
@@ -77,6 +95,12 @@ cm-popout-editor {
         ltc-range {
             flex: 1;
         }
+    }
+
+    .zoom-level {
+        font-family: var(--ltc-font-mono);
+        min-width: 5ch;
+        text-align: end;
     }
 
     p {

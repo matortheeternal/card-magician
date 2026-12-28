@@ -1,0 +1,141 @@
+const MAX_ZOOM = 32;
+const WHEEL_ZOOM_SPEED = 0.002;
+const PAN_KEY = ' ';
+const MIDDLE_BUTTON = 1;
+
+function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+}
+
+export default class ZoomableView {
+    zoom = 1;
+    x = 0;
+    y = 0;
+    panStart = null;
+    panKeyHeld = false;
+
+    constructor({ viewport, stage, isActive, onChange }) {
+        this.viewport = viewport;
+        this.stage = stage;
+        this.isActive = isActive;
+        this.onChange = onChange;
+        this.onWheel = this.onWheel.bind(this);
+        this.onPointerDown = this.onPointerDown.bind(this);
+        this.onPointerMove = this.onPointerMove.bind(this);
+        this.onPointerUp = this.onPointerUp.bind(this);
+        this.onKeyDown = this.onKeyDown.bind(this);
+        this.onKeyUp = this.onKeyUp.bind(this);
+    }
+
+    get isPanning() {
+        return Boolean(this.panStart);
+    }
+
+    get width() {
+        return this.viewport.clientWidth;
+    }
+
+    get height() {
+        return this.viewport.clientHeight;
+    }
+
+    bind() {
+        this.viewport.addEventListener('wheel', this.onWheel, { passive: false });
+        this.viewport.addEventListener('pointerdown', this.onPointerDown);
+        this.viewport.addEventListener('pointermove', this.onPointerMove);
+        this.viewport.addEventListener('pointerup', this.onPointerUp);
+        document.addEventListener('keydown', this.onKeyDown);
+        document.addEventListener('keyup', this.onKeyUp);
+        this.apply();
+    }
+
+    unbind() {
+        document.removeEventListener('keydown', this.onKeyDown);
+        document.removeEventListener('keyup', this.onKeyUp);
+    }
+
+    zoomAt(clientX, clientY, factor) {
+        const rect = this.viewport.getBoundingClientRect();
+        const pointX = clientX - rect.left;
+        const pointY = clientY - rect.top;
+        const zoom = clamp(this.zoom * factor, 1, MAX_ZOOM);
+        const scale = zoom / this.zoom;
+        this.x = pointX - (pointX - this.x) * scale;
+        this.y = pointY - (pointY - this.y) * scale;
+        this.zoom = zoom;
+        this.apply();
+    }
+
+    zoomBy(factor) {
+        const rect = this.viewport.getBoundingClientRect();
+        this.zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
+    }
+
+    reset() {
+        this.zoom = 1;
+        this.x = 0;
+        this.y = 0;
+        this.apply();
+    }
+
+    panTo(x, y) {
+        this.x = x;
+        this.y = y;
+        this.apply();
+    }
+
+    apply() {
+        this.x = clamp(this.x, this.width * (1 - this.zoom), 0);
+        this.y = clamp(this.y, this.height * (1 - this.zoom), 0);
+        const { x, y, zoom } = this;
+        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+        this.stage.style.setProperty('--zoom', this.zoom);
+        this.onChange();
+    }
+
+    startsPan(event) {
+        if (event.button === MIDDLE_BUTTON) return true;
+        return event.button === 0 && this.panKeyHeld;
+    }
+
+    onWheel(event) {
+        event.preventDefault();
+        const factor = Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED);
+        this.zoomAt(event.clientX, event.clientY, factor);
+    }
+
+    onPointerDown(event) {
+        if (!this.startsPan(event)) return;
+        event.preventDefault();
+        this.viewport.setPointerCapture(event.pointerId);
+        const { clientX, clientY } = event;
+        this.panStart = { clientX, clientY, x: this.x, y: this.y };
+        this.viewport.dataset.panning = '';
+    }
+
+    onPointerMove(event) {
+        if (!this.panStart) return;
+        const { clientX, clientY, x, y } = this.panStart;
+        this.panTo(x + event.clientX - clientX, y + event.clientY - clientY);
+    }
+
+    onPointerUp(event) {
+        if (!this.panStart) return;
+        this.viewport.releasePointerCapture(event.pointerId);
+        this.panStart = null;
+        delete this.viewport.dataset.panning;
+    }
+
+    onKeyDown(event) {
+        if (event.key !== PAN_KEY || !this.isActive()) return;
+        event.preventDefault();
+        this.panKeyHeld = true;
+        this.viewport.dataset.panReady = '';
+    }
+
+    onKeyUp(event) {
+        if (event.key !== PAN_KEY) return;
+        this.panKeyHeld = false;
+        delete this.viewport.dataset.panReady;
+    }
+}

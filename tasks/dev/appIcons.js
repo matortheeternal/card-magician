@@ -5,7 +5,8 @@ export const appIcons = [
     ...sortPriorityIcons,
     'align-center', 'align-middle', 'arrow-clockwise',
     'arrow-counterclockwise', 'arrow-down', 'arrow-left', 'arrow-left-right',
-    'arrow-repeat', 'arrow-up', 'arrows-fullscreen', 'box-arrow-up',
+    'arrow-repeat', 'arrow-up', 'arrows-angle-contract',
+    'arrows-fullscreen', 'box-arrow-up',
     'box-arrow-up-right', 'brush', 'check-circle', 'chevron-contract',
     'chevron-expand',
     'chevron-left', 'chevron-right', 'circle', 'circle-half', 'clipboard',
@@ -16,5 +17,5 @@ export const appIcons = [
     'link-45deg', 'list', 'lock', 'pencil', 'people',
     'play-fill', 'plus-lg', 'scissors', 'search', 'sliders', 'star', 'star-fill',
     'stars', 'stop-fill',
-    'three-dots-vertical', 'trash', 'trash3', 'unlock', 'x-lg'
+    'three-dots-vertical', 'trash', 'trash3', 'unlock', 'x-lg', 'zoom-in', 'zoom-out'
 ];

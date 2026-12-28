@@ -28,6 +28,9 @@ export default function popoutToolboxHtml() {
         actionButton('undo', 'arrow-counterclockwise', L`Undo (Ctrl+Z)`),
         actionButton('redo', 'arrow-clockwise', L`Redo (Ctrl+Shift+Z)`),
         actionButton('toggleTint', 'eye', L`Toggle highlight (Q)`),
+        actionButton('zoomIn', 'zoom-in', L`Zoom in (+)`),
+        actionButton('zoomOut', 'zoom-out', L`Zoom out (-)`),
+        actionButton('zoomToFit', 'arrows-angle-contract', L`Fit to view (0)`),
         actionButton('clear', 'trash', L`Clear`)
     ].join('');
 }
