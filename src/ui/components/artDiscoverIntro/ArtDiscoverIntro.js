@@ -7,7 +7,7 @@ function searchExamples() {
     return [
         { query: 'Glint-Eye Nephilim', hint: L`Art like a card` },
         { query: 'nephilim', hint: L`Art like every card of a type` },
-        { query: 's:gpt', hint: L`Art in the style of a set` },
+        { query: 's:eld', hint: L`Art in the style of a set` },
         { query: 'green elf in a forest', hint: L`Colors, types and a description` },
         { query: 'red dragon -c:b', hint: L`Exclude with a minus sign` },
         { query: 'tag:wings angel', hint: L`Tags describing the picture` }
