@@ -14,6 +14,7 @@ export default class ZoomableView {
     panStart = null;
     panKeyHeld = false;
     hovering = false;
+    pointer = { clientX: 0, clientY: 0 };
 
     constructor({ viewport, stage, isActive, onChange }) {
         this.viewport = viewport;
@@ -47,7 +48,7 @@ export default class ZoomableView {
         viewport.addEventListener('pointerdown', this.onPointerDown);
         viewport.addEventListener('pointermove', this.onPointerMove);
         viewport.addEventListener('pointerup', this.onPointerUp);
-        viewport.addEventListener('pointerenter', () => { this.hovering = true; });
+        viewport.addEventListener('pointerenter', event => this.onPointerEnter(event));
         viewport.addEventListener('pointerleave', () => { this.hovering = false; });
         viewport.addEventListener('mousedown', event => this.preventMiddleClick(event));
         viewport.addEventListener('auxclick', event => this.preventMiddleClick(event));
@@ -103,37 +104,45 @@ export default class ZoomableView {
         this.onChange();
     }
 
-    startsPan(event) {
-        if (event.button === MIDDLE_BUTTON) return true;
-        return event.button === 0 && this.panKeyHeld;
-    }
-
     onWheel(event) {
         event.preventDefault();
         const factor = Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED);
         this.zoomAt(event.clientX, event.clientY, factor);
     }
 
-    onPointerDown(event) {
-        if (!this.startsPan(event)) return;
-        event.preventDefault();
-        this.viewport.setPointerCapture(event.pointerId);
-        const { clientX, clientY } = event;
+    startPan({ clientX, clientY }) {
         this.panStart = { clientX, clientY, x: this.x, y: this.y };
         this.viewport.dataset.panning = '';
     }
 
+    endPan() {
+        this.panStart = null;
+        delete this.viewport.dataset.panning;
+    }
+
+    onPointerEnter(event) {
+        this.hovering = true;
+        this.pointer = event;
+    }
+
+    onPointerDown(event) {
+        if (event.button !== MIDDLE_BUTTON || this.panKeyHeld) return;
+        event.preventDefault();
+        this.viewport.setPointerCapture(event.pointerId);
+        this.startPan(event);
+    }
+
     onPointerMove(event) {
+        this.pointer = event;
         if (!this.panStart) return;
         const { clientX, clientY, x, y } = this.panStart;
         this.panTo(x + event.clientX - clientX, y + event.clientY - clientY);
     }
 
     onPointerUp(event) {
-        if (!this.panStart) return;
+        if (event.button !== MIDDLE_BUTTON || this.panKeyHeld) return;
         this.viewport.releasePointerCapture(event.pointerId);
-        this.panStart = null;
-        delete this.viewport.dataset.panning;
+        this.endPan();
     }
 
     preventMiddleClick(event) {
@@ -149,8 +158,9 @@ export default class ZoomableView {
         if (!this.claimsPanKey(event)) return;
         event.preventDefault();
         event.stopPropagation();
+        if (this.panKeyHeld) return;
         this.panKeyHeld = true;
-        this.viewport.dataset.panReady = '';
+        this.startPan(this.pointer);
     }
 
     onKeyUp(event) {
@@ -161,7 +171,8 @@ export default class ZoomableView {
     }
 
     releasePanKey() {
+        if (!this.panKeyHeld) return;
         this.panKeyHeld = false;
-        delete this.viewport.dataset.panReady;
+        this.endPan();
     }
 }

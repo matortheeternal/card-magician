@@ -18,5 +18,5 @@ export default
 <p class="text-muted">
     ${L`Paint roughly over the parts of the art that should appear above the card.`}
     ${L`Refine fits your paint to the edges of the art.`}
-    ${L`Scroll to zoom, and drag with Space or the middle button held to pan.`}
+    ${L`Scroll to zoom. Hold Space or drag with the middle button to pan.`}
 </p>`;

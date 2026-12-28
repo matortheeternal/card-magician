@@ -41,10 +41,6 @@ cm-popout-editor {
         user-select: none;
         background: #888;
 
-        &[data-pan-ready] {
-            cursor: grab;
-        }
-
         &[data-panning] {
             cursor: grabbing;
         }
@@ -110,6 +106,10 @@ cm-popout-editor {
         border-radius: 50%;
         transform: translate(-50%, -50%);
         pointer-events: none;
+    }
+
+    [data-panning] .brush-cursor {
+        visibility: hidden;
     }
 
     .zoom-level {
