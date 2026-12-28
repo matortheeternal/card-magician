@@ -8,6 +8,7 @@ cm-card.flip-container {
     position: relative;
     width: 100%;
     height: 100%;
+    transform: translateZ(0);
 }
 
 cm-card.flipping {
