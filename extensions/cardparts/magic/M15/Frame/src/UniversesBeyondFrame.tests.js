@@ -106,7 +106,7 @@ describe('UniversesBeyondFrame', () => {
             borderColors: { colorFor: () => '#000000' },
             customManaSymbols: { customColor: () => null },
             ManaScribe: { ManaCost: {} },
-            textStructures: { matchPrototype: () => null },
+            textStructures: { matchStatBox: () => null },
         };
         ({ default: UniversesBeyondFrame } = await import('./UniversesBeyondFrame.js'));
     });

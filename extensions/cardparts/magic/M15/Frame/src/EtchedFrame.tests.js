@@ -107,7 +107,7 @@ describe('EtchedFrame', () => {
             borderColors: { colorFor: () => '#000000', options: [] },
             customManaSymbols: { customColor: () => null },
             ManaScribe: { ManaCost: {} },
-            textStructures: { matchPrototype: () => null },
+            textStructures: { matchStatBox: () => null },
         };
         ({ default: EtchedFrame } = await import('./EtchedFrame.js'));
     });

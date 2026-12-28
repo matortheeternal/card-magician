@@ -1,5 +1,6 @@
 import {
-    matchLevels, matchStation, matchChoices, matchMutate, matchPrototype
+    matchLevels, matchStation, matchChoices, matchMutate, matchPrototype,
+    matchStatBox
 } from './textStructures.js';
 
 const COMPANION_PATTERN = /^companion\b/i;
@@ -38,6 +39,10 @@ export function isPathbound(face) {
 
 export function isPrototype(face) {
     return Boolean(matchPrototype(face.rulesText ?? ''));
+}
+
+export function hasStatBox(face) {
+    return Boolean(matchStatBox(face.rulesText ?? ''));
 }
 
 export function hasLevels(face) {

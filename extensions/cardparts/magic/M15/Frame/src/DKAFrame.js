@@ -50,7 +50,7 @@ function isUnsupportedLayout(card) {
     if (card.isStation?.() || card.hasLevels?.()) return true;
     if (card.mutateStyle === 'standard') return true;
     if (UNSUPPORTED_ART_SIZES.has(card.artSize)) return true;
-    return Boolean(activeGame?.textStructures?.matchPrototype?.(card.rulesText ?? ''));
+    return Boolean(activeGame?.textStructures?.matchStatBox?.(card.rulesText ?? ''));
 }
 
 export default class DKAFrame extends CardFrame.with(

@@ -1,7 +1,7 @@
 import textToHTML from './src/textToHTML.js';
 import { StationConverter } from './src/StationConverter.js';
 import { MutateConverter } from './src/MutateConverter.js';
-import { PrototypeConverter } from './src/PrototypeConverter.js';
+import statBoxConverters from './src/statBox/statBoxConverters.js';
 import { LevelConverter } from './src/LevelConverter.js';
 import { ListConverter } from './src/ListConverter.js';
 import { AbilityWordConverter } from './src/AbilityWordConverter.js';
@@ -98,7 +98,7 @@ export default class TextModule extends CardMagicianModule {
 
     get structureConverters() {
         return [
-            MutateConverter, PrototypeConverter,
+            MutateConverter, ...statBoxConverters,
             ListConverter, LevelConverter, StationConverter
         ];
     }

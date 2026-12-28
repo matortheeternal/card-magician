@@ -92,7 +92,7 @@ describe('DKAFrame', () => {
             borderColors: { colorFor: () => '#000000' },
             customManaSymbols: { customColor: () => null },
             ManaScribe: { ManaCost: {} },
-            textStructures: { matchPrototype: () => null },
+            textStructures: { matchStatBox: () => null },
         };
         ({ default: DKAFrame } = await import('./DKAFrame.js'));
     });
@@ -110,7 +110,7 @@ describe('DKAFrame', () => {
         expect(DKAFrame.matches(makeCard({ artSize: 'mutate' }))).toBeFalse();
         expect(DKAFrame.matches(makeCard({ artSize: 'pumaMutate' }))).toBeFalse();
         expect(DKAFrame.matches(makeCard({ artSize: 'spacecraft' }))).toBeFalse();
-        window.activeGame.textStructures.matchPrototype = () => ({ groups: {} });
+        window.activeGame.textStructures.matchStatBox = () => ({ groups: {} });
         const prototypeCard = makeCard({ rulesText: 'Prototype {1}{W} — 2/2' });
         expect(DKAFrame.matches(prototypeCard)).toBeFalse();
     });

@@ -1,4 +1,4 @@
-module-container[module="Text"]:has(.prototype) {
+module-container[module="Text"]:has(.stat-box) {
     padding-right: 5px;
 
     .text {
@@ -7,21 +7,21 @@ module-container[module="Text"]:has(.prototype) {
     }
 }
 
-.prototype {
+.stat-box {
     position: absolute;
     top: -7px;
     left: -4px;
     right: 6px;
     height: 63px;
 
-    .prototype-box {
+    .stat-box-frame {
         position: absolute;
         inset: 0;
         display: flex;
         flex-direction: column;
 
         span {
-            background-image: var(--prototype-box-bg);
+            background-image: var(--stat-box-box-bg);
             background-repeat: no-repeat;
             background-size: 100% 162px;
         }
@@ -43,7 +43,7 @@ module-container[module="Text"]:has(.prototype) {
         }
     }
 
-    .prototype-text {
+    .stat-box-text {
         position: absolute;
         inset: 4px 61px 6px 8px;
         display: flex;
@@ -51,7 +51,7 @@ module-container[module="Text"]:has(.prototype) {
         justify-content: center;
     }
 
-    .prototype-cost {
+    .stat-box-cost {
         position: absolute;
         top: 3px;
         right: 3px;
@@ -62,7 +62,7 @@ module-container[module="Text"]:has(.prototype) {
         > span {
             position: relative;
             flex: none;
-            background-image: var(--prototype-cost-bg);
+            background-image: var(--stat-box-cost-bg);
             background-size: auto 100%;
             background-repeat: no-repeat;
         }
@@ -89,16 +89,16 @@ module-container[module="Text"]:has(.prototype) {
         }
     }
 
-    .prototype-cost-symbols {
+    .stat-box-cost-symbols {
         flex: 1;
         display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: 1px;
-        background: var(--prototype-cost-bg) center / 200% 100% no-repeat;
+        background: var(--stat-box-cost-bg) center / 200% 100% no-repeat;
     }
 
-    .prototype-pt {
+    .stat-box-pt {
         position: absolute;
         top: 29px;
         left: 267px;
@@ -107,7 +107,7 @@ module-container[module="Text"]:has(.prototype) {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--prototype-pt-bg) center / 100% 100% no-repeat;
+        background: var(--stat-box-pt-bg) center / 100% 100% no-repeat;
         color: white;
         font-family: 'Beleren Bold', serif;
         font-size: 19.5px;

@@ -5,7 +5,8 @@ import {
 import Oracle from 'oracle-of-pie';
 import {
     matchChoices, parseList, matchLevels, parseLevels, matchStation,
-    parseStationLevels, matchAbilityWord, matchMutate, matchPrototype
+    parseStationLevels, matchAbilityWord, matchMutate, matchPrototype,
+    matchStatBox
 } from './textStructures.js';
 
 describe('Magic card face traits', () => {
@@ -50,7 +51,8 @@ describe('Magic card face traits', () => {
             ['isSpree', 'rulesText', 'Spree (Choose one or more additional costs.)'],
             ['isPrepared', 'rulesText', 'This creature enters prepared.'],
             ['isCase', 'subType', 'Case'],
-            ['isPrototype', 'rulesText', 'Prototype {1}{B}{B} — 3/3']
+            ['isPrototype', 'rulesText', 'Prototype {1}{B}{B} — 3/3'],
+            ['hasStatBox', 'rulesText', 'Boss — 4/4']
         ];
         for (const [method, field, value] of cases) {
             face[field] = '';
@@ -200,6 +202,7 @@ describe('Magic card face traits', () => {
         initializeCardFace(face);
         expect(face.isPrototype()).toBeTrue();
         expect({ ...matchPrototype(face.rulesText).groups }).toEqual({
+            keyword: 'Prototype',
             cost: '{1}{B}{B}',
             pt: '3/3',
             reminder: ' (Reminder.)',
@@ -207,6 +210,30 @@ describe('Magic card face traits', () => {
         });
         expect(matchPrototype('Prototype {2}{R} - 3/2').groups.rules).toBeUndefined();
         expect(matchPrototype('Menace\nPrototype {2}{R} — 3/2')).toBeNull();
+    });
+
+    it('splits a stat box with any keyword and an optional cost', () => {
+        const reminder = ' (As long as it’s your turn, this Boss is a creature.)';
+        const face = { rulesText: `Boss - 4/4${reminder}\nDeathtouch` };
+        initializeCardFace(face);
+        expect(face.hasStatBox()).toBeTrue();
+        expect(face.isPrototype()).toBeFalse();
+        expect({ ...matchStatBox(face.rulesText).groups }).toEqual({
+            keyword: 'Boss',
+            cost: undefined,
+            pt: '4/4',
+            reminder,
+            rules: 'Deathtouch'
+        });
+        const costed = { ...matchStatBox('Grand Boss {2}{B} — 5/5').groups };
+        expect(costed).toEqual(jasmine.objectContaining({
+            keyword: 'Grand Boss', cost: '{2}{B}', pt: '5/5'
+        }));
+        expect(matchPrototype('Boss {1}{B} — 4/4')).toBeNull();
+        expect(matchPrototype('Prototype — 4/4')).toBeNull();
+        expect(matchStatBox('Landfall — Whenever a land enters, draw.')).toBeNull();
+        expect(matchStatBox('Deathtouch\nBoss — 4/4')).toBeNull();
+        expect(matchStatBox('Target creature gets -2/-2 until end of turn.')).toBeNull();
     });
 
     it('recognizes ability and flavor words that are not keywords', () => {

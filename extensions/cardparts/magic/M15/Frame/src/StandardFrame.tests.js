@@ -93,7 +93,7 @@ describe('StandardFrame mask resolution', () => {
             borderColors: { colorFor: () => '#000000' },
             customManaSymbols: { customColor: () => null },
             ManaScribe: { ManaCost: {} },
-            textStructures: { matchPrototype: () => null },
+            textStructures: { matchStatBox: () => null },
         };
         ({ default: StandardFrame } = await import('./StandardFrame.js'));
     });

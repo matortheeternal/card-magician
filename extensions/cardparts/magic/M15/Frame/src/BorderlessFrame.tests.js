@@ -125,7 +125,7 @@ describe('BorderlessFrame', () => {
             borderColors: { colorFor: () => '#000000' },
             customManaSymbols: { customColor: () => null },
             ManaScribe: { ManaCost: {} },
-            textStructures: { matchPrototype: () => null },
+            textStructures: { matchStatBox: () => null },
         };
         ({ default: BorderlessDarkFrame } = await import('./BorderlessDarkFrame.js'));
         ({ default: BorderlessTintedFrame } = await import('./BorderlessTintedFrame.js'));
@@ -148,7 +148,7 @@ describe('BorderlessFrame', () => {
         ]) expect(BorderlessDarkFrame.matches(makeCard(layout))).toBeFalse();
         const doubleFaced = makeCard({ isDFC: () => true });
         expect(BorderlessDarkFrame.matches(doubleFaced)).toBeTrue();
-        window.activeGame.textStructures.matchPrototype = () => ({ groups: {} });
+        window.activeGame.textStructures.matchStatBox = () => ({ groups: {} });
         expect(BorderlessDarkFrame.matches(makeCard())).toBeFalse();
     });
 

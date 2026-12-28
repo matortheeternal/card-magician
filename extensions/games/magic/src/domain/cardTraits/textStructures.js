@@ -42,16 +42,25 @@ export function matchMutate(text = '') {
     return text.match(mutateCardExpr);
 }
 
-const prototypeCostExpr = /^prototype\s+(?<cost>(?:{[^{}]+})+)/;
-const prototypePTExpr = /\s*[\u2014-]\s*(?<pt>\S+\/\S+)/;
-const prototypeReminderExpr = /(?<reminder>.*)/;
-const prototypeRulesExpr = /(?:\n+(?<rules>[\s\S]*))?$/;
-const prototypeCardExpr = new RegExp([
-    prototypeCostExpr, prototypePTExpr, prototypeReminderExpr, prototypeRulesExpr
+const statBoxKeywordExpr = /^(?<keyword>[a-z][a-z' ]*?)/;
+const statBoxCostExpr = /(?:\s+(?<cost>(?:{[^{}]+})+))?/;
+const statBoxPTExpr = /(?:\s*\u2014\s*|\s+-\s+)(?<pt>\S+\/\S+)/;
+const statBoxReminderExpr = /(?<reminder>.*)/;
+const statBoxRulesExpr = /(?:\n+(?<rules>[\s\S]*))?$/;
+const statBoxCardExpr = new RegExp([
+    statBoxKeywordExpr, statBoxCostExpr, statBoxPTExpr,
+    statBoxReminderExpr, statBoxRulesExpr
 ].map(expr => expr.source).join(''), 'i');
+const PROTOTYPE_KEYWORD = 'prototype';
+
+export function matchStatBox(text = '') {
+    return text.match(statBoxCardExpr);
+}
 
 export function matchPrototype(text = '') {
-    return text.match(prototypeCardExpr);
+    const match = matchStatBox(text);
+    if (match?.groups.keyword.toLowerCase() !== PROTOTYPE_KEYWORD) return null;
+    return match.groups.cost ? match : null;
 }
 
 export const listExpr = /^([-*\u2022] .+\n)*([-*\u2022] .+)/;

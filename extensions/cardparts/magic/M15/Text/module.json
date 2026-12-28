@@ -11,7 +11,7 @@
     "levelStyle.css",
     "stationStyle.css",
     "mutateStyle.css",
-    "prototypeStyle.css"
+    "statBoxStyle.css"
   ],
   "dependencies": {
     "magic/M15/Color": "^1.1"
