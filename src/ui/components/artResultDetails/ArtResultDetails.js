@@ -53,6 +53,7 @@ export default class ArtResultDetails extends ReactiveComponent {
 
     connectedCallback() {
         this.handleEvents('click', {
+            preview: () => this.emit('cm-art-preview', { asset: this.result }),
             download: () => this.openLink(this.result.url),
             artistProfile: () => this.openLink(this.result.artistUrl),
             moreLikeThis: () => this.query(`like:${this.result.id}`),
@@ -100,6 +101,7 @@ export default class ArtResultDetails extends ReactiveComponent {
         const image = document.createElement('img');
         image.alt = '';
         image.src = this.result.imageUrl;
+        image.dataset.clickAction = 'preview';
         header.append(image);
         return header;
     }

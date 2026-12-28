@@ -15,6 +15,7 @@ cm-art-result-details {
         object-fit: contain;
         border-radius: var(--ltc-border-radius-medium);
         background: var(--ltc-color-neutral-100);
+        cursor: zoom-in;
     }
 
     .art-facts {

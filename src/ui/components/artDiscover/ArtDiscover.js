@@ -1,5 +1,4 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import platform from '../../../shared/platformAdapter.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import { sourceUrlKey } from '../../../domain/artLibrary/sourceUrlKey.js';
 import { excludedCategories } from '../../../domain/artSources/artCategories.js';
@@ -123,7 +122,6 @@ export default class ArtDiscover extends ReactiveComponent {
 
     bindResultEvents() {
         this.on('cm-art-selection-change', ({ detail }) => this.select(detail.assets));
-        this.on('cm-art-open', ({ detail }) => this.openSource(detail.asset));
         this.on('cm-art-tile-action', ({ detail }) => {
             this.searchFor(`like:${detail.asset.id}`);
         });
@@ -259,15 +257,6 @@ export default class ArtDiscover extends ReactiveComponent {
             if (result === this.selected) this.details.showTraits(groups);
         } catch (error) {
             log('art-library').info(`Could not describe ${result.key}`, error);
-        }
-    }
-
-    async openSource(result) {
-        if (!result.url) return;
-        try {
-            await platform.openUrl(result.url);
-        } catch (error) {
-            toast.warning(L`Could not open the page: ${error.message}`);
         }
     }
 

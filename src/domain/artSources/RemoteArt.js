@@ -9,6 +9,10 @@ export default class RemoteArt {
         return `${this.sourceId}:${this.id}`;
     }
 
+    get displayName() {
+        return [this.title, this.artist].filter(Boolean).join(' · ');
+    }
+
     get caption() {
         return this.artist || this.title;
     }

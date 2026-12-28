@@ -9,8 +9,8 @@ function matchCountLabel(count) {
 }
 
 function renderSample({ key, imageUrl, description }) {
-    return `<button data-click-action="select" data-key="${esc(key)}"
-        title="${esc(description)}">
+    return `<button data-click-action="select" data-dblclick-action="preview"
+        data-key="${esc(key)}" title="${esc(description)}">
         <img src="${esc(imageUrl)}" alt="${esc(description)}" loading="lazy">
     </button>`;
 }
@@ -36,8 +36,8 @@ export default class ArtArtistList extends ReactiveComponent {
     connectedCallback() {
         this.handleEvents('click', {
             select: ({ target }) => {
-                const { key } = target.closest('[data-key]').dataset;
-                this.emit('cm-art-selection-change', { assets: [this.findSample(key)] });
+                const asset = this.findSample(target);
+                this.emit('cm-art-selection-change', { assets: [asset] });
             },
             searchArtist: ({ target }) => {
                 const { artist } = target.closest('[data-artist]').dataset;
@@ -45,9 +45,15 @@ export default class ArtArtistList extends ReactiveComponent {
                 this.emit('cm-art-discover-query', { query });
             }
         });
+        this.handleEvents('dblclick', {
+            preview: ({ target }) => {
+                this.emit('cm-art-preview', { asset: this.findSample(target) });
+            }
+        });
     }
 
-    findSample(key) {
+    findSample(target) {
+        const { key } = target.closest('[data-key]').dataset;
         const samples = this.#artists.flatMap(artist => artist.samples);
         return samples.find(sample => sample.key === key);
     }

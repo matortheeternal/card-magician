@@ -1,0 +1,17 @@
+cm-art-preview-dialog {
+    display: contents;
+
+    ltc-dialog {
+        --ltc-dialog-width: fit-content;
+        --ltc-dialog-header-spacing: var(--ltc-spacing-medium);
+        --ltc-dialog-body-spacing: var(--ltc-spacing-medium);
+    }
+
+    .art-preview-frame img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100vh - 9rem);
+        margin-inline: auto;
+        border-radius: var(--ltc-border-radius-medium);
+    }
+}

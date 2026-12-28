@@ -13,7 +13,7 @@ cm-art-details {
     }
 
     .art-preview img[data-click-action] {
-        cursor: pointer;
+        cursor: zoom-in;
     }
 
     .art-preview img {

@@ -155,7 +155,7 @@ export default class ArtGrid extends ReactiveComponent {
     onDoubleClick(event) {
         if (event.target.closest('[data-tile-action]')) return;
         const asset = event.target.closest('.art-tile')?.asset;
-        if (asset) this.emit('cm-art-open', { asset });
+        if (asset) this.emit('cm-art-preview', { asset });
     }
 
     onContextMenu(event) {

@@ -34,6 +34,10 @@ export default class ArtAsset {
         return this.path.slice(this.path.lastIndexOf('/') + 1);
     }
 
+    get displayName() {
+        return this.filename;
+    }
+
     get folder() {
         const separator = this.path.lastIndexOf('/');
         return separator < 0 ? '' : this.path.slice(0, separator);

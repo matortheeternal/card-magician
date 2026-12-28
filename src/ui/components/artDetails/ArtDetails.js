@@ -1,5 +1,4 @@
 import ReactiveComponent from '../ReactiveComponent.js';
-import platform from '../../../shared/platformAdapter.js';
 import { esc } from '../../../shared/htmlUtils.js';
 import { formatByteSize } from '../../../shared/formatByteSize.js';
 import { METADATA_FIELDS } from '../../../domain/artLibrary/ArtAsset.js';
@@ -67,10 +66,6 @@ function renderFormField(id) {
     return `<form-field field-id="${id}"></form-field>`;
 }
 
-function openImageAction() {
-    return platform.canOpenFilesExternally ? 'data-click-action="openImage"' : '';
-}
-
 function selectionKey(assets) {
     return assets.map(asset => asset.id).join(',');
 }
@@ -93,6 +88,7 @@ export default class ArtDetails extends ReactiveComponent {
     bind() {
         this.handleEvents('click', {
             createCards: () => this.emit('cm-art-create-cards'),
+            preview: () => this.emit('cm-art-preview', { asset: this.assets[0] }),
             openImage: () => this.emit('cm-art-open', { asset: this.assets[0] }),
             showFolder: () => this.emit('cm-art-show-folder', { asset: this.assets[0] }),
             openSource: () => this.emit('cm-art-open-source', { asset: this.assets[0] }),
@@ -162,7 +158,8 @@ export default class ArtDetails extends ReactiveComponent {
     renderPreview() {
         const asset = this.assets[0];
         return `<header class="art-preview">
-            <img src="${esc(asset.imageUrl)}" alt="" ${openImageAction()}>
+            <img src="${esc(asset.imageUrl)}" alt=""
+                data-click-action="preview">
             ${renderImageTools(asset)}
         </header>`;
     }
