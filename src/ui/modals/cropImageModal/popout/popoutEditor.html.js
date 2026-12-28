@@ -9,6 +9,10 @@ export default
         <canvas class="tint"></canvas>
     </div>
     <div class="brush-cursor" hidden></div>
+    <div class="refining-overlay" hidden>
+        <ltc-progress-bar indeterminate></ltc-progress-bar>
+        <strong>${L`Refining…`}</strong>
+    </div>
 </div>
 <div class="tool-options">
     <ltc-range class="brush-size" data-options="brush" min="2" max="120" value="24"

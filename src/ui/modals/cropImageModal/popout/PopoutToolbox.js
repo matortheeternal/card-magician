@@ -33,6 +33,10 @@ export default class PopoutToolbox extends HTMLElement {
         return this.querySelector('[data-action="refine"]');
     }
 
+    get clearButton() {
+        return this.querySelector('[data-action="clear"]');
+    }
+
     get tintButton() {
         return this.querySelector('[data-action="toggleTint"]');
     }
@@ -50,7 +54,9 @@ export default class PopoutToolbox extends HTMLElement {
     update() {
         for (const button of this.toolButtons)
             button.classList.toggle('active', button.dataset.tool === this.editor.toolId);
-        this.refineButton.disabled = !this.editor.canRefine;
+        this.refineButton.loading = this.editor.refining;
+        this.refineButton.disabled = !this.editor.canRefine && !this.editor.refining;
+        this.clearButton.disabled = !this.editor.canEdit;
         this.undoButton.disabled = !this.editor.canUndo;
         this.redoButton.disabled = !this.editor.canRedo;
         this.tintButton.querySelector('ltc-icon').name = this.editor.showTint

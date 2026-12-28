@@ -84,6 +84,10 @@ export default class PopoutEditor extends HTMLElement {
         return this.querySelector('.popout-stage img');
     }
 
+    get refiningOverlay() {
+        return this.querySelector('.refining-overlay');
+    }
+
     get zoomLevel() {
         return this.querySelector('.zoom-level');
     }
@@ -142,16 +146,20 @@ export default class PopoutEditor extends HTMLElement {
         return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     }
 
-    get canRefine() {
+    get canEdit() {
         return Boolean(this.draft) && !this.refining;
     }
 
+    get canRefine() {
+        return this.canEdit && !this.drawing;
+    }
+
     get canUndo() {
-        return Boolean(this.draft?.history.canUndo);
+        return this.canEdit && this.draft.history.canUndo;
     }
 
     get canRedo() {
-        return Boolean(this.draft?.history.canRedo);
+        return this.canEdit && this.draft.history.canRedo;
     }
 
     get isActive() {
@@ -217,7 +225,7 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     onPointerDown(event) {
-        if (!this.draft || this.zoomView.isPanning || event.button !== 0) return;
+        if (!this.canEdit || this.zoomView.isPanning || event.button !== 0) return;
         event.preventDefault();
         this.view.setPointerCapture(event.pointerId);
         this.drawing = true;
@@ -226,7 +234,8 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     get showsBrush() {
-        return !this.zoomView.isPanning && this.tool.constructor.options === 'brush';
+        if (this.refining || this.zoomView.isPanning) return false;
+        return this.tool.constructor.options === 'brush';
     }
 
     onPointerMove(event) {
@@ -247,7 +256,7 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     changeMask(edit) {
-        if (!this.draft) return;
+        if (!this.canEdit) return;
         this.draft.beginEdit();
         edit(this.draft);
         this.redraw();
@@ -256,14 +265,19 @@ export default class PopoutEditor extends HTMLElement {
 
     async refine() {
         if (!this.canRefine || this.draft.isEmpty) return;
+        const refined = await this.computeRefinement();
+        if (refined) this.changeMask(draft => { draft.alpha = refined; });
+    }
+
+    async computeRefinement() {
         this.setRefining(true);
         try {
             const { width, height, alpha } = this.draft;
             const pixels = this.sourcePixels;
-            const refined = await refineInWorker({ pixels, alpha, width, height });
-            this.changeMask(draft => { draft.alpha = refined; });
+            return await refineInWorker({ pixels, alpha, width, height });
         } catch (error) {
             toast.warning(L`Could not refine the popout: ${error.message}`);
+            return null;
         } finally {
             this.setRefining(false);
         }
@@ -272,6 +286,8 @@ export default class PopoutEditor extends HTMLElement {
     setRefining(refining) {
         this.refining = refining;
         this.toggleAttribute('data-refining', refining);
+        this.refiningOverlay.hidden = !refining;
+        if (refining) this.brush.hide();
         this.notifyStateChange();
     }
 
@@ -280,13 +296,13 @@ export default class PopoutEditor extends HTMLElement {
     }
 
     undo() {
-        if (!this.draft?.undo()) return;
+        if (!this.canUndo || !this.draft.undo()) return;
         this.redraw();
         this.notifyStateChange();
     }
 
     redo() {
-        if (!this.draft?.redo()) return;
+        if (!this.canRedo || !this.draft.redo()) return;
         this.redraw();
         this.notifyStateChange();
     }
