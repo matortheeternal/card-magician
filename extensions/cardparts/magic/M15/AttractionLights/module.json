@@ -1,0 +1,8 @@
+{
+  "id": "magic/M15/AttractionLights",
+  "gameId": "magic",
+  "description": "Defines the numbered lights of Attraction cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" }
+}

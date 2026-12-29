@@ -1,0 +1,32 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Centrifuge
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: Visit — Each player draws a card from the library of the player to their right. You create three Treasure tokens.
+  flavorText: Originally, the rotors were used exclusively as particle accelerators for engine fuel, and they probably still should be.
+  rarity: rare
+  illustrator: Greg Staples
+  autoCollectorNumber: 203/244
+  collectorNumber: 203/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: acorn
+  centerText: never
+  attractionLights:
+    '3': true
+    '6': true
+notes: unf/203a
+tags: []
+sequence: 2

@@ -1,0 +1,13 @@
+module-container[module="AttractionLights"] {
+    display: flex;
+    flex-direction: column;
+    gap: 5.06px;
+    flex-shrink: 0;
+    width: 20px;
+
+    .light {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+}

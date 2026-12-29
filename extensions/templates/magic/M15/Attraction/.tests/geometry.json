@@ -1,0 +1,479 @@
+{
+  "cards": [
+    {
+      "render": "Balloon Stand",
+      "scans": [
+        "unf/200a"
+      ]
+    },
+    {
+      "render": "Centrifuge",
+      "scans": [
+        "unf/203a"
+      ],
+      "landmarks": {
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            280,
+            60,
+            303,
+            106
+          ],
+          "contrast": 90
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            280,
+            60,
+            303,
+            106
+          ],
+          "contrast": 90
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            240,
+            60,
+            310,
+            100
+          ],
+          "contrast": 90
+        },
+        "name right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            60,
+            520,
+            100
+          ],
+          "contrast": 90
+        }
+      }
+    },
+    {
+      "render": "Drop Tower",
+      "scans": [
+        "unf/209c"
+      ],
+      "landmarks": {
+        "text baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            62,
+            915,
+            84,
+            950
+          ],
+          "contrast": 90,
+          "tolerance": 4,
+          "why": "Printed lines are spaced slightly wider, and the text is centered"
+        },
+        "text left": {
+          "kind": "ink-left",
+          "box": [
+            56,
+            669,
+            110,
+            700
+          ],
+          "contrast": 90
+        }
+      }
+    },
+    {
+      "render": "Ferris Wheel",
+      "scans": [
+        "unf/210"
+      ]
+    },
+    {
+      "render": "Gift Shop",
+      "scans": [
+        "unf/214a"
+      ]
+    },
+    {
+      "render": "Kiddie Coaster",
+      "scans": [
+        "unf/219c"
+      ],
+      "landmarks": {
+        "type bar left": {
+          "axis": "x",
+          "band": [
+            615,
+            625
+          ],
+          "near": 41,
+          "direction": "fall",
+          "window": 6
+        },
+        "text top": {
+          "kind": "ink-top",
+          "box": [
+            62,
+            710,
+            84,
+            760
+          ],
+          "contrast": 90
+        },
+        "text baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            62,
+            860,
+            90,
+            905
+          ],
+          "contrast": 90,
+          "tolerance": 4,
+          "why": "Printed lines are spaced slightly wider, and the text is centered"
+        }
+      }
+    },
+    {
+      "render": "Memory Test",
+      "scans": [
+        "unf/221a"
+      ]
+    },
+    {
+      "render": "Pick-a-Beeble",
+      "scans": [
+        "unf/223a"
+      ],
+      "landmarks": {
+        "type bar left": {
+          "axis": "x",
+          "band": [
+            615,
+            625
+          ],
+          "near": 41,
+          "direction": "fall",
+          "window": 6
+        }
+      }
+    },
+    {
+      "render": "The Superlatorium",
+      "scans": [
+        "unf/230a"
+      ]
+    },
+    {
+      "render": "Tunnel of Love",
+      "scans": [
+        "unf/234a"
+      ],
+      "landmarks": {
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            240,
+            60,
+            262,
+            106
+          ],
+          "contrast": 90
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            240,
+            60,
+            262,
+            106
+          ],
+          "contrast": 90
+        },
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            200,
+            60,
+            290,
+            100
+          ],
+          "contrast": 90
+        },
+        "name right": {
+          "kind": "ink-right",
+          "box": [
+            460,
+            60,
+            540,
+            100
+          ],
+          "contrast": 90
+        }
+      }
+    }
+  ],
+  "landmarks": {
+    "name bar top": {
+      "axis": "y",
+      "band": [
+        130,
+        320
+      ],
+      "near": 48,
+      "direction": "fall",
+      "window": 7,
+      "anchor": true
+    },
+    "name bar bottom": {
+      "axis": "y",
+      "band": [
+        230,
+        520
+      ],
+      "near": 115,
+      "direction": "rise",
+      "window": 7,
+      "anchor": true
+    },
+    "type bar top": {
+      "axis": "y",
+      "band": [
+        420,
+        620
+      ],
+      "near": 589,
+      "direction": "fall",
+      "window": 8,
+      "anchor": true
+    },
+    "type bar bottom": {
+      "axis": "y",
+      "band": [
+        80,
+        620
+      ],
+      "near": 651,
+      "direction": "rise",
+      "window": 8,
+      "anchor": true
+    },
+    "text box bottom": {
+      "axis": "y",
+      "band": [
+        80,
+        320
+      ],
+      "near": 973,
+      "direction": "fall",
+      "window": 8,
+      "anchor": true
+    },
+    "text box left": {
+      "axis": "x",
+      "band": [
+        930,
+        965
+      ],
+      "near": 50,
+      "direction": "rise",
+      "window": 9,
+      "anchor": true
+    },
+    "type bar right": {
+      "axis": "x",
+      "band": [
+        610,
+        625
+      ],
+      "near": 709,
+      "direction": "rise",
+      "window": 8
+    },
+    "type bar left": {
+      "axis": "x",
+      "band": [
+        615,
+        625
+      ],
+      "near": 45,
+      "direction": "fall",
+      "window": 4
+    },
+    "text box right": {
+      "axis": "x",
+      "band": [
+        962,
+        968
+      ],
+      "near": 704,
+      "direction": "fall",
+      "window": 8,
+      "anchor": true
+    },
+    "light 1 right": {
+      "axis": "x",
+      "band": [
+        683,
+        690
+      ],
+      "near": 720,
+      "direction": "rise",
+      "window": 8,
+      "anchor": true
+    },
+    "light 2 right": {
+      "axis": "x",
+      "band": [
+        733,
+        740
+      ],
+      "near": 720,
+      "direction": "rise",
+      "window": 8
+    },
+    "light 3 right": {
+      "axis": "x",
+      "band": [
+        784,
+        791
+      ],
+      "near": 720,
+      "direction": "rise",
+      "window": 8
+    },
+    "light 4 right": {
+      "axis": "x",
+      "band": [
+        834,
+        841
+      ],
+      "near": 720,
+      "direction": "rise",
+      "window": 8
+    },
+    "light 5 right": {
+      "axis": "x",
+      "band": [
+        884,
+        891
+      ],
+      "near": 720,
+      "direction": "rise",
+      "window": 8
+    },
+    "light 6 right": {
+      "axis": "x",
+      "band": [
+        934,
+        941
+      ],
+      "near": 720,
+      "direction": "rise",
+      "window": 8,
+      "anchor": true
+    },
+    "light 1 top": {
+      "axis": "y",
+      "band": [
+        697,
+        706
+      ],
+      "near": 668,
+      "direction": "fall",
+      "window": 6
+    },
+    "light 6 top": {
+      "axis": "y",
+      "band": [
+        697,
+        706
+      ],
+      "near": 918,
+      "direction": "fall",
+      "window": 6
+    },
+    "light 6 bottom": {
+      "axis": "y",
+      "band": [
+        697,
+        706
+      ],
+      "near": 956,
+      "direction": "rise",
+      "window": 6
+    },
+    "type cap top": {
+      "kind": "ink-top",
+      "box": [
+        62,
+        598,
+        82,
+        642
+      ],
+      "contrast": 90
+    },
+    "type baseline": {
+      "kind": "ink-bottom",
+      "box": [
+        62,
+        598,
+        82,
+        642
+      ],
+      "contrast": 90
+    },
+    "type left": {
+      "kind": "ink-left",
+      "box": [
+        52,
+        600,
+        150,
+        640
+      ],
+      "contrast": 90
+    },
+    "collector left": {
+      "kind": "ink-left",
+      "box": [
+        30,
+        980,
+        100,
+        1004
+      ],
+      "contrast": 90
+    },
+    "collector bottom": {
+      "kind": "ink-bottom",
+      "box": [
+        55,
+        1006,
+        75,
+        1030
+      ],
+      "contrast": 90
+    },
+    "copyright right": {
+      "kind": "ink-right",
+      "box": [
+        600,
+        980,
+        745,
+        1006
+      ],
+      "contrast": 90
+    },
+    "copyright year bottom": {
+      "kind": "ink-bottom",
+      "box": [
+        510,
+        990,
+        545,
+        1009
+      ],
+      "contrast": 90
+    }
+  }
+}

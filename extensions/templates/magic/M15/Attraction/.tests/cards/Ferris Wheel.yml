@@ -1,0 +1,33 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Ferris Wheel
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: Visit — Choose target creature that hasn't been phased out with Ferris Wheel. That creature phases out until you roll a 3 or less while rolling to visit your Attractions.
+  flavorText: After a certain point, it becomes more of a prison than a ride.
+  rarity: rare
+  illustrator: Kirsten Zirngibl
+  autoCollectorNumber: 210/244
+  collectorNumber: 210/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  attractionLights:
+    '4': true
+    '5': true
+    '6': true
+notes: unf/210
+tags: []
+sequence: 4

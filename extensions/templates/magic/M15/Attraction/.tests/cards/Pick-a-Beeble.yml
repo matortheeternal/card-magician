@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Pick-a-Beeble
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: |-
+    Visit — Roll a six-sided die. Put a number of luck counters on Pick-a-Beeble equal to the result and create a Treasure token. Then if there are six or more luck counters on Pick-a-Beeble, claim the prize!
+    Prize — Create two Treasure tokens, then sacrifice Pick-a-Beeble and open an Attraction.
+  flavorText: ''
+  rarity: common
+  illustrator: Dave Greco
+  autoCollectorNumber: 223/244
+  collectorNumber: 223/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  attractionLights:
+    '2': true
+    '3': true
+    '6': true
+notes: unf/223a
+tags: []
+sequence: 7

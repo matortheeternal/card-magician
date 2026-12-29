@@ -1,0 +1,33 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Drop Tower
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: Visit — Target creature gains flying until end of turn or until any player rolls a 1, whichever comes first.
+  flavorText: Sixty stories above the Astrotorium, attendees often wonder if they've made a mistake. They have another two hundred stories to decide.
+  rarity: common
+  illustrator: Dmitry Burmak
+  autoCollectorNumber: 209/244
+  collectorNumber: 209/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  attractionLights:
+    '2': true
+    '5': true
+    '6': true
+notes: unf/209c
+tags: []
+sequence: 3

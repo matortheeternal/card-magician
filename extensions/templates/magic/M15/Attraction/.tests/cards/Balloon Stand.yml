@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Balloon Stand
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: |-
+    Visit — Choose one.
+    • Create a 1/1 red Balloon creature token with flying.
+    • Sacrifice a Balloon. If you do, target creature gains flying until end of turn.
+  flavorText: Buy enough balloons and it turns into a ride.
+  rarity: uncommon
+  illustrator: Jakub Kasper
+  autoCollectorNumber: 200/244
+  collectorNumber: 200/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  attractionLights:
+    '2': true
+    '6': true
+notes: unf/200a
+tags: []
+sequence: 1

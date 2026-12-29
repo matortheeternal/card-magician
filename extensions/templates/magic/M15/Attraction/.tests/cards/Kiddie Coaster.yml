@@ -1,0 +1,33 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Kiddie Coaster
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: Visit — Creatures you control get +1/+0 until end of turn.
+  flavorText: There's something truly thrilling about moving so slowly.
+  rarity: common
+  illustrator: Marco Bucci
+  autoCollectorNumber: 219/244
+  collectorNumber: 219/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  attractionLights:
+    '2': true
+    '5': true
+    '6': true
+notes: unf/219c
+tags: []
+sequence: 6

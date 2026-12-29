@@ -1,0 +1,70 @@
+module-container[module="Art"]:not([render="renderPopout"]) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 375px;
+    height: 482px;
+    margin: 0;
+    border: none;
+}
+
+.header {
+    height: 34px;
+    margin-top: 9px;
+    padding: 0 43.5px 0 44.7px;
+}
+
+module-container[module="Name"],
+module-container[module="Type"] {
+    color: white;
+}
+
+module-container[module="Name"] {
+    justify-content: center;
+}
+
+.type-line {
+    --type-line-height: 31px;
+    --type-line-left: 15.7px;
+    --type-line-right: 9px;
+    margin: 236px 1px 0;
+}
+
+module-container[module="Type"] {
+    font-size: 16.75px;
+    padding-bottom: 1.4px;
+}
+
+.text-box {
+    display: flex;
+    height: 161px;
+}
+
+module-container[module="Text"] {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 9.5px 0 4.5px 14px;
+}
+
+module-container[module="AttractionLights"] {
+    position: relative;
+    z-index: 2;
+    margin: 8px -1px 0 2px;
+}
+
+module-container[module="Stamp"] {
+    left: 160.7px;
+    top: 472.7px;
+}
+
+.footer {
+    top: 0.8px;
+    margin-top: auto;
+    padding: 0 8.7px 0 9.2px;
+}
+
+module-container[module="Footer"][render="renderLegal"] {
+    margin-top: 1px;
+}

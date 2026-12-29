@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Memory Test
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: |-
+    When Memory Test enters the battlefield, target opponent exiles cards from the bottom of their library until they exile five nonland cards, then turns those nonland cards face down.
+    Visit — Name the exiled face-down cards, then look at them. If you named them correctly, turn them face up, then claim the prize!
+    Prize — Create three 1/1 red Balloon creature tokens with flying, then sacrifice Memory Test and open an Attraction.
+  flavorText: ''
+  rarity: rare
+  illustrator: Setor Fiadzigbey
+  autoCollectorNumber: 221/244
+  collectorNumber: 221/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: acorn
+  centerText: never
+  attractionLights:
+    '4': true
+    '6': true
+notes: unf/221a
+tags: []
+sequence: 10

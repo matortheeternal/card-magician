@@ -1,0 +1,9 @@
+ltc-input > .ltc-input-box > input {
+    width: 20px;
+}
+
+cm-checkbox-list .checkbox-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+}

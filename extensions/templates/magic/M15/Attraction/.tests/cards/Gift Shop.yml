@@ -1,0 +1,39 @@
+front:
+  template: magic/M15/Attraction
+  colorOverride: []
+  name: Gift Shop
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: Attraction
+  rulesText: |-
+    Visit — Choose one that hasn't been chosen.
+    • Create a 1/1 red Balloon creature token with flying.
+    • Create a 2/2 pink Teddy Bear creature token.
+    • Create two Food tokens.
+    • You get {E}{E}{E}.
+    • You may put a sticker on a nonland permanent you own.
+  flavorText: ''
+  rarity: rare
+  illustrator: Matt Gaser
+  autoCollectorNumber: 214/244
+  collectorNumber: 214/244
+  setCode: UNF
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: acorn
+  centerText: never
+  attractionLights:
+    '2': true
+    '3': true
+    '6': true
+notes: unf/214a, with energy in place of the ticket symbol, which Card Magician does not have
+tags: []
+sequence: 5
