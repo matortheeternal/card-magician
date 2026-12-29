@@ -31,12 +31,12 @@ async function openSuggestions() {
 }
 
 function tagItem(modal, tag) {
-    const index = modal.tree.groups.findIndex(group => group.tag === tag);
-    return modal.tree.querySelector(`.suggestion-group[data-group="${index}"]`);
+    const rows = modal.tree.querySelectorAll('[role="treeitem"]');
+    return [...rows].find(row => row.querySelector('ltc-tag')?.textContent === tag);
 }
 
 async function toggleItem(item) {
-    await cmTest.click(item.querySelector('.suggestion-checkbox'));
+    await cmTest.click(item);
 }
 
 describe('Tag suggestions', () => {
@@ -64,7 +64,7 @@ describe('Tag suggestions', () => {
 
         await toggleItem(tagItem(modal, skipped));
         await cmTest.eventually(() =>
-            tagItem(modal, skipped).getAttribute('aria-selected') === 'false');
+            tagItem(modal, skipped).getAttribute('aria-checked') === 'false');
         const total = counts.reduce((sum, count) => sum + count, 0);
         expect(modal.applyButton.text).toBe(`Add ${total - 1} tags`);
         await cmTest.click(modal.dismissCheckbox);

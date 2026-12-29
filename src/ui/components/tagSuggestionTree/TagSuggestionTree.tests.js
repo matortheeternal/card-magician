@@ -1,16 +1,32 @@
+import { LatticeDataTree, register } from '@lattice-elements/lattice';
 import './TagSuggestionTree.js';
 import { tagManager } from '../../../domain/game/tagManager.js';
 
+register(LatticeDataTree);
+
 describe('TagSuggestionTree', () => {
     let element;
+
+    function rows() {
+        return [...element.querySelectorAll('[role="treeitem"]')];
+    }
+
+    function rowFor(label) {
+        return rows().find(row => row.textContent.startsWith(label));
+    }
+
+    function press(row, key) {
+        row.focus();
+        const init = { key, bubbles: true, cancelable: true };
+        row.dispatchEvent(new KeyboardEvent('keydown', init));
+    }
 
     beforeEach(() => {
         spyOn(tagManager, 'find').and.returnValue(null);
         element = document.createElement('cm-tag-suggestion-tree');
         element.style.display = 'block';
-        element.style.height = '160px';
-        element.style.overflow = 'auto';
         document.body.append(element);
+        element.tree.style.height = '160px';
     });
 
     afterEach(() => {
@@ -19,36 +35,32 @@ describe('TagSuggestionTree', () => {
 
     it('virtualizes large tag lists while preserving all decisions', () => {
         const cards = [{ name: 'Alpha' }, { name: 'Beta' }];
-        const groups = Array.from({ length: 200 }, (_, index) => ({
+        element.groups = Array.from({ length: 200 }, (_, index) => ({
             tag: `tag-${index}`,
             cards
         }));
-        element.groups = groups;
 
-        const mounted = element.querySelectorAll('.suggestion-row').length;
-        expect(mounted).toBeGreaterThan(0);
-        expect(mounted).toBeLessThan(30);
+        expect(rows().length).toBeGreaterThan(0);
+        expect(rows().length).toBeLessThan(30);
         expect(element.decisions.get(cards[0]).accepted.length).toBe(200);
         expect(element.decisions.get(cards[1]).accepted.length).toBe(200);
     });
 
-    it('expands groups, tracks partial selection, and updates decisions', () => {
+    it('checks groups and cards separately from expanding them', () => {
         const alpha = { name: 'Alpha' };
         const beta = { name: 'Beta' };
         element.groups = [{ tag: 'draw', cards: [alpha, beta] }];
+        const group = rowFor('draw');
+        expect(group.getAttribute('aria-checked')).toBe('true');
 
-        const groupRow = element.querySelector('.suggestion-group[data-group="0"]');
-        expect(element.querySelectorAll('.suggestion-card').length).toBe(0);
+        group.querySelector('[data-chevron]').click();
+        expect(group.getAttribute('aria-expanded')).toBe('true');
+        expect(group.getAttribute('aria-checked')).toBe('true');
 
-        groupRow.querySelector('.suggestion-disclosure').click();
-        expect(element.querySelectorAll('.suggestion-card').length).toBe(2);
-
-        const firstCard = element.querySelector('.suggestion-card[data-card="0"]');
-        firstCard.querySelector('.suggestion-checkbox').click();
-
-        const groupCheckbox = groupRow.querySelector('.suggestion-checkbox');
-        expect(groupCheckbox.checked).toBeFalse();
-        expect(groupCheckbox.indeterminate).toBeTrue();
+        rowFor('Alpha').click();
+        expect(rowFor('Alpha').getAttribute('aria-checked')).toBe('false');
+        expect(group.getAttribute('aria-checked')).toBe('mixed');
+        expect(group.querySelector('input').indeterminate).toBeTrue();
         expect(element.decisions.get(alpha)).toEqual({
             accepted: [], declined: ['draw']
         });
@@ -56,12 +68,24 @@ describe('TagSuggestionTree', () => {
             accepted: ['draw'], declined: []
         });
 
-        groupCheckbox.click();
-        expect(groupCheckbox.checked).toBeTrue();
-        expect(groupCheckbox.indeterminate).toBeFalse();
+        press(group, ' ');
+        expect(group.getAttribute('aria-checked')).toBe('true');
+        expect(rowFor('Alpha').getAttribute('aria-checked')).toBe('true');
         expect(element.decisions.get(alpha)).toEqual({
             accepted: ['draw'], declined: []
         });
+    });
+
+    it('reports each change to the checks', () => {
+        const changes = jasmine.createSpy('change');
+        element.addEventListener('cm-suggestion-selection-change', changes);
+        element.groups = [{ tag: 'draw', cards: [{ name: 'Alpha' }] }];
+
+        press(rowFor('draw'), 'Enter');
+        rowFor('draw').querySelector('[data-chevron]').click();
+
+        expect(changes).toHaveBeenCalledTimes(1);
+        expect(rowFor('draw').getAttribute('aria-checked')).toBe('false');
     });
 
     it('shows the empty message when there are no groups', () => {

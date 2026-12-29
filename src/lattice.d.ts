@@ -7,6 +7,7 @@ declare global {
     type LatticeButtonGroup = Lattice.LatticeButtonGroup;
     type LatticeCard = Lattice.LatticeCard;
     type LatticeCheckbox = Lattice.LatticeCheckbox;
+    type LatticeDataTree = Lattice.LatticeDataTree;
     type LatticeDetails = Lattice.LatticeDetails;
     type LatticeDialog = Lattice.LatticeDialog;
     type LatticeDivider = Lattice.LatticeDivider;

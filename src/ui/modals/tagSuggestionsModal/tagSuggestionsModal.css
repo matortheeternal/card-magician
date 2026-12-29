@@ -18,9 +18,7 @@ cm-tag-suggestions-modal {
 
     cm-tag-suggestion-tree {
         display: block;
-        max-height: 50vh;
-        overflow: auto;
-        overflow-anchor: none;
+        overflow: hidden;
         border: 1px solid var(--cm-field-border);
         border-radius: var(--ltc-border-radius-medium);
         background: var(--cm-field-surface);
@@ -30,66 +28,41 @@ cm-tag-suggestions-modal {
         padding: var(--ltc-spacing-small);
     }
 
-    [role="tree"] {
-        position: relative;
-        outline: none;
-    }
-
-    .suggestion-row {
-        position: absolute;
-        inset-inline: 0;
-        display: flex;
-        align-items: center;
-        gap: var(--ltc-spacing-x-small);
-        box-sizing: border-box;
-        height: 32px;
-        padding-inline: calc(var(--ltc-spacing-x-small) + var(--suggestion-depth) * 20px)
-            var(--ltc-spacing-x-small);
+    ltc-data-tree {
+        max-height: 50vh;
         font-size: var(--ltc-font-size-small);
         color: var(--ltc-color-neutral-900);
-        cursor: pointer;
-        user-select: none;
     }
 
-    .suggestion-row:hover {
+    [role="treeitem"] {
+        block-size: 32px;
+        cursor: pointer;
+    }
+
+    [role="treeitem"]:hover {
         background: var(--ltc-color-neutral-100);
     }
 
-    .suggestion-row.focused {
-        background: var(--ltc-color-primary-50);
+    [data-label] {
+        display: flex;
+        align-items: center;
+        gap: var(--ltc-spacing-x-small);
     }
 
-    .suggestion-disclosure {
-        display: grid;
-        place-items: center;
-        flex: 0 0 18px;
-        align-self: stretch;
-        color: var(--ltc-color-neutral-600);
-    }
-
-    [aria-expanded="false"] > .suggestion-disclosure::before {
-        content: '▸';
-    }
-
-    [aria-expanded="true"] > .suggestion-disclosure::before {
-        content: '▾';
-    }
-
-    .suggestion-checkbox {
+    [data-label] > input {
+        flex: none;
         margin: 0;
-        cursor: pointer;
+        pointer-events: none;
         accent-color: var(--ltc-color-primary-600);
     }
 
-    .suggestion-label {
-        display: block;
+    [data-label] > span {
         min-width: 0;
         overflow: hidden;
-        white-space: nowrap;
         text-overflow: ellipsis;
     }
 
-    .suggestion-row small {
+    [data-label] > small {
         color: var(--ltc-color-neutral-600);
     }
 }
