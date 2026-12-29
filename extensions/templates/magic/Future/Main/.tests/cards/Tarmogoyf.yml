@@ -1,0 +1,38 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Tarmogoyf
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Lhurgoyf
+  rulesText: Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.
+  flavorText: ''
+  watermark: null
+  power: '*'
+  toughness: 1+*
+  showPT: true
+  rarity: rare
+  illustrator: Justin Murray
+  autoCollectorNumber: '153/180'
+  collectorNumber: '153/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 19

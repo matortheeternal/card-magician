@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Walking Ballista
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: XX
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Construct
+  rulesText: |-
+    Walking Ballista enters with X +1/+1 counters on it.
+    {4}: Put a +1/+1 counter on Walking Ballista.
+    Remove a +1/+1 counter from Walking Ballista: It deals 1 damage to any target.
+  flavorText: ''
+  watermark: null
+  power: '0'
+  toughness: '0'
+  showPT: true
+  rarity: rare
+  illustrator: Daniel Ljunggren
+  autoCollectorNumber: '238'
+  collectorNumber: '238'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 6

@@ -1,0 +1,42 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Sarcomite Myr
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Phyrexian Myr
+  rulesText: |-
+    {2}: Sarcomite Myr gains flying until end of turn.
+    {2}, Sacrifice Sarcomite Myr: Draw a card.
+  flavorText: |-
+    "A horrible sight, yes, but the sounds . . . Its twanging tendons and grinding gears are almost musical."
+    —Brudiclad, Telchor engineer
+  watermark: null
+  power: '2'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Michael Bruinsma
+  autoCollectorNumber: '56/180'
+  collectorNumber: '56/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 20

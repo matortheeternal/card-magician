@@ -1,0 +1,39 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Brainstorm
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: Draw three cards, then put two cards from your hand on top of your library in any order.
+  flavorText: |-
+    "I see more than others do because I know where to look."
+    —Saprazzan vizier
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: DiTerlizzi
+  autoCollectorNumber: '155'
+  collectorNumber: '155'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 2

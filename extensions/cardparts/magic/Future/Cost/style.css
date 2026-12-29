@@ -1,0 +1,50 @@
+module-container[module="Cost"] {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+
+    abbr.future-sym {
+        box-sizing: border-box;
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        background-position: center center;
+    }
+
+    .generic {
+        background-image: var(--generic-button);
+        color: #231f20;
+        font-family: 'MPlantin', serif;
+        line-height: 1;
+    }
+
+    .number {
+        font-size: calc(var(--size) * 0.73);
+        padding-top: calc(var(--size) * 0.14);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+    }
+
+    .letter {
+        font-size: calc(var(--size) * 0.6);
+        padding-top: calc(var(--size) * 0.16);
+    }
+
+    .future-sym-slot {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        abbr.sym {
+            width: 82%;
+            height: 82%;
+        }
+    }
+}

@@ -1,0 +1,1027 @@
+{
+  "cards": [
+    {
+      "render": "Swords to Plowshares",
+      "scans": [
+        "mb2/153"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            130,
+            64,
+            220,
+            112
+          ],
+          "contrast": 90
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            130,
+            64,
+            220,
+            112
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            88,
+            598,
+            210,
+            638
+          ],
+          "contrast": 90
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            88,
+            598,
+            210,
+            638
+          ],
+          "contrast": 90
+        },
+        "rules left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            670,
+            140,
+            890
+          ],
+          "contrast": 90
+        },
+        "rules top": {
+          "kind": "ink-top",
+          "box": [
+            70,
+            670,
+            400,
+            760
+          ],
+          "contrast": 90
+        },
+        "footer artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            655,
+            945,
+            676,
+            977
+          ],
+          "contrast": 70
+        },
+        "footer legal baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            980,
+            640,
+            1004
+          ],
+          "contrast": 60
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            610,
+            953,
+            687,
+            973
+          ],
+          "contrast": 70
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            980,
+            700,
+            1002
+          ],
+          "contrast": 60
+        }
+      }
+    },
+    {
+      "render": "Brainstorm",
+      "scans": [
+        "mb2/155"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            130,
+            64,
+            220,
+            112
+          ],
+          "contrast": 90
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            130,
+            64,
+            220,
+            112
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            88,
+            598,
+            210,
+            638
+          ],
+          "contrast": 90
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            88,
+            598,
+            210,
+            638
+          ],
+          "contrast": 90
+        },
+        "rules left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            670,
+            140,
+            890
+          ],
+          "contrast": 90
+        },
+        "rules top": {
+          "kind": "ink-top",
+          "box": [
+            70,
+            670,
+            400,
+            760
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            610,
+            953,
+            687,
+            973
+          ],
+          "contrast": 70
+        },
+        "footer legal baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            980,
+            640,
+            1004
+          ],
+          "contrast": 60
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            980,
+            700,
+            1002
+          ],
+          "contrast": 60
+        },
+        "footer artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            655,
+            945,
+            676,
+            977
+          ],
+          "contrast": 70
+        }
+      }
+    },
+    {
+      "render": "Ball Lightning",
+      "scans": [
+        "mb2/130"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            130,
+            64,
+            220,
+            112
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "power top": {
+          "kind": "ink-top",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "power bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            940,
+            566,
+            964
+          ],
+          "contrast": 70
+        }
+      }
+    },
+    {
+      "render": "O-Kagachi, Vengeful Kami",
+      "scans": [
+        "mb2/138"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "cost 1 top": {
+          "axis": "y",
+          "band": [
+            116,
+            126
+          ],
+          "near": 143,
+          "direction": "fall",
+          "window": 5
+        },
+        "cost 2 top": {
+          "axis": "y",
+          "band": [
+            85,
+            95
+          ],
+          "near": 213,
+          "direction": "fall",
+          "window": 5
+        },
+        "cost 3 top": {
+          "axis": "y",
+          "band": [
+            77,
+            87
+          ],
+          "near": 286,
+          "direction": "fall",
+          "window": 5
+        },
+        "cost 5 top": {
+          "axis": "y",
+          "band": [
+            88,
+            98
+          ],
+          "near": 440,
+          "direction": "fall",
+          "window": 5
+        },
+        "cost 6 top": {
+          "axis": "y",
+          "band": [
+            135,
+            145
+          ],
+          "near": 515,
+          "direction": "fall",
+          "window": 5
+        },
+        "power top": {
+          "kind": "ink-top",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "power bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            940,
+            566,
+            964
+          ],
+          "contrast": 70
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            980,
+            566,
+            1002
+          ],
+          "contrast": 60
+        },
+        "power left": {
+          "kind": "ink-left",
+          "box": [
+            600,
+            945,
+            690,
+            985
+          ],
+          "contrast": 90
+        },
+        "power right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            945,
+            690,
+            985
+          ],
+          "contrast": 90
+        }
+      }
+    },
+    {
+      "render": "Captain Sisay",
+      "scans": [
+        "mb2/250"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "power top": {
+          "kind": "ink-top",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "power bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            940,
+            566,
+            964
+          ],
+          "contrast": 70
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            980,
+            566,
+            1002
+          ],
+          "contrast": 60
+        },
+        "power left": {
+          "kind": "ink-left",
+          "box": [
+            600,
+            945,
+            690,
+            985
+          ],
+          "contrast": 90
+        },
+        "power right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            945,
+            690,
+            985
+          ],
+          "contrast": 90
+        }
+      }
+    },
+    {
+      "render": "Arena",
+      "scans": [
+        "mb2/239"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "rules left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            670,
+            140,
+            890
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            610,
+            953,
+            687,
+            973
+          ],
+          "contrast": 70
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            980,
+            700,
+            1002
+          ],
+          "contrast": 60
+        },
+        "footer artist baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            655,
+            945,
+            676,
+            977
+          ],
+          "contrast": 70
+        }
+      }
+    },
+    {
+      "render": "Daybreak Coronet",
+      "scans": [
+        "fut/21"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "rules left": {
+          "kind": "ink-left",
+          "box": [
+            66,
+            670,
+            140,
+            890
+          ],
+          "contrast": 90
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            130,
+            60,
+            172,
+            112
+          ],
+          "contrast": 90
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            88,
+            596,
+            112,
+            640
+          ],
+          "contrast": 90
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            88,
+            596,
+            112,
+            640
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            610,
+            953,
+            687,
+            973
+          ],
+          "contrast": 70
+        },
+        "footer legal baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            560,
+            980,
+            640,
+            1004
+          ],
+          "contrast": 60
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            980,
+            700,
+            1002
+          ],
+          "contrast": 60
+        }
+      }
+    },
+    {
+      "render": "Tarmogoyf",
+      "scans": [
+        "fut/153",
+        "plst/FUT-153"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            300,
+            500
+          ],
+          "near": 584.1,
+          "direction": "fall",
+          "window": 3
+        },
+        "power top": {
+          "kind": "ink-top",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "power bottom": {
+          "kind": "ink-bottom",
+          "box": [
+            596,
+            940,
+            688,
+            984
+          ],
+          "contrast": 90
+        },
+        "name cap top": {
+          "kind": "ink-top",
+          "box": [
+            130,
+            60,
+            172,
+            112
+          ],
+          "contrast": 90
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            130,
+            60,
+            172,
+            112
+          ],
+          "contrast": 90
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            88,
+            596,
+            112,
+            640
+          ],
+          "contrast": 90
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            88,
+            596,
+            112,
+            640
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            430,
+            940,
+            566,
+            964
+          ],
+          "contrast": 70
+        }
+      }
+    },
+    {
+      "render": "Horizon Canopy",
+      "scans": [
+        "fut/177"
+      ],
+      "landmarks": {
+        "name left": {
+          "kind": "ink-left",
+          "box": [
+            128,
+            70,
+            210,
+            108
+          ],
+          "contrast": 90
+        },
+        "type left": {
+          "kind": "ink-left",
+          "box": [
+            86,
+            600,
+            160,
+            638
+          ],
+          "contrast": 90
+        },
+        "name bar bottom": {
+          "axis": "y",
+          "band": [
+            300,
+            500
+          ],
+          "near": 129.0,
+          "direction": "fall",
+          "window": 3,
+          "tolerance": 3,
+          "why": "2007 halftone scan blurs the double bevel of the light dual-land name bar"
+        },
+        "type bar top": {
+          "axis": "y",
+          "band": [
+            300,
+            500
+          ],
+          "near": 588.5,
+          "direction": "fall",
+          "window": 3
+        },
+        "name baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            130,
+            60,
+            172,
+            112
+          ],
+          "contrast": 90
+        },
+        "type cap top": {
+          "kind": "ink-top",
+          "box": [
+            88,
+            596,
+            112,
+            640
+          ],
+          "contrast": 90
+        },
+        "type baseline": {
+          "kind": "ink-bottom",
+          "box": [
+            88,
+            596,
+            112,
+            640
+          ],
+          "contrast": 90
+        },
+        "footer artist right": {
+          "kind": "ink-right",
+          "box": [
+            610,
+            953,
+            687,
+            973
+          ],
+          "contrast": 70
+        },
+        "footer legal right": {
+          "kind": "ink-right",
+          "box": [
+            600,
+            980,
+            700,
+            1002
+          ],
+          "contrast": 60
+        }
+      }
+    }
+  ],
+  "landmarks": {
+    "frame top": {
+      "axis": "y",
+      "band": [
+        300,
+        500
+      ],
+      "near": 35.6,
+      "direction": "rise",
+      "window": 6,
+      "anchor": true
+    },
+    "frame bottom": {
+      "axis": "y",
+      "band": [
+        200,
+        500
+      ],
+      "near": 1009.4,
+      "direction": "fall",
+      "window": 6,
+      "anchor": true
+    },
+    "frame left": {
+      "axis": "x",
+      "band": [
+        700,
+        880
+      ],
+      "near": 35.6,
+      "direction": "rise",
+      "window": 6,
+      "anchor": true
+    },
+    "frame right": {
+      "axis": "x",
+      "band": [
+        700,
+        880
+      ],
+      "near": 714.3,
+      "direction": "fall",
+      "window": 6,
+      "anchor": true
+    },
+    "frame left top": {
+      "axis": "x",
+      "band": [
+        200,
+        340
+      ],
+      "near": 35.6,
+      "direction": "rise",
+      "window": 6,
+      "anchor": true
+    },
+    "text box bottom": {
+      "axis": "y",
+      "band": [
+        200,
+        500
+      ],
+      "near": 927.3,
+      "direction": "fall",
+      "window": 6,
+      "anchor": true
+    },
+    "name bar bottom": {
+      "axis": "y",
+      "band": [
+        300,
+        500
+      ],
+      "near": 130.4,
+      "direction": "fall",
+      "window": 6
+    },
+    "type bar top": {
+      "axis": "y",
+      "band": [
+        300,
+        500
+      ],
+      "near": 589.2,
+      "direction": "fall",
+      "window": 6
+    },
+    "type bar bottom": {
+      "axis": "y",
+      "band": [
+        300,
+        500
+      ],
+      "near": 654.2,
+      "direction": "fall",
+      "window": 6
+    }
+  }
+}

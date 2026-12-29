@@ -1,0 +1,41 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Nimbus Maze
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {C}.
+    {T}: Add {W}. Activate only if you control an Island.
+    {T}: Add {U}. Activate only if you control a Plains.
+  flavorText: To find its center is to find one's own.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Jason Chan
+  autoCollectorNumber: '178/180'
+  collectorNumber: '178/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 26

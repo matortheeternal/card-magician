@@ -1,0 +1,37 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Mind Twist
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: XB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: Target player discards X cards at random.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: John Di Giovanni
+  autoCollectorNumber: '184'
+  collectorNumber: '184'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 3

@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Narcomoeba
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Illusion
+  rulesText: |-
+    Flying
+    When this card is put into your graveyard from your library, you may put it onto the battlefield.
+  flavorText: It was created by the Iquati as a living memory—one that objects to being forgotten.
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Matt Stewart
+  autoCollectorNumber: '54/180'
+  collectorNumber: '54/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 16

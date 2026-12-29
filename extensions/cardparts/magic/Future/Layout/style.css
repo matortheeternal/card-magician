@@ -1,0 +1,179 @@
+:host > div {
+    padding: 0;
+    color: black;
+}
+
+module-container[module="Art"] {
+    position: absolute;
+    top: 17.8px;
+    left: 17.8px;
+    z-index: 0;
+    width: 339.5px;
+    height: 378px;
+    margin: 0;
+    border: none;
+}
+
+:host > div.color-c module-container[module="Art"] {
+    height: 487px;
+}
+
+div.header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 30.2px;
+    margin: 26.3px 24px 0 67.4px;
+    padding: 0;
+    color: var(--title-color);
+}
+
+module-container[module="Name"] {
+    padding: 0;
+    font-family: 'Matrix', serif;
+    font-size: 23.6px;
+    font-kerning: auto;
+}
+
+div.type-line {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 26.6px;
+    margin: 238.7px 21px 0 46.7px;
+    padding: 0 30px 0 0;
+    color: var(--title-color);
+}
+
+module-container[module="ColorIndicator"] {
+    margin: 0 3px 0 0;
+}
+
+module-container[module="Type"] {
+    padding-bottom: 1.5px;
+    font-family: 'Matrix', serif;
+    font-size: 19.5px;
+    font-kerning: auto;
+}
+
+module-container[module="Rarity"] {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    --rarity-size: 21px;
+}
+
+div.text-box {
+    position: relative;
+    z-index: 2;
+    height: 136px;
+    margin: 5.6px 29px 0 30.5px;
+    color: var(--text-color);
+}
+
+module-container[module="Text"] {
+    height: 100%;
+    margin: 0;
+    padding: 10px 4px 4px 3px;
+}
+
+.text {
+    font-size: 18px;
+
+    p {
+        margin: 0.35em 0;
+    }
+
+    .flavor-bar {
+        height: 10px;
+        visibility: hidden;
+    }
+}
+
+module-container[module="Watermark"] {
+    padding: 0;
+
+    img {
+        width: 58%;
+        height: 85%;
+    }
+}
+
+module-container[render="renderPT"] {
+    right: 14.1px;
+    bottom: 14.1px;
+    z-index: 3;
+    width: 82.7px;
+    height: 54.3px;
+}
+
+module-container[module="PT"] .pt-text {
+    align-items: center;
+    justify-content: center;
+    padding: 0 14.6px 3.5px 6px;
+    background-size: 100% 100%;
+    color: var(--title-color);
+    font-family: 'ModMatrix', serif;
+    font-size: 22.2px;
+}
+
+.frame-future {
+    module-container[module="Name"], module-container[module="Type"], footer {
+        position: relative;
+        top: -2.3px;
+    }
+
+    module-container[module="Type"] {
+        top: -1.8px;
+        font-size: 18.8px;
+    }
+
+    module-container[module="PT"] .pt-text {
+        padding-bottom: 7.5px;
+    }
+
+    module-container[module="Footer"][render="renderInfo"] {
+        font-size: 13.7px;
+    }
+}
+
+footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 9px 35.5px 0 0;
+    text-align: right;
+}
+
+:host:has(module-container[render="renderPT"] .pt-text) footer {
+    margin-right: 97.5px;
+}
+
+module-container[module="Footer"][render="renderInfo"] {
+    justify-content: flex-end;
+    gap: 5px;
+    height: 11px;
+    font-size: 15.9px;
+
+    svg {
+        width: 28.6px;
+        height: 6px;
+    }
+}
+
+module-container[module="Footer"][render="renderLegal"] {
+    height: 10px;
+    margin: 4.6px 0 0;
+    font-size: 8.6px;
+    line-height: 10px;
+}

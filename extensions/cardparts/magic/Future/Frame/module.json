@@ -1,0 +1,14 @@
+{
+  "id": "magic/Future/Frame",
+  "gameId": "magic",
+  "gameVersion": "^1.3",
+  "module": "Frame",
+  "description": "Defines the card frame backgrounds of futureshifted cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": [
+    "magic/M15/Frame",
+    "magic/M15/Color"
+  ]
+}

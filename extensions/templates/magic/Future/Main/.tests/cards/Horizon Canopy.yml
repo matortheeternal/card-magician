@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Horizon Canopy
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}, Pay 1 life: Add {G} or {W}.
+    {1}, {T}, Sacrifice Horizon Canopy: Draw a card.
+  flavorText: The great leaves are resilient underfoot. Heavy steps do not bruise them, but release a sweet and spicy scent.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Michael Komarck
+  autoCollectorNumber: '177/180'
+  collectorNumber: '177/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 25

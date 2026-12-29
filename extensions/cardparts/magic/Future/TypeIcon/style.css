@@ -1,0 +1,18 @@
+module-container[module="TypeIcon"] {
+    position: absolute;
+    top: 23.8px;
+    left: 23.8px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20.2px;
+    height: 20.2px;
+    pointer-events: none;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}

@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Daybreak Coronet
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Aura
+  rulesText: |-
+    Enchant creature with another Aura attached to it
+    Enchanted creature gets +3/+3 and has first strike, vigilance, and lifelink.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Scott Hampton
+  autoCollectorNumber: '21/180'
+  collectorNumber: '21/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 15

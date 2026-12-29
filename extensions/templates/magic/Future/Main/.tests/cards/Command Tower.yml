@@ -1,0 +1,37 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Command Tower
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: '{T}: Add one mana of any color in your commander''s color identity.'
+  flavorText: When defeat is near and guidance is scarce, all eyes look in one direction.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Adam Paquette
+  autoCollectorNumber: '256'
+  collectorNumber: '256'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 13

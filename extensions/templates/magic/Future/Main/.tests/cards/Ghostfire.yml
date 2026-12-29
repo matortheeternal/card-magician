@@ -1,0 +1,41 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride:
+    - C
+  name: Ghostfire
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Instant
+  subType: ''
+  rulesText: |-
+    Ghostfire is colorless.
+    Ghostfire deals 3 damage to any target.
+  flavorText: Only those gifted with the eye of Ugin, the spirit dragon, can see his fiery breath.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Cyril Van Der Haegen
+  autoCollectorNumber: '115/180'
+  collectorNumber: '115/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 22

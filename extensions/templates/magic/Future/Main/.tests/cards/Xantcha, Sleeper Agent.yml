@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Xantcha, Sleeper Agent
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1BR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Phyrexian Minion
+  rulesText: |-
+    Xantcha enters under the control of an opponent of your choice.
+    Xantcha attacks each combat if able and can't attack its owner or planeswalkers its owner controls.
+    {3}: Xantcha's controller loses 2 life and you draw a card. Any player may activate this ability.
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: rare
+  illustrator: Heather Hudson
+  autoCollectorNumber: '253'
+  collectorNumber: '253'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 9

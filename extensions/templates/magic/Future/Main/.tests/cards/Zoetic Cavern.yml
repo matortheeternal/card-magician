@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Zoetic Cavern
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {C}.
+    Morph {2}
+  flavorText: Nothing lives within it, yet there is life.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Lars Grant-West
+  autoCollectorNumber: '180/180'
+  collectorNumber: '180/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 27

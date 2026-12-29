@@ -1,0 +1,41 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride:
+    - G
+  name: Dryad Arbor
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land Creature
+  subType: Forest Dryad
+  rulesText: '(Dryad Arbor isn''t a spell, it''s affected by summoning sickness, and it has "{T}: Add {G}.")'
+  flavorText: |-
+    "Touch no tree, break no branch, and speak only the question you wish answered."
+    —Von Yomm, elder druid, to her initiates
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Eric Fortune
+  autoCollectorNumber: '174/180'
+  collectorNumber: '174/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 23

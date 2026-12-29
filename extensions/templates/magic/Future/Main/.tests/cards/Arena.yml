@@ -1,0 +1,37 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Arena
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: '{3}, {T}: Tap target creature you control and target creature of an opponent''s choice they control. Those creatures fight each other.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Charles Urbach
+  autoCollectorNumber: '239'
+  collectorNumber: '239'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 12

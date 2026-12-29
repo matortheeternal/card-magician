@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Whetwheel
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '4'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: |-
+    {X}{X}, {T}: Target player mills X cards.
+    Morph {3} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Cyril Van Der Haegen
+  autoCollectorNumber: '168/180'
+  collectorNumber: '168/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 21

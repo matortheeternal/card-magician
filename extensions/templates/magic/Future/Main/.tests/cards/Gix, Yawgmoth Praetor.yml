@@ -1,0 +1,39 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Gix, Yawgmoth Praetor
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1BB
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Phyrexian Praetor
+  rulesText: |-
+    Whenever a creature deals combat damage to one of your opponents, its controller may pay 1 life. If they do, they draw a card.
+    {4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's library. You may play lands and cast spells from among cards exiled this way without paying their mana costs.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '3'
+  showPT: true
+  rarity: mythic
+  illustrator: Pete Venters
+  autoCollectorNumber: '245'
+  collectorNumber: '245'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 14

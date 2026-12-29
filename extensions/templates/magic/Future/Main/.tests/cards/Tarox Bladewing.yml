@@ -1,0 +1,40 @@
+front:
+  template: magic/Future/Main
+  frame: future
+  colorOverride: []
+  name: Tarox Bladewing
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2RRR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Dragon
+  rulesText: |-
+    Flying, haste
+    Grandeur — Discard another card named Tarox Bladewing: Tarox Bladewing gets +X/+X until end of turn, where X is its power.
+  flavorText: Despising his siblings as insults to his line, he finds and devours each in turn.
+  watermark: null
+  power: '4'
+  toughness: '3'
+  showPT: true
+  rarity: rare
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: '123/180'
+  collectorNumber: '123/180'
+  setCode: FUT
+  language: EN
+  legalText: ™ & © 1993–2007 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 18

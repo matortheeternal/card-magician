@@ -1,0 +1,13 @@
+{
+  "id": "magic/Future/TypeIcon",
+  "gameId": "magic",
+  "gameVersion": "^1.3",
+  "module": "TypeIcon",
+  "description": "Draws the top-left card type icon on futureshifted cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": [
+    "magic/Future/Frame"
+  ]
+}

@@ -1,0 +1,37 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Captain Sisay
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2GW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Human Soldier
+  rulesText: '{T}: Search your library for a legendary card, reveal that card, put it into your hand, then shuffle.'
+  flavorText: Sisay continued the quest for the Legacy even when Gerrard chose to abandon it. She is devoted to the cause of good at whatever the price.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Kaja Foglio
+  autoCollectorNumber: '250'
+  collectorNumber: '250'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 8

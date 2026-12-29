@@ -1,0 +1,41 @@
+front:
+  template: magic/Future/Main
+  colorOverride: []
+  name: Hogaak, Arisen Necropolis
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 5{B/G}{B/G}
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Avatar
+  rulesText: |-
+    You can't spend mana to cast this spell.
+    Convoke, delve
+    You may cast this card from your graveyard.
+    Trample
+  flavorText: ''
+  watermark: null
+  power: '8'
+  toughness: '8'
+  showPT: true
+  rarity: rare
+  illustrator: Vincent Proce
+  autoCollectorNumber: '136'
+  collectorNumber: '136'
+  setCode: MB2
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 11
