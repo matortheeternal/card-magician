@@ -63,6 +63,17 @@ describe('Art library query', () => {
         expect(chooses('-in:Art/Forests')).toBeFalse();
     });
 
+    it('chooses the inbox as its folder', () => {
+        const query = parseArtQuery('elf is:inbox');
+        expect(query.choosesFolder).toBeTrue();
+        expect(query.selectsInbox).toBeTrue();
+        expect(parseArtQuery('-is:inbox').selectsInbox).toBeFalse();
+        const arrival = asset('new.png');
+        arrival.root = { name: 'Inbox', isInbox: true };
+        expect(parseArtQuery('is:inbox').matches(arrival)).toBeTrue();
+        expect(all.filter(parseArtQuery('is:inbox').matches)).toEqual([]);
+    });
+
     it('matches every folder with a star', () => {
         expect(search('in:*')).toEqual(all);
         expect(search('in:* t:red')).toEqual([dragon]);

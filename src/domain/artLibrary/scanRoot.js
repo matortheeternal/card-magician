@@ -31,17 +31,26 @@ function looksUnavailable(images, assets) {
     return !images || (images.length === 0 && assets.length > 0);
 }
 
+function hasChanges({ modified, moves, removed, added }) {
+    return [modified, moves, removed, added].some(changes => changes.length);
+}
+
 export async function scanRoot(library, root) {
     const assets = library.assetsOf(root);
     const images = await listImages(root);
+    const wasOffline = root.isOffline;
     root.isOffline = looksUnavailable(images, assets);
-    if (root.isOffline) return;
+    const nothingAdded = { changed: wasOffline !== root.isOffline, added: [] };
+    if (root.isOffline) return nothingAdded;
     const { modified, added, missing } = reconcileScan(assets, images);
     for (const change of modified) change.asset.updateFromScan(change.scanned);
     const hashed = await hashAdditions(root, added, missing);
     const { moves, added: newImages, removed } = matchMoves(missing, hashed);
     for (const move of moves) move.asset.moveTo(move.scanned);
+    const newAssets = newImages.map(scanned => ArtAsset.fromScan(root, scanned));
+    if (!hasChanges({ modified, moves, removed, added: newAssets })) return nothingAdded;
     library.removeAssets(removed);
-    library.addAssets(newImages.map(scanned => ArtAsset.fromScan(root, scanned)));
+    library.addAssets(newAssets);
     library.markRootDirty(root);
+    return { changed: true, added: newAssets };
 }

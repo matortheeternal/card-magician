@@ -9,7 +9,6 @@ const FORMAT_NAMES = {
 };
 
 export const METADATA_FIELDS = ['title', 'artist', 'platform', 'sourceUrl'];
-export const ART_IMAGE_EXTENSIONS = Object.keys(FORMAT_NAMES);
 
 function defaults() {
     return {

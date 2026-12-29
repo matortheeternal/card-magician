@@ -1,12 +1,14 @@
 const TOKEN_PATTERN = /(-?)(?:([a-z]+):)?(?:"([^"]*)"|(\S+))/gi;
 
 export const ALL_FOLDERS_TERM = 'in:*';
+export const INBOX_TERM = 'is:inbox';
 
 const FLAGS = {
     untagged: () => asset => asset.isUntagged,
     uncredited: () => asset => asset.isUncredited,
     used: ({ usage }) => asset => usage.has(asset.hash),
-    unused: ({ usage }) => asset => !usage.has(asset.hash)
+    unused: ({ usage }) => asset => !usage.has(asset.hash),
+    inbox: () => asset => Boolean(asset.root?.isInbox)
 };
 
 function includesText(value, text) {
@@ -46,8 +48,17 @@ function createTerm([, negation, key, quoted, bare], context) {
     return negation ? asset => !term(asset) : term;
 }
 
-function choosesFolder([, negation, key]) {
-    return !negation && key?.toLowerCase() === 'in';
+function isPositive([, negation, key], expectedKey) {
+    return !negation && key?.toLowerCase() === expectedKey;
+}
+
+function selectsInbox(token) {
+    const [, , , quoted, bare] = token;
+    return isPositive(token, 'is') && (quoted ?? bare).toLowerCase() === 'inbox';
+}
+
+function choosesFolder(token) {
+    return isPositive(token, 'in') || selectsInbox(token);
 }
 
 export function parseArtQuery(text, context = { usage: new Map() }) {
@@ -56,6 +67,7 @@ export function parseArtQuery(text, context = { usage: new Map() }) {
     return {
         isEmpty: terms.length === 0,
         choosesFolder: tokens.some(choosesFolder),
+        selectsInbox: tokens.some(selectsInbox),
         matches: asset => terms.every(term => term(asset))
     };
 }

@@ -8,6 +8,7 @@ import {
 } from '../../domain/artLibrary/courier/artCourierPreferences.js';
 import { getArtSource } from '../../domain/artSources/artSources.js';
 import { shareDuplicateArt } from '../../domain/artLibrary/shareDuplicateArt.js';
+import { artLibrary } from '../../domain/artLibrary/ArtLibrary.js';
 import { formatByteSize } from '../../shared/formatByteSize.js';
 import * as progress from '../systems/progressSystem.js';
 import { imageCountLabel } from '../components/artBrowser/imageCountLabel.js';
@@ -21,9 +22,9 @@ function fields() {
         placeholder: 'http://localhost:8080',
         eventKey: 'change'
     }, {
-        id: 'collectCourierDownloads',
+        id: 'showCourierInbox',
         type: 'switch',
-        label: L`Collect Art Courier downloads`
+        label: L`Show the Art Courier inbox`
     }, {
         id: 'courierFolder',
         label: L`Art Courier folder`,
@@ -32,10 +33,19 @@ function fields() {
     }];
 }
 
+async function saveCourierPreference(save) {
+    await save();
+    await artLibrary.reloadInbox();
+}
+
 const savers = {
     aetherIndexUrl: value => artSourcePreferences.setAetherIndexUrl(value),
-    collectCourierDownloads: value => artCourierPreferences.setEnabled(value),
-    courierFolder: value => artCourierPreferences.setFolder(value)
+    showCourierInbox: value => saveCourierPreference(
+        () => artCourierPreferences.setEnabled(value)
+    ),
+    courierFolder: value => saveCourierPreference(
+        () => artCourierPreferences.setFolder(value)
+    )
 };
 
 function reportStatus({ ready, artworks }) {
@@ -81,7 +91,7 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
         await Promise.all([artSourcePreferences.ready(), artCourierPreferences.ready()]);
         this.model = {
             aetherIndexUrl: artSourcePreferences.aetherIndexUrl,
-            collectCourierDownloads: artCourierPreferences.enabled,
+            showCourierInbox: artCourierPreferences.enabled,
             courierFolder: artCourierPreferences.customFolder
         };
         super.connectedCallback();
@@ -120,7 +130,7 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
 
     render() {
         const hint = L`Discover searches this aether-index server for art.`;
-        const courierHint = L`Saved art moves to the project's primary art folder.`;
+        const courierHint = L`Art saved with Art Courier waits in the Inbox.`;
         const shareHint = [
             L`Card art taken from the library shares the library's file on disk.`,
             L`For earlier images, choose a folder such as your projects folder.`
@@ -135,7 +145,7 @@ export default class ArtLibrarySettings extends CardMagicianSettings {
         <section>
             <h3>${L`Art Courier`}</h3>
             <form>
-                <form-field field-id="collectCourierDownloads"></form-field>
+                <form-field field-id="showCourierInbox"></form-field>
                 <form-field field-id="courierFolder"></form-field>
             </form>
             <p class="text-muted"><small>${esc(courierHint)}</small></p>

@@ -3,6 +3,8 @@ import { registerPendingSave } from '../../lifecycle.js';
 import ArtAsset from './ArtAsset.js';
 import LibraryRoot from './LibraryRoot.js';
 import PrimaryRoots from './PrimaryRoots.js';
+import InboxRoot from './courier/InboxRoot.js';
+import { artCourierPreferences } from './courier/artCourierPreferences.js';
 import LibraryIndexer from './LibraryIndexer.js';
 import { scanRoot } from './scanRoot.js';
 import { countTags, normalizeTag } from './artTags.js';
@@ -26,6 +28,7 @@ function overlapError(root) {
 
 export class ArtLibrary {
     roots = [];
+    inbox = null;
     assets = [];
     indexer = new LibraryIndexer(this);
     #primaryRoots = new PrimaryRoots();
@@ -47,15 +50,46 @@ export class ArtLibrary {
         await artTagManager.load();
         await platform.mount(THUMBNAILS_URL, await thumbnailsFolder());
         registerPendingSave(this.save);
-        for (const data of roots)
-            await this.#attachRoot(new LibraryRoot(data), await readRootAssets(data.id));
+        for (const data of roots) {
+            const root = new LibraryRoot(data);
+            this.roots.push(root);
+            await this.#mountRoot(root, await readRootAssets(data.id));
+        }
+        await this.#attachInbox();
         changed(this, 'assets');
     }
 
-    async #attachRoot(root, assetData = []) {
-        this.roots.push(root);
+    async #mountRoot(root, assetData = []) {
         await platform.mount(root.mountUrl, root.path);
         this.addAssets(assetData.map(data => new ArtAsset({ ...data, rootId: root.id })));
+    }
+
+    async #attachInbox() {
+        await artCourierPreferences.ready();
+        if (!artCourierPreferences.showsInbox) return;
+        this.inbox = new InboxRoot(artCourierPreferences.folder);
+        await this.inbox.prepare();
+        await this.#mountRoot(this.inbox, await readRootAssets(InboxRoot.ID));
+    }
+
+    async #detachInbox() {
+        if (!this.inbox) return;
+        await this.#flush();
+        this.removeAssets(this.assetsOf(this.inbox));
+        await platform.unmount(this.inbox.mountUrl);
+        this.inbox = null;
+    }
+
+    async reloadInbox() {
+        await this.open();
+        await this.#detachInbox();
+        await this.#attachInbox();
+        changed(this, ['roots', 'assets']);
+        if (this.inbox) await this.scan(this.inbox);
+    }
+
+    get allRoots() {
+        return this.inbox ? [this.inbox, ...this.roots] : this.roots;
     }
 
     thumbnailUrl(asset) {
@@ -63,7 +97,7 @@ export class ArtLibrary {
     }
 
     rootOf(asset) {
-        return this.roots.find(root => root.id === asset.rootId);
+        return this.allRoots.find(root => root.id === asset.rootId);
     }
 
     assetsOf(root) {
@@ -116,15 +150,6 @@ export class ArtLibrary {
         }
     }
 
-    addFile(root, path, data) {
-        const asset = new ArtAsset({ ...data, rootId: root.id, path });
-        this.addAssets([asset]);
-        this.markRootDirty(root);
-        changed(this, 'assets');
-        this.indexer.enqueue([asset]);
-        return asset;
-    }
-
     transfer(asset, root, path, { size, modifiedAt }) {
         this.markRootDirty(asset.root);
         Object.assign(asset, { rootId: root.id, root, path, size, modifiedAt });
@@ -139,10 +164,11 @@ export class ArtLibrary {
     }
 
     async addRoot(path) {
-        const overlapping = this.roots.find(root => root.overlaps(path));
+        const overlapping = this.allRoots.find(root => root.overlaps(path));
         if (overlapping) throw overlapError(overlapping);
         const root = new LibraryRoot({ path });
-        await this.#attachRoot(root);
+        this.roots.push(root);
+        await this.#mountRoot(root);
         this.#markLibraryDirty();
         changed(this, 'roots');
         await this.scan(root);
@@ -181,13 +207,18 @@ export class ArtLibrary {
     }
 
     async scanAll() {
-        await Promise.all(this.roots.map(root => this.scan(root)));
+        await Promise.all(this.allRoots.map(root => this.scan(root)));
     }
 
     async #scanAndIndex(root) {
-        await scanRoot(this, root);
-        changed(this, ['roots', 'assets']);
+        const { changed: hasChanged, added } = await scanRoot(this, root);
+        await this.#creditAdded(root, added);
+        if (hasChanged) changed(this, ['roots', 'assets']);
         this.indexer.enqueue(this.assetsOf(root).filter(asset => asset.needsIndexing));
+    }
+
+    async #creditAdded(root, assets) {
+        for (const asset of assets) Object.assign(asset, await root.creditsFor(asset));
     }
 
     reindex(asset) {
@@ -297,7 +328,7 @@ export class ArtLibrary {
             this.#libraryDirty = false;
             await writeLibrary(this.roots, this.#primaryRoots);
         }
-        const dirtyRoots = this.roots.filter(root => rootIds.includes(root.id));
+        const dirtyRoots = this.allRoots.filter(root => rootIds.includes(root.id));
         for (const root of dirtyRoots)
             await writeRootAssets(root.id, this.assetsOf(root));
     }

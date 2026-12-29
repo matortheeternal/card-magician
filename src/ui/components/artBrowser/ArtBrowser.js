@@ -29,6 +29,7 @@ export default class ArtBrowser extends ReactiveComponent {
     scope = [];
     shown = [];
     matchCount = 0;
+    query = parseArtQuery('');
     usage = new Map();
     #opening = null;
     #usageRequest = 0;
@@ -150,6 +151,7 @@ export default class ArtBrowser extends ReactiveComponent {
 
     refresh(kept = new Set()) {
         const query = parseArtQuery(this.searchInput.value, { usage: this.usage });
+        this.query = query;
         this.scope = query.choosesFolder
             ? artLibrary.assets
             : artLibrary.assetsFor(activeProject);
@@ -179,6 +181,8 @@ export default class ArtBrowser extends ReactiveComponent {
     }
 
     showNoMatches() {
+        if (this.query.selectsInbox)
+            return this.showEmptyState(L`No images are waiting in the inbox.`);
         if (this.scope.length === artLibrary.assets.length)
             return this.showEmptyState(L`No images match this search.`);
         const { name } = artLibrary.primaryRootOf(activeProject);

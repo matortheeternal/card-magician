@@ -23,10 +23,7 @@ describe('Art Courier sidecar', () => {
         expect(CourierSidecar.parse('{not json')).toBeNull();
     });
 
-    it('pairs sidecar names with their image names', () => {
-        expect(CourierSidecar.isSidecarName('ember.jpg.JSON')).toBeTrue();
-        const imageName = CourierSidecar.imageNameOf('ember (1).jpg.json');
-        expect(imageName).toBe('ember (1).jpg');
+    it('names the sidecar after its image', () => {
         const sidecarPath = CourierSidecar.sidecarPathOf('/art/ember.jpg');
         expect(sidecarPath).toBe('/art/ember.jpg.json');
     });

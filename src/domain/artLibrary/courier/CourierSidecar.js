@@ -23,14 +23,6 @@ export default class CourierSidecar {
         this.data = data;
     }
 
-    static isSidecarName(name) {
-        return name.toLowerCase().endsWith(SIDECAR_SUFFIX);
-    }
-
-    static imageNameOf(sidecarName) {
-        return sidecarName.slice(0, -SIDECAR_SUFFIX.length);
-    }
-
     static sidecarPathOf(imagePath) {
         return `${imagePath}${SIDECAR_SUFFIX}`;
     }

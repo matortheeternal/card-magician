@@ -6,6 +6,12 @@ function countReason(skipped, reason) {
     return skipped.filter(skip => skip.reason === reason).length;
 }
 
+function reportDuplicates(count) {
+    if (!count) return;
+    const images = imageCountLabel(count);
+    toast.info(L`${images} were already in the library. Their copies went to the trash.`);
+}
+
 function reportOffline(count) {
     if (!count) return;
     const images = imageCountLabel(count);
@@ -13,5 +19,6 @@ function reportOffline(count) {
 }
 
 export function reportMoveSkips(skipped) {
+    reportDuplicates(countReason(skipped, 'duplicate'));
     reportOffline(countReason(skipped, 'offline'));
 }

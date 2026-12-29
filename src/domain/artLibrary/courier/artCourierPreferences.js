@@ -43,7 +43,7 @@ export class ArtCourierPreferences {
         return this.customFolder.trim() || defaultCourierFolder();
     }
 
-    get isCollecting() {
+    get showsInbox() {
         return this.enabled && Boolean(this.folder);
     }
 

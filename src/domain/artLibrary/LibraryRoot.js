@@ -18,6 +18,7 @@ function normalizedFolder(path) {
 
 export default class LibraryRoot {
     isOffline = false;
+    isInbox = false;
 
     constructor({
         id, path, name, ignoredPaths = [], policy = null, organizePattern = null
@@ -40,6 +41,10 @@ export default class LibraryRoot {
 
     filePath(relativePath) {
         return platform.getJoinedPath(this.path, relativePath);
+    }
+
+    async creditsFor() {
+        return {};
     }
 
     isIgnored(relativePath) {

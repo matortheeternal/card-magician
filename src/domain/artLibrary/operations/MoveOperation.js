@@ -1,8 +1,10 @@
 import platform from '../../../shared/platformAdapter.js';
 import LibraryOperation from './LibraryOperation.js';
+import DuplicateInboxMove from './moves/DuplicateInboxMove.js';
 import FileMove from './moves/FileMove.js';
 
 const MOVES = [
+    DuplicateInboxMove,
     FileMove
 ];
 

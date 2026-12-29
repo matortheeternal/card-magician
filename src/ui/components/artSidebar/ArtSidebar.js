@@ -1,7 +1,7 @@
 import ReactiveComponent from '../ReactiveComponent.js';
 import { esc, escapeHTML } from '../../../shared/htmlUtils.js';
 import {
-    ALL_FOLDERS_TERM, quoteQueryValue
+    ALL_FOLDERS_TERM, INBOX_TERM, quoteQueryValue
 } from '../../../domain/artLibrary/artQuery.js';
 import { countTags } from '../../../domain/artLibrary/artTags.js';
 import { artTagPool } from '../../../domain/artLibrary/artTagPool.js';
@@ -54,6 +54,15 @@ function renderRoot(library, root, isPrimary) {
         ${root.isOffline ? renderOfflineIcon() : ''}
         ${renderPrimaryButton(root, isPrimary)}
         ${renderIconButton('three-dots-vertical', L`Folder actions`, 'rootMenu', root.id)}
+    </li>`;
+}
+
+function renderInbox(library) {
+    const { inbox } = library;
+    if (!inbox) return '';
+    return `<li class="art-inbox" title="${esc(inbox.path)}">
+        ${renderQueryButton(inbox.name, INBOX_TERM, library.assetsOf(inbox).length)}
+        ${inbox.isOffline ? renderOfflineIcon() : ''}
     </li>`;
 }
 
@@ -158,10 +167,14 @@ export default class ArtSidebar extends ReactiveComponent {
             ${renderIconButton('arrow-clockwise', L`Rescan folders`, 'rescan', '')}
             ${renderIconButton('plus-lg', L`Add folder`, 'addRoot', '')}
         </span>`;
-        const items = library.roots.map(root => {
+        const roots = library.roots.map(root => {
             return renderRoot(library, root, root === primaryRoot);
         });
-        if (primaryRoot) items.unshift(renderAllFolders(library));
+        const items = [
+            renderInbox(library),
+            primaryRoot && renderAllFolders(library),
+            ...roots
+        ].filter(Boolean);
         return renderSection(L`Folders`, items, L`No folders yet.`, actions);
     }
 
