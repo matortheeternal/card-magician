@@ -2,6 +2,7 @@ import { cardToCanvas } from './cardToCanvas.js';
 
 function createCardFace(html, css = '') {
     const face = document.createElement('cm-card-face');
+    face.style.position = 'relative';
     face.style.display = 'block';
     face.style.width = '200px';
     face.style.height = '60px';

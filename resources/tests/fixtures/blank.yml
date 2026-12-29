@@ -60,7 +60,7 @@ front:
   maxFontSize: ""
   centerText: never
   citationStyle: italic
-  mutateStyle: auto
+  textStructure: auto
   watermarkStyle: auto
   commonSymbolStyle: standard
 notes: ""
