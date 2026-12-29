@@ -1,6 +1,7 @@
 import platform from '../../../shared/platformAdapter.js';
 import { artLibrary } from '../../../domain/artLibrary/ArtLibrary.js';
 import { canCreateArtCards } from '../../../domain/card/artCards.js';
+import { escapeHTML } from '../../../shared/htmlUtils.js';
 
 const L = localize('art-library-view');
 const DIVIDER = { isDivider: true };
@@ -48,6 +49,22 @@ function singleItems(view, asset) {
     ];
 }
 
+function moveTargetLabel(root, primary) {
+    return escapeHTML(root === primary ? L`${root.name} (primary)` : root.name);
+}
+
+function moveToMenu(view, assets) {
+    const primary = artLibrary.primaryRootOf(activeProject);
+    const targets = artLibrary.moveTargetsFor(activeProject)
+        .filter(root => assets.some(asset => asset.root !== root));
+    if (!targets.length) return null;
+    const items = targets.map(root => ({
+        label: moveTargetLabel(root, primary),
+        action: () => view.moveAssets(assets, root)
+    }));
+    return { label: L`Move to`, value: 'moveTo', items };
+}
+
 export function selectionMenu(view, assets) {
     const single = assets.length === 1 ? assets[0] : null;
     const items = [
@@ -56,6 +73,7 @@ export function selectionMenu(view, assets) {
         },
         ...single ? singleItems(view, single) : [],
         DIVIDER,
+        moveToMenu(view, assets),
         { label: L`Find credits…`, action: () => view.findCredits(assets) },
         { label: L`Convert…`, action: () => view.convertSelection() },
         DIVIDER,

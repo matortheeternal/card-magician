@@ -8,6 +8,7 @@ import { scanRoot } from './scanRoot.js';
 import { countTags, normalizeTag } from './artTags.js';
 import { artTagManager } from './artTagManager.js';
 import { sourceUrlKey } from './sourceUrlKey.js';
+import { trashArtFile } from './operations/artFiles.js';
 import {
     deleteRootAssets, readLibrary, readRootAssets, thumbnailsFolder, writeLibrary,
     writeRootAssets
@@ -78,6 +79,12 @@ export class ArtLibrary {
         return root ? this.assetsOf(root) : this.assets;
     }
 
+    moveTargetsFor(project) {
+        const primary = this.primaryRootOf(project);
+        if (!primary) return this.roots;
+        return [primary, ...this.roots.filter(root => root !== primary)];
+    }
+
     togglePrimaryRoot(project, root) {
         this.#primaryRoots.toggle(project, root);
         this.#markLibraryDirty();
@@ -116,6 +123,12 @@ export class ArtLibrary {
         changed(this, 'assets');
         this.indexer.enqueue([asset]);
         return asset;
+    }
+
+    transfer(asset, root, path, { size, modifiedAt }) {
+        this.markRootDirty(asset.root);
+        Object.assign(asset, { rootId: root.id, root, path, size, modifiedAt });
+        this.markRootDirty(root);
     }
 
     removeAssets(assets) {
@@ -258,7 +271,7 @@ export class ArtLibrary {
 
     async #trashAsset(asset) {
         try {
-            await platform.trashItem(await asset.filePath());
+            await trashArtFile(await asset.filePath());
             return true;
         } catch (error) {
             const message = `Could not move ${asset.location} to the trash`;

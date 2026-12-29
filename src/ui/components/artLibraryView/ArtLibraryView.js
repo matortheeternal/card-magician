@@ -5,6 +5,8 @@ import { createCardsFromArt } from '../../../domain/artLibrary/createCardsFromAr
 import { executeAction } from '../../systems/actionSystem.js';
 import { openModal } from '../../modals/modalManager.js';
 import { runArtOperation } from './runArtOperation.js';
+import { reportMoveSkips } from './reportMoveSkips.js';
+import MoveOperation from '../../../domain/artLibrary/operations/MoveOperation.js';
 import { imageCountLabel } from '../artBrowser/imageCountLabel.js';
 import {
     loadCreditRules
@@ -84,6 +86,9 @@ export default class ArtLibraryView extends ReactiveComponent {
         this.on('cm-art-create-cards', () => this.createCards());
         this.on('cm-art-hide', () => this.hideSelection());
         this.on('cm-art-trash', () => this.trashSelection());
+        this.on('cm-art-move', ({ detail }) => {
+            void this.moveAssets(detail.assets, this.findRoot(detail.rootId));
+        });
     }
 
     applyQuery({ query, combine }) {
@@ -216,6 +221,16 @@ export default class ArtLibraryView extends ReactiveComponent {
                 });
             }
         });
+    }
+
+    async moveAssets(assets, root) {
+        const operation = new MoveOperation(artLibrary, root).plan(assets);
+        const { skipped } = await runArtOperation(operation, {
+            title: L`Moving images`,
+            doneMessage: count => L`Moved ${imageCountLabel(count)} to ${root.name}.`
+        });
+        this.browser.refresh();
+        reportMoveSkips(skipped);
     }
 
     hideSelection() {
