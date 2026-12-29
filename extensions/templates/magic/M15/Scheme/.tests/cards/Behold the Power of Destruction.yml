@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: Behold the Power of Destruction
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Scheme
+  subType: ''
+  rulesText: When you set this scheme in motion, destroy all nonland permanents target opponent controls.
+  flavorText: '"I must break the world before I can remake it in my image."'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Alix Branwyn
+  autoCollectorNumber: '0328'
+  collectorNumber: '0328'
+  setCode: DSC
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  frame: duskmourn
+  centerText: never
+notes: ''
+tags: []
+sequence: 8

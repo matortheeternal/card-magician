@@ -1,0 +1,11 @@
+{
+  "id": "magic/M15/SchemeFooter",
+  "gameId": "magic",
+  "description": "Displays the collector line or the artist line of Archenemy scheme cards.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": {
+    "magic/M15/Footer": "^1.1"
+  }
+}

@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: Nature Shields Its Own
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Ongoing Scheme
+  subType: ''
+  rulesText: |-
+    (An ongoing scheme remains face up until it's abandoned.)
+    Whenever a creature attacks and isn't blocked, if you're the defending player, put a 0/1 green Plant creature token onto the battlefield blocking that creature.
+    When you become the defending player for four or more attacking creatures, abandon this scheme at end of combat.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: John Stanko
+  autoCollectorNumber: 32/45
+  collectorNumber: 32/45
+  setCode: OARC
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  cardStamp: none
+  frame: archenemy
+  centerText: never
+notes: ''
+tags: []
+sequence: 4

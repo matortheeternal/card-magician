@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: Perhaps You've Met My Cohort
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Scheme
+  subType: ''
+  rulesText: When you set this scheme in motion, search your library for a planeswalker card, put it onto the battlefield, then shuffle your library.
+  flavorText: '"I''m calling in a favor from an old friend. Once you''re all dead, I''ll consider the matter settled."'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Howard Lyon
+  autoCollectorNumber: 55 DCI
+  collectorNumber: 55 DCI
+  setCode: DCI
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  cardStamp: none
+  frame: archenemy
+  centerText: never
+notes: ''
+tags: []
+sequence: 5

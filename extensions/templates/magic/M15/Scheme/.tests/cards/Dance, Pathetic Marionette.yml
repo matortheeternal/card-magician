@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: Dance, Pathetic Marionette
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Scheme
+  subType: ''
+  rulesText: When you set this scheme in motion, each opponent reveals cards from the top of his or her library until he or she reveals a creature card. Choose one of the revealed creature cards and put it onto the battlefield under your control. Put all other cards revealed this way into their owners' graveyards.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Steve Prescott
+  autoCollectorNumber: 6/45
+  collectorNumber: 6/45
+  setCode: OARC
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  cardStamp: none
+  frame: archenemy
+  centerText: never
+notes: ''
+tags: []
+sequence: 2

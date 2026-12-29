@@ -1,0 +1,280 @@
+module-container[module="Art"] {
+    position: absolute;
+    margin: 0;
+    border: none;
+}
+
+.header {
+    margin: 0;
+    padding: 0;
+    color: black;
+}
+
+module-container[module="Name"] {
+    justify-content: center;
+    padding: 0;
+}
+
+.type-line {
+    margin: 0;
+    color: black;
+}
+
+module-container[module="Text"] {
+    margin: 0;
+    color: black;
+}
+
+.footer {
+    height: auto;
+    padding: 0;
+}
+
+.text ul {
+    padding-inline-start: 11px;
+}
+
+.credit,
+.credit-name {
+    margin-top: 0;
+}
+
+.credit {
+    align-items: center;
+}
+
+.text {
+    padding-right: 0;
+    line-height: 0.935;
+}
+
+/* --- DUSKMOURN --- */
+.frame-scheme-duskmourn {
+    --type-line-height: 24.8px;
+    --type-line-left: 3.6px;
+    --type-line-right: 3px;
+    --rarity-size: 16px;
+    padding: 31.6px 38px 0;
+
+    module-container[module="Art"] {
+        top: 15px;
+        left: 13px;
+        width: 348.5px;
+        height: 484px;
+    }
+
+    .header {
+        height: 24.8px;
+        margin-bottom: 278.1px;
+    }
+
+    module-container[module="Name"] {
+        font-size: 16.35px;
+    }
+
+    module-container[module="Type"] {
+        font-size: 14.65px;
+    }
+
+    module-container[module="Text"] {
+        height: 136.9px;
+        padding: 6px 1px 2px 0;
+    }
+
+    .text {
+        padding-left: 4.5px;
+        font-size: 15.1px;
+
+        p {
+            margin: 0.28em 0;
+        }
+
+        .flavor-bar {
+            height: 4.2px;
+        }
+    }
+
+    .footer {
+        margin-top: 5px;
+    }
+
+    module-container[render="renderInfo"] {
+        font-size: 6px;
+        line-height: 9px;
+        letter-spacing: 1.05px;
+    }
+
+    .credit {
+        margin-left: -0.9px;
+    }
+
+    .credit-icon svg {
+        width: 7px;
+        height: 4.2px;
+    }
+
+    .credit-name {
+        font-size: 6.67px;
+    }
+
+    module-container[render="renderLegal"] {
+        font-size: 6.16px;
+        line-height: 9px;
+    }
+}
+
+/* --- NICOL BOLAS --- */
+.frame-scheme-bolas {
+    --type-line-height: 21.5px;
+    --type-line-left: 2.6px;
+    --type-line-right: 0;
+    --rarity-size: 16px;
+    padding: 33.5px 53px 0;
+
+    module-container[module="Art"] {
+        top: 16.5px;
+        left: 16.5px;
+        width: 341px;
+        height: 459px;
+    }
+
+    .header {
+        height: 26.5px;
+        margin-bottom: 277.5px;
+    }
+
+    module-container[module="Name"] {
+        font-size: 17.9px;
+    }
+
+    module-container[module="Type"] {
+        font-size: 14.9px;
+    }
+
+    module-container[module="Text"] {
+        height: 112px;
+        margin-top: 4px;
+        padding: 2.6px 0 5.4px;
+    }
+
+    .text {
+        padding-left: 2.6px;
+        font-size: 15.3px;
+    }
+}
+
+/* --- ARCHENEMY --- */
+.frame-scheme-archenemy {
+    --type-line-height: 18px;
+    --type-line-left: 0;
+    --type-line-right: 0;
+    --rarity-size: 16px;
+    padding: 35px 57px 0;
+
+    module-container[module="Art"] {
+        top: 20.5px;
+        left: 20.5px;
+        width: 333px;
+        height: 482px;
+    }
+
+    .header {
+        height: 18px;
+        margin-bottom: 288.5px;
+    }
+
+    module-container[module="Name"] {
+        font-size: 15px;
+    }
+
+    module-container[module="Type"] {
+        padding-top: 2.5px;
+        font-size: 12.65px;
+    }
+
+    module-container[module="Text"] {
+        height: 115px;
+        margin-top: 4px;
+        padding: 0 0 9px;
+    }
+
+    .text {
+        padding-left: 2.4px;
+        font-size: 13.6px;
+    }
+}
+
+.frame-scheme-bolas,
+.frame-scheme-archenemy {
+    .text p {
+        margin: 0.36em 0;
+    }
+
+    .text .flavor-bar {
+        height: 0;
+        visibility: hidden;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+}
+
+.frame-scheme-bolas {
+    .footer {
+        margin-top: 13.4px;
+    }
+
+    module-container[render="renderInfo"] {
+        line-height: 10px;
+        align-self: flex-start;
+        margin-left: 45.2px;
+        font-size: 8.6px;
+        letter-spacing: 1.35px;
+    }
+
+    module-container[render="renderLegal"] {
+        margin-right: 8px;
+        font-size: 8.77px;
+    }
+
+    .credit {
+        margin-left: 8px;
+    }
+
+    .credit-name {
+        font-size: 9.4px;
+    }
+
+    .set-code {
+        order: -1;
+    }
+}
+
+.frame-scheme-archenemy {
+    .footer {
+        margin-top: 3.4px;
+    }
+
+    .credit {
+        gap: 2.6px;
+    }
+
+    .credit-name {
+        font-family: "Beleren Bold", serif;
+        font-size: 10.15px;
+    }
+
+    .credit-icon svg {
+        width: 19.5px;
+        height: 4.1px;
+    }
+
+    module-container[render="renderLegal"] {
+        margin-top: 1.3px;
+        font-size: 6.13px;
+        line-height: 9px;
+    }
+}

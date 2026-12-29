@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: My Undead Horde Awakens
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Ongoing Scheme
+  subType: ''
+  rulesText: |-
+    (An ongoing scheme remains face up until it's abandoned.)
+    At the beginning of your end step, you may put target creature card from an opponent's graveyard onto the battlefield under your control.
+    When a creature put onto the battlefield with this scheme is put into a graveyard, abandon this scheme.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Thomas M. Baxa
+  autoCollectorNumber: 29/45
+  collectorNumber: 29/45
+  setCode: OARC
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  cardStamp: none
+  frame: archenemy
+  centerText: never
+notes: ''
+tags: []
+sequence: 3

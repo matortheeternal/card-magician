@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: You Exist Only to Amuse
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Scheme
+  subType: ''
+  rulesText: |-
+    When you set this scheme in motion, choose one. If you control six or more lands, choose both instead.
+    • Create three 1/1 red Devil creature tokens with "When this creature dies, it deals 1 damage to any target."
+    • Until your next turn, creatures your opponents control have base power and toughness 1/1 and lose all abilities.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: WolfSkullJack
+  autoCollectorNumber: '0361'
+  collectorNumber: '0361'
+  setCode: DSC
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  frame: duskmourn
+  centerText: never
+notes: ''
+tags: []
+sequence: 12

@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: Tooth, Claw, and Tail
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Scheme
+  subType: ''
+  rulesText: When you set this scheme in motion, destroy up to three target nonland permanents.
+  flavorText: '"Silence your wailing. This is but a taste of the destruction my pets have in store."'
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Paul Bonner
+  autoCollectorNumber: 40/45
+  collectorNumber: 40/45
+  setCode: OARC
+  language: EN
+  legalText: ™ & © 1993–2010 Wizards of the Coast LLC
+  showFooterOverrides: true
+  cardStamp: none
+  frame: archenemy
+  centerText: never
+notes: ''
+tags: []
+sequence: 1

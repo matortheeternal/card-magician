@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Scheme
+  colorOverride: []
+  name: You Cannot Hide from Me
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Ongoing Scheme
+  subType: ''
+  rulesText: |-
+    (An ongoing scheme remains face up until it's abandoned.)
+    At the beginning of combat on your turn, up to one target creature gets +2/+2 and gains vigilance until end of turn. It can't be blocked this turn.
+    At the beginning of each opponent's end step, if that player has less than half their starting life total, abandon this scheme.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Allen Williams
+  autoCollectorNumber: '0360'
+  collectorNumber: '0360'
+  setCode: DSC
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  frame: duskmourn
+  centerText: never
+notes: ''
+tags: []
+sequence: 11
