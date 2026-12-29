@@ -10,6 +10,7 @@ import { getArtSorts } from './artSorts.js';
 import { imageCountLabel } from './imageCountLabel.js';
 import '../artGrid/ArtGrid.js';
 import '../artThumbnailSize/ArtThumbnailSize.js';
+import '../artInboxBar/ArtInboxBar.js';
 
 const L = localize('art-browser');
 const report = createReporter({ unit: 'ArtBrowser' });
@@ -35,6 +36,7 @@ export default class ArtBrowser extends ReactiveComponent {
     #usageRequest = 0;
 
     get grid() { return this.querySelector('cm-art-grid'); }
+    get inboxBar() { return this.querySelector('cm-art-inbox-bar'); }
     get searchInput() { return this.querySelector('.art-search'); }
     get sortSelect() { return this.querySelector('.art-sort'); }
     get emptyState() { return this.querySelector('.art-empty'); }
@@ -66,6 +68,7 @@ export default class ArtBrowser extends ReactiveComponent {
                     ${getArtSorts().map(renderSortOption).join('')}
                 </ltc-select>
             </header>
+            <cm-art-inbox-bar hidden></cm-art-inbox-bar>
             <ltc-icon library="core" name="spinner" class="art-loading" hidden></ltc-icon>
             <div class="art-empty" hidden>
                 <p class="text-muted"></p>
@@ -91,7 +94,10 @@ export default class ArtBrowser extends ReactiveComponent {
         this.searchInput.addEventListener('input', search);
         this.searchInput.addEventListener('ltc-clear', () => this.refresh());
         this.sortSelect.addEventListener('change', () => this.refresh());
-        this.on('cm-art-selection-change', () => this.updateStatus());
+        this.on('cm-art-selection-change', () => {
+            this.updateStatus();
+            this.inboxBar.showAssets(this.shown, this.selection);
+        });
         this.on('cm-art-thumbnail-missing', ({ detail }) => {
             artLibrary.reindex(detail.asset);
         });
@@ -163,11 +169,19 @@ export default class ArtBrowser extends ReactiveComponent {
             .sort(this.sort.compare);
         this.matchCount = this.shown.length - unmatched.size;
         this.grid.show(this.shown, unmatched);
+        this.updateInboxBar();
         this.updateEmptyState();
         this.updateStatus();
         this.emit('cm-art-browser-refresh', {
             selection: this.selection, usage: this.usage
         });
+    }
+
+    updateInboxBar() {
+        this.inboxBar.hidden = !this.query.selectsInbox;
+        const targets = artLibrary.moveTargetsFor(activeProject);
+        this.inboxBar.showTargets(targets, artLibrary.primaryRootOf(activeProject));
+        this.inboxBar.showAssets(this.shown, this.selection);
     }
 
     updateEmptyState() {

@@ -1,0 +1,24 @@
+cm-art-inbox-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--ltc-spacing-small);
+    padding: var(--ltc-spacing-small);
+    border-bottom: 1px solid var(--cm-field-border);
+    background: var(--ltc-color-primary-50);
+
+    > p {
+        display: flex;
+        align-items: baseline;
+        gap: var(--ltc-spacing-small);
+        margin: 0 auto 0 0;
+    }
+
+    ltc-select {
+        width: 16rem;
+        column-gap: var(--ltc-spacing-x-small);
+    }
+
+    ltc-button {
+        white-space: nowrap;
+    }
+}
