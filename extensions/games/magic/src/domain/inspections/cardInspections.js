@@ -8,6 +8,8 @@ import UnrecognizedText from './templating/UnrecognizedText.js';
 import SelfReference from './templating/SelfReference.js';
 import LowercaseSubtype from './templating/LowercaseSubtype.js';
 import DoubleHyphen from './templating/DoubleHyphen.js';
+import SpacedKeywordDash from './templating/SpacedKeywordDash.js';
+import UnitalicizedAbilityWord from './templating/UnitalicizedAbilityWord.js';
 import { OUTDATED_WORDINGS } from './templating/outdatedWordings.js';
 import { ORACLE_WORDINGS } from './templating/OracleWordingInspection.js';
 import MissingReminderText from './templating/MissingReminderText.js';
@@ -30,6 +32,8 @@ export const CARD_INSPECTIONS = [
     new SelfReference(),
     new LowercaseSubtype(),
     new DoubleHyphen(),
+    new SpacedKeywordDash(),
+    new UnitalicizedAbilityWord(),
     ...OUTDATED_WORDINGS,
     ...ORACLE_WORDINGS,
     new MissingReminderText(),
