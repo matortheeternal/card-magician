@@ -15,7 +15,7 @@ export default
     <ltc-button data-click-action="buildFilter">${L`Build`}</ltc-button>
     <div class="mode-group" role="group" aria-label="${L`View mode`}">
         <ltc-tooltip content="${L`Cards`}">
-            <ltc-button variant="icon"
+            <ltc-button
                 class="mode-button"
                 data-mode="cards"
                 data-click-action="setMode"
@@ -24,7 +24,7 @@ export default
             >${MODE_ICONS.cards}</ltc-button>
         </ltc-tooltip>
         <ltc-tooltip content="${L`Combined`}">
-            <ltc-button variant="icon"
+            <ltc-button
                 class="mode-button"
                 data-mode="combined"
                 data-click-action="setMode"
@@ -33,7 +33,7 @@ export default
             >${MODE_ICONS.combined}</ltc-button>
         </ltc-tooltip>
         <ltc-tooltip content="${L`Skeleton`}">
-            <ltc-button variant="icon"
+            <ltc-button
                 class="mode-button"
                 data-mode="skeleton"
                 data-click-action="setMode"

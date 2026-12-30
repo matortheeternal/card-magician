@@ -55,7 +55,7 @@ export function applyModeChrome(cardList, mode) {
     const meta = getModeMeta(mode);
     for (const button of cardList.modeButtons) {
         const isActive = button.dataset.mode === mode;
-        button.variant = isActive ? 'primary' : 'default';
+        button.color = isActive ? 'primary' : 'default';
         button.setAttribute('aria-pressed', String(isActive));
     }
     const bannerText = meta.banner?.() ?? '';

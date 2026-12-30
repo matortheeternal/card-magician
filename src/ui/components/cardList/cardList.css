@@ -73,16 +73,16 @@ cm-list-view {
         gap: 1px;
     }
 
-    .mode-button::part(base) {
-        width: var(--sl-input-height-medium);
-        height: var(--sl-input-height-medium);
+    .mode-button > button {
+        width: 2.5rem;
+        height: 2.5rem;
         padding: 0;
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    .mode-button::part(label) {
+    .mode-button > button > [data-slot="body"] {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -97,12 +97,12 @@ cm-list-view {
 }
 
 cm-card-list .mode-banner {
-    background: var(--sl-color-primary-100);
-    color: var(--sl-color-primary-900);
-    border-bottom: 1px solid var(--sl-color-primary-300);
-    font-family: var(--sl-font-sans);
-    font-size: var(--sl-font-size-small);
-    padding: var(--sl-spacing-2x-small) var(--sl-spacing-x-small);
+    background: var(--ltc-color-primary-100);
+    color: var(--ltc-color-primary-900);
+    border-bottom: 1px solid var(--ltc-color-primary-300);
+    font-family: var(--ltc-font-sans);
+    font-size: var(--ltc-font-size-small);
+    padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
 }
 
 cm-card-list .status-bar {

@@ -19,7 +19,7 @@ const SKELETON_FILTERS = [{ name: 'Card Magician Skeleton', extensions: ['cmsk']
 
 function formatOption(value, label) {
     const escapedValue = escapeHTML(String(value));
-    return `<sl-option value="${escapedValue}">${escapeHTML(label)}</sl-option>`;
+    return `<ltc-option value="${escapedValue}">${escapeHTML(label)}</ltc-option>`;
 }
 
 export default class SkeletonSettings extends CardMagicianSettings {
@@ -56,7 +56,7 @@ export default class SkeletonSettings extends CardMagicianSettings {
             deleteLibrary: () => this.deleteLibrary(),
             openCanonSetModal: () => this.openCanonSetModal()
         });
-        this.addEventListener('sl-change', () => this.updateButtons());
+        this.addEventListener('change', () => this.updateButtons());
         this.watch('skeleton', activeProject, 'skeleton', () => {
             this.updateCurrentSummary();
         });

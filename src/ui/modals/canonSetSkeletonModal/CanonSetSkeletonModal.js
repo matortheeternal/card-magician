@@ -50,7 +50,7 @@ export default class CanonSetSkeletonModal extends Modal {
 
     bind() {
         super.bind();
-        this.searchInput.addEventListener('sl-input', event => {
+        this.searchInput.addEventListener('input', event => {
             this.#query = event.target.value.trim();
             this.updateRows();
         });
@@ -121,12 +121,12 @@ export default class CanonSetSkeletonModal extends Modal {
 
     renderBody() {
         return (
-            `<sl-input
+            `<ltc-input
                 class="search-input"
                 autocomplete="off"
                 placeholder="${L`Search canon sets by name or code`}"
                 clearable
-            ></sl-input>
+            ></ltc-input>
             <div class="table-region">
                 <cm-list-view hidden></cm-list-view>
                 <div class="empty-state text-muted"></div>
@@ -137,17 +137,17 @@ export default class CanonSetSkeletonModal extends Modal {
 
     renderActions() {
         return (
-            `<sl-button
-                variant="primary"
+            `<ltc-button
+                color="primary"
                 data-click-action="generateAndApply"
                 disabled
-            >${L`Generate & Apply`}</sl-button>
-            <sl-button
-                outline
+            >${L`Generate & Apply`}</ltc-button>
+            <ltc-button
+                variant="outline"
                 data-click-action="generateToLibrary"
                 disabled
-            >${L`Save to library`}</sl-button>
-            <sl-button data-click-action="close">${L`Cancel`}</sl-button>`
+            >${L`Save to library`}</ltc-button>
+            <ltc-button data-click-action="close">${L`Cancel`}</ltc-button>`
         );
     }
 }

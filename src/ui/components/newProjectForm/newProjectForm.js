@@ -63,7 +63,7 @@ export default class NewProjectForm extends ReactiveComponent {
         select.value = '';
         select.innerHTML = this.#skeletons.map((entry, index) => {
             const label = `${escapeHTML(entry.name)} (${entry.count})`;
-            return `<sl-option value="${index}">${label}</sl-option>`;
+            return `<ltc-option value="${index}">${label}</ltc-option>`;
         }).join('');
     }
 
@@ -85,14 +85,13 @@ export default class NewProjectForm extends ReactiveComponent {
             `<header><h2>${L`New project`}</h2></header>
             <cm-game-select></cm-game-select>
             <cm-project-location-fields></cm-project-location-fields>
-            <sl-select
+            <ltc-select
                 class="skeleton-select"
                 label="${L`Set skeleton`}"
                 placeholder="${L`None`}"
                 clearable
-                hoist
                 hidden
-            ></sl-select>
+            ></ltc-select>
             <footer>
                 <ltc-button data-click-action="cancel">${L`Back`}</ltc-button>
                 <ltc-button color="primary" data-click-action="create" disabled>

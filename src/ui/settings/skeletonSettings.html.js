@@ -12,18 +12,22 @@ export default function renderSkeletonSettingsHtml(hasGenerator) {
             </header>
             <p class="skeleton-summary"></p>
             <div class="action-row">
-                <sl-button data-click-action="importSkeleton" outline>
+                <ltc-button data-click-action="importSkeleton" variant="outline">
                     ${L`Import .cmsk…`}
-                </sl-button>
-                <sl-button data-click-action="exportSkeleton" outline>
+                </ltc-button>
+                <ltc-button data-click-action="exportSkeleton" variant="outline">
                     ${L`Export .cmsk…`}
-                </sl-button>
-                <sl-button data-click-action="saveToLibrary" outline>
+                </ltc-button>
+                <ltc-button data-click-action="saveToLibrary" variant="outline">
                     ${L`Save to library`}
-                </sl-button>
-                <sl-button data-click-action="clearSkeleton" variant="danger" outline>
+                </ltc-button>
+                <ltc-button
+                    data-click-action="clearSkeleton"
+                    variant="outline"
+                    color="danger"
+                >
                     ${L`Clear skeleton`}
-                </sl-button>
+                </ltc-button>
             </div>
         </section>
         <section>
@@ -34,22 +38,21 @@ export default function renderSkeletonSettingsHtml(hasGenerator) {
                 </p>
             </header>
             <div class="picker-row">
-                <sl-select
+                <ltc-select
                     class="library-select"
                     placeholder="${L`Choose a saved skeleton`}"
-                    hoist
-                ></sl-select>
-                <sl-button data-click-action="applyLibrary" variant="primary" disabled>
+                ></ltc-select>
+                <ltc-button data-click-action="applyLibrary" color="primary" disabled>
                     ${L`Apply`}
-                </sl-button>
-                <sl-button
+                </ltc-button>
+                <ltc-button
                     data-click-action="deleteLibrary"
-                    variant="danger"
-                    outline
+                    variant="outline"
+                    color="danger"
                     disabled
                 >
                     ${L`Delete`}
-                </sl-button>
+                </ltc-button>
             </div>
         </section>
         <section class="generator-section" ${hiddenAttr}>
@@ -60,9 +63,9 @@ export default function renderSkeletonSettingsHtml(hasGenerator) {
                 </p>
             </header>
             <div class="action-row">
-                <sl-button data-click-action="openCanonSetModal" variant="primary">
+                <ltc-button data-click-action="openCanonSetModal" color="primary">
                     ${L`Browse canon sets…`}
-                </sl-button>
+                </ltc-button>
             </div>
         </section>`
     );

@@ -60,7 +60,7 @@ export default class NewProjectModal extends Modal {
         select.value = '';
         select.innerHTML = this.#skeletons.map((entry, index) => {
             const label = `${escapeHTML(entry.name)} (${entry.count})`;
-            return `<sl-option value="${index}">${label}</sl-option>`;
+            return `<ltc-option value="${index}">${label}</ltc-option>`;
         }).join('');
     }
 
@@ -80,14 +80,13 @@ export default class NewProjectModal extends Modal {
     renderBody() {
         return (
             `<cm-project-location-fields></cm-project-location-fields>
-            <sl-select
+            <ltc-select
                 class="skeleton-select"
                 label="${L`Set skeleton`}"
                 placeholder="${L`None`}"
                 clearable
-                hoist
                 hidden
-            ></sl-select>`
+            ></ltc-select>`
         );
     }
 

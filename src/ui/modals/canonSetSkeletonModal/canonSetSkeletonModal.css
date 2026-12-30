@@ -10,7 +10,7 @@ cm-canon-set-skeleton-modal .modal-body {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--sl-spacing-small);
+    gap: var(--ltc-spacing-small);
 }
 
 cm-canon-set-skeleton-modal .table-region {
@@ -18,8 +18,8 @@ cm-canon-set-skeleton-modal .table-region {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--sl-input-border-color);
-    border-radius: var(--sl-border-radius-small);
+    border: 1px solid var(--cm-field-border);
+    border-radius: var(--ltc-border-radius-small);
     overflow: hidden;
 }
 
@@ -39,11 +39,11 @@ cm-canon-set-skeleton-modal .empty-state {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--sl-spacing-large);
-    font-family: var(--sl-font-sans);
+    padding: var(--ltc-spacing-large);
+    font-family: var(--ltc-font-sans);
 }
 
 cm-canon-set-skeleton-modal .status-bar {
-    font-family: var(--sl-font-sans);
-    font-size: var(--sl-font-size-small);
+    font-family: var(--ltc-font-sans);
+    font-size: var(--ltc-font-size-small);
 }
