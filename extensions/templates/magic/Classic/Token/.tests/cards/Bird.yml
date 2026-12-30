@@ -1,0 +1,17 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  colorOverride:
+  - u
+  superType: Creature
+  subType: Bird
+  rulesText: 'Flying'
+  flavorText: |-
+    The landbound envy the birds’ ultimate freedom in the sky.
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Michael Sutfin
+  collectorNumber: '4'
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.

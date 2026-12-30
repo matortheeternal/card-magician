@@ -1,0 +1,17 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  colorOverride:
+  - r
+  superType: Creature
+  subType: Dragon
+  rulesText: 'Flying'
+  flavorText: |-
+    Stars shine, winds blow, dragons rage.
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: common
+  illustrator: Glen Angus
+  collectorNumber: '7'
+  legalText: ™ & © 1993–2002 Wizards of the Coast, Inc.

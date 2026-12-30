@@ -1,0 +1,17 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  colorOverride:
+  - g
+  superType: Creature
+  subType: Bear
+  rulesText: ''
+  flavorText: |-
+    The last thing a poacher in the Krosan Forest hears is the brutal sound of claws tearing flesh.
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Heather Hudson
+  collectorNumber: '7'
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.

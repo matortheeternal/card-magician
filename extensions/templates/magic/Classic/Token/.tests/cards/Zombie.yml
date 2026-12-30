@@ -1,0 +1,17 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  colorOverride:
+  - b
+  superType: Creature
+  subType: Zombie
+  rulesText: ''
+  flavorText: |-
+    The most battle-worn zombies are equal parts stitch and stench.
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: common
+  illustrator: Dana Knutson
+  collectorNumber: '4'
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.

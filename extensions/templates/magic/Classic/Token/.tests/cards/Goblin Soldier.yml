@@ -1,0 +1,18 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  colorOverride:
+  - r
+  - w
+  superType: Creature
+  subType: Goblin Soldier
+  rulesText: ''
+  flavorText: |-
+    They rarely question their orders. Of course, they rarely understand them.
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Ron Spears
+  collectorNumber: '6'
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.

@@ -1,0 +1,70 @@
+{
+  "landmarks": {
+    "frame left": {"axis": "x", "band": [300, 650], "near": 37, "direction": "rise", "window": 4, "anchor": true},
+    "frame right": {"axis": "x", "band": [300, 650], "near": 714, "direction": "fall", "window": 4, "anchor": true},
+    "frame top": {"axis": "y", "band": [150, 230], "near": 41, "direction": "rise", "window": 4, "anchor": true},
+    "frame bottom": {"axis": "y", "band": [150, 600], "near": 1006, "direction": "fall", "window": 4, "anchor": true},
+    "panel left": {"axis": "x", "band": [700, 960], "near": 77, "direction": "fall", "window": 4, "anchor": true},
+    "panel right": {"axis": "x", "band": [740, 900], "near": 674, "direction": "rise", "window": 4, "anchor": true},
+    "panel bottom": {"axis": "y", "band": [150, 600], "near": 979, "direction": "rise", "window": 4, "anchor": true},
+    "name baseline": {"kind": "ink-bottom", "box": [330, 50, 420, 104], "contrast": 90},
+    "type baseline": {"kind": "ink-bottom", "box": [118, 692, 140, 732], "contrast": 90},
+    "artist baseline": {"kind": "ink-bottom", "box": [262, 912, 282, 948], "contrast": 90},
+    "copyright baseline": {"kind": "ink-bottom", "box": [300, 946, 480, 968], "contrast": 90},
+    "power baseline": {"kind": "ink-bottom", "box": [590, 915, 650, 968], "contrast": 90},
+    "toughness right": {"kind": "ink-right", "box": [620, 915, 664, 968], "contrast": 90}
+  },
+  "cards": [
+    {"render": "Bird", "scans": ["mpr/4"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "text box top": {"axis": "y", "band": [250, 520], "near": 736, "direction": "fall", "window": 4},
+      "text box bottom": {"axis": "y", "band": [200, 560], "near": 903, "direction": "fall", "window": 4},
+      "type left": {"kind": "ink-left", "box": [100, 692, 140, 732], "contrast": 90},
+      "panel left": {"axis": "x", "band": [780, 880], "near": 77, "direction": "fall", "window": 4, "anchor": true}
+    }},
+    {"render": "Spirit", "scans": ["mpr/5"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "text box top": {"axis": "y", "band": [250, 520], "near": 738, "direction": "fall", "window": 4},
+      "text box bottom": {"axis": "y", "band": [200, 560], "near": 903, "direction": "fall", "window": 4},
+      "type left": {"kind": "ink-left", "box": [100, 692, 140, 732], "contrast": 90}
+    }},
+    {"render": "Goblin Soldier", "scans": ["mpr/6"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "text box top": {"axis": "y", "band": [250, 520], "near": 738, "direction": "fall", "window": 4},
+      "text box bottom": {"axis": "y", "band": [200, 560], "near": 903, "direction": "fall", "window": 4},
+      "type left": {"kind": "ink-left", "box": [100, 692, 140, 732], "contrast": 90},
+      "artist baseline": {"kind": "ink-bottom", "box": [262, 912, 282, 948], "contrast": 90, "tolerance": 4.5, "why": "the text of the prints sits up to 5 px apart from card to card"}
+    }},
+    {"render": "Zombie", "scans": ["pr2/4"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "text box top": {"axis": "y", "band": [250, 520], "near": 728, "direction": "rise", "window": 4},
+      "text box bottom": {"axis": "y", "band": [200, 560], "near": 906, "direction": "fall", "window": 4}
+    }},
+    {"render": "Dragon", "scans": ["pr2/7"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "text box top": {"axis": "y", "band": [250, 520], "near": 739, "direction": "fall", "window": 4},
+      "text box bottom": {"axis": "y", "band": [200, 560], "near": 903, "direction": "fall", "window": 4},
+      "type left": {"kind": "ink-left", "box": [100, 692, 140, 732], "contrast": 90}
+    }},
+    {"render": "Bear", "scans": ["mpr/7"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "text box top": {"axis": "y", "band": [250, 520], "near": 727, "direction": "rise", "window": 4},
+      "type left": {"kind": "ink-left", "box": [100, 692, 140, 732], "contrast": 90},
+      "toughness right": {"kind": "ink-right", "box": [620, 915, 664, 968], "contrast": 90, "tolerance": 4.5, "why": "the text of the prints sits up to 5 px apart from card to card"}
+    }},
+    {"render": "Sliver", "scans": ["p03/3"], "landmarks": {
+      "art frame left": {"axis": "x", "band": [300, 560], "near": 76, "direction": "fall", "window": 4, "anchor": true},
+      "art frame bottom": {"axis": "y", "band": [200, 560], "near": 663, "direction": "fall", "window": 4, "anchor": true},
+      "type left": {"kind": "ink-left", "box": [100, 692, 140, 732], "contrast": 90},
+      "artist baseline": {"kind": "ink-bottom", "box": [262, 912, 282, 948], "contrast": 90, "tolerance": 4.5, "why": "the text of the prints sits up to 5 px apart from card to card"},
+      "copyright baseline": {"kind": "ink-bottom", "box": [300, 946, 480, 968], "contrast": 90, "tolerance": 4.5, "why": "the text of the prints sits up to 5 px apart from card to card"},
+      "toughness right": {"kind": "ink-right", "box": [620, 915, 664, 968], "contrast": 90, "tolerance": 4.5, "why": "the text of the prints sits up to 5 px apart from card to card"}
+    }}
+  ]
+}

@@ -5,7 +5,7 @@ import FooterColor from '../../ClassicFrame/src/mixins/FooterColor.js';
 import TitleColor from '../../ClassicFrame/src/mixins/TitleColor.js';
 
 const ART_SIZES = {
-    standard: { width: 286, height: 270 },
+    standard: { width: 288, height: 268 },
 };
 
 export default class TokenFrame extends GradientCardFrame.with(
@@ -27,6 +27,10 @@ export default class TokenFrame extends GradientCardFrame.with(
     }
 
     /* --- FRAME --- */
+    get frameExt() {
+        return '.webp';
+    }
+
     get frameSubfolder() {
         return 'token';
     }
@@ -59,5 +63,9 @@ export default class TokenFrame extends GradientCardFrame.with(
 
     get nameFontSizes() {
         return { matrix: 22.5, magicMedieval: 21.5, mplantin: 22.5 };
+    }
+
+    get typeFont() {
+        return { family: 'MPlantin', size: 17.1 };
     }
 }

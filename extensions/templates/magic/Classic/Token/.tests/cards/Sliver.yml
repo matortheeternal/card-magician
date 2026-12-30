@@ -1,0 +1,15 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  superType: Creature
+  subType: Sliver
+  rulesText: ''
+  flavorText: |-
+    Slivers don’t learn. They just know.
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Tony Szczudlo
+  collectorNumber: '3'
+  legalText: ™ & © 1993–2003 Wizards of the Coast, Inc.

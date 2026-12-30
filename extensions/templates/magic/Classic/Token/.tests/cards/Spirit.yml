@@ -1,0 +1,17 @@
+front:
+  template: magic/Classic/Token
+  name: TOKEN
+  colorOverride:
+  - w
+  superType: Creature
+  subType: Spirit
+  rulesText: 'Flying'
+  flavorText: |-
+    The joy of rebirth overshadows the sadness of death.
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: John Matson
+  collectorNumber: '5'
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.
