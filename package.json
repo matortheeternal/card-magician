@@ -45,7 +45,7 @@
     "server": "node server/main.js"
   },
   "dependencies": {
-    "@lattice-elements/lattice": "file:../lattice",
+    "@lattice-elements/lattice": "github:Lattice-Elements/lattice",
     "codejar": "^4.3.0",
     "d3-array": "^3.2.5",
     "d3-scale": "^4.0.3",
