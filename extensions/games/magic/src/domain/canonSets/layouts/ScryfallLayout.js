@@ -1,3 +1,5 @@
+import { wrapStockAbilityWordEmphasis } from '../../abilityWordEmphasis.js';
+
 const TYPE_LINE = /^(.*?)(?:\s+—\s+(.*))?$/;
 
 function definedFields(fields) {
@@ -30,7 +32,7 @@ export default class ScryfallLayout {
             manaCost: source.mana_cost ?? '',
             superType,
             subType: subType ?? '',
-            rulesText: source.oracle_text ?? '',
+            rulesText: wrapStockAbilityWordEmphasis(source.oracle_text ?? ''),
             power: source.power,
             toughness: source.toughness,
             loyalty: source.loyalty,

@@ -1,3 +1,5 @@
+import { wrapStockAbilityWordEmphasis } from '../../domain/abilityWordEmphasis.js';
+
 const FACE_SYMBOLS = {
     day: 'day',
     night: 'night',
@@ -49,6 +51,7 @@ function mapPart(fields, parseManaCost) {
     const part = splitTypeLine(fields.typeLine);
     if (present(fields.manaCost)) part.manaCost = parseManaCost(String(fields.manaCost));
     copyText(part, fields, PART_TEXT_KEYS);
+    if (part.rulesText) part.rulesText = wrapStockAbilityWordEmphasis(part.rulesText);
     if (part.power || part.toughness) part.showPT = true;
     return part;
 }

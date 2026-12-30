@@ -129,6 +129,23 @@ describe('Scryfall card conversion', () => {
         expect(result.color).toBe('w');
         expect(result.rarity).toBe('mythic');
     });
+
+    it('wraps Scryfall flavor words in underscores while keeping ability words plain',
+       () => {
+           const data = scryfallCardData({
+               layout: 'normal', rarity: 'rare',
+               ...face('Champion', '{2}{R}', 'Creature — Human', {
+                   oracle_text: 'Landfall — Draw a card.\n'
+                       + 'Mark of Chaos Ascendant — During your turn, you win.\n'
+                       + 'Ward — Pay 3 life.'
+               })
+           });
+           expect(data.front.rulesText).toBe(
+               'Landfall — Draw a card.\n'
+               + '_Mark of Chaos Ascendant_ — During your turn, you win.\n'
+               + 'Ward — Pay 3 life.'
+           );
+       });
 });
 
 describe('JSON file cache', () => {

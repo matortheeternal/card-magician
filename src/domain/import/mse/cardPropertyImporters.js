@@ -8,6 +8,12 @@ const L = localize('import-mse');
 const XML_TAG_PATTERN = /<[^>]*>/g;
 const DESIGNER_BRUSHES = ['mechanics', 'wide mechanics'];
 const SYMBOL_TAG_PATTERN = /<sym(?:-auto)?>([^<]+)<\/sym(?:-auto)?>/g;
+const ITALIC_TAG_PATTERN = new RegExp(
+    '<i(?:-(?:auto|flavor))?>([\\s\\S]*?)</i(?:-(?:auto|flavor))?>', 'g'
+);
+const BOLD_TAG_PATTERN = /<b>([\s\S]*?)<\/b>/g;
+const OUTER_SPACE_PATTERN = /^(\s*)([\s\S]*?)(\s*)$/;
+const FOLLOWING_DASH_PATTERN = /^\s*[—-]\s/;
 const ANGLED_APOSTROPHE_PATTERN = /[\u2018\u2019]/g;
 
 /**
@@ -29,8 +35,39 @@ function convertSymbols(str) {
     }).replaceAll('–', '-');
 }
 
+function isParenthesized(text, core, offset, fullMatch) {
+    if (core.startsWith('(') && core.endsWith(')')) return true;
+    const before = text.slice(0, offset);
+    const after = text.slice(offset + fullMatch.length);
+    return before.endsWith('(') && after.startsWith(')');
+}
+
+function isAutoAbilityWord(core, text, offset, fullMatch) {
+    const after = stripTags(text.slice(offset + fullMatch.length));
+    if (!FOLLOWING_DASH_PATTERN.test(after)) return false;
+    return Boolean(window.activeGame?.oracleAssistance?.isAbilityWord?.(core));
+}
+
+function wrapFormattedSpan(inner, marker, skip = () => false) {
+    const plain = stripTags(inner);
+    const [, leading, core, trailing] = plain.match(OUTER_SPACE_PATTERN);
+    if (!core || skip(core)) return plain;
+    return `${leading}${marker}${core}${marker}${trailing}`;
+}
+
+function convertFormattingTags(str) {
+    if (!str) return '';
+    return str
+        .replaceAll(ITALIC_TAG_PATTERN, (match, inner, offset, source) =>
+            wrapFormattedSpan(inner, '_', core =>
+                isParenthesized(source, core, offset, match)
+                || isAutoAbilityWord(core, source, offset, match)))
+        .replaceAll(BOLD_TAG_PATTERN, (match, inner) =>
+            wrapFormattedSpan(inner, '*'));
+}
+
 export function convertRulesText(value) {
-    return stripTags(convertSymbols(value));
+    return stripTags(convertFormattingTags(convertSymbols(value)));
 }
 
 const colorSymbols = {
@@ -69,7 +106,7 @@ export function combineLevelText(mseCard) {
     const text = [];
     for (const key of levelKeys) {
         if (!Object.hasOwn(mseCard, key)) break;
-        const value = stripTags(convertSymbols(mseCard[key]));
+        const value = convertRulesText(mseCard[key]);
         text.push(value);
     }
     return text;

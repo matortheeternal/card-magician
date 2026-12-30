@@ -136,6 +136,18 @@ describe('card image records', () => {
         expect(front.rarity).toBeUndefined();
     });
 
+    it('wraps flavor words in imported card image rules text', () => {
+        const rulesText = 'Landfall — Draw a card.\n'
+            + 'Plot Armor — Prevent all damage.\n'
+            + 'Ward — Pay 2 life.';
+        const { front } = mapOne(record('Hero', { fields: { rulesText } }));
+        expect(front.rulesText).toBe(
+            'Landfall — Draw a card.\n'
+            + '_Plot Armor_ — Prevent all damage.\n'
+            + 'Ward — Pay 2 life.'
+        );
+    });
+
     it('skips unreadable images and lists cards to check', () => {
         const records = [
             { image: '/cards/blank.png', error: 'not a card' },
