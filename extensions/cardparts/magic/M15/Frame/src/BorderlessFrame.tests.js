@@ -2,30 +2,17 @@ function makeContext(urls) {
     const publish = image => ({
         publish: async () => (typeof image === 'string' ? image : '')
     });
-    const record = value => {
-        if (typeof value === 'string') urls.push(value);
+    const record = (...values) => {
+        for (const value of values)
+            if (typeof value === 'string') urls.push(value);
     };
+    const track = (...values) => { record(...values); return publish(values[0]); };
     return {
-        maskImage(image, mask) {
-            record(image);
-            record(mask);
-            return publish(image);
-        },
-        maskColor(mask) {
-            record(mask);
-            return publish(mask);
-        },
-        maskedBlend(base, overlay, mask) {
-            record(base);
-            record(overlay);
-            record(mask);
-            return publish(base);
-        },
-        linearBlend(first, second) {
-            record(first);
-            record(second);
-            return publish(first);
-        },
+        maskImage: (image, mask) => track(image, mask),
+        maskColor: mask => track(mask),
+        maskedBlend: (base, overlay, mask) => track(base, overlay, mask),
+        linearBlend: (first, second) => track(first, second),
+        combineBlend: (first, second) => track(first, second),
     };
 }
 
@@ -152,11 +139,26 @@ describe('BorderlessFrame', () => {
         expect(BorderlessDarkFrame.matches(makeCard())).toBeFalse();
     });
 
-    it('always uses the borderless art size', () => {
-        for (const artSize of ['standard', 'puma', 'clearTops', 'spacecraft', 'mutate']) {
-            const frame = new BorderlessDarkFrame(makeCard({ artSize }), makeContext([]));
-            expect(frame.artSize).toBe('borderless');
-        }
+    it('accepts frameless and falls back to borderless for other sizes', () => {
+        const sizeOf = artSize =>
+            new BorderlessDarkFrame(makeCard({ artSize }), {}).artSize;
+        expect(sizeOf('frameless')).toBe('frameless');
+        for (const artSize of ['standard', 'puma', 'clearTops', 'spacecraft', 'mutate'])
+            expect(sizeOf(artSize)).toBe('borderless');
+    });
+
+    it('adds top and side borders on frameless cards, shaped for a crown', async () => {
+        const plain = await resolveFrameAssets(BorderlessDarkFrame, {
+            artSize: 'frameless', resolvedStamp: { backing: 'round' },
+        });
+        expect(hasAsset(plain.urls, '/mask/border/borderless_round.webp')).toBeTrue();
+        expect(hasAsset(plain.urls, '/mask/border/frameless_sides.webp')).toBeTrue();
+        const crowned = await resolveFrameAssets(BorderlessTintedFrame, {
+            ...legendaryFront, artSize: 'frameless',
+        });
+        const crownMask = '/mask/border/frameless_sides_crown.webp';
+        expect(hasAsset(crowned.urls, '/mask/border/borderless_notched.webp')).toBeTrue();
+        expect(hasAsset(crowned.urls, crownMask)).toBeTrue();
     });
 
     it('draws frame and border in the shape of the stamp', async () => {

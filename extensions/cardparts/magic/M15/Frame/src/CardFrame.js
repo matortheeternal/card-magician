@@ -49,9 +49,13 @@ export default class CardFrame {
         return ART_SIZES;
     }
 
+    get defaultArtSize() {
+        return 'standard';
+    }
+
     get artSize() {
         if (Object.hasOwn(this.artSizes, this.card.artSize)) return this.card.artSize;
-        return 'standard';
+        return this.defaultArtSize;
     }
 
     get artSizeSettings() {

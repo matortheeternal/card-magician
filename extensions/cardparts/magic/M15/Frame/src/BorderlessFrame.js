@@ -23,10 +23,13 @@ export default class BorderlessFrame extends CardFrame.with(
     PT,
 ) {
     get artSizes() {
-        return { borderless: ART_SIZES.borderless };
+        return {
+            borderless: ART_SIZES.borderless,
+            frameless: ART_SIZES.frameless,
+        };
     }
 
-    get artSize() {
+    get defaultArtSize() {
         return 'borderless';
     }
 
@@ -77,6 +80,21 @@ export default class BorderlessFrame extends CardFrame.with(
 
     get borderMaskFilename() {
         return `${this.shapedName('borderless')}.webp`;
+    }
+
+    get framelessBorderMaskUrl() {
+        const suffix = this.showCrown ? '_crown' : '';
+        const path = `${this.borderMaskFolder}/frameless_sides${suffix}.webp`;
+        return this.resolveAssetPath(path);
+    }
+
+    get borderMask() {
+        if (this.artSize !== 'frameless') return super.borderMask;
+        return this.ctx.combineBlend(
+            this.borderMaskUrl,
+            this.framelessBorderMaskUrl,
+            'lighten'
+        );
     }
 
     /* --- FRAME --- */

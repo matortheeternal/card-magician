@@ -14,6 +14,10 @@ const BorderMixin = {
         return this.resolveAssetPath(borderMaskPath);
     },
 
+    get borderMask() {
+        return this.borderMaskUrl;
+    },
+
     get borderCutMasks() {
         if (!this.hasNotchedFrame) return [];
         return [this.resolveAssetPath('mask/border cut/notched.webp')];
@@ -21,7 +25,7 @@ const BorderMixin = {
 
     async resolveBorder(card) {
         const borderColor = activeGame.borderColors.colorFor(card.resolved.borderColor);
-        const maskedImg = this.ctx.maskColor(this.borderMaskUrl, borderColor);
+        const maskedImg = this.ctx.maskColor(this.borderMask, borderColor);
         const image = this.applyMasks(maskedImg, this.borderCutMasks);
         return this.background('border', image);
     },
