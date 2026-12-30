@@ -137,7 +137,7 @@
         background-size: 100% 100%;
         padding: 0 4px 2px;
         font-family: 'ModMatrix', serif;
-        font-size: 18.5px;
+        font-size: 18.25px;
     }
 
     footer {
@@ -154,5 +154,63 @@
     module-container[module="Footer"][render="renderLegal"] {
         width: 175px;
         margin: -6px 0 0 8px;
+    }
+}
+
+.frame-classic {
+    .split-top, .split-bottom {
+        height: 232px;
+        margin: 5px 0 0 3.5px;
+    }
+
+    .split-bottom {
+        margin-top: 19px;
+    }
+
+    .inner-card module-container[module="Art"] {
+        margin: 4px 21.5px 5px 20.5px;
+    }
+
+    .header {
+        margin: 3px 6px 0 18px;
+    }
+
+    module-container[module="Name"] {
+        margin-top: -1px;
+        margin-bottom: -2px;
+    }
+
+    .type-line {
+        margin-right: 16px;
+        margin-left: 15.5px;
+    }
+
+    module-container[module="Type"] {
+        margin-top: -1px;
+        margin-bottom: 1px;
+    }
+
+    module-container[module="Rarity"] {
+        margin-top: -2px;
+    }
+
+    .inner-card module-container[module="Text"] {
+        margin-right: 19px;
+        padding-right: 0;
+    }
+
+    .text {
+        color: black;
+        font-size: 18.25px;
+    }
+
+    module-container[module="Footer"][render="renderInfo"] {
+        margin: -1px 1px 1px -1px;
+    }
+
+    module-container[module="Footer"][render="renderLegal"] {
+        margin-top: -0.75px;
+        margin-bottom: -1.25px;
+        font-size: 8.45px;
     }
 }

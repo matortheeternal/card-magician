@@ -2,7 +2,7 @@ import SplitCardFrame from './SplitCardFrame.js';
 import ClassicSplitHalf from './ClassicSplitHalf.js';
 
 const ART_SIZES = {
-    standard: { width: 394, height: 130 },
+    standard: { width: 380, height: 128 },
 };
 
 export default class ClassicSplitFrame extends SplitCardFrame {
@@ -20,5 +20,10 @@ export default class ClassicSplitFrame extends SplitCardFrame {
 
     get halfFrameClass() {
         return ClassicSplitHalf;
+    }
+
+    /* --- BORDER --- */
+    get borderMaskFilename() {
+        return 'classic_split.webp';
     }
 }

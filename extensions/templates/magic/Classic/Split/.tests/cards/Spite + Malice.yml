@@ -1,0 +1,24 @@
+front:
+  template: magic/Classic/Split
+  rarity: uncommon
+  illustrator: David Martin
+  collectorNumber: 293/350
+  legalText: © 1993–2000 Wizards of the Coast, Inc.
+  bottom:
+    name: Spite
+    manaCost:
+      __type: ManaCost
+      symbols: 3U
+    superType: Instant
+    subType: ''
+    rulesText: |-
+      Counter target noncreature spell.
+  top:
+    name: Malice
+    manaCost:
+      __type: ManaCost
+      symbols: 3B
+    superType: Instant
+    subType: ''
+    rulesText: |-
+      Destroy target nonblack creature. It can't be regenerated.

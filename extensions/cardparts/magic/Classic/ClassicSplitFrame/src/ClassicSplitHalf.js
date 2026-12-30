@@ -12,6 +12,15 @@ export default class ClassicSplitHalf extends GradientCardFrame.with(
         return 'classic';
     }
 
+    get frameExt() {
+        return '.webp';
+    }
+
+    /* --- TYPOGRAPHY --- */
+    get typeFont() {
+        return { family: 'MPlantin', size: 16.75 };
+    }
+
     /* --- LANDS --- */
     get landTrimMaskUrl() {
         return `${this.frameBlendMaskFolder}/blend_land.webp`;

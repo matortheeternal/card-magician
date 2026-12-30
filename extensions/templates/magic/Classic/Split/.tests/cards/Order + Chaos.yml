@@ -1,0 +1,24 @@
+front:
+  template: magic/Classic/Split
+  rarity: uncommon
+  illustrator: Greg & Tim Hildebrandt
+  collectorNumber: 132/143
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.
+  bottom:
+    name: Order
+    manaCost:
+      __type: ManaCost
+      symbols: 3W
+    superType: Instant
+    subType: ''
+    rulesText: |-
+      Remove target attacking creature from the game.
+  top:
+    name: Chaos
+    manaCost:
+      __type: ManaCost
+      symbols: 2R
+    superType: Instant
+    subType: ''
+    rulesText: |-
+      Creatures can't block this turn.

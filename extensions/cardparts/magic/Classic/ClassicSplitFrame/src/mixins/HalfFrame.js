@@ -13,7 +13,7 @@ const HalfFrameMixin = {
 
     async resolveHalfFrame(card) {
         const image = this.coloredBlend(this.frameFolder, card, {
-            ext: '.jpg',
+            ext: this.frameExt,
             blendMaskFolder: this.frameBlendMaskFolder,
             hasLandTemplates: true
         });

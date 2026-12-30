@@ -1,0 +1,24 @@
+front:
+  template: magic/Classic/Split
+  rarity: uncommon
+  illustrator: Anthony S. Waters
+  collectorNumber: 130/143
+  legalText: ™ & © 1993–2001 Wizards of the Coast, Inc.
+  bottom:
+    name: Life
+    manaCost:
+      __type: ManaCost
+      symbols: G
+    superType: Sorcery
+    subType: ''
+    rulesText: |-
+      Until end of turn, all lands you control are 1/1 creatures that are still lands.
+  top:
+    name: Death
+    manaCost:
+      __type: ManaCost
+      symbols: 1B
+    superType: Sorcery
+    subType: ''
+    rulesText: |-
+      Return target creature card from your graveyard to play. You lose life equal to its converted mana cost.
