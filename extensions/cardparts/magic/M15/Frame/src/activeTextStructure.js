@@ -3,6 +3,7 @@ function fallbackTextStructure(card) {
     if (activeGame?.textStructures?.matchStatBox?.(card.rulesText ?? ''))
         return 'statBox';
     if (card.hasLevels?.()) return 'leveler';
+    if (card.hasD20?.()) return 'd20';
     if (card.isStation?.()) return 'station';
     return 'none';
 }

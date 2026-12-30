@@ -1,6 +1,7 @@
 import { initializeCardFace } from './initializeCardFace.js';
 import {
     matchForcedLevels, matchForcedStation, matchForcedStatBox,
+    matchD20, matchForcedD20, hasD20Rows, parseD20Rows,
     computeAutoTextStructure, resolveActiveTextStructure
 } from './textStructures.js';
 
@@ -89,5 +90,47 @@ describe('Forced text structures', () => {
         face.textStructure = 'auto';
         face.mutateStyle = 'disabled';
         expect(resolveActiveTextStructure(face)).toBe('none');
+    });
+
+    it('matches and parses d20 tables without colliding with station', () => {
+        const scryfallText = [
+            'Flying',
+            'When this creature enters, roll a d20.',
+            '1—9 | Scry 1.',
+            '10—19 | Scry 2.',
+            '20 | Scry 3.'
+        ].join('\n');
+        expect(hasD20Rows(scryfallText)).toBeTrue();
+        const block = '1-9 | Scry 1.\n10—19 | Scry 2.\n20 | Scry 3.';
+        const match = matchD20(block);
+        expect(match[0]).toBe(block);
+        expect(parseD20Rows(match[0])).toEqual([
+            { range: '1-9', content: 'Scry 1.' },
+            { range: '10—19', content: 'Scry 2.' },
+            { range: '20', content: 'Scry 3.' }
+        ]);
+
+        const plusTail = '1-2 | Gain 1 life.\n3-5 | Draw a card.\n6+ | Draw two cards.';
+        expect(matchD20(plusTail)[0]).toBe(plusTail);
+
+        const stationText = 'Station\n3+ | Flying\n8+ | Vigilance';
+        expect(hasD20Rows(stationText)).toBeFalse();
+        expect(matchD20('3+ | Flying')).toBeNull();
+
+        const face = { rulesText: scryfallText, textStructure: 'auto' };
+        initializeCardFace(face);
+        expect(computeAutoTextStructure(face)).toBe('d20');
+        expect(resolveActiveTextStructure(face)).toBe('d20');
+
+        face.rulesText = stationText;
+        expect(computeAutoTextStructure(face)).toBe('station');
+
+        face.rulesText = 'Flip a coin.\nHeads | Draw a card.\nTails | Lose 1 life.';
+        expect(resolveActiveTextStructure(face)).toBe('none');
+        face.textStructure = 'd20';
+        expect(resolveActiveTextStructure(face)).toBe('d20');
+        expect(matchForcedD20('Heads | Draw a card.\nTails | Lose 1 life.')[0]).toBe(
+            'Heads | Draw a card.\nTails | Lose 1 life.'
+        );
     });
 });

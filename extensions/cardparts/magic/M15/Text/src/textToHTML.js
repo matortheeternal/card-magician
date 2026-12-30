@@ -134,10 +134,16 @@ export default function textToHTML(text, card, {
         return convertText(str, tokenConverters, { state: {}, card, outputSymbols });
     };
 
+    const convertLine = str => {
+        if (!str || !str.length) return '';
+        return convertInline(rewriteLine(str, lineConverters));
+    };
+
     const options = {
         state: {},
         convertParagraphs,
         convertInline,
+        convertLine,
         card,
         outputSymbols,
         lineConverters,

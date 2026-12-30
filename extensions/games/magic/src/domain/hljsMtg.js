@@ -8,8 +8,10 @@ const LEVEL_HEADER_PATTERN = /^LEVEL (?:\d+\+|\d+-\d+)\n[^\/\n]+\/[^\/\n]+\n/;
 const NEXT_LEVEL_PATTERN = /(?=^LEVEL)/;
 const CLASS_LEVEL_HEADER_PATTERN = /^(?:[^\n:]+:\s*Level\s+\d+|:\s*[^\n]+)\n/i;
 const STATION_HEADER_PATTERN = /^\d+\+ \| /;
+const D20_HEADER_PATTERN = /^\d+(?:[-\u2013\u2014]\d+)?\s*\|\s*/;
+const ABILITY_WORD_PREFIX = '(?:[-*\u2022] |\\d+(?:[-\\u2013\\u2014]\\d+|\\+)? \\| )?';
 const ABILITY_WORD_PATTERN = new RegExp(
-    `(?<=^(?:[-*\u2022] |\\d+\\+ \\| )?)${abilityWordLabelSource}(?= [—-] )`, 'u'
+    `(?<=^${ABILITY_WORD_PREFIX})${abilityWordLabelSource}(?= [—-] )`, 'u'
 );
 
 const REGEX_SPECIAL = /[.*+?^${}()|[\]\\]/g;
@@ -88,6 +90,7 @@ export default function mtg(customNames = [], isKeyword = () => false) {
     );
     const classBlockRule = blockRule(CLASS_LEVEL_HEADER_PATTERN);
     const stationBlockRule = blockRule(STATION_HEADER_PATTERN);
+    const d20BlockRule = blockRule(D20_HEADER_PATTERN);
     const sagaBlockRule = blockRule(
         new RegExp(`^(${CHAPTERS})(?:, (${CHAPTERS}))* [—-] `)
     );
@@ -101,6 +104,7 @@ export default function mtg(customNames = [], isKeyword = () => false) {
             levelBlockRule,
             classBlockRule,
             stationBlockRule,
+            d20BlockRule,
             sagaBlockRule,
             symbolRule,
             abilityWordRule,

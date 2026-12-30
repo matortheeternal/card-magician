@@ -1,0 +1,38 @@
+:host {
+    --d20-stripe-bg: rgba(0, 0, 0, 0.17);
+}
+
+.d20-table {
+    margin-top: 0.25em;
+}
+
+.d20-table:first-child {
+    margin-top: 0;
+}
+
+p:has(+ .d20-table) {
+    margin-bottom: 0.25em;
+}
+
+.d20-table + p {
+    margin-top: 0.35em;
+}
+
+.d20-row {
+    padding: 0.16em 3px;
+    margin: 0 -3px;
+}
+
+.d20-row.d20-stripe {
+    background: var(--d20-stripe-bg);
+}
+
+.d20-range {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.d20-divider {
+    display: inline-block;
+    margin: 0 0.1em;
+}

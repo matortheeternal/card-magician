@@ -68,6 +68,12 @@ const station = structureCommand(
     'First station ability.'
 );
 
+const d20 = structureCommand(
+    'd20', () => L`Roll table`,
+    'Roll a d20.\n1—9 | First result.\n10—19 | Second result.\n20 | Third result.',
+    'First result.'
+);
+
 function customColorCommand({ id, name }) {
     return symbolCommand(id, () => L`Insert ${name} mana`);
 }
@@ -142,7 +148,7 @@ export const rulesTextToolbar = {
         return extra();
     },
     reminders: true,
-    structures: [modalList('\n'), leveler, station]
+    structures: [modalList('\n'), leveler, station, d20]
 };
 
 export const mechanicRulesTextToolbar = {

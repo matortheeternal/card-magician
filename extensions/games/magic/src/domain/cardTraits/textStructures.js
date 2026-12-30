@@ -172,21 +172,60 @@ export function matchAbilityWord(text = '', isKeyword = () => false) {
     return match;
 }
 
+const d20RangeExpr = /\d+(?:[-\u2013\u2014]\d+)?/;
+const d20NextRangeExpr = /\d+(?:[-\u2013\u2014]\d+|\+)?/;
+const d20BlockExpr = new RegExp(
+    `^${d20RangeExpr.source}\\s*\\|\\s*.+(?:\\n${d20NextRangeExpr.source}\\s*\\|\\s*.+)*`
+);
+const d20AnywhereExpr = new RegExp(`^${d20RangeExpr.source}\\s*\\|\\s*.+`, 'm');
+const forcedD20BlockExpr = /^[^|\n]+?\s*\|\s*.+(?:\n[^|\n]+?\s*\|\s*.+)*/;
+const forcedD20AnywhereExpr = /^[^|\n]+?\s*\|\s*.+/m;
+const d20RowExpr = /^([^|\n]+?)\s*\|\s*(.+)$/gm;
+
+export function matchD20(text = '') {
+    return text.match(d20BlockExpr);
+}
+
+export function matchForcedD20(text = '') {
+    return text.match(forcedD20BlockExpr);
+}
+
+export function hasD20Rows(text = '') {
+    return d20AnywhereExpr.test(text);
+}
+
+export function parseD20Rows(str) {
+    const rows = [];
+    for (const match of str.matchAll(d20RowExpr))
+        rows.push({ range: match[1].trim(), content: match[2].trim() });
+    return rows;
+}
+
 const FORCED_STRUCTURE_MATCHERS = {
     mutate: () => true,
     statBox: text => Boolean(matchStatBox(text) || matchForcedStatBox(text)),
     leveler: text => Boolean(matchLevels(text) || matchForcedLevels(text)),
+    d20: text => forcedD20AnywhereExpr.test(text),
     station: text => Boolean(matchStation(text) || matchForcedStation(text)),
 };
 
+function isAutoMutate(card) {
+    if (card.mutateStyle === 'standard') return true;
+    return card.mutateStyle !== 'disabled'
+        && Boolean(card.isMutate?.() || card.isPathbound?.());
+}
+
+const AUTO_STRUCTURE_RULES = [
+    ['mutate', isAutoMutate],
+    ['statBox', card => Boolean(card.hasStatBox?.())],
+    ['leveler', card => Boolean(card.hasLevels?.())],
+    ['d20', card => Boolean(card.hasD20?.())],
+    ['station', card => Boolean(card.isStation?.())],
+];
+
 export function computeAutoTextStructure(card) {
-    if (card.mutateStyle === 'standard') return 'mutate';
-    if (card.mutateStyle !== 'disabled' && (card.isMutate?.() || card.isPathbound?.()))
-        return 'mutate';
-    if (card.hasStatBox?.()) return 'statBox';
-    if (card.hasLevels?.()) return 'leveler';
-    if (card.isStation?.()) return 'station';
-    return 'none';
+    const match = AUTO_STRUCTURE_RULES.find(([, matches]) => matches(card));
+    return match ? match[0] : 'none';
 }
 
 export function resolveActiveTextStructure(card) {

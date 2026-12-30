@@ -1,6 +1,6 @@
 import {
     matchLevels, matchStation, matchChoices, matchMutate, matchPrototype,
-    matchStatBox
+    matchStatBox, hasD20Rows
 } from './textStructures.js';
 
 const COMPANION_PATTERN = /^companion\b/i;
@@ -51,6 +51,10 @@ export function hasLevels(face) {
 
 export function isStation(face) {
     return Boolean(matchStation(face.rulesText ?? ''));
+}
+
+export function hasD20(face) {
+    return hasD20Rows(face.rulesText ?? '');
 }
 
 export function hasChoices(face) {

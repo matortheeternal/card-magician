@@ -1,3 +1,7 @@
+:host > div {
+    --d20-stripe-bg: rgba(0, 0, 0, 0.17);
+}
+
 module-container[module="Frame"] {
     position: absolute;
     inset: 0;

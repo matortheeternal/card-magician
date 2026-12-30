@@ -3,6 +3,7 @@ import { StationConverter } from './src/StationConverter.js';
 import { MutateConverter } from './src/MutateConverter.js';
 import statBoxConverters from './src/statBox/statBoxConverters.js';
 import { LevelConverter } from './src/LevelConverter.js';
+import { D20Converter } from './src/D20Converter.js';
 import { ListConverter } from './src/ListConverter.js';
 import { AbilityWordConverter } from './src/AbilityWordConverter.js';
 import { rulesTextToolbar } from './src/rulesTextToolbar.js';
@@ -32,6 +33,7 @@ const STRUCTURE_CONVERTERS = {
     mutate: [MutateConverter],
     statBox: statBoxConverters,
     leveler: [LevelConverter],
+    d20: [D20Converter],
     station: [StationConverter],
 };
 
@@ -94,6 +96,7 @@ export default class TextModule extends CardMagicianModule {
                     { id: 'mutate', name: L`Mutate` },
                     { id: 'statBox', name: L`Stat Box` },
                     { id: 'leveler', name: L`Leveler` },
+                    { id: 'd20', name: L`Roll Table` },
                     { id: 'station', name: L`Station` },
                 ]
             }
