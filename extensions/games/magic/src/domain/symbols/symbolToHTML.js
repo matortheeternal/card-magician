@@ -1,7 +1,10 @@
 import { colorKeys } from '../colors/colorOrder.js';
-import { energySvg } from './art/energySvg.js';
+import { inlineSymbols } from './art/inlineSymbols.js';
+import { loyaltyShieldSvg } from './art/loyaltyShieldSvg.js';
 
-const rawSymbolTypes = ['typedMana', 'tap', 'untap', 'energy'];
+const rawSymbolTypes = [
+    'typedMana', 'tap', 'untap', 'energy', 'ticket', 'pawprint', 'phyrexian'
+];
 
 export function getKey(sym) {
     const order = [...colorKeys(), 'c'];
@@ -86,10 +89,18 @@ function circleWithText(ctx, sym, size) {
     return symbolAbbr(circleUrl, sym.raw.toUpperCase());
 }
 
+const LOYALTY_SHIELD_STYLE = 'width: 1.55em; height: 0.95em;';
+
+export function loyaltyShieldToHTML(cost) {
+    return `<abbr class="sym loyalty-shield" style="${LOYALTY_SHIELD_STYLE}">`
+        + `${loyaltyShieldSvg(cost)}</abbr>`;
+}
+
 export function symbolToHTML(ctx, sym, size) {
     const artwork = ctx.customManaSymbols.artwork(sym, size);
     if (artwork) return symbolAbbr(artwork.url, '', artwork.oversized);
-    if (sym.type === 'energy') return `<abbr class="sym">${energySvg}</abbr>`;
+    const inlineSvg = inlineSymbols[sym.type];
+    if (inlineSvg) return `<abbr class="sym">${inlineSvg}</abbr>`;
     const adapter = imagePathAdapters.find(adapter => adapter.match(sym));
     if (!adapter && sym.raw.length > 1)
         return noSymbol(sym);

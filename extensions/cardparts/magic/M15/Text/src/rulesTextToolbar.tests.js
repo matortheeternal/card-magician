@@ -31,5 +31,8 @@ describe('rules text toolbar', () => {
         expect(extra).toContain('{H/O}');
         expect(extra).toContain('{2/O}');
         expect(extra).toContain('{C/O}');
+        expect(extra).toContain('{TK}');
+        expect(extra).toContain('{P}');
+        expect(extra).toContain('{H}');
     });
 });

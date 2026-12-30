@@ -1,7 +1,7 @@
 import { ActivationCost, ManaCost } from 'mana-scribe';
 import ColorIdentity from '../ColorIdentity.js';
 import { getCardFaces } from '../cardModels.js';
-import { getKey, symbolToHTML } from './symbolToHTML.js';
+import { getKey, loyaltyShieldToHTML, symbolToHTML } from './symbolToHTML.js';
 
 function colorProfile(face) {
     const manaCost = ManaCost.parse(face.manaCost?.toString(true) ?? '');
@@ -31,7 +31,10 @@ export default class MagicSymbols {
     }
 
     initializeCardFace(face) {
-        const methods = ['parseSymbols', 'symbolsToHTML', 'resolveColorSymbolIcon'];
+        const methods = [
+            'parseSymbols', 'symbolsToHTML', 'loyaltyShieldToHTML',
+            'resolveColorSymbolIcon'
+        ];
         for (const name of methods) {
             Object.defineProperty(face, name, {
                 value: this[name].bind(this),
@@ -49,6 +52,10 @@ export default class MagicSymbols {
     symbolsToHTML(symbols, useTall = false) {
         const size = useTall ? 'tall' : 'flat';
         return symbols.map(sym => symbolToHTML(this.game, sym, size)).join('');
+    }
+
+    loyaltyShieldToHTML(cost) {
+        return loyaltyShieldToHTML(cost);
     }
 
     cardColorIcons(card) {

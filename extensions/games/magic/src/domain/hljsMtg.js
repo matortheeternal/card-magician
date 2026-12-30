@@ -3,7 +3,7 @@ import { abilityWordLabelSource } from './cardTraits/textStructures.js';
 import { CHAPTERS, MACROS } from './hljsConstants.js';
 import unrecognizedRanges from './unrecognizedRanges.js';
 
-const MANA_SYMBOL_PATTERN = /\{[^}]+\}/;
+const MANA_SYMBOL_PATTERN = /\{[^}]+\}|\[(?:0|[+−-](?:\d+|[Xx]))\]/;
 const LEVEL_HEADER_PATTERN = /^LEVEL (?:\d+\+|\d+-\d+)\n[^\/\n]+\/[^\/\n]+\n/;
 const NEXT_LEVEL_PATTERN = /(?=^LEVEL)/;
 const CLASS_LEVEL_HEADER_PATTERN = /^(?:[^\n:]+:\s*Level\s+\d+|:\s*[^\n]+)\n/i;

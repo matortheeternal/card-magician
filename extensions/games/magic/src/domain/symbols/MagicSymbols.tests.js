@@ -57,11 +57,25 @@ describe('Magic game symbols', () => {
         }
     });
 
-    it('renders energy symbols as inline currentColor SVG', () => {
-        const html = symbols.symbolsToHTML(symbols.parseSymbols('{E}'));
-        expect(html).toContain('<abbr class="sym"><svg ');
-        expect(html).toContain('fill="currentColor"');
-        expect(html).not.toContain('background-image:');
+    it('renders energy, ticket, pawprint, and phyrexian as currentColor SVGs', () => {
+        for (const text of ['{E}', '{TK}', '{P}', '{H}']) {
+            const html = symbols.symbolsToHTML(symbols.parseSymbols(text));
+            expect(html).withContext(text).toContain('<abbr class="sym"><svg ');
+            expect(html).withContext(text).toContain('fill="currentColor"');
+            expect(html).withContext(text).not.toContain('background-image:');
+            expect(html).withContext(text).not.toContain('<circle');
+        }
+    });
+
+    it('renders planeswalker loyalty shields as inline currentColor SVGs', () => {
+        for (const [cost, label] of [
+            ['+3', '+3'], ['0', '0'], ['-12', '−12'], ['-x', '−X']
+        ]) {
+            const html = symbols.loyaltyShieldToHTML(cost);
+            expect(html).withContext(cost).toContain('class="sym loyalty-shield"');
+            expect(html).withContext(cost).toContain('fill="currentColor"');
+            expect(html).withContext(cost).toContain(`>${label}</text>`);
+        }
     });
 
     it('preserves the circle fallback for single-character symbols', () => {

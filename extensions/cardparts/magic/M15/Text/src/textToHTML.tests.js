@@ -11,7 +11,8 @@ describe('textToHTML', () => {
         symbolOrder: 'standard',
         getLegendName: () => 'Test',
         parseSymbols: str => str.match(/\{[^{}]+\}/g) || [],
-        symbolsToHTML: symbols => symbols.map(s => `<i class="ms">${s}</i>`).join('')
+        symbolsToHTML: symbols => symbols.map(s => `<i class="ms">${s}</i>`).join(''),
+        loyaltyShieldToHTML: cost => `<i class="loyalty">[${cost}]</i>`
     };
 
     const render = text => textToHTML(text, card);
@@ -217,6 +218,37 @@ describe('textToHTML', () => {
             );
             expect(html).toBe(
                 '<p><i class="aw">Urza’s Sight</i> — “Draw a card.”</p>'
+            );
+        });
+    });
+
+    describe('planeswalker loyalty shields', () => {
+        it('renders inline loyalty shields and preserves surrounding punctuation', () => {
+            const text = 'Planeswalkers you control have "[0]: Proliferate" '
+                + 'and "[-12]: Win."';
+            expect(render(text))
+                .toBe(
+                    '<p>Planeswalkers you control have '
+                    + '<span class="symbol-block">“<i class="loyalty">[0]</i>:</span> '
+                    + 'Proliferate” and '
+                    + '<span class="symbol-block">“<i class="loyalty">[-12]</i>:</span> '
+                    + 'Win.”</p>'
+                );
+            expect(render('Cost an additional [+3] to activate.')).toBe(
+                '<p>Cost an additional '
+                + '<span class="symbol-block"><i class="loyalty">[+3]</i></span> '
+                + 'to activate.</p>'
+            );
+            expect(render('Pay [-X] or [+1]{T}.')).toBe(
+                '<p>Pay <span class="symbol-block"><i class="loyalty">[-X]</i></span> '
+                + 'or <span class="symbol-block"><i class="loyalty">[+1]</i></span>'
+                + '<span class="symbol-block"><i class="ms">{T}</i>.</span></p>'
+            );
+        });
+
+        it('leaves non-loyalty bracketed text unchanged', () => {
+            expect(render('Choose [any] or [3] cards.')).toBe(
+                '<p>Choose [any] or [3] cards.</p>'
             );
         });
     });

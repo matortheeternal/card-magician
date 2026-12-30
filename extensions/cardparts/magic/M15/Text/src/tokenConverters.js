@@ -1,9 +1,10 @@
 const WHITESPACE_PATTERN = /^\s+/;
-const SYMBOL_RUN_PATTERN = /^([^ {_*]+)?((?:{[^{}]+})+)([^ {)_*]+)?/;
+const SYMBOL_RUN_PATTERN = /^([^ {_*]+)?((?:{[^{}]+})+)([^ {[)_*]+)?/;
+const LOYALTY_SHIELD_PATTERN = /^([^ {[_*]+)?\[((?:0|[+−-](?:\d+|[Xx])))\]([^ {[)_*]+)?/;
 const LEGEND_NAME_PATTERN = /^(LEGENDNAME|@)/;
 const CARD_NAME_PATTERN = /^(CARDNAME|~)/;
 const HTML_TAG_PATTERN = /^<\/?[a-z][^>]*>/i;
-const TEXT_RUN_PATTERN = /^[^\s{)*_”<]+/;
+const TEXT_RUN_PATTERN = /^[^\s{[)*_”<]+/;
 
 function escapeHTML(str) {
     return str
@@ -72,6 +73,27 @@ export const HtmlTagConverter = {
     }
 };
 
+function wrapSymbolBlock(prefixText, body, suffixText, state) {
+    const prefix = prefixText
+        ? activeGame.convertQuotesWithState(prefixText, state?.prevChar).text
+        : '';
+    const suffix = activeGame.convertQuotesWithState(suffixText || '', '#');
+    if (state) state.prevChar = suffix.prevChar;
+    return `<span class="symbol-block">${prefix}${body}${suffix.text}</span>`;
+}
+
+export const LoyaltyShieldConverter = {
+    match(str) {
+        return str.match(LOYALTY_SHIELD_PATTERN);
+    },
+    convert(match, { state, card }) {
+        const render = card.loyaltyShieldToHTML
+            ?? activeGame.symbols?.loyaltyShieldToHTML;
+        const shield = render ? render(match[2]) : `[${match[2]}]`;
+        return wrapSymbolBlock(match[1], shield, match[3], state);
+    }
+};
+
 export const SymbolConverter = {
     match(str) {
         return str.match(SYMBOL_RUN_PATTERN);
@@ -80,15 +102,7 @@ export const SymbolConverter = {
         const ordered = card.symbolOrder !== 'custom';
         const symbols = card.parseSymbols(match[2], ordered);
         outputSymbols.push(...symbols);
-        const prefix = match[1]
-            ? activeGame.convertQuotesWithState(match[1], state?.prevChar).text
-            : '';
-        const suffix = activeGame.convertQuotesWithState(match[3] || '', '#');
-        if (state) state.prevChar = suffix.prevChar;
-        const content = prefix
-            + card.symbolsToHTML(symbols)
-            + suffix.text;
-        return `<span class="symbol-block">${content}</span>`;
+        return wrapSymbolBlock(match[1], card.symbolsToHTML(symbols), match[3], state);
     }
 };
 
@@ -134,6 +148,7 @@ export default [
     AsteriskConverter,
     ParenthesisConverter,
     HtmlTagConverter,
+    LoyaltyShieldConverter,
     SymbolConverter,
     LegendNameConverter,
     CardNameConverter,
