@@ -1,0 +1,41 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Kappa Cannoneer
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 5U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact Creature
+  subType: Turtle Warrior
+  rulesText: |-
+    Improvise
+    Ward {4}
+    Whenever Kappa Cannoneer or another artifact enters the battlefield under your control, put a +1/+1 counter on Kappa Cannoneer and it can't be blocked this turn.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Jesper Ejsing
+  autoCollectorNumber: '401'
+  collectorNumber: '401'
+  setCode: MH3
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  artifactGradient: none
+notes: ''
+tags: []
+sequence: 22

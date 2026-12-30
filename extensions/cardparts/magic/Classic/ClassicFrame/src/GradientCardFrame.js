@@ -36,7 +36,9 @@ export default class GradientCardFrame extends ClassicCardFrame {
     }
 
     get useArtifactBlend() {
-        return super.useArtifactBlend && !this.useMulticolorBlend;
+        return super.useArtifactBlend
+            && !this.useMulticolorBlend
+            && this.card.artifactGradient !== 'none';
     }
 
     get artifactBlendMaskUrl() {

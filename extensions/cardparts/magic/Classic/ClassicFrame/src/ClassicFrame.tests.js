@@ -1,0 +1,75 @@
+import ClassicFrame from './ClassicFrame.js';
+import TokenFrame from '../../ClassicTokenFrame/src/TokenFrame.js';
+
+const FILE_EXTENSION = /\.[^./]+$/;
+
+function makeContext(urls) {
+    const record = (...images) => {
+        urls.push(...images.filter(image => typeof image === 'string'));
+        return { publish: async () => '' };
+    };
+    return { maskImage: record, maskedBlend: record, linearBlend: record };
+}
+
+function makeCard({ colors, artifact = false, ...fields }) {
+    return {
+        multicolorGradient: 'none',
+        artifactGradient: 'full',
+        colorlessStyle: 'eldrazi',
+        resolved: {},
+        colorIdentity: {
+            colors: colors.map(char => ({ char })),
+            isHybrid: () => false,
+            isMulticolor: () => colors.length > 1,
+            isLand: () => false,
+            isArtifact: () => artifact,
+        },
+        getCardColorKey: () => (colors.length > 1 ? 'm' : colors[0]),
+        isLand: () => false,
+        isArtifact: () => artifact,
+        ...fields,
+    };
+}
+
+function assetName(url) {
+    return url.split('/assets/')[1].replace(FILE_EXTENSION, '');
+}
+
+async function frameAssets(FrameClass, fields) {
+    const urls = [];
+    const card = makeCard(fields);
+    const frame = new FrameClass(card, makeContext(urls));
+    await frame.resolveFrame(card);
+    return urls.map(assetName);
+}
+
+describe('Classic frames', () => {
+    let previousGame;
+
+    beforeEach(() => {
+        previousGame = globalThis.activeGame;
+        globalThis.activeGame = { customManaSymbols: { customColor: () => undefined } };
+    });
+
+    afterEach(() => {
+        globalThis.activeGame = previousGame;
+    });
+
+    it('blends colored artifacts into the artifact frame', async () => {
+        const urls = await frameAssets(ClassicFrame, { colors: ['u'], artifact: true });
+
+        expect(urls).toContain('frame/classic/a');
+        expect(urls).toContain('mask/classic/blend_gradient_full');
+    });
+
+    it('keeps the frame of the color on artifacts without a gradient', async () => {
+        const fields = { artifact: true, artifactGradient: 'none' };
+        const blue = await frameAssets(ClassicFrame, { ...fields, colors: ['u'] });
+        const gold = await frameAssets(ClassicFrame, { ...fields, colors: ['u', 'r'] });
+        const token = await frameAssets(TokenFrame, { ...fields, colors: ['u'] });
+
+        expect(blue).not.toContain('frame/classic/a');
+        expect(gold).not.toContain('frame/classic/a');
+        expect(token).not.toContain('frame/token/a');
+    });
+});

@@ -1,0 +1,40 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Cursed Mirror
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: |-
+    {T}: Add {R}.
+    As Cursed Mirror enters the battlefield, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: David Gaillet
+  autoCollectorNumber: '115'
+  collectorNumber: '115'
+  setCode: BRC
+  language: EN
+  legalText: ™ & © 2022 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  artifactGradient: none
+notes: ''
+tags: []
+sequence: 23

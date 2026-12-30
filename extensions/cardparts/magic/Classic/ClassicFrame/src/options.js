@@ -61,6 +61,7 @@ export default [{
     options: [
         { id: 'full',       name: L`Full Card` },
         { id: 'trim',       name: L`Trim Only` },
+        { id: 'none',       name: L`None` },
     ]
 }, {
     id: 'colorlessStyle',
