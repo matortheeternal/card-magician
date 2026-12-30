@@ -29,6 +29,10 @@ export default class SagaFrame extends ClassicCardFrame.with(
     }
 
     /* --- FRAME --- */
+    get frameExt() {
+        return '.webp';
+    }
+
     get frameSubfolder() {
         return 'saga';
     }
