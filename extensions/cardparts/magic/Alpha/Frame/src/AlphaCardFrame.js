@@ -43,23 +43,6 @@ export default class AlphaCardFrame extends GradientCardFrame.with(
         return image;
     }
 
-    /* --- MULTICOLOR --- */
-    get isPlainGold() {
-        return this.card.multicolorGradient === 'none'
-            && this.card.colorIdentity.isMulticolor()
-            && !this.isLand;
-    }
-
-    resolveColored(folder, card, options) {
-        return this.isPlainGold
-            ? this.resolveColorKey(folder, 'm', options)
-            : super.resolveColored(folder, card, options);
-    }
-
-    get useMulticolorBlend() {
-        return super.useMulticolorBlend && !this.isPlainGold;
-    }
-
     /* --- LANDS --- */
     get hasSetLandColoring() {
         return this.isLand
