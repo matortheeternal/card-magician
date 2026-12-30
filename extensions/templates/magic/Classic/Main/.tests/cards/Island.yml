@@ -16,9 +16,9 @@ front:
     yOffset: 0
   superType: Basic Land
   subType: Island
-  rulesText: '({T}: Add {U}.)'
+  rulesText: ''
   flavorText: ''
-  watermark: null
+  watermark: autodetect
   power: ''
   toughness: ''
   showPT: false

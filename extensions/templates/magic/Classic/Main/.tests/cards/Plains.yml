@@ -1,0 +1,37 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Plains
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Basic Land
+  subType: Plains
+  rulesText: ''
+  flavorText: ''
+  watermark: autodetect
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: John Avon
+  autoCollectorNumber: '402'
+  collectorNumber: '402'
+  setCode: DMR
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 30

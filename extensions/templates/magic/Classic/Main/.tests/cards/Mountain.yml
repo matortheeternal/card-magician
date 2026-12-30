@@ -1,0 +1,37 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Mountain
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Basic Land
+  subType: Mountain
+  rulesText: ''
+  flavorText: ''
+  watermark: autodetect
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Tony Szczudlo
+  autoCollectorNumber: '343'
+  collectorNumber: 343/350
+  setCode: ONS
+  language: EN
+  legalText: ™ & © 1993–2002 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 32

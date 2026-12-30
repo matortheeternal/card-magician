@@ -71,9 +71,13 @@ export default class WatermarkModule extends CardMagicianModule {
         await this.updateWatermark(card);
     }
 
+    imageClass(watermark) {
+        return watermark?.colored ? '' : 'tinted';
+    }
+
     render(card) {
         if (!this.watermarkImageUrl) return;
-        const className = card.resolvedWatermark?.colored ? '' : ' class="tinted"';
-        return `<img src="${this.watermarkImageUrl}"${className} />`;
+        const imageClass = this.imageClass(card.resolvedWatermark);
+        return `<img src="${this.watermarkImageUrl}" class="${imageClass}" />`;
     }
 }

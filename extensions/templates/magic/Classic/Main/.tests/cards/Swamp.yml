@@ -1,0 +1,37 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Swamp
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Basic Land
+  subType: Swamp
+  rulesText: ''
+  flavorText: ''
+  watermark: autodetect
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Jung Park
+  autoCollectorNumber: '292'
+  collectorNumber: '292'
+  setCode: INR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 31

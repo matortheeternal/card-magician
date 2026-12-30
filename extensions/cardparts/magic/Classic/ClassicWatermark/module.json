@@ -1,0 +1,11 @@
+{
+  "id": "magic/Classic/ClassicWatermark",
+  "gameId": "magic",
+  "description": "Displays watermarks in the classic frame style, with the large mana symbols of basic lands.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": { "cardMagician": ">=1.3.0" },
+  "dependencies": {
+    "magic/M15/Watermark": "^1.2"
+  }
+}
