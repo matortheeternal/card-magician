@@ -1,5 +1,6 @@
 import ClassicFrame from './ClassicFrame.js';
 import ClearFrame from './ClearFrame.js';
+import classicOptions from './options.js';
 import TokenFrame from '../../ClassicTokenFrame/src/TokenFrame.js';
 
 const FILE_EXTENSION = /\.[^./]+$/;
@@ -61,6 +62,12 @@ describe('Classic frames', () => {
 
         expect(urls).toContain('frame/classic/a');
         expect(urls).toContain('mask/classic/blend_gradient_full');
+    });
+
+    it('draws colored artifacts without a gradient by default', () => {
+        const option = classicOptions.find(({ id }) => id === 'artifactGradient');
+
+        expect(option.default).toBe('none');
     });
 
     it('keeps the frame of the color on artifacts without a gradient', async () => {

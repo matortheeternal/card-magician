@@ -59,10 +59,11 @@ export default [{
     type: 'select',
     label: L`Artifact Gradient`,
     options: [
+        { id: 'none',       name: L`None` },
         { id: 'full',       name: L`Full Card` },
         { id: 'trim',       name: L`Trim Only` },
-        { id: 'none',       name: L`None` },
-    ]
+    ],
+    default: 'none'
 }, {
     id: 'colorlessStyle',
     type: 'select',

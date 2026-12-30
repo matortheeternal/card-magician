@@ -35,7 +35,6 @@ front:
   showFooterOverrides: true
   cardStamp: none
   centerText: never
-  artifactGradient: none
 notes: ''
 tags: []
 sequence: 22
