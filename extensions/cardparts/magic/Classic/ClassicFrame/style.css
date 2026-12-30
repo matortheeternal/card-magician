@@ -4,3 +4,10 @@
     width: 15px;
     height: 20.2px;
 }
+
+.frame-tombstone:has(.front-triangle) .bg.frame-tombstone {
+    top: 36.7px;
+    left: 25.75px;
+    width: 10px;
+    height: 13.5px;
+}

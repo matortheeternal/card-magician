@@ -1,0 +1,80 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Lunarch Veteran
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Cleric
+  rulesText: |-
+    Whenever another creature you control enters, you gain 1 life.
+    Disturb {1}{W}
+  flavorText: '"Even in our darkest times, Avacyn''s light still guides us."'
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Igor Kieryluk
+  autoCollectorNumber: '450'
+  collectorNumber: '450'
+  setCode: INR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: autodetect
+  tombstone: true
+back:
+  template: magic/Classic/Main
+  colorOverride:
+  - w
+  name: Luminous Phantom
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Spirit Cleric
+  rulesText: |-
+    Flying
+    Whenever another creature you control leaves the battlefield, you gain 1 life.
+    If Luminous Phantom would be put into a graveyard from anywhere, exile it instead.
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Igor Kieryluk
+  autoCollectorNumber: '450'
+  collectorNumber: '450'
+  setCode: INR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: autodetect
+notes: ''
+tags: []
+sequence: 27

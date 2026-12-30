@@ -1,0 +1,13 @@
+{
+  "id": "magic/Classic/ClassicFaceSymbol",
+  "gameId": "magic",
+  "description": "Defines the face symbol field and its corresponding display for classic frame templates.",
+  "author": "Mator",
+  "version": "1.0.0",
+  "compatibility": {
+    "cardMagician": ">=1.3.0"
+  },
+  "dependencies": {
+    "magic/M15/FaceSymbol": "^1.0"
+  }
+}

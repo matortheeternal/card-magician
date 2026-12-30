@@ -23,7 +23,7 @@ export default class ColorIndicatorModule extends CardMagicianModule {
     blendIndicatorHalves([first, second]) {
         const upperLeft = this.indicatorImage(first.char);
         const lowerRight = this.indicatorImage(second.char);
-        return this.linearBlend(upperLeft, lowerRight, 0.499, 0.499, 0.5, 0.5).publish();
+        return this.linearBlend(upperLeft, lowerRight, 0.499, 0.499, 0.5, 0.5);
     }
 
     async getIndicatorImage(card) {
@@ -31,7 +31,7 @@ export default class ColorIndicatorModule extends CardMagicianModule {
         if (colors.length === 1)
             return imageUrl(this.indicatorImage(card.getCardColorKey()));
         if (colors.length === 2)
-            return this.blendIndicatorHalves(orderIndicatorColors(colors));
+            return this.blendIndicatorHalves(orderIndicatorColors(colors)).publish();
         if (colors.length >= 3 && colors.length <= 5)
             return this.blendIndicatorSlices(colors);
         if (colors.length > 5)

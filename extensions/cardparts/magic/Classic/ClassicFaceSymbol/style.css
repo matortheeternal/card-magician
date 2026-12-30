@@ -1,0 +1,25 @@
+module-container[module="FaceSymbol"] {
+    top: 4.5px;
+    left: -18.5px;
+    width: 14.5px;
+    height: auto;
+
+    img, img.modal-front, img.modal-back {
+        width: 100%;
+        margin: 0;
+    }
+
+    &:has(.back-triangle) {
+        left: 294.7px;
+    }
+}
+
+.frame-tombstone module-container[module="FaceSymbol"]:has(.front-triangle) {
+    top: -0.7px;
+    left: -17.25px;
+    width: 11.8px;
+}
+
+.header:has(.back-triangle) {
+    padding-right: 12px;
+}

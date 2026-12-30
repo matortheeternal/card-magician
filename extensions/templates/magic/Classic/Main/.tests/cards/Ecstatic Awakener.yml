@@ -1,0 +1,74 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Ecstatic Awakener
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Wizard
+  rulesText: '{2}{B}, Sacrifice another creature: Draw a card, then transform this creature. Activate only once each turn.'
+  flavorText: '"Great Ormendahl, I kneel before you, a fragment of your will, a servant of your tyranny. I beg you, release the strength within me!"'
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: common
+  illustrator: Tuan Duong Chu
+  autoCollectorNumber: '462'
+  collectorNumber: '462'
+  setCode: INR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: autodetect
+back:
+  template: magic/Classic/Main
+  colorOverride:
+  - b
+  name: Awoken Demon
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Demon
+  rulesText: ''
+  flavorText: Bones cracked, flesh split apart, and the screams of euphoric agony gave way to unholy laughter.
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: common
+  illustrator: Tuan Duong Chu
+  autoCollectorNumber: '462'
+  collectorNumber: '462'
+  setCode: INR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: autodetect
+notes: ''
+tags: []
+sequence: 29

@@ -1,0 +1,9 @@
+module-container[module="ColorIndicator"] {
+    margin: 0 2.2px 0 -11.3px;
+
+    img {
+        width: 18px;
+        height: 18px;
+        margin-top: -1.3px;
+    }
+}

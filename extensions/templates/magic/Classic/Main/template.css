@@ -2,6 +2,18 @@
     .header {
         height: 23px;
         margin: 15px 17px 0;
+
+        &:has(module-container[module="FaceSymbol"] img:not(.back-triangle)) {
+            padding-left: 19px;
+        }
+    }
+
+    module-container[module="FaceSymbol"]:not(:has(.back-triangle)) {
+        left: 1px;
+    }
+
+    module-container[module="ColorIndicator"] {
+        margin-left: -1px;
     }
 
     module-container[module="Name"] {
