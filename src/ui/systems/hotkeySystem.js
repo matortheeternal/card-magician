@@ -100,8 +100,20 @@ function navigationBelongsToControl(event, shortcut) {
         && (element.matches(navigationControlSelector) || element.isContentEditable));
 }
 
+function targetCapturesShortcut(event) {
+    return event.composedPath().some(element =>
+        element?.capturesShortcut?.(event));
+}
+
+function isHotkeyBlocked(event) {
+    return isComposing(event)
+        || dialog.isOpen
+        || Boolean(getActiveModal()?.capturesHotkeys)
+        || targetCapturesShortcut(event);
+}
+
 function dispatchHotkey(event) {
-    if (isComposing(event) || dialog.isOpen || getActiveModal()?.capturesHotkeys) return;
+    if (isHotkeyBlocked(event)) return;
     const shortcut = shortcutFromEvent(event).toLowerCase();
     const hotkey = findHotkey(shortcut);
     if (!hotkey) return;

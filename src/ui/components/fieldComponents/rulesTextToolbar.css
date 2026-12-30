@@ -48,6 +48,15 @@ cm-rules-text-toolbar {
         display: none;
     }
 
+    > div > button.format-bold {
+        font-weight: bold;
+    }
+
+    > div > button.format-italic {
+        font-style: italic;
+        font-family: Georgia, serif;
+    }
+
     @container (width < 28rem) {
         > div > button:has(> .short-label) > span {
             display: none;

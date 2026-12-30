@@ -35,4 +35,35 @@ describe('rules text toolbar', () => {
         expect(extra).toContain('{P}');
         expect(extra).toContain('{H}');
     });
+
+    it('toggles italic and bold formatting around selections and carets', () => {
+        const find = glyph => rulesTextToolbar.primary.find(cmd => cmd.glyph === glyph);
+        const bold = find('B');
+        const italic = find('I');
+
+        expect(italic.edit('Plot Armor — Win.', 0, 10)).toEqual({
+            value: '_Plot Armor_ — Win.',
+            selection: { start: 1, end: 11 }
+        });
+        expect(italic.edit('_Plot Armor_ — Win.', 1, 11)).toEqual({
+            value: 'Plot Armor — Win.',
+            selection: { start: 0, end: 10 }
+        });
+        expect(italic.edit('_Plot Armor_ — Win.', 0, 12)).toEqual({
+            value: 'Plot Armor — Win.',
+            selection: { start: 0, end: 10 }
+        });
+        expect(italic.edit('Draw a card.', 5, 5)).toEqual({
+            value: 'Draw __a card.',
+            selection: { start: 6, end: 6 }
+        });
+        expect(bold.edit('Draw a card.', 0, 4)).toEqual({
+            value: '*Draw* a card.',
+            selection: { start: 1, end: 5 }
+        });
+        expect(bold.edit('*Draw* a card.', 1, 5)).toEqual({
+            value: 'Draw a card.',
+            selection: { start: 0, end: 4 }
+        });
+    });
 });

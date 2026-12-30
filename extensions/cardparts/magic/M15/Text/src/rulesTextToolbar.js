@@ -8,6 +8,44 @@ function replaceSelection(code, start, end, text) {
     };
 }
 
+function toggleWrapSelection(code, start, end, marker) {
+    const size = marker.length;
+    const selected = code.slice(start, end);
+    const wrappedOutside = start >= size
+        && code.slice(start - size, start) === marker
+        && code.slice(end, end + size) === marker;
+    if (wrappedOutside) {
+        return {
+            value: code.slice(0, start - size) + selected + code.slice(end + size),
+            selection: { start: start - size, end: end - size }
+        };
+    }
+    const wrappedInside = selected.length >= size * 2
+        && selected.startsWith(marker)
+        && selected.endsWith(marker);
+    if (wrappedInside) {
+        const inner = selected.slice(size, -size);
+        return {
+            value: code.slice(0, start) + inner + code.slice(end),
+            selection: { start, end: start + inner.length }
+        };
+    }
+    return {
+        value: code.slice(0, start) + marker + selected + marker + code.slice(end),
+        selection: { start: start + size, end: end + size }
+    };
+}
+
+function modifierKeyShortcut(key) {
+    return {
+        label: `Ctrl+${key.toUpperCase()}`,
+        matches: event => event.key.toLowerCase() === key
+            && (event.ctrlKey || event.metaKey)
+            && !event.altKey
+            && !event.shiftKey
+    };
+}
+
 function symbolCommand(key, label) {
     const symbol = `{${key}}`;
     return {
@@ -27,6 +65,22 @@ const emDash = {
             && !event.ctrlKey && !event.metaKey
     },
     edit: (code, start, end) => replaceSelection(code, start, end, '—')
+};
+
+const bold = {
+    glyph: 'B',
+    className: 'format-bold',
+    label: () => L`Bold`,
+    shortcut: modifierKeyShortcut('b'),
+    edit: (code, start, end) => toggleWrapSelection(code, start, end, '*')
+};
+
+const italic = {
+    glyph: 'I',
+    className: 'format-italic',
+    label: () => L`Italic`,
+    shortcut: modifierKeyShortcut('i'),
+    edit: (code, start, end) => toggleWrapSelection(code, start, end, '_')
 };
 
 function paragraphSeparator(code) {
@@ -89,7 +143,9 @@ function primary() {
         ...activeGame.colors.custom.map(customColorCommand),
         symbolCommand('T', () => L`Insert tap symbol`),
         symbolCommand('E', () => L`Insert energy symbol`),
-        emDash
+        emDash,
+        bold,
+        italic
     ];
 }
 

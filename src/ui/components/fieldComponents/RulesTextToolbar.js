@@ -31,6 +31,7 @@ export default class RulesTextToolbar extends ReactiveComponent {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = command.glyph;
+        if (command.className) button.classList.add(command.className);
         const label = command.label();
         button.title = command.shortcut ? `${label} (${command.shortcut.label})` : label;
         button.setAttribute('aria-label', label);

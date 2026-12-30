@@ -61,4 +61,21 @@ describe('Hotkeys', () => {
         expect(press(shadow.querySelector('input')).defaultPrevented).toBeFalse();
         expect(pressed).not.toHaveBeenCalled();
     });
+
+    it('yields shortcuts captured by a focused element', () => {
+        const bold = jasmine.createSpy('Ctrl+B');
+        const binding = registerHotkey('editing', 'test-ctrl-b', () => 'Bold', 'Ctrl+B',
+                                       bold);
+        const editor = document.createElement('div');
+        editor.capturesShortcut = event =>
+            event.ctrlKey && event.key.toLowerCase() === 'b';
+        container.append(editor);
+        try {
+            const event = press(editor, { key: 'b', ctrlKey: true });
+            expect(event.defaultPrevented).toBeFalse();
+            expect(bold).not.toHaveBeenCalled();
+        } finally {
+            binding.remove();
+        }
+    });
 });

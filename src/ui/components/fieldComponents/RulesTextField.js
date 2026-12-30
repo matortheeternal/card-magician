@@ -31,6 +31,7 @@ export default class RulesTextField extends CodeField {
 
     render() {
         super.render();
+        this.editor.addEventListener('paste', event => this.handlePaste(event), true);
         if (!this.field?.toolbar) return;
         const toolbar = new RulesTextToolbar();
         toolbar.configure(this.model, this.field.toolbar);
@@ -100,10 +101,46 @@ export default class RulesTextField extends CodeField {
         }
     }
 
+    shortcutCommand(event) {
+        return this.field?.toolbar?.primary?.find(({ shortcut }) =>
+            shortcut?.matches(event));
+    }
+
+    capturesShortcut(event) {
+        if (event.isComposing || event.defaultPrevented) return false;
+        return Boolean(this.shortcutCommand(event));
+    }
+
+    formatPastedText(code, start, plain) {
+        const format = text => this.rulesAssistance.wrapAbilityWordEmphasis(text);
+        if (start === 0 || code[start - 1] === '\n') return format(plain);
+        const newline = plain.indexOf('\n');
+        if (newline === -1) return plain;
+        return plain.slice(0, newline + 1) + format(plain.slice(newline + 1));
+    }
+
+    handlePaste(event) {
+        if (!this.rulesAssistance?.wrapAbilityWordEmphasis) return;
+        const plain = event.clipboardData?.getData('text/plain');
+        if (!plain) return;
+        const code = this.jar.toString();
+        const { start, end } = this.jar.save();
+        const selectionStart = Math.min(start, end, code.length);
+        const formatted = this.formatPastedText(code, selectionStart, plain);
+        if (formatted === plain) return;
+        event.preventDefault();
+        this.editSelection((current, from, to) => ({
+            value: current.slice(0, from) + formatted + current.slice(to),
+            selection: {
+                start: from + formatted.length,
+                end: from + formatted.length
+            }
+        }), { historyBoundary: true });
+    }
+
     runShortcut(event) {
         if (event.isComposing || event.defaultPrevented) return;
-        const command = this.field.toolbar.primary.find(({ shortcut }) =>
-            shortcut?.matches(event));
+        const command = this.shortcutCommand(event);
         if (!command) return;
         event.preventDefault();
         if (!event.repeat) this.editSelection(command.edit);
