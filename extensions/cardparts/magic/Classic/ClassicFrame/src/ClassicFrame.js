@@ -6,7 +6,7 @@ import TitleColor from './mixins/TitleColor.js';
 import LevelArrows from './mixins/LevelArrows.js';
 
 const ART_SIZES = {
-    standard: { width: 286, height: 233, mask: 'classic_standard.webp' },
+    standard: { width: 289, height: 231, mask: 'classic_standard.webp' },
     frameless: { width: 337, height: 485, mask: 'classic_fullart.webp' },
     borderless: { width: 375, height: 523, mask: 'classic_fullart.webp' },
 };
@@ -27,6 +27,10 @@ export default class ClassicFrame extends GradientCardFrame.with(
     }
 
     /* --- FRAME --- */
+    get frameExt() {
+        return '.webp';
+    }
+
     get frameSubfolder() {
         return 'classic';
     }

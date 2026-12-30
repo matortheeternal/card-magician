@@ -123,6 +123,10 @@
     }
 }
 
+.frame-classic.art-standard module-container[module="Art"] {
+    margin: 5px 27.5px 6px 28.5px;
+}
+
 :is(.art-frameless, .art-borderless) module-container[module="Art"] {
     position: absolute;
     margin: 0;

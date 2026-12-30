@@ -68,7 +68,8 @@ export default [{
     options: [
         { id: 'standard',   name: L`Standard` },
         { id: 'eldrazi',    name: L`Eldrazi` },
-    ]
+    ],
+    default: 'eldrazi'
 }, {
     id: 'frameOpacity',
     type: 'number',
