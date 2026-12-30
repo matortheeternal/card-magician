@@ -230,6 +230,17 @@ async function paintShadowRoot(transforms, shadowRoot, ctx, root, rootRect) {
     ctx.restore();
 }
 
+const FLOAT32_STEP = 1 + 2 ** -23;
+
+function coverScale(target, source) {
+    if (source <= 0 || target <= 0) return 0;
+    const source32 = Math.fround(source);
+    let scale = Math.fround(target / source);
+    while (Math.fround(source32 * scale) < target)
+        scale = Math.fround(scale * FLOAT32_STEP);
+    return scale;
+}
+
 function canvasSize(rootRect, { scale = 2, width, height }) {
     const factor = width ? width / rootRect.width : scale;
     return {
@@ -255,7 +266,10 @@ export async function cardToCanvas(root, options = {}) {
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.scale(canvas.width / rootRect.width, canvas.height / rootRect.height);
+    ctx.scale(
+        coverScale(canvas.width, rootRect.width),
+        coverScale(canvas.height, rootRect.height)
+    );
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
