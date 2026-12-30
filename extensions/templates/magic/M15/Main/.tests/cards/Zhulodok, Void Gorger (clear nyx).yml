@@ -1,0 +1,61 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: Zhulodok, Void Gorger
+  manaCost:
+    __type: ManaCost
+    symbols: 5C
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Eldrazi
+  rulesText: Colorless spells you cast from your hand with mana value 7 or greater have “Cascade, cascade.”
+  flavorText: ''
+  watermark: null
+  flagLeft: ''
+  flagRight: ''
+  power: '7'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: CE02
+  collectorNumber: CE02
+  setCode: ''
+  language: ''
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: clear
+  artSize: auto
+  crownStyle: nyx
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ''
+  chopBottom: ''
+  maxFontSize: ''
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ''
+tags: []
+sequence: 290

@@ -1,0 +1,63 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: Emrakul, the Promised End
+  manaCost:
+    __type: ManaCost
+    symbols: '13'
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Eldrazi
+  rulesText: |-
+    ~ costs {1} less to cast for each card type among cards in your graveyard.
+    Flying, trample, protection from instants
+  flavorText: ''
+  watermark: null
+  flagLeft: ''
+  flagRight: ''
+  power: '13'
+  toughness: '13'
+  showPT: true
+  rarity: rare
+  illustrator: Aleksi Briclot
+  autoCollectorNumber: CE03
+  collectorNumber: CE03
+  setCode: ''
+  language: ''
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: clear
+  artSize: auto
+  crownStyle: companion
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ''
+  chopBottom: ''
+  maxFontSize: ''
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ''
+tags: []
+sequence: 291
