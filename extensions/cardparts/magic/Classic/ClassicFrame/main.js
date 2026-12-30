@@ -22,7 +22,8 @@ export default class ClassicFrameModule extends FrameModule {
         super.bind(card, watch);
         watch(card, [
             'dualLandBlend', 'nonbasicLandColoring', 'multicolorGradient',
-            'artifactGradient', 'colorlessStyle', 'frameOpacity'
+            'artifactGradient', 'colorlessStyle', 'frameOpacity',
+            'tombstone'
         ], () => this.updateFrame(card));
     }
 }

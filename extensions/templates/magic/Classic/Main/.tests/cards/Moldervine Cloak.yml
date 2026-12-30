@@ -35,6 +35,7 @@ front:
   showFooterOverrides: true
   cardStamp: none
   centerText: never
+  tombstone: true
 notes: ''
 tags: []
 sequence: 15

@@ -1,0 +1,40 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Sevinne's Reclamation
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2W
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.
+    Flashback {4}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Zoltan Boros
+  autoCollectorNumber: '273'
+  collectorNumber: '273'
+  setCode: DMR
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  tombstone: true
+notes: ''
+tags: []
+sequence: 24

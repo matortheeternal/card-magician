@@ -1,4 +1,5 @@
 import ClassicFrame from './ClassicFrame.js';
+import ClearFrame from './ClearFrame.js';
 import TokenFrame from '../../ClassicTokenFrame/src/TokenFrame.js';
 
 const FILE_EXTENSION = /\.[^./]+$/;
@@ -71,5 +72,17 @@ describe('Classic frames', () => {
         expect(blue).not.toContain('frame/classic/a');
         expect(gold).not.toContain('frame/classic/a');
         expect(token).not.toContain('frame/token/a');
+    });
+
+    it('draws the tombstone when it is switched on', async () => {
+        const hasTombstone = async (FrameClass, tombstone) => {
+            const card = makeCard({ colors: ['b'], tombstone });
+            const frame = new FrameClass(card, makeContext([]));
+            return Boolean(await frame.resolveTombstone());
+        };
+
+        expect(await hasTombstone(ClassicFrame, true)).toBeTrue();
+        expect(await hasTombstone(ClearFrame, true)).toBeTrue();
+        expect(await hasTombstone(ClassicFrame, false)).toBeFalse();
     });
 });

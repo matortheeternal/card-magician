@@ -1,0 +1,41 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Lightning Surge
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Sorcery
+  subType: ''
+  rulesText: |-
+    Lightning Surge deals 4 damage to target creature or player.
+    Threshold — Instead Lightning Surge deals 6 damage to that creature or player and the damage can't be prevented.
+    Flashback {5}{R}{R} (You may play this card from your graveyard for its flashback cost. Then remove it from the game.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Ron Spears
+  autoCollectorNumber: '96'
+  collectorNumber: 96/143
+  setCode: JUD
+  language: EN
+  legalText: ™ & © 1993–2002 Wizards of the Coast, Inc.
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  tombstone: true
+notes: ''
+tags: []
+sequence: 25

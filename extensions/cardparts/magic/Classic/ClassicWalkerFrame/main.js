@@ -1,7 +1,7 @@
 import ClassicFrameModule from '../ClassicFrame/main.js';
 import WalkerFrame from './src/WalkerFrame.js';
 
-const EXCLUDED_OPTIONS = ['frame', 'artSize', 'frameOpacity'];
+const EXCLUDED_OPTIONS = ['frame', 'artSize', 'frameOpacity', 'tombstone'];
 
 export default class ClassicWalkerFrameModule extends ClassicFrameModule {
     static createOptions() {

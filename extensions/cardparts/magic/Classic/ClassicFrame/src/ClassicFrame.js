@@ -1,6 +1,7 @@
 import GradientCardFrame from './GradientCardFrame.js';
 import Frame from '../../../M15/Frame/src/mixins/Frame.js';
 import Border from '../../../M15/Frame/src/mixins/Border.js';
+import Tombstone from '../../../Eighth/Frame/src/mixins/Tombstone.js';
 import FooterColor from './mixins/FooterColor.js';
 import TitleColor from './mixins/TitleColor.js';
 import LevelArrows from './mixins/LevelArrows.js';
@@ -14,6 +15,7 @@ const ART_SIZES = {
 export default class ClassicFrame extends GradientCardFrame.with(
     Frame,
     Border,
+    Tombstone,
     FooterColor,
     TitleColor,
     LevelArrows,

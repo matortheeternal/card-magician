@@ -2,6 +2,7 @@ import ClassicCardFrame from './ClassicCardFrame.js';
 import Frame from '../../../M15/Frame/src/mixins/Frame.js';
 import ArtLiner from './mixins/ArtLiner.js';
 import Border from '../../../M15/Frame/src/mixins/Border.js';
+import Tombstone from '../../../Eighth/Frame/src/mixins/Tombstone.js';
 import FooterColor from './mixins/FooterColor.js';
 import TitleColor from './mixins/TitleColor.js';
 import LevelArrows from './mixins/LevelArrows.js';
@@ -18,6 +19,7 @@ export default class ClearFrame extends ClassicCardFrame.with(
     Frame,
     ArtLiner,
     Border,
+    Tombstone,
     FooterColor,
     TitleColor,
     LevelArrows,

@@ -73,6 +73,11 @@ export default [{
     ],
     default: 'eldrazi'
 }, {
+    id: 'tombstone',
+    type: 'switch',
+    label: L`Tombstone`,
+    default: false
+}, {
     id: 'frameOpacity',
     type: 'number',
     label: L`Frame Opacity`,
