@@ -6,6 +6,10 @@
         &:has(module-container[module="FaceSymbol"] img:not(.back-triangle)) {
             padding-left: 19px;
         }
+
+        &:has(.back-triangle) {
+            padding-right: 16.5px;
+        }
     }
 
     module-container[module="FaceSymbol"]:not(:has(.back-triangle)) {

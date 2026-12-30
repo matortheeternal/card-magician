@@ -1,0 +1,79 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Uvilda, Dean of Perfection
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Djinn Wizard
+  rulesText: |-
+    Flying
+    {T}: You may exile an instant or sorcery card from your hand and put three hone counters on it. It gains "At the beginning of your upkeep, if this card is exiled, remove a hone counter from it" and "When the last hone counter is removed from this card, if it's exiled, you may cast it. It costs {4} less to cast this way."
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Yongjae Choi
+  autoCollectorNumber: '160'
+  collectorNumber: '160'
+  setCode: STX
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: autodetect
+  frame: shifted
+back:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Nassari, Dean of Expression
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3RR
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Efreet Shaman
+  rulesText: |-
+    At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.
+    Whenever you cast a spell from exile, put a +1/+1 counter on Nassari, Dean of Expression.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Yongjae Choi
+  autoCollectorNumber: '160'
+  collectorNumber: '160'
+  setCode: STX
+  language: EN
+  legalText: ™ & © 2021 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  faceSymbol: autodetect
+  frame: shifted
+notes: ''
+tags: []
+sequence: 34
