@@ -32,10 +32,15 @@ module-container[module="ClassText"] {
         font-size: 18px;
     }
 
-    i {
+    i, em {
         font-family: "MPlantin-Italic", serif;
         font-style: normal;
         font-weight: 300;
+    }
+
+    i em {
+        font-family: "MPlantin", serif;
+        font-style: normal;
     }
 
     abbr.sym {

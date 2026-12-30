@@ -69,10 +69,15 @@ module-container[module="Text"] {
         padding-bottom: 20px;
     }
 
-    i {
+    i, em {
         font-family: "MPlantin-Italic", serif;
         font-style: normal;
         font-weight: 300;
+    }
+
+    i em, .flavor-text em {
+        font-family: "MPlantin", serif;
+        font-style: normal;
     }
 
     .symbol-block {
