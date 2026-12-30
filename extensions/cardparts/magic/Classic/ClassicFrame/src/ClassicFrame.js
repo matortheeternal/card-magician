@@ -7,7 +7,7 @@ import LevelArrows from './mixins/LevelArrows.js';
 
 const ART_SIZES = {
     standard: { width: 289, height: 231, mask: 'classic_standard.webp' },
-    frameless: { width: 337, height: 485, mask: 'classic_fullart.webp' },
+    frameless: { width: 341, height: 489, mask: 'classic_fullart.webp' },
     borderless: { width: 375, height: 523, mask: 'classic_fullart.webp' },
 };
 

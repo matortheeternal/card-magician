@@ -128,16 +128,16 @@
         margin: 5px 27.5px 6px 28.5px;
     }
 
-    module-container[module="Name"] {
-        margin-bottom: -3px;
-    }
-
-    .header {
+    &.art-standard .header {
         margin-right: 14px;
     }
 
-    .type-line {
+    &.art-standard .type-line {
         margin-right: 14.5px;
+    }
+
+    module-container[module="Name"] {
+        margin-bottom: -3px;
     }
 
     module-container[module="Type"] {
@@ -163,9 +163,13 @@
         padding-right: 4.5px;
     }
 
-    module-container[module="PT"] {
+    &:not(:has(.creature-level)) module-container[module="PT"] {
         right: 32px;
         bottom: 27.75px;
+    }
+
+    &:has(.creature-level) module-container[module="PT"] {
+        color: black;
     }
 }
 
@@ -175,7 +179,7 @@
 }
 
 .art-frameless module-container[module="Art"] {
-    inset: 19px;
+    inset: 17px;
 }
 
 .art-borderless module-container[module="Art"] {

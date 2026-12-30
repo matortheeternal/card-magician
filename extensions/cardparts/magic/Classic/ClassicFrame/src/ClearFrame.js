@@ -10,7 +10,7 @@ const DEFAULT_FRAME_OPACITY = 75;
 
 const ART_SIZES = {
     standard: { width: 286, height: 233 },
-    frameless: { width: 337, height: 485 },
+    frameless: { width: 341, height: 489 },
     borderless: { width: 375, height: 523 },
 };
 
