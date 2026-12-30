@@ -1,6 +1,7 @@
 import FrameModule from '../../M15/Frame/main.js';
 import ClassicFrame from './src/ClassicFrame.js';
 import ClearFrame from './src/ClearFrame.js';
+import ShiftedBackFrame from './src/ShiftedBackFrame.js';
 import ShiftedFrame from './src/ShiftedFrame.js';
 import classicOptions from './src/options.js';
 
@@ -15,7 +16,7 @@ export default class ClassicFrameModule extends FrameModule {
 
     async init(card) {
         await super.init(card);
-        card.frames = [ClassicFrame, ShiftedFrame, ClearFrame];
+        card.frames = [ClassicFrame, ShiftedBackFrame, ShiftedFrame, ClearFrame];
     }
 
     bind(card, watch) {

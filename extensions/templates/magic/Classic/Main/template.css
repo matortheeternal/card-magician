@@ -139,6 +139,27 @@
     }
 }
 
+:host(.back) .frame-shifted {
+    module-container[module="PT"][render="renderPT"] {
+        width: 70px;
+        height: 38px;
+    }
+
+    :is(module-container[module="PT"], .level-stats) .pt-text {
+        padding: 2px 7px 13px 12px;
+    }
+
+    .creature-level .level-stats {
+        top: 6px;
+        color: white;
+
+        .pt-text {
+            width: 70px;
+            height: 38px;
+        }
+    }
+}
+
 .frame-classic {
     &.art-standard module-container[module="Art"] {
         margin: 5px 27.5px 6px 28.5px;

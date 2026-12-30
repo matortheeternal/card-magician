@@ -3,7 +3,7 @@
   "gameId": "magic",
   "description": "Defines the classic card frame backgrounds.",
   "author": "Mator",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "compatibility": {
     "cardMagician": ">=1.3.0"
   },

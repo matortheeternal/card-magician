@@ -1,5 +1,7 @@
 import ClassicFrame from './ClassicFrame.js';
 import ClearFrame from './ClearFrame.js';
+import ShiftedFrame from './ShiftedFrame.js';
+import ShiftedBackFrame from './ShiftedBackFrame.js';
 import classicOptions from './options.js';
 import TokenFrame from '../../ClassicTokenFrame/src/TokenFrame.js';
 
@@ -62,6 +64,27 @@ describe('Classic frames', () => {
 
         expect(urls).toContain('frame/classic/a');
         expect(urls).toContain('mask/classic/blend_gradient_full');
+    });
+
+    it('draws only the backs of shifted double-faced cards with the back frame', () => {
+        const front = { frame: 'shifted', isBackDFC: () => false };
+        const back = { frame: 'shifted', isBackDFC: () => true };
+        const classicBack = { frame: 'classic', isBackDFC: () => true };
+
+        expect(ShiftedBackFrame.matches(back)).toBe(true);
+        expect(ShiftedBackFrame.matches(front)).toBe(false);
+        expect(ShiftedBackFrame.matches({ frame: 'shifted' })).toBe(false);
+        expect(ShiftedBackFrame.matches(classicBack)).toBe(false);
+    });
+
+    it('lays the panels of the back over the shifted frame', async () => {
+        const back = await frameAssets(ShiftedBackFrame, { colors: ['u'] });
+        const front = await frameAssets(ShiftedFrame, { colors: ['u'] });
+
+        expect(back).toContain('frame/shifted/u');
+        expect(back).toContain('frame/shifted_back/u');
+        expect(back).toContain('mask/shifted_back/trim');
+        expect(front).not.toContain('frame/shifted_back/u');
     });
 
     it('draws colored artifacts without a gradient by default', () => {
