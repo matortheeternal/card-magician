@@ -61,6 +61,10 @@ export default class ClassicCardFrame extends CardFrame {
         return { matrix: 22.5, magicMedieval: 21.5, mplantin: 20 };
     }
 
+    get nameStyle() {
+        return {};
+    }
+
     get typeFont() {
         return { family: 'MPlantin', size: 16 };
     }

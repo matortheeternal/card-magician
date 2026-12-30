@@ -45,7 +45,8 @@ export default class ClassicNameModule extends NameModule {
         const size = frame.nameFontSizes[nameFont];
         const style = [
             `font-family: '${font.family}', serif`,
-            `margin-bottom: -${font.drop}px`
+            `margin-bottom: -${font.drop}px`,
+            this.objectToStyle(frame.nameStyle)
         ].join('; ');
         return (
             `<auto-fit-line max="${size}" style="${style}">`

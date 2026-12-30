@@ -8,6 +8,11 @@ const ART_SIZES = {
     standard: { width: 288, height: 268 },
 };
 
+const PRINTED_WORD = 'TOKEN';
+const NAME_FONT_SIZES = { matrix: 22.5, magicMedieval: 21.5, mplantin: 22.5 };
+const PRINTED_WORD_FONT_SIZES = { matrix: 25, magicMedieval: 24, mplantin: 25 };
+const PRINTED_WORD_STYLE = { 'letter-spacing': '0.19em', padding: '0 0 0.8px 0.13em' };
+
 const TEXT_BOX_BLEND = [0.157, 0, 0.844, 0];
 const VERTICAL_TEXT_BOX_BLEND = [0, 0.704, 0, 0.864];
 
@@ -96,12 +101,20 @@ export default class TokenFrame extends GradientCardFrame.with(
     }
 
     /* --- TYPOGRAPHY --- */
+    get showsPrintedWord() {
+        return this.card.name === PRINTED_WORD;
+    }
+
     get defaultNameFont() {
         return 'mplantin';
     }
 
     get nameFontSizes() {
-        return { matrix: 22.5, magicMedieval: 21.5, mplantin: 22.5 };
+        return this.showsPrintedWord ? PRINTED_WORD_FONT_SIZES : NAME_FONT_SIZES;
+    }
+
+    get nameStyle() {
+        return this.showsPrintedWord ? PRINTED_WORD_STYLE : super.nameStyle;
     }
 
     get typeFont() {

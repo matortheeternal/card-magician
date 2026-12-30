@@ -85,4 +85,13 @@ describe('Classic frames', () => {
         expect(await hasTombstone(ClearFrame, true)).toBeTrue();
         expect(await hasTombstone(ClassicFrame, false)).toBeFalse();
     });
+
+    it('spaces only the printed word of tokens', () => {
+        const nameStyle = name =>
+            new TokenFrame(makeCard({ colors: ['g'], name }), makeContext([])).nameStyle;
+
+        expect(nameStyle('TOKEN')['letter-spacing']).toBeDefined();
+        expect(nameStyle('Token')).toEqual({});
+        expect(nameStyle('Bear')).toEqual({});
+    });
 });
