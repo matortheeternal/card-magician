@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Thassa, God of the Sea
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: God
+  rulesText: |-
+    Indestructible
+    At the beginning of your upkeep, scry 1.
+  flavorText: ''
+  watermark: null
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Jason Chan
+  autoCollectorNumber: '286'
+  collectorNumber: '286'
+  setCode: THS
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: dka
+  artSize: clearTops
+notes: dka top blend (clearTops) with crown and nyx
+tags: []
+sequence: 286

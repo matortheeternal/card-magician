@@ -1,5 +1,7 @@
 import CardFrame from './CardFrame.js';
 import Frame from './mixins/Frame.js';
+import ClearTops from './mixins/ClearTops.js';
+import PumaTypeBar from './mixins/PumaTypeBar.js';
 import TrimMasks from './mixins/TrimMasks.js';
 import VehicleTrim from './mixins/VehicleTrim.js';
 import SnowTrim from './mixins/SnowTrim.js';
@@ -45,6 +47,23 @@ const DKA_ART_SIZES = {
         typebarMask: 'typebar_expanded.webp',
         expanded: true,
     },
+    puma: {
+        width: 375,
+        height: 455,
+        mask: 'frame_puma.webp',
+        typebarMask: 'typebar_puma.webp',
+        expanded: true,
+        pumaTypeBar: true,
+        sideBlend: true,
+    },
+    clearTops: {
+        width: 343,
+        height: 471,
+        mask: 'frame.webp',
+        typebarMask: 'typebar.webp',
+        sidesMask: 'sides.webp',
+        clearTops: true,
+    },
 };
 
 function isUnsupportedLayout(card) {
@@ -53,7 +72,9 @@ function isUnsupportedLayout(card) {
 }
 
 export default class DKAFrame extends CardFrame.with(
+    ClearTops,
     Frame,
+    PumaTypeBar,
     TrimMasks,
     VehicleTrim,
     SnowTrim,
@@ -87,7 +108,22 @@ export default class DKAFrame extends CardFrame.with(
     }
 
     get trimMaskFilename() {
+        if (this.artSizeSettings.sideBlend) return 'puma.webp';
         return 'fullart.webp';
+    }
+
+    frameAssetMask(name) {
+        return this.resolveAssetPath(`mask/frame/${name}`);
+    }
+
+    get clearTopsMaskUrl() {
+        return this.frameAssetMask('clear_tops_dka2.webp');
+    }
+
+    get frameCutMasks() {
+        const masks = super.frameCutMasks;
+        if (!this.isClearTops) return masks;
+        return [...masks, this.frameAssetMask('clear_tops_dka.webp')];
     }
 
     get stampNotchVariant() {
@@ -117,7 +153,24 @@ export default class DKAFrame extends CardFrame.with(
     async sidesBackground(image) {
         const { sidesMask } = this.artSizeSettings;
         if (!sidesMask) return null;
-        return this.positionedBackground('dka-sides', image, sidesMask, SIDES_POSITION);
+        const source = this.isClearTops
+            ? this.ctx.maskImage(image, this.frameAssetMask('clear_tops.webp'))
+            : image;
+        return this.positionedBackground('dka-sides', source, sidesMask, SIDES_POSITION);
+    }
+
+    async resolvePumaTypeBar(card) {
+        const bg = await super.resolvePumaTypeBar(card);
+        if (!bg) return null;
+        bg.style.backgroundPosition = TYPEBAR_POSITION;
+        return bg;
+    }
+
+    async resolveClearTops() {
+        if (!this.isClearTops) return null;
+        const clear = this.ctx.maskImage(this.clearTopsFrameUrl, this.clearTopsMaskUrl);
+        const masked = this.ctx.maskImage(clear, `${this.frameMaskFolder}/frame.webp`);
+        return this.background('clear-tops', masked);
     }
 
     async resolveFrame(card) {
@@ -140,6 +193,15 @@ export default class DKAFrame extends CardFrame.with(
         ];
     }
 
+    maskNyxMain(image) {
+        const main = this.ctx.maskImage(image, `${this.frameMaskFolder}/nyx_trim.webp`);
+        if (this.artSizeSettings.sideBlend)
+            return this.ctx.maskImage(main, this.resolveAssetPath('mask/trim/puma.webp'));
+        if (this.isClearTops)
+            return this.ctx.maskImage(main, this.frameAssetMask('clear_tops_dka.webp'));
+        return main;
+    }
+
     async resolveNyxTrim(card) {
         if (!this.showNyxTrim) return null;
         if (this.numTrims > 0) return super.resolveNyxTrim(card);
@@ -148,11 +210,15 @@ export default class DKAFrame extends CardFrame.with(
             ext: '.webp',
             blendMaskFolder: this.nyxBlendMaskFolder,
         });
-        const main = this.ctx.maskImage(image, `${this.frameMaskFolder}/nyx_trim.webp`);
+        const main = await this.background('nyx-trim', this.maskNyxMain(image));
+        if (this.artSizeSettings.sideBlend) return [main];
+        const sidesSource = this.isClearTops
+            ? this.ctx.maskImage(image, this.frameAssetMask('clear_tops.webp'))
+            : image;
         return [
-            await this.background('nyx-trim', main),
+            main,
             await this.positionedBackground(
-                'nyx-trim-sides', image, 'nyx_trim_sides.webp', NYX_SIDES_POSITION
+                'nyx-trim-sides', sidesSource, 'nyx_trim_sides.webp', NYX_SIDES_POSITION
             ),
         ];
     }

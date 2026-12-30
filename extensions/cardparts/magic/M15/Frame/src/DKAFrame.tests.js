@@ -134,7 +134,7 @@ describe('DKAFrame', () => {
         expect(urls.some(u => u.endsWith('/element/dka/tint.webp'))).toBeTrue();
     });
 
-    it('uses expanded masks for frameless/borderless and falls back', async () => {
+    it('uses expanded masks for frameless and borderless', async () => {
         const borderless = await resolveFrameAssets(DKAFrame, { artSize: 'borderless' });
         const hasExpandedFrame = borderless.urls.some(
             u => u.endsWith('/mask/dka/frame_expanded.webp')
@@ -145,10 +145,35 @@ describe('DKAFrame', () => {
         expect(hasExpandedFrame).toBeTrue();
         expect(hasExpandedBar).toBeTrue();
         expect(borderless.backgrounds.some(bg => bg.id === 'dka-sides')).toBeFalse();
+    });
 
-        const puma = await resolveFrameAssets(DKAFrame, { artSize: 'puma' });
-        expect(puma.frame.artSize).toBe('standard');
-        expect(puma.urls.some(u => u.endsWith('/mask/dka/frame.webp'))).toBeTrue();
+    it('supports side blend (puma) with lowered puma type bar', async () => {
+        const puma = await resolveFrameAssets(DKAFrame, {
+            artSize: 'puma',
+            nyxStyle: 'standard',
+        });
+        expect(puma.frame.artSize).toBe('puma');
+        expect(puma.urls.some(u => u.endsWith('/mask/dka/frame_puma.webp'))).toBeTrue();
+        expect(puma.urls.some(u => u.endsWith('/mask/dka/typebar_puma.webp'))).toBeTrue();
+        expect(puma.urls.some(u => u.endsWith('/mask/border/puma.webp'))).toBeTrue();
+        expect(puma.urls.some(u => u.endsWith('/mask/trim/puma.webp'))).toBeTrue();
+        expect(puma.backgrounds.some(bg => bg.id === 'dka-sides')).toBeFalse();
+        expect(puma.backgrounds.some(bg => bg.id === 'nyx-trim-sides')).toBeFalse();
+        const typeBar = puma.backgrounds.find(bg => bg.id === 'puma-type-bar');
+        expect(typeBar?.style.backgroundPosition).toBe('0 30px');
+    });
+
+    it('supports top blend (clearTops) with DKA clear-top masks', async () => {
+        const clearTops = await resolveFrameAssets(DKAFrame, {
+            artSize: 'clearTops',
+            nyxStyle: 'standard',
+        });
+        expect(clearTops.frame.artSize).toBe('clearTops');
+        expect(clearTops.backgrounds.some(bg => bg.id === 'clear-tops')).toBeTrue();
+        expect(clearTops.urls.some(u => u.endsWith('/clear_tops_dka.webp'))).toBeTrue();
+        expect(clearTops.urls.some(u => u.endsWith('/clear_tops_dka2.webp'))).toBeTrue();
+        const clearMask = '/mask/frame/clear_tops.webp';
+        expect(clearTops.urls.some(u => u.endsWith(clearMask))).toBeTrue();
     });
 
     it('uses split nyx trim masks and unmasked stamp notch fill', async () => {

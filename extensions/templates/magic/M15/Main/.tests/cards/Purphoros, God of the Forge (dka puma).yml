@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Purphoros, God of the Forge
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 3R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Enchantment Creature
+  subType: God
+  rulesText: |-
+    Indestructible
+    Whenever another creature enters the battlefield under your control, Purphoros deals 2 damage to each opponent.
+  flavorText: ''
+  watermark: null
+  power: '6'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Eric Deschamps
+  autoCollectorNumber: '285'
+  collectorNumber: '285'
+  setCode: THS
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: dka
+  artSize: puma
+notes: dka side blend (puma) with crown and nyx
+tags: []
+sequence: 285

@@ -227,7 +227,7 @@
         }
     }
 
-    &.art-frameless module-container[module="Art"] {
+    &:is(.art-frameless, .art-clearTops) module-container[module="Art"] {
         margin-left: 0;
         margin-right: 0;
 
@@ -236,6 +236,18 @@
             height: 475px;
             left: 0;
             top: -43px;
+        }
+    }
+
+    &.art-puma module-container[module="Art"] {
+        margin-left: 0;
+        margin-right: 0;
+
+        crop-image, img {
+            width: 375px;
+            height: 455px;
+            left: -15px;
+            top: -15px;
         }
     }
 
