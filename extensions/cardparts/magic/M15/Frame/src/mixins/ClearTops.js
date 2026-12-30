@@ -2,6 +2,7 @@ import isNotched from '../isNotched.js';
 
 const ClearTopsMixin = {
     get clearTopsFrameSubfolder() {
+        if (this.card.isBackDFC?.()) return 'back';
         return isNotched(this.card) ? 'notched' : 'standard';
     },
 

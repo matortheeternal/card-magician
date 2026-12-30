@@ -174,6 +174,12 @@ describe('DKAFrame', () => {
         expect(clearTops.urls.some(u => u.endsWith('/clear_tops_dka2.webp'))).toBeTrue();
         const clearMask = '/mask/frame/clear_tops.webp';
         expect(clearTops.urls.some(u => u.endsWith(clearMask))).toBeTrue();
+
+        const back = await resolveFrameAssets(DKAFrame, {
+            artSize: 'clearTops',
+            isBackDFC: () => true,
+        });
+        expect(back.urls.some(u => u.endsWith('/frame/back/x.webp'))).toBeTrue();
     });
 
     it('uses split nyx trim masks and unmasked stamp notch fill', async () => {

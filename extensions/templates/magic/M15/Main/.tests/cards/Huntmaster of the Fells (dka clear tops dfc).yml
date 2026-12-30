@@ -1,0 +1,81 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Huntmaster of the Fells
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2RG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Werewolf
+  rulesText: Whenever this creature enters the battlefield or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: mythic
+  illustrator: Chris Rahn
+  autoCollectorNumber: '287'
+  collectorNumber: '287'
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: dka
+  artSize: clearTops
+  faceSymbol: day
+back:
+  template: magic/M15/Main
+  colorOverride:
+  - r
+  - g
+  name: Ravager of the Fells
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Werewolf
+  rulesText: |-
+    Trample
+    Whenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls.
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: mythic
+  illustrator: Chris Rahn
+  autoCollectorNumber: '287'
+  collectorNumber: '287'
+  setCode: DKA
+  language: EN
+  legalText: ™ & © 2026 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+  frame: dka
+  artSize: clearTops
+  faceSymbol: night
+notes: dka top blend (clearTops) double-faced card
+tags: []
+sequence: 287
