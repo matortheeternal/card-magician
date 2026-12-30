@@ -156,10 +156,18 @@ export default class TextModule extends CardMagicianModule {
         this.requestRender();
     }
 
+    watchAbilityWords(card, watch) {
+        if (!window.activeProject) return;
+        watch(window.activeProject, 'customAbilityWords', () => {
+            this.renderRulesHTML(card);
+        });
+    }
+
     bind(card, watch) {
         watch(card, [
             'rulesText', 'name', 'superType', 'symbolOrder', 'textStructure'
         ], () => this.renderRulesHTML(card));
+        this.watchAbilityWords(card, watch);
         watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
         watch(card, [
             'rulesText', 'colorIdentity', 'textStructure'

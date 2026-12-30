@@ -63,6 +63,7 @@ export default class CardMagicianModule {
 
     dispose() {
         this.#watchers.forEach(unwatch => unwatch());
+        this.#watchers.length = 0;
     }
 
     /**

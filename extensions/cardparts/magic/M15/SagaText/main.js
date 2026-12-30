@@ -83,6 +83,7 @@ export default class SagaText extends TextModule {
         watch(card, [
             'rulesText', 'name', 'superType', 'symbolOrder'
         ], () => this.renderRulesHTML(card));
+        this.watchAbilityWords(card, watch);
         watch(card, ['flavorText', 'citationStyle'], () => this.renderFlavorHTML(card));
         watch(card, ['maxFontSize', 'preText'],
               () => this.renderPreHTML(card));
