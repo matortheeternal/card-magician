@@ -1,0 +1,34 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - u
+  name: Squid
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Squid
+  rulesText: Islandwalk
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: token
+  illustrator: Jack Wang
+  autoCollectorNumber: '004/014'
+  collectorNumber: '004/014'
+  setCode: M15
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 1

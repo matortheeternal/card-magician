@@ -1,0 +1,36 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - h
+  - w
+  - b
+  name: Spirit
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Spirit
+  rulesText: Flying
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: token
+  illustrator: Josh Hass
+  autoCollectorNumber: '010/013'
+  collectorNumber: '010/013'
+  setCode: RNA
+  language: EN
+  legalText: ™ & © 2019 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 7

@@ -1,0 +1,36 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - h
+  - g
+  - w
+  name: Elemental
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Elemental
+  rulesText: This creature's power and toughness are each equal to the number of creatures you control.
+  flavorText: ''
+  watermark: null
+  power: '*'
+  toughness: '*'
+  showPT: true
+  rarity: token
+  illustrator: Mark Winters
+  autoCollectorNumber: '016/021'
+  collectorNumber: '016/021'
+  setCode: MM3
+  language: EN
+  legalText: ™ & © 2017 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 6

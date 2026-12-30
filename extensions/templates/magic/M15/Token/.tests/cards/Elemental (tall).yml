@@ -1,0 +1,36 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - r
+  name: Elemental
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Elemental
+  rulesText: At the beginning of your upkeep, sacrifice this creature and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.
+  flavorText: ''
+  watermark: null
+  power: '0'
+  toughness: '1'
+  showPT: true
+  rarity: token
+  illustrator: Jason Rainville
+  autoCollectorNumber: '001/006'
+  collectorNumber: '001/006'
+  setCode: RIX
+  language: EN
+  legalText: ™ & © 2018 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  otherFrameOptions:
+    tall: true
+  centerText: short
+notes: ''
+tags: []
+sequence: 12

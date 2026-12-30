@@ -1,0 +1,34 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - w
+  name: Knight
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Knight
+  rulesText: Vigilance
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: token
+  illustrator: Dan Scott
+  autoCollectorNumber: '001/016'
+  collectorNumber: '001/016'
+  setCode: DOM
+  language: EN
+  legalText: ™ & © 2018 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 4

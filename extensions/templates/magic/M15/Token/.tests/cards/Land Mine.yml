@@ -1,0 +1,34 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - a
+  name: Land Mine
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Artifact
+  subType: ''
+  rulesText: '{R}, Sacrifice this artifact: This artifact deals 2 damage to target attacking creature without flying.'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: token
+  illustrator: Kev Walker
+  autoCollectorNumber: '012/014'
+  collectorNumber: '012/014'
+  setCode: M15
+  language: EN
+  legalText: ™ & © 2014 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 8

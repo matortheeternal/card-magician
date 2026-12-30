@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - r
+  name: Ragavan
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Legendary Creature
+  subType: Monkey
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '2'
+  toughness: '1'
+  showPT: true
+  rarity: token
+  illustrator: Daniel Ljunggren
+  autoCollectorNumber: '002/004'
+  collectorNumber: '002/004'
+  setCode: AER
+  language: EN
+  legalText: ™ & © 2017 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  crownStyle: disabled
+  centerText: short
+notes: ''
+tags: []
+sequence: 15

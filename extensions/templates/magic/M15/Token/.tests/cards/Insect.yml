@@ -1,0 +1,36 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - h
+  - b
+  - g
+  name: Insect
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Insect
+  rulesText: ''
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: token
+  illustrator: Ben Wootten
+  autoCollectorNumber: '005/008'
+  collectorNumber: '005/008'
+  setCode: GRN
+  language: EN
+  legalText: ™ & © 2018 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 16

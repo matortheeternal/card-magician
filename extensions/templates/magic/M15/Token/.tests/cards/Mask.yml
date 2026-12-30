@@ -1,0 +1,38 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - w
+  name: Mask
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Enchantment
+  subType: Aura
+  rulesText: |-
+    Enchant permanent
+    Totem armor (If enchanted permanent would be destroyed, instead remove all damage from it and destroy this Aura.)
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: token
+  illustrator: Johannes Voss
+  autoCollectorNumber: '004/026'
+  collectorNumber: '004/026'
+  setCode: C18
+  language: EN
+  legalText: ™ & © 2018 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  otherFrameOptions:
+    tall: true
+  centerText: short
+notes: ''
+tags: []
+sequence: 13

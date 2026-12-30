@@ -1,0 +1,35 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - c
+  name: Eldrazi Scion
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Creature
+  subType: Eldrazi Scion
+  rulesText: 'Sacrifice this creature: Add {C} to your mana pool.'
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: token
+  illustrator: Izzy
+  autoCollectorNumber: '001/011'
+  collectorNumber: '001/011'
+  setCode: OGW
+  language: EN
+  legalText: ™ & © 2016 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  frame: clear
+  centerText: always
+notes: ''
+tags: []
+sequence: 18

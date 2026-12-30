@@ -1,0 +1,34 @@
+front:
+  template: magic/M15/Token
+  colorOverride:
+  - r
+  name: Karox Bladewing
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Token Legendary Creature
+  subType: Dragon
+  rulesText: Flying
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: token
+  illustrator: XiaoDi Jin
+  autoCollectorNumber: '010/016'
+  collectorNumber: '010/016'
+  setCode: DOM
+  language: EN
+  legalText: ™ & © 2018 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: short
+notes: ''
+tags: []
+sequence: 5
