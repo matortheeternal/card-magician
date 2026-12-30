@@ -1,0 +1,37 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Guttersnipe
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2R
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Goblin Shaman
+  rulesText: Whenever you cast an instant or sorcery spell, Guttersnipe deals 2 damage to each opponent.
+  flavorText: He wants to watch Ravnica burn, one soul at a time.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: uncommon
+  illustrator: Steve Prescott
+  autoCollectorNumber: '332'
+  collectorNumber: '332'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 14

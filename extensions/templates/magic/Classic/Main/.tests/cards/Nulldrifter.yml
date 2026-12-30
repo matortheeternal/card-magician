@@ -1,0 +1,41 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Nulldrifter
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '7'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Eldrazi Elemental
+  rulesText: |-
+    When you cast this spell, draw two cards.
+    Flying
+    Annihilator 1
+    Evoke {2}{U}
+  flavorText: ''
+  watermark: null
+  power: '4'
+  toughness: '4'
+  showPT: true
+  rarity: rare
+  illustrator: Johann Bodin
+  autoCollectorNumber: '388'
+  collectorNumber: '388'
+  setCode: MH3
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 18

@@ -1,0 +1,41 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Karn's Bastion
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Land
+  subType: ''
+  rulesText: |-
+    {T}: Add {C}.
+    {4}, {T}: Proliferate.
+  flavorText: |-
+    "I can't protect everyone here. But those I can, I will."
+    —Karn
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: rare
+  illustrator: Adam Paquette
+  autoCollectorNumber: '464'
+  collectorNumber: '464'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 20

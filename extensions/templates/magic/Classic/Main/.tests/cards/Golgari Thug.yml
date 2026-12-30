@@ -1,0 +1,39 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Golgari Thug
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 1B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Human Warrior
+  rulesText: |-
+    When Golgari Thug dies, put target creature card from your graveyard on top of your library.
+    Dredge 4
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Kev Walker
+  autoCollectorNumber: '325'
+  collectorNumber: '325'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 13

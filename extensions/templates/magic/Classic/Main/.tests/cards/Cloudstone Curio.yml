@@ -1,0 +1,37 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Cloudstone Curio
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: '3'
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Artifact
+  subType: ''
+  rulesText: Whenever a nonartifact permanent you control enters the battlefield, you may return another permanent you control that shares a permanent type with it to its owner's hand.
+  flavorText: It *wants* to remain a mystery, banishing the curious in favor of less inquisitive company.
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: mythic
+  illustrator: Heather Hudson
+  autoCollectorNumber: '391'
+  collectorNumber: '391'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 16

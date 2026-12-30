@@ -1,0 +1,40 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Moldervine Cloak
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2G
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Enchantment
+  subType: Aura
+  rulesText: |-
+    Enchant creature
+    Enchanted creature gets +3/+3.
+    Dredge 2
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: uncommon
+  illustrator: Wayne England
+  autoCollectorNumber: '352'
+  collectorNumber: '352'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 15

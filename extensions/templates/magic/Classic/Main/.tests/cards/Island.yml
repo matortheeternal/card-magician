@@ -1,0 +1,37 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Island
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: ''
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Basic Land
+  subType: Island
+  rulesText: '({T}: Add {U}.)'
+  flavorText: ''
+  watermark: null
+  power: ''
+  toughness: ''
+  showPT: false
+  rarity: common
+  illustrator: Jonas De Ro
+  autoCollectorNumber: '290'
+  collectorNumber: '290'
+  setCode: INR
+  language: EN
+  legalText: ™ & © 2025 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 21

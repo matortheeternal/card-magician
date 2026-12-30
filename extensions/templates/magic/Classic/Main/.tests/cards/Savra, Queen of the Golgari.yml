@@ -1,0 +1,39 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Savra, Queen of the Golgari
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2BG
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Elf Shaman
+  rulesText: |-
+    Whenever you sacrifice a black creature, you may pay 2 life. If you do, each other player sacrifices a creature of their choice.
+    Whenever you sacrifice a green creature, you may gain 2 life.
+  flavorText: '"Nature''s most raw beauty is the circle: perfect in its continuance, with no break between death and life."'
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Aurore Folny
+  autoCollectorNumber: '381'
+  collectorNumber: '381'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 17

@@ -123,8 +123,50 @@
     }
 }
 
-.frame-classic.art-standard module-container[module="Art"] {
-    margin: 5px 27.5px 6px 28.5px;
+.frame-classic {
+    &.art-standard module-container[module="Art"] {
+        margin: 5px 27.5px 6px 28.5px;
+    }
+
+    module-container[module="Name"] {
+        margin-bottom: -3px;
+    }
+
+    .header {
+        margin-right: 14px;
+    }
+
+    .type-line {
+        margin-right: 14.5px;
+    }
+
+    module-container[module="Type"] {
+        margin-top: -1px;
+        margin-bottom: 1px;
+    }
+
+    module-container[module="Rarity"] {
+        margin-top: -2px;
+    }
+
+    .text-box {
+        margin: 8px 28px -2px 26.5px;
+    }
+
+    .text {
+        color: black;
+    }
+
+    module-container[render="renderLegal"] {
+        margin-top: -1.5px;
+        margin-bottom: 1.5px;
+        padding-right: 4.5px;
+    }
+
+    module-container[module="PT"] {
+        right: 32px;
+        bottom: 27.75px;
+    }
 }
 
 :is(.art-frameless, .art-borderless) module-container[module="Art"] {

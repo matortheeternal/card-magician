@@ -1,0 +1,39 @@
+front:
+  template: magic/Classic/Main
+  colorOverride: []
+  name: Pteramander
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: U
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Salamander Drake
+  rulesText: |-
+    Flying
+    {7}{U}: Adapt 4. This ability costs {1} less to activate for each instant and sorcery card in your graveyard.
+  flavorText: ''
+  watermark: null
+  power: '1'
+  toughness: '1'
+  showPT: true
+  rarity: uncommon
+  illustrator: Simon Dominic
+  autoCollectorNumber: '317'
+  collectorNumber: '317'
+  setCode: RVR
+  language: EN
+  legalText: ™ & © 2024 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: none
+  centerText: never
+notes: ''
+tags: []
+sequence: 12
