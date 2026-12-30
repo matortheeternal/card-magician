@@ -233,4 +233,32 @@ describe('UniversesBeyondFrame', () => {
         expect(urls.some(u => u.endsWith(roundNotch))).toBeTrue();
         expect(urls.some(u => u.endsWith(roundMask))).toBeTrue();
     });
+
+    it('uses colorless UB node and crown with Top Blend on DFCs', async () => {
+        const front = await resolveFrameAssets(UniversesBeyondFrame, {
+            artSize: 'clearTops',
+            crownStyle: 'standard',
+            faceSymbol: 'front_triangle',
+            hasFaceSymbol: () => true,
+            isDFC: () => true,
+            isFrontDFC: () => true,
+            isTransform: () => true,
+        });
+        const beyondCrown = '/element/crown/beyond/c.webp';
+        expect(front.urls.some(u => u.endsWith('/element/node/beyond/c.png'))).toBeTrue();
+        expect(front.urls.some(u => u.endsWith(beyondCrown))).toBeTrue();
+
+        const back = await resolveFrameAssets(UniversesBeyondFrame, {
+            artSize: 'clearTops',
+            crownStyle: 'standard',
+            faceSymbol: 'back_triangle',
+            hasFaceSymbol: () => true,
+            isDFC: () => true,
+            isBackDFC: () => true,
+            isTransform: () => true,
+        });
+        const rightNode = '/element/node/beyond_right/c.png';
+        expect(back.urls.some(u => u.endsWith(rightNode))).toBeTrue();
+        expect(back.urls.some(u => u.endsWith('/frame/back/x.webp'))).toBeTrue();
+    });
 });

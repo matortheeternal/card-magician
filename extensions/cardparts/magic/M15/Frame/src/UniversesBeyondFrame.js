@@ -55,4 +55,10 @@ export default class UniversesBeyondFrame extends StandardFrame.with(BeyondSymbo
     get stampNotchVariant() {
         return 'beyond';
     }
+
+    topElementBlend(element, folder, card, options) {
+        if (this.isClearTops && (element === 'node' || element === 'crown'))
+            return `${folder}/c${options.ext}`;
+        return super.topElementBlend(element, folder, card, options);
+    }
 }
