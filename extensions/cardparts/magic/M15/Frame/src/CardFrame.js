@@ -278,8 +278,9 @@ export default class CardFrame {
     }
 
     topElementBlend(element, folder, card, options) {
+        const { clearSubfolder = 'standard' } = options;
         if (this.isClearTops)
-            return this.resolveAssetPath(`element/${element}/standard/x.webp`);
+            return this.resolveAssetPath(`element/${element}/${clearSubfolder}/x.webp`);
         return this.coloredBlend(folder, card, options);
     }
 

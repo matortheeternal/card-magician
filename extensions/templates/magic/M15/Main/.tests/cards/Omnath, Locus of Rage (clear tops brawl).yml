@@ -1,0 +1,63 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  faceSymbol: null
+  name: Omnath, Locus of Rage
+  manaCost:
+    __type: ManaCost
+    symbols: 3RRGG
+  alias: null
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Elemental
+  rulesText: |-
+    Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.
+    Whenever ~ or another Elemental you control dies, ~ deals 3 damage to any target.
+  flavorText: ''
+  watermark: null
+  flagLeft: ''
+  flagRight: ''
+  power: '5'
+  toughness: '5'
+  showPT: true
+  rarity: rare
+  illustrator: Brad Rigney
+  autoCollectorNumber: CT04
+  collectorNumber: CT04
+  setCode: ''
+  language: ''
+  legalText: © 1993 Wizards
+  showFooterOverrides: false
+  frame: auto
+  artSize: clearTops
+  crownStyle: brawl
+  nyxStyle: auto
+  vehicleStyle: auto
+  snowStyle: auto
+  scrollsStyle: auto
+  draftStyle: auto
+  miracleStyle: auto
+  ubStyle: auto
+  hybridStyle: []
+  hybridBlendStyle: grey
+  meldStyle: none
+  otherFrameOptions:
+    avoidCoveringDevoid: true
+  borderColor: null
+  symbolOrder: standard
+  chopTop: ''
+  chopBottom: ''
+  maxFontSize: ''
+  centerText: never
+  citationStyle: italic
+  commonSymbolStyle: standard
+notes: ''
+tags: []
+sequence: 293

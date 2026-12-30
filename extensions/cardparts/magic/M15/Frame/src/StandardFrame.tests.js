@@ -187,6 +187,27 @@ describe('StandardFrame mask resolution', () => {
         expect(urls.some(u => u.endsWith('/element/alias/standard/x.webp'))).toBeTrue();
     });
 
+    it('draws the clear version of each crown style for clearTops', async () => {
+        const hasFaceSymbol = () => true;
+        for (const [crownStyle, subfolder, overrides] of [
+            ['standard', 'standard'],
+            ['nyx', 'nyx'],
+            ['companion', 'companion'],
+            ['brawl', 'brawl'],
+            ['brawl', 'brawl_with_face_symbol', { hasFaceSymbol }],
+        ]) {
+            const urls = await resolveFrameAssets(StandardFrame, {
+                artSize: 'clearTops',
+                crownStyle,
+                ...overrides,
+            });
+            const crowns = urls.filter(u => u.includes('/element/crown/'));
+            expect(crowns.length).toBeGreaterThan(0);
+            const isClear = url => url.endsWith(`/crown/${subfolder}/x.webp`);
+            expect(crowns.every(isClear)).toBeTrue();
+        }
+    });
+
     it('keeps frames intact across alternate frames with clearTops', async () => {
         const [
             { default: ClearFrame },

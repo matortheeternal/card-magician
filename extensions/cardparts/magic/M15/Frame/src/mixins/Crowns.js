@@ -49,7 +49,8 @@ const CrownMixin = {
             ext: '.webp',
             blendMaskFolder: this.crownBlendMaskFolder,
             colorSplitMask: this.crownColorSplitMaskUrl,
-            hasClearVariant: true
+            hasClearVariant: true,
+            clearSubfolder: this.crownSubfolder
         });
         const maskedImg = this.applyMasks(image, this.crownMasks);
         return this.background('crown', maskedImg);
