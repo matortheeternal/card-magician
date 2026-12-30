@@ -62,7 +62,11 @@ export default class FaceWriter {
     }
 
     get oracleText() {
-        return this.joinParts(part => part.rulesText, '\n//\n');
+        const strip = window.activeGame?.stripInlineFormatting;
+        return this.joinParts(part => {
+            const text = part.rulesText;
+            return strip && text ? strip(text) : text;
+        }, '\n//\n');
     }
 
     get colors() {

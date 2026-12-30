@@ -1,4 +1,15 @@
 import Oracle, { Keyword } from 'oracle-of-pie';
+import {
+    stripInlineFormatting,
+    wrapLocatorForRawText
+} from './inlineFormatting.js';
+import {
+    UPRIGHT_SPACED_HEADERS,
+    isAbilityWordLabel,
+    isKeywordCostLabel,
+    isUprightLabel,
+    wrapAbilityWordEmphasis
+} from './abilityWordEmphasis.js';
 import { getPrintedColors } from './ColorIdentity.js';
 import { isCreature } from './cardTraits/cardTypes.js';
 import { mechanicFields, projectDefinitions } from './projectMechanics.js';
@@ -44,7 +55,7 @@ function faceMetadata(face, faceCount) {
 function estimateFace(face, faceCount, rarity) {
     return {
         ...faceMetadata(face, faceCount),
-        text: face.rulesText ?? '',
+        text: stripInlineFormatting(face.rulesText ?? ''),
         manaCost: String(face.manaCost ?? ''),
         power: face.power?.toString(),
         toughness: face.toughness?.toString(),
@@ -92,8 +103,6 @@ function oracleDefinitionsFor(project) {
     };
 }
 
-const UPRIGHT_KEYWORDS = new Set(['to solve', 'solved', 'visit', 'prize']);
-
 export default class OracleAssistance {
     eligibilityFields = eligibilityFields;
     faceFields = [
@@ -126,8 +135,27 @@ export default class OracleAssistance {
     }
 
     isKeyword(name, project) {
-        if (UPRIGHT_KEYWORDS.has(name.toLowerCase())) return true;
+        if (UPRIGHT_SPACED_HEADERS.has(name.toLowerCase())) return true;
         return this.oracleFor(project).isKeyword(name);
+    }
+
+    isKeywordCostLabel(name, project) {
+        return isKeywordCostLabel(name, this.oracleFor(project), project);
+    }
+
+    isAbilityWord(name, project) {
+        return isAbilityWordLabel(name, project);
+    }
+
+    isUprightLabel(name, project) {
+        return isUprightLabel(name, this.oracleFor(project), project);
+    }
+
+    wrapAbilityWordEmphasis(text, project = window.activeProject) {
+        return wrapAbilityWordEmphasis(text, {
+            isAbilityWord: label => this.isAbilityWord(label, project),
+            isUprightLabel: label => this.isUprightLabel(label, project)
+        });
     }
 
     keywordTagStyles(project) {
@@ -148,11 +176,14 @@ export default class OracleAssistance {
 
     parse(face, text, faceCount, project = window.activeProject) {
         const oracle = this.oracleFor(project);
-        const input = { ...faceMetadata(face, faceCount), text };
-        const key = JSON.stringify(input);
+        const plain = stripInlineFormatting(text ?? '');
+        const input = { ...faceMetadata(face, faceCount), text: plain };
+        const key = JSON.stringify({ ...input, raw: text ?? '' });
         const cached = this.#cache.get(face);
         if (cached?.key === key) return cached.parsed;
         const parsed = oracle.parseFace(input);
+        if (plain !== (text ?? ''))
+            parsed.locator = wrapLocatorForRawText(parsed.locator, text);
         this.#cache.set(face, { key, parsed });
         return parsed;
     }

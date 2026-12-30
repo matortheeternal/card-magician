@@ -2,11 +2,10 @@ import { initializeCardFace } from './initializeCardFace.js';
 import {
     getCardTypes, getPrimaryType, isLand, isBasicLand, isPermanent
 } from './cardTypes.js';
-import Oracle from 'oracle-of-pie';
 import {
     matchChoices, parseList, matchLevels, parseLevels, matchStation,
-    parseStationLevels, matchAbilityWord, matchMutate, matchPrototype,
-    matchStatBox
+    parseStationLevels, matchAbilityWord, matchAbilityWordCandidate,
+    matchMutate, matchPrototype, matchStatBox
 } from './textStructures.js';
 
 describe('Magic card face traits', () => {
@@ -236,18 +235,24 @@ describe('Magic card face traits', () => {
         expect(matchStatBox('Target creature gets -2/-2 until end of turn.')).toBeNull();
     });
 
-    it('recognizes ability and flavor words that are not keywords', () => {
-        const oracle = new Oracle();
-        const isKeyword = name => oracle.isKeyword(name);
-        const label = text => matchAbilityWord(text, isKeyword)?.[1];
-        expect(label('Mark of Chaos Ascendant — During your turn, you win.'))
-            .toBe('Mark of Chaos Ascendant');
+    it('matches only recognized ability words while exposing candidate headers', () => {
+        const known = new Set(['landfall', 'trailblaze']);
+        const isAbilityWord = name => known.has(name.toLowerCase());
+        const label = text => matchAbilityWord(text, isAbilityWord)?.[1];
         expect(label('Landfall — Whenever a land you control enters, scry 1.'))
             .toBe('Landfall');
-        expect(label('Hero’s Reward - Draw a card.')).toBe('Hero’s Reward');
+        expect(label('Trailblaze - Draw a card.')).toBe('Trailblaze');
+        expect(label('Mark of Chaos Ascendant — During your turn, you win.'))
+            .toBeUndefined();
         expect(label('Ward — Pay 3 life.')).toBeUndefined();
         expect(label('Cumulative upkeep — Pay 1 life.')).toBeUndefined();
         expect(label('Draw a card. Then — discard a card.')).toBeUndefined();
         expect(label('+{1} — Draw a card.')).toBeUndefined();
+        expect(matchAbilityWordCandidate(
+            'Mark of Chaos Ascendant — During your turn, you win.'
+        )?.[1]).toBe('Mark of Chaos Ascendant');
+        expect(matchAbilityWordCandidate('Hero’s Reward - Draw a card.')?.[1])
+            .toBe('Hero’s Reward');
+        expect(matchAbilityWordCandidate('lowercase — Draw a card.')).toBeNull();
     });
 });

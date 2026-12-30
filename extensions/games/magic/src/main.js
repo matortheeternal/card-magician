@@ -21,6 +21,7 @@ import OracleAssistance from './domain/OracleAssistance.js';
 import MagicTypeLineAssistance from './domain/typeLine/MagicTypeLineAssistance.js';
 import mtg from './domain/hljsMtg.js';
 import { entriesFor } from './domain/projectMechanics.js';
+import { stripInlineFormatting } from './domain/inlineFormatting.js';
 import baseCardFields from './baseCardFields.js';
 import MagicProject from './MagicProject.js';
 import MagicCard from './MagicCard.js';
@@ -44,7 +45,6 @@ export default class MagicTheGathering extends CardMagicianGame {
     #updateMtgLanguage;
     #mechanicNames = '[]';
     #cardImageImporter;
-    isKeyword = label => this.oracleAssistance.isKeyword(label, window.activeProject);
 
     constructor(metadata) {
         super(metadata);
@@ -59,6 +59,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         this.textStructures = textStructures;
         this.typographicQuotes = typographicQuotes;
         this.convertQuotesWithState = convertQuotesWithState;
+        this.stripInlineFormatting = stripInlineFormatting;
         this.oracleAssistance = new OracleAssistance();
         this.typeLineAssistance = new MagicTypeLineAssistance();
         this.tagRelationships = {
@@ -83,7 +84,7 @@ export default class MagicTheGathering extends CardMagicianGame {
         registerInspections(this);
         registerSettings(this);
         this.#updateMtgLanguage = this.registerLanguage(
-            'mtg', () => mtg([], this.isKeyword), await this.loadFile('hljsMtg.css')
+            'mtg', () => mtg(), await this.loadFile('hljsMtg.css')
         );
         this.setupSearch();
     }
@@ -102,13 +103,17 @@ export default class MagicTheGathering extends CardMagicianGame {
 
     prepareRulesSyntax(project) {
         if (!this.#updateMtgLanguage) return;
-        const names = entriesFor(project)
+        const entries = entriesFor(project)
+            .filter(({ definition }) => !definition.disabled && definition.name?.trim());
+        const names = entries
             .filter(({ kind }) => kind !== 'abilityWords')
-            .filter(({ definition }) => !definition.disabled && definition.name?.trim())
             .map(({ definition }) => definition.name);
-        const key = JSON.stringify(names);
+        const abilityWords = entries
+            .filter(({ kind }) => kind === 'abilityWords')
+            .map(({ definition }) => definition.name);
+        const key = JSON.stringify({ names, abilityWords });
         if (key === this.#mechanicNames) return;
-        this.#updateMtgLanguage(() => mtg(names, this.isKeyword));
+        this.#updateMtgLanguage(() => mtg(names, abilityWords));
         this.#mechanicNames = key;
     }
 

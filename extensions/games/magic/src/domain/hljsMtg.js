@@ -1,5 +1,4 @@
-import { DEFAULT_KEYWORDS, RulesDefinitions } from 'oracle-of-pie';
-import { abilityWordLabelSource } from './cardTraits/textStructures.js';
+import { CANON_ABILITY_WORDS, DEFAULT_KEYWORDS, RulesDefinitions } from 'oracle-of-pie';
 import { CHAPTERS, MACROS } from './hljsConstants.js';
 import unrecognizedRanges from './unrecognizedRanges.js';
 
@@ -10,9 +9,8 @@ const CLASS_LEVEL_HEADER_PATTERN = /^(?:[^\n:]+:\s*Level\s+\d+|:\s*[^\n]+)\n/i;
 const STATION_HEADER_PATTERN = /^\d+\+ \| /;
 const D20_HEADER_PATTERN = /^\d+(?:[-\u2013\u2014]\d+)?\s*\|\s*/;
 const ABILITY_WORD_PREFIX = '(?:[-*\u2022] |\\d+(?:[-\\u2013\\u2014]\\d+|\\+)? \\| )?';
-const ABILITY_WORD_PATTERN = new RegExp(
-    `(?<=^${ABILITY_WORD_PREFIX})${abilityWordLabelSource}(?= [—-] )`, 'u'
-);
+const EMPHASIS_PATTERN = /_[^_\n]+_/;
+const STRONG_PATTERN = /\*(?!\s)(?!\/\*)(?:[^*\n]+?)(?<!\s)\*/;
 
 const REGEX_SPECIAL = /[.*+?^${}()|[\]\\]/g;
 const WORD_CHARACTER = '[\\p{L}\\p{N}_]';
@@ -27,16 +25,26 @@ const keywordFamilies = stockDefinitions.keywords.definitions
     .filter(definition => definition.pattern)
     .map(definition => definition.patternSource);
 
-function keywordPattern(customNames) {
-    const names = [...stockNames, ...customNames].map(name => name.toLowerCase());
-    const sources = [...new Set(names)]
+function escapeNames(names) {
+    return [...new Set(names.map(name => name.toLowerCase()))]
         .sort((a, b) => b.length - a.length)
         .map(name => name.replace(REGEX_SPECIAL, '\\$&'));
-    const terms = [...sources, ...keywordFamilies].join('|');
+}
+
+function keywordPattern(customNames) {
+    const terms = [...escapeNames([...stockNames, ...customNames]), ...keywordFamilies]
+        .join('|');
     return new RegExp(`(?<!${WORD_CHARACTER})(?i:${terms})(?!${WORD_CHARACTER})`, 'u');
 }
 
-export default function mtg(customNames = [], isKeyword = () => false) {
+function abilityWordPattern(customAbilityWords) {
+    const terms = escapeNames([...CANON_ABILITY_WORDS, ...customAbilityWords]).join('|');
+    return new RegExp(
+        `(?<=^${ABILITY_WORD_PREFIX})(?i:${terms})(?= [—-] )`, 'u'
+    );
+}
+
+export default function mtg(customNames = [], customAbilityWords = []) {
     const macroRule = {
         className: 'built_in',
         begin: new RegExp(`(?<!\\w)(${MACROS})(?!\\w)`)
@@ -49,10 +57,19 @@ export default function mtg(customNames = [], isKeyword = () => false) {
 
     const abilityWordRule = {
         className: 'ability-word',
-        begin: ABILITY_WORD_PATTERN,
-        'on:begin': ([label], response) => {
-            if (isKeyword(label)) response.ignoreMatch();
-        }
+        begin: abilityWordPattern(customAbilityWords)
+    };
+
+    const emphasisRule = {
+        className: 'emphasis',
+        begin: EMPHASIS_PATTERN,
+        contains: [symbolRule, macroRule]
+    };
+
+    const strongRule = {
+        className: 'strong',
+        begin: STRONG_PATTERN,
+        contains: [symbolRule, macroRule]
     };
 
     const keywordRule = {
@@ -77,8 +94,9 @@ export default function mtg(customNames = [], isKeyword = () => false) {
                 commentRule,
                 symbolRule,
                 abilityWordRule,
+                emphasisRule,
+                strongRule,
                 keywordRule,
-                // typeRule,
                 macroRule,
             ]
         };
@@ -108,8 +126,9 @@ export default function mtg(customNames = [], isKeyword = () => false) {
             sagaBlockRule,
             symbolRule,
             abilityWordRule,
+            emphasisRule,
+            strongRule,
             keywordRule,
-            // typeRule,
             macroRule,
         ]
     };

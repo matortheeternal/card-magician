@@ -165,10 +165,17 @@ const labelWordExpr = /[\p{L}\p{N}'’,!?-]+/u;
 const labelWord = labelWordExpr.source;
 export const abilityWordLabelSource = `\\p{L}${labelWord}?(?: ${labelWord}){0,7}`;
 const abilityWordExpr = new RegExp(`^(${abilityWordLabelSource}) [—-] (.+)`, 'u');
+const abilityWordCandidateExpr = new RegExp(
+    `^(\\p{Lu}${labelWord}?(?: ${labelWord}){0,7}) ([—-]) (.+)`, 'u'
+);
 
-export function matchAbilityWord(text = '', isKeyword = () => false) {
+export function matchAbilityWordCandidate(text = '') {
+    return text.match(abilityWordCandidateExpr);
+}
+
+export function matchAbilityWord(text = '', isAbilityWord = () => false) {
     const match = text.match(abilityWordExpr);
-    if (!match || isKeyword(match[1])) return null;
+    if (!match || !isAbilityWord(match[1])) return null;
     return match;
 }
 

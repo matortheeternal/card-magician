@@ -5,6 +5,7 @@ import {
 } from './mechanicAffinities.js';
 import { getCardModels } from './cardModels.js';
 import { isOracleCard } from './oracleCardEligibility.js';
+import { stripInlineFormatting } from './inlineFormatting.js';
 
 const L = localize('game-magic');
 
@@ -43,11 +44,18 @@ export function isHelperCard(card) {
     });
 }
 
+function plainFace(face) {
+    if (!face.rulesText) return face;
+    const rulesText = stripInlineFormatting(face.rulesText);
+    if (rulesText === face.rulesText) return face;
+    return { ...face, rulesText };
+}
+
 function collectCards(project, editorCard) {
     return project.cards.flatMap(card => {
         const source = editorCard?.baseCard === card ? editorCard : card;
         if (!isOracleCard(source)) return [];
-        return [{ name: card.name, faces: getCardModels(source) }];
+        return [{ name: card.name, faces: getCardModels(source).map(plainFace) }];
     });
 }
 

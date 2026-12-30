@@ -1,5 +1,4 @@
 import hljs from 'highlight.js/lib/core';
-import Oracle from 'oracle-of-pie';
 import mtg from './hljsMtg.js';
 
 function highlightKeywords(text, customNames) {
@@ -28,21 +27,23 @@ describe('Magic keyword syntax highlighting', () => {
         expect(highlightKeywords(text)).toEqual([]);
     });
 
-    it('highlights non-keyword ability and flavor word labels', () => {
-        const oracle = new Oracle();
-        const isKeyword = name => oracle.isKeyword(name);
+    it('highlights opt-in ability words plus inline emphasis and strong text', () => {
         const highlighter = hljs.newInstance();
-        highlighter.registerLanguage('mtg', () => mtg([], isKeyword));
+        highlighter.registerLanguage('mtg', () => mtg([], ['Trailblaze']));
         const editor = document.createElement('div');
         editor.innerHTML = highlighter.highlight(
-            'Constellation — Draw a card.\nMark of Chaos Ascendant — Win.\n'
-            + 'Ward — Pay 3 life.\n- Plot Armor — Scry 1.',
+            'Constellation — Draw a card.\n'
+            + 'Trailblaze — Scry 1.\n'
+            + 'Custom Mechanic — Pay 2 life.\n'
+            + 'Ward — Pay 3 life.\n'
+            + '- _Plot Armor_ — *Draw* a card.',
             { language: 'mtg' }
         ).value;
         const classed = className => [...editor.querySelectorAll(className)]
             .map(span => span.textContent);
-        expect(classed('.hljs-ability-word'))
-            .toEqual(['Constellation', 'Mark of Chaos Ascendant', 'Plot Armor']);
+        expect(classed('.hljs-ability-word')).toEqual(['Constellation', 'Trailblaze']);
+        expect(classed('.hljs-emphasis')).toEqual(['_Plot Armor_']);
+        expect(classed('.hljs-strong')).toEqual(['*Draw*']);
         expect(classed('.hljs-keyword')).toContain('Ward');
     });
 });
