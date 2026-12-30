@@ -8,6 +8,9 @@ const ART_SIZES = {
     standard: { width: 288, height: 268 },
 };
 
+const TEXT_BOX_BLEND = [0.157, 0, 0.844, 0];
+const VERTICAL_TEXT_BOX_BLEND = [0, 0.704, 0, 0.864];
+
 export default class TokenFrame extends GradientCardFrame.with(
     Frame,
     Border,
@@ -49,6 +52,42 @@ export default class TokenFrame extends GradientCardFrame.with(
 
     get frameId() {
         return 'token';
+    }
+
+    /* --- TEXT BOX --- */
+    get useTextBoxGradient() {
+        return this.card.multicolorGradient === 'textBox';
+    }
+
+    get isPlainGold() {
+        return super.isPlainGold || (this.useTextBoxGradient && this.isGold);
+    }
+
+    get useTextBoxBlend() {
+        return this.useTextBoxGradient
+            && this.isGold
+            && this.isTwoColor(this.card);
+    }
+
+    get textBoxBlendCoords() {
+        return this.isVerticalHybrid ? VERTICAL_TEXT_BOX_BLEND : TEXT_BOX_BLEND;
+    }
+
+    resolveTextBox(card, options) {
+        return this.resolveHybridColored(this.resolveAssetPath('element/textbox'), card, {
+            ...options,
+            blendCoords: this.textBoxBlendCoords
+        });
+    }
+
+    coloredBlend(folder, card, options) {
+        const image = super.coloredBlend(folder, card, options);
+        if (!this.useTextBoxBlend) return image;
+        return this.ctx.maskedBlend(
+            this.resolveTextBox(card, options),
+            image,
+            this.gradientMaskUrl('textbox')
+        );
     }
 
     /* --- BORDER --- */

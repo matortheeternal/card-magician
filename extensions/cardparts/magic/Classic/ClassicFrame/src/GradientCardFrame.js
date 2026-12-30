@@ -13,10 +13,12 @@ export default class GradientCardFrame extends ClassicCardFrame {
         return `${this.blendMaskFolder}/blend_gradient_${gradient}.webp`;
     }
 
+    get isGold() {
+        return this.card.colorIdentity.isMulticolor() && !this.isLand;
+    }
+
     get isPlainGold() {
-        return this.card.multicolorGradient === 'none'
-            && this.card.colorIdentity.isMulticolor()
-            && !this.isLand;
+        return this.card.multicolorGradient === 'none' && this.isGold;
     }
 
     resolveColored(folder, card, options) {
