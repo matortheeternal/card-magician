@@ -8,6 +8,10 @@ export default class M20TokenFrameModule extends TokenFrameModule {
         'nyxStyle'
     ];
 
+    static createLookOptions() {
+        return [];
+    }
+
     async init(card) {
         await super.init(card, false);
         card.frames = [M20TokenFrame];

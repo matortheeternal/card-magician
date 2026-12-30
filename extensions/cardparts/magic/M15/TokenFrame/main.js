@@ -1,5 +1,7 @@
 import FrameModule from '../Frame/main.js';
+import ClearTokenFrame from './src/ClearTokenFrame.js';
 import TokenFrame from './src/TokenFrame.js';
+import makeLookOptions from './src/lookOptions.js';
 
 const L = localize('module-M15-token-frame');
 
@@ -21,14 +23,18 @@ export default class TokenFrameModule extends FrameModule {
                 { id: 'hideSymbol', label: L`Hide Set Symbol` },
             ],
             default: { tall: false }
-        }]);
+        }]).concat(this.createLookOptions());
+    }
+
+    static createLookOptions() {
+        return makeLookOptions();
     }
 
     async init(card) {
         await super.init(card);
         card.isTall = () => card.otherFrameOptions?.tall;
 
-        card.frames = [TokenFrame];
+        card.frames = [ClearTokenFrame, TokenFrame];
     }
 
     get cardClasses() {

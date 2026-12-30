@@ -11,11 +11,14 @@ export default class ClearTokenFrame extends TokenFrame {
     }
 
     get artDimensions() {
-        return { width: 343, height: 471 };
+        return { width: 345, height: 470 };
     }
 
-    /* --- FRAME --- */
     get frameId() {
         return 'token-clear';
+    }
+
+    get showNyxTrim() {
+        return false;
     }
 }
