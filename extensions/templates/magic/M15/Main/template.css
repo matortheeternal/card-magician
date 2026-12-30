@@ -165,6 +165,10 @@
     color: #000;
 }
 
+:host(.back) .creature-level .level-stats {
+    color: white;
+}
+
 .frame-conspiracy-scrolls {
     module-container[module="Cost"] {
         margin-right: 14px;
