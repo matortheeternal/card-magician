@@ -267,7 +267,7 @@
     }
 }
 
-.frame-borderlessDark, .frame-borderlessTinted {
+.frame-dark, .frame-tinted {
     --d20-stripe-bg: rgba(255, 255, 255, 0.14);
 
     .header, .type-line, .text-box,
@@ -374,11 +374,11 @@
     }
 }
 
-.frame-borderlessTinted module-container[render="renderNotchPT"] {
+.frame-tinted module-container[render="renderNotchPT"] {
     color: white;
 }
 
-:host(.back) :is(.frame-borderlessDark, .frame-borderlessTinted).frame-conspiracy-scrolls {
+:host(.back) :is(.frame-dark, .frame-tinted).frame-conspiracy-scrolls {
     module-container[module="Name"], module-container[module="Type"] {
         color: #181818;
     }

@@ -3,7 +3,7 @@ import autoOption from '../Frame/src/autoOption.js';
 import isNotched from '../Frame/src/isNotched.js';
 import WalkerFrame from './src/WalkerFrame.js';
 import BorderlessWalkerFrame from './src/BorderlessWalkerFrame.js';
-import DarkBoxWalkerFrame from './src/DarkBoxWalkerFrame.js';
+import DarkWalkerFrame from './src/DarkWalkerFrame.js';
 import EtchedWalkerFrame from './src/EtchedWalkerFrame.js';
 
 const L = localize('module-M15-walker-frame');
@@ -17,6 +17,7 @@ export default class WalkerFrameModule extends FrameModule {
             label: L`Frame`,
             options: [
                 autoOption(() => 'standard'),
+                { id: 'dark', name: L`Dark` },
                 { id: 'etched', name: L`Etched` },
             ]
         }, {
@@ -24,10 +25,9 @@ export default class WalkerFrameModule extends FrameModule {
             type: 'select',
             label: L`Art Size`,
             options: [
-                autoOption(() => 'normal'),
+                autoOption(card => (card.frame === 'dark' ? 'borderless' : 'normal')),
                 { id: 'normal', name: L`Normal` },
                 { id: 'borderless', name: L`Borderless` },
-                { id: 'borderlessDarkBox', name: L`Borderless, Dark Text Box` },
             ]
         }, {
             id: 'otherFrameOptions',
@@ -45,8 +45,8 @@ export default class WalkerFrameModule extends FrameModule {
         card.isTall = () => card.otherFrameOptions?.tall;
         card.frames = [
             EtchedWalkerFrame,
+            DarkWalkerFrame,
             BorderlessWalkerFrame,
-            DarkBoxWalkerFrame,
             WalkerFrame,
         ];
     }

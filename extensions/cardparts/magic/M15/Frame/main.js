@@ -7,8 +7,8 @@ import FNMPromoFrame from './src/FNMPromoFrame.js';
 import InvertedFrame from './src/InvertedFrame.js';
 import PlaneshiftedFrame from './src/PlaneshiftedFrame.js';
 import DKAFrame from './src/DKAFrame.js';
-import BorderlessDarkFrame from './src/BorderlessDarkFrame.js';
-import BorderlessTintedFrame from './src/BorderlessTintedFrame.js';
+import DarkFrame from './src/DarkFrame.js';
+import TintedFrame from './src/TintedFrame.js';
 import EtchedFrame from './src/EtchedFrame.js';
 import UniversesBeyondFrame from './src/UniversesBeyondFrame.js';
 
@@ -25,8 +25,8 @@ export default class FrameModule extends CardMagicianModule {
             FNMPromoFrame,
             PlaneshiftedFrame,
             DKAFrame,
-            BorderlessDarkFrame,
-            BorderlessTintedFrame,
+            DarkFrame,
+            TintedFrame,
             EtchedFrame,
             UniversesBeyondFrame,
             StandardFrame

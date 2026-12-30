@@ -46,7 +46,7 @@ describe('MSE styling import', () => {
             left_style: 'name page'
         });
         const spotlight = await importAdventure({ frames: 'Spotlight' });
-        expect([dark.frame, dark.artSize]).toEqual(['borderlessDark', 'borderless']);
+        expect([dark.frame, dark.artSize]).toEqual(['dark', 'borderless']);
         expect([paper.frame, paper.artSize]).toEqual(['normal', 'borderless']);
         expect([paper.pageLayout, paper.pageStyle]).toEqual(['custom', 'name']);
         expect(spotlight.frame).toBe('spotlight');

@@ -18,7 +18,7 @@ front:
   showFooterOverrides: true
   cardStamp: standard
   faceSymbol: modal_front/autodetect
-  frame: borderlessTinted
+  frame: tinted
   power: '2'
   toughness: '1'
   showPT: true

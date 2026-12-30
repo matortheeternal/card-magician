@@ -1,6 +1,6 @@
 import FrameModule from '../Frame/main.js';
 import RoomFrame from './src/RoomFrame.js';
-import RoomBorderlessDarkFrame from './src/RoomBorderlessDarkFrame.js';
+import RoomDarkFrame from './src/RoomDarkFrame.js';
 
 const L = localize('module-M15-room-frame');
 const OPTION_IDS = ['frame', 'borderColor'];
@@ -8,7 +8,7 @@ const OPTION_IDS = ['frame', 'borderColor'];
 export default class RoomFrameModule extends FrameModule {
     static frameOptions = [
         { id: 'standard',       name: L`Room` },
-        { id: 'borderlessDark', name: L`Borderless Dark` },
+        { id: 'dark', name: L`Dark` },
     ];
 
     static createOptions() {
@@ -17,7 +17,7 @@ export default class RoomFrameModule extends FrameModule {
 
     async init(card) {
         card.canRotate = true;
-        card.frames = [RoomBorderlessDarkFrame, RoomFrame];
+        card.frames = [RoomDarkFrame, RoomFrame];
         this.selectFrame(card);
     }
 

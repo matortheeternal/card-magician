@@ -3,7 +3,7 @@ import borderColorOptions from './borderColorOptions.js';
 import hasDevoid from './hasDevoid.js';
 import activeTextStructure from './activeTextStructure.js';
 
-const BORDERLESS_FRAMES = new Set(['borderlessDark', 'borderlessTinted']);
+const BORDERLESS_FRAMES = new Set(['dark', 'tinted']);
 const L = localize('module-M15-frame');
 
 function isColorlessSpell(card) {
@@ -86,8 +86,8 @@ function defaultFrameChoices() {
         { id: 'dka',             name: L`DKA` },
         { id: 'inverted',        name: L`Inverted` },
         { id: 'planeshifted',    name: L`Planeshifted` },
-        { id: 'borderlessDark',  name: L`Borderless Dark` },
-        { id: 'borderlessTinted', name: L`Borderless Tinted` },
+        { id: 'dark',            name: L`Dark` },
+        { id: 'tinted',          name: L`Tinted` },
         { id: 'etched',          name: L`Etched` },
     ];
 }

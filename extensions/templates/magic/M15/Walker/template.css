@@ -183,7 +183,7 @@ module-container[module="Stamp"] {
 }
 
 .color-b.art-borderless :is(.header, .type-line),
-.frame-borderlessDarkBox :is(.header, .type-line, .text) {
+.frame-dark :is(.header, .type-line, .text) {
     color: white;
 }
 

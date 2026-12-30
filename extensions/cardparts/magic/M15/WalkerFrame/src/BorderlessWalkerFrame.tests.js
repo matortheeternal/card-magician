@@ -48,7 +48,7 @@ async function resolveFrame(FrameClass, overrides) {
 describe('BorderlessWalkerFrame', () => {
     let previousGame;
     let BorderlessWalkerFrame;
-    let DarkBoxWalkerFrame;
+    let DarkWalkerFrame;
 
     beforeEach(async () => {
         previousGame = window.activeGame;
@@ -58,21 +58,21 @@ describe('BorderlessWalkerFrame', () => {
         };
         const module = await import('./BorderlessWalkerFrame.js');
         BorderlessWalkerFrame = module.default;
-        ({ default: DarkBoxWalkerFrame } = await import('./DarkBoxWalkerFrame.js'));
+        ({ default: DarkWalkerFrame } = await import('./DarkWalkerFrame.js'));
     });
 
     afterEach(() => {
         window.activeGame = previousGame;
     });
 
-    it('matches only its own art size', () => {
-        const dark = makeCard({ artSize: 'borderlessDarkBox' });
+    it('matches only its own frame or art size', () => {
+        const dark = makeCard({ frame: 'dark', artSize: 'normal' });
         const normal = makeCard({ artSize: 'normal' });
         expect(BorderlessWalkerFrame.matches(makeCard())).toBeTrue();
-        expect(BorderlessWalkerFrame.matches(dark)).toBeFalse();
         expect(BorderlessWalkerFrame.matches(normal)).toBeFalse();
-        expect(DarkBoxWalkerFrame.matches(dark)).toBeTrue();
-        expect(DarkBoxWalkerFrame.matches(makeCard())).toBeFalse();
+        expect(DarkWalkerFrame.matches(dark)).toBeTrue();
+        expect(DarkWalkerFrame.matches(makeCard())).toBeFalse();
+        expect(new DarkWalkerFrame(dark, makeContext([])).artSize).toBe('borderless');
     });
 
     it('draws the panels in the size of the box and shape of the stamp', async () => {
@@ -142,7 +142,7 @@ describe('BorderlessWalkerFrame', () => {
     });
 
     it('keeps the bars of the dark text box neutral for every color', async () => {
-        const { has, ids } = await resolveFrame(DarkBoxWalkerFrame, {});
+        const { has, ids } = await resolveFrame(DarkWalkerFrame, {});
         for (const path of [
             '/frame/normal/standard/u.webp',
             '/name/dark/flat/c.webp',
@@ -150,6 +150,6 @@ describe('BorderlessWalkerFrame', () => {
             '/box/dark/normal/standard.webp',
             '/stripe/dark/base.webp',
         ]) expect(has(path)).withContext(path).toBeTrue();
-        expect(ids).toContain('borderlessDarkBox');
+        expect(ids).toContain('dark');
     });
 });

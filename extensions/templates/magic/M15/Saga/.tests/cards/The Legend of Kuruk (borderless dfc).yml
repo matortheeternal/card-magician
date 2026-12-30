@@ -76,4 +76,4 @@ back:
   cardStamp: none
   centerText: never
   faceSymbol: back_triangle
-  frame: borderlessDark
+  frame: dark

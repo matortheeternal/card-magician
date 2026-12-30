@@ -81,7 +81,7 @@
       }
     },
     {
-      "render": "The Eternal Wanderer (borderless dark box tall)",
+      "render": "The Eternal Wanderer (dark tall)",
       "scans": ["one/335"],
       "landmarks": {
         "panel line left": {"axis": "x", "band": [534, 542], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},
@@ -98,7 +98,7 @@
       }
     },
     {
-      "render": "Koth, Fire of Resistance (borderless dark box)",
+      "render": "Koth, Fire of Resistance (dark)",
       "scans": ["one/338"],
       "landmarks": {
         "panel line left": {"axis": "x", "band": [604, 612], "near": 42.6, "direction": "fall", "window": 4, "anchor": true},

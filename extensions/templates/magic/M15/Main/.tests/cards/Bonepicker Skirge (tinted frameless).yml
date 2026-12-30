@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Bonepicker Skirge
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2B
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Creature
+  subType: Phyrexian Imp
+  rulesText: |-
+    Flying
+    Corrupted — As long as an opponent has three or more poison counters, Bonepicker Skirge has deathtouch and lifelink.
+  flavorText: Even the most insignificant creature can be perfected.
+  watermark: null
+  power: '2'
+  toughness: '2'
+  showPT: true
+  rarity: rare
+  illustrator: Flavio Girón
+  autoCollectorNumber: '290'
+  collectorNumber: '290'
+  setCode: ONE
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: tinted
+  artSize: frameless
+notes: one/290
+tags: []
+sequence: 284

@@ -258,7 +258,7 @@ div .type-line {
     color: white;
 }
 
-.art-borderless.frame-borderlessDark:not(.frame-spotlight) {
+.art-borderless.frame-dark:not(.frame-spotlight) {
     module-container[module="Art"] :is(crop-image, img) {
         height: 523px;
     }

@@ -35,7 +35,7 @@ front:
   cardStamp: universes-beyond
   centerText: never
   faceSymbol: front_triangle
-  frame: borderlessDark
+  frame: dark
 back:
   template: magic/M15/SagaCreature
   colorOverride:

@@ -19,7 +19,7 @@ export default class AdventureBorderlessFrame extends BorderlessFrame.with(BookP
     }
 
     get lookFolder() {
-        return 'borderless dark';
+        return 'dark';
     }
 
     get barLook() {

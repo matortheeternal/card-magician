@@ -1,17 +1,17 @@
 {
   "cards": [
     {
-      "render": "Dazzling Theater + Prop Room (borderless dark)",
+      "render": "Dazzling Theater + Prop Room (dark)",
       "scans": ["dsk/334"],
       "turn": -90
     },
     {
-      "render": "Central Elevator + Promising Stairs (borderless dark)",
+      "render": "Central Elevator + Promising Stairs (dark)",
       "scans": ["dsk/336"],
       "turn": -90
     },
     {
-      "render": "Mirror Room + Fractured Realm (borderless dark)",
+      "render": "Mirror Room + Fractured Realm (dark)",
       "scans": ["dsk/337"],
       "turn": -90,
       "landmarks": {
@@ -22,7 +22,7 @@
       }
     },
     {
-      "render": "Restricted Office + Lecture Hall (borderless dark)",
+      "render": "Restricted Office + Lecture Hall (dark)",
       "scans": ["dsk/342"],
       "turn": -90
     }

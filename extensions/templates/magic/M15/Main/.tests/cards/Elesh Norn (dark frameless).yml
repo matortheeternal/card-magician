@@ -1,0 +1,41 @@
+front:
+  template: magic/M15/Main
+  colorOverride: []
+  name: Elesh Norn
+  alias: ''
+  manaCost:
+    __type: ManaCost
+    symbols: 2WW
+  artImage:
+    __type: image
+    width: 0
+    height: 0
+    cropWidth: 0
+    cropHeight: 0
+    xOffset: 0
+    yOffset: 0
+  superType: Legendary Creature
+  subType: Phyrexian Praetor
+  rulesText: |-
+    Vigilance
+    Whenever a source an opponent controls deals damage to you or a permanent you control, that source's controller loses 2 life unless they pay {1}.
+  flavorText: ''
+  watermark: null
+  power: '3'
+  toughness: '5'
+  showPT: true
+  rarity: mythic
+  illustrator: Magali Villeneuve
+  autoCollectorNumber: '286'
+  collectorNumber: '286'
+  setCode: MOM
+  language: EN
+  legalText: ™ & © 2023 Wizards of the Coast
+  showFooterOverrides: true
+  cardStamp: standard
+  centerText: never
+  frame: dark
+  artSize: frameless
+notes: legendary dark frameless
+tags: []
+sequence: 282

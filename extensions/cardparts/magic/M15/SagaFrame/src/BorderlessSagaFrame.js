@@ -27,7 +27,7 @@ export default class BorderlessSagaFrame extends BorderlessFrame {
     }
 
     get lookFolder() {
-        return 'borderless dark';
+        return 'dark';
     }
 
     get isNotched() {

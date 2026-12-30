@@ -1,7 +1,7 @@
 {
   "cards": [
     {
-      "render": "Herald of Eternal Dawn (borderless dark)",
+      "render": "Herald of Eternal Dawn (dark)",
       "scans": ["fdn/299", "fdn/368"],
       "landmarks": {
         "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
@@ -10,7 +10,7 @@
       }
     },
     {
-      "render": "Salvation Engine (borderless dark)",
+      "render": "Salvation Engine (dark)",
       "scans": ["dft/295"],
       "landmarks": {
         "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
@@ -21,7 +21,7 @@
       }
     },
     {
-      "render": "Refute (borderless dark)",
+      "render": "Refute (dark)",
       "scans": ["fdn/313"],
       "landmarks": {
         "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
@@ -35,7 +35,7 @@
       }
     },
     {
-      "render": "Etali, Primal Storm (borderless dark)",
+      "render": "Etali, Primal Storm (dark)",
       "scans": ["fdn/391", "fdn/329"],
       "landmarks": {
         "type cap top": {"kind": "ink-top", "box": [60, 598, 80, 636], "contrast": 90},
@@ -52,7 +52,7 @@
       }
     },
     {
-      "render": "Legolas, Master Archer (borderless dark)",
+      "render": "Legolas, Master Archer (dark)",
       "scans": ["ltr/435"],
       "landmarks": {
         "arch top": {"axis": "y", "band": [350, 400], "near": 952, "direction": "fall", "window": 4},
@@ -64,14 +64,14 @@
       }
     },
     {
-      "render": "Linda, Kandarian Queen (borderless dark)",
+      "render": "Linda, Kandarian Queen (dark)",
       "scans": ["sld/1355"],
       "landmarks": {
         "alias bar bottom": {"axis": "y", "band": [150, 600], "near": 148, "direction": "fall", "window": 4}
       }
     },
     {
-      "render": "Billiard Room (borderless tinted)",
+      "render": "Billiard Room (tinted)",
       "scans": ["clu/13"],
       "landmarks": {
         "copyright bottom": {"kind": "ink-bottom", "box": [600, 975, 680, 1005], "contrast": 90}

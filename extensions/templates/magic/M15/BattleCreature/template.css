@@ -259,7 +259,7 @@
     }
 }
 
-.frame-borderlessDark, .frame-borderlessTinted {
+.frame-dark, .frame-tinted {
     .header, .type-line, .text-box {
         color: white;
     }
@@ -342,7 +342,7 @@
     }
 }
 
-:host(.back) :is(.frame-borderlessDark, .frame-borderlessTinted).frame-conspiracy-scrolls {
+:host(.back) :is(.frame-dark, .frame-tinted).frame-conspiracy-scrolls {
     module-container[module="Name"], module-container[module="Type"] {
         color: #181818;
     }

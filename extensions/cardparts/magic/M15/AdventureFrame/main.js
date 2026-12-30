@@ -4,7 +4,7 @@ import AdventurePreparedFrame from './src/AdventurePreparedFrame.js';
 import AdventureFlatFrame from './src/AdventureFlatFrame.js';
 import AdventureSpotlightFrame from './src/AdventureSpotlightFrame.js';
 import AdventureBorderlessFrame from './src/AdventureBorderlessFrame.js';
-import AdventureBorderlessDarkFrame from './src/AdventureBorderlessDarkFrame.js';
+import AdventureDarkFrame from './src/AdventureDarkFrame.js';
 import pageOptions from './src/options.js';
 import { resolvePageLayout } from './src/pageLayout.js';
 
@@ -24,7 +24,7 @@ export default class AdventureFrameModule extends FrameModule {
     static frameOptions = [
         { id: 'normal',     name: L`Standard` },
         { id: 'spotlight',  name: L`Spotlight` },
-        { id: 'borderlessDark', name: L`Borderless Dark` },
+        { id: 'dark',       name: L`Dark` },
     ];
 
     static createOptions() {
@@ -35,7 +35,7 @@ export default class AdventureFrameModule extends FrameModule {
         await super.init(card);
         card.frames = [
             AdventureSpotlightFrame,
-            AdventureBorderlessDarkFrame,
+            AdventureDarkFrame,
             AdventureBorderlessFrame,
             AdventurePreparedFrame,
             AdventureFlatFrame,

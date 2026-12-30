@@ -60,7 +60,7 @@ export default class M15AdventureImporter extends M15AlteredImporter {
 
     get frame() {
         if (this.mseFrames.includes('Spotlight')) return 'spotlight';
-        if (this.isBorderless && !this.usesPagesOnBorderless) return 'borderlessDark';
+        if (this.isBorderless && !this.usesPagesOnBorderless) return 'dark';
         return 'normal';
     }
 

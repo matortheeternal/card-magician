@@ -79,7 +79,7 @@
       "scans": ["fin/314"]
     },
     {
-      "render": "Glamdring, Foe-hammer + Gleam of Death (borderless dark)",
+      "render": "Glamdring, Foe-hammer + Gleam of Death (dark)",
       "scans": ["hob/204"],
       "landmarks": {
         "divider": {"axis": "x", "band": [780, 860], "near": 374, "direction": "rise", "window": 3},

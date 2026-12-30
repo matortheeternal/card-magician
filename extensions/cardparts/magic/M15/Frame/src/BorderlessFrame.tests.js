@@ -18,7 +18,7 @@ function makeContext(urls) {
 
 function makeCard(overrides = {}) {
     return {
-        frame: 'borderlessDark',
+        frame: 'dark',
         artSize: 'borderless',
         crownStyle: 'disabled',
         nyxStyle: 'disabled',
@@ -103,8 +103,8 @@ const legendaryBack = {
 
 describe('BorderlessFrame', () => {
     let previousGame;
-    let BorderlessDarkFrame;
-    let BorderlessTintedFrame;
+    let DarkFrame;
+    let TintedFrame;
 
     beforeEach(async () => {
         previousGame = window.activeGame;
@@ -114,8 +114,8 @@ describe('BorderlessFrame', () => {
             ManaScribe: { ManaCost: {} },
             textStructures: { matchStatBox: () => null },
         };
-        ({ default: BorderlessDarkFrame } = await import('./BorderlessDarkFrame.js'));
-        ({ default: BorderlessTintedFrame } = await import('./BorderlessTintedFrame.js'));
+        ({ default: DarkFrame } = await import('./DarkFrame.js'));
+        ({ default: TintedFrame } = await import('./TintedFrame.js'));
     });
 
     afterEach(() => {
@@ -123,37 +123,37 @@ describe('BorderlessFrame', () => {
     });
 
     it('matches its own look and rejects layouts it cannot draw', () => {
-        const tintedCard = makeCard({ frame: 'borderlessTinted' });
-        expect(BorderlessDarkFrame.matches(makeCard())).toBeTrue();
-        expect(BorderlessDarkFrame.matches(tintedCard)).toBeFalse();
-        expect(BorderlessTintedFrame.matches(tintedCard)).toBeTrue();
-        expect(BorderlessTintedFrame.matches(makeCard())).toBeFalse();
+        const tintedCard = makeCard({ frame: 'tinted' });
+        expect(DarkFrame.matches(makeCard())).toBeTrue();
+        expect(DarkFrame.matches(tintedCard)).toBeFalse();
+        expect(TintedFrame.matches(tintedCard)).toBeTrue();
+        expect(TintedFrame.matches(makeCard())).toBeFalse();
         for (const layout of [
             { isStation: () => true },
             { hasLevels: () => true },
             { mutateStyle: 'standard' },
-        ]) expect(BorderlessDarkFrame.matches(makeCard(layout))).toBeFalse();
+        ]) expect(DarkFrame.matches(makeCard(layout))).toBeFalse();
         const doubleFaced = makeCard({ isDFC: () => true });
-        expect(BorderlessDarkFrame.matches(doubleFaced)).toBeTrue();
+        expect(DarkFrame.matches(doubleFaced)).toBeTrue();
         window.activeGame.textStructures.matchStatBox = () => ({ groups: {} });
-        expect(BorderlessDarkFrame.matches(makeCard())).toBeFalse();
+        expect(DarkFrame.matches(makeCard())).toBeFalse();
     });
 
     it('accepts frameless and falls back to borderless for other sizes', () => {
         const sizeOf = artSize =>
-            new BorderlessDarkFrame(makeCard({ artSize }), {}).artSize;
+            new DarkFrame(makeCard({ artSize }), {}).artSize;
         expect(sizeOf('frameless')).toBe('frameless');
         for (const artSize of ['standard', 'puma', 'clearTops', 'spacecraft', 'mutate'])
             expect(sizeOf(artSize)).toBe('borderless');
     });
 
     it('adds top and side borders on frameless cards, shaped for a crown', async () => {
-        const plain = await resolveFrameAssets(BorderlessDarkFrame, {
+        const plain = await resolveFrameAssets(DarkFrame, {
             artSize: 'frameless', resolvedStamp: { backing: 'round' },
         });
         expect(hasAsset(plain.urls, '/mask/border/borderless_round.webp')).toBeTrue();
         expect(hasAsset(plain.urls, '/mask/border/frameless_sides.webp')).toBeTrue();
-        const crowned = await resolveFrameAssets(BorderlessTintedFrame, {
+        const crowned = await resolveFrameAssets(TintedFrame, {
             ...legendaryFront, artSize: 'frameless',
         });
         const crownMask = '/mask/border/frameless_sides_crown.webp';
@@ -162,24 +162,24 @@ describe('BorderlessFrame', () => {
     });
 
     it('draws frame and border in the shape of the stamp', async () => {
-        const plain = await resolveFrameAssets(BorderlessDarkFrame, {});
-        expect(hasAsset(plain.urls, '/frame/borderless dark/standard/u.webp')).toBeTrue();
+        const plain = await resolveFrameAssets(DarkFrame, {});
+        expect(hasAsset(plain.urls, '/frame/dark/standard/u.webp')).toBeTrue();
         expect(hasAsset(plain.urls, '/mask/border/borderless.webp')).toBeTrue();
 
         for (const backing of ['round', 'triangle']) {
-            const { urls } = await resolveFrameAssets(BorderlessTintedFrame, {
+            const { urls } = await resolveFrameAssets(TintedFrame, {
                 resolvedStamp: { backing }
             });
-            const framePath = `/frame/borderless tinted/${backing}/u.webp`;
+            const framePath = `/frame/tinted/${backing}/u.webp`;
             expect(hasAsset(urls, framePath)).toBeTrue();
             expect(hasAsset(urls, `/mask/border/borderless_${backing}.webp`)).toBeTrue();
         }
     });
 
     it('blends color pairs through a split mask', async () => {
-        const across = await resolveFrameAssets(BorderlessDarkFrame, twoColors);
+        const across = await resolveFrameAssets(DarkFrame, twoColors);
         expect(hasAsset(across.urls, '/mask/split/horizontal.webp')).toBeTrue();
-        const down = await resolveFrameAssets(BorderlessDarkFrame, {
+        const down = await resolveFrameAssets(DarkFrame, {
             ...twoColors,
             hybridStyle: ['vertical'],
         });
@@ -188,13 +188,13 @@ describe('BorderlessFrame', () => {
     });
 
     it('keeps gold bars and colored arches on tinted artifacts', async () => {
-        const { urls } = await resolveFrameAssets(BorderlessTintedFrame, {
+        const { urls } = await resolveFrameAssets(TintedFrame, {
             ...twoColors,
             crownStyle: 'standard',
             isArtifact: () => true,
             resolvedStamp: { backing: 'round' },
         });
-        const maskPath = '/mask/borderless tinted/blend_artifact_multicolor_round.webp';
+        const maskPath = '/mask/tinted/blend_artifact_multicolor_round.webp';
         expect(hasAsset(urls, maskPath)).toBeTrue();
         expect(hasAsset(urls, '/mask/crown/standard/blend_artifact.webp')).toBeTrue();
     });
@@ -202,11 +202,11 @@ describe('BorderlessFrame', () => {
     it('draws one crown for every crown style and opens it for an alias', async () => {
         for (const crownStyle of ['standard', 'nyx', 'companion', 'brawl']) {
             const card = { crownStyle };
-            const { urls } = await resolveFrameAssets(BorderlessDarkFrame, card);
+            const { urls } = await resolveFrameAssets(DarkFrame, card);
             expect(hasAsset(urls, '/element/crown/outlined/u.webp')).toBeTrue();
             expect(hasAsset(urls, '/mask/crown/borderless_alias.webp')).toBeFalse();
         }
-        const { urls } = await resolveFrameAssets(BorderlessDarkFrame, {
+        const { urls } = await resolveFrameAssets(DarkFrame, {
             crownStyle: 'standard',
             alias: 'Alias',
         });
@@ -216,10 +216,10 @@ describe('BorderlessFrame', () => {
 
     it('uses land colors only on lands without colors', async () => {
         const land = { isLand: () => true };
-        const colored = await resolveFrameAssets(BorderlessDarkFrame, land);
+        const colored = await resolveFrameAssets(DarkFrame, land);
         expect(hasAsset(colored.urls, '/standard/u.webp')).toBeTrue();
 
-        const colorless = await resolveFrameAssets(BorderlessDarkFrame, {
+        const colorless = await resolveFrameAssets(DarkFrame, {
             ...land,
             alias: 'Alias',
             colorIdentity: { ...makeCard().colorIdentity, colors: [] },
@@ -231,20 +231,20 @@ describe('BorderlessFrame', () => {
 
     it('has its own power boxes, with one for vehicles', () => {
         const vehicle = makeCard({ vehicleStyle: 'standard' });
-        const dark = new BorderlessDarkFrame(vehicle, makeContext([]));
-        const tinted = new BorderlessTintedFrame(makeCard(), makeContext([]));
+        const dark = new DarkFrame(vehicle, makeContext([]));
+        const tinted = new TintedFrame(makeCard(), makeContext([]));
         expect(dark.getPtPath(vehicle)).toMatch(/borderless\/v\.png$/);
         expect(tinted.getPtPath(makeCard()))
             .toMatch(/\/element\/pt\/borderless_tinted\/u\.png$/);
     });
     it('draws the symbol on the left and a notch on transforming fronts', async () => {
         const { urls, backgrounds } = await resolveFrameAssets(
-            BorderlessDarkFrame, legendaryFront);
+            DarkFrame, legendaryFront);
         for (const ending of [
-            '/frame/borderless dark/standard_notched/u.webp',
+            '/frame/dark/standard_notched/u.webp',
             '/mask/border/borderless_notched.webp',
             '/mask/frame/borderless_no_name.webp',
-            '/element/node/borderless dark/circle/u.png',
+            '/element/node/dark/circle/u.png',
             '/element/crown/outlined_symbol/u.webp',
         ]) expect(hasAsset(urls, ending)).withContext(ending).toBeTrue();
         expect(backgrounds.some(({ id }) => id === 'node-right')).toBeFalse();
@@ -252,11 +252,11 @@ describe('BorderlessFrame', () => {
 
     it('mirrors the symbol and leaves out the notch on backs', async () => {
         const { urls, backgrounds } = await resolveFrameAssets(
-            BorderlessTintedFrame, legendaryBack);
+            TintedFrame, legendaryBack);
         for (const ending of [
-            '/frame/borderless tinted/standard/u.webp',
+            '/frame/tinted/standard/u.webp',
             '/mask/border/borderless.webp',
-            '/element/node/borderless tinted/circle_right/u.png',
+            '/element/node/tinted/circle_right/u.png',
             '/element/crown/outlined_symbol_right/u.webp',
         ]) expect(hasAsset(urls, ending)).withContext(ending).toBeTrue();
         expect(backgrounds.some(({ id }) => id === 'node-right')).toBeTrue();
@@ -264,39 +264,39 @@ describe('BorderlessFrame', () => {
 
     it('keeps older back symbols on the left', () => {
         const night = makeCard({ ...legendaryBack, faceSymbol: 'night' });
-        const frame = new BorderlessDarkFrame(night, makeContext([]));
+        const frame = new DarkFrame(night, makeContext([]));
         expect(frame.nodeSubfolder).toBe('circle');
         expect(frame.symbolCrownSubfolder).toBe('outlined_symbol');
     });
 
     it('points the end of modal symbols only without a crown', () => {
         const modal = { ...legendaryFront, faceSymbol: 'modal_front/red' };
-        const crowned = new BorderlessDarkFrame(makeCard(modal), makeContext([]));
+        const crowned = new DarkFrame(makeCard(modal), makeContext([]));
         const plainCard = makeCard({ ...modal, crownStyle: 'disabled' });
-        const plain = new BorderlessDarkFrame(plainCard, makeContext([]));
+        const plain = new DarkFrame(plainCard, makeContext([]));
         expect(crowned.nodeSubfolder).toBe('circle');
         expect(plain.nodeSubfolder).toBe('eye');
     });
 
     it('combines the notch with a stamp and shows it for meld cards', async () => {
-        const { urls } = await resolveFrameAssets(BorderlessDarkFrame, {
+        const { urls } = await resolveFrameAssets(DarkFrame, {
             faceSymbol: 'meld',
             hasFaceSymbol: () => true,
             resolvedStamp: { backing: 'round' },
         });
-        expect(hasAsset(urls, '/borderless dark/round_notched/u.webp')).toBeTrue();
+        expect(hasAsset(urls, '/dark/round_notched/u.webp')).toBeTrue();
         expect(hasAsset(urls, '/border/borderless_round_notched.webp')).toBeTrue();
     });
 
     it('draws the vignette only on dark lands with two colors', async () => {
         const land = { ...twoColors, isLand: () => true };
-        const framePath = '/frame/borderless dark dual land/standard/g.webp';
-        const dual = await resolveFrameAssets(BorderlessDarkFrame, land);
-        const spell = await resolveFrameAssets(BorderlessDarkFrame, twoColors);
-        const single = await resolveFrameAssets(BorderlessDarkFrame, {
+        const framePath = '/frame/dark dual land/standard/g.webp';
+        const dual = await resolveFrameAssets(DarkFrame, land);
+        const spell = await resolveFrameAssets(DarkFrame, twoColors);
+        const single = await resolveFrameAssets(DarkFrame, {
             isLand: () => true
         });
-        const artifact = await resolveFrameAssets(BorderlessDarkFrame, {
+        const artifact = await resolveFrameAssets(DarkFrame, {
             ...land,
             isArtifact: () => true,
         });
@@ -307,10 +307,10 @@ describe('BorderlessFrame', () => {
 
     it('draws devoid cards in silver around a colored name bar', async () => {
         const devoid = { rulesText: 'Devoid', crownStyle: 'standard' };
-        const { urls, frame } = await resolveFrameAssets(BorderlessDarkFrame, devoid);
-        expect(hasAsset(urls, '/frame/borderless dark/standard/u.webp')).toBeTrue();
-        expect(hasAsset(urls, '/frame/borderless dark/standard/c.webp')).toBeTrue();
-        expect(hasAsset(urls, '/mask/borderless dark/blend_devoid.webp')).toBeTrue();
+        const { urls, frame } = await resolveFrameAssets(DarkFrame, devoid);
+        expect(hasAsset(urls, '/frame/dark/standard/u.webp')).toBeTrue();
+        expect(hasAsset(urls, '/frame/dark/standard/c.webp')).toBeTrue();
+        expect(hasAsset(urls, '/mask/dark/blend_devoid.webp')).toBeTrue();
         expect(hasAsset(urls, '/crown/outlined/c.webp')).toBeTrue();
         expect(hasAsset(urls, '/crown/outlined/u.webp')).toBeFalse();
         expect(frame.getPtKey(frame.card)).toBe('c');

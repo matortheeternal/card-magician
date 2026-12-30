@@ -55,7 +55,7 @@ function makeCard(overrides = {}) {
 describe('AdventureBorderlessFrame', () => {
     let previousGame;
     let AdventureBorderlessFrame;
-    let AdventureBorderlessDarkFrame;
+    let AdventureDarkFrame;
 
     beforeEach(async () => {
         previousGame = window.activeGame;
@@ -66,8 +66,8 @@ describe('AdventureBorderlessFrame', () => {
         };
         ({ default: AdventureBorderlessFrame }
             = await import('./AdventureBorderlessFrame.js'));
-        ({ default: AdventureBorderlessDarkFrame }
-            = await import('./AdventureBorderlessDarkFrame.js'));
+        ({ default: AdventureDarkFrame }
+            = await import('./AdventureDarkFrame.js'));
     });
 
     afterEach(() => {
@@ -140,14 +140,14 @@ describe('AdventureBorderlessFrame', () => {
     });
 
     it('draws the dark look without a border and with dividers', async () => {
-        const { ids, imageOf } = await build(AdventureBorderlessDarkFrame, {
-            frame: 'borderlessDark',
+        const { ids, imageOf } = await build(AdventureDarkFrame, {
+            frame: 'dark',
             pageStyle: 'name_flat',
         });
-        expect(ids).toEqual(['borderlessDark', 'dividers']);
+        expect(ids).toEqual(['dark', 'dividers']);
         expect(imageOf('dividers')).toContain('/dividers/name.webp');
-        const stamped = await build(AdventureBorderlessDarkFrame, {
-            frame: 'borderlessDark',
+        const stamped = await build(AdventureDarkFrame, {
+            frame: 'dark',
             resolvedStamp: { backing: 'round' },
         });
         expect(stamped.imageOf('stamp-line')).toContain('/stamp line/round.webp');

@@ -1,7 +1,7 @@
 {
   "cards": [
     {
-      "render": "Vincent Valentine (borderless dark dfc) - front",
+      "render": "Vincent Valentine (dark dfc) - front",
       "scans": ["fin/528"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
@@ -14,7 +14,7 @@
       }
     },
     {
-      "render": "Vincent Valentine (borderless dark dfc) - back",
+      "render": "Vincent Valentine (dark dfc) - back",
       "scans": ["fin/528/back"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 648.1, "direction": "rise", "window": 4},
@@ -24,7 +24,7 @@
       }
     },
     {
-      "render": "Kuja, Genome Sorcerer (borderless dark dfc) - front",
+      "render": "Kuja, Genome Sorcerer (dark dfc) - front",
       "scans": ["fin/544"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
@@ -39,7 +39,7 @@
       }
     },
     {
-      "render": "Kuja, Genome Sorcerer (borderless dark dfc) - back",
+      "render": "Kuja, Genome Sorcerer (dark dfc) - back",
       "scans": ["fin/544/back"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 648.1, "direction": "rise", "window": 4},
@@ -49,7 +49,7 @@
       }
     },
     {
-      "render": "Avatar Aang (borderless dark dfc) - front",
+      "render": "Avatar Aang (dark dfc) - front",
       "scans": ["tla/308"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
@@ -60,7 +60,7 @@
       }
     },
     {
-      "render": "Avatar Aang (borderless dark dfc) - back",
+      "render": "Avatar Aang (dark dfc) - back",
       "scans": ["tla/308/back"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 648.1, "direction": "rise", "window": 4},
@@ -70,7 +70,7 @@
       }
     },
     {
-      "render": "Sygg, Wanderwine Wisdom (borderless dark dfc) - front",
+      "render": "Sygg, Wanderwine Wisdom (dark dfc) - front",
       "scans": ["ecl/288"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
@@ -80,7 +80,7 @@
       }
     },
     {
-      "render": "Colonel John Jameson (borderless dark dfc) - front",
+      "render": "Colonel John Jameson (dark dfc) - front",
       "scans": ["lmar/3"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
@@ -90,7 +90,7 @@
       }
     },
     {
-      "render": "Gwen Stacy (borderless dark dfc) - front",
+      "render": "Gwen Stacy (dark dfc) - front",
       "scans": ["spm/202"],
       "landmarks": {
         "name cap top": {"kind": "ink-top", "box": [122, 60, 136, 102], "contrast": 100},
@@ -103,7 +103,7 @@
       }
     },
     {
-      "render": "Gwen Stacy (borderless dark dfc) - back",
+      "render": "Gwen Stacy (dark dfc) - back",
       "scans": ["spm/202/back"],
       "landmarks": {
         "flag top": {"axis": "y", "band": [150, 190], "near": 929.8, "direction": "rise", "window": 5},
@@ -113,7 +113,7 @@
       }
     },
     {
-      "render": "Witch Enchanter (borderless dark dfc) - front",
+      "render": "Witch Enchanter (dark dfc) - front",
       "scans": ["sld/2655"],
       "landmarks": {
         "flag top": {"axis": "y", "band": [150, 190], "near": 929.8, "direction": "rise", "window": 5},
@@ -123,7 +123,7 @@
       }
     },
     {
-      "render": "Vanille, Cheerful l'Cie (borderless dark meld)",
+      "render": "Vanille, Cheerful l'Cie (dark meld)",
       "scans": ["fin/392"],
       "landmarks": {
         "symbol ring left": {"axis": "x", "band": [74, 86], "near": 46.1, "direction": "rise", "window": 4},
@@ -136,14 +136,14 @@
       }
     },
     {
-      "render": "Shipwreck Marsh (borderless dark)",
+      "render": "Shipwreck Marsh (dark)",
       "scans": ["fra/401"],
       "landmarks": {
         "name bar bottom": {"axis": "y", "band": [250, 500], "near": 109, "direction": "fall", "window": 3, "anchor": true}
       }
     },
     {
-      "render": "Rockfall Vale (borderless dark)",
+      "render": "Rockfall Vale (dark)",
       "scans": ["fra/400"],
       "landmarks": {
         "name bar bottom": {"axis": "y", "band": [250, 500], "near": 109, "direction": "fall", "window": 3, "anchor": true}
