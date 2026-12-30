@@ -113,6 +113,7 @@ describe('MSE styling import', () => {
         expect(token.template).toBe('magic/Classic/Token');
         expect(token.multicolorGradient).toBe('trim');
         expect(saga.template).toBe('magic/Classic/Saga');
+        expect(saga.colorlessStyle).toBe('eldrazi');
     });
 
     it('imports m15-saga class cards into the M15 Class template', async () => {

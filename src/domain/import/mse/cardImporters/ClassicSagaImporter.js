@@ -7,4 +7,8 @@ export default class ClassicSagaImporter extends ClassicImporter {
     get template() {
         return 'magic/Classic/Saga';
     }
+
+    get colorlessStyle() {
+        return 'eldrazi';
+    }
 }

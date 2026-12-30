@@ -64,6 +64,11 @@ export default class SagaFrame extends ClassicCardFrame.with(
         return super.resolveColored(folder, card, options);
     }
 
+    coloredBlend(folder, card, options) {
+        if (this.useEldraziColorless) return `${folder}/x${options.ext}`;
+        return super.coloredBlend(folder, card, options);
+    }
+
     /* --- BORDER --- */
     get borderMaskFilename() {
         return 'saga.webp';

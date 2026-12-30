@@ -1,7 +1,7 @@
 import ClassicFrameModule from '../ClassicFrame/main.js';
 import SagaFrame from './src/SagaFrame.js';
 
-const SAGA_OPTIONS = ['hybridStyle', 'borderColor'];
+const SAGA_OPTIONS = ['colorlessStyle', 'hybridStyle', 'borderColor'];
 
 export default class ClassicSagaFrameModule extends ClassicFrameModule {
     static createOptions() {

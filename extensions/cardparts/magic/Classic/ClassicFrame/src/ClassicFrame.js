@@ -43,13 +43,6 @@ export default class ClassicFrame extends GradientCardFrame.with(
         return 'classic';
     }
 
-    /* --- ELDRAZI COLORLESS --- */
-    get useEldraziColorless() {
-        return this.card.colorlessStyle === 'eldrazi'
-            && !this.isLand
-            && this.card.getCardColorKey() === 'c';
-    }
-
     /* --- NONBASIC LANDS --- */
     get useNonbasicLandColoring() {
         return this.isLand

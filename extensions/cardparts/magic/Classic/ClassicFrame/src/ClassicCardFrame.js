@@ -14,6 +14,13 @@ export default class ClassicCardFrame extends CardFrame {
         return this.artSize === 'borderless';
     }
 
+    /* --- ELDRAZI COLORLESS --- */
+    get useEldraziColorless() {
+        return this.card.colorlessStyle === 'eldrazi'
+            && !this.isLand
+            && this.card.getCardColorKey() === 'c';
+    }
+
     /* --- ALPHA DUAL LANDS --- */
     get useAlphaBlend() {
         return this.card.dualLandBlend === 'alpha'
