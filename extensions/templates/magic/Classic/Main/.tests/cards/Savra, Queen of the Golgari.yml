@@ -1,7 +1,6 @@
 front:
   template: magic/Classic/Main
   colorOverride: []
-  multicolorGradient: none
   name: Savra, Queen of the Golgari
   alias: ''
   manaCost:

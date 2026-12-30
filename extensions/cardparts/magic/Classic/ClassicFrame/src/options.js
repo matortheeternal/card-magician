@@ -50,9 +50,9 @@ export default [{
     type: 'select',
     label: L`Multicolor Gradient`,
     options: [
+        { id: 'none',       name: L`None` },
         { id: 'full',       name: L`Full Card` },
         { id: 'trim',       name: L`Trim Only` },
-        { id: 'none',       name: L`None` },
     ]
 }, {
     id: 'artifactGradient',
