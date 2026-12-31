@@ -65,6 +65,7 @@ module-container[module="Text"] {
         width: 0.74em;
         height: 0.72em;
         margin: 0.04em 1px 0;
+        vertical-align: top;
     }
 
     .flavor-bar {

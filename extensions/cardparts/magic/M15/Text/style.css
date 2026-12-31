@@ -99,15 +99,15 @@ module-container[module="Text"] {
     abbr.sym {
         font-size: 97%;
         line-height: 0.95;
-        height: 0.85em;
-        width: 0.9em;
+        height: 0.8em;
+        width: 0.8em;
         background-size: 100% 100%;
         background-repeat: no-repeat;
         background-position: center center;
         display: inline-block;
-        vertical-align: top;
-        margin-left: 1px;
-        margin-top: -1px;
+        overflow: hidden;
+        vertical-align: -0.07em;
+        margin-left: 0.09em;
     }
 
     .flavor-bar {
