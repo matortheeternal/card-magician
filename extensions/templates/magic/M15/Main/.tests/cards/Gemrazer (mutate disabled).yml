@@ -58,7 +58,7 @@ front:
   maxFontSize: ""
   centerText: never
   citationStyle: italic
-  mutateStyle: disabled
+  textStructure: none
   commonSymbolStyle: standard
 notes: ""
 tags: []
