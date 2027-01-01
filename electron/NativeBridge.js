@@ -147,10 +147,12 @@ export default class NativeBridge {
             openSvgEditor: (executable, filename) => {
                 return launchSvgEditor(executable, this.files.absolute(filename));
             },
-            cardReaderOpen: cacheDir => {
-                return this.cardReader.open(this.files.absolute(cacheDir));
+            mtgrrVersion: executable => this.cardReader.version(executable),
+            mtgrrDownloadModels: executable => this.cardReader.downloadModels(executable),
+            cardReaderStart: (executable, imagePaths, options) => {
+                return this.cardReader.start(executable, imagePaths, options);
             },
-            cardReaderRead: imagePath => this.cardReader.read(imagePath),
+            cardReaderNext: () => this.cardReader.next(),
             cardReaderClose: () => this.cardReader.close(),
             watchFile: (id, filename) => this.watchFile(id, filename),
             unwatchFile: id => this.unwatchFile(id),

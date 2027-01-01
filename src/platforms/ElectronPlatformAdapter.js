@@ -1,5 +1,6 @@
 import PlatformAdapter from './PlatformAdapter.js';
 import { createDesktopOperations } from './electronDesktopOperations.js';
+import { createCardReaderOperations } from './cardReaderOperations.js';
 import safeStringify from '../shared/thePrinter.js';
 
 const native = window.cardMagicianNative;
@@ -172,18 +173,6 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 
     openSvgEditor(executable, filename) {
         return call('openSvgEditor', executable, filename);
-    }
-
-    cardReaderOpen(cacheDir) {
-        return call('cardReaderOpen', cacheDir);
-    }
-
-    cardReaderRead(imagePath) {
-        return call('cardReaderRead', imagePath);
-    }
-
-    cardReaderClose() {
-        return call('cardReaderClose');
     }
 
     openSingleFileDialog(label, filters) {
@@ -456,3 +445,4 @@ export default class ElectronPlatformAdapter extends PlatformAdapter {
 }
 
 Object.assign(ElectronPlatformAdapter.prototype, createDesktopOperations(call));
+Object.assign(ElectronPlatformAdapter.prototype, createCardReaderOperations(call));

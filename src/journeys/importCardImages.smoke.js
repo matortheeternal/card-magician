@@ -1,5 +1,6 @@
 import platform from '../shared/platformAdapter.js';
 import { executeAction } from '../ui/systems/actionSystem.js';
+import { mtgrrPreferences } from '../domain/import/images/mtgrrPreferences.js';
 import { createProject } from '../domain/projects/projectManager.js';
 import { eventually, expectCardData } from '../shared/testing/testUtils.js';
 import { expectFileContent } from '../shared/testing/steps/disk.js';
@@ -49,8 +50,12 @@ async function prepareImages(folder, png) {
 }
 
 function stubCardReader(png) {
-    spyOn(platform, 'cardReaderOpen').and.resolveTo();
-    spyOn(platform, 'cardReaderRead').and.callFake(async path => cardRecord(path, png));
+    const records = [];
+    spyOnProperty(mtgrrPreferences, 'executable').and.returnValue('/bin/mtgrr');
+    spyOn(platform, 'cardReaderStart').and.callFake(async (executable, imagePaths) => {
+        records.push(...imagePaths.map(path => cardRecord(path, png)));
+    });
+    spyOn(platform, 'cardReaderNext').and.callFake(async () => records.shift() ?? null);
     spyOn(platform, 'cardReaderClose').and.resolveTo();
 }
 

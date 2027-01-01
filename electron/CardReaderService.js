@@ -1,42 +1,37 @@
-const READER_WORKERS = 2;
-
-async function importReader() {
-    try {
-        return await import('mtgrr');
-    } catch (error) {
-        if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
-        throw new Error('Importing card images is not available in this build.', {
-            cause: error
-        });
-    }
-}
-
-async function loadPool(options) {
-    const { CardReaderPool } = await importReader();
-    return CardReaderPool.load({ ...options, workers: READER_WORKERS });
-}
+import MtgrrReadJob from './mtgrr/MtgrrReadJob.js';
+import { runMtgrr } from './mtgrr/runMtgrr.js';
 
 export default class CardReaderService {
-    #loadReader;
-    #reader = null;
+    #startJob;
+    #run;
+    #job = null;
 
-    constructor(loadReader = loadPool) {
-        this.#loadReader = loadReader;
+    constructor({ startJob = MtgrrReadJob.start, run = runMtgrr } = {}) {
+        this.#startJob = startJob;
+        this.#run = run;
     }
 
-    async open(cacheDir) {
+    version(executable) {
+        return this.#run(executable, ['version']);
+    }
+
+    downloadModels(executable) {
+        return this.#run(executable, ['models', 'download']);
+    }
+
+    async start(executable, imagePaths, options) {
         await this.close();
-        this.#reader = await this.#loadReader({ cacheDir });
+        this.#job = await this.#startJob(executable, imagePaths, options);
     }
 
-    read(imagePath) {
-        if (!this.#reader) throw new Error('The card reader is not open.');
-        return this.#reader.read(imagePath, { art: true });
+    next() {
+        if (!this.#job) throw new Error('The card reader is not running.');
+        return this.#job.next();
     }
 
     async close() {
-        const reader = this.#reader;
-        this.#reader = null;
-        await reader?.dispose();
+        const job = this.#job;
+        this.#job = null;
+        await job?.close();
     }
 }

@@ -348,8 +348,9 @@ export default class PlatformAdapter {
     }
 
     /**
-     * Whether this host can read card images with the mtgrr card reader:
-     * cardReaderOpen(), cardReaderRead() and cardReaderClose().
+     * Whether this host can run the mtgrr command line card reader:
+     * mtgrrVersion(), mtgrrDownloadModels(), cardReaderStart(),
+     * cardReaderNext() and cardReaderClose().
      *
      * @abstract
      * @returns {boolean} True when the card reader is available.
@@ -359,37 +360,65 @@ export default class PlatformAdapter {
     }
 
     /**
-     * Loads the card reader's models, replacing any reader already open.
-     * The models are downloaded to the cache folder the first time and
-     * checked against their checksums.
+     * Runs `mtgrr version`.
      *
      * @abstract
-     * @param {string} cacheDir Absolute path of the folder that caches the models.
-     * @returns {Promise<void>} Resolves when the models are loaded.
-     * @throws {Error} Rejects when the models cannot be downloaded or loaded.
+     * @param {string} executable Absolute path of the mtgrr executable.
+     * @returns {Promise<string>} The mtgrr and model versions it prints.
+     * @throws {Error} Rejects for a nonabsolute path or when mtgrr fails.
      */
-    cardReaderOpen(cacheDir) {
-        throw new Error('cardReaderOpen must be implemented');
+    mtgrrVersion(executable) {
+        throw new Error('mtgrrVersion must be implemented');
     }
 
     /**
-     * Reads one card image with the open card reader.
+     * Runs `mtgrr models download`, which downloads the release models to
+     * mtgrr's cache unless they are there already.
      *
      * @abstract
-     * @param {string} imagePath Absolute path of a PNG, JPEG or WebP image.
-     * @returns {Promise<object>} The card record mtgrr reads from the image, with each
-     *   art slot's cut as PNG bytes (`art[].png`).
-     * @throws {Error} Rejects when no reader is open or the image cannot be read.
+     * @param {string} executable Absolute path of the mtgrr executable.
+     * @returns {Promise<string>} The folder holding the models.
+     * @throws {Error} Rejects for a nonabsolute path or when mtgrr fails.
      */
-    cardReaderRead(imagePath) {
-        throw new Error('cardReaderRead must be implemented');
+    mtgrrDownloadModels(executable) {
+        throw new Error('mtgrrDownloadModels must be implemented');
     }
 
     /**
-     * Releases the open card reader's models. Does nothing when none is open.
+     * Starts `mtgrr read` on card images, cutting out their art, replacing
+     * any read already running. mtgrr downloads its models the first time.
      *
      * @abstract
-     * @returns {Promise<void>} Resolves when the models are released.
+     * @param {string} executable Absolute path of the mtgrr executable.
+     * @param {string[]} imagePaths Absolute paths of PNG, JPEG or WebP images.
+     * @param {{provider: string}} options The ONNX Runtime provider mtgrr
+     *   uses: auto, webgpu, cpu, cuda or dml.
+     * @returns {Promise<void>} Resolves when mtgrr has started.
+     * @throws {Error} Rejects for a nonabsolute path or when mtgrr cannot start.
+     */
+    cardReaderStart(executable, imagePaths, options) {
+        throw new Error('cardReaderStart must be implemented');
+    }
+
+    /**
+     * The next card record the running read gives, in the order of its images.
+     * An image mtgrr cannot read gives a record with `error`.
+     *
+     * @abstract
+     * @returns {Promise<object|null>} The card record, with each art slot's cut
+     *   as PNG bytes (`art[].png`), or null when every image has been read.
+     * @throws {Error} Rejects when no read is running or mtgrr fails.
+     */
+    cardReaderNext() {
+        throw new Error('cardReaderNext must be implemented');
+    }
+
+    /**
+     * Stops the running read and removes its files. Does nothing when none
+     * is running.
+     *
+     * @abstract
+     * @returns {Promise<void>} Resolves when the read is stopped.
      */
     cardReaderClose() {
         throw new Error('cardReaderClose must be implemented');

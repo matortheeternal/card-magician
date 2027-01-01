@@ -69,11 +69,19 @@ export default class WebPlatformAdapter extends PlatformAdapter {
         return unsupported('Launching an SVG editor');
     }
 
-    cardReaderOpen() {
+    mtgrrVersion() {
+        return unsupported('Running mtgrr');
+    }
+
+    mtgrrDownloadModels() {
+        return unsupported('Running mtgrr');
+    }
+
+    cardReaderStart() {
         return unsupported('Importing card images');
     }
 
-    cardReaderRead() {
+    cardReaderNext() {
         return unsupported('Importing card images');
     }
 

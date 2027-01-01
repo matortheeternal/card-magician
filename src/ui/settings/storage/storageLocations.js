@@ -1,7 +1,4 @@
 import platform from '../../../shared/platformAdapter.js';
-import {
-    cardReaderModelsLocation
-} from '../../../domain/import/images/cardReaderModels.js';
 import StorageLocation from './StorageLocation.js';
 import ClearableLocation from './ClearableLocation.js';
 import ImageCacheLocation from './ImageCacheLocation.js';
@@ -9,11 +6,6 @@ import CardClipboardLocation from './CardClipboardLocation.js';
 import ExtensionsLocation from './ExtensionsLocation.js';
 
 const L = localize('storage-settings');
-
-function cardReaderLocations() {
-    if (!platform.canRunCardReader) return [];
-    return [new ClearableLocation(cardReaderModelsLocation())];
-}
 
 function gameCacheLocations() {
     const locations = window.activeGame?.cacheLocations ?? [];
@@ -50,7 +42,6 @@ export function createStorageLocations() {
                 cards are displayed.`,
             segments: ['cache', 'images']
         }),
-        ...cardReaderLocations(),
         ...gameCacheLocations(),
         ...artLibraryLocations(),
         new ExtensionsLocation({

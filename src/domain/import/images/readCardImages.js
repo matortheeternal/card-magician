@@ -1,46 +1,43 @@
 import platform from '../../../shared/platformAdapter.js';
 import * as progress from '../../../ui/systems/progressSystem.js';
 import { placeImages } from './importedImages.js';
-import { cardReaderModelsPath } from './cardReaderModels.js';
+import { mtgrrPreferences } from './mtgrrPreferences.js';
 
 const L = localize('import-images');
 
-async function readImage(imagePath) {
-    try {
-        return await platform.cardReaderRead(imagePath);
-    } catch (error) {
-        log('user').warn('Could not read card image', imagePath, error);
-        return { image: imagePath, error: error.message };
+async function mtgrrSettings() {
+    await mtgrrPreferences.ready();
+    const { executable, provider } = mtgrrPreferences;
+    if (!executable) throw new Error(L`Locate mtgrr in its settings to import cards.`);
+    return { executable, provider };
+}
+
+async function collectRecords(count) {
+    const records = [];
+    for (;;) {
+        const record = await platform.cardReaderNext();
+        if (!record) return records;
+        records.push(record);
+        progress.setOperation(L`Read ${records.length} of ${count} images`);
+        progress.increment();
     }
 }
 
-function readImages(imagePaths) {
+async function readRecords(imagePaths) {
+    const { executable, provider } = await mtgrrSettings();
     progress.setStatus(L`Reading card images`);
-    let read = 0;
-    const readCounted = async imagePath => {
-        const record = await readImage(imagePath);
-        read++;
-        progress.setOperation(L`Read ${read} of ${imagePaths.length} images`);
-        progress.increment();
-        return record;
-    };
-    return Promise.all(imagePaths.map(readCounted));
-}
-
-async function readRecords(importer, imagePaths) {
-    progress.setStatus(L`Loading card reader models`);
-    progress.setOperation(L`Loading models`);
+    progress.setOperation(L`Starting mtgrr`);
     progress.setMax(imagePaths.length);
-    await platform.cardReaderOpen(await cardReaderModelsPath());
+    await platform.cardReaderStart(executable, imagePaths, { provider });
     try {
-        return await readImages(imagePaths);
+        return await collectRecords(imagePaths.length);
     } finally {
         await platform.cardReaderClose();
     }
 }
 
 export async function readCardImages(importer, imagePaths) {
-    const records = await readRecords(importer, imagePaths);
+    const records = await readRecords(imagePaths);
     const { cards: cardDataList, summary } = importer.mapRecords(records);
     const cards = [];
     for (const { images, ...cardData } of cardDataList)

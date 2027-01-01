@@ -2,37 +2,52 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import CardReaderService from './CardReaderService.js';
 
-function fakeLoader() {
-    const loaded = [];
-    const load = async options => {
-        const reader = {
-            options,
-            disposed: false,
-            read: async (imagePath, readOptions) => ({ image: imagePath, readOptions }),
-            dispose: async () => { reader.disposed = true; }
+function fakeJobs() {
+    const started = [];
+    const startJob = async (executable, imagePaths, options) => {
+        const records = imagePaths.map(image => ({ image }));
+        const job = {
+            executable, options, closed: false,
+            next: async () => records.shift() ?? null,
+            close: async () => { job.closed = true; }
         };
-        loaded.push(reader);
-        return reader;
+        started.push(job);
+        return job;
     };
-    return { loaded, load };
+    return { started, startJob };
 }
 
-test('loads the models into its cache and cuts out the art', async () => {
-    const { loaded, load } = fakeLoader();
-    const service = new CardReaderService(load);
-    await service.open('/cache');
-    const record = await service.read('/cards/bear.png');
-    assert.deepEqual(record, { image: '/cards/bear.png', readOptions: { art: true } });
-    assert.deepEqual(loaded[0].options, { cacheDir: '/cache' });
+test('reads each image mtgrr gives a record for, then null', async () => {
+    const { started, startJob } = fakeJobs();
+    const service = new CardReaderService({ startJob });
+    await service.start('/bin/mtgrr', ['/cards/bear.png'], { provider: 'cpu' });
+    assert.deepEqual(await service.next(), { image: '/cards/bear.png' });
+    assert.equal(await service.next(), null);
+    assert.deepEqual(started[0].options, { provider: 'cpu' });
 });
 
-test('releases the previous reader when opened again or closed', async () => {
-    const { loaded, load } = fakeLoader();
-    const service = new CardReaderService(load);
-    await service.open('/cache');
-    await service.open('/cache');
-    assert.equal(loaded[0].disposed, true);
+test('stops the previous read when started again or closed', async () => {
+    const { started, startJob } = fakeJobs();
+    const service = new CardReaderService({ startJob });
+    await service.start('/bin/mtgrr', ['/cards/bear.png']);
+    await service.start('/bin/mtgrr', ['/cards/bear.png']);
+    assert.equal(started[0].closed, true);
     await service.close();
-    assert.equal(loaded[1].disposed, true);
-    assert.throws(() => service.read('/cards/bear.png'), /not open/);
+    assert.equal(started[1].closed, true);
+    assert.throws(() => service.next(), /not running/);
+});
+
+test('runs mtgrr version and models download', async () => {
+    const calls = [];
+    const run = async (executable, args) => {
+        calls.push([executable, args]);
+        return 'ok';
+    };
+    const service = new CardReaderService({ run });
+    await service.version('/bin/mtgrr');
+    await service.downloadModels('/bin/mtgrr');
+    assert.deepEqual(calls, [
+        ['/bin/mtgrr', ['version']],
+        ['/bin/mtgrr', ['models', 'download']]
+    ]);
 });
