@@ -49,12 +49,9 @@ export function combineBlend(imgA, imgB, mode) {
     return canvas;
 }
 
-export function linearBlend(img1, img2, x1, y1, x2, y2) {
-    const { width, height } = maxDimensions(img1, img2);
+function fadeImage(img, width, height, x1, y1, x2, y2) {
     const { canvas, ctx } = newCanvas(width, height);
-
-    drawAligned(ctx, img1, width, height);
-    ctx.save();
+    drawAligned(ctx, img, width, height);
 
     const gradient = ctx.createLinearGradient(
         x1 * width, y1 * height,
@@ -62,14 +59,21 @@ export function linearBlend(img1, img2, x1, y1, x2, y2) {
     );
     gradient.addColorStop(0, 'rgba(0,0,0,1)');
     gradient.addColorStop(1, 'rgba(0,0,0,0)');
+
     ctx.globalCompositeOperation = 'destination-in';
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
-    ctx.globalCompositeOperation = 'destination-over';
-    drawAligned(ctx, img2, width, height);
-    ctx.restore();
+    return { canvas, ctx };
+}
 
-    return canvas;
+export function linearBlend(img1, img2, x1, y1, x2, y2) {
+    const { width, height } = maxDimensions(img1, img2);
+    const first = fadeImage(img1, width, height, x1, y1, x2, y2);
+    const second = fadeImage(img2, width, height, x2, y2, x1, y1);
+
+    first.ctx.globalCompositeOperation = 'lighter';
+    first.ctx.drawImage(second.canvas, 0, 0);
+    return first.canvas;
 }
 
 export function maskBlend(img1, img2, mask) {

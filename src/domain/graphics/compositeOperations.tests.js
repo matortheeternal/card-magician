@@ -103,6 +103,35 @@ describe('compositeOperations', () => {
     });
 
     describe('linearBlend', () => {
+        function expectNearPixel(actual, expected, tolerance = 1) {
+            actual.forEach((channel, index) => {
+                const diff = Math.abs(channel - expected[index]);
+                expect(diff).toBeLessThanOrEqual(tolerance);
+            });
+        }
+
+        it('preserves opacity across the blend for half-transparent images', () => {
+            const leftColor = [200, 40, 20, 204];
+            const rightColor = [10, 60, 220, 204];
+            const img1 = paint(5, 1, Array(5).fill(leftColor));
+            const img2 = paint(5, 1, Array(5).fill(rightColor));
+            const pixels = pixelsOf(linearBlend(img1, img2, 0.2, 0, 0.8, 0));
+
+            expectNearPixel(pixels[0], leftColor);
+            expectNearPixel(pixels[2], [105, 50, 120, 204]);
+            expectNearPixel(pixels[4], rightColor);
+        });
+
+        it('blends two opaque images without changing their colors', () => {
+            const img1 = paint(5, 1, Array(5).fill(RED));
+            const img2 = paint(5, 1, Array(5).fill(BLUE));
+            const pixels = pixelsOf(linearBlend(img1, img2, 0.2, 0, 0.8, 0));
+
+            expect(pixels[0]).toEqual(RED);
+            expectNearPixel(pixels[2], [105, 50, 120, 255]);
+            expect(pixels[4]).toEqual(BLUE);
+        });
+
         it('upscales a smaller input to match the larger image', () => {
             const small = paint(2, 1, [RED, RED]);
             const large = paint(4, 2, Array(8).fill(BLUE));
