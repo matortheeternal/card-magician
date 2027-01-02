@@ -45,7 +45,32 @@ async function render(style, width = 100, height = 60) {
     return ctx;
 }
 
+async function speckledImageUrl() {
+    const canvas = new OffscreenCanvas(165, 178);
+    const ctx = canvas.getContext('2d');
+    for (let y = 0; y < canvas.height; y += 7) {
+        for (let x = 0; x < canvas.width; x += 7) {
+            ctx.fillStyle = `rgb(${(x * 31 + y * 17) % 256}, ${(x * y) % 256}, 90)`;
+            ctx.fillRect(x, y, 7, 7);
+        }
+    }
+    return URL.createObjectURL(await canvas.convertToBlob({ type: 'image/png' }));
+}
+
+async function drawnPixels(url, size) {
+    const style = getStyle(`url("${url}")`, '0px 0px', size);
+    const ctx = await render(style);
+    return Array.from(ctx.getImageData(0, 0, 100, 60).data);
+}
+
 describe('drawBackground', () => {
+    it('draws an image the same after a larger copy of it was drawn', async () => {
+        const first = await drawnPixels(await speckledImageUrl(), '36px 39px');
+        const url = await speckledImageUrl();
+        await drawnPixels(url, '50px 53px');
+        expect(await drawnPixels(url, '36px 39px')).toEqual(first);
+    });
+
     it('resolves auto dimensions from the image aspect ratio', async () => {
         for (const [size, edge] of [['auto auto', 10], ['auto 20px', 20],
                                     ['30px auto', 30]]) {

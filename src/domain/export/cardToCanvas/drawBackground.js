@@ -1,8 +1,8 @@
-import { loadImage } from '../../../shared/imageUtils.js';
 import {
     extractImageUrl, getLayerValue, getOriginRect, parseStylesToFloat,
     placeImageLayer, splitCssList
 } from './imageLayers.js';
+import { loadLayerImage } from './loadLayerImage.js';
 
 const borderRadiusKeys = [
     'borderTopLeftRadius', 'borderTopRightRadius',
@@ -15,8 +15,8 @@ function drawBackgroundColor(ctx, style) {
 }
 
 async function drawBackgroundImage(ctx, elementRect, rootRect, style, layer) {
-    const img = await loadImage(layer.url);
     const originRect = getOriginRect(elementRect, style, layer.origin);
+    const img = await loadLayerImage(ctx, layer, originRect);
     const { x, y, width, height } = placeImageLayer(img, originRect, rootRect, layer);
 
     if (layer.repeat === 'no-repeat') {

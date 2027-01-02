@@ -1,8 +1,8 @@
-import { loadImage } from '../../../shared/imageUtils.js';
 import { luminanceToAlpha } from '../../graphics/luminanceToAlpha.js';
 import {
     extractImageUrl, getLayerValue, getOriginRect, placeImageLayer, splitCssList
 } from './imageLayers.js';
+import { loadLayerImage } from './loadLayerImage.js';
 
 function maskUrls(style) {
     return splitCssList(style.maskImage).map(css => extractImageUrl(css));
@@ -24,9 +24,9 @@ function createLayer(ctx) {
 }
 
 async function drawMaskLayer(maskCtx, elementRect, rootRect, style, layer) {
-    const img = await loadImage(layer.url);
-    const source = layer.mode === 'luminance' ? luminanceToAlpha(img) : img;
     const originRect = getOriginRect(elementRect, style, layer.origin);
+    const img = await loadLayerImage(maskCtx, layer, originRect);
+    const source = layer.mode === 'luminance' ? luminanceToAlpha(img) : img;
     const { x, y, width, height } = placeImageLayer(img, originRect, rootRect, layer);
     maskCtx.drawImage(source, x, y, width, height);
 }
