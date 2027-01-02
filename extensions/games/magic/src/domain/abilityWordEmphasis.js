@@ -1,4 +1,5 @@
-import Oracle, { CANON_ABILITY_WORDS } from 'oracle-of-pie';
+import Oracle from 'oracle-of-pie';
+import { ABILITY_WORDS, UPRIGHT_SPACED_HEADERS } from './abilityWords.js';
 import { matchAbilityWordCandidate } from './cardTraits/textStructures.js';
 import { CHAPTERS } from './hljsConstants.js';
 import { projectDefinitions } from './projectMechanics.js';
@@ -6,12 +7,7 @@ import { projectDefinitions } from './projectMechanics.js';
 const LINE_PREFIX_PATTERN = /^((?:[-*\u2022] |\d+(?:[-\u2013\u2014]\d+|\+)? \| ))(.*)$/;
 const CHAPTER_PREFIX_PATTERN = new RegExp(`^(?:${CHAPTERS})(?:, (?:${CHAPTERS}))*$`, 'i');
 const MODAL_CHOOSE_PATTERN = /^choose\s+(?:one|two|three|four|five|both|x|an?|up to)\b/i;
-const CANON_ABILITY_WORD_SET = new Set(
-    CANON_ABILITY_WORDS.map(word => word.toLowerCase())
-);
-export const UPRIGHT_SPACED_HEADERS = new Set([
-    'to solve', 'solved', 'visit', 'prize', 'exhaust'
-]);
+const ABILITY_WORD_SET = new Set(ABILITY_WORDS.map(word => word.toLowerCase()));
 const PARAMETERIZED_STOCK_KEYWORD = new RegExp(
     '^(?:craft with|equip (?!the\\b|an?\\b|your\\b|this\\b|all\\b))', 'i'
 );
@@ -53,7 +49,7 @@ function isOracleKeywordOrNumbered(oracle, label) {
 export function isAbilityWordLabel(name, project) {
     const lower = name.trim().toLowerCase();
     if (!lower) return false;
-    if (CANON_ABILITY_WORD_SET.has(lower)) return true;
+    if (ABILITY_WORD_SET.has(lower)) return true;
     return enabledNames(projectDefinitions(project).abilityWords).includes(lower);
 }
 

@@ -192,6 +192,8 @@ describe('Magic card face traits', () => {
         expect(face.isPathbound()).toBeFalse();
         face.rulesText = 'Pathbound — {1}\nFlying';
         expect(face.isPathbound()).toBeTrue();
+        face.rulesText = '_Pathbound_ — {1}\nFlying';
+        expect(face.isPathbound()).toBeTrue();
     });
 
     it('splits the prototype cost, power and toughness from its rules text', () => {

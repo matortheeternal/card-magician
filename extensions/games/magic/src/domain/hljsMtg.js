@@ -1,4 +1,5 @@
-import { CANON_ABILITY_WORDS, DEFAULT_KEYWORDS, RulesDefinitions } from 'oracle-of-pie';
+import { DEFAULT_KEYWORDS, RulesDefinitions } from 'oracle-of-pie';
+import { ABILITY_WORDS } from './abilityWords.js';
 import { CHAPTERS, MACROS } from './hljsConstants.js';
 import unrecognizedRanges from './unrecognizedRanges.js';
 
@@ -38,7 +39,7 @@ function keywordPattern(customNames) {
 }
 
 function abilityWordPattern(customAbilityWords) {
-    const terms = escapeNames([...CANON_ABILITY_WORDS, ...customAbilityWords]).join('|');
+    const terms = escapeNames([...ABILITY_WORDS, ...customAbilityWords]).join('|');
     return new RegExp(
         `(?<=^${ABILITY_WORD_PREFIX})(?i:${terms})(?= [—-] )`, 'u'
     );

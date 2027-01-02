@@ -26,6 +26,14 @@ describe('Opt-in ability words and inline formatting', () => {
         expect(bad.slice(range.start, range.end)).toBe('Blorp a florp');
     });
 
+    it('sets printed ability words in italics and keyword labels upright', () => {
+        const isAbilityWord = name => activeGame.oracleAssistance.isAbilityWord(name);
+        for (const label of ['Landfall', 'Descend 4', 'Descend 8'])
+            expect(isAbilityWord(label)).withContext(label).toBeTrue();
+        for (const label of ['Max speed', 'Exhaust', 'Descend'])
+            expect(isAbilityWord(label)).withContext(label).toBeFalse();
+    });
+
     it('re-renders custom ability words and cleans up on dispose', async () => {
         const previousProject = window.activeProject;
         const project = { customAbilityWords: [] };

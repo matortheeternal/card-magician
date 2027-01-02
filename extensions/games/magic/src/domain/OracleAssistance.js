@@ -3,8 +3,8 @@ import {
     stripInlineFormatting,
     wrapLocatorForRawText
 } from './inlineFormatting.js';
+import { UPRIGHT_SPACED_HEADERS } from './abilityWords.js';
 import {
-    UPRIGHT_SPACED_HEADERS,
     isAbilityWordLabel,
     isKeywordCostLabel,
     isUprightLabel,
