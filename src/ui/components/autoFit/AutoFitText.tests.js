@@ -57,6 +57,15 @@ describe('AutoFitText avoided regions', () => {
         expect(text.hasAttribute('raised')).toBeTrue();
     });
 
+    it('refits when a font that finished loading changes the text height', async () => {
+        await mount({ top: 0, height: 0, display: 'none' });
+        expect(text.style.fontSize).toBe('20px');
+        text.firstElementChild.style.minHeight = '6em';
+        document.fonts.dispatchEvent(new Event('loadingdone'));
+        await settle();
+        expect(parseFloat(text.style.fontSize)).toBeLessThan(17);
+    });
+
     it('detects empty inline-block symbols intersecting an avoided region', async () => {
         host = document.createElement('div');
         host.className = 'fit-host';

@@ -71,10 +71,12 @@ export default class AutoFit extends HTMLElement {
         this.addEventListener('dom-morphed', this.queueFit);
         this.resizeObserver.observe(this);
         this.observeAncestors();
+        document.fonts.addEventListener('loadingdone', this.queueFit);
         document.fonts.ready.then(() => this.queueFit());
     }
 
     disconnectedCallback() {
+        document.fonts.removeEventListener('loadingdone', this.queueFit);
         this.removeEventListener('dom-morphed', this.queueFit);
         this.resizeObserver.disconnect();
         this.ancestorObserver.disconnect();
