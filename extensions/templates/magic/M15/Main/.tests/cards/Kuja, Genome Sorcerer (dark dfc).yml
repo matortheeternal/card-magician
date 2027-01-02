@@ -54,7 +54,7 @@ back:
     yOffset: 0
   superType: Legendary Creature
   subType: Avatar Wizard
-  rulesText: Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.
+  rulesText: _Flare Star_ — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.
   flavorText: ''
   watermark: null
   power: '4'

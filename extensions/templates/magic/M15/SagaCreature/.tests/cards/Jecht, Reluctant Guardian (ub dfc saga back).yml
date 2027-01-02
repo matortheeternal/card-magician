@@ -56,8 +56,8 @@ back:
   superType: Legendary Enchantment Creature
   subType: Saga Nightmare
   rulesText: |-
-    I, II — Jecht Beam — Each opponent discards a card and you draw a card.
-    III — Ultimate Jecht Shot — Each opponent sacrifices two creatures of their choice.
+    I, II — _Jecht Beam_ — Each opponent discards a card and you draw a card.
+    III — _Ultimate Jecht Shot_ — Each opponent sacrifices two creatures of their choice.
   flavorText: ''
   watermark: null
   power: '7'

@@ -18,7 +18,7 @@ front:
   superType: Land
   subType: ""
   rulesText: |-
-    Pathbound — {1}, Exile a green card from your graveyard. ({1}, Exile a green card from your graveyard, reveal this card from your sanctum as a sorcery: Put this card on top of your library.)
+    _Pathbound_ — {1}, Exile a green card from your graveyard. ({1}, Exile a green card from your graveyard, reveal this card from your sanctum as a sorcery: Put this card on top of your library.)
     This land enters tapped unless you control two or more basic lands.
     {T}: Add {G}.
   flavorText: ""

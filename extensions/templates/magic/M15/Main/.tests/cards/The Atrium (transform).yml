@@ -7,8 +7,8 @@ front:
   superType: Legendary Land
   rulesText: |-
     {T}: Add {C}.
-    Insanity 3 — {T}: Add {B}{B}. Activate only if you have three or more insanity counters
-    Insanity 5 — You may play this land from your graveyard. Activate only if you have five or more insanity counters.
+    _Insanity 3_ — {T}: Add {B}{B}. Activate only if you have three or more insanity counters
+    _Insanity 5_ — You may play this land from your graveyard. Activate only if you have five or more insanity counters.
     Craft with Horror {5}{B}
   flavorText: "“Why would anyone want to live down here?” —Willow"
   rarity: rare
@@ -25,7 +25,7 @@ back:
   rulesText: |-
     Hexproof
     {T}: Add {B}{B}.
-    Insanity 10 — Whenever one or more nontoken creatures enter a graveyard, you may create a token that's a copy of one of those creatures, except it's a 3/3 black Horror creature with menace.
+    _Insanity 10_ — Whenever one or more nontoken creatures enter a graveyard, you may create a token that's a copy of one of those creatures, except it's a 3/3 black Horror creature with menace.
   flavorText: "“Please. Let me save you from what is coming.” —The Ancient Fuelweaver"
   rarity: rare
   faceSymbol: night
