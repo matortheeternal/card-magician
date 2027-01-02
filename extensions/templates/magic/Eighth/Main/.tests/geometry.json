@@ -496,7 +496,7 @@
       "second ray right": {"axis": "x", "band": [38, 41], "near": 104.8, "direction": "fall", "window": 3},
       "eighth ray left": {"axis": "x", "band": [38, 41], "near": 271.5, "direction": "rise", "window": 3},
       "right second ray right": {"axis": "x", "band": [38, 41], "near": 652.3, "direction": "fall", "window": 3},
-      "text left": {"kind": "ink-left", "box": [66, 785, 200, 825], "contrast": 100}
+      "text left": {"kind": "ink-left", "box": [66, 785, 200, 825], "contrast": 100, "tolerance": 3, "why": "our first line breaks before its last word, so another letter comes first"}
     }},
     {"render": "Temporal Mastery", "scans": ["avr/81"], "landmarks": {
       "cost bottom": {"kind": "ink-bottom", "box": [560, 62, 690, 107], "contrast": 100},
