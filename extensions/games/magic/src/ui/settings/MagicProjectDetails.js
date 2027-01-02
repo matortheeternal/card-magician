@@ -51,6 +51,7 @@ export default class MagicProjectDetails extends CardMagicianSettings {
                 <form-field field-id="commonReminderPolicy"></form-field>
                 <form-field field-id="rareReminderPolicy"></form-field>
                 <form-field field-id="cardTextColor"></form-field>
+                <form-field field-id="targetMinFontSize"></form-field>
             </div>
             <form-field field-id="backImage"></form-field>
             <cm-edit-set-symbol></cm-edit-set-symbol>`

@@ -5,6 +5,7 @@ import {
     DEFAULT_RARE_REMINDER_POLICY,
     REMINDER_POLICY_OPTIONS
 } from '../../domain/reminderPolicy.js';
+import { DEFAULT_TARGET_MIN_FONT_SIZE } from '../../domain/textFit/estimateTextFit.js';
 
 const L = localize('game-magic');
 
@@ -131,6 +132,18 @@ export const rareReminderPolicyField = {
     options: REMINDER_POLICY_OPTIONS
 };
 
+export const targetMinFontSizeField = {
+    id: 'targetMinFontSize',
+    label: L`Target Minimum Font Size`,
+    description: L`The smallest rules text size, in px, you want on a card. `
+        + L`Searches like fitsft=2 use it to find cards with room for flavor text.`,
+    type: 'number',
+    default: DEFAULT_TARGET_MIN_FONT_SIZE,
+    min: 8,
+    max: 19,
+    step: 0.5
+};
+
 export const backImageField = {
     id: 'backImage',
     label: L`Card Back Image`,
@@ -164,6 +177,7 @@ export default [
     rareReminderPolicyField,
     defaultBorderColorField,
     cardTextColorField,
+    targetMinFontSizeField,
     backImageField,
     symbolField
 ];

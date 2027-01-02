@@ -4,6 +4,7 @@ import CardMagicianMagic from '@sigil-sifter/magic-cm';
 import CardMagicianCard from '@sigil-sifter/magic-cm/card';
 import { equivalentTags } from 'oracle-of-pie';
 import { getCardFaces, getCardModels } from '../cardModels.js';
+import { estimateTextFit, targetMinFontSize } from '../textFit/estimateTextFit.js';
 
 const KEYWORD_INDEX_PENDING = Symbol();
 
@@ -35,6 +36,26 @@ class MagicSearchCard extends CardMagicianCard {
 
     get tags() {
         return equivalentTags(super.tags);
+    }
+
+    get textFits() {
+        return this.cache('textFits', () => {
+            if (this.isDFC) return [];
+            const minimumSize = targetMinFontSize(window.activeProject);
+            return this.faces
+                .map(face => estimateTextFit(face, minimumSize))
+                .filter(Boolean);
+        });
+    }
+
+    get textSizes() {
+        return this.textFits.map(fit => fit.textSize);
+    }
+
+    get flavorLineCapacities() {
+        return this.textFits
+            .map(fit => fit.flavorLines)
+            .filter(lines => lines !== null);
     }
 }
 
